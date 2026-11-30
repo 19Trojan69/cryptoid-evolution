@@ -13,7 +13,12 @@ async function runFixture(mode) {
   // Synthetic configuration only; never use a developer's database or account.
   process.env.NODE_ENV = 'production';
   process.env.VERCEL = '1';
+  const proxy = mode === 'proxy' || mode === 'proxy-no-secret';
+  const invalidSession = mode.startsWith('invalid-session-');
   process.env.SESSION_SECRET = 'session-initialization-test-only';
+  if (mode === 'invalid-session-missing' || mode === 'proxy-no-secret') delete process.env.SESSION_SECRET;
+  if (mode === 'invalid-session-blank') process.env.SESSION_SECRET = ' \t ';
+  if (mode === 'invalid-session-default') process.env.SESSION_SECRET = 'This is my session secret';
   process.env.MONGODB_URI = 'mongodb://fixture.invalid/session-initialization';
   process.env.MONGODB_DATABASE_NAME = 'session-initialization';
   const verifyTransactions = mode === 'transaction-ready' || mode === 'transaction-failure';
@@ -96,7 +101,7 @@ async function runFixture(mode) {
   };
   MongoClient.connect = (uri, options) => {
     connections.push({ uri, options });
-    if (mode === 'proxy') return new Promise(() => {});
+    if (proxy) return new Promise(() => {});
     if (failConnection) {
       failConnection = false;
       return Promise.reject(new Error('synthetic database unavailable'));
@@ -115,7 +120,7 @@ async function runFixture(mode) {
   assert.equal(stores.length, 0, 'importing the actual API entry must not create a Mongo session store');
   assert.equal(connections.length, 0, 'importing the actual API entry must not connect to MongoDB');
 
-  if (mode === 'proxy') {
+  if (proxy) {
     const forwarded = [];
     globalThis.fetch = async (url, init) => {
       forwarded.push({ url: String(url), init });
@@ -182,6 +187,19 @@ async function runFixture(mode) {
     req.end();
   });
   try {
+    if (invalidSession) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const response = await get();
+        assert.equal(response.code, 500, 'invalid session configuration must fail closed');
+        assert.equal(response.cookies, undefined, 'no session cookie may be signed');
+        assert.ok(!response.body.includes('This is my session secret'), 'errors must not disclose a configured key');
+      }
+      assert.equal(stores.length, 0, 'invalid session configuration must not create a session store');
+      assert.equal(connections.length, 1, 'only the existing application database startup may run');
+      await new Promise(resolve => setImmediate(resolve));
+      assert.deepEqual(unhandled, []);
+      return { mode, rejectedRequests: 2, sessionStores: stores.length };
+    }
     if (mode === 'retry') {
       assert.equal((await get()).code, 500);
       assert.equal(stores.length, 0, 'failed database startup must not start a separate session connection');
@@ -278,6 +296,10 @@ if (fixture >= 0) {
   });
   for (const [mode, name] of [
     ['proxy', 'actual Vercel import and Testnet proxy requests never start MongoDB'],
+    ['proxy-no-secret', 'session-free Testnet proxy import and forwarding do not require a local session key'],
+    ['invalid-session-missing', 'actual production middleware rejects missing session keys without issuing cookies'],
+    ['invalid-session-blank', 'actual production middleware rejects blank session keys without issuing cookies'],
+    ['invalid-session-default', 'actual production middleware rejects the known default without issuing cookies'],
     ['native', 'native backend retains Mongo sessions, secure cookies and warm reuse'],
     ['isolated', 'local Testnet session coexists with the established proxy cookie and retains its stored state'],
     ['split-auth', 'actual backend and Mongo sessions accept a separate raw password with URI-special characters'],

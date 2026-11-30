@@ -1,4 +1,5 @@
 import dotenv from "dotenv";
+import { resolveSessionSecret } from "./sessionSecret";
 
 console.log("NODE_ENV: " + process.env.NODE_ENV);
 
@@ -42,7 +43,9 @@ const normalizeMongoUri = (value: string | undefined): string => {
 
 const env: Environment = {
   port: parseInt(process.env.PORT || "8000"),
-  session_secret: process.env.SESSION_SECRET || "This is my session secret",
+  // The API entry is also imported by session-free Testnet proxy requests.
+  // Validate only when local session middleware actually needs its key.
+  get session_secret() { return resolveSessionSecret(process.env); },
   pi_api_key: process.env.PI_API_KEY || "",
   pi_testnet_api_key: process.env.PI_TESTNET_API_KEY || "",
   platform_api_url: process.env.PLATFORM_API_URL || "https://api.minepi.com",

@@ -5,9 +5,9 @@ import { createServer, request } from 'node:http';
 const require = createRequire(import.meta.url);
 
 test('real Express authentication and notification routing reject unauthorized requests before every Pi client', async t => {
-  const envKeys = ['VERCEL','VERCEL_PROJECT_PRODUCTION_URL','CRYPTOID_APP_NETWORK','PI_MAINNET_API_KEY','ADMIN_PI_UID','CRYPTOID_NOTIFICATIONS_ENABLED'];
+  const envKeys = ['VERCEL','VERCEL_PROJECT_PRODUCTION_URL','CRYPTOID_APP_NETWORK','PI_MAINNET_API_KEY','ADMIN_PI_UID','CRYPTOID_NOTIFICATIONS_ENABLED','SESSION_SECRET'];
   const saved = Object.fromEntries(envKeys.map(key => [key, process.env[key]]));
-  Object.assign(process.env, { VERCEL: '1', VERCEL_PROJECT_PRODUCTION_URL: 'cryptoid-evolution.vercel.app', PI_MAINNET_API_KEY: 'notification-bootstrap-fixture', ADMIN_PI_UID: 'verified-owner', CRYPTOID_NOTIFICATIONS_ENABLED: '1' });
+  Object.assign(process.env, { VERCEL: '1', VERCEL_PROJECT_PRODUCTION_URL: 'cryptoid-evolution.vercel.app', PI_MAINNET_API_KEY: 'notification-bootstrap-fixture', ADMIN_PI_UID: 'verified-owner', CRYPTOID_NOTIFICATIONS_ENABLED: '1', SESSION_SECRET: 'notification-bootstrap-session-fixture-only' });
   t.after(() => { for (const [key, value] of Object.entries(saved)) value === undefined ? delete process.env[key] : process.env[key] = value; });
   const session = require('express-session');
   const mongoModule = require('connect-mongo');
