@@ -8,6 +8,7 @@ type PaymentMetadata = {
   quantity?: number;
   weaponModel?: 2;
   powerModel?: 1;
+  mainnetAcceptancePlanId?: string;
 };
 
 type UsePaymentsArgs = {
@@ -116,7 +117,7 @@ export const usePayments = ({ isAuthenticated, accountId, network, onRequireAuth
     finish();
   }, [finish, rememberDiagnostic]);
 
-  const orderProduct = useCallback(async (memo: string, amount: number, metadata: PaymentMetadata, onConfirmed?: () => void | Promise<void>) => {
+  const orderProduct = useCallback(async (memo: string, amount: number, metadata: PaymentMetadata, onConfirmed?: () => void | Promise<void>, beforeCreatePayment?: () => Promise<boolean>) => {
     if (paymentPending.current || !lifecycle.current.active) return;
     setActiveProductId(metadata.productId);
     rememberDiagnostic("");
@@ -210,6 +211,17 @@ export const usePayments = ({ isAuthenticated, accountId, network, onRequireAuth
         // Restored charges are shown first. Never silently create a second purchase.
         done();
         return;
+      }
+      // A controlled owner acceptance may expire or be held while SDK auth
+      // is open. Ordinary purchases do not install this additional preflight.
+      if (beforeCreatePayment) {
+        const allowed = await beforeCreatePayment();
+        if (!current()) return;
+        if (!allowed) {
+          setPaymentStatus("Payment-check prerequisites are still open.");
+          done();
+          return;
+        }
       }
       setPaymentStatus("Opening payment…");
       let completing: Promise<void> | undefined;

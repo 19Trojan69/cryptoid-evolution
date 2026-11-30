@@ -28,7 +28,7 @@ test('account mismatch guidance has explicit translations for every supported la
 function component(file, imports = {}) {
   const exports = {};
   const code = ts.transpileModule(readFileSync(new URL(file, import.meta.url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText;
-  vm.runInNewContext(code, { exports, require: name => { assert.ok(name in imports, `Unmapped ${name}`); return imports[name]; } });
+  vm.runInNewContext(code, { exports, sessionStorage: { getItem: () => null }, require: name => { assert.ok(name in imports, `Unmapped ${name}`); return imports[name]; } });
   return exports.default;
 }
 const nodes = tree => { const result = []; const walk = node => { if (!node || typeof node !== 'object') return; if (node.type) result.push(node); [node.props?.children].flat(Infinity).forEach(walk); }; walk(tree); return result; };
@@ -78,7 +78,7 @@ test('ship upgrade checkout requires released capability, existing base hull and
   }
 });
 
-function missionHost(network, released) {
+function missionHost(network, released, commerceReleased = false) {
   const states = [], refs = [], effects = [], orders = [];
   let stateIndex = 0, refIndex = 0, mounted = false;
   const react = {
@@ -87,8 +87,9 @@ function missionHost(network, released) {
     useEffect(fn) { if (!mounted) effects.push(fn); },
   };
   const Purchase = () => null;
-  const Mission = component('./MissionWeaponShop.tsx', { ...base, react, '../lib/axiosClient': { axiosClient: { get: async () => ({ data: { offers: hangarCatalog, mainnetReleased: released } }) } },
+  const Mission = component('./MissionWeaponShop.tsx', { ...base, react, '../lib/axiosClient': { axiosClient: { get: async () => ({ data: { offers: hangarCatalog, mainnetReleased: released, mainnetCommerceReleased: commerceReleased } }) } },
     '../hooks/usePayments': { usePayments: () => ({ orderProduct: (...args) => orders.push(args), isLoading: false }) },
+    '../config/piOAuth': { PI_AUTH_ATTEMPT_KEY: 'fixture-auth-epoch' },
     './shipFleet': { shipSaveNetwork: network, selectedShip: () => ({ skin: { sprite: 1 }, color: { id: 'grey' } }) },
     '../../../backend/src/hangarCatalog': { hangarCatalog }, '../../../backend/src/paymentPolicy': { piPurchaseAllowed, testPiPurchaseAllowed },
     '../../../backend/src/missionPower': { missionPowerOffers: hangarCatalog.filter(offer => offer.kind === 'power') },
@@ -113,4 +114,13 @@ test('paused mission purchase UI requires Mainnet release and carries matching p
   const publicTestnet = testnet.render().filter(node => node.type === testnet.Purchase);
   assert.deepEqual(publicTestnet.map(node => node.props.id), ['weapon_twin', 'weapon_rapid_twin']);
   assert.ok(publicTestnet.every(node => node.props.network === 'testnet'));
+});
+
+
+test('ordinary Mainnet release enables only the existing mission weapons while the full gate stays held', async () => {
+  const h = missionHost('mainnet', false, true);
+  for (let i = 0; i < 40; i++) await Promise.resolve();
+  const purchases = h.render().filter(node => node.type === h.Purchase);
+  assert.deepEqual(purchases.map(node => node.props.id), ['weapon_twin','weapon_rapid_twin','weapon_triple','weapon_plasma']);
+  assert.ok(purchases.every(node => node.props.network === 'mainnet'));
 });

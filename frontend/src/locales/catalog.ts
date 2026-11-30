@@ -1,3 +1,4 @@
+import { mainnetCommerceTranslations } from "./mainnetCommerce.ts";
 import { usageEvidenceTranslations } from "./usageEvidence.ts";
 import { combatVarietyTranslations } from './combatVariety.ts';
 import { adminOperationsTranslations } from './adminOperations.ts';
@@ -5647,3 +5648,5 @@ for (const [locale, translations] of Object.entries(weaponNoticeTranslations)) O
 for (const [locale, translations] of Object.entries(adminOperationsTranslations)) Object.assign(localeCatalog[locale] ??= {}, translations);
 
 for (const [locale, entries] of Object.entries(usageEvidenceTranslations)) Object.assign(localeCatalog[locale] ??= {}, entries);
+
+for (const [locale, entries] of Object.entries(mainnetCommerceTranslations)) Object.assign(localeCatalog[locale] ??= {}, entries);

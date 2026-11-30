@@ -29,6 +29,7 @@ import AdminUsage from "./AdminUsage";
 import AdminPlayers from './AdminPlayers';
 import AdminStoryScenes from './AdminStoryScenes';
 import AdminMainnetRelease from './AdminMainnetRelease';
+import AdminMainnetCommerce from './AdminMainnetCommerce';
 import AdminIntegrationHealth from './AdminIntegrationHealth';
 import { paymentEvidenceLinks } from "./paymentEvidenceLinks";
 import { useAdminLocale } from "../adminLocale";
@@ -798,6 +799,7 @@ export default function AdminPage() {
                   </div>
                 )}
               </section>
+              {shipSaveNetwork === "mainnet" && <AdminMainnetCommerce key={`${auth.user?.uid ?? ""}:${auth.adminMode}`} accountId={auth.user?.uid} canAdmin={auth.canAdmin} adminMode={auth.adminMode} onRequireAuth={auth.requireAuth} />}
               {shipSaveNetwork === "mainnet" && <AdminMainnetRelease />}
               {shipSaveNetwork === "mainnet" && <AdminIntegrationHealth />}
             </>

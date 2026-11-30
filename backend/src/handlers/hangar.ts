@@ -7,6 +7,7 @@ import { canUseOwnerTestnetCatalog, isAdminMode, ownerTestnetOrderScope } from "
 import { isTestnetWeaponPurchaseEnabled } from "../paymentPolicy";
 import { rewardNetwork } from "../rewardNetwork";
 import { mainnetPurchasesReleased } from "../mainnetRelease";
+import { mainnetCommercePurchasesReleased } from "../mainnetCommerce";
 import { loadPlayerSave } from "./progress";
 import { selectedShipStage } from "../shipLoadout";
 import { cappedMission, publicSave, spriteForShip } from "../playerSave";
@@ -24,7 +25,7 @@ export default function mountHangarEndpoints(router: Router) {
   mountMissionPowerEndpoints(router);
   router.get("/catalog", async (req, res) => {
     res.setHeader("Cache-Control", "no-store");
-    return res.json({ offers: hangarCatalog, mainnetReleased: await mainnetPurchasesReleased(req) });
+    return res.json({ offers: hangarCatalog, mainnetReleased: await mainnetPurchasesReleased(req), mainnetCommerceReleased: await mainnetCommercePurchasesReleased(req) });
   });
 
   router.get("/inventory", async (req, res) => {

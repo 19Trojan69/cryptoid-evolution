@@ -1,5 +1,13 @@
 # Mainnet checkout evidence contract
 
+**Scope update, 30 November 2026:** the capability and release policy below is
+the original **full/NFT release** contract. Ordinary Mainnet purchases now have
+a separate, explicitly bounded release and evidence record. See
+[Ordinary Mainnet commerce release](mainnet-commerce-release-20261130.md).
+Neither release is activated by deploying this preparation. The original
+`mainnet-readiness-evidence:v1` and `mainnet-release:v1` retain their existing
+meaning; ordinary commerce does not satisfy or override NFT readiness.
+
 Prepared 25 November 2026. This is a read-only readiness interface; this change
 creates no approval, wallet connection, payment or production evidence record.
 The NFT issuance and final-publication checks remain blocked independently.

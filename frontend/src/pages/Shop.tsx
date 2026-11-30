@@ -312,8 +312,13 @@ const Shop = () => {
   const [hangarMessage, setHangarMessage] = useState<string | { ship: string; status: string; count?: number }>("");
   const hangarMessageText = typeof hangarMessage === "string" ? t(hangarMessage) : `${hangarMessage.ship} · ${t(hangarMessage.status)}${hangarMessage.count ? ` ×${hangarMessage.count}` : ""}`;
   const [offers, setOffers] = useState<Offer[]>(() => [...hangarCatalog]);
-  const [catalogReady, setCatalogReady] = useState(false);
-  const [mainnetReleased, setMainnetReleased] = useState(false);
+  const catalogIdentity = `${shipSaveNetwork}:${accountUid ?? "guest"}:${adminMode}:${isAuthenticated}`;
+  const catalogIdentityRef = useRef(catalogIdentity);
+  catalogIdentityRef.current = catalogIdentity;
+  const [catalogRelease, setCatalogRelease] = useState<{ identity: string; full: boolean; commerce: boolean } | null>(null);
+  const catalogReady = catalogRelease?.identity === catalogIdentity;
+  const mainnetReleased = catalogReady && catalogRelease.full;
+  const mainnetCommerceReleased = catalogReady && catalogRelease.commerce;
   const [catalogFailed, setCatalogFailed] = useState(false);
   const [catalogAttempt, setCatalogAttempt] = useState(0);
   const [inventory, setInventory] = useState<Inventory | null>(null);
@@ -448,15 +453,15 @@ const Shop = () => {
   useEffect(() => {
     const request = new AbortController();
     setCatalogFailed(false);
-    void axiosClient.get<{ offers: Offer[]; mainnetReleased?: boolean }>("/hangar/catalog", { signal: request.signal }).then(({ data }) => {
-      if (request.signal.aborted) return;
+    setCatalogRelease(null);
+    void axiosClient.get<{ offers: Offer[]; mainnetReleased?: boolean; mainnetCommerceReleased?: boolean }>("/hangar/catalog", { signal: request.signal }).then(({ data }) => {
+      if (request.signal.aborted || catalogIdentityRef.current !== catalogIdentity) return;
       if (!Array.isArray(data.offers)) throw new Error("Invalid catalog");
       setOffers(data.offers);
-      setMainnetReleased(shipSaveNetwork === "mainnet" && data.mainnetReleased === true);
-      setCatalogReady(true);
-    }).catch(() => { if (!request.signal.aborted) { setCatalogFailed(true); setMainnetReleased(false); } });
+      setCatalogRelease({ identity: catalogIdentity, full: shipSaveNetwork === "mainnet" && data.mainnetReleased === true, commerce: shipSaveNetwork === "mainnet" && data.mainnetCommerceReleased === true });
+    }).catch(() => { if (!request.signal.aborted && catalogIdentityRef.current === catalogIdentity) { setCatalogFailed(true); setCatalogRelease(null); } });
     return () => request.abort();
-  }, [catalogAttempt]);
+  }, [catalogAttempt, catalogIdentity]);
   useEffect(() => {
     if (!isAuthenticated) return;
     let active = true;
@@ -490,7 +495,7 @@ const Shop = () => {
   };
 
   const buyPiOffer = (offer: { id: string; name?: string; kind: string; pricePi: number }, batch?: { quantity: number; total: number }) => {
-    if (adminMode || !catalogReady || isLoading || !piPurchaseAllowed(offer, shipSaveNetwork === "mainnet" ? "Pi Network" : "Pi Testnet", { ownerTestnet, mainnetReleased })) return;
+    if (adminMode || !catalogReady || isLoading || !piPurchaseAllowed(offer, shipSaveNetwork === "mainnet" ? "Pi Network" : "Pi Testnet", { ownerTestnet, mainnetReleased, mainnetCommerceReleased })) return;
     if (!isAuthenticated) { requireAuth(); return; }
     const owner = user?.uid;
     const context = inventoryContextRef.current;
@@ -614,7 +619,7 @@ const Shop = () => {
         onCommunity={() => openQuickAction("feedback")}
         onTerms={() => setTermsOpen(true)}
         onSound={toggleHomeMusic}
-        notice={shipSaveNetwork === "mainnet" && !mainnetReleased ? <MainnetPreviewNotice /> : undefined}
+        notice={shipSaveNetwork === "mainnet" && !mainnetReleased ? <MainnetPreviewNotice commerceReleased={mainnetCommerceReleased} /> : undefined}
       >
           {adminMode && <div className="admin-level-picker" aria-label={t("Admin test start")}><label>{t("Level")} <select value={Math.floor((startSector - 1) / 10) + 1} onChange={event => setStartSector((Number(event.target.value) - 1) * 10 + (startSector - 1) % 10 + 1)}>{Array.from({ length: MAX_DIFFICULTY_LEVEL / 10 }, (_, index) => <option key={index} value={index + 1}>{index + 1}</option>)}</select></label><label>{t("Start at")} <select value={(startSector - 1) % 10 + 1} onChange={event => setStartSector((Math.floor((startSector - 1) / 10) * 10) + Number(event.target.value))}>{Array.from({ length: 9 }, (_, index) => <option key={index} value={index + 1}>{t("Block")} {index + 1}</option>)}<option value="10">{t("Boss")}</option></select></label></div>}
       </CinematicHome>
@@ -640,7 +645,7 @@ const Shop = () => {
           {([["shop", "Ships"], ["weapons", "Weapons"], ["powers", "Power-ups"]] as const).map(([view, label]) => <button key={view} type="button" aria-current={view === shopView ? "page" : undefined} onClick={() => openQuickAction(view)}>{t(label)}</button>)}
         </nav>}
           <div key={shopView} className="shop-modal-body">
-      {shipSaveNetwork === "mainnet" && !mainnetReleased && ["hangar", "shop", "weapons", "powers"].includes(shopView) && <MainnetPreviewNotice expanded />}
+      {shipSaveNetwork === "mainnet" && !mainnetReleased && ["hangar", "shop", "weapons", "powers"].includes(shopView) && <MainnetPreviewNotice expanded commerceReleased={mainnetCommerceReleased} />}
       {shopView === "progress" && <CareerDashboard progress={!user || rewardStatus === "ready" && rewardOwner === user.uid ? rewardProgress : null} scores={user ? personalScores : null} records={!user || account ? displayedRecords : null} accountId={user?.uid} localBest={!user ? records.bestScore : undefined} loading={!!user && rewardStatus === "loading"}/>}
 
       {shopView === "rewards" && <section className="dashboard-grid rewards-dashboard" aria-label={t("Rewards")}>
@@ -750,18 +755,18 @@ const Shop = () => {
         </div>}
         <div className="section-heading"><div><p className="eyebrow">{t('POWER LAB')}</p><h2 id="upgrade-heading">{t('Weapons and start power-ups')}</h2></div><span className="section-line" /></div>
         {shopView === "weapons" ? <>
-          <p className="testnet-shop-notice">{ownerTestnet ? t('Admin Testnet: earn Shards for all 20 ships. Paid items use Test-Pi only.') : shipSaveNetwork === "testnet" ? t("Testnet: Twin Laser and Rapid Twin can be bought with Test-Pi. Triple Laser and Plasma purchases are locked.") : mainnetReleased ? t("45 seconds per charge") : t("Pi purchases are currently locked. Collect weapon upgrades in game.")}</p>
-          <p>{(shipSaveNetwork === "testnet" || mainnetReleased) ? t("45 seconds per charge") : t("The single laser is free. Collect other weapons as power-ups during the mission.")}</p>
+          <p className="testnet-shop-notice">{ownerTestnet ? t('Admin Testnet: earn Shards for all 20 ships. Paid items use Test-Pi only.') : shipSaveNetwork === "testnet" ? t("Testnet: Twin Laser and Rapid Twin can be bought with Test-Pi. Triple Laser and Plasma purchases are locked.") : mainnetReleased || mainnetCommerceReleased ? t("45 seconds per charge") : t("Pi purchases are currently locked. Collect weapon upgrades in game.")}</p>
+          <p>{(shipSaveNetwork === "testnet" || mainnetReleased || mainnetCommerceReleased) ? t("45 seconds per charge") : t("The single laser is free. Collect other weapons as power-ups during the mission.")}</p>
           <WeaponTutorial />
         </> : <p>{t("Fly through glowing drops to collect boosts that activate immediately.")}</p>}
         {([shopView === "weapons" ? "weapon" : "power"] as const).map(kind => <div key={kind} className="hangar-offers"><h3>{t(kind === "weapon" ? "Time-limited weapons" : "One-mission start bonuses")}</h3><div className="hangar-offer-grid">
           {offers.filter(offer => offer.kind === kind).map(offer => {
             const count = inventory?.consumables.find(item => item.id === offer.id)?.count ?? 0;
-            const testnetWeaponEnabled = kind !== "weapon" || piPurchaseAllowed(offer, shipSaveNetwork === "mainnet" ? "Pi Network" : "Pi Testnet", { ownerTestnet, mainnetReleased });
+            const testnetWeaponEnabled = kind !== "weapon" || piPurchaseAllowed(offer, shipSaveNetwork === "mainnet" ? "Pi Network" : "Pi Testnet", { ownerTestnet, mainnetReleased, mainnetCommerceReleased });
             const owned = kind === "weapon" ? (inventory?.weaponStock?.[offer.id] || 0) > 0 : count > 0;
             const selected = kind === "weapon" ? false : inventory?.selectedPower === offer.id;
             const lockedWeapon = kind === "weapon" && !testnetWeaponEnabled;
-            const powerPurchasable = kind === "power" && piPurchaseAllowed(offer, shipSaveNetwork === "mainnet" ? "Pi Network" : "Pi Testnet", { ownerTestnet, mainnetReleased });
+            const powerPurchasable = kind === "power" && piPurchaseAllowed(offer, shipSaveNetwork === "mainnet" ? "Pi Network" : "Pi Testnet", { ownerTestnet, mainnetReleased, mainnetCommerceReleased });
             return <article key={offer.id} className={`hangar-offer hangar-offer-${kind}${selected ? " hangar-offer-selected" : ""}`}>{kind === "weapon" ? <WeaponPreview offerId={offer.id} sprite={selectedShip().skin.sprite} color={selectedShip().color.id} /> : <PowerPreview offerId={offer.id} />}<h4>{t(offer.name)}</h4><p>{t(offer.description)}</p><span className="offer-purchase-price">{lockedWeapon || kind === "power" && !powerPurchasable ? <>{t("Planned price")}: {piPrice(offer.pricePi)}</> : piPrice(offer.pricePi, shipSaveNetwork === "testnet")}</span><span className={lockedWeapon || kind === "power" && !powerPurchasable ? "mainnet-ready-badge" : undefined}>{lockedWeapon ? t("PLANNED FOR MAINNET") : kind === "weapon" ? t("45 seconds per charge") : powerPurchasable ? t(shipSaveNetwork === "testnet" ? "Buy with Test-Pi" : "Buy with Pi") : t("PLANNED FOR MAINNET")}</span><strong>{kind === "weapon" && owned ? t("Owned — activate in game") : lockedWeapon ? t("Locked") : selected ? t("EQUIPPED") : owned ? kind === "power" ? `${count} ${t("AVAILABLE")}` : t("Owned — activate in game") : kind === "power" && !powerPurchasable ? t("Locked") : t("NOT OWNED")}</strong>{lockedWeapon && !owned && <p className="testnet-shop-notice">{shipSaveNetwork === "testnet" ? t("Available only as a weapon pickup on Testnet.") : t("Available only as a weapon pickup.")}</p>}<div>
               {kind === "weapon" && lockedWeapon && owned && <p className="weapon-stock-count">{t("Charges")}: <strong>{inventory?.weaponStock?.[offer.id]}</strong></p>}
               {powerPurchasable && <WeaponPurchase network={shipSaveNetwork} id={offer.id} price={offer.pricePi} count={count} disabled={isLoading || !catalogReady || adminMode}
@@ -777,7 +782,7 @@ const Shop = () => {
           {offers.filter(offer => offer.kind === "armor").map(offer => {
             const owned = inventory?.ownedArmor.includes(offer.id);
             const prerequisite = offers.find(item => item.id === purchasePrerequisite(offer));
-            const purchasable = piPurchaseAllowed(offer, shipSaveNetwork === "mainnet" ? "Pi Network" : "Pi Testnet", { ownerTestnet, mainnetReleased });
+            const purchasable = piPurchaseAllowed(offer, shipSaveNetwork === "mainnet" ? "Pi Network" : "Pi Testnet", { ownerTestnet, mainnetReleased, mainnetCommerceReleased });
             return <article key={offer.id} className={`hangar-offer hangar-offer-armor${owned ? " hangar-offer-selected" : ""}`}>
               <div className="offer-preview power-preview power-preview-shield" aria-hidden="true"><span className="preview-grid" /><span className="power-preview-orbit"><i>♥</i></span><small>{t("Permanent hull")}</small></div>
               <h4>{t(offer.name)}</h4><p>{t(offer.description)}</p>

@@ -19,6 +19,8 @@ import { mountAdminPlayerEndpoints } from '../playerAdministration';
 import { mountBossNftGallery } from "../bossNftGallery";
 import { mountAdminNftCollection } from "./adminNftCollection";
 import { mountMainnetRelease } from "../mainnetRelease";
+import { mountMainnetCommerceRelease } from "../mainnetCommerce";
+import { mountMainnetCommerceAcceptance } from "../mainnetCommerceAcceptance";
 import { mountNftPreparation } from "../nftPreparation";
 import { mountPiIntegrationHealth } from "../piIntegrationHealth";
 import { usageEvidence } from "../usageStats";
@@ -42,6 +44,8 @@ export default function mountAdminEndpoints(router: Router) {
   // Authenticate every admin route independently of the optional gameplay mode.
   router.use(requireOwner);
   mountMainnetRelease(router);
+  mountMainnetCommerceRelease(router);
+  mountMainnetCommerceAcceptance(router);
   mountNftPreparation(router);
   mountPiIntegrationHealth(router);
   mountAdminPlayerEndpoints(router);
