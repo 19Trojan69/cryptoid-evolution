@@ -51,11 +51,11 @@ export default function AdminMainnetRelease() {
 
   return (
     <section className="admin-panel" aria-labelledby="mainnet-release-title">
-      <h2 id="mainnet-release-title">{adminText("Mainnet-Freigabe")}</h2>
+      <h2 id="mainnet-release-title">{adminText("Full ship and NFT release")}</h2>
       <p><strong>{adminText(status ? status.enabled ? "Vollbetrieb freigegeben" : "Vorbereitungsbetrieb" : "Status wird geprüft")}</strong></p>
-      <p>{adminText("Bis zur Vollfreigabe bleiben Grundspiel und Shard-Käufe verfügbar. Neue Pi-Käufe und die Ausgabe von NFTs sind gesperrt.")}</p>
+      <p>{adminText("Additional ships, ship upgrades and NFT issuance use this separate full-release gate.")}</p>
       <p>{adminText("Die Freigabe wird serverseitig geprüft. Der Button wird verfügbar, sobald alle Voraussetzungen erfüllt sind.")}</p>
-      <p>{adminText("Alle Voraussetzungen bleiben gemeinsam verpflichtend.")}</p>
+      <p>{adminText("Full-release prerequisites are checked separately from ordinary purchases.")}</p>
       {status && <ul>{status.checks.map(check => (
         <li key={check.id}>{adminText(readinessLabel(check.id))} · <strong>{adminText(check.ready ? "Bereit" : "Offen")}</strong>
           <p>{adminText(readinessReason(check))}</p>

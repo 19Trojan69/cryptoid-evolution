@@ -73,15 +73,22 @@ export function weaponMenu(props, { ready = true, refreshing = false } = {}) {
   const code = transformSync(source.replace(/^import .*;\r?\n/gm, '')
     .replace('export default function', 'function'), { loader: 'tsx', jsxFactory: 'element', jsxFragment: 'fragment' }).code;
   let hook = 0;
-  const readyIndex = process.env.CRYPTOID_WEAPON_BEFORE === '1' ? 2 : 1;
+  const before = process.env.CRYPTOID_WEAPON_BEFORE === '1';
+  const readyIndex = before ? 2 : 1;
+  const currentProps = { authenticated: true, admin: false, ...props };
+  const catalogIdentity = `testnet:${currentProps.authenticated}:${currentProps.admin}:fixture-auth`;
   const env = {
     useState(initial) {
       const index = hook++;
-      const value = index === readyIndex ? ready : index === readyIndex + (process.env.CRYPTOID_WEAPON_BEFORE === '1' ? 2 : 3) ? refreshing : typeof initial === 'function' ? initial() : initial;
+      const value = index === readyIndex ? ready
+        : !before && index === 2 ? { identity: catalogIdentity, full: false, released: false, ownerTestnet: false }
+        : index === (before ? readyIndex + 2 : 3) ? refreshing : typeof initial === 'function' ? initial() : initial;
       return [value, () => {}];
     },
     useRef: value => ({ current: value }), useCallback: fn => fn, useEffect() {},
     useLocale: () => ({ t: value => value, locale: 'en' }),
+    PI_AUTH_ATTEMPT_KEY: 'fixture-auth-key',
+    sessionStorage: { getItem: key => key === 'fixture-auth-key' ? 'fixture-auth' : null },
     selectedShip: () => ({ skin: { sprite: 0 }, color: { id: 'grey' } }),
     usePayments: () => ({ orderProduct() {}, isLoading: false }),
     element: (type, props, ...children) => ({ type, props: { ...props, children: children.flat(Infinity) } }),

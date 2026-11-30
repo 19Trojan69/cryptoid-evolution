@@ -1,6 +1,7 @@
 import type { AutoReloadPreferences } from './weaponAutoReload';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { axiosClient } from '../lib/axiosClient';
+import { PI_AUTH_ATTEMPT_KEY } from '../config/piOAuth';
 import { usePayments } from '../hooks/usePayments';
 import { useLocale } from '../i18n';
 import type { ShipStage } from './shipEvolution';
@@ -25,9 +26,16 @@ type Props = { reloadLevel?: number; autoReload?: AutoReloadPreferences; onAutoR
 export default function MissionWeaponShop({ reloadLevel, autoReload = {}, onAutoReload, authenticated, admin, timers, refreshInventory, onClose, stock, activeLevel = 1, source = 'standard', pickupLevel = 1, pickupMs = 0, stage = 1, selectionBusy = false, pendingLevel, selectionError, onSelect, onPickup, powerInventory, refreshPowers, onPaymentBusy }: Props) {
   const { t, locale } = useLocale();
   const [offers, setOffers] = useState<Offer[]>(() => hangarCatalog.filter(offer => offer.kind === 'weapon'));
-  const [ready, setReady] = useState(false);
-  const [ownerTestnet, setOwnerTestnet] = useState(false);
-  const [mainnetReleased, setMainnetReleased] = useState(false);
+  const [catalogLoaded, setReady] = useState(false);
+  const authEpoch = sessionStorage.getItem(PI_AUTH_ATTEMPT_KEY);
+  const catalogIdentity = `${shipSaveNetwork}:${authenticated}:${admin}:${authEpoch ?? ""}`;
+  const catalogIdentityRef = useRef(catalogIdentity);
+  catalogIdentityRef.current = catalogIdentity;
+  const [commerceRelease, setCommerceRelease] = useState<{ identity: string; released: boolean; full: boolean; ownerTestnet: boolean } | null>(null);
+  const ready = catalogLoaded && commerceRelease?.identity === catalogIdentity;
+  const ownerTestnet = ready && commerceRelease.ownerTestnet;
+  const mainnetReleased = ready && commerceRelease.full;
+  const mainnetCommerceReleased = ready && commerceRelease.released;
   const [refreshing, setRefreshing] = useState(false);
   const [notice, setNotice] = useState('');
   const [tab, setTab] = useState<'weapons' | 'powers'>('weapons');
@@ -65,22 +73,23 @@ export default function MissionWeaponShop({ reloadLevel, autoReload = {}, onAuto
     const version = ++refreshVersion.current;
     setRefreshing(true);
     setReady(false);
+    setCommerceRelease(null);
+    const identity = catalogIdentity;
     try {
       const [{ data: catalog }, ownerAccess] = await Promise.all([
-        axiosClient.get<{ offers: Offer[]; mainnetReleased?: boolean }>('/hangar/catalog'),
+        axiosClient.get<{ offers: Offer[]; mainnetReleased?: boolean; mainnetCommerceReleased?: boolean }>('/hangar/catalog'),
         authenticated ? refreshInventory(force) : Promise.resolve(false),
       ]);
       if (!Array.isArray(catalog.offers)) throw new Error('Invalid catalog');
-      if (!mounted.current || version !== refreshVersion.current) return;
+      if (!mounted.current || version !== refreshVersion.current || catalogIdentityRef.current !== identity) return;
       setOffers(catalog.offers.filter(offer => offer.kind === 'weapon'));
-      setOwnerTestnet(shipSaveNetwork === 'testnet' && !admin && ownerAccess);
-      setMainnetReleased(shipSaveNetwork === 'mainnet' && catalog.mainnetReleased === true);
+      setCommerceRelease({ identity, released: shipSaveNetwork === 'mainnet' && catalog.mainnetCommerceReleased === true, full: shipSaveNetwork === 'mainnet' && catalog.mainnetReleased === true, ownerTestnet: shipSaveNetwork === 'testnet' && !admin && ownerAccess });
       setReady(true);
       setNotice(authenticated ? '' : 'Connect your Pi account to see your saved loadout.');
     } catch {
-      if (mounted.current && version === refreshVersion.current) { setMainnetReleased(false); setNotice('Not confirmed. Refresh inventory. Confirmed purchases will not be repeated.'); }
-    } finally { if (mounted.current && version === refreshVersion.current) setRefreshing(false); }
-  }, [authenticated, admin, refreshInventory]);
+      if (mounted.current && version === refreshVersion.current && catalogIdentityRef.current === identity) { setCommerceRelease(null); setNotice('Not confirmed. Refresh inventory. Confirmed purchases will not be repeated.'); }
+    } finally { if (mounted.current && version === refreshVersion.current && catalogIdentityRef.current === identity) setRefreshing(false); }
+  }, [authenticated, admin, refreshInventory, catalogIdentity]);
   useEffect(() => {
     mounted.current = true;
     const modal = titleRef.current?.closest('.pause-settings-modal');
@@ -114,11 +123,11 @@ export default function MissionWeaponShop({ reloadLevel, autoReload = {}, onAuto
     </header>
     <div ref={scrollRef} className="mission-shop-scroll" data-game-scroll>
     {tab === 'weapons' ? <>
-    <p className="testnet-shop-notice">{ownerTestnet ? t('Admin Testnet: earn Shards for all 20 ships. Paid items use Test-Pi only.') : shipSaveNetwork === 'testnet' ? t('Testnet: Twin Laser and Rapid Twin can be bought with Test-Pi. Triple Laser and Plasma purchases are locked.') : mainnetReleased ? t('45 seconds per charge') : t('Pi purchases are currently locked. Collect weapon upgrades in game.')}</p>
+    <p className="testnet-shop-notice">{ownerTestnet ? t('Admin Testnet: earn Shards for all 20 ships. Paid items use Test-Pi only.') : shipSaveNetwork === 'testnet' ? t('Testnet: Twin Laser and Rapid Twin can be bought with Test-Pi. Triple Laser and Plasma purchases are locked.') : mainnetReleased || mainnetCommerceReleased ? t('45 seconds per charge') : t('Pi purchases are currently locked. Collect weapon upgrades in game.')}</p>
     {admin && <p>{t('Admin test mode: purchases and records are not saved.')}</p>}
     <details className="mission-reload-explanation"><summary>{t('Auto-reload')}</summary><p>{t('When a timed weapon expires, the strongest enabled weapon takes over; otherwise the standard laser. Auto-reload uses owned charges without pausing.')}</p></details>
     <div className="mission-weapon-offers">{items.map(({ offer, level, count, timer, pickup, available }) => {
-      const locked = !piPurchaseAllowed(offer, shipSaveNetwork === 'mainnet' ? 'Pi Network' : 'Pi Testnet', { ownerTestnet, mainnetReleased });
+      const locked = !piPurchaseAllowed(offer, shipSaveNetwork === 'mainnet' ? 'Pi Network' : 'Pi Testnet', { ownerTestnet, mainnetReleased, mainnetCommerceReleased });
       const selected = activeLevel === level && (source !== 'pickup' || pickup);
       const usablePaid = pendingLevel === level || level === 1 || admin || timer !== 0 || count > 0;
       const blocked = busy || (!!pendingLevel && pendingLevel !== level);

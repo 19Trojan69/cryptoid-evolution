@@ -300,6 +300,9 @@ export const start = async (listen = true): Promise<void> => {
     await app.locals.usageCollection.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
     await app.locals.usageCollection.createIndex({ network: 1, hour: -1 });
     await app.locals.orderCollection.createIndex({ pi_payment_id: 1 }, { unique: true });
+    await app.locals.orderCollection.createIndex({ mainnet_armor_reservation_key: 1 }, {
+      unique: true, partialFilterExpression: { mainnet_armor_reservation_key: { $type: "string" } },
+    });
     await app.locals.orderCollection.createIndex({ payment_network: 1, created_at: -1 });
     await app.locals.userCollection.createIndex({ bestScore: -1, uid: 1 });
     await app.locals.userCollection.createIndex({ "bestScoreV2.testnet": -1, uid: 1 });

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
+import { playerSkins, standardHullAvailable } from './shipFleet.ts';
 
 // Execute the actual Shop callbacks/effect with isolated transport and React
 // dependency scheduling. No browser save, Pi session or account is modified.
@@ -41,7 +42,7 @@ function harness() {
     setNewCards() { throw Error('No card grants belong to this isolated inventory read'); },
     requireAuth() { throw Error('Already signed in'); },
     piPurchaseAllowed: () => true, orderProduct: (...args) => callbacks.push(args.at(-1)),
-    shipSaveNetwork: 'mainnet', ownerTestnet: false, catalogReady: true, mainnetReleased: true, isLoading: false,
+    shipSaveNetwork: 'mainnet', ownerTestnet: false, catalogReady: true, mainnetReleased: true, mainnetCommerceReleased: false, isLoading: false,
   };
   let dependencies, cleanup;
   const render = (uid, adminMode = false) => {
@@ -240,4 +241,44 @@ test('current owner and guest retain manual card continuation and presentation r
     assert.equal(second.cards[0].key, 'nova-wing-2');
     assert.deepEqual(h.state.remembered, [{ uid: owner, key: 'nova-wing-1' }, { uid: owner, key: 'nova-wing-2' }]);
   }
+});
+
+
+const catalogEffect = nodes.find(node => ts.isCallExpression(node) && node.expression.getText(parsed) === 'useEffect'
+  && node.arguments[0]?.getText(parsed).includes('"/hangar/catalog"'));
+assert.ok(catalogEffect, 'Actual public catalog effect exists');
+function catalogHost() {
+  const state = { release: null, offers: null }, requests = [], identityRef = { current: '' };
+  let cleanup;
+  return { state, requests, render(identity) {
+    identityRef.current = identity; cleanup?.();
+    const env = {
+      catalogIdentity: identity, catalogIdentityRef: identityRef, catalogAttempt: 0, shipSaveNetwork: 'mainnet', AbortController,
+      setCatalogFailed() {}, setCatalogRelease(value) { state.release = value; }, setOffers(value) { state.offers = value; },
+      axiosClient: { get() { const request = deferred(); requests.push(request); return request.promise; } },
+      useEffect(fn) { cleanup = fn(); },
+    };
+    new Function('env', `with(env) { ${compile(catalogEffect.getText(parsed))} }`)(env);
+  } };
+}
+
+test('ordinary commerce catalog flag cannot unlock Standard hulls and missing flags remain closed', async () => {
+  const h = catalogHost(); h.render('pilot-a');
+  h.requests[0].resolve({ data: { offers: [], mainnetReleased: false, mainnetCommerceReleased: true } }); await flush();
+  const env = { catalogReady: true, catalogRelease: h.state.release };
+  const mainnetReleased = evaluate(initializer('mainnetReleased'), env);
+  const mainnetCommerceReleased = evaluate(initializer('mainnetCommerceReleased'), env);
+  assert.equal(mainnetReleased, false); assert.equal(mainnetCommerceReleased, true);
+  assert.equal(evaluate(initializer('standardModelsAvailable'), { playerSkins, standardHullAvailable, mainnetReleased, ownerTestnet: false, adminMode: false }),3);
+  h.render('pilot-a'); h.requests[1].resolve({ data: { offers: [] } }); await flush();
+  assert.equal(evaluate(initializer('mainnetReleased'), { catalogReady: true, catalogRelease: h.state.release }),false);
+  assert.equal(evaluate(initializer('mainnetCommerceReleased'), { catalogReady: true, catalogRelease: h.state.release }),false);
+});
+
+test('late catalog release responses cannot cross an account or Admin-mode change', async () => {
+  const h = catalogHost();h.render('pilot-a:normal');h.render('pilot-b:normal');
+  h.requests[0].resolve({data:{offers:[],mainnetReleased:true,mainnetCommerceReleased:true}});await flush();assert.equal(h.state.release,null);
+  h.requests[1].resolve({data:{offers:[],mainnetCommerceReleased:true}});await flush();assert.equal(h.state.release.commerce,true);
+  h.render('pilot-b:admin');assert.equal(h.state.release,null);
+  h.requests[2].resolve({data:{offers:[],mainnetCommerceReleased:false}});await flush();assert.equal(h.state.release.commerce,false);
 });

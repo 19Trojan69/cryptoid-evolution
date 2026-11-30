@@ -3,7 +3,7 @@ import { platformAPIClientForRequest } from "../services/platformAPIClient";
 import { findOffer, purchasePrerequisite } from "../hangarCatalog";
 import "../types/session";
 import { canUseOwnerTestnetCatalog, isAdminMode, ownerTestnetOrderScope } from "../adminAccess";
-import { testPiPurchaseAllowed } from "../paymentPolicy";
+import { isNonNftMainnetOffer, testPiPurchaseAllowed } from "../paymentPolicy";
 import { paymentSnapshot } from "../paymentRecords";
 import { readPaymentReceipt } from "../paymentReceipt";
 import { capturePurchaseQuote } from "../purchaseQuote";
@@ -11,6 +11,9 @@ import { chargePayment } from "../chargePurchase";
 import { loadPlayerSave } from "./progress";
 import { shipForSprite } from "../playerSave";
 import { mainnetPurchasesReleased } from "../mainnetRelease";
+import { mainnetCommercePurchasesReleased } from "../mainnetCommerce";
+import { claimMainnetCommerceAcceptance } from "../mainnetCommerceAcceptance";
+import { permanentArmorReservationKey, reserveMainnetArmorOrder } from "../mainnetArmorReservation";
 
 // A Pi-confirmed network must match the app inventory selected for this request.
 // A browser network hint is never proof of the network of a payment.
@@ -31,6 +34,20 @@ const ownsStandardHull = async (req: any, offer: ReturnType<typeof findOffer>, n
   return Object.values(save.fleet[shipForSprite(offer.shipIndex)] || {}).some(count => count > 0);
 };
 
+
+// A genuinely approved acceptance payment keeps its exact original quote/plan
+// during expiry, Hold and deployment changes. Client hints cannot invent that
+// receipt provenance, and completion can never switch its variant or plan.
+const acceptanceOrderMatches = (order: any, payment: any) => {
+  const stored = order?.mainnet_acceptance_plan_id;
+  const supplied = payment?.metadata?.mainnetAcceptancePlanId;
+  if (stored === undefined && supplied === undefined) return true;
+  return typeof stored === "string" && stored === supplied && payment.network === "Pi Network"
+    && order.product_id === "weapon_twin" && payment.metadata?.productId === "weapon_twin"
+    && order.quantity === 1 && order.weapon_model === 2 && order.power_model === undefined
+    && payment.metadata?.quantity === 1 && payment.metadata?.weaponModel === 2 && payment.metadata?.powerModel === undefined
+    && payment.amount === 0.15;
+};
 
 const paymentFailureDiagnostic = (error: any) => {
   if (error instanceof Error && error.message === "PI_TESTNET_API_KEY is not configured") {
@@ -65,16 +82,25 @@ export default function mountPaymentsEndpoints(router: Router) {
       const existing = await orders.findOne({ pi_payment_id: id });
       if (existing && (existing.user !== uid || existing.product_id !== offer.id || existing.cancelled || !networkMatches(req, payment, existing))) return res.status(409).json({ error: "payment_conflict", stage: "approval", message: "Payment is already assigned or cancelled" });
       const mainnet = payment.network === "Pi Network";
-      if (mainnet) {
-        const approvedRetry = Boolean(existing && payment.status?.developer_approved);
-        if (!approvedRetry && !await mainnetPurchasesReleased(req)) {
-          return res.status(403).json({ error: "mainnet_release_pending", stage: "approval", network: payment.network, message: "Mainnet purchases await the owner's release" });
-        }
-        if (!approvedRetry && (!process.env.PI_MAINNET_WALLET_ADDRESS || payment.to_address !== process.env.PI_MAINNET_WALLET_ADDRESS.trim())) {
-          return res.status(403).json({ error: "mainnet_wallet_unverified", stage: "approval" });
-        }
-      } else if (!testPiPurchaseAllowed(offer, payment.network, ownerTestnet)) {
+      if (!mainnet && !testPiPurchaseAllowed(offer, payment.network, ownerTestnet)) {
         return res.status(403).json({ error: "testnet_policy_rejected", stage: "approval", network: payment.network, message: "This Test-Pi purchase is not enabled for this account" });
+      }
+      let acceptancePlanId: string | null = null;
+      let mainnetApprovedRetry = false, requiresAcceptance = false;
+      if (mainnet) {
+        if (existing && !acceptanceOrderMatches(existing, payment)) return res.status(409).json({ error: "payment_conflict", stage: "approval" });
+        const approvedRetry = Boolean(existing && payment.status?.developer_approved);
+        mainnetApprovedRetry = approvedRetry;
+        if (!approvedRetry) {
+          if (payment.metadata?.mainnetAcceptancePlanId !== undefined) requiresAcceptance = true;
+          else if (!(isNonNftMainnetOffer(offer) && await mainnetCommercePurchasesReleased(req))
+            && !await mainnetPurchasesReleased(req)) {
+            return res.status(403).json({ error: "mainnet_release_pending", stage: "approval", network: payment.network, message: "Mainnet purchases await the owner's release" });
+          }
+          if (!process.env.PI_MAINNET_WALLET_ADDRESS || payment.to_address !== process.env.PI_MAINNET_WALLET_ADDRESS.trim()) {
+            return res.status(403).json({ error: "mainnet_wallet_unverified", stage: "approval" });
+          }
+        }
       }
       const terms = {
         quantity: purchase.quantity,
@@ -88,11 +114,31 @@ export default function mountPaymentsEndpoints(router: Router) {
       const prerequisite = purchasePrerequisite(offer);
       if (prerequisite && !await orders.findOne({ user: uid, product_id: prerequisite, paid: true, cancelled: { $ne: true }, ...ownerTestnetOrderScope(req) })) return res.status(403).json({ error: "prerequisite_missing", stage: "approval", prerequisite, message: prerequisiteMessage(prerequisite) });
       if ((ownerTestnet || mainnet) && !await ownsStandardHull(req, offer, mainnet ? "mainnet" : "testnet")) return res.status(403).json({ error: "standard_ship_required", stage: "approval" });
-       if (!existing) {
-        const purchaseQuote = await capturePurchaseQuote(payment);
-        await orders.updateOne({ pi_payment_id: id }, { $setOnInsert: { pi_payment_id: id, product_id: offer.id, user: uid, username: req.session.currentUser?.username || null, paid: false, ...terms, ...(ownerTestnet ? { owner_testnet_catalog: true } : {}), created_at: new Date(), purchaseQuote } }, { upsert: true });
+      // Complete quote I/O before admitting the short-lived acceptance plan.
+      const purchaseQuote = !existing ? await capturePurchaseQuote(payment) : undefined;
+      if (requiresAcceptance) {
+        acceptancePlanId = await claimMainnetCommerceAcceptance(req, payment);
+        if (!acceptancePlanId) return res.status(403).json({ error: "mainnet_acceptance_not_authorized", stage: "approval" });
       }
-      if (!payment.status?.developer_approved) await platformAPIClientForRequest(req).post(`/v2/payments/${id}/approve`);
+      const baseOrder = { pi_payment_id: id, product_id: offer.id, user: uid, username: req.session.currentUser?.username || null,
+        paid: false, ...terms, ...(ownerTestnet ? { owner_testnet_catalog: true } : {}), created_at: new Date(),
+        ...(mainnet ? { payment_network: payment.network, to_address: payment.to_address, payment_amount_pi: payment.amount } : {}),
+        ...(acceptancePlanId ? { mainnet_acceptance_plan_id: acceptancePlanId, mainnet_acceptance_code_revision: process.env.VERCEL_GIT_COMMIT_SHA || process.env.CRYPTOID_CODE_REVISION } : {}) };
+      if (mainnet && offer.kind === "armor" && !existing?.paid && !mainnetApprovedRetry) {
+        const reservation = await reserveMainnetArmorOrder(req, payment, offer, { ...baseOrder, purchaseQuote });
+        if (!reservation.reserved) return res.status(409).json({ error: reservation.error, stage: "approval" });
+      } else if (!existing) {
+        await orders.updateOne({ pi_payment_id: id }, { $setOnInsert: { ...baseOrder, purchaseQuote } }, { upsert: true });
+      }
+      if (!payment.status?.developer_approved) {
+        // The last admission rechecks real prerequisites, exact bindings, expiry
+        // and the atomic Hold epoch after all quote/order I/O. A dispatched Pi
+        // request may finish after Hold; a later unapproved retry must re-enter.
+        if (requiresAcceptance && await claimMainnetCommerceAcceptance(req, payment) !== acceptancePlanId) {
+          return res.status(403).json({ error: "mainnet_acceptance_not_authorized", stage: "approval" });
+        }
+        await platformAPIClientForRequest(req).post(`/v2/payments/${id}/approve`);
+      }
       await orders.updateOne({ pi_payment_id: id, user: uid, paid: false }, { $set: { ...paymentSnapshot(payment, offer.name), ...terms, approved_at: new Date() } });
       return res.json({ approved: true });
     } catch (error) {
@@ -118,7 +164,7 @@ export default function mountPaymentsEndpoints(router: Router) {
       const ownerTestnet = await canUseOwnerTestnetCatalog(req);
       const mainnet = payment.network === "Pi Network";
       if (!mainnet && !testPiPurchaseAllowed(offer, payment.network, ownerTestnet)) return res.status(403).json({ error: "This Test-Pi purchase is not enabled for this account" });
-      if (!offer || !purchase || !networkMatches(req, payment, order) || purchase.quantity !== (order.quantity ?? 1) || (payment.metadata?.weaponModel === 2 ? 2 : 1) !== (order.weapon_model ?? 1) || payment.metadata?.powerModel !== order.power_model || payment.identifier !== id || payment.user_uid !== uid || payment.metadata?.productId !== offer.id || payment.direction !== "user_to_app" || payment.amount !== purchase.amount || !payment.status?.developer_approved || payment.status?.cancelled || payment.status?.user_cancelled || !payment.status?.transaction_verified || !txid || (suppliedTxid && suppliedTxid !== txid)) {
+      if (!offer || !purchase || !networkMatches(req, payment, order) || !acceptanceOrderMatches(order, payment) || purchase.quantity !== (order.quantity ?? 1) || (payment.metadata?.weaponModel === 2 ? 2 : 1) !== (order.weapon_model ?? 1) || payment.metadata?.powerModel !== order.power_model || payment.identifier !== id || payment.user_uid !== uid || payment.metadata?.productId !== offer.id || payment.direction !== "user_to_app" || payment.amount !== purchase.amount || !payment.status?.developer_approved || payment.status?.cancelled || payment.status?.user_cancelled || !payment.status?.transaction_verified || !txid || (suppliedTxid && suppliedTxid !== txid)) {
         return res.status(400).json({ error: "Payment not verified" });
       }
       const prerequisite = purchasePrerequisite(offer);
@@ -134,7 +180,7 @@ export default function mountPaymentsEndpoints(router: Router) {
             confirmed.status?.cancelled || confirmed.status?.user_cancelled || confirmed.transaction?.txid !== txid ||
             confirmed.metadata?.quantity !== payment.metadata?.quantity ||
             confirmed.metadata?.weaponModel !== payment.metadata?.weaponModel ||
-            confirmed.metadata?.powerModel !== payment.metadata?.powerModel) {
+            confirmed.metadata?.powerModel !== payment.metadata?.powerModel || !acceptanceOrderMatches(order, confirmed)) {
           return res.status(409).json({ error: "payment_completion_not_confirmed" });
         }
       }
@@ -169,7 +215,19 @@ export default function mountPaymentsEndpoints(router: Router) {
     try {
       const payment = await fetchPayment(req, id);
       if (!networkMatches(req, payment) || payment.identifier !== id || payment.user_uid !== uid || !payment.status?.user_cancelled && !payment.status?.cancelled) return res.status(400).json({ error: "Payment is not cancelled" });
-      await req.app.locals.orderCollection.updateOne({ pi_payment_id: id, user: uid, paid: false }, { $set: { cancelled: true, cancelled_at: new Date() } });
+      const offer = findOffer(payment.metadata?.productId);
+      const reservationKey = offer && permanentArmorReservationKey(uid, offer, payment.network);
+      const orders = req.app.locals.orderCollection;
+      // Only Pi-authoritative cancellation retires an unpaid armor reservation.
+      // Keep the immutable acceptance plan even if its payment was cancelled.
+      if (reservationKey && (payment.direction !== "user_to_app" || payment.status?.developer_completed || payment.status?.transaction_verified)) {
+        return res.status(409).json({ error: "armor_cancellation_not_final" });
+      }
+      if (reservationKey) await orders.updateOne({ pi_payment_id: id, user: uid, product_id: offer!.id, payment_network: "Pi Network",
+        paid: false, mainnet_armor_reservation_key: reservationKey }, {
+        $set: { cancelled: true, cancelled_at: new Date() }, $unset: { mainnet_armor_reservation_key: "" },
+      });
+      await orders.updateOne({ pi_payment_id: id, user: uid, paid: false }, { $set: { cancelled: true, cancelled_at: new Date() } });
       return res.json({ cancelled: true });
     } catch (error) { return res.status(502).json({ error: "Could not verify cancellation" }); }
   });

@@ -216,3 +216,36 @@ test('a verified mission SDK session retains its account binding across cached c
   assert.equal(f.payments.length, 2);
   assert.match(f.diagnostic, /payment_account_mismatch/);
 });
+
+
+test('controlled checkout validates again after SDK authentication and before opening a payment', async () => {
+  const f = paymentHost(); const phases = [];
+  f.env.window.Pi.authenticate = async () => { phases.push('authenticate'); return { accessToken: 'isolated-token', user: { uid: 'isolated-user' } }; };
+  const create = f.env.window.Pi.createPayment;
+  f.env.window.Pi.createPayment = async (...args) => { phases.push('create'); return create(...args); };
+  const metadata = { productId: 'weapon_twin', quantity: 1, weaponModel: 2, mainnetAcceptancePlanId: 'a'.repeat(32) };
+  await f.api.orderProduct('Controlled check', .15, metadata, undefined, async () => { phases.push('preflight'); return true; });
+  assert.deepEqual(phases, ['authenticate', 'preflight', 'create']);
+  assert.deepEqual(f.payments[0].order.metadata, metadata);
+});
+
+test('expired or held controlled preflight cannot create a new Pi payment', async () => {
+  for (const outcome of [false, 'retired']) {
+    const f = paymentHost(); let checked = 0;
+    await f.api.orderProduct('Controlled check', .15, { productId: 'weapon_twin', quantity: 1, weaponModel: 2, mainnetAcceptancePlanId: 'a'.repeat(32) }, undefined, async () => {
+      checked++; if (outcome === 'retired') f.values.set('cryptoid_pi_auth_attempt_v1','retired'); return outcome !== false;
+    });
+    assert.equal(checked, 1); assert.equal(f.payments.length, 0);
+  }
+});
+
+test('incomplete controlled payment recovery never runs a fresh preflight or creates a new charge', async () => {
+  const f = paymentHost(); let preflights = 0;
+  f.env.window.Pi.authenticate = async (_scopes, receive) => {
+    receive({ identifier: 'existing-check', user_uid: 'isolated-user' });
+    return { accessToken: 'isolated-token', user: { uid: 'isolated-user' } };
+  };
+  await f.api.orderProduct('Controlled check', .15, { productId: 'weapon_twin', quantity: 1, weaponModel: 2 }, undefined, async () => { preflights++; return true; });
+  assert.equal(preflights, 0); assert.equal(f.payments.length, 0);
+  assert.deepEqual(f.requests.map(request => request.path), ['/payments/incomplete']);
+});
