@@ -68,7 +68,7 @@ test('Mainnet preview locks all later hulls even with enough Shards and preserve
    assert.equal(Boolean(button.props.disabled), !allowed, skin.id);
    const html = renderToStaticMarkup(jsx.jsx(Panel, props));
    assert.ok(html.includes(skin.name));
-   assert.equal(html.includes('MAINNET READY'), !allowed, skin.id);
+   assert.equal(html.includes('PLANNED FOR MAINNET'), !allowed, skin.id);
  }
  const owned = Panel({...defaults(),skin:fleet.playerSkins[19],fleet:{'core-carrier':{grey:1}}});
  assert.ok(nodes(owned).some(node => node.props.className?.includes('ship-equip-button') && !node.props.disabled));
