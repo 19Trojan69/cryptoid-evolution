@@ -120,7 +120,7 @@ export default function ShipSelectionPanel({
           </div>
         </div>}
         {showPurchase && <div className="ship-inline-purchase">
-          {locked && <p className="ship-lock-notice"><strong>{t("Purchases locked")}</strong> · <span className="mainnet-ready-badge">{t("MAINNET READY")}</span></p>}
+          {locked && <p className="ship-lock-notice"><strong>{t("Purchases locked")}</strong> · <span className="mainnet-ready-badge">{t("PLANNED FOR MAINNET")}</span></p>}
           {(stage > 1 || !hullCount) && <span className="ship-purchase-price">{stage === 1
             ? `◆ ${shardPrice} ${t("Shards")}`
             : focusedOffer ? <>{!upgradeAvailable && <>{t("Planned price")} · </>}{piPrice(focusedOffer.pricePi)}</> : t("Price unavailable")}</span>}
