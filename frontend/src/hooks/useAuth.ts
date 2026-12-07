@@ -151,6 +151,10 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
       }
       const returnTo = safePiReturnPath(window.location.pathname);
       storePiOAuthTransaction(sessionStorage, configuration, attempt, returnTo);
+      if (configuration.network === "mainnet") {
+        window.location.assign("/signin");
+        return;
+      }
       window.Pi.signIn({
         clientId: configuration.clientId,
         redirectUri: configuration.redirectUri,

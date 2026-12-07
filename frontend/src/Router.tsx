@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import { createBrowserRouter, redirect } from "react-router-dom";
 import PiSignInCallback from "./pages/PiSignInCallback.tsx";
+import PiBrowserSignIn from "./pages/PiBrowserSignIn.tsx";
 import LegalPage from "./pages/LegalPage.tsx";
 import RouteRecovery, { AdminRouteRecovery } from "./RouteRecovery";
 
@@ -58,6 +59,10 @@ export const router = createBrowserRouter([
     path: "/game",
     lazy: async () => ({ Component: (await import("./pages/GamePage")).default }),
     errorElement: <RouteRecovery />,
+  },
+  {
+    path: "/signin",
+    element: <PiBrowserSignIn />,
   },
   {
     path: "/signin/callback",

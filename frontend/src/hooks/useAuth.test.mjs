@@ -42,7 +42,7 @@ function harness(authenticate, restore, options = {}) {
   const globals = {
     setTimeout, clearTimeout, localStorage, sessionStorage, crypto: webcrypto, URL,
     navigator: { userAgent: options.userAgent ?? 'Mozilla PiBrowser Android Tablet' },
-    window: { Pi: { authenticate, ...options.sdk }, setTimeout, clearTimeout, location: { pathname: '/', origin: 'https://cryptoid-evolution.vercel.app', hostname: 'cryptoid-evolution.vercel.app', assign: url => navigations.push(url) } },
+    window: { Pi: { authenticate, ...options.sdk }, setTimeout, clearTimeout, location: { pathname: '/', origin: options.origin ?? 'https://cryptoid-evolution.vercel.app', hostname: new URL(options.origin ?? 'https://cryptoid-evolution.vercel.app').hostname, assign: url => navigations.push(url) } },
     console: { error() {} },
   };
   function module(file, imports) {
@@ -263,17 +263,30 @@ test('ordinary production browser login stays on its origin and explains missing
   assert.equal(h.render().authError, 'Browser sign-in is not configured for this environment. Open this page in Pi Browser to sign in.');
 });
 
-test('configured OAuth requests use this environment callback and persist a bounded state transaction', async () => {
+test('configured Mainnet OAuth first shows the return-to-browser guide with the original bounded transaction', async () => {
   const attempts = [];
   const h = harness(async () => authResult('unused'), undefined, { userAgent: 'Ordinary browser', authOptions: { autoSignIn: false },
     oauthSettings: { VITE_PI_OAUTH_CLIENT_ID: 'portal-configured-client', VITE_PI_OAUTH_ORIGIN: 'https://cryptoid-evolution.vercel.app', VITE_PI_OAUTH_NETWORK: 'mainnet' },
     sdk: { signIn: options => attempts.push(options) } });
   h.boot(); await flush(); await h.render().signIn();
-  assert.equal(attempts.length, 1); assert.equal(attempts[0].redirectUri, 'https://cryptoid-evolution.vercel.app/signin/callback');
-  assert.equal(attempts[0].clientId, 'portal-configured-client');
+  assert.equal(attempts.length, 0);
   const stored = JSON.parse(h.sessionStorage.getItem('cryptoid_pi_oauth_state_v2'));
-  assert.equal(stored.network, 'mainnet'); assert.equal(stored.state, attempts[0].state); assert.equal(stored.returnTo, '/');
-  assert.deepEqual(h.navigations, []); assert.equal(h.posts.length, 0);
+  assert.equal(stored.network, 'mainnet'); assert.equal(stored.state, h.sessionStorage.getItem('cryptoid_pi_auth_attempt_v1')); assert.equal(stored.returnTo, '/');
+  assert.equal(stored.redirectUri, 'https://cryptoid-evolution.vercel.app/signin/callback');
+  assert.deepEqual(h.navigations, ['/signin']); assert.equal(h.posts.length, 0);
+});
+
+test('configured Testnet OAuth retains its direct SDK path without the Mainnet guide', async () => {
+  const attempts = [];
+  const h = harness(async () => authResult('unused'), undefined, { userAgent: 'Ordinary browser', network: 'testnet', origin: 'https://cryptoid-evolution-testnet.vercel.app', authOptions: { autoSignIn: false },
+    oauthSettings: { VITE_PI_OAUTH_CLIENT_ID: 'testnet-portal-client', VITE_PI_OAUTH_ORIGIN: 'https://cryptoid-evolution-testnet.vercel.app', VITE_PI_OAUTH_NETWORK: 'testnet' },
+    sdk: { signIn: options => attempts.push(options) } });
+  h.boot(); await flush(); await h.render().signIn();
+  assert.equal(attempts.length, 1); assert.deepEqual(h.navigations, []);
+  assert.equal(attempts[0].clientId, 'testnet-portal-client');
+  assert.equal(attempts[0].redirectUri, 'https://cryptoid-evolution-testnet.vercel.app/signin/callback');
+  assert.deepEqual(Array.from(attempts[0].scopes), ['username', 'wallet_address']);
+  assert.equal(attempts[0].state, h.sessionStorage.getItem('cryptoid_pi_auth_attempt_v1'));
 });
 
 test('signout retires a pending native sign-in without touching guest progress or stored purchases', async () => {

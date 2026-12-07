@@ -19,4 +19,28 @@ const translations: Record<string, string> = {
   zh: "此环境尚未配置浏览器登录。请在 Pi Browser 中打开此页面以登录。",
   vi: "Chưa cấu hình đăng nhập bằng trình duyệt cho môi trường này. Hãy mở trang này trong Pi Browser để đăng nhập.",
 };
-export const authEnvironmentTranslations = Object.fromEntries(Object.entries(translations).map(([locale, value]) => [locale, { [source]: value }]));
+const browserReturnSource = "Confirm your sign-in in Pi Browser. Then switch back to Safari or Chrome to continue playing in the same browser tab.";
+const browserReturnTranslations: Record<string, string> = {
+  de: "Bestätige deine Anmeldung im Pi Browser. Wechsle anschließend zurück zu Safari oder Chrome, um im selben Browser-Tab weiterzuspielen.",
+  es: "Confirma tu inicio de sesión en Pi Browser. Después vuelve a Safari o Chrome para seguir jugando en la misma pestaña del navegador.",
+  fr: "Confirmez votre connexion dans Pi Browser. Revenez ensuite à Safari ou Chrome pour continuer à jouer dans le même onglet du navigateur.",
+  pt: "Confirme o início de sessão no Pi Browser. Depois volte ao Safari ou Chrome para continuar a jogar no mesmo separador do navegador.",
+  it: "Conferma l’accesso in Pi Browser. Poi torna a Safari o Chrome per continuare a giocare nella stessa scheda del browser.",
+  pl: "Potwierdź logowanie w Pi Browser. Następnie wróć do Safari lub Chrome, aby kontynuować grę w tej samej karcie przeglądarki.",
+  tr: "Pi Browser’da girişini onayla. Ardından aynı tarayıcı sekmesinde oynamaya devam etmek için Safari veya Chrome’a geri dön.",
+  ru: "Подтвердите вход в Pi Browser. Затем вернитесь в Safari или Chrome, чтобы продолжить игру в той же вкладке браузера.",
+  hr: "Potvrdi prijavu u Pi Browseru. Zatim se vrati u Safari ili Chrome za nastavak igre na istoj kartici preglednika.",
+  cs: "Potvrď přihlášení v Pi Browseru. Poté se vrať do Safari nebo Chromu a pokračuj ve hře na stejné kartě prohlížeče.",
+  sk: "Potvrď prihlásenie v Pi Browseri. Potom sa vráť do Safari alebo Chromu a pokračuj v hre na rovnakej karte prehliadača.",
+  hu: "Erősítsd meg a bejelentkezést a Pi Browserben. Ezután térj vissza a Safariba vagy a Chrome-ba, és folytasd a játékot ugyanazon a böngészőlapon.",
+  ro: "Confirmă autentificarea în Pi Browser. Apoi revino la Safari sau Chrome pentru a continua jocul în aceeași filă a browserului.",
+  sr: "Потврди пријаву у Pi Browser-у. Затим се врати у Safari или Chrome да наставиш игру у истој картици прегледача.",
+  uk: "Підтвердьте вхід у Pi Browser. Потім поверніться до Safari або Chrome, щоб продовжити гру в тій самій вкладці браузера.",
+  th: "ยืนยันการเข้าสู่ระบบใน Pi Browser จากนั้นสลับกลับไปที่ Safari หรือ Chrome เพื่อเล่นต่อในแท็บเบราว์เซอร์เดิม",
+  zh: "在 Pi Browser 中确认登录，然后切换回 Safari 或 Chrome，在原来的浏览器标签页中继续游戏。",
+  vi: "Xác nhận đăng nhập trong Pi Browser. Sau đó chuyển lại Safari hoặc Chrome để tiếp tục chơi trong cùng thẻ trình duyệt.",
+};
+export const authEnvironmentTranslations = Object.fromEntries(Object.entries(translations).map(([locale, value]) => [locale, {
+  [source]: value,
+  [browserReturnSource]: browserReturnTranslations[locale],
+}]));

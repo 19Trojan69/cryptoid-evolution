@@ -117,3 +117,85 @@ test('callback rejects a superseded attempt while mounted and survives StrictMod
   const strict = callbackHost(); const firstCleanup = strict.start(); firstCleanup(); strict.start(); await flush();
   assert.equal(strict.posts.length, 1); assert.deepEqual(strict.navigations, ['/admin']);
 });
+
+function guideHost({ configured = true, network = 'mainnet', seeded = true } = {}) {
+  const sessionStorage = store(), localStorage = store(), states = [], refs = [], calls = [], navigations = [];
+  let stateIndex = 0, refIndex = 0;
+  const state = oauth.beginPiAuthAttempt(sessionStorage);
+  if (seeded) oauth.storePiOAuthTransaction(sessionStorage, oauth.resolvePiOAuthConfiguration(origin, 'mainnet', settings), state, '/admin');
+  sessionStorage.setItem('cryptoid_pi_access_token', 'existing-token');
+  localStorage.setItem('cryptoid_guest_save_mainnet', 'retained-save');
+  const react = {
+    useRef: value => refs[refIndex++] ??= { current: value },
+    useState: initial => {
+      const i = stateIndex++;
+      if (!(i in states)) states[i] = typeof initial === 'function' ? initial() : initial;
+      return [states[i], value => { states[i] = value; }];
+    },
+  };
+  const jsx = (type, props) => ({ type, props });
+  const { default: Component } = load('../pages/PiBrowserSignIn.tsx', {
+    react, 'react/jsx-runtime': { jsx, jsxs: jsx },
+    '../config/piOAuth': load('./piOAuth.ts', {}, {}, configured ? settings : {}),
+    '../i18n': { useLocale: () => ({ t: value => value }) },
+    './shipFleet': { shipSaveNetwork: network },
+  }, { sessionStorage, localStorage, window: { Pi: { signIn: options => calls.push(options) }, location: { origin, replace: path => navigations.push(path) } } });
+  const render = () => { stateIndex = refIndex = 0; return Component(); };
+  const buttons = tree => {
+    if (!tree || typeof tree !== 'object') return [];
+    if (Array.isArray(tree)) return tree.flatMap(buttons);
+    return [...(tree.type === 'button' ? [tree.props] : []), ...buttons(tree.props?.children)];
+  };
+  const controls = () => {
+    const all = buttons(render());
+    return { proceed: all.find(b => b.className.includes('button-primary')), back: all.find(b => b.className === 'text-button') };
+  };
+  return { state, sessionStorage, localStorage, calls, navigations, controls };
+}
+
+test('Mainnet guide waits for explicit continuation and retains the original OAuth state and expiry', () => {
+  const h = guideHost(), { proceed } = h.controls();
+  const original = h.sessionStorage.getItem(oauth.PI_OAUTH_STATE_KEY);
+  assert.equal(h.calls.length, 0, 'showing the guide must not launch OAuth');
+  proceed.onClick(); proceed.onClick();
+  assert.equal(h.calls.length, 1, 'even two immediate clicks launch only one attempt');
+  assert.equal(h.calls[0].clientId, settings.VITE_PI_OAUTH_CLIENT_ID);
+  assert.equal(h.calls[0].redirectUri, `${origin}/signin/callback`);
+  assert.equal(h.calls[0].state, h.state);
+  assert.deepEqual(Array.from(h.calls[0].scopes), ['username', 'wallet_address']);
+  assert.equal(h.sessionStorage.getItem(oauth.PI_OAUTH_STATE_KEY), original);
+  assert.equal(h.sessionStorage.getItem('cryptoid_pi_access_token'), 'existing-token');
+});
+
+test('guide rejects missing, unconfigured, wrong-network, expired and superseded attempts', () => {
+  for (const options of [{ seeded: false }, { configured: false }, { network: 'testnet' }]) {
+    const h = guideHost(options);
+    assert.equal(h.controls().proceed, undefined);
+    assert.equal(h.calls.length, 0);
+  }
+  for (const changed of ['expired', 'superseded']) {
+    const h = guideHost(), { proceed, back } = h.controls();
+    if (changed === 'expired') {
+      const transaction = JSON.parse(h.sessionStorage.getItem(oauth.PI_OAUTH_STATE_KEY));
+      h.sessionStorage.setItem(oauth.PI_OAUTH_STATE_KEY, JSON.stringify({ ...transaction, createdAt: 0 }));
+    } else {
+      const next = oauth.beginPiAuthAttempt(h.sessionStorage);
+      oauth.storePiOAuthTransaction(h.sessionStorage, oauth.resolvePiOAuthConfiguration(origin, 'mainnet', settings), next, '/galaxy');
+    }
+    const newer = h.sessionStorage.getItem(oauth.PI_OAUTH_STATE_KEY);
+    proceed.onClick(); back.onClick();
+    assert.equal(h.calls.length, 0);
+    assert.equal(h.sessionStorage.getItem(oauth.PI_OAUTH_STATE_KEY), newer, 'an old guide cannot remove another or expired attempt');
+    assert.equal(h.sessionStorage.getItem('cryptoid_pi_access_token'), 'existing-token');
+    assert.deepEqual(h.navigations, ['/admin']);
+  }
+});
+
+test('guide cancellation clears only its transaction and returns locally without changing account or progress', () => {
+  const h = guideHost(); h.controls().back.onClick();
+  assert.equal(h.calls.length, 0);
+  assert.equal(h.sessionStorage.getItem(oauth.PI_OAUTH_STATE_KEY), null);
+  assert.equal(h.sessionStorage.getItem('cryptoid_pi_access_token'), 'existing-token');
+  assert.equal(h.localStorage.getItem('cryptoid_guest_save_mainnet'), 'retained-save');
+  assert.deepEqual(h.navigations, ['/admin']);
+});
