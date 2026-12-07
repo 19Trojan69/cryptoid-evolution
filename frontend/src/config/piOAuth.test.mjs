@@ -119,14 +119,16 @@ test('callback rejects a superseded attempt while mounted and survives StrictMod
 });
 
 function guideHost({ configured = true, network = 'mainnet', seeded = true } = {}) {
-  const sessionStorage = store(), localStorage = store(), states = [], refs = [], calls = [], navigations = [];
+  const sessionStorage = store(), localStorage = store(), states = [], refs = [], calls = [], navigations = [], events = new Map();
   let stateIndex = 0, refIndex = 0;
+  let mounted = false;
   const state = oauth.beginPiAuthAttempt(sessionStorage);
   if (seeded) oauth.storePiOAuthTransaction(sessionStorage, oauth.resolvePiOAuthConfiguration(origin, 'mainnet', settings), state, '/admin');
   sessionStorage.setItem('cryptoid_pi_access_token', 'existing-token');
   localStorage.setItem('cryptoid_guest_save_mainnet', 'retained-save');
   const react = {
     useRef: value => refs[refIndex++] ??= { current: value },
+    useEffect: fn => { if (!mounted) fn(); },
     useState: initial => {
       const i = stateIndex++;
       if (!(i in states)) states[i] = typeof initial === 'function' ? initial() : initial;
@@ -139,8 +141,8 @@ function guideHost({ configured = true, network = 'mainnet', seeded = true } = {
     '../config/piOAuth': load('./piOAuth.ts', {}, {}, configured ? settings : {}),
     '../i18n': { useLocale: () => ({ t: value => value }) },
     './shipFleet': { shipSaveNetwork: network },
-  }, { sessionStorage, localStorage, window: { Pi: { signIn: options => calls.push(options) }, location: { origin, replace: path => navigations.push(path) } } });
-  const render = () => { stateIndex = refIndex = 0; return Component(); };
+  }, { sessionStorage, localStorage, window: { Pi: { signIn: options => calls.push(options) }, location: { origin, replace: path => navigations.push(path) }, addEventListener: (name, fn) => events.set(name, fn), removeEventListener: name => events.delete(name) } });
+  const render = () => { stateIndex = refIndex = 0; const tree = Component(); mounted = true; return tree; };
   const buttons = tree => {
     if (!tree || typeof tree !== 'object') return [];
     if (Array.isArray(tree)) return tree.flatMap(buttons);
@@ -150,7 +152,7 @@ function guideHost({ configured = true, network = 'mainnet', seeded = true } = {
     const all = buttons(render());
     return { proceed: all.find(b => b.className.includes('button-primary')), back: all.find(b => b.className === 'text-button') };
   };
-  return { state, sessionStorage, localStorage, calls, navigations, controls };
+  return { state, sessionStorage, localStorage, calls, navigations, controls, restore: () => events.get('pageshow')({ persisted: true }) };
 }
 
 test('Mainnet guide waits for explicit continuation and retains the original OAuth state and expiry', () => {
@@ -198,4 +200,25 @@ test('guide cancellation clears only its transaction and returns locally without
   assert.equal(h.sessionStorage.getItem('cryptoid_pi_access_token'), 'existing-token');
   assert.equal(h.localStorage.getItem('cryptoid_guest_save_mainnet'), 'retained-save');
   assert.deepEqual(h.navigations, ['/admin']);
+});
+
+test('a guide restored by browser Back can retry or cancel without renewing its transaction', () => {
+  for (const action of ['retry', 'cancel']) {
+    const h = guideHost(), original = h.sessionStorage.getItem(oauth.PI_OAUTH_STATE_KEY);
+    h.controls().proceed.onClick();
+    assert.equal(h.controls().proceed.disabled, true);
+    h.restore();
+    const controls = h.controls();
+    assert.equal(controls.proceed.disabled, false);
+    assert.equal(h.sessionStorage.getItem(oauth.PI_OAUTH_STATE_KEY), original);
+    if (action === 'retry') {
+      controls.proceed.onClick();
+      assert.equal(h.calls.length, 2);
+      assert.equal(h.calls[1].state, h.state);
+    } else {
+      controls.back.onClick();
+      assert.equal(h.sessionStorage.getItem(oauth.PI_OAUTH_STATE_KEY), null);
+      assert.deepEqual(h.navigations, ['/admin']);
+    }
+  }
 });

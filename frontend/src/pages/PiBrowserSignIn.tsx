@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getPiOAuthConfiguration, PI_AUTH_ATTEMPT_KEY, PI_OAUTH_STATE_KEY, validatePiOAuthTransaction } from "../config/piOAuth";
 import { useLocale } from "../i18n";
 import { shipSaveNetwork } from "./shipFleet";
@@ -17,6 +17,17 @@ export default function PiBrowserSignIn() {
   const submitted = useRef(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  useEffect(() => {
+    // Safari may restore this page, including its disabled controls, from its
+    // back/forward cache when the player leaves Pi sign-in with Back.
+    const restore = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      submitted.current = false;
+      setSubmitting(false);
+    };
+    window.addEventListener("pageshow", restore);
+    return () => window.removeEventListener("pageshow", restore);
+  }, []);
   const available = Boolean(initial);
   const continueSignIn = () => {
     if (submitted.current) return;
