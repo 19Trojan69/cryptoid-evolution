@@ -64,7 +64,7 @@ export default function PiBrowserSignIn() {
   return <main className="app-shell landing-shell">
     <div className="signin-overlay">
       <section className="signin-modal" aria-labelledby="browser-signin-title" aria-busy={submitting}>
-        <h1 id="browser-signin-title">{t("Sign in with Pi")}</h1>
+        <h2 id="browser-signin-title">{t("Sign in with Pi")}</h2>
         {available && <p>{t("Confirm your sign-in in Pi Browser. Then switch back to Safari or Chrome to continue playing in the same browser tab.")}</p>}
         {(!available || error) && <p role="alert">{t(error || "Sign-in verification failed. Start Pi sign-in again.")}</p>}
         <div className="modal-actions">
