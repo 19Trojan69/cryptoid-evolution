@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "description": "Exact Git blobs extracted from historical commits; no source copied from the current worktree. Public commits replace unavailable local commit IDs only where the recorded full Git tree is identical.",
+  "baselines": {
+    "hull-before-static": {
+      "commit": "a765aab60841b4aa3cdc6a543529a36a91fd250f",
+      "tree": "344722edc99426ef63551d7f04ea7deb6c598819",
+      "files": {
+        "paintedShip.ts": {
+          "path": "frontend/src/pages/paintedShip.ts",
+          "gitBlob": "886735d260679d5156b0f913d6d05a436ab4e9d7",
+          "sha256": "4cc121f84eb2524a65de582a144d8f8609c912bcfc5ed4673c3c4cb72a1ec7be",
+          "bytes": 12802,
+          "fixture": "886735d260679d5156b0f913d6d05a436ab4e9d7.txt"
+        }
+      },
+      "unavailableLocalEquivalent": "ab587934596011a05294ead81490ee510efac8a0"
+    },
+    "gesture-release": {
+      "commit": "25d80d4fea43bd18b9c3ce643a1766cde537114e",
+      "tree": "36c1887d871364b8721c9db8a7c19cd940d67b83",
+      "files": {
+        "audioClockRecovery.ts": {
+          "path": "frontend/src/pages/audioClockRecovery.ts",
+          "gitBlob": "d15358cf5ec771de3c5016bbc46925bc90bb7e44",
+          "sha256": "ea89cb1e7435952358b7663fbdd81a6365a5be53c6d094a1478b59338674de44",
+          "bytes": 4092,
+          "fixture": "d15358cf5ec771de3c5016bbc46925bc90bb7e44.txt"
+        }
+      },
+      "unavailableLocalEquivalent": "1dc329f210346eedfeea0f40ca80b66dc54b7601"
+    },
+    "victory-before": {
+      "commit": "b92ab45bc1e493fb86c36da4f01bd88d15a5f498",
+      "tree": "9f68861ff277ef7a4b92da7392d82611333c6a29",
+      "files": {
+        "GamePage.tsx": {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "gitBlob": "de0a57a6a8ed176fd7bbf67300113f4f00da85d2",
+          "sha256": "5ea450e7a50ef4cf26518e70498638c7af46bc7688ffcc5e7779f41a3289c715",
+          "bytes": 196056,
+          "fixture": "de0a57a6a8ed176fd7bbf67300113f4f00da85d2.txt"
+        }
+      },
+      "unavailableLocalEquivalent": "ac9525d8094bf1ad527d018b2bdc79f28a56c92d"
+    },
+    "victory-release": {
+      "commit": "9b5f07c55a1f440ca925ee49b002bb223241793a",
+      "tree": "d92cd586d6257357de893c2357960e6c2cd116bc",
+      "files": {
+        "GamePage.tsx": {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "gitBlob": "454d5c1505f0204619f371829e5c4cb68051f2df",
+          "sha256": "e137c55a06ea1b901516114a3105022ce2dceb19de1c55e0e0d020ea012d564a",
+          "bytes": 196439,
+          "fixture": "454d5c1505f0204619f371829e5c4cb68051f2df.txt"
+        },
+        "gameAudio.ts": {
+          "path": "frontend/src/pages/gameAudio.ts",
+          "gitBlob": "5d63566407d1c838e5cb49b3831ce18157c2bf17",
+          "sha256": "cdcbe41e1cb2f9597d084d74a2ea6634970bb3f66e8c720612e326c59c7616a4",
+          "bytes": 23975,
+          "fixture": "5d63566407d1c838e5cb49b3831ce18157c2bf17.txt"
+        },
+        "musicPlayback.ts": {
+          "path": "frontend/src/pages/musicPlayback.ts",
+          "gitBlob": "404e697a99590e25bd0ec69bc8a18b52fddffe6e",
+          "sha256": "3266ccd923a7b18c410dd6fb7cfe2fe6d1f3f938960317fb2e343eefb5d79afc",
+          "bytes": 11077,
+          "fixture": "404e697a99590e25bd0ec69bc8a18b52fddffe6e.txt"
+        },
+        "audioClockRecovery.ts": {
+          "path": "frontend/src/pages/audioClockRecovery.ts",
+          "gitBlob": "e95669da14d2dd861ca540af477cd54a8b0d8c7b",
+          "sha256": "86ef09557d59da77b6a8654789850c79e3aeb5ea73cacf0b618938dafe9e2787",
+          "bytes": 5095,
+          "fixture": "e95669da14d2dd861ca540af477cd54a8b0d8c7b.txt"
+        },
+        "cardSound.ts": {
+          "path": "frontend/src/pages/cardSound.ts",
+          "gitBlob": "4e43891ef3e1ba761427fbf49b87de97a8683f70",
+          "sha256": "032d6541fd3802bc237c19a3a3bffa74a3a894dd516deb5d1af9c37b17e9b269",
+          "bytes": 2446,
+          "fixture": "4e43891ef3e1ba761427fbf49b87de97a8683f70.txt"
+        },
+        "bossReward.ts": {
+          "path": "frontend/src/pages/bossReward.ts",
+          "gitBlob": "a889b4a849987c55ff3cff723e7caef3864091d7",
+          "sha256": "5b0f91842d2224bb5c141a451c678f9f0cbad91ddf8f77463f843aacd5fd01e6",
+          "bytes": 811,
+          "fixture": "a889b4a849987c55ff3cff723e7caef3864091d7.txt"
+        }
+      },
+      "unavailableLocalEquivalent": "759b63e853023a1c9bf44e91c69d6872cef9b029"
+    },
+    "graph-fix": {
+      "commit": "a765aab60841b4aa3cdc6a543529a36a91fd250f",
+      "tree": "344722edc99426ef63551d7f04ea7deb6c598819",
+      "files": {
+        "GamePage.tsx": {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "gitBlob": "454d5c1505f0204619f371829e5c4cb68051f2df",
+          "sha256": "e137c55a06ea1b901516114a3105022ce2dceb19de1c55e0e0d020ea012d564a",
+          "bytes": 196439,
+          "fixture": "454d5c1505f0204619f371829e5c4cb68051f2df.txt"
+        },
+        "audioClockRecovery.ts": {
+          "path": "frontend/src/pages/audioClockRecovery.ts",
+          "gitBlob": "e95669da14d2dd861ca540af477cd54a8b0d8c7b",
+          "sha256": "86ef09557d59da77b6a8654789850c79e3aeb5ea73cacf0b618938dafe9e2787",
+          "bytes": 5095,
+          "fixture": "e95669da14d2dd861ca540af477cd54a8b0d8c7b.txt"
+        },
+        "cardSound.ts": {
+          "path": "frontend/src/pages/cardSound.ts",
+          "gitBlob": "4e43891ef3e1ba761427fbf49b87de97a8683f70",
+          "sha256": "032d6541fd3802bc237c19a3a3bffa74a3a894dd516deb5d1af9c37b17e9b269",
+          "bytes": 2446,
+          "fixture": "4e43891ef3e1ba761427fbf49b87de97a8683f70.txt"
+        },
+        "bossReward.ts": {
+          "path": "frontend/src/pages/bossReward.ts",
+          "gitBlob": "a889b4a849987c55ff3cff723e7caef3864091d7",
+          "sha256": "5b0f91842d2224bb5c141a451c678f9f0cbad91ddf8f77463f843aacd5fd01e6",
+          "bytes": 811,
+          "fixture": "a889b4a849987c55ff3cff723e7caef3864091d7.txt"
+        }
+      },
+      "unavailableLocalEquivalent": "ab587934596011a05294ead81490ee510efac8a0"
+    },
+    "published-december": {
+      "commit": "ed587ca9e2722b29e0a3dd857363499b3fd078be",
+      "tree": "4c5c3ef806cb90f148d161758b040976bef4fe73",
+      "files": {
+        "GamePage.tsx": {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "gitBlob": "6c88faef93be60a4e3926c31c3121ac90b96ec6d",
+          "sha256": "9dee6faf140c20a5386981910422afb189366e7a06ec23c959873c4ae2908462",
+          "bytes": 226901,
+          "fixture": "6c88faef93be60a4e3926c31c3121ac90b96ec6d.txt"
+        },
+        "audioClockRecovery.ts": {
+          "path": "frontend/src/pages/audioClockRecovery.ts",
+          "gitBlob": "7a6d530558715447a40414e77876086ba2c7f524",
+          "sha256": "f17073d4f11e1d842b36f664a329cdbbe4e9173f71f6545a451c85421d716f18",
+          "bytes": 5248,
+          "fixture": "7a6d530558715447a40414e77876086ba2c7f524.txt"
+        },
+        "cardSound.ts": {
+          "path": "frontend/src/pages/cardSound.ts",
+          "gitBlob": "4e43891ef3e1ba761427fbf49b87de97a8683f70",
+          "sha256": "032d6541fd3802bc237c19a3a3bffa74a3a894dd516deb5d1af9c37b17e9b269",
+          "bytes": 2446,
+          "fixture": "4e43891ef3e1ba761427fbf49b87de97a8683f70.txt"
+        },
+        "bossReward.ts": {
+          "path": "frontend/src/pages/bossReward.ts",
+          "gitBlob": "a889b4a849987c55ff3cff723e7caef3864091d7",
+          "sha256": "5b0f91842d2224bb5c141a451c678f9f0cbad91ddf8f77463f843aacd5fd01e6",
+          "bytes": 811,
+          "fixture": "a889b4a849987c55ff3cff723e7caef3864091d7.txt"
+        }
+      },
+      "identicalTestnetCommit": "cf6d644238d63ac3928d843165538bc13a0d67d0"
+    },
+    "initial-effects": {
+      "files": {
+        "source": {
+          "gitBlob": "9087ef938b7b1520357c11eaa34320c33c2eaef4",
+          "sha256": "6a9f20e7c15e91e6379b28883094f0aa4886b3d2e3e05fa436211cea4ccf5a8d",
+          "bytes": 21480,
+          "fixture": "9087ef938b7b1520357c11eaa34320c33c2eaef4.txt"
+        }
+      }
+    },
+    "preceding-clock": {
+      "files": {
+        "source": {
+          "gitBlob": "adb330660a6dbee5fd5e08d06ed65ebfcf976923",
+          "sha256": "310310c90ccc50ccce974b904437ac6f5ce25d31aee1866a9be6649d18fb166b",
+          "bytes": 3090,
+          "fixture": "adb330660a6dbee5fd5e08d06ed65ebfcf976923.txt"
+        }
+      }
+    },
+    "audio-audit-before": {
+      "commit": "53640c01a16c921645d05502d9e5b34f6dc6eeec",
+      "tree": "91f1dee117d67232485a38e9e9d9d985c16338b4",
+      "files": {
+        "GamePage.tsx": {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "gitBlob": "9154c17b6a283e1d7b2ee7b225b71426d08fc6d2",
+          "sha256": "f98e0869489711669df209c0bc521508bc168168e515bd207bc4fbd8c20edd46",
+          "bytes": 194095,
+          "fixture": "9154c17b6a283e1d7b2ee7b225b71426d08fc6d2.txt"
+        }
+      }
+    },
+    "audio-audit-preparation": {
+      "commit": "48b6d8b50decef7fb8444891279f797b4cd961df",
+      "tree": "52474f4cd28cfbb8254d8b37d59dad4c95d4153b",
+      "files": {
+        "GamePage.tsx": {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "gitBlob": "5fe95d79ce9263818a33e27688dee0cb4d0caae8",
+          "sha256": "874792abe9871565060b2c8fc25ce662159dbb188426bed9a29d06ee8a6c05af",
+          "bytes": 196124,
+          "fixture": "5fe95d79ce9263818a33e27688dee0cb4d0caae8.txt"
+        }
+      }
+    }
+  }
+}

@@ -20,7 +20,8 @@ export default function WeaponPurchase({ id, price, count, disabled, disabledRea
       <button className="weapon-buy-button" type="button" aria-label={`${t(network === 'testnet' ? 'Buy with Test-Pi' : 'Buy with Pi')} · ${value ?? 0} · ${total.toLocaleString(locale)} π`} aria-describedby={disabled && disabledReason ? `purchase-reason-${id}` : undefined} aria-busy={pending} disabled={disabled || value === null} onClick={() => { if (value !== null) onBuy(value, total); }}>{pending ? <span className="weapon-payment-spinner" aria-hidden="true" /> : <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 4h2l3 12h10l3-9H6M10 20h.01M18 20h.01" strokeLinecap="round" strokeLinejoin="round" /></svg>}<PiPrice amount={total} locale={locale} testnet={network === "testnet"} /></button>
     </div>
     {status && <p className="weapon-purchase-status" role="status">{t(status)}</p>}
-    {diagnostic && <p className="weapon-purchase-error" role="alert">{t('Payment could not be confirmed. Check your account and retry.')}<small>{diagnostic}</small></p>}
+    {diagnostic && <p className="weapon-purchase-error" role="alert">{t('Payment could not be confirmed. Check your account and retry.')}<small>{paymentDiagnosticCodes(diagnostic)}</small></p>}
     {disabled && disabledReason && !pending && <p id={`purchase-reason-${id}`} className="weapon-purchase-reason" role="status">{t(disabledReason)}</p>}
   </div>;
 }
+import { paymentDiagnosticCodes } from './paymentDiagnosticCodes';

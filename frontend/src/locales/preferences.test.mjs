@@ -70,3 +70,35 @@ test('selectable locales are LTR; Chinese declares the simplified script', () =>
   assert.equal(documentLanguage('zh'), 'zh-Hans');
   assert.equal(documentLanguage('vi'), 'vi');
 });
+
+
+test('all nineteen manual choices persist across reload and sign-in return with precedence over device changes', () => {
+  for (const locale of Object.keys(supportedLanguages)) {
+    const data = new Map();
+    const storage = { getItem: key => data.get(key) ?? null, setItem: (key, value) => data.set(key, value), removeItem: key => data.delete(key) };
+    const first = createLanguagePreferences(() => storage);
+    first.write(locale);
+    for (const device of [['de-AT'], ['en-US'], ['zh-Hant-TW'], ['th-TH', 'en-US']]) {
+      const returned = createLanguagePreferences(() => storage);
+      assert.equal(resolveLocale(device, returned.read()), locale);
+      returned.refresh();
+      assert.equal(resolveLocale(device, returned.read()), locale);
+    }
+    first.write(null);
+    assert.equal(resolveLocale(['vi-VN'], createLanguagePreferences(() => storage).read()), 'vi');
+  }
+});
+
+test('traditional Chinese variants never claim simplified-Chinese support', () => {
+  for (const tag of ['zh-Hant', 'zh-Hant-TW', 'zh-TW', 'zh-HK', 'zh-MO', 'zh_Hant_HK', 'ZH-hant-CN']) {
+    assert.equal(normalizeLocale(tag), null, tag);
+    assert.equal(resolveLocale([tag]), 'en', tag);
+    assert.equal(resolveLocale([tag, 'fr-CA']), 'fr', tag);
+    assert.equal(resolveLocale(['de-AT'], tag), 'de', tag);
+  }
+  for (const tag of ['zh', 'zh-CN', 'zh-SG', 'zh-Hans', 'zh-Hans-CN', 'zh_Hans_SG', 'zh-Hans-TW', 'zh-Hans-HK', 'zh_Hans_MO']) {
+    assert.equal(normalizeLocale(tag), 'zh', tag);
+    assert.equal(documentLanguage(resolveLocale([tag])), 'zh-Hans');
+    assert.equal(resolveLocale(['de-AT'], tag), 'zh', tag);
+  }
+});

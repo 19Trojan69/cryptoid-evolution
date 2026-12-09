@@ -1,17 +1,17 @@
 import { translate } from '../i18n.ts';
 import { normalizeLocale } from '../locales/config.ts';
-import { collectionBackground, shipCardBackground } from './cardBackgrounds';
-import { playerSkins, shipFactoryPaint } from './shipFleet';
-import { shipEvolutionAsset, stagePickupRadiusBonus, type ShipStage } from './shipEvolution';
-import { playerShipStory } from './shipLore';
-import { bossManifest } from './bossManifest';
-import { bossName } from './bossNames';
-import { bossLore } from './bossLore';
-import { bossWeapons } from './bossWeapons';
-import { turretHealth } from './bossTurrets';
-import { levelDifficulty } from './levelDifficulty';
-import { bossDifficulty } from './bossDifficulty';
-import type { CollectionLore } from './collectionLore';
+import { collectionBackground, shipCardBackground } from './cardBackgrounds.ts';
+import { playerSkins, shipFactoryPaint } from './shipFleet.ts';
+import { shipEvolutionAsset, stagePickupRadiusBonus, type ShipStage } from './shipEvolution.ts';
+import { playerShipStory } from './shipLore.ts';
+import { bossManifest } from './bossManifest.ts';
+import { bossName } from './bossNames.ts';
+import { bossLore } from './bossLore.ts';
+import { bossWeapons } from './bossWeapons.ts';
+import { turretHealth } from './bossTurrets.ts';
+import { levelDifficulty } from './levelDifficulty.ts';
+import { bossDifficulty } from './bossDifficulty.ts';
+import type { CollectionLore } from './collectionLore.ts';
 
 export type CollectionCard = { key: string; name: string; subtitle: string; serial: string; tier: number; category: string; image: string; background: string; story: string[]; equipment: string[]; stats: [string,string][]; bossId?: number; color?: import("./shipFleet").PlayerColorId };
 export function shipCard(id: string, stage: ShipStage, language: boolean | string, pack?: CollectionLore): CollectionCard {
@@ -19,11 +19,11 @@ export function shipCard(id: string, stage: ShipStage, language: boolean | strin
  const de = locale === 'de', t = (source: string, params?: Record<string, string | number>) => translate(locale, source, params);
  const ship = playerSkins.find(s => s.id === id)!;
  const say = (a: string,b: string) => de?a:t(b);
- const category = de ? ['Standard','Advanced','Elite'][stage-1] : t(['STANDARD','ADVANCED','ELITE'][stage-1]);
+ const category = t(['STANDARD','ADVANCED','ELITE'][stage-1]);
  const weapon = stage === 1 ? say('Einzelschuss','Single fire') : stage === 2 ? say('Doppelschuss','Twin fire') : say('Verstärkter Zwillingslaser','Stronger twin laser');
  const pickupBonus = (stagePickupRadiusBonus(stage) / 100).toLocaleString(locale, { style: 'percent', signDisplay: 'always' });
  const image = shipEvolutionAsset(ship.sprite, stage, shipFactoryPaint(ship.id).id);
- return { key: `${id}-${stage}`, name: ship.name, subtitle: stage === 1 ? say('Die ursprüngliche Baureihe','The original hull') : say(`Aufrüstung · ${category}`,t("Upgrade · {value0}", {value0: category})), serial:`P-${String(ship.sprite+1).padStart(2,'0')}/${stage}`, tier:stage, category, image,background:shipCardBackground(id,stage), story:playerShipStory(id,stage,locale,pack), stats:[[say('Basiswaffe','Base weapon'),weapon],[t("Power-up pickup radius"),pickupBonus]], equipment:[weapon + '. ' + say('Dauerhafte Grundausstattung dieser Ausführung.','Permanent base loadout of this edition.'), t("Ship stages do not absorb hits. Active shields protect separately; armor determines your maximum hearts. The larger pickup radius applies only to normal power-ups, not boss hearts or bonus targets."), say('Ein aktiver Schild schützt zusätzlich gegen Geschosse und Schiffskollisionen. Zeitlich begrenzte Waffen und Power-ups werden separat gesammelt oder gekauft und gehören nicht zu dieser Aufrüstung.','An active shield also protects against shots and ship collisions. Timed weapons and power-ups are collected or purchased separately and are not included in this upgrade.')] };
+ return { key: `${id}-${stage}`, name: ship.name, subtitle: stage === 1 ? say('Die ursprüngliche Baureihe','The original hull') : t("Upgrade · {value0}", {value0: category}), serial:`P-${String(ship.sprite+1).padStart(2,'0')}/${stage}`, tier:stage, category, image,background:shipCardBackground(id,stage), story:playerShipStory(id,stage,locale,pack), stats:[[say('Basiswaffe','Base weapon'),weapon],[t("Power-up pickup radius"),pickupBonus]], equipment:[weapon + '. ' + say('Dauerhafte Grundausstattung dieser Ausführung.','Permanent base loadout of this edition.'), t("Ship stages do not absorb hits. Active shields protect separately; armor determines your maximum hearts. The larger pickup radius applies only to normal power-ups, not boss hearts or bonus targets."), say('Ein aktiver Schild schützt zusätzlich gegen Geschosse und Schiffskollisionen. Zeitlich begrenzte Waffen und Power-ups werden separat gesammelt oder gekauft und gehören nicht zu dieser Aufrüstung.','An active shield also protects against shots and ship collisions. Timed weapons and power-ups are collected or purchased separately and are not included in this upgrade.')] };
 }
 export function bossCard(id: number, locale: string, pack?: CollectionLore): CollectionCard {
  const language=normalizeLocale(locale) ?? 'en', t=(source:string,params?:Record<string,string|number>)=>translate(language,source,params);
@@ -49,10 +49,9 @@ export function bossCard(id: number, locale: string, pack?: CollectionLore): Col
    equipment: [
      ...Array.from(groups.values(), group => `${group.count} × ${group.text}`),
      t('Destroy all turrets first. After the reactor opens, shoot it directly. Each reactor hit deals double damage.'),
-     say(`Zentralwaffe: Impuls, Kaliber 8. Erste Warnung 1,8 s; danach ${format(pressure.coreInterval / 1000)} s Salvenabstand.`,
-       t('Central weapon: pulse, calibre 8. Initial warning 1.8 s; then {value0} s volley interval.', { value0: format(pressure.coreInterval / 1000) })),
+     t('Central weapon: pulse, calibre 8. Initial warning 1.8 s; then {value0} s volley interval.', { value0: format(pressure.coreInterval / 1000) }),
      id <= 10 ? say('Gezielte Einzelschüsse.','Aimed single shots.')
-       : say(`Einzelschüsse wechseln mit ${id <= 30 ? 2 : 4}-fachen Fächern.`, t('Single shots alternate with {value0}-shot fans.', { value0: id <= 30 ? 2 : 4 })),
+       : t('Single shots alternate with {value0}-shot fans.', { value0: id <= 30 ? 2 : 4 }),
      say('LP sind Spiel-Lebenspunkte, Kaliber ist ein relativer Spielwert. Salvenpausen gelten bei intakten Geschützen; Zielsuche und das gemeinsame Projektil-Limit können sie verlängern.',
        'HP means game health; calibre is a relative game value. Volley delays apply to intact turrets; targeting and the shared projectile limit may extend them.'),
    ],

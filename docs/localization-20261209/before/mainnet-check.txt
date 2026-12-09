@@ -1,0 +1,24 @@
+Static copy: 1425; unwrapped UI fragments: 0
+en: 1425/1425
+de: 1425/1425
+es: 1425/1425
+fr: 1330/1425 (draft)
+pt: 1330/1425 (draft)
+it: 1330/1425 (draft)
+pl: 1167/1425 (draft)
+tr: 1167/1425 (draft)
+ru: 1330/1425 (draft)
+hr: 1167/1425 (draft)
+cs: 1167/1425 (draft)
+sk: 1167/1425 (draft)
+hu: 1167/1425 (draft)
+ro: 1167/1425 (draft)
+sr: 1167/1425 (draft)
+uk: 1167/1425 (draft)
+th: 1167/1425 (draft)
+zh: 1425/1425
+vi: 1425/1425
+Mission interface: 347 texts checked in 19 languages.
+Collection cards: 335 texts checked in 19 languages.
+Player menus: 301 texts checked in 19 languages.
+Complete language gate: en, de, es, zh, vi; release ready: true

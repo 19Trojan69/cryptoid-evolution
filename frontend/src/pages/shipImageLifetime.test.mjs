@@ -1,14 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
+import { historicalRuntimeSource } from '../../scripts/historicalRuntime.mjs';
 const require=createRequire(import.meta.url),{build}=require('esbuild');
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'../..');
 async function fixture(kind='none') {
- const source=process.env.CRYPTOID_IMAGE_TEST_BASE?execFileSync('git',['show',`${process.env.CRYPTOID_IMAGE_TEST_BASE}:frontend/src/pages/paintedShip.ts`],{cwd:root,encoding:'utf8'}):fs.readFileSync(path.join(root,'src/pages/paintedShip.ts'),'utf8');
+ // This suite guards the retired Blob encoder. Current static loading is covered
+ // separately by staticHullAssets/canvasStaticUrl, including all 1740 exact PNGs.
+ const source=process.env.CRYPTOID_IMAGE_TEST_BASE?execFileSync('git',['show',`${process.env.CRYPTOID_IMAGE_TEST_BASE}:frontend/src/pages/paintedShip.ts`],{cwd:root,encoding:'utf8'}):historicalRuntimeSource('hull-before-static','paintedShip.ts');
  const compiled=await build({absWorkingDir:root,entryPoints:['src/pages/paintedShip.ts'],bundle:true,write:false,platform:'node',format:'cjs',define:{'process.env.NODE_ENV':'"production"','import.meta.env':kind==='probe'?'{"VITE_CRYPTOID_DIAGNOSTICS":"1"}':'{}'},logLevel:'silent',plugins:[{name:'actual-paint-source',setup(b){b.onLoad({filter:/paintedShip\.ts$/},()=>({contents:source+'\nexport {shipImage,createPaintedSprite,cache};',loader:'ts'}));}}]});
  let fault=kind,images=0,blobs=0,revoked=0;const canvases=[],escaped=[];
  class Image {naturalWidth=3;naturalHeight=3;constructor(){images++;}decode(){return fault==='blobdecode'&&this.url.startsWith('blob:')?Promise.reject(new Error('Blob decode fixture')):Promise.resolve();}set src(value){this.url=value;queueMicrotask(()=>{try{this.onload?.();}catch(error){escaped.push(error);}});}}

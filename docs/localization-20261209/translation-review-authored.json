@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-09T03:58:22.957230+00:00",
+  "scope": "New completion catalogs fr/pt/it/ru/tr/th and all 63 legal source paragraphs in fr/pt/it/ru/tr/th/hu/ro/vi. Existing other modules and original lore packs are outside this record.",
+  "completion": {
+    "fr": {
+      "entries": 178,
+      "issues": [],
+      "identicalEntries": []
+    },
+    "pt": {
+      "entries": 178,
+      "issues": [],
+      "identicalEntries": [
+        "{size} KiB",
+        "Elite"
+      ]
+    },
+    "it": {
+      "entries": 178,
+      "issues": [],
+      "identicalEntries": [
+        "{size} KiB"
+      ]
+    },
+    "ru": {
+      "entries": 178,
+      "issues": [],
+      "identicalEntries": []
+    },
+    "tr": {
+      "entries": 339,
+      "issues": [],
+      "identicalEntries": [
+        " Test-Pi",
+        "{size} KiB",
+        "CRYPTOID EVOLUTION",
+        "Pi Browser"
+      ]
+    },
+    "th": {
+      "entries": 339,
+      "issues": [],
+      "identicalEntries": [
+        " Test-Pi",
+        "{size} KiB",
+        "CRYPTOID EVOLUTION",
+        "Pi Browser"
+      ]
+    }
+  },
+  "legal": {
+    "fr": {
+      "entries": 63,
+      "sourceHashMatches": true,
+      "issues": [],
+      "formatNotes": []
+    },
+    "pt": {
+      "entries": 63,
+      "sourceHashMatches": true,
+      "issues": [],
+      "formatNotes": []
+    },
+    "it": {
+      "entries": 63,
+      "sourceHashMatches": true,
+      "issues": [],
+      "formatNotes": []
+    },
+    "ru": {
+      "entries": 63,
+      "sourceHashMatches": true,
+      "issues": [],
+      "formatNotes": []
+    },
+    "tr": {
+      "entries": 63,
+      "sourceHashMatches": true,
+      "issues": [],
+      "formatNotes": []
+    },
+    "th": {
+      "entries": 63,
+      "sourceHashMatches": true,
+      "issues": [],
+      "formatNotes": []
+    },
+    "hu": {
+      "entries": 63,
+      "sourceHashMatches": true,
+      "issues": [],
+      "formatNotes": []
+    },
+    "ro": {
+      "entries": 63,
+      "sourceHashMatches": true,
+      "issues": [],
+      "formatNotes": []
+    },
+    "vi": {
+      "entries": 63,
+      "sourceHashMatches": true,
+      "issues": [],
+      "formatNotes": [
+        [
+          "legal-001",
+          "Natural Vietnamese numeric month; same date as English/German source"
+        ],
+        [
+          "legal-029",
+          "Natural Vietnamese numeric month; same date as English/German source"
+        ],
+        [
+          "legal-040",
+          "Natural Vietnamese numeric month; same date as English/German source"
+        ]
+      ]
+    }
+  },
+  "decisions": [
+    "Preserved contractual prices, quantities, durations, rights, network distinctions, URLs, email and bold emphasis.",
+    "Localized Advanced and Elite by existing locale terms; Portuguese Elite is a valid Portuguese term.",
+    "Rephrased dynamic count messages as quantity labels to handle count=1.",
+    "Translated admin Freigabe as activation/authorization.",
+    "Aligned Portuguese administrative wording with existing salvar/baixar/conexão terminology."
+  ],
+  "limitations": [
+    "Source/translation review and automated structural checks; no independent native legal certification.",
+    "Does not establish visual fit, native-device behavior, runtime wiring or whole-project release readiness."
+  ],
+  "nftDomainReview": {
+    "canonicalSource": "frontend/src/locales/nft/sources.json",
+    "sourceHash": "52b3d5bd64223e984185f8bd4ddf8f7729b6bf7a5652657758b1aab534939650",
+    "localeResults": [
+      {
+        "locale": "ru",
+        "required": 354,
+        "translated": 354,
+        "issues": [],
+        "duplicateValues": []
+      },
+      {
+        "locale": "tr",
+        "required": 354,
+        "translated": 354,
+        "issues": [],
+        "duplicateValues": []
+      },
+      {
+        "locale": "th",
+        "required": 354,
+        "translated": 354,
+        "issues": [],
+        "duplicateValues": []
+      },
+      {
+        "locale": "hu",
+        "required": 354,
+        "translated": 354,
+        "issues": [],
+        "duplicateValues": []
+      },
+      {
+        "locale": "ro",
+        "required": 354,
+        "translated": 354,
+        "issues": [],
+        "duplicateValues": []
+      }
+    ],
+    "authoredTextTotal": 1770,
+    "coverage": [
+      "50 boss short stories",
+      "60 ship short stories",
+      "100 battle scene titles",
+      "100 battle scene descriptions",
+      "40 retro mode titles",
+      "4 edition names"
+    ],
+    "checks": [
+      "354 exact canonical IDs per locale",
+      "canonical sourceHash",
+      "all entries non-empty strings",
+      "no verbatim source copies",
+      "placeholder preservation",
+      "50 boss proper names and 20 ship proper names preserved where present",
+      "no duplicate target strings within each catalog"
+    ],
+    "languageReview": [
+      "Ordinary science-fiction scene labels and gameplay descriptions translated; fixed boss/ship names retained.",
+      "Advanced/Elite as generic rank descriptions translated in running prose.",
+      "Small grammar and typography corrections applied after review."
+    ],
+    "limitations": [
+      "Author linguistic plausibility review, not independent native-speaker certification.",
+      "This artifact does not certify visual fit, physical-device rendering, deployed runtime loading or the full release gate."
+    ]
+  },
+  "storyTitleReview": {
+    "sourceHash": "8aee870ba12c0edc8156e4df9d2cce3fab8336d154cab2b3801aed5661351f10",
+    "locales": {
+      "tr": 59,
+      "ru": 59,
+      "th": 59,
+      "hu": 59,
+      "ro": 59
+    },
+    "requiredPerLocale": 59,
+    "missing": 0,
+    "empty": 0,
+    "verbatimSourceCopies": 0,
+    "contextChecked": "frontend/src/pages/story/robotCampaign.json",
+    "decisions": [
+      "Check is an inspection, not a monetary cheque.",
+      "Hold is the cargo hold.",
+      "Roll refers to the name register; lots to auction lots.",
+      "Earth, We Read You is radio acknowledgment.",
+      "The numerical Thirty Pilots remains thirty in all five translations."
+    ],
+    "limitations": [
+      "Author linguistic review; no separate native-speaker certification or physical-device rendering verification."
+    ]
+  }
+}

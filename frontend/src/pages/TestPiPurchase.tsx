@@ -1,4 +1,5 @@
 import PiPrice from '../components/PiPrice';
+import { paymentDiagnosticCodes } from './paymentDiagnosticCodes';
 import { useLocale } from '../i18n';
 
 type Props = {
@@ -21,6 +22,6 @@ export default function TestPiPurchase({ price, disabled, pending, reason, statu
     </button>
     {reason && disabled && <small role="status">{t(reason)}</small>}
     {status && <p className="weapon-purchase-status" role="status">{t(status)}</p>}
-    {diagnostic && <p className="weapon-purchase-error" role="alert">{t('Payment could not be confirmed. Check your account and retry.')}<small>{diagnostic}</small></p>}
+    {diagnostic && <p className="weapon-purchase-error" role="alert">{t('Payment could not be confirmed. Check your account and retry.')}<small>{paymentDiagnosticCodes(diagnostic)}</small></p>}
   </div>;
 }

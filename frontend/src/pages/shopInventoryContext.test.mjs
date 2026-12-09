@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { playerSkins, standardHullAvailable } from './shipFleet.ts';
+import { getLocalizationFailures, languages, resetLocalizationFailures, translate } from '../i18n.ts';
+import { hangarCatalog } from '../../../backend/src/hangarCatalog.ts';
 
 // Execute the actual Shop callbacks/effect with isolated transport and React
 // dependency scheduling. No browser save, Pi session or account is modified.
@@ -41,6 +43,7 @@ function harness() {
     setInventory: value => { state.inventory = value; }, setLoadoutMessage: value => state.messages.push(value),
     setNewCards() { throw Error('No card grants belong to this isolated inventory read'); },
     requireAuth() { throw Error('Already signed in'); },
+    t: value => value,
     piPurchaseAllowed: () => true, orderProduct: (...args) => callbacks.push(args.at(-1)),
     shipSaveNetwork: 'mainnet', ownerTestnet: false, catalogReady: true, mainnetReleased: true, mainnetCommerceReleased: false, isLoading: false,
   };
@@ -66,6 +69,30 @@ function harness() {
   };
   return { state, requests, callbacks, shared, render, unmount: () => cleanup?.() };
 }
+
+test('all 19 languages localize only the Shop memo name while preserving product ids, amounts and confirmation callbacks', () => {
+  const offer = hangarCatalog.find(item => item.kind === 'power');
+  assert.ok(offer);
+  assert.equal(Object.keys(languages).length, 19);
+  resetLocalizationFailures();
+  for (const locale of Object.keys(languages)) for (const network of ['mainnet', 'testnet']) {
+    const h = harness(), orders = [];
+    h.shared.t = source => translate(locale, source);
+    h.shared.shipSaveNetwork = network;
+    h.shared.orderProduct = (...args) => orders.push(args);
+    const api = h.render('localized-pilot');
+    api.buyPiOffer(offer, { quantity: 5, total: 0.1 });
+    api.buyPiOffer({ ...offer, name: undefined });
+    const networkLabel = network === 'testnet' ? 'Test-Pi' : 'Pi';
+    assert.equal(orders[0][0], `Cryptoid ${translate(locale, offer.name)} · 5 × · ${networkLabel}`);
+    assert.deepEqual(orders[0].slice(1, 3), [0.1, { productId: offer.id, quantity: 5, powerModel: 1 }]);
+    assert.equal(orders[1][0], `Cryptoid ${offer.id} · ${networkLabel}`, 'a missing display name must preserve the technical product id');
+    assert.deepEqual(orders[1].slice(1, 3), [offer.pricePi, { productId: offer.id }]);
+    assert.ok(orders.every(order => typeof order[3] === 'function'));
+  }
+  assert.deepEqual(getLocalizationFailures(), []);
+  resetLocalizationFailures();
+});
 
 test('direct A-to-B account switch refetches inventory and rejects the late A result', async () => {
   const h = harness(); h.render('pilot-a'); h.render('pilot-b');

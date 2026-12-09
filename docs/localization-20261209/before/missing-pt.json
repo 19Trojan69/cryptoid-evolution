@@ -1,0 +1,762 @@
+[
+  {
+    "id": 9,
+    "source": "{size} KiB",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 15,
+    "source": "Account deletion must be enabled on the server.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 25,
+    "source": "Alle Verwaltungsaktionen erfordern dein serverseitig bestätigtes Pi-Eigentümerkonto. Eine normale Spieleranmeldung erteilt keine Admin-Rechte.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 41,
+    "source": "Berechtigung wird geprüft …",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 43,
+    "source": "Bericht als Text anzeigen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 44,
+    "source": "Bericht kopieren",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 45,
+    "source": "Bericht kopiert. Du kannst ihn jetzt hier im Chat einfügen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 46,
+    "source": "Best run",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 53,
+    "source": "Bitte den markierten Bericht über das Kopiermenü kopieren.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 55,
+    "source": "Bitte diesen markierten Teil über das Kopiermenü kopieren und im Chat einfügen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 67,
+    "source": "Career score",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 68,
+    "source": "Career score and best run will be deleted. Saved progress, ships and purchases are retained.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 70,
+    "source": "Checking permission…",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 71,
+    "source": "Confirm deletion",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 75,
+    "source": "CSV ready. Use Save or Share if the download does not start.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 76,
+    "source": "Datei herunterladen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 77,
+    "source": "Datei teilen / sichern",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 80,
+    "source": "Deine Testnet-Spielrunden werden vom Start an technisch aufgezeichnet. Die letzten zwei Läufe bleiben als Datei auslesbar. Es wird nichts automatisch versendet.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 81,
+    "source": "Delete entire account",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 82,
+    "source": "Delete high scores",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 83,
+    "source": "Delete high scores on this network",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 85,
+    "source": "Der Kurs am Wallet-Eingang wird als zeitnaher Referenzkurs gespeichert. Fehlt ein belegter Kurs, bleibt der Wert als nicht verfügbar gekennzeichnet. Der Kurs bei Zahlungsbeginn wird separat ausgewiesen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 89,
+    "source": "Die Aufzeichnung wurde an einer Speicher- oder Zeitgrenze beendet.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 90,
+    "source": "Die bereitgestellte Datei ist abgelaufen. Dein gespeicherter Lauf bleibt erhalten. Bereite die Datei erneut vor.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 91,
+    "source": "Die Datei wurde an das Teilen-Menü übergeben.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 94,
+    "source": "Die vollständige Aufzeichnung konnte nicht gespeichert werden.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 95,
+    "source": "Die Zahlungsanbindung zeigt die technische Konfiguration. Den Freigabestand der Käufe und NFTs findest du unter Übersicht.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 97,
+    "source": "Diesen Teil kopieren",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 99,
+    "source": "Direct EUR quote from provider",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 101,
+    "source": "Download angefordert. Falls keine Datei erscheint, nutze Gesamtlauf als Text anzeigen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 106,
+    "source": "Ein Download enthält den Gesamtlauf, die gesicherten letzten Ereignisse sowie Fehler- und Neustartdaten. Bei einem harten Prozessabbruch kann der letzte noch nicht geschriebene Moment fehlen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 108,
+    "source": "Eingeschränkt",
+    "language": "de",
+    "files": [
+      "pages/AdminIntegrationHealth.tsx"
+    ]
+  },
+  {
+    "id": 110,
+    "source": "Erneut lesen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 111,
+    "source": "Erreichbar",
+    "language": "de",
+    "files": [
+      "pages/AdminIntegrationHealth.tsx"
+    ]
+  },
+  {
+    "id": 117,
+    "source": "Find player",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 118,
+    "source": "Finish the active mission before deleting high scores.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 119,
+    "source": "Full Pi name",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 120,
+    "source": "Für diesen Lauf ist nur die unabhängige Sicherung der letzten Ereignisse verfügbar.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 121,
+    "source": "Für diesen Lauf wurde kein Abschluss gespeichert.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 123,
+    "source": "Gesamtlauf · Teil {part} von {total}",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 124,
+    "source": "Gesamtlauf bereit. Tippe jetzt auf Datei teilen / sichern oder Datei herunterladen. Falls nichts passiert, nutze Gesamtlauf als Text anzeigen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 129,
+    "source": "I confirm deletion of the displayed high scores.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 131,
+    "source": "Im Pi-Blockchain-Explorer öffnen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 132,
+    "source": "In diesem Browser sind keine auswertbaren Einträge vorhanden.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 139,
+    "source": "Kopiere die nummerierten Teile der Reihe nach in den Chat. Jeder Teil gehört zum vollständigen Lauf.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 145,
+    "source": "Lokaler Bericht",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 148,
+    "source": "Manage players",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 154,
+    "source": "Nächster Teil",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 156,
+    "source": "Network",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 159,
+    "source": "Nicht bestätigt",
+    "language": "de",
+    "files": [
+      "pages/AdminIntegrationHealth.tsx"
+    ]
+  },
+  {
+    "id": 168,
+    "source": "Nur für dein verifiziertes Eigentümerkonto. Gelesen werden vorhandene technische Einträge aus diesem Browser. Der Bericht wird nicht automatisch versendet.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 171,
+    "source": "Öffne diesen Bereich möglichst im bisherigen Pi-Browser-Tab des betroffenen Spiels.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 180,
+    "source": "Permanently remove player account",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 184,
+    "source": "Player not found.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 190,
+    "source": "Re-enter the Pi name to confirm",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 195,
+    "source": "Save CSV",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 201,
+    "source": "Select the correct player",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 202,
+    "source": "Share CSV",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 214,
+    "source": "Status nicht abrufbar. Bitte Pi-Anmeldung prüfen und erneut abrufen.",
+    "language": "de",
+    "files": [
+      "pages/AdminIntegrationHealth.tsx"
+    ]
+  },
+  {
+    "id": 216,
+    "source": "Störung",
+    "language": "de",
+    "files": [
+      "pages/AdminIntegrationHealth.tsx"
+    ]
+  },
+  {
+    "id": 222,
+    "source": "Technische Details anzeigen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 223,
+    "source": "Technische Rohdaten (API)",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 224,
+    "source": "Teil {part} wurde kopiert. Füge ihn im Chat ein.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 225,
+    "source": "Teilen ist in diesem Browser nicht verfügbar. Nutze Datei herunterladen oder Gesamtlauf als Text anzeigen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 226,
+    "source": "Teilen wurde abgebrochen. Dein gespeicherter Lauf bleibt erhalten.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 227,
+    "source": "Test payment: no monetary value",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 231,
+    "source": "The export includes all pages for the selected network and status.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 232,
+    "source": "The high scores were deleted.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 233,
+    "source": "The player account was deleted.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 234,
+    "source": "The player requested deletion of their entire account.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 236,
+    "source": "This account contains data on the other network. This panel cannot delete that data.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 240,
+    "source": "This removes the account profile, saved games, leaderboard records, community content and sessions. Payment references are retained without a player link to prevent duplicate credits.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 248,
+    "source": "Use your browser menu to save or share the file.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 251,
+    "source": "Vorhandene technische Einträge wurden gelesen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 253,
+    "source": "Vorheriger Teil",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 259,
+    "source": "White-Screen-Bericht herunterladen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 260,
+    "source": "White-Screen-Diagnose",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 534,
+    "source": "CSV ready. Use Save or Share if the download does not start.",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 559,
+    "source": "Direct EUR quote from provider",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 615,
+    "source": "EUR method",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 681,
+    "source": "Historical Pi price (EUR)",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 682,
+    "source": "Historical Pi price (USD)",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 683,
+    "source": "Historical price",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 966,
+    "source": "Price source",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 967,
+    "source": "Price timestamp",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 973,
+    "source": "Product ID",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 987,
+    "source": "Purchase time",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 988,
+    "source": "Purchase value (EUR)",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 989,
+    "source": "Purchase value (USD)",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 1050,
+    "source": "Save CSV",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 1088,
+    "source": "Share CSV",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 1192,
+    "source": "Test payment: no monetary value",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 1249,
+    "source": "The export includes all pages for the selected network and status.",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 1352,
+    "source": "Use your browser menu to save or share the file.",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 1356,
+    "source": "Username",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  }
+]

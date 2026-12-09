@@ -1,0 +1,135 @@
+{
+  "en": {
+    "Spieleinleitung · Beim Start": "Game opening · At startup",
+    "Level-Briefing": "Level briefing",
+    "Boss-Intro": "Boss intro",
+    "Boss-Outro": "Boss outro",
+    "Incoming transmission": "Incoming transmission"
+  },
+  "de": {
+    "Spieleinleitung · Beim Start": "Spieleinleitung · Beim Start",
+    "Level-Briefing": "Level-Briefing",
+    "Boss-Intro": "Boss-Intro",
+    "Boss-Outro": "Boss-Outro",
+    "Incoming transmission": "Eingehende Übertragung"
+  },
+  "es": {
+    "Spieleinleitung · Beim Start": "Introducción del juego · Al iniciar",
+    "Level-Briefing": "Informe del nivel",
+    "Boss-Intro": "Introducción del jefe",
+    "Boss-Outro": "Cierre del jefe",
+    "Incoming transmission": "Transmisión entrante"
+  },
+  "fr": {
+    "Spieleinleitung · Beim Start": "Introduction du jeu · Au démarrage",
+    "Level-Briefing": "Briefing du niveau",
+    "Boss-Intro": "Introduction du boss",
+    "Boss-Outro": "Conclusion du boss",
+    "Incoming transmission": "Transmission entrante"
+  },
+  "pt": {
+    "Spieleinleitung · Beim Start": "Introdução do jogo · Ao iniciar",
+    "Level-Briefing": "Instruções do nível",
+    "Boss-Intro": "Introdução do chefe",
+    "Boss-Outro": "Encerramento do chefe",
+    "Incoming transmission": "Transmissão recebida"
+  },
+  "it": {
+    "Spieleinleitung · Beim Start": "Introduzione del gioco · All’avvio",
+    "Level-Briefing": "Briefing del livello",
+    "Boss-Intro": "Introduzione del boss",
+    "Boss-Outro": "Conclusione del boss",
+    "Incoming transmission": "Trasmissione in arrivo"
+  },
+  "pl": {
+    "Spieleinleitung · Beim Start": "Wprowadzenie do gry · Przy uruchomieniu",
+    "Level-Briefing": "Odprawa poziomu",
+    "Boss-Intro": "Wprowadzenie bossa",
+    "Boss-Outro": "Zakończenie walki z bossem",
+    "Incoming transmission": "Transmisja przychodząca"
+  },
+  "tr": {
+    "Spieleinleitung · Beim Start": "Oyun açılışı · Başlangıçta",
+    "Level-Briefing": "Seviye brifingi",
+    "Boss-Intro": "Bölüm sonu düşmanı tanıtımı",
+    "Boss-Outro": "Bölüm sonu düşmanı kapanışı",
+    "Incoming transmission": "Gelen ileti"
+  },
+  "ru": {
+    "Spieleinleitung · Beim Start": "Вступление к игре · При запуске",
+    "Level-Briefing": "Инструктаж уровня",
+    "Boss-Intro": "Вступление к боссу",
+    "Boss-Outro": "Завершение боя с боссом",
+    "Incoming transmission": "Входящая передача"
+  },
+  "hr": {
+    "Spieleinleitung · Beim Start": "Uvod u igru · Pri pokretanju",
+    "Level-Briefing": "Upute za razinu",
+    "Boss-Intro": "Uvod za glavnog neprijatelja",
+    "Boss-Outro": "Završetak glavnog neprijatelja",
+    "Incoming transmission": "Dolazni prijenos"
+  },
+  "cs": {
+    "Spieleinleitung · Beim Start": "Úvod do hry · Při spuštění",
+    "Level-Briefing": "Instruktáž úrovně",
+    "Boss-Intro": "Úvod k bossovi",
+    "Boss-Outro": "Závěr boje s bossem",
+    "Incoming transmission": "Příchozí vysílání"
+  },
+  "sk": {
+    "Spieleinleitung · Beim Start": "Úvod do hry · Pri spustení",
+    "Level-Briefing": "Inštruktáž úrovne",
+    "Boss-Intro": "Úvod k bossovi",
+    "Boss-Outro": "Záver boja s bossom",
+    "Incoming transmission": "Prichádzajúce vysielanie"
+  },
+  "hu": {
+    "Spieleinleitung · Beim Start": "Játékbevezető · Indításkor",
+    "Level-Briefing": "Pályaeligazítás",
+    "Boss-Intro": "Főellenfél bevezetője",
+    "Boss-Outro": "Főellenfél lezárása",
+    "Incoming transmission": "Bejövő adás"
+  },
+  "ro": {
+    "Spieleinleitung · Beim Start": "Introducerea jocului · La pornire",
+    "Level-Briefing": "Instructajul nivelului",
+    "Boss-Intro": "Introducerea adversarului principal",
+    "Boss-Outro": "Încheierea adversarului principal",
+    "Incoming transmission": "Transmisiune primită"
+  },
+  "sr": {
+    "Spieleinleitung · Beim Start": "Увод у игру · При покретању",
+    "Level-Briefing": "Упутства за ниво",
+    "Boss-Intro": "Увод за главног непријатеља",
+    "Boss-Outro": "Завршетак главног непријатеља",
+    "Incoming transmission": "Долазни пренос"
+  },
+  "uk": {
+    "Spieleinleitung · Beim Start": "Вступ до гри · Під час запуску",
+    "Level-Briefing": "Інструктаж рівня",
+    "Boss-Intro": "Вступ до боса",
+    "Boss-Outro": "Завершення бою з босом",
+    "Incoming transmission": "Вхідна передача"
+  },
+  "th": {
+    "Spieleinleitung · Beim Start": "ฉากเปิดเกม · เมื่อเริ่มเกม",
+    "Level-Briefing": "คำชี้แจงด่าน",
+    "Boss-Intro": "ฉากเปิดตัวบอส",
+    "Boss-Outro": "ฉากจบของบอส",
+    "Incoming transmission": "สัญญาณส่งเข้ามา"
+  },
+  "zh": {
+    "Spieleinleitung · Beim Start": "游戏序章 · 启动时",
+    "Level-Briefing": "关卡简报",
+    "Boss-Intro": "首领开场",
+    "Boss-Outro": "首领结尾",
+    "Incoming transmission": "收到传输"
+  },
+  "vi": {
+    "Spieleinleitung · Beim Start": "Mở đầu trò chơi · Khi khởi động",
+    "Level-Briefing": "Giới thiệu màn chơi",
+    "Boss-Intro": "Mở đầu trận trùm",
+    "Boss-Outro": "Kết thúc trận trùm",
+    "Incoming transmission": "Tín hiệu đang đến"
+  }
+}

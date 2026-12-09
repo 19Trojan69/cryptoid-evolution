@@ -116,7 +116,7 @@ test('startup recovery uses every selectable language and matches the normal int
   }
 });
 test('override, device list, aliases and Traditional-Chinese fallback match normal locale resolution', () => {
-  for (const [stored, devices] of [['DE_at', ['es-ES']], ['invalid', ['zh-TW', 'vi-VN']], [null, ['xx', 'zh-Hans-CN']], ['zh-Hant', ['de-AT']], [null, []], [null, ['fr-FR', 'de']]]) {
+  for (const [stored, devices] of [['DE_at', ['es-ES']], ['invalid', ['zh-TW', 'vi-VN']], [null, ['xx', 'zh-Hans-CN']], ['zh-Hant', ['de-AT']], [null, []], [null, ['fr-FR', 'de']], ['zh-Hans-TW', ['de-AT']], [null, ['zh-Hans-HK']], ['zh_Hans_MO', ['vi-VN']], [null, ['zh-Hant-CN', 'th-TH']]]) {
     const h = host({ stored, devices }); h.advance(8000); const locale = resolveLocale(devices, stored);
     assert.deepEqual(h.panel.children.map(x => x.textContent), keys.map(key => translate(locale, key)));
   }

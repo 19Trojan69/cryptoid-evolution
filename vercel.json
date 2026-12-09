@@ -193,7 +193,9 @@
       "codex/security-readiness-testnet-20261125": false,
       "codex/session-security-mainnet-20261130": false,
       "codex/mainnet-preview-wording-20261130": false,
-      "codex/mainnet-non-nft-commerce-20261130": false
+      "codex/mainnet-non-nft-commerce-20261130": false,
+      "codex/localization-all19-mainnet-20261209": false,
+      "codex/localization-all19-testnet-20261209": false
     }
   }
 }

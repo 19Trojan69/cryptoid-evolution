@@ -1,6 +1,6 @@
-import { translate, hasTranslation } from '../i18n.ts';
+import { reportLocalizationFailure, translate, hasTranslation } from '../i18n.ts';
 import { normalizeLocale } from '../locales/config.ts';
-import type { CollectionLore } from './collectionLore.ts';
+import { isValidCollectionLore, supplementalCollectionLocales, type CollectionLore } from './collectionLore.ts';
 /** Fictional enemy dossiers. Index + 1 is the stable reward/boss id, never originalId. */
 export type BossLore = { title: string; story: string[] };
 const entry = (title: string, story: string): BossLore => ({ title, story: story.split('|') });
@@ -113,12 +113,15 @@ export function bossLore(id: number, locale: string, pack?: CollectionLore): Bos
   const language=normalizeLocale(locale)??'en';
   const dossier=(language==='de'?bossLoreDe:bossLoreEn)[id-1];
   if(!dossier||language==='de'||language==='en')return dossier;
-  const localized = pack?.locale === language ? pack.bosses[id] : undefined;
+  const localized = isValidCollectionLore(language, pack) ? pack.bosses[id] : undefined;
   if (localized) {
     const [title, origin, current] = localized;
     return { title, story: [origin, current] };
   }
-  if(![dossier.title,...dossier.story].some(text=>hasTranslation(language,text)))return dossier;
+  if (supplementalCollectionLocales.has(language) || ![dossier.title, ...dossier.story].every(text => hasTranslation(language, text))) {
+    reportLocalizationFailure(language, `collection-lore/boss/${id}`, 'missing');
+    return { title: translate(language, 'Content unavailable. Please retry.'), story: [] };
+  }
   return {title:translate(language,dossier.title),story:dossier.story.map(text=>translate(language,text))};
 }
 export const bossDossierLabel = (locale: string) => locale.toLowerCase().startsWith('de') ? 'Feindakte öffnen ↗' : translate(normalizeLocale(locale)??'en','Open dossier ↗');

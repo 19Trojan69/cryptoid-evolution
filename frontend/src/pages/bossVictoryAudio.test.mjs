@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { execFileSync } from 'node:child_process';
+import { historicalRuntimeSource, historicalRuntimeTree, assertPublishedRuntimePreserved } from '../../scripts/historicalRuntime.mjs';
 import ts from 'typescript';
 import { MusicPlayer } from './musicPlayback.ts';
 import { technicalContext } from './stabilityReport.mjs';
@@ -18,7 +18,7 @@ function visit(node) {
 }
 visit(ast);
 function ready(player, elapsed) {
-  const context = { state: { encounter: 'boss-clear' }, musicRef: { current: player },
+  const context = { state: { encounter: 'boss-clear', effects: [], rockEffects: [] }, musicRef: { current: player },
     clearTimerRef: { current: elapsed }, BOSS_CLEAR_DURATION_MS: 9350, timing: { clearMs: 1750 } };
   return vm.runInNewContext(`const victoryStillPlaying = ${expressions.get('victoryStillPlaying')}; ${expressions.get('clearFinished')}`, context);
 }
@@ -116,13 +116,14 @@ test('music progress and physical-heart state survive both bounded owner-report 
   assert.equal(technicalContext(reloadTechnicalContext(invalid)), null);
 });
 
-test('the whole GamePage retains published b92 behavior outside the exact audio wait and owner-counter additions', () => {
-  const ref = 'ac9525d8094bf1ad527d018b2bdc79f28a56c92d';
-  assert.equal(execFileSync('git', ['rev-parse', ref + '^{tree}'], { encoding: 'utf8' }).trim(),
+test('the historical victory fix retains b92 behavior and current published GamePage stays preserved', () => {
+  assert.equal(historicalRuntimeTree('victory-before'),
     '9f68861ff277ef7a4b92da7392d82611333c6a29');
-  const baseline = execFileSync('git', ['show', ref + ':frontend/src/pages/GamePage.tsx'], { encoding: 'utf8' });
-  const normalized = text.replace('    const music = musicRef.current?.audioAuditSnapshot;\n', '')
+  assert.equal(historicalRuntimeTree('victory-release'), 'd92cd586d6257357de893c2357960e6c2cd116bc');
+  const baseline = historicalRuntimeSource('victory-before', 'GamePage.tsx');
+  const normalized = historicalRuntimeSource('victory-release', 'GamePage.tsx').replace('    const music = musicRef.current?.audioAuditSnapshot;\n', '')
     .replace(',\n      musicState: music?.musicState, musicClockMs: music?.musicClockMs, musicMediaMs: music?.musicMediaMs,\n      musicPaused: music?.musicPaused, musicEnded: music?.musicEnded, musicTrack: music?.musicTrack,\n      bossHeartCollected: stateRef.current.encounter === \'boss-clear\' ? !!stateRef.current.bossHeartCollected : undefined', '')
     .replace('musicRef.current.waitingForEnd(clearTimerRef.current)', 'musicRef.current.playing && !musicRef.current.audio.ended');
   assert.equal(normalized, baseline);
+  assertPublishedRuntimePreserved('GamePage.tsx', text);
 });

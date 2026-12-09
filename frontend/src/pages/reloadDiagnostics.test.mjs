@@ -45,7 +45,8 @@ test('owner runtime collection is wired only to the verified owner game entry',(
   const main=fs.readFileSync(new URL('../main.tsx',import.meta.url),'utf8');
   const game=fs.readFileSync(new URL('./GamePage.tsx',import.meta.url),'utf8');
   assert.ok(!main.includes('installReloadDiagnostics'));
-  assert.ok(game.includes('return <GamePage ownerDiagnostics={canAdmin} />'));
+  assert.ok(game.includes('authReady && !isLoading && !authError'));
+  assert.ok(game.includes('<GamePage ownerDiagnostics={canAdmin} authenticated={isAuthenticated} />'));
   assert.ok(game.includes('if (ownerDiagnostics) installReloadDiagnostics();'));
   assert.ok(game.includes('ownerDiagnostics ? createReloadGameMonitor(diagnosticContext) : null'));
   assert.ok(game.includes('ownerDiagnostics ? createResourceTrendMonitor(ownerResourceContext) : null'));

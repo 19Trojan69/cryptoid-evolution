@@ -41,7 +41,7 @@ function host({ plan = null, available = true, adminMode = false, defer = false 
   const imports = {
     react, 'react/jsx-runtime': jsx, '../lib/axiosClient': { axiosClient: client }, '../config/piOAuth': { PI_AUTH_ATTEMPT_KEY: 'auth-epoch' },
     '../hooks/usePayments': { usePayments: () => ({ orderProduct: async (...args) => { orders.push(args); }, isLoading: false, paymentStatus: '' }) },
-    '../i18n': { useLocale: () => ({ t: value => value, locale: 'en' }) }, '../adminLocale': { adminText: value => value, useAdminLocale() {} },
+    '../i18n': { useLocale: () => ({ t: value => value, locale: 'en' }) }, '../adminLocale': { adminText: value => value, useAdminLocale() { return {t: value => value, locale:'en'}; } },
     '../components/PiPrice': { default: () => null }, './shipFleet': { shipSaveNetwork: 'mainnet' },
     './mainnetReadinessCopy': { readinessLabel: value => value, readinessReason: value => value.reason },
   };

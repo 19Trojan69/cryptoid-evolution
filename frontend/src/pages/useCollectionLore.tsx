@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useLocale } from '../i18n';
+import { reportLocalizationFailure, useLocale } from '../i18n';
 import type { Locale } from '../locales/config';
-import { supplementalCollectionLocales, type CollectionLore } from './collectionLore';
+import { isValidCollectionLore, supplementalCollectionLocales, type CollectionLore } from './collectionLore';
 
 export function useCollectionLore(locale: Locale, enabled = true) {
   const requested = enabled && supplementalCollectionLocales.has(locale);
@@ -13,13 +13,18 @@ export function useCollectionLore(locale: Locale, enabled = true) {
     void fetch(path, { signal: controller.signal, cache: 'no-cache' })
       .then(async response => {
         if (!response.ok) throw new Error('Collection language file unavailable');
-        const lore = await response.json() as CollectionLore;
-        if (lore?.locale !== locale || !lore.bosses || !lore.ships) throw new Error('Invalid collection language file');
+        const lore: unknown = await response.json();
+        if (!isValidCollectionLore(locale, lore)) throw new Error('Invalid collection language file');
         return lore;
       })
       .then(
         lore => { if (!controller.signal.aborted) setLoaded({ locale, lore }); },
-        () => { if (!controller.signal.aborted) setLoaded({ locale, lore: null }); },
+        () => {
+          if (!controller.signal.aborted) {
+            setLoaded({ locale, lore: null });
+            reportLocalizationFailure(locale, `collection-lore/${locale}`, 'missing');
+          }
+        },
       );
     return () => controller.abort();
   }, [requested, locale, loaded]);

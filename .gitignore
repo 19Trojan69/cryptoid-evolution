@@ -8,3 +8,6 @@ node_modules/
 **/build/
 docker-data
 .DS_Store
+
+# Reproducible browser evidence is uploaded by CI; reviewed reports live in docs.
+/localization-results/
