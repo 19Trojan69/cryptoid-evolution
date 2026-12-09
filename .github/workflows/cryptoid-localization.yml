@@ -54,7 +54,7 @@ jobs:
   browser-localization:
     needs: localization
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
@@ -95,7 +95,7 @@ jobs:
           path: localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/smoke
           retention-days: 30
       - name: Test all 19 languages in this selected viewport
-        timeout-minutes: 35
+        timeout-minutes: 45
         run: npm run test:browser:i18n --prefix frontend
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

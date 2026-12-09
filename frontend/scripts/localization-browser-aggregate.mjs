@@ -5,6 +5,7 @@ import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts
 import { requireStandaloneViewportEvidence, requireStandaloneReachability } from './localization-browser-wrapper-scope.mjs';
 import { originalFontEvidenceErrors } from './localization-browser-fonts.mjs';
 import { adminBrowserEvidenceErrors } from './localization-browser-admin.mjs';
+import { requireProductionLanguageRoute } from './localization-browser-language-route.mjs';
 
 export const browserEngines = Object.freeze(['chromium', 'webkit']);
 export const browserViewportProfiles = Object.freeze([
@@ -155,12 +156,10 @@ export function aggregateBrowserReports(reports, options = {}) {
       if (network === 'testnet') scoped(entry.checks?.includes('actual-admin-audio-labels-and-button-glyph-bounds-without-playback'),
         `${entry.locale}: actual audio checks view was not verified`);
       scoped(Array.isArray(entry.languageRoutes) && entry.languageRoutes.length === 3
-        && entry.languageRoutes.every(route => record(route) && route.route === 'quick-access/settings/language'
-          && route.actualProductionControls === true && route.quickAccessPaused === true
-          && route.systemMenuPaused === true && route.pickerPaused === true
-          && route.closed?.actualCloseControl === true && route.closed.systemMenuClosed === true
-          && route.closed.homePaused === false),
-      `${entry.locale}: actual settings route and home pause lifecycle were not verified`);
+        && entry.languageRoutes.every(route => {
+          try { requireProductionLanguageRoute(route, { viewport: expectedProfile?.viewport }); return true; } catch { return false; }
+        }),
+      `${entry.locale}: actual settings route, native pointer evidence and home pause lifecycle were not verified`);
       const galaxy = entry.galaxy;
       scoped(record(galaxy) && galaxy.actualComponent === true && galaxy.guest === true
         && galaxy.levelButtons === 500 && galaxy.launchesAttempted === 0

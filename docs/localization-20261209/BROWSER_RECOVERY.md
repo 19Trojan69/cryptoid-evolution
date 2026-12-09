@@ -56,7 +56,7 @@ Fällen gespeichert. Ein Absturz oder unerwartetes Trennen des Browsers bleibt e
 Fehler. Die fünf bisherigen Negativkontrollen bleiben verpflichtend und laufen in
 separat begrenzten Browserabschnitten.
 
-Zehn gezielte Lifecycle-Regressionen prüfen unter anderem echte Kindprozesse mit
+Elf gezielte Lifecycle-Regressionen prüfen unter anderem echte Kindprozesse mit
 nie endendem Browserstart, Auswerten und Aufräumen. Diese müssen selbstständig mit
 Status 1 enden und einen Fehlerbericht hinterlassen. Das beweist die begrenzte
 Fehlerbehandlung, noch keinen erfolgreichen vollständigen Browserlauf.
@@ -65,11 +65,57 @@ Push und Pull-Request-Aktualisierung derselben Quellbranch teilen sich eine
 Workflow-Gruppe. Ein neuer Lauf ersetzt einen veralteten oder doppelten Lauf;
 die sechs Browserprofile und alle 114 Pflichtfälle bleiben erhalten.
 
+Die vollständige Profilstufe erhält mit den zusätzlichen Beleg- und Audioprüfungen
+45 Minuten, der gesamte Browserjob 55 Minuten einschließlich Installation und
+Artefaktübertragung. Ein beobachteter WebKit-Runner benötigte bereits 121 Sekunden
+für seinen englischen Smoke-Fall. Die Grenze je Sprachfall bleibt unverändert
+bei 180 Sekunden; diese zusätzliche Gesamtzeit verlängert keinen hängenden Fall.
+
 Für eine gezielte Vorprüfung lässt sich ausschließlich im Smoke-Modus mit
 `CRYPTOID_BROWSER_SMOKE_LOCALE=fr` beispielsweise Französisch auswählen. Ohne
 Angabe bleibt die Vorprüfung Englisch. Der vollständige Modus akzeptiert keine
 Sprachauswahl und prüft weiterhin alle 19 Sprachen; Smoke-Berichte sind im
 Gesamtprüfer grundsätzlich keine vollständigen Sprachnachweise.
+
+## Tatsächliche Sprachauswahl und Eingabereihenfolge
+
+Der Testnet-WebKit-Desktopfall für Slowakisch stürzte beim dritten Öffnen der
+Sprachauswahl während Playwrights implizitem Scrollen ab. Die Ursache des
+Browserabsturzes ist damit nicht bestimmt. Die bisherige Bedienfolge wartete
+jedoch nicht auf den vorhandenen Scroll-/Fokus-Callback von `SystemSettings`.
+Die Prüfung wartet nun auf den tatsächlich fokussierten Sprachabschnitt und
+führt anschließend eine echte Mausbewegung und einen nativen Mausklick aus.
+
+Vor dem Klick müssen der reale ARIA-Dialog, das Bedienelement und sämtliche
+Vorfahren bis HTML sichtbar, verbunden und innerhalb ihrer Begrenzungen liegen.
+Treffertest, stabile Geometrie nach dem unveränderten Hover-Effekt sowie feste
+Dokument-/Panelpositionen werden protokolliert. Drei vertrauenswürdige Ereignisse
+(`pointerdown`, `mousedown`, `click`) müssen das tatsächliche Bedienelement
+erreichen. Alle drei Sprachwechselwege jedes Falls tragen diesen Nachweis;
+der Gesamtprüfer validiert ihn erneut. Die getrennten Prüfregeln für native
+`dialog`-Elemente bleiben unverändert.
+
+## Präzisierter Scrollbefund
+
+Im anschließenden [Testnet-Lauf 48316665904](https://github.com/19Trojan69/cryptoid-evolution/actions/runs/48316665904)
+bestand Englisch; der deutsche Chromium-Hochformatfall wurde nach 180 Sekunden
+begrenzt beendet. Bis dahin waren alle zehn Galaxieregionen, vier Stationsdialoge,
+die 320-Pixel-Prüfung und 47 Positionen des tatsächlichen Galaxiescrollers ohne
+Layoutfehler geprüft. Der folgende `Locator.evaluate`-Aufruf blieb offen. Der
+englische Fall hatte denselben Scrollbereich mit 96 Positionen vollständig geprüft.
+Das neue Zeitlimit machte damit einen zuvor nicht zugeordneten Hänger lokalisierbar.
+
+Der Befund unterscheidet noch nicht zwischen dem Scrollsetter im Browser und den
+zusätzlichen ElementHandle-/Protokollaufrufen von `Locator.evaluate`. Es wurde kein
+Produktfehler der Spielmechanik oder der deutschen Übersetzungen daraus abgeleitet.
+
+Die nachfolgende Prüferkorrektur verwendet pro Scrollposition einen synchronen
+`page.evaluate`-Aufruf mit dem bereits markierten, verbundenen DOM-Element. Sie
+kontrolliert den tatsächlich erreichten Offset und die Abmessungen. Alle geplanten
+Scrollpositionen und anschließenden Layoutprüfungen bleiben erhalten. Bereich,
+Index, Sollposition sowie Setzen und Messen werden getrennt protokolliert; jeder
+Fehler erhält seinen eigenen Stack. Fehlende oder abgetrennte Ziele und unpassende
+Positionsrückmeldungen ergeben Fehler statt ausgelassener Prüfschritte.
 
 ## Tatsächliche Admin-Oberflächen
 
@@ -91,6 +137,13 @@ Textrechtecke innerhalb der jeweiligen Schaltfläche. Das Hochformat enthält
 zusätzlich eine Breite von 320 CSS-Pixeln. Eine bloße Aussage `passed: true`
 ersetzt diese Beobachtungen nicht: Der Gesamtprüfer verlangt die Netz-, Beleg-,
 Text- und Geometrienachweise ausdrücklich.
+
+Diese zusätzliche Prüfung fand auf Testnet einen tatsächlichen Überlauf bei den
+langen Einzelwörtern `Скорострельность` und `Fegyverfejlesztés`. Die Audioschaltflächen
+erlauben deshalb nun einen notwendigen Umbruch innerhalb eines zu langen Wortes
+(`overflow-wrap: anywhere`) und besitzen keine erzwungene Mindestbreite des Inhalts.
+Die CSS-Regel ist auf die direkten Audioschaltflächen des Testnet-Adminbereichs
+beschränkt. Ein erneuter vollständiger Browsernachweis muss diese Korrektur prüfen.
 
 ## Abnahmegrenze
 

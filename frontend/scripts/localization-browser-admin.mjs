@@ -96,6 +96,11 @@ export async function verifyAdminAudio({ page, network, profile, entry, capture,
     const sample = { width: page.viewportSize().width, buttons }; evidence.samples.push(sample);
     assert.equal(buttons.length, 17);
     assert.ok(buttons.every(button => button.actual === button.expected), 'All actual audio labels must be translated');
+    const overflowIndex = buttons.findIndex(button => !button.fits || button.bounds.height < 44);
+    if (overflowIndex !== -1) {
+      await page.locator('.admin-sound-grid > button').nth(overflowIndex).scrollIntoViewIfNeeded();
+      await capture(`${name}-button-overflow`);
+    }
     assert.ok(buttons.every(button => button.fits && button.bounds.height >= 44),
       `Audio text must remain inside its own reachable button: ${JSON.stringify(buttons.filter(button => !button.fits || button.bounds.height < 44))}`);
     await scanScrollAreas(page, name, entry, capture);

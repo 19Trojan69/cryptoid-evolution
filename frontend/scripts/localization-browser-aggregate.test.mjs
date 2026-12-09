@@ -16,6 +16,29 @@ import { adminAudioSources, adminReceiptFieldSources, adminBrowserEvidenceErrors
 
 const expected = { network: 'testnet', sourceCommit: 'a'.repeat(40) };
 const clone = value => structuredClone(value);
+function languageRoute(profile) {
+  const bounds = (left, top, width, height) => ({ left, top, right: left + width, bottom: top + height, width, height });
+  const frame = bounds(0, 0, profile.viewport.width, profile.viewport.height), target = bounds(20, 30, 180, 48);
+  const state = { selector: '#home-settings-language .language-change', connected: true, ariaModal: true, nativeModal: false,
+    target, point: { x: 110, y: 54 }, viewport: clone(profile.viewport), document: { x: 0, y: 0 },
+    panel: { tag: 'SECTION', id: '', className: 'system-menu-panel', bounds: frame, x: 0, y: 0,
+      width: frame.width, height: frame.height, contentWidth: frame.width, contentHeight: frame.height },
+    activeElement: { tag: 'DIV', id: 'home-settings-language', className: '' }, reachesDocumentElement: true,
+    ancestors: ['BUTTON', 'SECTION', 'DIV', 'BODY', 'HTML'].map((tag, index) => ({ tag, id: '', className: '',
+      bounds: index ? frame : target, connected: true, painted: true, inert: false, disabled: false,
+      overflowX: 'visible', overflowY: 'visible', clientLeft: 0, clientTop: 0,
+      clientWidth: index ? frame.width : target.width, clientHeight: index ? frame.height : target.height,
+    })), hitWithinTarget: true, hit: { tag: 'BUTTON', id: '', className: 'language-change' },
+  };
+  return { route: 'quick-access/settings/language', actualProductionControls: true,
+    quickAccessPaused: true, systemMenuPaused: true, pickerPaused: true, phase: 'complete',
+    steps: ['quick-access-click', 'settings-language-click', 'language-section-focus', 'pointer/native-click', 'pointer/verified', 'picker-open', 'complete'],
+    pointer: { method: 'native-pointer', implicitScroll: false,
+      ...Object.fromEntries(['prepared', 'settled', 'hovered', 'hoverSettled', 'armed'].map(name => [name, clone(state)])),
+      receipt: { documentAfterClick: { x: 0, y: 0 }, events: ['pointerdown', 'mousedown', 'click'].map(type => ({ type, trusted: true, button: 0, x: 110, y: 54 })) },
+    }, closed: { actualCloseControl: true, systemMenuClosed: true, homePaused: false },
+  };
+}
 const nativeKeys = () => ({ home: 'Home', end: 'End' });
 const nativeStates = () => ['Home', 'End'].map((key, index) => ({
   key, top: index === 0 ? 0 : 3840, height: 160, contentHeight: 4000,
@@ -113,9 +136,7 @@ function reports() {
         'actual-admin-audio-labels-and-button-glyph-bounds-without-playback',
         'actual-guest-galaxy-map-all10-region-titles-and-read-only-station-dialogs',
         'both-public-wrapper-pages-localized-including-titles-parameters-controls-and-manual-persistence'],
-      languageRoutes: Array.from({ length: 3 }, () => ({ route: 'quick-access/settings/language', actualProductionControls: true,
-        quickAccessPaused: true, systemMenuPaused: true, pickerPaused: true,
-        closed: { actualCloseControl: true, systemMenuClosed: true, homePaused: false } })),
+      languageRoutes: Array.from({ length: 3 }, () => languageRoute(profile)),
       galaxy: { actualComponent: true, guest: true,
         regionTitles: regionSources.map(source => ({ source, expected: `synthetic ${locale}: ${source}`, actual: `synthetic ${locale}: ${source}` })),
         levelButtons: 500, stationDialogs: ['stage', 'mini', 'boss', 'trade'], launchesAttempted: 0,
@@ -245,6 +266,16 @@ for (const [name, mutate] of [
   ['external picker bypasses actual Shop route', r => { r[0].cases[0].languageRoutes[0].route = 'external-fixture-picker'; }],
   ['home not paused under actual language picker', r => { r[0].cases[0].languageRoutes[0].pickerPaused = false; }],
   ['actual settings close was not observed', r => { delete r[0].cases[0].languageRoutes[0].closed; }],
+  ['language route missing native input receipt', r => { delete r[0].cases[0].languageRoutes[0].pointer; }],
+  ['language route did not await production section focus', r => { r[0].cases[0].languageRoutes[0].pointer.prepared.activeElement.id = 'other'; }],
+  ['language route has no ordered subphase proof', r => { r[0].cases[0].languageRoutes[0].steps.reverse(); }],
+  ['language target is covered despite successful route flags', r => { r[0].cases[0].languageRoutes[0].pointer.armed.hitWithinTarget = false; }],
+  ['language target is outside an outer ancestor clip', r => { const a = r[0].cases[0].languageRoutes[0].pointer.armed.ancestors.at(-1); a.overflowY = 'hidden'; a.clientHeight = 50; }],
+  ['language native events absent', r => { r[0].cases[0].languageRoutes[0].pointer.receipt.events = []; }],
+  ['language DOM click masquerades as native input', r => { r[0].cases[0].languageRoutes[0].pointer.receipt.events[2].trusted = false; }],
+  ['language click changed document position', r => { r[0].cases[0].languageRoutes[0].pointer.receipt.documentAfterClick.y = 10; }],
+  ['language pointer proof uses another viewport', r => { r[0].cases[0].languageRoutes[0].pointer.armed.viewport.width++; }],
+  ['language pointer moves before the click', r => { const s = r[0].cases[0].languageRoutes[0].pointer.armed; s.target.left += 2; s.target.right += 2; s.point.x += 2; }],
   ['missing real glyph versus empty-decoration control', r => { r[0].negativeTests = r[0].negativeTests.filter(control => control.name !== 'glyph-clipping-detected-with-empty-pseudo-decoration-positive-control'); }],
   ['case error despite pass flag', r => { r[0].cases[0].error = 'stopped'; }],
   ['blocked write attempt', r => { r[0].cases[0].networkSafety.blockedWrites.push({ method: 'POST' }); }],

@@ -88,6 +88,22 @@ test('startup rejection is persisted even before a context or page exists', asyn
   assert.equal(failures[0].phase, 'browser-launch');
 });
 
+test('each failure retains its own caller stack after an earlier error was already saved', async () => {
+  const failures = [], body = new Error('original scan failure'), cleanup = new Error('later cleanup failure');
+  const result = await runBrowserLifecycle({
+    launch: async () => new FakeBrowser(),
+    onFailure: (error, evidence) => failures.push(evidence),
+    run: async scope => { scope.setPhase('galaxy/scroll-186/47/set-scroll@24158'); throw body; },
+    cleanup: async () => { throw cleanup; },
+  });
+  assert.equal(result.passed, false);
+  assert.equal(failures.length, 2);
+  assert.equal(failures[0].phase, 'galaxy/scroll-186/47/set-scroll@24158');
+  assert.equal(failures[0].stack, body.stack);
+  assert.equal(failures[1].kind, 'context-close-error');
+  assert.equal(failures[1].stack, cleanup.stack);
+});
+
 test('hanging failure diagnostics have their own host bound and preserve the original error', async () => {
   const failures = [];
   let cleaned = false;

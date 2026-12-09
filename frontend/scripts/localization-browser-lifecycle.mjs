@@ -23,7 +23,8 @@ export async function runBrowserLifecycle({ launch, run, cleanup, diagnose, onFa
   const started = Date.now(), failures = [], watched = new WeakSet();
   const setPhase = value => { if (!finished) { phase = value; onPhase?.(value); } };
   const fail = (error, kind = 'case-error') => {
-    const evidence = { kind, phase, error: String(error), elapsedMs: Date.now() - started };
+    const evidence = { kind, phase, error: String(error), stack: typeof error?.stack === 'string' ? error.stack : null,
+      elapsedMs: Date.now() - started };
     failures.push(evidence);
     // This callback must persist the failure before any request to a failed page.
     onFailure(error, evidence);
