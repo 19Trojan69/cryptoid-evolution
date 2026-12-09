@@ -6,9 +6,10 @@ import { createServer } from 'vite';
 import { chromium, webkit } from 'playwright';
 import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts';
 import { browserViewportProfiles, productionFontSpecs, selectBrowserProfiles } from './localization-browser-aggregate.mjs';
-import { createOriginalFontCache, loadRegisteredProductionFonts, originalFontUrl } from './localization-browser-fonts.mjs';
+import { createOriginalFontCache, loadRegisteredProductionFonts, originalFontEvidenceErrors } from './localization-browser-fonts.mjs';
 import { nativeDialogClick } from './localization-browser-input.mjs';
 import { openProductionLanguagePicker, closeProductionLanguageSettings } from './localization-browser-language-route.mjs';
+import { inspectStandaloneViewport, requireStandaloneViewportEvidence, requireStandaloneReachability } from './localization-browser-wrapper-scope.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const engine = process.env.CRYPTOID_BROWSER_ENGINE || 'chromium';
@@ -45,7 +46,7 @@ const report = { schemaVersion: 2, network, engine, sourceCommit: process.env.GI
   fixtureOnly: true, productionPayments: false, productionDatabaseWrites: false,
   physicalIPhone: false, physicalAndroid: false, realPiBrowser: false,
   permittedExternalFontHosts: ['fonts.googleapis.com', 'fonts.gstatic.com'], productionWebFontMetricsVerified: false,
-  originalFontAssets: [], originalFontFailures: [], nativeInputProbes: [],
+  originalFontAssets: [], originalFontFailures: [], originalFontStylesheets: [], originalFontEvidenceErrors: [], nativeInputProbes: [],
   touchGestureVerified: false,
   termsInputScope: 'All profiles inspect native DOM scroll positions. Wheel and keyboard are additionally exercised on the actual Terms UI in a desktop-input context at the same CSS dimensions; mobile gestures are not claimed.',
   cinematicFrames: { scenes: ['campaign', 'drazevorn'], selection: 'longest-localized-cue-midpoint', actualRenderer: true, audioPlayed: false },
@@ -62,7 +63,7 @@ for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
   save(); process.exit(signal === 'SIGINT' ? 130 : 143);
 });
 let server, browser, origin, url;
-const serveOriginalFont = createOriginalFontCache(report.originalFontAssets, report.originalFontFailures);
+const serveOriginalFont = createOriginalFontCache(report.originalFontAssets, report.originalFontFailures, report.originalFontStylesheets);
 const nativeProbeCache = new Map();
 
 async function contextFor(locale, profile) {
@@ -78,6 +79,8 @@ async function contextFor(locale, profile) {
     const request = route.request(), address = new URL(request.url());
     if (!['GET', 'HEAD'].includes(request.method())) {
       context.localizationSafety.blockedWrites.push({ method: request.method(), path: address.pathname });
+      if (request.resourceType() === 'font' || ['fonts.googleapis.com', 'fonts.gstatic.com'].includes(address.hostname))
+        return serveOriginalFont.block(route, 'Only original font GET requests are permitted');
       return route.abort('blockedbyclient');
     }
     if (address.origin === origin) {
@@ -90,7 +93,9 @@ async function contextFor(locale, profile) {
       return route.continue();
     }
     if (['data:', 'blob:'].includes(address.protocol)) return route.continue();
-    if (request.method() === 'GET' && originalFontUrl(address.href)) return serveOriginalFont(route);
+    if (request.method() === 'GET' && serveOriginalFont.allowed(address.href)) return serveOriginalFont(route);
+    if (request.resourceType() === 'font' || ['fonts.googleapis.com', 'fonts.gstatic.com'].includes(address.hostname))
+      return serveOriginalFont.block(route, 'Request was not declared by an original CSS response');
     return route.abort('blockedbyclient');
   });
   return context;
@@ -453,7 +458,7 @@ async function layout(page) {
 }
 
 /** Visit every scroll interval, including paragraphs below the first screen and nested drawers. */
-async function scanScrollAreas(page, view, entry, capture) {
+async function scanScrollAreas(page, view, entry, capture, { observe } = {}) {
   const areas = await page.evaluate(() => {
     document.querySelectorAll('[data-localization-scroll]').forEach(node => node.removeAttribute('data-localization-scroll'));
     const dialogs = [...document.querySelectorAll('dialog[open], [role="dialog"][aria-modal="true"]')].filter(node => node.getBoundingClientRect().width > 0);
@@ -478,6 +483,7 @@ async function scanScrollAreas(page, view, entry, capture) {
     for (const [index, top] of positions.entries()) {
       await target.evaluate((node, top) => { node.scrollTop = top; }, top);
       entry.layouts.push({ view: `${view}/${area.id}/${index}`, ...await layout(page) });
+      if (observe) await observe();
     }
     await capture(`${view}-${area.id}-bottom`);
     await target.evaluate(node => { node.scrollTop = 0; });
@@ -534,7 +540,7 @@ async function verifyStandaloneDocuments(profile, locale, entry, capture) {
   // The real wrappers are tested, while iframe navigations are replaced with an
   // explicit empty read-only document. Actual game UI has its separate fixture.
   await context.route('**/*', route => route.request().isNavigationRequest() && route.request().frame().parentFrame()
-    ? route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><html><head><title>Isolated verification frame</title></head><body></body></html>' })
+    ? route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><html data-localization-synthetic-frame="cryptoid-empty-read-only"><head><title>Isolated verification frame</title></head><body></body></html>' })
     : route.fallback());
   const page = await context.newPage();
   page.on('pageerror', error => entry.pageErrors.push(error.message));
@@ -542,6 +548,12 @@ async function verifyStandaloneDocuments(profile, locale, entry, capture) {
   try {
     for (const name of ['mobile', 'galaxy']) {
       entry.phase = `standalone-${name}`;
+      const viewportSamples = [];
+      const observe = async () => {
+        const evidence = await page.evaluate(inspectStandaloneViewport, name);
+        viewportSamples.push(evidence); return evidence;
+      };
+      const captureWrapper = async view => capture(view, page, await observe());
       await page.goto(`${origin}/${name}-layout-check.html`, { waitUntil: 'domcontentloaded' });
       const ready = expected => page.waitForFunction(code => document.documentElement.dataset.layoutLocaleReady === code,
         expected, { timeout: 15000 });
@@ -566,6 +578,8 @@ async function verifyStandaloneDocuments(profile, locale, entry, capture) {
       };
       await ready(locale);
       const initial = await inspect(locale); verify(initial);
+      await captureWrapper(`standalone-${name}-initial`);
+      await scanScrollAreas(page, `standalone-${name}-initial`, entry, captureWrapper, { observe });
       const alternate = supportedLocaleCodes[(supportedLocaleCodes.indexOf(locale) + 1) % supportedLocaleCodes.length];
       const select = code => page.evaluate(async code => {
         const { languagePreferences } = await import('/src/locales/preferences.ts');
@@ -603,10 +617,12 @@ async function verifyStandaloneDocuments(profile, locale, entry, capture) {
         assert.equal(await page.locator('#galaxy-check').evaluate(node => node.style.width), '375px');
         await page.locator('#viewport').selectOption('320');
       }
-      await capture(`standalone-${name}`, page);
-      await scanScrollAreas(page, `standalone-${name}`, entry, name => capture(name, page));
+      await captureWrapper(`standalone-${name}`);
+      await scanScrollAreas(page, `standalone-${name}`, entry, captureWrapper, { observe });
+      const reachability = requireStandaloneReachability(viewportSamples);
       entry.standaloneWrappers.push({ page: `${name}-layout-check.html`, embeddedFramesSynthetic: true,
-        localizedTexts: initial.texts.length, localizedTitles: initial.titles.length, manualPreferenceAndReload: true, controls: true });
+        localizedTexts: initial.texts.length, localizedTitles: initial.titles.length, manualPreferenceAndReload: true, controls: true,
+        viewportSamples, reachability });
     }
     assert.deepEqual(context.localizationSafety, { blockedWrites: [], unexpectedApi: [] }, 'Wrapper checks must never contact application APIs');
     entry.checks.push('both-public-wrapper-pages-localized-including-titles-parameters-controls-and-manual-persistence');
@@ -633,14 +649,19 @@ try {
     const page = await context.newPage();
     page.on('pageerror', error => entry.pageErrors.push(error.message));
     const directory = path.join(output, profile.name, locale); fs.mkdirSync(directory, { recursive: true });
-    async function capture(view, target = page) {
+    async function capture(view, target = page, standaloneEvidence = null) {
       const result = await layout(target); entry.layouts.push({ view, ...result });
-      assert.equal(result.language, documentLanguage(locale));
-      assert.equal(result.replacementCharacter, false, `${view}: replacement character`);
-      assert.ok(result.visibleTextElements > 0, `${view}: no visible text to inspect`);
+      // Preserve the actual page at failure, including an intentionally empty
+      // wrapper frame endpoint, before any verification can throw.
       const filename = `${view}.png`;
       await target.screenshot({ path: path.join(directory, filename), animations: 'disabled' });
       entry.screenshots.push(`${profile.name}/${locale}/${filename}`);
+      assert.equal(result.language, documentLanguage(locale));
+      assert.equal(result.replacementCharacter, false, `${view}: replacement character`);
+      if (standaloneEvidence) {
+        result.standaloneScope = requireStandaloneViewportEvidence(standaloneEvidence, result.visibleTextElements);
+        entry.layouts.at(-1).standaloneScope = result.standaloneScope;
+      } else assert.ok(result.visibleTextElements > 0, `${view}: no visible text to inspect`);
     }
     try {
       await boot(page);
@@ -906,7 +927,9 @@ try {
   await closeContext(traditional);
   report.productionWebFontMetricsVerified = report.cases.length === report.expectedCases
     && report.cases.every(entry => entry.fonts?.length === 4 && entry.fonts.every(font => font.loaded));
-  report.passed = report.errors.length === 0 && report.originalFontFailures.length === 0 && report.productionWebFontMetricsVerified;
+  report.originalFontEvidenceErrors = originalFontEvidenceErrors(report.originalFontAssets, report.originalFontStylesheets);
+  report.passed = report.errors.length === 0 && report.originalFontFailures.length === 0
+    && report.originalFontEvidenceErrors.length === 0 && report.productionWebFontMetricsVerified;
   report.profileMatrixPassed = !smoke && Boolean(profileFilter) && report.passed;
   report.all19LanguageMatrixPassed = !smoke && !profileFilter && report.passed;
 } catch (error) { report.errors.push({ infrastructure: String(error) }); console.error(JSON.stringify({ event: 'localization-browser-infrastructure-failure', mode: report.mode, error: String(error) })); }
@@ -914,8 +937,9 @@ finally {
   await browser?.close(); await server?.close();
   // Closing additional contexts may deliver a final asynchronous page/font
   // failure. A previously computed pass must never survive that late evidence.
+  report.originalFontEvidenceErrors = originalFontEvidenceErrors(report.originalFontAssets, report.originalFontStylesheets);
   report.passed = report.passed && report.errors.length === 0 && report.originalFontFailures.length === 0
-    && report.cases.every(entry => entry.passed && entry.pageErrors.length === 0 && entry.failures.length === 0);
+    && report.originalFontEvidenceErrors.length === 0 && report.cases.every(entry => entry.passed && entry.pageErrors.length === 0 && entry.failures.length === 0);
   report.profileMatrixPassed = !smoke && Boolean(profileFilter) && report.passed;
   report.all19LanguageMatrixPassed = !smoke && !profileFilter && report.passed;
   report.elapsedMs = Date.now() - reportStarted; save();

@@ -5,11 +5,13 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import {
   aggregateBrowserReports, selectBrowserProfiles, browserEngines, browserProfiles,
   browserViewportProfiles, productionFontSpecs,
 } from './localization-browser-aggregate.mjs';
 import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts';
+import { requireStandaloneReachability } from './localization-browser-wrapper-scope.mjs';
 
 const expected = { network: 'testnet', sourceCommit: 'a'.repeat(40) };
 const clone = value => structuredClone(value);
@@ -23,14 +25,45 @@ const nativeEvents = () => ['Home', 'End'].map(key => ({
 }));
 const regionSources = ['Genesis Sector', 'Violet Expanse', 'Inferno Belt', 'Frozen Frontier', 'Emerald Rift',
   'Golden Dominion', 'Void Abyss', 'Quantum Storm', 'Crimson Dominion', 'Final Singularity'];
+function wrapperScope(page) {
+  const kind = page.startsWith('mobile') ? 'mobile' : 'galaxy';
+  const sample = { page, pathname: '/' + page, kind, visibleOuterTextNodes: 10,
+    viewport: { width: 390, height: 844 },
+    frame: { id: kind === 'mobile' ? 'game' : 'galaxy-check', count: 1, syntheticMarker: 'cryptoid-empty-read-only',
+      bodyChildElements: 0, bodyText: '', visible: true,
+      bounds: { left: 35, top: -16, right: 355, bottom: 828, width: 320, height: 844 },
+      visibleBounds: { left: 35, top: 0, right: 355, bottom: 828, width: 320, height: 828 } },
+    localizedNodes: Array.from({ length: 10 }, (_, index) => ({ index, source: 'Synthetic wrapper source ' + index,
+      text: 'Synthetic translated wrapper text ' + index, kind: 'dom-text', rangeCount: 1, visibleRanges: [0], visibilityScope: 'actual-dom-glyph-ranges' })),
+    controls: [{ index: 0, id: 'size', tag: 'SELECT', reachable: true }] };
+  const empty = clone(sample); empty.visibleOuterTextNodes = 0;
+  empty.localizedNodes.forEach(node => { node.visibleRanges = []; }); empty.controls[0].reachable = false;
+  const viewportSamples = [sample, empty];
+  return { viewportSamples, reachability: requireStandaloneReachability(viewportSamples) };
+}
+function fontEvidence() {
+  const url = 'https://fonts.gstatic.com/s/oxanium/review/font.woff2';
+  const cssUrl = 'https://fonts.googleapis.com/css2?family=Oxanium';
+  const cssText = `@font-face { font-family: "Oxanium"; src: url("${url}") format("woff2"); }`;
+  const sha256 = createHash('sha256').update(cssText).digest('hex'), requestVariantSha256 = 'd'.repeat(64);
+  const transport = type => ({ originalContentType: type, originalContentEncoding: 'gzip', originalContentLength: '999',
+    deliveredContentType: type, deliveredContentEncoding: null, deliveredContentLength: null });
+  const source = { url: cssUrl, method: 'GET', status: 200, bytes: Buffer.byteLength(cssText), sha256,
+    requestVariantSha256, cssText, fontUrls: [url], transport: transport('text/css') };
+  return { originalFontFailures: [], originalFontEvidenceErrors: [], originalFontStylesheets: [source],
+    originalFontAssets: [{ url, kind: 'font', method: 'GET', status: 200, bytes: 16, sha256: 'f'.repeat(64),
+      requestVariantSha256, attempts: [{ attempt: 1, passed: true }], transport: transport('font/woff2'),
+      sourceCssBindings: [{ url: cssUrl, sha256, requestVariantSha256 }] },
+    { url: cssUrl, kind: 'stylesheet', method: 'GET', status: 200, bytes: source.bytes, sha256, requestVariantSha256,
+      attempts: [{ attempt: 1, passed: true }], transport: transport('text/css'), sourceCssBindings: [] }] };
+}
 function reports() {
   return browserEngines.flatMap(engine => browserViewportProfiles.map(profile => ({
     ...expected, schemaVersion: 2, engine, profileFilter: profile.name, profiles: [clone(profile)], mode: 'profile-matrix',
     passed: true, profileMatrixPassed: true, all19LanguageMatrixPassed: false, errors: [], expectedCases: 19,
     languages: [...supportedLocaleCodes], supportedLanguages: [...supportedLocaleCodes],
     productionWebFontMetricsVerified: true, fixtureOnly: true, productionPayments: false, productionDatabaseWrites: false,
-    originalFontFailures: [], originalFontAssets: [{ url: 'https://fonts.gstatic.com/s/oxanium/review/font.woff2',
-      method: 'GET', status: 200, bytes: 16, sha256: 'f'.repeat(64), requestVariantSha256: 'd'.repeat(64), attempts: [{ attempt: 1, passed: true }] }],
+    ...fontEvidence(),
     negativeTests: [
       'ancestor-clipping-detected-with-visible-and-native-scroll-positive-controls',
       'aria-hidden-prose-still-fails-with-binary-and-zero-area-label-positive-controls',
@@ -41,7 +74,7 @@ function reports() {
     cases: supportedLocaleCodes.map(locale => ({
       locale, profile: profile.name, passed: true, failures: [], pageErrors: [],
       networkSafety: { blockedWrites: [], unexpectedApi: [] }, transport: [{ method: 'GET' }],
-      fonts: productionFontSpecs.map(font => ({ font, loaded: true })), layouts: [{ issues: [] }],
+      fonts: productionFontSpecs.map(font => ({ font, loaded: true, registered: true, faceCount: 1 })), layouts: [{ issues: [] }],
       checks: ['first-start-regional-device-language', 'manual-picker-all19-persistence-and-return-events',
         'actual-shop-settings-route-pauses-home-during-language-selection',
         'actual-guest-hud-and-paused-weapon-drawer', 'all-three-ship-stages-and-expanded-details',
@@ -71,6 +104,7 @@ function reports() {
       phaseLabel: { localized: true, usesActualProductionCss: true, language: documentLanguage(locale) },
       standaloneWrappers: ['mobile-layout-check.html', 'galaxy-layout-check.html'].map(page => ({
         page, manualPreferenceAndReload: true, controls: true, embeddedFramesSynthetic: true, localizedTexts: 10, localizedTitles: 1,
+        ...wrapperScope(page),
       })),
     })),
   })));
@@ -124,6 +158,21 @@ for (const [name, mutate] of [
   ['unknown report schema', r => { r[0].schemaVersion = 99; }],
   ['runtime language fallback', r => { r[0].cases[0].failures.push({ source: 'missing' }); }],
   ['browser exception', r => { r[0].cases[0].pageErrors.push('render failure'); }],
+  ['missing original stylesheet bytes', r => { delete r[0].originalFontStylesheets; }],
+  ['missing explicit font evidence verdict', r => { delete r[0].originalFontEvidenceErrors; }],
+  ['changed CSS bytes with an old source hash', r => { r[0].originalFontStylesheets[0].cssText += ' '; }],
+  ['changed declared source list without matching original CSS', r => { r[0].originalFontStylesheets[0].fontUrls = ['https://fonts.gstatic.com/s/unlisted.woff2']; }],
+  ['font body lacking exact stylesheet source binding', r => { r[0].originalFontAssets[0].sourceCssBindings = []; }],
+  ['undeclared font URL on otherwise valid Google host', r => { r[0].originalFontAssets[0].url += '?not-declared'; }],
+  ['stale transport compression on decoded original bytes', r => { r[0].originalFontAssets[0].transport.deliveredContentEncoding = 'gzip'; }],
+  ['stale transport length on decoded original bytes', r => { r[0].originalFontAssets[0].transport.deliveredContentLength = '999'; }],
+  ['missing wrapper viewport observations', r => { delete r[0].cases[0].standaloneWrappers[0].viewportSamples; }],
+  ['textless ordinary page disguised as wrapper', r => { r[0].cases[0].standaloneWrappers[0].viewportSamples[1].pathname = '/'; }],
+  ['unmarked iframe does not justify a textless viewport', r => { r[0].cases[0].standaloneWrappers[0].viewportSamples[1].frame.syntheticMarker = null; }],
+  ['nonempty game iframe is not a wrapper-only proof', r => { r[0].cases[0].standaloneWrappers[0].viewportSamples[1].frame.bodyText = 'Actual game'; }],
+  ['hidden required wrapper text remains a failure', r => { r[0].cases[0].standaloneWrappers[0].viewportSamples[0].localizedNodes[0].visibleRanges = []; }],
+  ['unreachable wrapper control remains a failure', r => { r[0].cases[0].standaloneWrappers[0].viewportSamples[0].controls[0].reachable = false; }],
+  ['fabricated wrapper reachability flag cannot replace samples', r => { r[0].cases[0].standaloneWrappers[0].reachability.texts[0].reachable = false; }],
   ['external picker bypasses actual Shop route', r => { r[0].cases[0].languageRoutes[0].route = 'external-fixture-picker'; }],
   ['home not paused under actual language picker', r => { r[0].cases[0].languageRoutes[0].pickerPaused = false; }],
   ['actual settings close was not observed', r => { delete r[0].cases[0].languageRoutes[0].closed; }],
@@ -131,6 +180,9 @@ for (const [name, mutate] of [
   ['case error despite pass flag', r => { r[0].cases[0].error = 'stopped'; }],
   ['blocked write attempt', r => { r[0].cases[0].networkSafety.blockedWrites.push({ method: 'POST' }); }],
   ['unsafe synthetic transport', r => { r[0].cases[0].transport.push({ method: 'POST' }); }],
+  ['missing actual FontFace registration', r => { delete r[0].cases[0].fonts[0].registered; }],
+  ['missing real loaded face count', r => { delete r[0].cases[0].fonts[0].faceCount; }],
+  ['zero actual loaded faces despite a pass flag', r => { r[0].cases[0].fonts[0].faceCount = 0; }],
   ['missing webfont', r => { r[0].cases[0].fonts[0].loaded = false; }],
   ['duplicate font identity', r => { r[0].cases[0].fonts[1].font = r[0].cases[0].fonts[0].font; }],
   ['unnamed loaded fonts', r => { for (const f of r[0].cases[0].fonts) delete f.font; }],

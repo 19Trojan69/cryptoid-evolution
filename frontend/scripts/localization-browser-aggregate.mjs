@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts';
+import { requireStandaloneViewportEvidence, requireStandaloneReachability } from './localization-browser-wrapper-scope.mjs';
+import { originalFontEvidenceErrors } from './localization-browser-fonts.mjs';
 
 export const browserEngines = Object.freeze(['chromium', 'webkit']);
 export const browserViewportProfiles = Object.freeze([
@@ -39,6 +41,19 @@ const galaxyRegionSources = Object.freeze([
   'Genesis Sector', 'Violet Expanse', 'Inferno Belt', 'Frozen Frontier', 'Emerald Rift',
   'Golden Dominion', 'Void Abyss', 'Quantum Storm', 'Crimson Dominion', 'Final Singularity',
 ]);
+const standaloneScopeVerified = item => {
+  try {
+    if (!Array.isArray(item.viewportSamples) || !item.viewportSamples.length) return false;
+    for (const sample of item.viewportSamples) {
+      if (sample.page !== item.page) return false;
+      requireStandaloneViewportEvidence(sample, sample.visibleOuterTextNodes);
+    }
+    const observed = requireStandaloneReachability(item.viewportSamples);
+    return observed.texts.length === item.localizedTexts
+      && JSON.stringify(observed) === JSON.stringify(item.reachability)
+      && observed.embeddedGameContentVerified === false && observed.nativeOptionPopupVisualClaimed === false;
+  } catch { return false; }
+};
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const exactSet = (actual, expected) => Array.isArray(actual) && actual.length === expected.length
   && new Set(actual).size === actual.length && expected.every(item => actual.includes(item));
@@ -50,7 +65,8 @@ const profileMatches = (actual, expected) => record(actual) && record(expected)
   && actual.viewport.width === expected.viewport.width && actual.viewport.height === expected.viewport.height
   && actual.isMobile === expected.isMobile && actual.hasTouch === expected.hasTouch;
 const fontsVerified = fonts => Array.isArray(fonts)
-  && fonts.every(font => record(font) && font.loaded === true)
+  && fonts.every(font => record(font) && font.loaded === true && font.registered === true
+    && Number.isSafeInteger(font.faceCount) && font.faceCount > 0)
   && exactSet(fonts.map(font => font.font), productionFontSpecs);
 const nativeKeysVerified = keys => record(keys) && exactSet(Object.keys(keys), ['home', 'end'])
   && keys.home === 'Home' && keys.end === 'End';
@@ -66,22 +82,6 @@ const nativeKeyStatesVerified = states => Array.isArray(states) && states.length
 const nativeKeyEventsVerified = events => Array.isArray(events) && events.length === 2
   && events.every((event, index) => record(event) && event.key === ['Home', 'End'][index]
     && event.code === event.key && event.ctrlKey === false && event.defaultPrevented === false);
-const originalFontAssetVerified = asset => {
-  if (!record(asset)) return false;
-  try {
-    const url = new URL(asset.url);
-    if (url.protocol !== 'https:' || url.username || url.password
-      || !(url.hostname === 'fonts.googleapis.com' && url.pathname === '/css2'
-        || url.hostname === 'fonts.gstatic.com' && url.pathname.startsWith('/s/'))) return false;
-  } catch { return false; }
-  return asset.method === 'GET' && asset.status === 200 && Number.isSafeInteger(asset.bytes) && asset.bytes > 0
-    && typeof asset.sha256 === 'string' && /^[a-f0-9]{64}$/.test(asset.sha256)
-    && typeof asset.requestVariantSha256 === 'string' && /^[a-f0-9]{64}$/.test(asset.requestVariantSha256)
-    && Array.isArray(asset.attempts) && asset.attempts.length >= 1 && asset.attempts.length <= 3
-    && asset.attempts.every((attempt, index) => record(attempt) && attempt.attempt === index + 1
-      && attempt.passed === (index === asset.attempts.length - 1));
-};
-
 /** Individual viewport jobs never imply a complete release matrix. */
 export function selectBrowserProfiles(profiles, requested, smoke) {
   if (requested !== undefined && !browserProfiles.includes(requested)) {
@@ -122,9 +122,9 @@ export function aggregateBrowserReports(reports, options = {}) {
       && profileMatches(report.profiles[0], expectedProfile), 'Profile dimensions or mobile/touch flags mismatch');
     scoped(report.productionWebFontMetricsVerified === true, 'Production font metrics were not verified');
     scoped(empty(report.originalFontFailures), 'Original font fetching failed or lacks explicit verification');
-    scoped(Array.isArray(report.originalFontAssets) && report.originalFontAssets.length > 0
-      && report.originalFontAssets.every(originalFontAssetVerified),
-    'Original font GET byte/hash evidence is missing or invalid');
+    scoped(empty(report.originalFontEvidenceErrors)
+      && originalFontEvidenceErrors(report.originalFontAssets, report.originalFontStylesheets).length === 0,
+    'Original CSS bytes, declared font source binding, or safe transport evidence is missing or invalid');
     scoped(report.fixtureOnly === true && report.productionPayments === false && report.productionDatabaseWrites === false, 'Unsafe execution scope');
     scoped(Array.isArray(report.negativeTests) && report.negativeTests.every(item => record(item) && typeof item.name === 'string' && item.passed === true)
       && new Set(report.negativeTests.map(item => item.name)).size === report.negativeTests.length
@@ -190,7 +190,7 @@ export function aggregateBrowserReports(reports, options = {}) {
         && exactSet(entry.standaloneWrappers.map(item => item.page), ['mobile-layout-check.html', 'galaxy-layout-check.html'])
         && entry.standaloneWrappers.every(item => item.manualPreferenceAndReload === true && item.controls === true
           && item.embeddedFramesSynthetic === true && Number.isInteger(item.localizedTexts) && item.localizedTexts > 0
-          && item.localizedTitles === 1), `${entry.locale}: standalone wrapper checks incomplete`);
+          && item.localizedTitles === 1 && standaloneScopeVerified(item)), `${entry.locale}: standalone wrapper checks incomplete`);
     }
     scoped(exactSet(localLanguages, supportedLocaleCodes), 'Cases do not cover all nineteen languages exactly once');
   }

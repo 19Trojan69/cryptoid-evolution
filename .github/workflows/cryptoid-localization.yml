@@ -99,6 +99,24 @@ jobs:
           name: localization-browser-${{ matrix.engine }}-${{ matrix.profile }}
           path: localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full
           retention-days: 30
+      - name: Upload original visual review selection
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: localization-browser-visual-review-testnet-${{ matrix.engine }}-${{ matrix.profile }}
+          path: |
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/results.json
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/home.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/dossier.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/story-campaign.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/ship-stage-3.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/game-weapon-dialog.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/galaxy-narrow-320.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/legal-terms-geometry-last-paragraph.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/standalone-mobile-initial.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/standalone-galaxy-initial.png
+          if-no-files-found: warn
+          retention-days: 30
       - name: Upload compact profile result for exact aggregation
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
