@@ -240,6 +240,7 @@ for (const name of report.caseOrder) {
       while (await page.evaluate(() => performance.now()) < secondUntil) {
         await page.waitForTimeout(100); entry.secondTimeline.push(await sample(page, secondOption, 'second-real-language-selection-interval'));
       }
+      entry.secondTimeline.push(await sample(page, secondOption, 'second-real-language-selection-deadline-endpoint'));
       entry.secondFonts = await page.evaluate(loadRegisteredProductionFonts, { requested: productionFontSpecs });
       const vietnamese = await select('vi');
       if (vietnamese.passed && name === 'actual-production-settings-route') entry.finalSettingsClose = await closeProductionLanguageSettings(page);
