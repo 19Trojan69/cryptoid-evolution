@@ -309,3 +309,19 @@ test('late catalog release responses cannot cross an account or Admin-mode chang
   h.render('pilot-b:admin');assert.equal(h.state.release,null);
   h.requests[2].resolve({data:{offers:[],mainnetCommerceReleased:false}});await flush();assert.equal(h.state.release.commerce,false);
 });
+
+
+test('all 19 languages keep an absent hangar status empty without translating an empty source', () => {
+  for (const locale of Object.keys(languages)) {
+    resetLocalizationFailures();
+    const calls = [];
+    const t = (source, params) => { calls.push(source); return translate(locale, source, params); };
+    assert.equal(evaluate(initializer('hangarMessageText'), { hangarMessage: '', t }), '', locale);
+    assert.deepEqual(calls, [], `${locale}: absent status must not enter the catalog`);
+    assert.equal(evaluate(initializer('hangarMessageText'), { hangarMessage: 'Saved to your Pi account.', t }),
+      translate(locale, 'Saved to your Pi account.'), locale);
+    assert.equal(evaluate(initializer('hangarMessageText'), { hangarMessage: { ship: 'Grey Scout', status: 'EQUIPPED', count: 2 }, t }),
+      `Grey Scout · ${translate(locale, 'EQUIPPED')} ×2`, locale);
+    assert.deepEqual(getLocalizationFailures(), [], `${locale}: valid status rendering must not cause a fallback`);
+  }
+});

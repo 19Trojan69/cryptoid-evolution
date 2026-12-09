@@ -311,7 +311,7 @@ const Shop = () => {
     } finally { if (inventoryOwnerRef.current === owner) setAccountBusy(false); }
   };
   const [hangarMessage, setHangarMessage] = useState<string | { ship: string; status: string; count?: number }>("");
-  const hangarMessageText = typeof hangarMessage === "string" ? t(hangarMessage) : `${hangarMessage.ship} · ${t(hangarMessage.status)}${hangarMessage.count ? ` ×${hangarMessage.count}` : ""}`;
+  const hangarMessageText = typeof hangarMessage === "string" ? hangarMessage ? t(hangarMessage) : "" : `${hangarMessage.ship} · ${t(hangarMessage.status)}${hangarMessage.count ? ` ×${hangarMessage.count}` : ""}`;
   const [offers, setOffers] = useState<Offer[]>(() => [...hangarCatalog]);
   const catalogIdentity = `${shipSaveNetwork}:${accountUid ?? "guest"}:${adminMode}:${isAuthenticated}`;
   const catalogIdentityRef = useRef(catalogIdentity);

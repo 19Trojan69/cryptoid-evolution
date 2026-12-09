@@ -18,7 +18,7 @@ import '../../src/cockpitMenus.css';
 import '../../src/pages/admin.css';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { MemoryRouter } from 'react-router-dom';
+import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { getLocalizationFailures, reportLocalizationFailure, resetLocalizationFailures, useLocale } from '../../src/i18n';
 import { documentLanguage, supportedLocaleCodes } from '../../src/locales/config';
 import { axiosClient } from '../../src/lib/axiosClient';
@@ -194,7 +194,7 @@ function App() {
     transport: () => transport, supported: supportedLocaleCodes, network: shipSaveNetwork,
   };
   const close = () => setView('home');
-  return <MemoryRouter>
+  return <>
     <output data-qa-locale={selected.locale} data-qa-view={view} hidden>{selected.locale}</output>
     {view === 'home' && <Shop/>}
     {view === 'game' && <GamePage/>}
@@ -218,10 +218,11 @@ function App() {
     {view === 'story-campaign' && <StoryFrame scene="campaign"/>}
     {view === 'story-boss' && <StoryFrame scene="drazevorn"/>}
     {picker && <LanguagePicker onClose={() => setPicker(false)}/>}
-  </MemoryRouter>;
+  </>;
 }
 
-createRoot(document.getElementById('root')!).render(<App/>);
+const router = createMemoryRouter([{ path: '*', element: <App/> }], { initialEntries: ['/'] });
+createRoot(document.getElementById('root')!).render(<RouterProvider router={router}/>);
 
 declare global {
   interface Window { localizationQA: {
