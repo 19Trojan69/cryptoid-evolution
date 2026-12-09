@@ -1,0 +1,63 @@
+(node:12) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-evolution/backend/src/bossNames.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-evolution/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ release rejects removed French translation (3627.625581ms)
+✔ release rejects removed Thai translation (1532.564713ms)
+✔ release rejects Vietnamese replaced with English (1320.970812ms)
+✔ release rejects empty catalog entry (1546.28755ms)
+✔ release rejects wrong catalog value type (1563.723954ms)
+✔ release rejects missing required placeholder (1299.119592ms)
+✔ release rejects a newly added unlocalized JSX sentence in any component (1228.246949ms)
+✔ release rejects an unreadable Collection Lore file instead of skipping its locale (1332.723264ms)
+✔ release rejects a missing supported language independently of catalogs (1283.459724ms)
+✔ release rejects silently enabling a prepared twentieth language (1304.69625ms)
+✔ indirect and renamed translation calls are inventoried without filename conventions (1266.867653ms)
+✔ typed tables preserve translated tuple and object fields through callbacks without collecting route IDs (1291.381266ms)
+✔ type wrappers cannot hide an unlocalized JSX value (1199.434875ms)
+✔ raw labels in mapped typed tables block release without treating internal keys as copy (1328.752254ms)
+✔ concatenated tables, typed callbacks and indirect accessibility labels remain in scope (1194.663707ms)
+✔ dynamic user props shadow same-named constants and cyclic values do not recurse forever (1352.83465ms)
+✔ English changes behind a stable alias invalidate every recorded target revision (0.911434ms)
+✔ emergency runtime fallbacks are observable and can fail a browser release harness (0.395803ms)
+✔ indirect metallic paint sources are mandatory and keep their paint context (1282.718546ms)
+✔ raw copy passed through a local render helper is blocked independent of helper and file names (1250.581944ms)
+✔ release blocks literal CSS generated content independently of filenames (1280.163193ms)
+✔ release blocks escaped CSS and custom property content independently of filenames (1413.033523ms)
+✔ release blocks CSS accessible alternative after a symbol independently of filenames (1576.774013ms)
+✔ release blocks SVG titles, descriptions and text independently of filenames (1699.624996ms)
+✔ release blocks HTML text and accessibility attributes independently of filenames (1211.994332ms)
+✔ release blocks HTML metadata and optional-end-tag options independently of filenames (1803.481176ms)
+✔ release blocks JavaScript Canvas methods and local aliases independently of filenames (1201.466573ms)
+✔ release blocks TypeScript Canvas helper arguments independently of filenames (1516.970302ms)
+✔ release blocks DOM assignments, fallback branches and inline scripts independently of filenames (1166.987615ms)
+✔ release blocks imperative DOM markup without technical tags or IDs independently of filenames (1585.773049ms)
+✔ release blocks generated CSS attribute and JSX variable sources independently of filenames (1485.164433ms)
+✔ release blocks Canvas template and concatenated copy independently of filenames (1364.32006ms)
+✔ localized asset contracts accept parameters and keep URLs, IDs, comments and user data outside copy (1381.592765ms)
+✔ release rejects incorrect HTML fallback (1247.027668ms)
+✔ release rejects missing HTML interpolation parameter (1401.038667ms)
+✔ release rejects invalid HTML parameter JSON (1474.069397ms)
+✔ release rejects missing static no-JavaScript language (1297.065772ms)
+✔ release rejects raw English in static French branch (1294.177098ms)
+✔ CSS content follows custom properties across shipped stylesheets and inline HTML (1462.733667ms)
+✔ independent review mutations cover generated HTML attributes, CSS setters and DOM accessibility properties (1590.604271ms)
+✔ changed reviewed media blocks the integrated release gate without inflating translated text counts (1069.023851ms)
+✔ all 150 active narrations and all 210 reviewed raster assets match actual bytes and review evidence (499.29142ms)
+✔ changed audio bytes require review through the injected reader without modifying an original file (212.701531ms)
+✔ a missing audio file blocks release instead of silently omitting media (224.26244ms)
+✔ changed raster bytes require review through the injected reader without modifying an original file (183.436073ms)
+✔ a missing raster file blocks release instead of silently omitting media (191.102429ms)
+✔ an additional raster file has no inherited directory exemption (213.281425ms)
+✔ changing an active scene audio reference requires a new exact-file review (174.183591ms)
+✔ original narration cannot retain its exception after losing a localized alternative (183.188583ms)
+✔ updating a file hash alone cannot reuse an earlier visual review (200.042639ms)
+✔ the contract cannot expand into private premium artwork and does not read such paths (215.005436ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57020.064148

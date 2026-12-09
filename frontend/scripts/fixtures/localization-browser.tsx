@@ -27,6 +27,7 @@ import TermsDialog from '../../src/components/TermsDialog';
 import LegalPage from '../../src/pages/LegalPage';
 import Shop from '../../src/pages/Shop';
 import GamePage from '../../src/pages/GamePage';
+import { GAME_DIAGNOSTICS_KEY } from '../../src/pages/gameDiagnostics';
 import GameGuide from '../../src/pages/GameGuide';
 import BossDossier from '../../src/pages/BossDossier';
 import CollectionCardView from '../../src/pages/CollectionCardView';
@@ -192,6 +193,7 @@ function App() {
     view, setView, openLanguage: () => setPicker(true), choose: selected.choose,
     failures: getLocalizationFailures, resetFailures: resetLocalizationFailures,
     transport: () => transport, supported: supportedLocaleCodes, network: shipSaveNetwork,
+    gameDiagnostics: () => JSON.parse(localStorage.getItem(GAME_DIAGNOSTICS_KEY) ?? '[]'),
   };
   const close = () => setView('home');
   return <>
@@ -229,6 +231,7 @@ declare global {
     locale: string; automatic: boolean; view: string; setView(view: string): void; openLanguage(): void;
     choose: ReturnType<typeof useLocale>['choose']; failures: typeof getLocalizationFailures;
     resetFailures: typeof resetLocalizationFailures; transport(): typeof transport; supported: readonly string[]; network: string;
+    gameDiagnostics(): { reason: string; errorName: string; frameMs?: number }[];
     exportCard?: () => Promise<{ bytes: number; width: number; height: number; type: string }>;
   }; }
 }

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-layout-check="galaxy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title data-i18n="Galaxy layout check · development QA">Galaxy layout check · development QA</title>
+<style>
+    *{box-sizing:border-box}body{margin:0;padding:16px;background:#050919;color:#efdbb6;font:14px system-ui}header{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}p{margin:0;max-width:65ch;font-size:12px;color:#b3c3dc}select{background:#14213c;color:inherit;border:1px solid #697b9e;padding:8px;border-radius:8px}iframe{display:block;width:320px;height:844px;border:0;box-shadow:0 0 0 1px #8491b3;margin:0 auto;background:#030616}main{overflow:auto}
+  </style>
+</head>
+<body>
+<header>
+  <label><span data-i18n="Layout viewport">Layout viewport</span> <select id="viewport">
+    <option data-i18n="{width} px · small phone" value="320" data-i18n-params="{&quot;width&quot;:320}">320 px · small phone</option><option data-i18n="{width} px · phone" value="375" data-i18n-params="{&quot;width&quot;:375}">375 px · phone</option><option data-i18n="{width} px · phone" value="390" data-i18n-params="{&quot;width&quot;:390}">390 px · phone</option><option data-i18n="{width} px · large phone" value="414" data-i18n-params="{&quot;width&quot;:414}">414 px · large phone</option><option data-i18n="{width} px · tablet" value="768" data-i18n-params="{&quot;width&quot;:768}">768 px · tablet</option>
+  </select></label>
+  <p data-i18n="Development QA only. This embeds the actual read-only /galaxy page without fixtures, simulated wins or rewards. Viewport checks do not emulate a physical device or Pi Browser.">Development QA only. This embeds the actual read-only /galaxy page without fixtures, simulated wins or rewards. Viewport checks do not emulate a physical device or Pi Browser.</p>
+</header>
+<main><iframe id="galaxy-check" title="Galaxy map layout" data-i18n-title="Galaxy map layout" src="/galaxy"></iframe></main>
+<script type="module" src="/src/standalone/layoutCheck.ts"></script>
+</body>
+</html>

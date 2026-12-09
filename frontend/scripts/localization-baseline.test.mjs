@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { materializePublishedTree, loadPublishedRuntime, strictResult } from './localization-baseline.mjs';
+import { indexHistoricalVisibleSources, mainnetMetaSource, testnetMetaSource } from './localization-historical-visible-sources.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = name => JSON.parse(gunzipSync(fs.readFileSync(path.join(root, `docs/localization-20261209/before/${name}`))).toString('utf8'));
@@ -155,3 +156,42 @@ test('native original and documented identity rules do not permit foreign render
   assert.equal(strictResult('th', { source: 'Play', language: 'en' }, '').reason, 'empty');
   assert.equal(strictResult('vi', { source: 'Play', language: 'en' }, 'Play').reason, 'untranslated-copy');
 });
+
+
+for (const [network, sha, ownMeta, otherMeta] of [
+  ['mainnet', 'ed587ca9e2722b29e0a3dd857363499b3fd078be', mainnetMetaSource, testnetMetaSource],
+  ['testnet', 'cf6d644238d63ac3928d843165538bc13a0d67d0', testnetMetaSource, mainnetMetaSource],
+]) {
+  test(`${network}: all 30 newly inventoried visible units already existed in authenticated CSS/HTML`, () => {
+    const snapshot = materializePublishedTree(sha);
+    try {
+      const result = indexHistoricalVisibleSources(snapshot);
+      assert.deepEqual(result.errors, []);
+      assert.equal([...result.entries.values()].filter(row => row.scope === 'comparable').length, 30);
+      assert.equal(result.entries.get(ownMeta).scope, 'comparable');
+      assert.equal(result.entries.get(otherMeta).scope, 'changed-source');
+      const mobile = result.entries.get('Viewport size');
+      assert.equal(mobile.variants[0].value, 'Ansichtsgröße');
+      assert.equal(mobile.variants[0].renderedLanguage, 'de');
+      assert.equal(strictResult('de', { source: 'Viewport size', language: 'en' }, mobile.variants[0].value, { ...mobile.variants[0], explicit: true }).valid, true);
+      assert.equal(strictResult('fr', { source: 'Viewport size', language: 'en' }, mobile.variants[0].value, { ...mobile.variants[0], explicit: false }).reason, 'foreign-render-path');
+      const size = result.entries.get('{width} × {height} · Short viewport');
+      assert.equal(size.variants[0].value, '{width} × {height} · Niedrige Ansicht');
+      assert.equal(size.evidence.occurrences[0].originalSource, '320 × 320 · Niedrige Ansicht');
+      assert.deepEqual(size.evidence.occurrences[0].fixedParameters, { width: 320, height: 320 });
+      assert.ok(result.entries.get('PHASED').evidence.occurrences.every(row => row.sink === 'css-content'));
+      assert.ok(result.entries.get('This view could not be measured. Reload it and try again.').evidence.occurrences.every(row => row.sink === 'dom-text'));
+      for (const row of result.entries.values()) if (row.scope === 'comparable') for (const occurrence of row.evidence.occurrences) {
+        assert.match(occurrence.gitBlob, /^[a-f0-9]{40}$/u);
+        assert.match(occurrence.sha256, /^[a-f0-9]{64}$/u);
+        assert.ok(occurrence.line > 0);
+        assert.ok(occurrence.originalSource.trim());
+      }
+      // Corrupting the materialized source cannot silently turn a lost alias into
+      // an excluded/"new" unit, and the original Git objects remain untouched.
+      fs.appendFileSync(path.join(snapshot.directory, 'frontend/src/index.css'), '\n.mutation::after{content:"Changed snapshot"}');
+      const corrupt = indexHistoricalVisibleSources(snapshot);
+      assert.ok(corrupt.errors.some(error => error.type === 'historical-visible-blob-mismatch'));
+    } finally { fs.rmSync(snapshot.directory, { recursive: true, force: true }); }
+  });
+}

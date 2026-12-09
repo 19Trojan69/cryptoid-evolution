@@ -68,6 +68,75 @@ Bei dynamischen Quellen ergänzt die Domänenprüfung die Syntaxanalyse. Die Sam
 behält Karten-IDs, Zeilenanzahl, eindeutige Titel und den Hash der Originalgeschichten
 als Pflichtbedingungen. Fehlende oder unlesbare Dateien sind Freigabefehler.
 
+### CSS, SVG, ausgeliefertes HTML und imperative Ausgabe
+
+`localization-visible-assets.mjs` erfasst sämtliche CSS-, HTML- und SVG-Dateien im
+Produktionsquellbaum und im öffentlichen Verzeichnis sowie die HTML-Einstiegspunkte.
+Inline-Skripte und öffentliche JavaScript-Dateien durchlaufen dieselbe TypeScript-
+Syntaxanalyse wie Spielkomponenten. Neue Dateinamen benötigen keine Sonderliste.
+
+CSS-`content` wird mit dem von Vite verwendeten PostCSS-Parser gelesen. Zeichenketten,
+CSS-Escapes, zugängliche Ersatztexte nach `/` sowie tatsächlich verwendete eigene
+CSS-Variablen werden erfasst, auch über mehrere Stylesheets und Inline-Stile hinweg.
+`attr(data-…)` bindet das entsprechende HTML-/JSX-Attribut in die Sichtbarkeitsprüfung
+ein. Leere dekorative Inhalte, Symbole und URLs werden nicht als Sprache gezählt.
+SVG-`text`, `title`, `desc` und zugängliche Attribute unterliegen derselben Kontrolle.
+
+Der HTML-Vertrag lautet `data-i18n="Originalquelle"` mit einem tatsächlich passenden
+sichtbaren Fallback. `data-i18n-params` enthält ein JSON-Objekt für die genau benannten
+Platzhalter; der Scanner prüft die Parameter und den vollständig interpolierten Fallback.
+`data-i18n-title`, `data-i18n-alt`, `data-i18n-placeholder`, `data-i18n-aria-label` und
+`data-i18n-content` erfassen ihre zugehörigen Attribute beziehungsweise Meta-Beschreibungen.
+Ein falsch beschrifteter Knoten wird durch das Markierungsattribut nicht automatisch gültig.
+
+Der JavaScript-freie Hinweis in `noscript` enthält für alle 19 Sprachen einen echten
+statischen Text mit `data-i18n-static="Originalquelle"` und `lang` (vereinfachtes Chinesisch:
+`zh-Hans`). Der Releasecheck verlangt die vollständige Sprachmenge und vergleicht jeden
+ausgelieferten Text mit dem tatsächlichen gültigen Katalogwert. Fehlende Sprachen oder
+englische Kopien in einer französischen Zeile blockieren die Freigabe.
+
+`fillText`/`strokeText`, `textContent`/`innerText`, HTML-Zuweisungen und sichtbare
+`setAttribute`-Werte werden auch in JS, MJS und TS erfasst. Dazu kommen
+`createTextNode`, `insertAdjacentText`, Textargumente von `append` sowie zugängliche
+DOM-Eigenschaften wie `alt` und `ariaLabel`. Sichtbare CSS-Variablen und `content`
+werden auch über `style.setProperty`, `style.content` und `style.cssText` geprüft. Die Prüfung verfolgt lokale
+Konstanten, Typumhüllungen, bedingte Fallbacks, Verkettungen, Template-Ausdrücke und die
+Parameter lokaler Renderhilfen. Bei HTML-Zeichenketten werden nur tatsächliche Texte und
+sichtbare Attribute gezählt; Elementnamen und IDs bleiben technische Struktur. Kommentare,
+JSON-Skriptblöcke, URLs in Ressourcenattributen und dynamische Benutzerdaten sind keine
+Übersetzungsquellen. Die zentralen API-Anzeigeverträge und der lokalisierte Arcade-Endvertrag
+bleiben getrennte Prüfbereiche: unfertige deutsche Backend-Templatefragmente werden nicht
+als endgültige deutsche Anzeige ausgegeben.
+
+Die eng begrenzten Ausnahmen für Originalmarken, SI-Sekunden, Kartenkennungen und
+Exportkopf stehen mit genauer Quelle, bei zusammengesetzten Ausgaben zusätzlich mit
+Datei und Ausgabesenke, in `visibleAssetIdentityExceptions`. Vollständige Web-/E-Mail-Adressen
+sind als technische Adressen erkennbar; ein beschreibender Text darum bleibt prüfpflichtig.
+Das dekorative Saturn-SVG trägt keine englische zugängliche Beschreibung mehr. Seine zwei
+bestehenden Verwendungen sind CSS-Hintergründe; die Grafik und Spielmechanik ändern sich nicht.
+
+Die Negativtests ergänzen rohe CSS-Inhalte, escaped CSS, dateiübergreifende CSS-Variablen,
+SVG-Titel/Beschreibungen, HTML-Text/Attribute/Meta-Inhalte, Canvas-Aufrufe, DOM-Zuweisungen,
+Inline-Skripte, HTML-Markup und fehlerhafte Fallback-/Parameter-/Noscript-Verträge. Positive
+Kontrollen erhalten interne IDs, nicht sichtbare Metadaten und Benutzereingaben.
+
+### Nachvollziehbare Erweiterung des historischen Vergleichs
+
+Die 30 zusätzlich erfassten aktiven Quellen je Netz sind in den veröffentlichten Git-Basen
+vorhanden. Die damalige deutsche Mobile-QA-Seite wird über überprüfte Originaltexte,
+Quellzeilen und Git-Blob-IDs auf die heutigen englischen Schlüssel abgebildet. Feste
+Viewport-Zahlen werden ausschließlich in die benannten Parameter derselben Anzeige
+überführt; Originalzahlen und Originaltext bleiben als Beleg erhalten. Die damalige
+Testnet-Bezeichnung in beiden Mobile-QA-Seiten ist ausdrücklich dokumentiert. Die
+unterschiedlichen Meta-Beschreibungen von Mainnet und Testnet bleiben getrennt.
+
+`localization-historical-visible-sources.mjs` prüft diese Zuordnungen an authentisch
+extrahierten Git-Dateien. Eine fehlende oder veränderte Belegdatei ist ein Auditfehler,
+keine automatisch ausgeschlossene „neue“ Quelle. Die unveränderten Legacy-Inventare
+bleiben erhalten. Die bisherige vergleichbare Auswertung ist unter
+`before/scope-history/pre-visible-assets/` mit ihren ursprünglichen Kompressionsnachweisen
+archiviert; die aktualisierte Auswertung enthält den erweiterten vergleichbaren Umfang.
+
 ## Originalsprache und erlaubte gleiche Schreibweisen
 
 `sourceLanguages.json` benennt die ursprüngliche Sprache der deutschen Verwaltungstexte.
@@ -119,6 +188,22 @@ Quellhash, die genauen Karten-IDs, die Absatzanzahl, nichtleere Texte und eindeu
 Boss-Titel. Der Releasecheck gleicht diesen Laufzeitvertrag mit den Originalgeschichten ab.
 Fehlerhafte Downloads werden vor dem Kartenrendern abgewiesen; die Lore-Funktionen
 geben bei fehlenden Sprachpaketen keine englische Geschichte zurück.
+
+## Eng begrenzter Originalmedienvertrag
+
+Originalsprecher und eingebettete Texte bestehender Kartenbilder erhalten keinen
+Übersetzungsprozentwert. `original-media-contract.json` bindet die 150 aktiven englischen
+Sprecherdateien und die 210 einzeln geprüften öffentlichen Kartenraster an genaue Pfade,
+Git-Blob-IDs, SHA-256-Prüfsummen und begründete Einzelbefunde. Der Prüfer liest die echten
+Dateibytes und die zugehörigen Review-Datensätze. Eine veränderte Datei, ein neues Raster,
+eine fehlende Datei oder ein geänderter aktiver Audioverweis verlangt eine neue Prüfung
+und blockiert die Freigabe. Es gibt keine Freistellung eines ganzen Assetverzeichnisses.
+
+Die aktive Audiozuordnung wird aus derselben Domänenanalyse gelesen; alle 19 lokalen
+Untertitel-, Laufschrift- und Slate-Alternativen müssen weiter vorhanden sein. Der Vertrag
+verändert keine Mediendateien und liest keine privaten verschlüsselten Premiumbilder.
+`originalMedia` im Inventar berichtet diese 360 Nachweise getrennt vom Textnenner. Eigene
+Negativtests und eine zusätzliche Inventar-Integrationmutation prüfen die Sperrwirkung.
 
 ## Änderungen am Originaltext
 

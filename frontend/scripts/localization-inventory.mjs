@@ -6,7 +6,9 @@ import ts from 'typescript';
 import { fileURLToPath } from 'node:url';
 import { translationRevisionState, checkTranslationRevisions, assertRevisionUpdate } from './localization-revisions.mjs';
 import { buildDomainInventory } from './localization-domains.mjs';
+import { buildOriginalMediaInventory } from './localization-original-media.mjs';
 import { backendUiSources } from './backend-localization-sources.mjs';
+import { collectVisibleAssets, collectMarkupVisibleCopy, collectCssVisibleCopy, visibleAttributeNames, isVisibleAssetIdentity, hasVisibleLetters } from './localization-visible-assets.mjs';
 import { languages, inspectTranslation, translate } from '../src/i18n.ts';
 import { completeLanguages, supportedLocaleCodes } from '../src/locales/config.ts';
 import { sourceLanguage, validateTranslationValue } from '../src/locales/validation.ts';
@@ -43,7 +45,7 @@ const texts = new Map();
 const unwrapped = [];
 const record = (source, file, _language = 'en', line = null) => {
   const language = sourceLanguage(source);
-  if (!source.trim() || !/[A-Za-z\u00c0-\u024f\u0400-\u04ff]/u.test(source.replace(/\{\w+\}/g, ''))) return;
+  if (!source.trim() || !hasVisibleLetters(source)) return;
   const key = `${language}:${source}`;
   const entry = texts.get(key) ?? { source, language, files: [], locations: [] };
   if (!entry.locations.some(item => item.file === file && item.line === line)) entry.locations.push({ file, line });
@@ -57,6 +59,15 @@ const template = node => {
   if (ts.isTemplateExpression(node)) return node.head.text + node.templateSpans.map((span, index) => `{value${index}}${span.literal.text}`).join('');
   return null;
 };
+const assetInventory = collectVisibleAssets({ sourceRoot: root, additionalDirectories: options.additionalSourceDirectories ?? [], inspect, locales: codes });
+const displayAttributes = new Set([...visibleAttributeNames, ...assetInventory.attributes]);
+const displayCssVariables = new Set(assetInventory.variables);
+registryErrors.push(...assetInventory.errors);
+for (const entry of assetInventory.entries) {
+  if (!entry.localized && isVisibleAssetIdentity(entry.source, entry.file, entry.sink)) continue;
+  record(entry.source, entry.file, 'en', entry.line);
+  if (!entry.localized) unwrapped.push({ file: entry.file, line: entry.line, source: entry.source, sink: entry.sink });
+}
 const properNames = new Set(['Cryptoid', 'Evolution', 'CRYPTOID EVOLUTION', 'Cryptoid Evolution – Trojan Wolf Games', 'Trojan Wolf Games', 'Pi', 'Mainnet', 'Testnet', 'Test-Pi', '· Testnet-Beta 0.11', 'NFTs']);
 const missionFiles = new Set([
   'GamePage.tsx', 'GameRoute.tsx', 'GameAccessGate.tsx', 'GameHudStats.tsx', 'GameSceneBoundary.tsx',
@@ -110,15 +121,21 @@ function scan(directory) {
   for (const item of fs.readdirSync(directory, { withFileTypes: true })) {
     const file = path.join(directory, item.name), name = item.name;
     if (item.isDirectory()) { if (name !== 'locales') scan(file); continue; }
-    if (!/\.tsx?$/.test(name) || /i18n|\.test\./.test(name)) continue;
-    const relative = path.relative(root, file);
-    const fileText = fs.readFileSync(file, 'utf8');
-    const source = ts.createSourceFile(file, fileText, ts.ScriptTarget.Latest, true, file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+    if (!/\.[cm]?[jt]sx?$/.test(name) || /^(?:i18n\.ts)$|\.(?:test|spec)\.|\.d\.ts$/.test(name)) continue;
+    scanScript(file, fs.readFileSync(file, 'utf8'), path.relative(root, file));
+  }
+}
+function scanScript(file, fileText, relative, lineOffset = 0) {
+    const name = path.basename(file);
+    const scriptKind = /\.[jt]sx$/.test(file) ? ts.ScriptKind.TSX : /\.[cm]?js$/.test(file) ? ts.ScriptKind.JS : ts.ScriptKind.TS;
+    const source = ts.createSourceFile(file, fileText, ts.ScriptTarget.Latest, true, scriptKind);
+    const sourceLine = node => source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1 + lineOffset;
+    for (const diagnostic of source.parseDiagnostics) registryErrors.push({ type: 'visible-script-parse', file: relative, line: source.getLineAndCharacterOfPosition(diagnostic.start ?? 0).line + 1 + lineOffset, message: ts.flattenDiagnosticMessageText(diagnostic.messageText, ' ') });
     const collect = (node, language = 'en') => {
       node = unwrapExpression(node);
       if (!node) return;
       const text = template(node);
-      if (text !== null) record(text, relative, language, source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1);
+      if (text !== null) record(text, relative, language, sourceLine(node));
       else if (ts.isConditionalExpression(node)) { collect(node.whenTrue, language); collect(node.whenFalse, language); }
       else if (ts.isArrayLiteralExpression(node)) node.elements.forEach(child => collect(child, language));
     };
@@ -170,7 +187,7 @@ function scan(directory) {
       return undefined;
     };
     const resolutionCycle = node => {
-      const line = node.pos >= 0 ? source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1 : null;
+      const line = node.pos >= 0 ? sourceLine(node) : null;
       if (!registryErrors.some(error => error.type === 'source-resolution-cycle' && error.file === relative && error.line === line))
         registryErrors.push({ type: 'source-resolution-cycle', file: relative, line,
           message: 'A cyclic visible source cannot be resolved; replace it with a finite translation source.' });
@@ -262,7 +279,18 @@ function scan(directory) {
       };
       const inspect = node => {
         if (ts.isJsxExpression(node) && node.expression
-          && (!ts.isJsxAttribute(node.parent) || ['aria-label', 'title', 'placeholder', 'alt'].includes(node.parent.name.getText(source)))) refs(node.expression);
+          && (!ts.isJsxAttribute(node.parent) || displayAttributes.has(node.parent.name.getText(source)))) refs(node.expression);
+        if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)
+          && ['fillText', 'strokeText'].includes(node.expression.name.text) && node.arguments[0]) refs(node.arguments[0]);
+        if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isPropertyAccessExpression(node.left)
+          && ['textContent', 'innerText', 'innerHTML', 'outerHTML', 'alt', 'title', 'placeholder', 'ariaLabel', 'ariaDescription', 'ariaPlaceholder', 'ariaValueText'].includes(node.left.name.text)) refs(node.right);
+        if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)) {
+          const method = node.expression.name.text;
+          if (method === 'createTextNode' && node.arguments[0]) refs(node.arguments[0]);
+          if (['insertAdjacentText', 'insertAdjacentHTML'].includes(method) && node.arguments[1]) refs(node.arguments[1]);
+          if (['append', 'prepend', 'replaceChildren', 'before', 'after', 'replaceWith'].includes(method)) node.arguments.forEach(refs);
+          if (method === 'setAttribute' && displayAttributes.has(template(node.arguments[0])) && node.arguments[1]) refs(node.arguments[1]);
+        }
         ts.forEachChild(node, inspect);
       };
       if (fn.body) inspect(fn.body);
@@ -380,45 +408,103 @@ function scan(directory) {
       if (name === 'BossDossier.tsx' && ts.isVariableDeclaration(node) && node.name.getText(source) === 'weaponLabels' && node.initializer && ts.isObjectLiteralExpression(node.initializer)) {
         for (const property of node.initializer.properties) if (ts.isPropertyAssignment(property) && ts.isArrayLiteralExpression(property.initializer)) collect(property.initializer.elements[1]);
       }
-      const recordUnwrapped = value => {
-        if (value && !properNames.has(value.trim()) && /[\p{L}]{2}/u.test(value)) {
-          record(value, relative, 'en', source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1);
-          unwrapped.push({ file: relative, line: source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1, source: value });
+      const recordUnwrapped = (value, sink = 'jsx') => {
+        if (typeof value === 'string' && ((sink === 'css-variable' && /^\s*['"]/.test(value)) || sink === 'css-declarations')) {
+          const css = collectCssVisibleCopy(sink === 'css-declarations' ? `x{${value}}` : `x{content:${value}}`, relative);
+          registryErrors.push(...css.errors.map(error => ({ ...error, line: sourceLine(node) })));
+          for (const entry of css.entries) {
+            if (isVisibleAssetIdentity(entry.source, relative, 'css-content')) continue;
+            record(entry.source, relative, 'en', sourceLine(node));
+            unwrapped.push({ file: relative, line: sourceLine(node), source: entry.source, sink: 'css-variable' });
+          }
+          return;
+        }
+        if (sink === 'dom-html' && typeof value === 'string' && /<[A-Za-z!/]/.test(value)) {
+          const markup = collectMarkupVisibleCopy(value, relative, { inspect, locales: codes });
+          registryErrors.push(...markup.errors.map(error => ({ ...error, line: sourceLine(node) })));
+          for (const entry of markup.entries) {
+            if (!entry.localized && isVisibleAssetIdentity(entry.source, relative, entry.sink)) continue;
+            record(entry.source, relative, 'en', sourceLine(node));
+            if (!entry.localized) unwrapped.push({ file: relative, line: sourceLine(node), source: entry.source, sink: 'dom-html' });
+          }
+          for (const script of markup.scripts) scanScript(relative, script.text, relative, sourceLine(node) + script.lineOffset - 1);
+          return;
+        }
+        if (value && !properNames.has(value.trim()) && !isVisibleAssetIdentity(value, relative, sink) && hasVisibleLetters(value)) {
+          record(value, relative, 'en', sourceLine(node));
+          unwrapped.push({ file: relative, line: sourceLine(node), source: value, sink });
         }
       };
-      const direct = (expression, seen = new Set()) => {
+      const direct = (expression, seen = new Set(), sink = 'jsx') => {
         expression = unwrapExpression(expression);
         if (seen.has(expression)) { resolutionCycle(expression); return; }
         seen.add(expression);
         if (ts.isIdentifier(expression) || ts.isPropertyAccessExpression(expression) || ts.isElementAccessExpression(expression)) {
           const resolved = staticValues(expression);
           if (resolved.some(value => value !== expression)) {
-            resolved.forEach(value => direct(value, new Set(seen)));
+            resolved.forEach(value => direct(value, new Set(seen), sink));
             return;
           }
         }
-        if (ts.isStringLiteral(expression) || ts.isNoSubstitutionTemplateLiteral(expression)) recordUnwrapped(expression.text);
-        else if (ts.isConditionalExpression(expression)) { direct(expression.whenTrue, new Set(seen)); direct(expression.whenFalse, new Set(seen)); }
-        else if (ts.isParenthesizedExpression(expression) || ts.isAsExpression(expression)) direct(expression.expression, seen);
+        if (ts.isStringLiteral(expression) || ts.isNoSubstitutionTemplateLiteral(expression)) recordUnwrapped(expression.text, sink);
+        else if (ts.isTemplateExpression(expression)) {
+          recordUnwrapped(template(expression), sink);
+          for (const span of expression.templateSpans) direct(span.expression, new Set(seen), sink);
+        }
+        else if (ts.isBinaryExpression(expression) && expression.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+          const fragments = [];
+          const flatten = item => {
+            item = unwrapExpression(item);
+            if (ts.isBinaryExpression(item) && item.operatorToken.kind === ts.SyntaxKind.PlusToken) { flatten(item.left); flatten(item.right); }
+            else if (ts.isStringLiteral(item) || ts.isNoSubstitutionTemplateLiteral(item)) fragments.push(item.text);
+            else { fragments.push(`{value${fragments.filter(fragment => /^\{value\d+\}$/.test(fragment)).length}}`); direct(item, new Set(seen), sink); }
+          };
+          flatten(expression); recordUnwrapped(fragments.join(''), sink);
+        }
+        else if (ts.isBinaryExpression(expression) && [ts.SyntaxKind.BarBarToken, ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.AmpersandAmpersandToken].includes(expression.operatorToken.kind)) {
+          if (expression.operatorToken.kind !== ts.SyntaxKind.AmpersandAmpersandToken) direct(expression.left, new Set(seen), sink);
+          direct(expression.right, new Set(seen), sink);
+        }
+        else if (ts.isConditionalExpression(expression)) { direct(expression.whenTrue, new Set(seen), sink); direct(expression.whenFalse, new Set(seen), sink); }
+        else if (ts.isParenthesizedExpression(expression) || ts.isAsExpression(expression)) direct(expression.expression, seen, sink);
         else if (ts.isIdentifier(expression) && localValues.has(expression.text) && !seen.has(expression.text)) {
           if (parameterBinding(expression)) return;
-          seen.add(expression.text); direct(localValues.get(expression.text), seen);
+          seen.add(expression.text); direct(localValues.get(expression.text), seen, sink);
         }
       };
       if (ts.isJsxExpression(node) && node.expression && !ts.isJsxAttribute(node.parent)) direct(node.expression);
       if (ts.isJsxExpression(node) && node.expression && ts.isJsxAttribute(node.parent)
-        && ['aria-label', 'title', 'placeholder', 'alt'].includes(node.parent.name.getText(source))) direct(node.expression);
+        && displayAttributes.has(node.parent.name.getText(source))) direct(node.expression);
       if (ts.isCallExpression(node)) {
         for (const index of visibleArguments.get(node.expression.getText(source)) ?? []) if (node.arguments[index]) direct(node.arguments[index]);
+        const access = ts.isPropertyAccessExpression(node.expression) ? node.expression.name.text
+          : ts.isElementAccessExpression(node.expression) ? template(node.expression.argumentExpression) : null;
+        if (['fillText', 'strokeText'].includes(access) && node.arguments[0]) direct(node.arguments[0], new Set(), 'canvas');
+        if (access === 'setAttribute' && displayAttributes.has(template(node.arguments[0])) && node.arguments[1]) direct(node.arguments[1], new Set(), 'dom-attribute');
+        if (access === 'insertAdjacentHTML' && node.arguments[1]) direct(node.arguments[1], new Set(), 'dom-html');
+        if (access === 'insertAdjacentText' && node.arguments[1]) direct(node.arguments[1], new Set(), 'dom-text');
+        if (access === 'createTextNode' && node.arguments[0]) direct(node.arguments[0], new Set(), 'dom-text');
+        if (['append', 'prepend', 'replaceChildren', 'before', 'after', 'replaceWith'].includes(access)) for (const argument of node.arguments) direct(argument, new Set(), 'dom-text');
+        if (access === 'setProperty' && (template(node.arguments[0]) === 'content' || displayCssVariables.has(template(node.arguments[0]))) && node.arguments[1]) direct(node.arguments[1], new Set(), 'css-variable');
       }
+      if (ts.isBinaryExpression(node) && [ts.SyntaxKind.EqualsToken, ts.SyntaxKind.PlusEqualsToken].includes(node.operatorToken.kind)) {
+        const access = ts.isPropertyAccessExpression(node.left) ? node.left.name.text
+          : ts.isElementAccessExpression(node.left) ? template(node.left.argumentExpression) : null;
+        if (['textContent', 'innerText', 'innerHTML', 'outerHTML'].includes(access)) direct(node.right, new Set(), access === 'innerHTML' || access === 'outerHTML' ? 'dom-html' : 'dom-text');
+        if (['title', 'alt', 'placeholder', 'ariaLabel', 'ariaDescription', 'ariaPlaceholder', 'ariaValueText'].includes(access)) direct(node.right, new Set(), 'dom-attribute');
+        if (ts.isPropertyAccessExpression(node.left) && ts.isPropertyAccessExpression(node.left.expression) && node.left.expression.name.text === 'style') {
+          if (access === 'content') direct(node.right, new Set(), 'css-variable');
+          if (access === 'cssText') direct(node.right, new Set(), 'css-declarations');
+        }
+      }
+      if (ts.isPropertyAssignment(node) && displayCssVariables.has(node.name.getText(source).replace(/^['"]|['"]$/g, ''))) direct(node.initializer, new Set(), 'css-variable');
       let raw = null;
       if (ts.isJsxText(node)) raw = node.text.trim().replace(/\s+/g, ' ');
-      if (ts.isJsxAttribute(node) && ['aria-label', 'title', 'placeholder', 'alt'].includes(node.name.getText(source)) && node.initializer && ts.isStringLiteral(node.initializer)) raw = node.initializer.text;
+      if (ts.isJsxAttribute(node) && displayAttributes.has(node.name.getText(source)) && node.initializer && ts.isStringLiteral(node.initializer)) raw = node.initializer.text;
       recordUnwrapped(raw);
       ts.forEachChild(node, visit);
     };
     visit(source);
-  }
 }
 for (const key of JSON.parse(fs.readFileSync(path.join(root, 'locales/uiKeys.json'), 'utf8'))) record(key, 'locales/uiKeys.json');
 for (const source of Object.values(metallicPaintSources)) record(source, 'locales/paint.ts');
@@ -431,6 +517,7 @@ for (const { kind, name, description } of hangarCatalog) {
   }
 }
 scan(root);
+for (const script of assetInventory.scripts) scanScript(script.file, script.text, script.file, script.lineOffset);
 const backendUi = backendUiSources(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), options.readBackendSource);
 registryErrors.push(...backendUi.errors);
 for (const entry of backendUi.entries) for (const location of entry.locations) record(entry.source, `../../${location.file}`, entry.language, location.line);
@@ -482,6 +569,8 @@ if (options.writeRevisions) {
 }
 const sourceRevisionErrors = checkTranslationRevisions(previousRevisions, revisionState);
 const domainCoverage = (options.buildDomainInventory ?? buildDomainInventory)();
+const originalMedia = (options.buildOriginalMediaInventory ?? buildOriginalMediaInventory)({ domainMedia: domainCoverage.media });
+registryErrors.push(...originalMedia.errors);
 const combinedCoverage = Object.fromEntries(codes.map(locale => {
   const core = coverage[locale];
   const domain = domainCoverage.coverage[locale];
@@ -502,11 +591,11 @@ const combinedCoverage = Object.fromEntries(codes.map(locale => {
 }));
 const report = {
   schemaVersion: 3, staticCopyOnly: true, entries, unwrapped, coverage, completeLanguages: codes,
-  supportedLanguages: codes, backendUiSources: backendUi.entries, registryErrors, collectionErrors, sourceRevisionErrors, domainCoverage, combinedCoverage,
+  supportedLanguages: codes, visibleAssets: { files: assetInventory.files, identityExceptions: assetInventory.identityExceptions, cssAttributes: assetInventory.attributes, cssVariables: assetInventory.variables }, backendUiSources: backendUi.entries, registryErrors, collectionErrors, sourceRevisionErrors, domainCoverage, originalMedia, combinedCoverage,
   missionCoverage: { required: missionEntries.size, missing: missionMissing },
   collectionCoverage: { required: collectionEntries.size, missing: collectionMissing },
   playerMenuCoverage: { required: playerMenuEntries.size, missing: playerMenuMissing },
-  releaseReady: domainCoverage.releaseReady && sourceRevisionErrors.length === 0 && registryErrors.length === 0 && collectionErrors.length === 0 && unwrapped.length === 0
+  releaseReady: domainCoverage.releaseReady && originalMedia.releaseReady && sourceRevisionErrors.length === 0 && registryErrors.length === 0 && collectionErrors.length === 0 && unwrapped.length === 0
     && Object.values(coverage).every(row => row.issues.length === 0),
 };
 return report;

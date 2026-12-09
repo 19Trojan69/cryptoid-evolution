@@ -200,3 +200,123 @@ test('raw copy passed through a local render helper is blocked independent of he
     assert.equal(report.releaseReady, false);
   } finally { fs.rmSync(directory, { recursive: true, force: true }); }
 });
+
+for (const [name, file, content, sources] of [
+  ['literal CSS generated content', 'unexpected.css', '.status::after { content: "Untranslated phase fixture"; }', ['Untranslated phase fixture']],
+  ['escaped CSS and custom property content', 'escaped.css', String.raw`:root { --copy: '\50 HASED fixture'; } .status::after { content: var(--copy); }`, ['PHASED fixture']],
+  ['CSS accessible alternative after a symbol', 'alternative.css', '.next::before { content: "›" / "Untranslated next fixture"; }', ['Untranslated next fixture']],
+  ['SVG titles, descriptions and text', 'unexpected.svg', '<svg><title>SVG title fixture</title><desc>SVG description fixture</desc><text>SVG displayed fixture</text></svg>', ['SVG title fixture', 'SVG description fixture', 'SVG displayed fixture']],
+  ['HTML text and accessibility attributes', 'unexpected.html', '<!doctype html><html><body><h1>HTML heading fixture</h1><input placeholder="HTML placeholder fixture"><img alt="HTML alt fixture"><iframe title="HTML frame fixture"></iframe></body></html>', ['HTML heading fixture', 'HTML placeholder fixture', 'HTML alt fixture', 'HTML frame fixture']],
+  ['HTML metadata and optional-end-tag options', 'metadata.html', '<META name="description" content="Metadata fixture"><select><option>First option fixture<option>Second option fixture</select>', ['Metadata fixture', 'First option fixture', 'Second option fixture']],
+  ['JavaScript Canvas methods and local aliases', 'drawing.js', 'const text = "Canvas fill fixture"; context.fillText(text,0,0); context["strokeText"]("Canvas stroke fixture",0,0);', ['Canvas fill fixture', 'Canvas stroke fixture']],
+  ['TypeScript Canvas helper arguments', 'drawing-helper.ts', 'function renderLabel(position: number, caption: string) { ctx.fillText(caption,position,0); } renderLabel(0,"Canvas helper fixture");', ['Canvas helper fixture']],
+  ['DOM assignments, fallback branches and inline scripts', 'inline.html', '<script>element.textContent="DOM inline fixture"; element.innerText=userLabel||"DOM fallback fixture";</script>', ['DOM inline fixture', 'DOM fallback fixture']],
+  ['imperative DOM markup without technical tags or IDs', 'dom.mjs', String.raw`node.innerHTML="<p id=\"technical-node-id\">DOM markup fixture</p>"; node["textContent"]="DOM property fixture"; node.setAttribute("aria-label","DOM aria fixture");`, ['DOM markup fixture', 'DOM property fixture', 'DOM aria fixture']],
+  ['generated CSS attribute and JSX variable sources', 'generated.tsx', String.raw`const caption="Generated CSS attribute fixture"; export default () => <p data-caption={caption} style={{"--generated-label":'"Generated CSS variable fixture"'}} />;`, ['Generated CSS attribute fixture', 'Generated CSS variable fixture']],
+  ['Canvas template and concatenated copy', 'composed.ts', 'ctx.fillText(`Canvas score fixture: ${score}`,0,0); node.textContent="DOM score fixture: "+score;', ['Canvas score fixture: {value0}', 'DOM score fixture: {value0}']],
+]) {
+  test(`release blocks ${name} independently of filenames`, () => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cryptoid-i18n-visible-sink-'));
+    try {
+      fs.writeFileSync(path.join(directory, file), content);
+      if (file === 'generated.tsx') fs.writeFileSync(path.join(directory, 'arbitrary.css'), '.a::after{content:attr(data-caption)}.b::after{content:var(--generated-label)}');
+      const report = buildLocalizationInventory({ additionalSourceDirectories: [directory] });
+      for (const source of sources) {
+        assert.ok(report.unwrapped.some(entry => entry.source === source), source);
+        assert.ok(report.entries.some(entry => entry.source === source), source);
+      }
+      assert.equal(report.entries.some(entry => entry.source === 'technical-node-id'), false);
+      assert.equal(report.releaseReady, false);
+    } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+  });
+}
+
+test('localized asset contracts accept parameters and keep URLs, IDs, comments and user data outside copy', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cryptoid-i18n-visible-positive-'));
+  try {
+    fs.writeFileSync(path.join(directory, 'valid.html'), `<!doctype html><html><head><script type="application/json">{"title":"Internal JSON fixture"}</script></head><body>
+      <!-- Nonvisible comment fixture --><button id="internal-action" data-i18n="Play">Play</button>
+      <span data-i18n="Boss {id}: {status}" data-i18n-params="{&quot;id&quot;:1,&quot;status&quot;:&quot;ready&quot;}">Boss 1: ready</span>
+      <iframe title="Play" data-i18n-title="Play" src="/internal-route"></iframe><img src="https://example.test/asset.png" alt="">
+      <style>.icon::before { content:url('https://example.test/icon.svg') } .label::after { content:attr(data-translated-label) }</style>
+      <script>const {t:localize}=useLocale(); const label=localize('Play'); node.textContent=label; ctx.fillText(translate(locale,'Play'),0,0); node.innerText=user.name;</script>
+    </body></html>`);
+    fs.writeFileSync(path.join(directory, 'user.ts'), 'const caption="Unrelated shadowed internal fixture"; function show(caption: string) { node.textContent=caption; ctx.fillText(caption,0,0); }');
+    const report = buildLocalizationInventory({ additionalSourceDirectories: [directory] });
+    assert.equal(report.unwrapped.some(entry => entry.file.includes('cryptoid-i18n-visible-positive-')), false);
+    assert.equal(report.registryErrors.some(entry => entry.file?.includes('cryptoid-i18n-visible-positive-')), false);
+    for (const source of ['Internal JSON fixture', 'Nonvisible comment fixture', 'internal-action', 'internal-route', 'Unrelated shadowed internal fixture']) assert.equal(report.entries.some(entry => entry.source === source), false, source);
+  } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+for (const [name, content, error] of [
+  ['incorrect HTML fallback', '<p data-i18n="Play">Wrong visible text</p>', 'visible-html-fallback-mismatch'],
+  ['missing HTML interpolation parameter', '<p data-i18n="Boss {id}: {status}" data-i18n-params="{&quot;id&quot;:1}">Boss 1: {status}</p>', 'visible-html-placeholder-contract'],
+  ['invalid HTML parameter JSON', '<p data-i18n="Play" data-i18n-params="not-json">Play</p>', 'visible-html-parameters'],
+  ['missing static no-JavaScript language', '<noscript><p lang="en" data-i18n-static="Play">Play</p></noscript>', 'visible-html-static-language-contract'],
+  ['raw English in static French branch', `<noscript>${supportedLocaleCodes.map(locale => `<p lang="${locale === 'zh' ? 'zh-Hans' : locale}" data-i18n-static="Play">${locale === 'fr' ? 'Play' : translate(locale, 'Play')}</p>`).join('')}</noscript>`, 'visible-html-static-translation'],
+]) {
+  test(`release rejects ${name}`, () => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cryptoid-i18n-markup-contract-'));
+    try {
+      fs.writeFileSync(path.join(directory, 'contract.html'), content);
+      const report = buildLocalizationInventory({ additionalSourceDirectories: [directory] });
+      assert.ok(report.registryErrors.some(entry => entry.type === error), error);
+      assert.equal(report.releaseReady, false);
+    } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+  });
+}
+
+
+test('CSS content follows custom properties across shipped stylesheets and inline HTML', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cryptoid-i18n-css-import-'));
+  try {
+    fs.writeFileSync(path.join(directory, 'consumer.css'), '.status::after{content:var(--visible-caption)}');
+    fs.writeFileSync(path.join(directory, 'tokens.css'), ':root{--visible-caption:var(--visible-copy);--internal-token:"Unrelated CSS fixture"}');
+    fs.writeFileSync(path.join(directory, 'page.html'), '<style>:root{--visible-copy:"Cross-file CSS fixture"}</style>');
+    const report = buildLocalizationInventory({ additionalSourceDirectories: [directory] });
+    assert.ok(report.unwrapped.some(entry => entry.source === 'Cross-file CSS fixture'));
+    assert.equal(report.entries.some(entry => entry.source === 'Unrelated CSS fixture'), false);
+    assert.equal(report.releaseReady, false);
+  } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+
+test('independent review mutations cover generated HTML attributes, CSS setters and DOM accessibility properties', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cryptoid-i18n-independent-visible-'));
+  try {
+    fs.writeFileSync(path.join(directory, 'review.html'), String.raw`<style>.caption::after{content:attr(data-caption)}.dynamic::after{content:var(--review-copy)}</style>
+      <div class="caption" data-caption="Review HTML generated caption"></div><div class="dynamic"></div>
+      <script>
+        document.querySelector('.dynamic').style.setProperty('--review-copy', '\"Review imperative CSS caption\"');
+        document.body.append(document.createTextNode('Review created text node'));
+        document.body.insertAdjacentText('beforeend', 'Review inserted text node');
+        const image=document.createElement('img'); image.alt='Review imperative image alternative'; document.body.append(image);
+        const action=document.createElement('button'); action.ariaLabel='Review imperative accessible label'; document.body.append(action);
+        document.body.append('Review appended plain text');
+        function appendCaption(caption) { document.body.insertAdjacentText('beforeend', caption); } appendCaption('Review helper appended text');
+        action.style.content='"Review direct style content"';
+        action.style.setProperty('content','"Review style content setter"');
+        action.style.cssText='color:red;content:"Review style declaration"';
+      </script>`);
+    const report = buildLocalizationInventory({ additionalSourceDirectories: [directory] });
+    for (const source of ['Review HTML generated caption', 'Review imperative CSS caption', 'Review created text node', 'Review inserted text node', 'Review imperative image alternative', 'Review imperative accessible label', 'Review appended plain text', 'Review helper appended text', 'Review direct style content', 'Review style content setter', 'Review style declaration']) {
+      assert.ok(report.entries.some(entry => entry.source === source), source);
+      assert.ok(report.unwrapped.some(entry => entry.source === source), source);
+    }
+    assert.equal(report.registryErrors.some(error => error.file?.includes('cryptoid-i18n-independent-visible-')), false);
+    assert.equal(report.releaseReady, false);
+  } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+
+test('changed reviewed media blocks the integrated release gate without inflating translated text counts', () => {
+  const report = buildLocalizationInventory({ buildOriginalMediaInventory: () => ({
+    required: 360, checked: 360, verified: 359, translationCoverageExcluded: true, releaseReady: false,
+    errors: [{ type: 'original-media-file-changed', file: 'frontend/public/cards/space/review-fixture.png', reviewRequired: true }],
+  }) });
+  assert.equal(report.originalMedia.verified, 359);
+  assert.ok(report.registryErrors.some(error => error.type === 'original-media-file-changed'));
+  assert.equal(report.releaseReady, false);
+  assert.equal(report.combinedCoverage.en.required, report.entries.length + report.domainCoverage.entries.length);
+});

@@ -2,6 +2,7 @@ import { completionTranslations } from './locales/completion/index.ts';
 import editorialCorrections from './locales/editorialCorrections.json' with { type: 'json' };
 import backendMessages from './locales/backendMessages.json' with { type: 'json' };
 import storyLabels from './locales/storyLabels.json' with { type: 'json' };
+import standaloneUi from './locales/standaloneUi.json' with { type: 'json' };
 import { purchaseEnvironmentTranslations } from "./locales/purchaseEnvironment.ts";
 import { authEnvironmentTranslations } from "./locales/authEnvironment.ts";
 import { mainnetPreviewTranslations } from "./locales/mainnetPreview.ts";
@@ -52,6 +53,7 @@ for (const [locale, entries] of Object.entries(completionTranslations)) Object.a
 for (const [locale, entries] of Object.entries(editorialCorrections)) Object.assign(localeCatalog[locale] ??= {}, entries);
 for (const [locale, entries] of Object.entries(backendMessages)) Object.assign(localeCatalog[locale] ??= {}, entries);
 for (const [locale, entries] of Object.entries(storyLabels)) Object.assign(localeCatalog[locale] ??= {}, entries);
+for (const [locale, entries] of Object.entries(standaloneUi)) Object.assign(localeCatalog[locale] ??= {}, entries);
 
 import { languageLabels, supportedLanguages, resolveLocale, documentLanguage, localeDirection, complexScript, type Locale } from './locales/config.ts';
 import { languagePreferences, deviceLanguages, LANGUAGE_STORAGE_KEY } from './locales/preferences.ts';
@@ -465,6 +467,12 @@ export const useLocale = () => {
     document.documentElement.lang = documentLanguage(locale);
     document.documentElement.dir = localeDirection(locale);
     document.documentElement.dataset.complexScript = String(complexScript(locale));
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[data-i18n-content]')) {
+      const source = meta.dataset.i18nContent;
+      if (!source?.trim()) continue;
+      const content = translate(locale, source);
+      if (meta.content !== content) meta.content = content;
+    }
   }, [locale]);
   useEffect(() => {
     const update = () => {

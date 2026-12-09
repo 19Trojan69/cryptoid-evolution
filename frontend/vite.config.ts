@@ -20,17 +20,21 @@ export default defineConfig(({ mode }) => {
   return {
     define: { __CRYPTOID_RELEASE__: JSON.stringify(`${version} · ${commit.slice(0, 8)}`),
       __CRYPTOID_BUILD__: JSON.stringify({ sourceCommit: commit, sourceTree, workingTreeDirty }) },
-    // Bundle the native animation acceptance page only in protected previews.
-    // Production keeps the ordinary single-page app and no public QA route.
-    build: env.VERCEL_ENV === "preview" ? {
+    // Existing public layout tools keep their URLs and share the game language catalogs.
+    // The native animation acceptance fixtures remain limited to protected previews.
+    build: {
       rollupOptions: { input: {
         app: path.resolve(__dirname, "index.html"),
-        framePacing: path.resolve(__dirname, "scripts/fixtures/frame-pacing.html"),
-        reactorWork: path.resolve(__dirname, "scripts/fixtures/reactor-work.html"),
-        projectileWork: path.resolve(__dirname, "scripts/fixtures/projectile-work.html"),
-        memoryWork: path.resolve(__dirname, "scripts/fixtures/memory-work.html"),
+        mobileLayout: path.resolve(__dirname, "mobile-layout-check.html"),
+        galaxyLayout: path.resolve(__dirname, "galaxy-layout-check.html"),
+        ...(env.VERCEL_ENV === "preview" ? {
+          framePacing: path.resolve(__dirname, "scripts/fixtures/frame-pacing.html"),
+          reactorWork: path.resolve(__dirname, "scripts/fixtures/reactor-work.html"),
+          projectileWork: path.resolve(__dirname, "scripts/fixtures/projectile-work.html"),
+          memoryWork: path.resolve(__dirname, "scripts/fixtures/memory-work.html"),
+        } : {}),
       } },
-    } : undefined,
+    },
     plugins: [
       react(),
       {

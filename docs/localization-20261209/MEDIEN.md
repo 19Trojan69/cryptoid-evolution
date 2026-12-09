@@ -22,16 +22,22 @@ unter anderem die Stufe, die Geschichte und „ORIGINAL LIVERY“. Die angezeigt
 zugehörigen Geschichten und Stufenbeschriftungen sind in den neuen Katalogen
 übersetzt; dadurch wird das gespeicherte Bild selbst nicht übersetzt.
 
-Die Stichprobe `elite/grey-scout.webp` wurde direkt betrachtet. Die Zuordnung der
-übrigen Dateien folgt dem gemeinsamen Kartenschema; eine vollständige visuelle
-Einzelprüfung oder OCR aller 60 Bilder wird nicht behauptet. Die Dateiübersicht
-dokumentiert diese Grenze bei jedem Eintrag. Die vorhandenen Bilder und damit die
-Originaleditionen wurden unverändert erhalten.
+Alle 60 Originalkarten wurden auf vollständig nummerierten Kontaktbögen betrachtet
+(je Bild bis zu 300 × 400 Pixel). Auf jeder Karte sind englische Stufen- und Geschichtstexte
+sowie die Original- beziehungsweise Metallic-Edition-Beschriftung sichtbar. Zusätzlich
+wurde jede unveränderte Originaldatei in ihrer ursprünglichen Auflösung mit OCR geprüft.
+Die Dateiprüfsummen stimmen für alle 60 Karten mit beiden veröffentlichten Basiscommits
+überein. Die vorhandenen Bilder und damit die Originaleditionen bleiben erhalten.
 
-Für die 40 Retro-Illustrationen und 110 Weltraum-Kartenhintergründe wurden
-repräsentative Bilder betrachtet. Die geprüften Beispiele enthalten keinen
-sprachabhängigen Fließtext. Eine pauschale Textfreiheit aller Rasterbilder wird
-daraus nicht abgeleitet.
+Auch sämtliche 40 Retro-Illustrationen und 110 Weltraum-Kartenhintergründe wurden auf
+Kontaktbögen betrachtet (bis zu 230 × 300 Pixel je Bild). Bei dieser Sichtprüfung wurden keine
+sprachabhängigen Beschriftungen gefunden. Die 110 Hintergründe bestehen aus 107 WebP-
+und 3 PNG-Dateien. OCR wurde für sämtliche 150 Originaldateien zusätzlich ausgeführt;
+dabei entstehen aus Sternen und geometrischen Details viele falsche Buchstaben. Die
+Bewertung stützt sich deshalb nicht allein auf OCR. Eine pixelweise visuelle Prüfung
+in voller Auflösung wird ausdrücklich nicht behauptet. Einzeldateien, Git-Prüfsummen,
+OCR-Ausgaben, Prüfmethode und Befunde stehen in
+[after/media-raster-review.json](after/media-raster-review.json).
 
 Die Geschichten aus der Datenbank wurden ausschließlich gelesen und als
 Textquellen geprüft. Die geschützten Premium-Originalbilder wurden nicht für den
@@ -46,3 +52,12 @@ bedeutet deshalb nicht, dass diese Originalbilder in 19 Bildfassungen vorliegen.
 Falls auch die Originaleditionen als Bilder lokalisiert werden sollen, ist dafür
 eine eigene Gestaltung und Abnahme erforderlich. Es wurde keine pauschale
 Ausnahme eingeführt, die neue unübersetzte Oberflächentexte zulässt.
+
+## Dekorativer SVG-Hintergrund
+
+`frontend/public/planets/saturn.svg` wird ausschließlich als CSS-Hintergrund eingesetzt.
+Seine ungenutzte englische ARIA-Beschriftung wurde durch die korrekte Kennzeichnung als
+dekorativ ersetzt (`role="presentation"`, `aria-hidden="true"`, `focusable="false"`).
+Geometrie, Farben und sichtbares Bild bleiben unverändert. Dies ist keine Ausnahme für
+sichtbare SVG-Texte: Der erweiterte Inventarscanner prüft neu hinzukommende SVG-Schrift
+und zugängliche Beschriftungen weiterhin.

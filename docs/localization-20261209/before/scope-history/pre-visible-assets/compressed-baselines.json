@@ -1,0 +1,25 @@
+{
+  "reason": "Lossless transport of full evidence; no source or result removed",
+  "records": [
+    {
+      "network": "mainnet",
+      "file": "docs/localization-20261209/before/revalidated-mainnet.json.gz",
+      "encoding": "gzip; complete UTF-8 JSON",
+      "uncompressedBytes": 32362613,
+      "compressedBytes": 2377292,
+      "uncompressedSha256": "90b76d5dc0ea812cd2a38e628a242fad118498b2657d13d2a21b59672ee984e0",
+      "compressedSha256": "7dc490bae828446448cccd99ba28413bdaab0126b6cdb8dd4200c66f0808a0b4",
+      "roundTripByteIdentical": true
+    },
+    {
+      "network": "testnet",
+      "file": "docs/localization-20261209/before/revalidated-testnet.json.gz",
+      "encoding": "gzip; complete UTF-8 JSON",
+      "uncompressedBytes": 31950315,
+      "compressedBytes": 2338355,
+      "uncompressedSha256": "cfdaa5016a2e5cecaf0cb4563ee8daaf93a4fa4cab7425efb9b67c21f5caafbd",
+      "compressedSha256": "4fc72caa370b03a60ae096b62b1cc5d9b0aa8f0526fd477c653979857052ef1a",
+      "roundTripByteIdentical": true
+    }
+  ]
+}

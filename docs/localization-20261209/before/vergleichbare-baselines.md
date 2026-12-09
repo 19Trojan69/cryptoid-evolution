@@ -14,33 +14,33 @@ Die Spalte „vergleichbar“ enthält ausschließlich heute erforderliche Texte
 
 ## Mainnet
 
-Veröffentlichter Commit: `ed587ca9e2722b29e0a3dd857363499b3fd078be`. Deployment: `dpl_DqBVyeMRSvW2oRHFPgoDehqrj4YJ`. Unverändertes altes Inventar: **1425** Quellen. Heutiger Gesamtumfang bei dieser Auswertung: **3174** Quellen.
+Veröffentlichter Commit: `ed587ca9e2722b29e0a3dd857363499b3fd078be`. Deployment: `dpl_DqBVyeMRSvW2oRHFPgoDehqrj4YJ`. Unverändertes altes Inventar: **1425** Quellen. Heutiger Gesamtumfang bei dieser Auswertung: **3204** Quellen.
 
 | Sprache | Vergleichbar erforderlich | Vorher gültig | Nachher gültig | Vorher fehlerhaft | Nachher fehlerhaft | Vorher % | Nachher % |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| en | 3109 | 2680 | 3109 | 429 | 0 | 86.2014 | 100 |
-| de | 3109 | 1951 | 3109 | 1158 | 0 | 62.7533 | 100 |
-| es | 3109 | 1494 | 3109 | 1615 | 0 | 48.054 | 100 |
-| fr | 3109 | 1482 | 3109 | 1627 | 0 | 47.6681 | 100 |
-| pt | 3109 | 1481 | 3109 | 1628 | 0 | 47.6359 | 100 |
-| it | 3109 | 1482 | 3109 | 1627 | 0 | 47.6681 | 100 |
-| pl | 3109 | 1469 | 3109 | 1640 | 0 | 47.2499 | 100 |
-| tr | 3109 | 1463 | 3109 | 1646 | 0 | 47.0569 | 100 |
-| ru | 3109 | 1478 | 3109 | 1631 | 0 | 47.5394 | 100 |
-| hr | 3109 | 1465 | 3109 | 1644 | 0 | 47.1213 | 100 |
-| cs | 3109 | 1466 | 3109 | 1643 | 0 | 47.1534 | 100 |
-| sk | 3109 | 1466 | 3109 | 1643 | 0 | 47.1534 | 100 |
-| hu | 3109 | 1464 | 3109 | 1645 | 0 | 47.0891 | 100 |
-| ro | 3109 | 1466 | 3109 | 1643 | 0 | 47.1534 | 100 |
-| sr | 3109 | 1464 | 3109 | 1645 | 0 | 47.0891 | 100 |
-| uk | 3109 | 1464 | 3109 | 1645 | 0 | 47.0891 | 100 |
-| th | 3109 | 1464 | 3109 | 1645 | 0 | 47.0891 | 100 |
-| zh | 3109 | 1492 | 3109 | 1617 | 0 | 47.9897 | 100 |
-| vi | 3109 | 1493 | 3109 | 1616 | 0 | 48.0219 | 100 |
+| en | 3139 | 2692 | 3139 | 447 | 0 | 85.7598 | 100 |
+| de | 3139 | 1970 | 3139 | 1169 | 0 | 62.7588 | 100 |
+| es | 3139 | 1494 | 3139 | 1645 | 0 | 47.5948 | 100 |
+| fr | 3139 | 1482 | 3139 | 1657 | 0 | 47.2125 | 100 |
+| pt | 3139 | 1483 | 3139 | 1656 | 0 | 47.2443 | 100 |
+| it | 3139 | 1484 | 3139 | 1655 | 0 | 47.2762 | 100 |
+| pl | 3139 | 1471 | 3139 | 1668 | 0 | 46.8621 | 100 |
+| tr | 3139 | 1465 | 3139 | 1674 | 0 | 46.6709 | 100 |
+| ru | 3139 | 1478 | 3139 | 1661 | 0 | 47.0851 | 100 |
+| hr | 3139 | 1467 | 3139 | 1672 | 0 | 46.7346 | 100 |
+| cs | 3139 | 1468 | 3139 | 1671 | 0 | 46.7665 | 100 |
+| sk | 3139 | 1468 | 3139 | 1671 | 0 | 46.7665 | 100 |
+| hu | 3139 | 1464 | 3139 | 1675 | 0 | 46.6391 | 100 |
+| ro | 3139 | 1466 | 3139 | 1673 | 0 | 46.7028 | 100 |
+| sr | 3139 | 1464 | 3139 | 1675 | 0 | 46.6391 | 100 |
+| uk | 3139 | 1464 | 3139 | 1675 | 0 | 46.6391 | 100 |
+| th | 3139 | 1464 | 3139 | 1675 | 0 | 46.6391 | 100 |
+| zh | 3139 | 1492 | 3139 | 1647 | 0 | 47.5311 | 100 |
+| vi | 3139 | 1493 | 3139 | 1646 | 0 | 47.5629 | 100 |
 
 Abgrenzung:
 
-- `comparable`: 3109 Texte; sämtliche IDs und Quellen stehen im JSON-Bericht.
+- `comparable`: 3139 Texte; sämtliche IDs und Quellen stehen im JSON-Bericht.
 - `absent-historical-source`: 5 Texte; sämtliche IDs und Quellen stehen im JSON-Bericht.
 - `other-network-document`: 10 Texte; sämtliche IDs und Quellen stehen im JSON-Bericht.
 - `external-snapshot`: 50 Texte; sämtliche IDs und Quellen stehen im JSON-Bericht.
@@ -56,6 +56,7 @@ Abgrenzung:
 | `original-raw-NFT-text` | 0 | 304 |
 | `original-terms-Markdown` | 29 | 0 |
 | `original-untranslated-API-response` | 18 | 0 |
+| `original-visible-asset` | 18 | 11 |
 | `original-visible-literal` | 1 | 0 |
 
 Fehler beim Laden oder Rekonstruieren historischer Quellen: **0**. Diese Zahl ist kein Test- oder Freigabeergebnis für eine Veröffentlichung.
@@ -64,35 +65,35 @@ Datenbankbeobachtung vom 2026-12-09: **205 Datensätze / 50 eindeutige Geschicht
 
 ## Testnet
 
-Veröffentlichter Commit: `cf6d644238d63ac3928d843165538bc13a0d67d0`. Deployment: `dpl_4BwHEDi2jR34FFKJy7riTHnPiGYq`. Unverändertes altes Inventar: **1380** Quellen. Heutiger Gesamtumfang bei dieser Auswertung: **3174** Quellen.
+Veröffentlichter Commit: `cf6d644238d63ac3928d843165538bc13a0d67d0`. Deployment: `dpl_4BwHEDi2jR34FFKJy7riTHnPiGYq`. Unverändertes altes Inventar: **1380** Quellen. Heutiger Gesamtumfang bei dieser Auswertung: **3204** Quellen.
 
 | Sprache | Vergleichbar erforderlich | Vorher gültig | Nachher gültig | Vorher fehlerhaft | Nachher fehlerhaft | Vorher % | Nachher % |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| en | 3044 | 2637 | 3044 | 407 | 0 | 86.6294 | 100 |
-| de | 3044 | 1886 | 3044 | 1158 | 0 | 61.958 | 100 |
-| es | 3044 | 1451 | 3044 | 1593 | 0 | 47.6675 | 100 |
-| fr | 3044 | 1439 | 3044 | 1605 | 0 | 47.2733 | 100 |
-| pt | 3044 | 1438 | 3044 | 1606 | 0 | 47.2405 | 100 |
-| it | 3044 | 1439 | 3044 | 1605 | 0 | 47.2733 | 100 |
-| pl | 3044 | 1426 | 3044 | 1618 | 0 | 46.8463 | 100 |
-| tr | 3044 | 1420 | 3044 | 1624 | 0 | 46.6491 | 100 |
-| ru | 3044 | 1435 | 3044 | 1609 | 0 | 47.1419 | 100 |
-| hr | 3044 | 1422 | 3044 | 1622 | 0 | 46.7148 | 100 |
-| cs | 3044 | 1423 | 3044 | 1621 | 0 | 46.7477 | 100 |
-| sk | 3044 | 1423 | 3044 | 1621 | 0 | 46.7477 | 100 |
-| hu | 3044 | 1421 | 3044 | 1623 | 0 | 46.682 | 100 |
-| ro | 3044 | 1423 | 3044 | 1621 | 0 | 46.7477 | 100 |
-| sr | 3044 | 1421 | 3044 | 1623 | 0 | 46.682 | 100 |
-| uk | 3044 | 1421 | 3044 | 1623 | 0 | 46.682 | 100 |
-| th | 3044 | 1421 | 3044 | 1623 | 0 | 46.682 | 100 |
-| zh | 3044 | 1449 | 3044 | 1595 | 0 | 47.6018 | 100 |
-| vi | 3044 | 1450 | 3044 | 1594 | 0 | 47.6347 | 100 |
+| en | 3073 | 2648 | 3073 | 425 | 0 | 86.1699 | 100 |
+| de | 3073 | 1905 | 3073 | 1168 | 0 | 61.9915 | 100 |
+| es | 3073 | 1451 | 3073 | 1622 | 0 | 47.2177 | 100 |
+| fr | 3073 | 1439 | 3073 | 1634 | 0 | 46.8272 | 100 |
+| pt | 3073 | 1440 | 3073 | 1633 | 0 | 46.8597 | 100 |
+| it | 3073 | 1441 | 3073 | 1632 | 0 | 46.8923 | 100 |
+| pl | 3073 | 1428 | 3073 | 1645 | 0 | 46.4692 | 100 |
+| tr | 3073 | 1422 | 3073 | 1651 | 0 | 46.274 | 100 |
+| ru | 3073 | 1435 | 3073 | 1638 | 0 | 46.697 | 100 |
+| hr | 3073 | 1424 | 3073 | 1649 | 0 | 46.3391 | 100 |
+| cs | 3073 | 1425 | 3073 | 1648 | 0 | 46.3716 | 100 |
+| sk | 3073 | 1425 | 3073 | 1648 | 0 | 46.3716 | 100 |
+| hu | 3073 | 1421 | 3073 | 1652 | 0 | 46.2415 | 100 |
+| ro | 3073 | 1423 | 3073 | 1650 | 0 | 46.3065 | 100 |
+| sr | 3073 | 1421 | 3073 | 1652 | 0 | 46.2415 | 100 |
+| uk | 3073 | 1421 | 3073 | 1652 | 0 | 46.2415 | 100 |
+| th | 3073 | 1421 | 3073 | 1652 | 0 | 46.2415 | 100 |
+| zh | 3073 | 1449 | 3073 | 1624 | 0 | 47.1526 | 100 |
+| vi | 3073 | 1450 | 3073 | 1623 | 0 | 47.1852 | 100 |
 
 Abgrenzung:
 
-- `comparable`: 3044 Texte; sämtliche IDs und Quellen stehen im JSON-Bericht.
+- `comparable`: 3073 Texte; sämtliche IDs und Quellen stehen im JSON-Bericht.
 - `absent-historical-source`: 65 Texte; sämtliche IDs und Quellen stehen im JSON-Bericht.
-- `changed-source`: 1 Texte; sämtliche IDs und Quellen stehen im JSON-Bericht.
+- `changed-source`: 2 Texte; sämtliche IDs und Quellen stehen im JSON-Bericht.
 - `other-network-document`: 14 Texte; sämtliche IDs und Quellen stehen im JSON-Bericht.
 - `external-snapshot`: 50 Texte; sämtliche IDs und Quellen stehen im JSON-Bericht.
 
@@ -107,6 +108,7 @@ Abgrenzung:
 | `original-raw-NFT-text` | 0 | 304 |
 | `original-terms-Markdown` | 25 | 0 |
 | `original-untranslated-API-response` | 18 | 0 |
+| `original-visible-asset` | 18 | 10 |
 | `original-visible-literal` | 1 | 0 |
 
 Fehler beim Laden oder Rekonstruieren historischer Quellen: **0**. Diese Zahl ist kein Test- oder Freigabeergebnis für eine Veröffentlichung.
@@ -119,8 +121,6 @@ Aufruf aus dem Repository: `node --experimental-strip-types frontend/scripts/loc
 
 Erforderlich sind die originalen Git-Objekte sowie die projektspezifischen Node-/esbuild-/TypeScript-Abhängigkeiten. Jeder extrahierte Blob wird gegen seine Git-Objektkennung geprüft. Die Auswertung verändert weder den Testnet-Arbeitsbaum noch die archivierten Legacy-Inventare. Temporäre Audit-Verzeichnisse werden anschließend entfernt.
 
-Die JSON-Dateien enthalten die Hashes der angewendeten festen Prüfregeln, Quellorte, historische effektive Texte je Sprache, Fehlergründe, aktuelle Ergebnisse desselben Vergleichsumfangs und alle ausgeschlossenen IDs. Der Zustand „nachher“ ist der lokale Arbeitsstand zum angegebenen Erstellungszeitpunkt. Visuelle Geräteprüfungen, menschliche sprachliche Abnahme und eine spätere Veröffentlichung müssen getrennt nachgewiesen werden.
+Die verlustfrei komprimierten JSON-Dateien (`revalidated-*.json.gz`) enthalten die Hashes der angewendeten festen Prüfregeln, Quellorte, historische effektive Texte je Sprache, Fehlergründe, aktuelle Ergebnisse desselben Vergleichsumfangs und alle ausgeschlossenen IDs. Sie können mit gzip oder Node.js zlib gelesen werden; kein Eintrag wurde für die Speicherung gekürzt. Der Zustand „nachher“ ist der lokale Arbeitsstand zum angegebenen Erstellungszeitpunkt. Visuelle Geräteprüfungen, menschliche sprachliche Abnahme und eine spätere Veröffentlichung müssen getrennt nachgewiesen werden.
 
 Ein Prozentsatz von 100 im vergleichbaren Teilumfang darf nicht als historische oder aktuelle Gesamtfreigabe ausgegeben werden. Maßgeblich bleibt zusätzlich das vollständige aktuelle Freigabeinventar mit seinen Tests und dokumentierten Einschränkungen.
-
-Die vollständigen historischen JSON-Berichte sind verlustfrei als `.json.gz` gespeichert. Die entpackten Bytes bleiben identisch; Prüfsummen und Größen stehen in `before/compressed-baselines.json` (im selben Verzeichnis: `compressed-baselines.json`).

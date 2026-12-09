@@ -1,0 +1,34 @@
+(node:12) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-evolution/backend/src/bossNames.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-evolution/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ historical resolver loads original catalog values, even though current completion is present (12149.002906ms)
+✔ mainnet: all comparable IDs have 19 proved before/after results; excluded evidence never passes by absence (101.139124ms)
+✔ mainnet: forced German admin output fails English and French despite available catalogs (0.279453ms)
+✔ mainnet: original German terms remain valid native text and foreign for other locales (1.62634ms)
+✔ mainnet: both shortened German privacy paragraphs are stale, not passed translations (0.523883ms)
+✔ mainnet: old ship fallback, chapter titles and raw NFT text fail all affected locales (13.066061ms)
+✔ mainnet: 789 cue units preserve valid subtitles and expose the original English Canvas path (49.665814ms)
+✔ mainnet: deferred translated props and event state values are not raw visible literals (3.745878ms)
+✔ mainnet: conditional German/English hull paragraph uses the actual selected-language branch (0.3181ms)
+✔ mainnet: 205 database records / 50 stories remain outside historical Git coverage (1.384843ms)
+✔ testnet: all comparable IDs have 19 proved before/after results; excluded evidence never passes by absence (41.612335ms)
+✔ testnet: forced German admin output fails English and French despite available catalogs (0.154968ms)
+✔ testnet: original German terms remain valid native text and foreign for other locales (8.105701ms)
+✔ testnet: both shortened German privacy paragraphs are stale, not passed translations (0.490634ms)
+✔ testnet: old ship fallback, chapter titles and raw NFT text fail all affected locales (1.361669ms)
+✔ testnet: 789 cue units preserve valid subtitles and expose the original English Canvas path (26.840862ms)
+✔ testnet: deferred translated props and event state values are not raw visible literals (0.416795ms)
+✔ testnet: conditional German/English hull paragraph uses the actual selected-language branch (0.207716ms)
+✔ testnet: 205 database records / 50 stories remain outside historical Git coverage (0.59642ms)
+✔ native original and documented identity rules do not permit foreign render paths (0.832999ms)
+✔ mainnet: all 30 newly inventoried visible units already existed in authenticated CSS/HTML (14558.019355ms)
+✔ testnet: all 30 newly inventoried visible units already existed in authenticated CSS/HTML (6338.973171ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34619.50598

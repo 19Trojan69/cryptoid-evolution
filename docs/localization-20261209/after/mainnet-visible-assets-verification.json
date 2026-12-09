@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T06:54:37.289398+00:00",
+  "network": "mainnet",
+  "workingTreeBaseHead": "2454d4c9afd296af77374894d86736cd1d6b2b80",
+  "baseHeadIsNotTheUncommittedSourceTree": true,
+  "sourceFiles": [
+    {
+      "file": "frontend/scripts/localization-inventory.mjs",
+      "sha256": "75c62147a4c670777858e280beab6070b57cc1d1be441867ce5deb9a5409153a"
+    },
+    {
+      "file": "frontend/scripts/localization-inventory.test.mjs",
+      "sha256": "00d43f3773e557d90de99bec7770294c2ebde180833d5fd887a790131511a661"
+    },
+    {
+      "file": "frontend/scripts/localization-visible-assets.mjs",
+      "sha256": "f5239401721c6c140f10d75159cef6b2cdf42e619913e225889beaf32593dbe1"
+    },
+    {
+      "file": "frontend/scripts/localization-historical-visible-sources.mjs",
+      "sha256": "0768cd9ecd636a494c02f5808877f796786ff0d10c5adf831e750dbaee53e1ef"
+    },
+    {
+      "file": "frontend/scripts/localization-baseline.mjs",
+      "sha256": "10797a2f41c3ec12d2d859fe47614995b818c7b3bdb29c4e8a1f52cf774dfce9"
+    },
+    {
+      "file": "frontend/scripts/localization-baseline.test.mjs",
+      "sha256": "c9cb0400f1e9ab99884a5161aec1eed529860f4fa7c60d5a0b6ff3d827bf1f46"
+    },
+    {
+      "file": "frontend/scripts/localization-original-media.mjs",
+      "sha256": "29355214483ab58ce9e3103cf8ad062bd978fda81131db5c130a052de85208d7"
+    },
+    {
+      "file": "frontend/scripts/localization-original-media.test.mjs",
+      "sha256": "e566c4149a6d55269c08e1772a64036a0cac332085e12a8788681df8d6cc326f"
+    },
+    {
+      "file": "frontend/scripts/original-media-contract.json",
+      "sha256": "050adb6768f4399afcf93a61bfc4eaaef8afd85e2cf5d8f13c0089d0df78d163"
+    },
+    {
+      "file": "frontend/src/locales/translation-revisions.json",
+      "sha256": "c401c4daff1c6605c43f2a4c2d78e3dbef2bd330ddfea33b597e6393a6c7fee5"
+    }
+  ],
+  "tests": [
+    {
+      "command": "node --experimental-strip-types --test frontend/scripts/localization-inventory.test.mjs frontend/scripts/localization-original-media.test.mjs",
+      "exitCode": 0,
+      "counts": {
+        "tests": 51,
+        "pass": 51,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "kind": "testLog",
+      "path": "/workspace/scratch/eca19dfa15a0/cryptoid-evolution/docs/localization-20261209/after/mainnet-visible-assets-tests.log",
+      "repositoryPath": "docs/localization-20261209/after/mainnet-visible-assets-tests.log",
+      "bytes": 5428,
+      "sha256": "a2be391fd51d7a1d28b2f55a185581ed5245aaa62d10958c8a13a6272064b8d4"
+    },
+    {
+      "command": "node --experimental-strip-types --test frontend/scripts/localization-baseline.test.mjs",
+      "exitCode": 0,
+      "counts": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "kind": "testLog",
+      "path": "/workspace/scratch/eca19dfa15a0/cryptoid-evolution/docs/localization-20261209/after/mainnet-visible-assets-baseline-tests.log",
+      "repositoryPath": "docs/localization-20261209/after/mainnet-visible-assets-baseline-tests.log",
+      "bytes": 2959,
+      "sha256": "fc2751ab5c992431e05825cce3018f2a24bd1dc8eeff710c49dce94748f14c32"
+    }
+  ],
+  "releaseCheck": {
+    "exitCode": 0,
+    "kind": "releaseLog",
+    "path": "/workspace/scratch/eca19dfa15a0/cryptoid-evolution/docs/localization-20261209/after/mainnet-visible-assets-release-check.log",
+    "repositoryPath": "docs/localization-20261209/after/mainnet-visible-assets-release-check.log",
+    "bytes": 2172,
+    "sha256": "be42ab54b02264e9286732cf398ae54ec925bdeba3e73d13f2090998e4737279"
+  },
+  "coreRequired": 1593,
+  "domainsRequired": 1611,
+  "requiredPerLanguage": 3204,
+  "languages": 19,
+  "all19Complete": true,
+  "originalMedia": {
+    "required": 360,
+    "checked": 360,
+    "verified": 360,
+    "counts": {
+      "audio": 150,
+      "raster": 210,
+      "originalEnglishRaster": 60,
+      "noLanguageCopyFoundAtReviewedScale": 150
+    },
+    "errors": [],
+    "releaseReady": true
+  },
+  "historicalComparableRequired": 3139,
+  "historicalAliasProof": {
+    "mapping": "frontend/scripts/localization-historical-visible-sources.mjs",
+    "provedAliases": 30,
+    "currentMatchedAliases": 30,
+    "originalGermanMobilePagePreserved": true,
+    "normalizedParametersKeepOriginalValues": true
+  },
+  "historicalErrors": [],
+  "preservedPreviousScope": "docs/localization-20261209/before/scope-history/pre-visible-assets/scope-history-manifest.json",
+  "inventory": {
+    "kind": "currentFullInventory",
+    "path": "/workspace/scratch/eca19dfa15a0/cryptoid-evolution/docs/localization-20261209/after/mainnet-inventory.json",
+    "repositoryPath": "docs/localization-20261209/after/mainnet-inventory.json",
+    "bytes": 4801923,
+    "sha256": "5931832697bdb0b5c1b9312e0f8286bdd36c72634216de30973be54733dd161f"
+  },
+  "historicalInventory": {
+    "kind": "comparableHistoricalInventory",
+    "path": "/workspace/scratch/eca19dfa15a0/cryptoid-evolution/docs/localization-20261209/before/revalidated-mainnet.json.gz",
+    "repositoryPath": "docs/localization-20261209/before/revalidated-mainnet.json.gz",
+    "bytes": 2405797,
+    "sha256": "96412290285e35ad1288a8eb1b4769f946070da694a452e8a2a68c22ab29e6d8"
+  },
+  "noCodeCommitPushOrDeploymentByThisTask": true,
+  "limits": [
+    "Source and hash verification only; no visual/device acceptance inferred.",
+    "Complete new build/test suite and eight isolated CLI mutation runs are coordinated separately."
+  ]
+}
