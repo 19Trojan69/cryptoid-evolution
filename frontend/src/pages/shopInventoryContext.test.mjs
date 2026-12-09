@@ -268,3 +268,19 @@ test('current owner and guest retain manual card continuation and presentation r
     assert.deepEqual(h.state.remembered, [{ uid: owner, key: 'nova-wing-1' }, { uid: owner, key: 'nova-wing-2' }]);
   }
 });
+
+
+test('all 19 languages keep an absent hangar status empty without translating an empty source', () => {
+  for (const locale of Object.keys(languages)) {
+    resetLocalizationFailures();
+    const calls = [];
+    const t = (source, params) => { calls.push(source); return translate(locale, source, params); };
+    assert.equal(evaluate(initializer('hangarMessageText'), { hangarMessage: '', t }), '', locale);
+    assert.deepEqual(calls, [], `${locale}: absent status must not enter the catalog`);
+    assert.equal(evaluate(initializer('hangarMessageText'), { hangarMessage: 'Saved to your Pi account.', t }),
+      translate(locale, 'Saved to your Pi account.'), locale);
+    assert.equal(evaluate(initializer('hangarMessageText'), { hangarMessage: { ship: 'Grey Scout', status: 'EQUIPPED', count: 2 }, t }),
+      `Grey Scout · ${translate(locale, 'EQUIPPED')} ×2`, locale);
+    assert.deepEqual(getLocalizationFailures(), [], `${locale}: valid status rendering must not cause a fallback`);
+  }
+});

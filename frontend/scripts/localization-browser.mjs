@@ -16,13 +16,15 @@ fs.mkdirSync(output, { recursive: true });
 const legalSources = JSON.parse(fs.readFileSync(path.join(root, 'src/locales/legal/sources.json'), 'utf8'));
 const fixture = fs.readFileSync(path.join(root, 'scripts/fixtures/localization-browser.tsx'), 'utf8');
 const main = fs.readFileSync(path.join(root, 'src/main.tsx'), 'utf8');
-const appStylesheets = [...main.matchAll(/import\s+['"]\.\/(.+\.css)['"]/g)].map(match => match[1]);
-const fixtureStylesheets = [...fixture.matchAll(/import\s+['"]\.\.\/\.\.\/src\/(.+\.css)['"]/g)];
-assert.deepEqual(fixtureStylesheets.map(match => match[1]).filter(name => name !== 'pages/admin.css'), appStylesheets,
-  'Fixture must preserve the real global stylesheet order');
-const firstRouteImport = [...fixture.matchAll(/^import[^\n]+from ['"]\.\.\/\.\.\/src\/(?:pages|components)\//gm)][0]?.index;
-assert.ok(firstRouteImport > fixtureStylesheets.at(-1).index,
-  'Global CSS must load before route/component CSS, as in the production lazy routes');
+function verifyStylesheetOrder() {
+  const appStylesheets = [...main.matchAll(/import\s+['"]\.\/(.+\.css)['"]/g)].map(match => match[1]);
+  const fixtureStylesheets = [...fixture.matchAll(/import\s+['"]\.\.\/\.\.\/src\/(.+\.css)['"]/g)];
+  assert.deepEqual(fixtureStylesheets.map(match => match[1]).filter(name => name !== 'pages/admin.css'), appStylesheets,
+    'Fixture must preserve the real global stylesheet order');
+  const firstRouteImport = [...fixture.matchAll(/^import[^\n]+from ['"]\.\.\/\.\.\/src\/(?:pages|components)\//gm)][0]?.index;
+  assert.ok(firstRouteImport > fixtureStylesheets.at(-1).index,
+    'Global CSS must load before route/component CSS, as in the production lazy routes');
+}
 
 const regions = { en: 'en-GB', de: 'de-AT', es: 'es-ES', fr: 'fr-CA', pt: 'pt-BR', it: 'it-IT', pl: 'pl-PL', tr: 'tr-TR', ru: 'ru-RU', hr: 'hr-HR', cs: 'cs-CZ', sk: 'sk-SK', hu: 'hu-HU', ro: 'ro-RO', sr: 'sr-Cyrl-RS', uk: 'uk-UA', th: 'th-TH', zh: 'zh-Hans-CN', vi: 'vi-VN' };
 const profiles = [
@@ -30,19 +32,27 @@ const profiles = [
   { name: 'landscape', viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true },
   { name: 'desktop', viewport: { width: 1365, height: 900 }, isMobile: false, hasTouch: false },
 ];
-const report = { schemaVersion: 1, network, engine, sourceCommit: process.env.GITHUB_SHA || null,
+const smoke = process.env.CRYPTOID_BROWSER_SMOKE === '1';
+const selectedProfiles = smoke ? profiles.slice(0, 1) : profiles;
+const selectedLocales = smoke ? ['en'] : supportedLocaleCodes;
+const report = { schemaVersion: 2, network, engine, sourceCommit: process.env.GITHUB_SHA || null,
+  mode: smoke ? 'smoke' : 'full-matrix', expectedCases: selectedProfiles.length * selectedLocales.length,
+  all19LanguageMatrixPassed: false,
   fixtureOnly: true, productionPayments: false, productionDatabaseWrites: false,
   physicalIPhone: false, physicalAndroid: false, realPiBrowser: false,
   permittedExternalFontHosts: ['fonts.googleapis.com', 'fonts.gstatic.com'], productionWebFontMetricsVerified: false,
   cinematicFrames: { scenes: ['campaign', 'drazevorn'], selection: 'longest-localized-cue-midpoint', actualRenderer: true, audioPlayed: false },
   nftPackTextsChecked: 354, nftStandaloneVisualSamples: 14, premiumNftLayouts: ['platinum', 'diamond'],
-  profiles, languages: [...supportedLocaleCodes], cases: [], negativeTests: [], errors: [], passed: false };
+  profiles: selectedProfiles, languages: [...selectedLocales], supportedLanguages: [...supportedLocaleCodes],
+  cases: [], negativeTests: [], errors: [], passed: false };
 const save = () => fs.writeFileSync(path.join(output, 'results.json'), JSON.stringify(report, null, 2) + '\n');
-const server = await createServer({ root, logLevel: 'error', server: { host: '127.0.0.1', port: 0 } });
-await server.listen();
-const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
-const url = `${origin}/scripts/fixtures/localization-browser.html?network=${network}`;
-let browser;
+save();
+for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
+  report.passed = false;
+  report.errors.push({ infrastructure: 'Browser verification interrupted before completion', signal });
+  save(); process.exit(signal === 'SIGINT' ? 130 : 143);
+});
+let server, browser, origin, url;
 
 async function contextFor(locale, profile) {
   const context = await browser.newContext({ ...profile, locale, reducedMotion: 'reduce', deviceScaleFactor: 1 });
@@ -77,10 +87,18 @@ async function contextFor(locale, profile) {
 }
 
 async function boot(page, navigate = true) {
-  if (navigate) await page.goto(url, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => Boolean(window.localizationQA), undefined, { timeout: 60000 });
-  await page.locator('.cinematic-home-content').waitFor();
-  await page.evaluate(() => document.fonts.ready);
+  let rejectCrash;
+  const crashed = new Promise((_, reject) => { rejectCrash = reject; });
+  const onError = error => rejectCrash(new Error('Application render failed: ' + error.message));
+  page.on('pageerror', onError);
+  try {
+    await Promise.race([crashed, (async () => {
+      if (navigate) await page.goto(url, { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => Boolean(window.localizationQA), undefined, { timeout: 60000 });
+      await page.locator('.cinematic-home-content').waitFor();
+      await page.evaluate(() => document.fonts.ready);
+    })()]);
+  } finally { page.off('pageerror', onError); }
 }
 
 async function verifyFonts(page) {
@@ -258,11 +276,16 @@ async function verifyAncestorClippingGuard() {
 }
 
 try {
+  verifyStylesheetOrder();
+  server = await createServer({ root, logLevel: 'error', server: { host: '127.0.0.1', port: 0 } });
+  await server.listen();
+  origin = `http://127.0.0.1:${server.httpServer.address().port}`;
+  url = `${origin}/scripts/fixtures/localization-browser.html?network=${network}`;
   browser = await ({ chromium, webkit })[engine].launch({ headless: true });
   await verifyAncestorClippingGuard();
-  for (const profile of profiles) for (const locale of supportedLocaleCodes) {
+  for (const profile of selectedProfiles) for (const locale of selectedLocales) {
     const entry = { locale, profile: profile.name, checks: [], layouts: [], screenshots: [], failures: [], pageErrors: [], passed: false };
-    report.cases.push(entry);
+    entry.phase = 'boot'; report.cases.push(entry); save();
     const context = await contextFor(regions[locale], { viewport: profile.viewport, isMobile: profile.isMobile, hasTouch: profile.hasTouch });
     const page = await context.newPage();
     page.on('pageerror', error => entry.pageErrors.push(error.message));
@@ -278,11 +301,13 @@ try {
     }
     try {
       await boot(page);
+      entry.phase = 'font-readiness';
       entry.fonts = await verifyFonts(page);
       assert.equal(await page.evaluate(() => window.localizationQA.locale), locale, 'regional device locale');
       assert.equal(await page.evaluate(() => window.localizationQA.automatic), true);
       assert.equal(await page.evaluate(() => window.localizationQA.network), network);
       entry.checks.push('first-start-regional-device-language');
+      entry.phase = 'language-selection-and-persistence';
       const alternate = supportedLocaleCodes[(supportedLocaleCodes.indexOf(locale) + 1) % 19];
       await choose(page, alternate);
       await page.reload(); await boot(page, false);
@@ -291,6 +316,7 @@ try {
       await page.evaluate(() => { window.dispatchEvent(new Event('languagechange')); window.dispatchEvent(new Event('pageshow')); window.dispatchEvent(new Event('focus')); });
       assert.equal(await page.evaluate(() => window.localizationQA.locale), locale);
       entry.checks.push('manual-picker-all19-persistence-and-return-events');
+      entry.phase = 'home';
       await capture('home');
       await scanScrollAreas(page, 'home', entry, capture);
       await page.evaluate(() => window.localizationQA.openLanguage());
@@ -299,6 +325,7 @@ try {
       await page.locator(`.language-picker-options > button[lang="${documentLanguage(locale)}"]`).click();
 
       for (const view of ['game', 'guide', 'ship', 'card-boss', 'card-ship', 'dossier', 'nft', 'nft-platinum', 'nft-diamond', 'legal-terms', 'legal-terms-page', 'legal-privacy', 'settings', 'admin-scenes', 'story-campaign', 'story-boss']) {
+        entry.phase = view;
         await page.evaluate(view => window.localizationQA.setView(view), view);
         await page.waitForFunction(view => window.localizationQA.view === view && document.querySelector('[data-qa-view]')?.getAttribute('data-qa-view') === view, view);
         await page.evaluate(() => window.scrollTo(0, 0));
@@ -434,7 +461,9 @@ try {
     } catch (error) {
       entry.error = String(error); entry.failures = await page.evaluate(() => window.localizationQA?.failures() ?? []).catch(() => []);
       await page.screenshot({ path: path.join(directory, 'failure.png') }).catch(() => {});
-      report.errors.push({ locale, profile: profile.name, error: String(error) });
+      report.errors.push({ locale, profile: profile.name, phase: entry.phase, error: String(error) });
+      console.error(JSON.stringify({ event: 'localization-browser-failure', mode: report.mode, locale, profile: profile.name,
+        phase: entry.phase, error: String(error), pageErrors: entry.pageErrors }));
     } finally { entry.networkSafety = context.localizationSafety; await context.close(); save(); }
     console.log(`${network} ${engine} ${profile.name} ${locale}: ${entry.passed ? 'PASS' : 'FAIL'}`);
   }
@@ -457,10 +486,11 @@ try {
   assert.equal(await traditionalPage.evaluate(() => document.documentElement.lang), 'en');
   report.negativeTests.push({ name: 'traditional-Chinese-is-not-Simplified-support', passed: true });
   await traditional.close();
-  report.productionWebFontMetricsVerified = report.cases.length === supportedLocaleCodes.length * profiles.length
+  report.productionWebFontMetricsVerified = report.cases.length === report.expectedCases
     && report.cases.every(entry => entry.fonts?.length === 4 && entry.fonts.every(font => font.loaded));
   report.passed = report.errors.length === 0 && report.productionWebFontMetricsVerified;
-} catch (error) { report.errors.push({ infrastructure: String(error) }); }
-finally { await browser?.close(); await server.close(); save(); }
-console.log(JSON.stringify({ network, engine, passed: report.passed, cases: report.cases.length, failures: report.errors.length }));
+  report.all19LanguageMatrixPassed = !smoke && report.passed;
+} catch (error) { report.errors.push({ infrastructure: String(error) }); console.error(JSON.stringify({ event: 'localization-browser-infrastructure-failure', mode: report.mode, error: String(error) })); }
+finally { await browser?.close(); await server?.close(); save(); }
+console.log(JSON.stringify({ network, engine, mode: report.mode, passed: report.passed, all19LanguageMatrixPassed: report.all19LanguageMatrixPassed, cases: report.cases.length, expectedCases: report.expectedCases, failures: report.errors.length }));
 if (!report.passed) process.exitCode = 1;

@@ -56,7 +56,7 @@ jobs:
     env:
       CRYPTOID_BROWSER_ENGINE: ${{ matrix.engine }}
       CRYPTOID_BROWSER_NETWORK: ${{ contains(github.head_ref || github.ref_name, 'testnet') && 'testnet' || 'mainnet' }}
-      CRYPTOID_BROWSER_OUTPUT: ${{ github.workspace }}/localization-results/browser/${{ matrix.engine }}
+      CRYPTOID_BROWSER_OUTPUT: ${{ github.workspace }}/localization-results/browser/${{ matrix.engine }}/full
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -73,7 +73,21 @@ jobs:
           sudo apt-get install -y fonts-noto-core fonts-noto-cjk
       - name: Prepare the unchanged ship artwork
         run: npm run prepare:hulls --prefix frontend
+      - name: Smoke test the real browser harness (English portrait only, not a full language check)
+        timeout-minutes: 5
+        env:
+          CRYPTOID_BROWSER_SMOKE: '1'
+          CRYPTOID_BROWSER_OUTPUT: ${{ github.workspace }}/localization-results/browser/${{ matrix.engine }}/smoke
+        run: npm run test:browser:i18n --prefix frontend
+      - name: Upload immediate smoke evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: localization-browser-smoke-${{ matrix.engine }}
+          path: localization-results/browser/${{ matrix.engine }}/smoke
+          retention-days: 30
       - name: Test all 19 languages on portrait, landscape and desktop viewports
+        timeout-minutes: 35
         run: npm run test:browser:i18n --prefix frontend
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
