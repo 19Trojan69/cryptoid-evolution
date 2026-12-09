@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { inspectAriaSettingsTarget, nativeAriaSettingsClick, requireAriaSettingsClickEvidence, requireAriaSettingsTarget,
-  requireStableAriaSettingsTarget } from './localization-browser-aria-input.mjs';
+  requireStableAriaSettingsTarget, waitForAriaSettingsTransitions, collectAriaParkingReceipt,
+  collectAriaPointerReceipt } from './localization-browser-aria-input.mjs';
 import { openProductionLanguagePicker, closeProductionLanguageSettings, productionLanguageSectionFocused,
   requireProductionLanguageRoute } from './localization-browser-language-route.mjs';
 
@@ -11,11 +12,12 @@ async function withDom(run) {
   const saved = names.map(name => [name, Object.getOwnPropertyDescriptor(globalThis, name)]);
   const nodes = [];
   function node(tag, id, className, bounds = box()) {
-    const item = { tagName: tag, id, className, bounds, isConnected: true, inert: false, hidden: false, disabled: false,
+    const item = { tagName: tag, id, className, bounds, isConnected: true, inert: false, hidden: false, disabled: false, hovered: false,
       parentElement: nodes.at(-1) ?? null, clientLeft: 0, clientTop: 0, clientWidth: bounds.width, clientHeight: bounds.height,
       scrollLeft: 0, scrollTop: 0, scrollWidth: bounds.width, scrollHeight: bounds.height,
       style: { display: 'block', visibility: 'visible', opacity: '1', contentVisibility: 'visible', overflowX: 'visible', overflowY: 'visible' },
-      listeners: new Map(), getBoundingClientRect() { return this.bounds; }, getAnimations() { return []; }, matches() { return this.disabled; },
+      listeners: new Map(), getBoundingClientRect() { return this.bounds; }, getAnimations() { return []; },
+      matches(selector) { return selector === ':hover' ? this.hovered : selector === ':disabled' && this.disabled; },
       getAttribute() { return null; }, addEventListener(type, listener) { this.listeners.set(type, listener); },
       removeEventListener(type) { this.listeners.delete(type); },
       contains(other) { for (let n = other; n; n = n.parentElement) if (n === this) return true; return false; },
@@ -33,12 +35,18 @@ async function withDom(run) {
   const overlay = node('DIV', '', 'system-menu-overlay'), panel = node('SECTION', '', 'system-menu-panel');
   const section = node('DIV', 'home-settings-language', ''), button = node('BUTTON', '', 'language-trigger language-change', box(30, 60, 180, 48));
   const document = { activeElement: section, documentElement: html, querySelector: () => button,
-    getElementById: id => id === section.id ? section : null, elementFromPoint: () => button };
+    getElementById: id => id === section.id ? section : null, elementFromPoint: () => button,
+    listeners: new Map(), addEventListener(type, listener) { this.listeners.set(type, listener); },
+    removeEventListener(type) { this.listeners.delete(type); } };
   Object.assign(globalThis, { document, window: {}, scrollX: 0, scrollY: 0, innerWidth: 500, innerHeight: 900,
     getComputedStyle: n => n.style, requestAnimationFrame: callback => { callback(); return 1; } });
   const actions = [];
   const page = { evaluate: async (fn, arg) => fn(arg), mouse: {
-    move: async (x, y) => { actions.push(['move', x, y]); },
+    move: async (x, y) => {
+      actions.push(['move', x, y]);
+      button.hovered = x >= button.bounds.left && x <= button.bounds.right && y >= button.bounds.top && y <= button.bounds.bottom;
+      document.listeners.get('pointermove')?.({ type: 'pointermove', isTrusted: true, clientX: x, clientY: y, target: button.hovered ? button : body });
+    },
     click: async (x, y) => {
       actions.push(['mouse-click', x, y]);
       for (const type of ['pointerdown', 'mousedown', 'click']) button.listeners.get(type)?.({ type, isTrusted: true, button: 0, clientX: x, clientY: y });
@@ -75,19 +83,156 @@ test('native ARIA input requires trusted events and preserves every document/pan
   const steps = [];
   const evidence = await nativeAriaSettingsClick(page, { onStep: name => steps.push(name) });
   requireAriaSettingsClickEvidence(evidence);
-  assert.deepEqual(actions, [['move', 120, 84], ['mouse-click', 120, 84]]);
+  assert.deepEqual(actions, [['move', 1, 1], ['move', 120, 84], ['mouse-click', 120, 84]]);
   assert.ok(steps.indexOf('native-click') < steps.indexOf('native-receipt'));
   assert.equal(button.listeners.size, 0);
   assert.equal(window.localizationAriaPointerCapture, undefined);
+  assert.equal(window.localizationAriaParkingCapture, undefined);
 }));
 
 test('the existing 1px hover effect is preserved, then measured stable before pointer down', async () => withDom(async ({ page, button }) => {
   const move = page.mouse.move;
-  page.mouse.move = async (...args) => { await move(...args); button.bounds = box(30, 59, 180, 48); };
+  page.mouse.move = async (...args) => { await move(...args); if (button.hovered) button.bounds = box(30, 59, 180, 48); };
   const evidence = await nativeAriaSettingsClick(page);
   assert.equal(evidence.prepared.target.top, 60);
   assert.equal(evidence.armed.target.top, 59);
   requireAriaSettingsClickEvidence(evidence);
+}));
+
+test('native parking resolves deferred instantaneous hover when a new target appears under the old pointer with no animations', async () => {
+  function deferredAppearance({ page, button }) {
+    let pendingStationaryHover = true;
+    globalThis.requestAnimationFrame = callback => {
+      if (pendingStationaryHover) { button.hovered = true; button.bounds = box(30, 59, 180, 48); }
+      callback(); return 1;
+    };
+    const move = page.mouse.move;
+    page.mouse.move = async (...args) => {
+      pendingStationaryHover = false;
+      await move(...args);
+      button.bounds = box(30, button.hovered ? 59 : 60, 180, 48);
+    };
+  }
+  await withDom(async fixture => {
+    deferredAppearance(fixture);
+    assert.deepEqual(await waitForAriaSettingsTransitions(), { observed: [], completed: 0, unfinished: 0 });
+    const before = inspectAriaSettingsTarget();
+    await fixture.page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const after = inspectAriaSettingsTarget();
+    assert.equal(before.target.top, 60); assert.equal(after.target.top, 59);
+    assert.throws(() => requireStableAriaSettingsTarget(before, after), /moved/, 'Animation-only readiness misses the deferred hover');
+  });
+  await withDom(async fixture => {
+    deferredAppearance(fixture);
+    const evidence = await nativeAriaSettingsClick(fixture.page);
+    assert.deepEqual(evidence.initialTransitions, { observed: [], completed: 0, unfinished: 0 });
+    assert.equal(evidence.parking.after.hovered, false);
+    assert.equal(evidence.prepared.target.top, 60); assert.equal(evidence.settled.target.top, 60);
+    assert.equal(evidence.hovered.target.top, 59); assert.equal(evidence.armed.target.top, 59);
+    assert.deepEqual(fixture.actions, [['move', 1, 1], ['move', 120, 84], ['mouse-click', 120, 83]]);
+    requireAriaSettingsClickEvidence(evidence);
+  });
+});
+
+test('parking waits for an instantaneous hover exit on the next native frame before the stable observations', async () => withDom(async ({ page, button }) => {
+  button.hovered = true; button.bounds = box(30, 59, 180, 48);
+  let leavePending = false;
+  const move = page.mouse.move;
+  page.mouse.move = async (...args) => {
+    await move(...args);
+    if (!button.hovered) { button.hovered = true; leavePending = true; }
+    else button.bounds = box(30, 59, 180, 48);
+  };
+  globalThis.requestAnimationFrame = callback => {
+    if (leavePending) { leavePending = false; button.hovered = false; button.bounds = box(30, 60, 180, 48); }
+    callback(); return 1;
+  };
+  const evidence = await nativeAriaSettingsClick(page);
+  assert.equal(evidence.parking.before.hovered, true); assert.equal(evidence.parking.after.hovered, false);
+  assert.equal(evidence.parking.before.target.top, 59); assert.equal(evidence.parking.after.target.top, 60);
+  assert.equal(evidence.prepared.target.top, 60); assert.equal(evidence.settled.target.top, 60);
+  assert.equal(evidence.initialTransitions.completed, 0);
+}));
+
+test('parking chooses a different measured viewport corner when the first lies inside the target', async () => withDom(async ({ page, button, actions }) => {
+  button.bounds = box(0, 0, 180, 48);
+  const evidence = await nativeAriaSettingsClick(page);
+  assert.deepEqual(evidence.parking.point, { x: 499, y: 1 });
+  assert.deepEqual(actions[0], ['move', 499, 1]);
+}));
+
+test('no safe inspected parking point fails before any native input', async () => withDom(async ({ page, button, actions }) => {
+  button.bounds = box();
+  await assert.rejects(nativeAriaSettingsClick(page), /No inspected viewport corner/);
+  assert.deepEqual(actions, []);
+}));
+
+for (const [name, change, pattern] of [
+  ['absent', () => null, /Trusted native pointer movement/],
+  ['untrusted', event => ({ ...event, isTrusted: false }), /Trusted native pointer movement/],
+  ['wrong coordinates', event => ({ ...event, clientX: event.clientX + 10 }), /Trusted native pointer movement/],
+  ['inside the target', (event, f) => ({ ...event, target: f.button }), /Trusted native pointer movement/],
+]) test(`${name} parking receipt cannot authorize the target hover or click`, async () => withDom(async fixture => {
+  const { page, document, body, actions } = fixture;
+  page.mouse.move = async (x, y) => {
+    actions.push(['move', x, y]);
+    const event = change({ type: 'pointermove', isTrusted: true, clientX: x, clientY: y, target: body }, fixture);
+    if (event) document.listeners.get('pointermove')?.(event);
+  };
+  await assert.rejects(nativeAriaSettingsClick(page), pattern);
+  assert.deepEqual(actions, [['move', 1, 1]]);
+  assert.equal(document.listeners.size, 0); assert.equal(window.localizationAriaParkingCapture, undefined);
+}));
+
+for (const [name, change, pattern] of [
+  ['hover remains active', f => { f.button.hovered = true; }, /clear target hover/],
+  ['document moved', () => { globalThis.scrollY = 1; }, /document position/],
+  ['panel moved', f => { f.panel.scrollTop = 1; }, /panel must stop/],
+]) test(`parking fails closed if ${name}`, async () => withDom(async fixture => {
+  await assert.rejects(nativeAriaSettingsClick(fixture.page, { onStep: name => { if (name === 'park-measure-settled') change(fixture); } }), pattern);
+  assert.deepEqual(fixture.actions, [['move', 1, 1]]);
+  assert.equal(fixture.document.listeners.size, 0);
+}));
+
+test('a failed native parking move removes its event listener and cannot click', async () => withDom(async ({ page, document, actions }) => {
+  page.mouse.move = async () => { throw Error('native move failed'); };
+  await assert.rejects(nativeAriaSettingsClick(page), /native move failed/);
+  assert.deepEqual(actions, []); assert.equal(document.listeners.size, 0);
+  assert.equal(window.localizationAriaParkingCapture, undefined);
+}));
+
+for (const [path, receiptStep, collect, inputMethod] of [
+  ['parking', 'park-native-receipt', collectAriaParkingReceipt, 'move'],
+  ['click', 'native-receipt', collectAriaPointerReceipt, 'click'],
+]) for (const [scenario, inputFails, cleanupFails] of [
+  ['the progress error', false, false],
+  ['an earlier native input error', true, false],
+  ['the progress error when cleanup also fails', false, true],
+]) test(`${path} receipt progress failure cleans listeners and preserves ${scenario}`, async () => withDom(async ({ page, document, button }) => {
+  const progressError = Error('receipt progress failed'), inputError = Error('native input failed'), cleanupError = Error('receipt response failed');
+  const evidence = {}, evaluate = page.evaluate;
+  let collected = 0, progressFailed = false;
+  page.evaluate = async (fn, arg) => {
+    const value = await evaluate(fn, arg);
+    if (fn === collect) {
+      collected++;
+      if (cleanupFails) throw cleanupError;
+    }
+    return value;
+  };
+  if (inputFails) page.mouse[inputMethod] = async () => { throw inputError; };
+  await assert.rejects(nativeAriaSettingsClick(page, { evidence, onStep: step => {
+    if (step === receiptStep) {
+      progressFailed = true;
+      assert.ok((path === 'parking' ? document : button).listeners.size > 0, 'Receipt capture must still be armed at the injected failure');
+      throw progressError;
+    }
+  } }), error => error === (inputFails ? inputError : progressError));
+  assert.equal(progressFailed, true);
+  assert.equal(collected, 1, 'Receipt collection must run once even if the progress callback throws');
+  assert.equal(document.listeners.size, 0); assert.equal(button.listeners.size, 0);
+  assert.equal(window.localizationAriaParkingCapture, undefined); assert.equal(window.localizationAriaPointerCapture, undefined);
+  if (cleanupFails) assert.equal((path === 'parking' ? evidence.parking : evidence).receiptError, String(cleanupError));
 }));
 
 test('a hover transition already active when Settings opens finishes before the first stability observation', async () => withDom(async ({ page, button, actions }) => {
@@ -105,7 +250,7 @@ test('a hover transition already active when Settings opens finishes before the 
   const pending = nativeAriaSettingsClick(page, { onStep: name => steps.push(name) });
   await waiting;
   assert.equal(steps.includes('measure'), false);
-  assert.deepEqual(actions, []);
+  assert.deepEqual(actions, [['move', 1, 1]], 'Only the native parking move precedes the initial transition completion');
   button.bounds = box(30, 59, 180, 48);
   animation.playState = 'finished'; release();
   const evidence = await pending;
@@ -114,7 +259,7 @@ test('a hover transition already active when Settings opens finishes before the 
   assert.deepEqual(evidence.initialTransitions, {
     observed: [{ property: 'transform', playState: 'running', endTime: 160 }], completed: 1, unfinished: 0,
   });
-  assert.deepEqual(actions, [['move', 120, 83], ['mouse-click', 120, 83]]);
+  assert.deepEqual(actions, [['move', 1, 1], ['move', 120, 83], ['mouse-click', 120, 83]]);
   requireAriaSettingsClickEvidence(evidence);
 }));
 
@@ -130,7 +275,8 @@ test('an in-progress finite hover transition must finish before either stable po
   };
   const move = page.mouse.move;
   page.mouse.move = async (...args) => {
-    await move(...args); button.bounds = box(30, 59.8, 180, 48); button.getAnimations = () => [animation];
+    await move(...args);
+    if (button.hovered) { button.bounds = box(30, 59.8, 180, 48); button.getAnimations = () => [animation]; }
   };
   const steps = [];
   const pending = nativeAriaSettingsClick(page, { onStep: name => steps.push(name) });

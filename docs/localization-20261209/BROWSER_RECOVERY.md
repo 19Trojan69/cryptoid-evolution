@@ -100,9 +100,25 @@ versetzten ersten Messvergleich: Kroatisch in Mainnet/WebKit-Querformat und
 Tschechisch in Testnet/Chromium-Querformat. Nur die Schaltfläche bewegte sich;
 Dokument, Panel, Fokus und alle anderen Vorfahren blieben unverändert. Der
 vorhandene Hover-Effekt konnte schon beim Öffnen der Einstellungen unter dem
-bestehenden Mauszeiger beginnen. Deshalb wartet der Prüfer diesen tatsächlichen
-endlichen Übergang auch vor der ersten Geometrieaufnahme ab. Die strengen
-Stabilitätsbedingungen werden nicht gelockert.
+bestehenden Mauszeiger beginnen. Das daraufhin ergänzte Warten auf endliche
+Übergänge genügte nicht: Im [Testnet-Lauf 48335587151](https://github.com/19Trojan69/cryptoid-evolution/actions/runs/48335587151)
+verschob sich die Schaltfläche in elf Chromium-Querformatfällen weiterhin um
+exakt einen Pixel, obwohl jeweils keine laufende Übergangsanimation vorhanden war.
+
+Die Prüfung kontrolliert deshalb zunächst das echte Bedienelement vollständig
+und bewegt dann den nativen Mauszeiger an eine gemessene Viewportecke außerhalb
+der Schaltfläche. Ein vertrauenswürdiges `pointermove`-Ereignis muss diese Position
+bestätigen. Nach nativen Animationsframes und gegebenenfalls tatsächlich laufenden
+endlichen Übergängen muss `:hover` beendet sein. Dokumentposition, Panelposition,
+Viewport und der vom Produkt gesetzte Fokus müssen erhalten bleiben.
+
+Erst danach beginnen die ursprünglichen Stabilitätsmessungen. Die anschließende
+Mausbewegung auf die Schaltfläche und ihr vorhandener Hover-Effekt bleiben Teil
+der Prüfung; die Grenze von 0,5 CSS-Pixeln für stabile Beobachtungen wird nicht
+geändert. Der Gesamtprüfer verlangt die zusätzlichen Positions-, Ereignis- und
+Reihenfolgenachweise. Eine gezielte Regression reproduziert die verzögerte
+Ein-Pixel-Verschiebung ohne laufende Animation und prüft den korrigierten Ablauf.
+Ein vollständiger neuer Browsernachweis bleibt erforderlich.
 
 ## Präzisierter Scrollbefund
 
@@ -193,6 +209,88 @@ Schritte Schriftbereitschaft, endliche Übergänge, zwei Animationsframes und
 eigentliche DOM-Messung. Ein noch offener Aufruf darf keine abgeschlossene
 Messung melden. Die Grenzen je Sprachfall und der Umfang der 114 Pflichtfälle
 bleiben unverändert.
+
+## Verbliebener Chromium-Hänger nach der Sichtbarkeitskorrektur
+
+Der [Mainnet-Lauf 48335573590](https://github.com/19Trojan69/cryptoid-evolution/actions/runs/48335573590)
+blieb im englischen Chromium-Hochformatfall bei Galaxieposition 21 mit
+`scrollTop=11970` hängen. Die neuen Zeitstempel grenzen den Befund ein: Schrift,
+endliche Übergänge und zwei Animationsframes waren abgeschlossen. Der einzelne
+Aufruf der synchronen DOM-Messung blieb anschließend 163,699 Sekunden offen, bis
+die unveränderte Fallgrenze den Fehler beendete. Die vorherigen 21 Positionen
+hatten ihre Messungen abgeschlossen. Damit ist dieser Fall keine bloße Addition
+vieler langsam abgeschlossener Messungen.
+
+Im zeitgleichen Testnet-Lauf bestanden zunächst 16 Chromium-Hochformatsprachen.
+Thai blieb bei Position 87 mit `scrollTop=45675` bereits im synchronen
+Scrollsetter-/Rückleseaufruf offen. Die vorherige Layoutmessung dauerte elf
+Millisekunden. Diese Hängestelle ist von der Mainnet-DOM-Messung zu unterscheiden.
+
+Die Sichtbarkeitskorrektur und ihre native Negativkontrolle belegen erhaltene
+Glyphenprüfung, aber keine vollständige Behebung dieser Hänger. Weitere Diagnose
+muss den tatsächlich offenen nativen Zugriff und den Browserprozess beobachten.
+Ein erfolgreicher einzelner Diagnoselauf ersetzt keinen fehlgeschlagenen
+vollständigen Lauf; Fehlerberichte und die bisherigen Abnahmebedingungen bleiben
+erhalten.
+
+## Begrenzte Diagnose für weitere echte Scanfehler
+
+Zwei getrennte, ausdrücklich als Diagnose markierte Einzelversuche reproduzierten
+die neuen Chromium-Hänger nicht: Mainnet/Englisch prüfte alle 87 Positionen,
+Testnet/Thai alle 94. Beobachter an der zuvor betroffenen Messung beziehungsweise
+am unveränderten Scrollsetter zeigten dort kurze abgeschlossene Zugriffe. Diese
+Ergebnisse ersetzen die fehlgeschlagenen Gesamtläufe nicht.
+
+Der reguläre Chromium-Prüfer zeichnet deshalb während des tatsächlichen
+Galaxiescans eine begrenzte Browserprozess-Ringspur auf. Er verwendet nur
+`devtools.timeline` und `disabled-by-default-devtools.timeline.stack` mit einem
+Puffer von 8 MiB. Die DOM-Funktionen, Scrollpositionen, Schriftprüfung und
+sämtlichen Layoutbedingungen bleiben unverändert. Begleitende Prozessdaten
+enthalten CPU-Zähler, Speicherwerte und Wartezustände, keine Befehlszeilen oder
+Umgebungswerte.
+
+Ein Prüfschritt, der nach fünf Sekunden noch offen ist, löst nur einen
+Diagnosehinweis aus. Zuerst werden die Hostdaten atomar gespeichert, danach wird
+die Spur unabhängig vom DOM mit einer eigenen kurzen Grenze angefordert. Die
+bestehende 180-Sekunden-Fallgrenze bleibt zuständig für Fehler und Prozessende.
+Ein Fehler bei der Diagnose darf den ursprünglichen Fehler nicht ersetzen.
+Normale abgeschlossene Scans verwerfen die Rohspur; langsame oder fehlgeschlagene
+Scans bewahren sie beziehungsweise den genauen Aufnahmefehler.
+
+Die Auswertung zählt tatsächlich vorhandene Layout-Ereignisse und Aufrufstapel.
+Sie behauptet weder vollständige Aufrufstapel noch einen bestimmten nativen
+DOM-Knoten, wenn der Trace diese Information nicht enthält. Das Verhalten eines
+permanent blockierten nativen Renderers ist durch eine kurz begrenzte synthetische
+Kontrolle allein nicht nachgewiesen.
+
+## Gezielte native Nachweise der neuen Prüferänderungen
+
+Die unabhängige Prüfung der tatsächlichen Einstellungen besteht für Tschechisch
+in Chromium-Querformat auf Testnet-Commit `862c2b7` und für Kroatisch in
+WebKit-Querformat auf Mainnet-Commit `01d8107`. Beide prüfen jeweils alle drei
+originalen Sprachwechselwege einschließlich Originalschriften, Neuladen,
+Sprachpräferenz, Home-/Picker-Scrollmessungen und vertrauenswürdiger nativer
+Eingabe. Der tschechische erste Weg zeigt den ursprünglichen Zustand konkret:
+vor der Zeigerbewegung `:hover=true` und `top=266.25`, danach `:hover=false` und
+stabile `top=267.25`; das anschließende beabsichtigte Hover endet stabil bei
+`top=266.25`. Die Fehlerpfadkorrektur zur Listener-Bereinigung liegt zeitlich
+nach diesem tschechischen Nachweis; der kroatische Nachweis enthält sie bereits.
+
+Die schmale Ringspur wurde auf dem unveränderten Chromium 151 mit Playwright
+1.62.1 separat nativ geprüft. Der finale Observer mit SHA256
+`6d977ceaa82bf11cd158cd804b70168a7312e9ab907e72b877bcd8b36e07500f`
+erhält das ursprüngliche positive und negative Glyphenergebnis exakt. Im normalen
+Abschluss wird die Spur verworfen. Bei einer kontrolliert auf eine Sekunde
+begrenzten synchronen Rendereraufgabe wird die Spur unabhängig gespeichert:
+zehn Ereignisse, zwei tatsächliche Layout-Ereignisse mit jeweils vorhandenem
+Aufrufstapel und kein gemeldeter Datenverlust. Das ist ein Methodenbeleg,
+keine Reproduktion der zuvor fehlgeschlagenen Galaxiefälle.
+
+Vierzehn gezielte Diagnose-Regressionen prüfen zusätzlich blockierte CDP-Aufrufe,
+Speichergrenzen, unveränderliche Zuordnung der ersten Spur, spätere Hinweise,
+Fehler während des Abschlusses und die sofortige Weitergabe eines ursprünglichen
+Scanfehlers. Diagnose- und Routenberichte bleiben ausdrücklich von der
+vollständigen 114-Fälle-Abnahme ausgeschlossen.
 
 ## Abnahmegrenze
 
