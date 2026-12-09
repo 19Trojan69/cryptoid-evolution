@@ -195,7 +195,19 @@ for (const name of report.caseOrder) {
     } else entry.route = await openProductionLanguagePicker(page);
     entry.modalOpened = await checkpoint(page, 'first-language-picker-open');
     entry.openedBeforeOriginalDeadline = entry.modalOpened.at < entry.initialTimer.expectedAt;
-    assert.equal(entry.openedBeforeOriginalDeadline, true, 'A late-opened modal cannot establish this timing comparison');
+    const modalObservation = await observation(page);
+    entry.originalTimerAtModalOpen = modalObservation.timers.find(timer =>
+      timer.handle === entry.initialTimer.handle && timer.at === entry.initialTimer.at);
+    const cancelledTimer = entry.originalTimerAtModalOpen;
+    entry.originalTimerCancelledBeforeDeadline = Number.isFinite(cancelledTimer?.clearedAt)
+      && cancelledTimer.clearedAt >= entry.initialTimer.at
+      && cancelledTimer.clearedAt < entry.initialTimer.expectedAt
+      && cancelledTimer.clearState?.homePaused === 'true';
+    entry.timingPreconditionSatisfied = name === 'external-qa-control'
+      ? entry.openedBeforeOriginalDeadline : entry.originalTimerCancelledBeforeDeadline;
+    assert.equal(entry.timingPreconditionSatisfied, true, name === 'external-qa-control'
+      ? 'The external control modal must open before the unchanged original timer deadline'
+      : 'The actual route must cancel that original timer before its deadline while home is paused');
     const option = page.locator('.language-picker-options > button[lang="de"]');
     entry.timeline.push(await sample(page, option, 'first-modal-before-any-font-wait'));
     const observeUntil = Math.max(entry.initialTimer.expectedAt + 750, entry.modalOpened.at + 3500);
@@ -261,12 +273,14 @@ for (const name of report.caseOrder) {
     const firstLoss = entry.timeline.find(item => item.target.hitWithinTarget === false);
     const originalTimerAtEnd = observed?.timers.find(timer => timer.handle === entry.initialTimer?.handle && timer.at === entry.initialTimer?.at);
     entry.comparison = { originalTimer: entry.initialTimer, originalTimerAtEnd, modalOpenedAt: modalStart, observedThrough: modalEnd,
-      openedBeforeDeadline: entry.openedBeforeOriginalDeadline ?? false, requestsWhileFirstModalHeld: scopedRequests,
+      openedBeforeDeadline: entry.openedBeforeOriginalDeadline ?? false,
+      originalTimerCancelledBeforeDeadline: entry.originalTimerCancelledBeforeDeadline ?? false,
+      timingPreconditionSatisfied: entry.timingPreconditionSatisfied ?? false, requestsWhileFirstModalHeld: scopedRequests,
       fullscreenObservedWhileFirstModalHeld: transitionSamples.length > 0,
       initiallyHittable: early?.target.hitWithinTarget ?? false, firstTargetLoss: firstLoss ?? null,
       homePausedWhileFirstModalHeld: entry.timeline.map(item => item.browser.homePaused),
       diagnosticRequestsWereDelegatedUnchanged: observed?.requests.every(item => item.delegatedOriginal === true) ?? false };
-    entry.validObservation = entry.diagnosticObservationCompleted && entry.openedBeforeOriginalDeadline === true
+    entry.validObservation = entry.diagnosticObservationCompleted && entry.timingPreconditionSatisfied === true
       && !entry.error && !entry.closeError && entry.pageErrors.length === 0 && entry.originalFontFailures.length === 0
       && entry.localizationFailures?.length === 0 && entry.networkSafety.blockedWrites.length === 0 && entry.networkSafety.unexpectedApi.length === 0;
     if (!entry.validObservation) report.errors.push({ case: name, error: entry.error ?? entry.closeError ?? 'Incomplete timing, native-font, runtime or safety evidence' });
