@@ -1,4 +1,4 @@
-name: Native dialog diagnostic v2 only
+name: Native dialog diagnostic v3 only
 
 on:
   push:
@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  native-dialog-diagnostic-v2:
-    name: Native dialog, fonts and glyph diagnostic v2 (${{ matrix.engine }})
+  native-dialog-diagnostic-v3:
+    name: Native dialog, fonts and glyph diagnostic v3 (${{ matrix.engine }})
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
@@ -20,7 +20,7 @@ jobs:
         engine: [chromium, webkit]
     env:
       CRYPTOID_DIAGNOSTIC_ENGINE: ${{ matrix.engine }}
-      CRYPTOID_PICKER_DIAGNOSTIC_OUTPUT: ${{ github.workspace }}/localization-results/native-picker-v2/${{ matrix.engine }}
+      CRYPTOID_PICKER_DIAGNOSTIC_OUTPUT: ${{ github.workspace }}/localization-results/native-picker-v3/${{ matrix.engine }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -36,12 +36,12 @@ jobs:
       - name: Prepare the unchanged ship artwork for the actual fixture
         run: npm run prepare:hulls --prefix frontend
       - name: Probe real modal input, original fonts and reversible Guide decoration
-        run: node --experimental-strip-types frontend/scripts/localization-native-picker-probe-v2.mjs
-      - name: Preserve diagnostic v2 observations and selected screenshots
+        run: node --experimental-strip-types frontend/scripts/localization-native-picker-probe-v3.mjs
+      - name: Preserve diagnostic v3 observations and selected screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: localization-native-picker-diagnostic-v2-${{ matrix.engine }}
-          path: localization-results/native-picker-v2/${{ matrix.engine }}
+          name: localization-native-picker-diagnostic-v3-${{ matrix.engine }}
+          path: localization-results/native-picker-v3/${{ matrix.engine }}
           if-no-files-found: error
           retention-days: 30
