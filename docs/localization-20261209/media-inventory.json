@@ -1,0 +1,1779 @@
+{
+  "date": "2026-12-09",
+  "baseCommit": "ed587ca9e2722b29e0a3dd857363499b3fd078be",
+  "scope": "Existing original media; separate from translated runtime text coverage",
+  "audio": [
+    {
+      "scene": "campaign",
+      "path": "frontend/public/story/campaign-intro-phrased-v3.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "729599c1b0629db2a4b4754928e5b2f853748e05",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "varneth",
+      "path": "frontend/public/story/robot/level-01-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "28bf142ec55ac68fe9bbf689a71160dd897ee981",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "varneth-outro",
+      "path": "frontend/public/story/robot/level-01-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "2e093618f1873da3088bb848d0c90c93efa0f828",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-two",
+      "path": "frontend/public/story/robot/level-02-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "073c2087f2d8d331408e6a914cbc53fc3568b5d0",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "korvessa",
+      "path": "frontend/public/story/robot/level-02-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "433489fda15595153ed198d6ee442297aa106cde",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "korvessa-outro",
+      "path": "frontend/public/story/robot/level-02-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "20df5612aea2927814b4b8e23b066e707344368e",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-three",
+      "path": "frontend/public/story/robot/level-03-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "e8fff2dc739cf63f139d5b0ea2f669fa5f5d5417",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "drelvorn",
+      "path": "frontend/public/story/robot/level-03-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "6796444a33bf8e96cb2a08b6c0fb0809ed92d542",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "drelvorn-outro",
+      "path": "frontend/public/story/robot/level-03-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "f5b41baa623d781babd68471e4abe7a1bc76a38c",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-four",
+      "path": "frontend/public/story/robot/level-04-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "1d1344fd42f84fb8f65bf76e79eb2f2040417158",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "talvrek",
+      "path": "frontend/public/story/robot/level-04-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "7ab2586a81923d26053b5f1cdff6bfd3586323d6",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "talvrek-outro",
+      "path": "frontend/public/story/robot/level-04-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "630b73d840121a86b877e4c144e198f3c786e6d8",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-five",
+      "path": "frontend/public/story/robot/level-05-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "3a4e5b1512265d46fb033bc87ef24f9e36d77fce",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "zeraveth",
+      "path": "frontend/public/story/robot/level-05-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "0484e4c58a9540eb69512a65927942d77d9e04c4",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "zeraveth-outro",
+      "path": "frontend/public/story/robot/level-05-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "fb8f3fec33eb14345b01130d7ce05419c0765da0",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-six",
+      "path": "frontend/public/story/robot/level-06-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "4431e0bbda4cc0d52ab4ae02be4c23b862cbef70",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "orvask",
+      "path": "frontend/public/story/robot/level-06-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "7d70e88e2f771bbaa7aa4e9328c34e7a2ba0c8a3",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "orvask-outro",
+      "path": "frontend/public/story/robot/level-06-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "91cd8434269e46555ee2f552780f4c1cd9887f00",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-seven",
+      "path": "frontend/public/story/robot/level-07-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "cec68ee183db8e08ee5c92e2bbc850e7616fb42d",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "keldrava",
+      "path": "frontend/public/story/robot/level-07-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "e6f3598ff6af2a08032be620a7004889198d3832",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "keldrava-outro",
+      "path": "frontend/public/story/robot/level-07-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "b9419d88ea81a4090d43177cb68cb58307a140a0",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-eight",
+      "path": "frontend/public/story/robot/level-08-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "8c91af32aab684fba276928c8b2146fb7564544d",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "veshkorn",
+      "path": "frontend/public/story/robot/level-08-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "6b31f2fe2d11da8bd8b915f09b7289c787e62824",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "veshkorn-outro",
+      "path": "frontend/public/story/robot/level-08-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "6ef2d635a7d0d716cd8ac1c0d509fe6c59ad4a82",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-nine",
+      "path": "frontend/public/story/robot/level-09-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "d39385e392cadd459602483183753f3158b9fd02",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "neravoss",
+      "path": "frontend/public/story/robot/level-09-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "09fcbc0b9f8362be3856c386c141b43d2c31fe95",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "neravoss-outro",
+      "path": "frontend/public/story/robot/level-09-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "041c55db1fe1a8697cf606530dcca5c43cba8f59",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-10",
+      "path": "frontend/public/story/robot/level-10-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "5a5f1e497cad15f9a1ed961506820f3cd73ac7a2",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "thalverik",
+      "path": "frontend/public/story/robot/level-10-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "6c46d529f46303d2dad8ccf8ada8f373544f33e4",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "thalverik-outro",
+      "path": "frontend/public/story/robot/level-10-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "e2eeb7f09ef195dc01b73c133c28e4da7348adb4",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-11",
+      "path": "frontend/public/story/robot/level-11-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "d84939d3e4754df5389f8f62472e4c37c6a33123",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "skorveth",
+      "path": "frontend/public/story/robot/level-11-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "1a28c187e8aedfcca7e10465160421b95c3c0740",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "skorveth-outro",
+      "path": "frontend/public/story/robot/level-11-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "5c48ff8e1847b3ecc78c140102e68f98c8520189",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-12",
+      "path": "frontend/public/story/robot/level-12-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "f524d413410b8753c925204bdbeae45f035cdc0c",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "azhrel",
+      "path": "frontend/public/story/robot/level-12-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "eb09552e81779690e1e10a0193c7bceb15d312d3",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "azhrel-outro",
+      "path": "frontend/public/story/robot/level-12-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "ccac9441fb7fc08efd79730d168e5e33226de378",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-13",
+      "path": "frontend/public/story/recorded/level-13-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "cc06cfb7406e882bb6b6ed9eff9d88ce62fd2b21",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "dornavik",
+      "path": "frontend/public/story/recorded/level-13-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "dfe1ea4ddbeba8a4fedea18bf3c02be04a843a1b",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "dornavik-outro",
+      "path": "frontend/public/story/recorded/level-13-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "d4453e03460c48d1dfe2796372f3aa80a9f1169b",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-14",
+      "path": "frontend/public/story/recorded/level-14-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "cc709827a10322843fbc239c8bcb95c5b33ae6a1",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "velkrath",
+      "path": "frontend/public/story/recorded/level-14-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "d713348e2c5fecae2f6a3eda1e5fc9fbcf661039",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "velkrath-outro",
+      "path": "frontend/public/story/recorded/level-14-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "927505438ce057e93de8773a92e00920431973a3",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-15",
+      "path": "frontend/public/story/recorded/level-15-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "86f9d6a8c87c01ac8694434581375db671cce316",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "irdavoss",
+      "path": "frontend/public/story/recorded/level-15-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "e9699b07223d1c5ed8d0efde523d5f40d6ca6363",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "irdavoss-outro",
+      "path": "frontend/public/story/recorded/level-15-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "7a214a4495f2bd571152c874ca451ba798d83eb2",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-16",
+      "path": "frontend/public/story/recorded/level-16-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "012e0eaed52cb5795b5eea5ac61f238603606281",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "rhazvorn",
+      "path": "frontend/public/story/recorded/level-16-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "20136e6e471a748d1e7a85ecd839db627e224228",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "rhazvorn-outro",
+      "path": "frontend/public/story/recorded/level-16-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "31fd2cf2d195dbd4aafe564af88fcd2da71700ad",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-17",
+      "path": "frontend/public/story/recorded/level-17-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "bbcd59020cff04b8b7e71c948d4fc382dd746f51",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "kelvash",
+      "path": "frontend/public/story/recorded/level-17-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "eac3b499c673bab9a05f183b31ce773dac0c6522",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "kelvash-outro",
+      "path": "frontend/public/story/recorded/level-17-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "640d78564d172767c4a4fda9cd47dad30fec5ca8",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-18",
+      "path": "frontend/public/story/recorded/level-18-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "186d9159cb17dad6c617f99c428ffa7692a00c22",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "othravel",
+      "path": "frontend/public/story/recorded/level-18-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "5753ae2845d95ee10b541df2cddd31c8d897962b",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "othravel-outro",
+      "path": "frontend/public/story/recorded/level-18-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "3e92ad598b60df61a24e400ae929da0fac40d430",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-19",
+      "path": "frontend/public/story/recorded/level-19-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "ab500b355a498ed2db26cfd4d725ceca1fae654a",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "zarnvek",
+      "path": "frontend/public/story/recorded/level-19-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "4758753d7a35016e9d6973913dc184eb15e9bd8e",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "zarnvek-outro",
+      "path": "frontend/public/story/recorded/level-19-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "e4ae6a9c2ae696f2af8d08ffae93cb3523ce9423",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-20",
+      "path": "frontend/public/story/recorded/level-20-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "10d5fc0ef77d6992c11d3ec4fcfc621c61be60e3",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "vorathen",
+      "path": "frontend/public/story/recorded/level-20-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "2f41a1e09ff1e8f80ad74c1c92511dc81efd6cbd",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "vorathen-outro",
+      "path": "frontend/public/story/recorded/level-20-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "6a6806ee51db4bc8644ad2c55a5b34784bd990e9",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-21",
+      "path": "frontend/public/story/recorded/level-21-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "582d1cf6b11e0db935b4a8d98d74c40323b1fcf5",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "drazkell",
+      "path": "frontend/public/story/recorded/level-21-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "a286db3cf9135013192995a3d2e830a50b542b0b",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "drazkell-outro",
+      "path": "frontend/public/story/recorded/level-21-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "482cbd43fe843468c31adf77aa9346c99625f80d",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-22",
+      "path": "frontend/public/story/recorded/level-22-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "2c1b74203da712a1ee62eb31791f459453803797",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "nethrava",
+      "path": "frontend/public/story/recorded/level-22-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "e0311a55e46212fa5e7a14acba15fe02f60a45d4",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "nethrava-outro",
+      "path": "frontend/public/story/recorded/level-22-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "2a945e38b3ef0c6c4c856ed243a6ab25da739465",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-23",
+      "path": "frontend/public/story/recorded/level-23-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "9b741a129a4e817ecd154a34e41f91826c3022dc",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "valdrek",
+      "path": "frontend/public/story/recorded/level-23-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "0c866a5f2a5953b80f3f34aa0a98c0c7df1f403f",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "valdrek-outro",
+      "path": "frontend/public/story/recorded/level-23-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "9fc08337a94057f1aa21790b15640f8ca4160282",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-24",
+      "path": "frontend/public/story/recorded/level-24-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "fc136dd6835801c1138d3f80ccb28d631d696c96",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "korzeth",
+      "path": "frontend/public/story/recorded/level-24-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "88475edc9e98a22ad5b05a56654f49bd20ce48cf",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "korzeth-outro",
+      "path": "frontend/public/story/recorded/level-24-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "e2cd810ee5d445470508b008e5895bde5070d0c0",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-25",
+      "path": "frontend/public/story/recorded/level-25-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "4f840c5b190e2451ad8f1f72960b9da155445359",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "thervoss",
+      "path": "frontend/public/story/recorded/level-25-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "146b0776b1c0a5ac1cbce2215ee79a3392baf305",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "thervoss-outro",
+      "path": "frontend/public/story/recorded/level-25-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "b7c981d205d89a3563481d2ac6f94f5eb345b608",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-26",
+      "path": "frontend/public/story/recorded/level-26-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "a4738c5e14ab8e7cd3fb4390a06e71ebbc28e59a",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "akraveth",
+      "path": "frontend/public/story/recorded/level-26-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "2b8c05c9ce1471fb0d2c5ae9200244e00e586fe0",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "akraveth-outro",
+      "path": "frontend/public/story/recorded/level-26-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "94684948bbb69052778c4f5490b8f9f91fe7b0a5",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-27",
+      "path": "frontend/public/story/recorded/level-27-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "1e63c6ee0bea55501ad716501eba4f8c5fd36e52",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "zelkharn",
+      "path": "frontend/public/story/recorded/level-27-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "1febd5d7677b7e2b521eb44b6823273abb9b8c3f",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "zelkharn-outro",
+      "path": "frontend/public/story/recorded/level-27-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "3d2f33e780181011fe13556e9b4066afb611ef24",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-28",
+      "path": "frontend/public/story/recorded/level-28-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "38c2c15d7b3bf4f7c3919e795f8a6123a14b1020",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "odravik",
+      "path": "frontend/public/story/recorded/level-28-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "527afa07540324516c5b912f65486dfb83a88264",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "odravik-outro",
+      "path": "frontend/public/story/recorded/level-28-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "c1b96c0c2b43141f23dfa83b3a1d87eca3815c21",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-29",
+      "path": "frontend/public/story/recorded/level-29-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "c4a65a042f80d813ce9eb1cea9700f6030d597ea",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "varnokh",
+      "path": "frontend/public/story/recorded/level-29-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "7df7d5d2fa4ba36fe8319c118781cb9607df012f",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "varnokh-outro",
+      "path": "frontend/public/story/recorded/level-29-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "b7138d79bb7521d6814ffa4bbce09df10a931aa7",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-30",
+      "path": "frontend/public/story/recorded/level-30-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "ad45b970adced8b8a7e532ee609cbed60f950442",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "kezravel",
+      "path": "frontend/public/story/recorded/level-30-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "2dd2ce97940bd7933ae86776a126542617493385",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "kezravel-outro",
+      "path": "frontend/public/story/recorded/level-30-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "8edc4efa1a6abf2953b3084441adb283a9c6dd25",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-31",
+      "path": "frontend/public/story/recorded/level-31-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "637b8307f8e876195563fa3fdfb64cc9b112c6b3",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "dravosk",
+      "path": "frontend/public/story/recorded/level-31-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "75b910aa1bbd663d4f62a65d545bea8351c74c9e",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "dravosk-outro",
+      "path": "frontend/public/story/recorded/level-31-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "c112d09abc3d2f3912ee67314fda7698c8d92ce2",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-32",
+      "path": "frontend/public/story/recorded/level-32-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "a71694146894449441974b24575f96893011ca27",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "thalzek",
+      "path": "frontend/public/story/recorded/level-32-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "695277abf7a9e2cefcf9908eb07a22cf2f9ae1d2",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "thalzek-outro",
+      "path": "frontend/public/story/recorded/level-32-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "fd4fe81a1a2487b55878d23380f498f55bb029f6",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-33",
+      "path": "frontend/public/story/recorded/level-33-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "511cfd76164758c4ee04918a6a658d3a3e63b497",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "orvethra",
+      "path": "frontend/public/story/recorded/level-33-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "69cb16742da8372ea3c954ea28280e491297e905",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "orvethra-outro",
+      "path": "frontend/public/story/recorded/level-33-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "9b411e74542fc0e20cb1f2400efe7a916689ece7",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-34",
+      "path": "frontend/public/story/recorded/level-34-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "2e5088af4bd883f1b94f779348a7de116993d9dd",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "kelzorn",
+      "path": "frontend/public/story/recorded/level-34-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "3f8a01310a899778e17c5311b72720c4fa2ee080",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "kelzorn-outro",
+      "path": "frontend/public/story/recorded/level-34-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "822444ccca17970a14dda71a2275e573146951c1",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-35",
+      "path": "frontend/public/story/recorded/level-35-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "0503483d87444412ce059eb5b877b130d691b4fb",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "vashravel",
+      "path": "frontend/public/story/recorded/level-35-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "957d8b0ea2da7e629c879bb2e318fadc25e5e93d",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "vashravel-outro",
+      "path": "frontend/public/story/recorded/level-35-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "0736b7f7712c4a0f58c709835bb1a758d4dd0b28",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-36",
+      "path": "frontend/public/story/recorded/level-36-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "1b7767369b341b8dc80fc54811c8fcb5258d1fb9",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "zorveth",
+      "path": "frontend/public/story/recorded/level-36-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "cd871137382e7aa615989a9e9a6e0ce4120f8db8",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "zorveth-outro",
+      "path": "frontend/public/story/recorded/level-36-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "5e0cf65ab1425d1fabfad7f03f81244508d04507",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-37",
+      "path": "frontend/public/story/recorded/level-37-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "345a7567264d237f48254643aa3a6447b546afad",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "drelkash",
+      "path": "frontend/public/story/recorded/level-37-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "b9ee00df405df58f37f649648d8e57d9eff5469c",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "drelkash-outro",
+      "path": "frontend/public/story/recorded/level-37-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "b1d72c0bc8ae09dc03ca7df4670f85858c7b3484",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-38",
+      "path": "frontend/public/story/recorded/level-38-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "60b06d936758e2256a22c7d4de48b136dc45a563",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "nerthavel",
+      "path": "frontend/public/story/recorded/level-38-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "4731642ee15a54b57e9ff8b0eb4a8eb3111e4367",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "nerthavel-outro",
+      "path": "frontend/public/story/recorded/level-38-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "5d9c3e890f9a3e8e5d4ff9658545f397d210a2d3",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-39",
+      "path": "frontend/public/story/recorded/level-39-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "7c4f775fe29b3b36ea7cb60abca8580ecb07b119",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "rhazkora",
+      "path": "frontend/public/story/recorded/level-39-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "a6719f6f8b3363b1a45fb8a40af2d69efdd4f9bd",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "rhazkora-outro",
+      "path": "frontend/public/story/recorded/level-39-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "eea17b5020e67a81ee62ad92955b1bf6902a049f",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-40",
+      "path": "frontend/public/story/recorded/level-40-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "0ffbe3d3757b0564535662c13712b81acbd58fda",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "velzhar",
+      "path": "frontend/public/story/recorded/level-40-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "d9c0c11c160b460ef474352f2c3adff38d1554f4",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "velzhar-outro",
+      "path": "frontend/public/story/recorded/level-40-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "ebfca513fd1b62a9d064df6e701a7b019678a159",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-41",
+      "path": "frontend/public/story/recorded/level-41-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "89b7bb5e86a85e6f60c64f701ef72698962499b6",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "korthaven",
+      "path": "frontend/public/story/recorded/level-41-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "9b2fe0ed593c1b0c35788e03029134377acb6120",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "korthaven-outro",
+      "path": "frontend/public/story/recorded/level-41-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "68e19b9b2e343a74bdb00ef87d03687254012056",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-42",
+      "path": "frontend/public/story/recorded/level-42-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "ffc0d2029f77615dbfb89a515b4fbd65295ab19d",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "azravel",
+      "path": "frontend/public/story/recorded/level-42-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "21efae9c387ea165dc6d14d549fe7049bcca070a",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "azravel-outro",
+      "path": "frontend/public/story/recorded/level-42-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "7f6fbeb713ede3ce68e52af167d10d5de9a2089c",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-43",
+      "path": "frontend/public/story/recorded/level-43-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "d2630dec2b5f080326149bdca5b0f44e8aff38a5",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "threvask",
+      "path": "frontend/public/story/recorded/level-43-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "8584d8543897be413d9c940c7a7bc8dff70c77c3",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "threvask-outro",
+      "path": "frontend/public/story/recorded/level-43-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "688b08dbe342d81e463bbd99fd583f8ff5ba7ef7",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-44",
+      "path": "frontend/public/story/recorded/level-44-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "2474fd2860ee75fbe6738f77c2f038c6e80521ef",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "dorzheva",
+      "path": "frontend/public/story/recorded/level-44-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "2798b4a3eb8adcbf9754f0a5452d485eb9852a87",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "dorzheva-outro",
+      "path": "frontend/public/story/recorded/level-44-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "6cb95b690c0f2981561794e898a46a17adf20a97",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-45",
+      "path": "frontend/public/story/recorded/level-45-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "513a50696b4cdc5ce358cd2e3aee7cfb7bebbcb1",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "vezrakh",
+      "path": "frontend/public/story/recorded/level-45-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "d8595fe538767eec56089178e10a3d20c44aa992",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "vezrakh-outro",
+      "path": "frontend/public/story/recorded/level-45-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "ba06add99e6892308028bfa8ccd9d02a5a425a60",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-46",
+      "path": "frontend/public/story/recorded/level-46-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "6fd77ac61742ba0ac2a72c3f4289b77c73eb126c",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "orzhaven",
+      "path": "frontend/public/story/recorded/level-46-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "f6af91b0fc5dd6b875602a73acc155f5bc124816",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "orzhaven-outro",
+      "path": "frontend/public/story/recorded/level-46-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "3b55d996624604446e7ca8f8ff432433eb461a20",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-47",
+      "path": "frontend/public/story/recorded/level-47-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "879af8cd9f2bda36e50a75977cdc29fc7c12fb04",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "keldroth",
+      "path": "frontend/public/story/recorded/level-47-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "a1a3b4efdaf442e859075fafd299ad683c08b7ad",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "keldroth-outro",
+      "path": "frontend/public/story/recorded/level-47-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "ca7407c54c2af70f44a08f7fe02abe4f22854a30",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-48",
+      "path": "frontend/public/story/recorded/level-48-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "9a5a4c95c070f9157354c9acbcaf63d581f0b598",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "zhavrek",
+      "path": "frontend/public/story/recorded/level-48-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "df934ea50d85d1bb022fa49c7af9b88d531906a8",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "zhavrek-outro",
+      "path": "frontend/public/story/recorded/level-48-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "5777c4c5eab15b654067c94f1c65130b2b631d3b",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-49",
+      "path": "frontend/public/story/recorded/level-49-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "db814b1505f48891fb44c3c93bd8c72e91eccabc",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "vorthaz",
+      "path": "frontend/public/story/recorded/level-49-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "b83b44f14bae116da6cad658bf03529ecab2c600",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "vorthaz-outro",
+      "path": "frontend/public/story/recorded/level-49-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "aee9fdfb9d5a9b676de83fa585eefc18955edfc2",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "level-50",
+      "path": "frontend/public/story/recorded/level-50-briefing.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "babbe13a27de335a22f290ebba9d4b03faa19ece",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "drazevorn",
+      "path": "frontend/public/story/recorded/level-50-intro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "cf25e3f3e48c71b335804ab0bdd195e92d3cfab8",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    },
+    {
+      "scene": "drazevorn-outro",
+      "path": "frontend/public/story/recorded/level-50-outro.mp3",
+      "originalLanguage": "en",
+      "gitBlob": "63291e5fbcf2cd0775b16fed92d6bcbc2dbe97dd",
+      "translatedRecording": false,
+      "localizedCaptions": true
+    }
+  ],
+  "shipNftOriginalArtwork": [
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/cargo-hawk.webp",
+      "gitBlob": "d2cd36c868e163dd80c68eaa0b802ce57ff9ca3e",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/core-carrier.webp",
+      "gitBlob": "4b517dd4c1f7b34b63c78d9ed5afa79fc92890be",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/dark-delta.webp",
+      "gitBlob": "463110421756dc17c2763e33c351ecec30fca484",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/gold-streak.webp",
+      "gitBlob": "9fe08d6f4913a7cb70c00081ea9a1cc24d64f259",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/grey-scout.webp",
+      "gitBlob": "7acaa78c206494f8588b7b87ce6463b626cfb61f",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/iron-guard.webp",
+      "gitBlob": "74d339b09d7942f6b7c8aec58cfd4de1ac1b164f",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/night-guard.webp",
+      "gitBlob": "c89c8ca9d6e53be769932a9b76feefc90959c317",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/nova-wing.webp",
+      "gitBlob": "0512e2825c8873b0978d58ffd171717921646501",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/olive-fortress.webp",
+      "gitBlob": "823084f0d5ef415fefe7102007b3223262c660a1",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/orbit-arc.webp",
+      "gitBlob": "8bd28cef8a7d237abbc742a607c27b41ca1b2423",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/pi-vanguard.webp",
+      "gitBlob": "e0acfe5897ba57b4c9697547a959aefa167c2b4f",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/red-comet.webp",
+      "gitBlob": "93f2b13e4c359f96e18b808328661823d1bb5a06",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/ring-flare.webp",
+      "gitBlob": "54ea1d9cef0f910733ceabf8756e0ff7c27fe081",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/sky-breaker.webp",
+      "gitBlob": "8ec62e87ce21636df8f2467711a1019713093f70",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/solar-lance.webp",
+      "gitBlob": "547f02d68de9d5f506688b1ed90dda15112f8b3b",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/storm-wing.webp",
+      "gitBlob": "6c68ad37e5f9999c0346ccb0c0eb60ac0a1ccf31",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/striker.webp",
+      "gitBlob": "4744c2e1a552b0916f380f7da42624de8bfa42f2",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/twin-core.webp",
+      "gitBlob": "9cfd786eb1f1f9cbb195550cbe34ffb33507e409",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/vector.webp",
+      "gitBlob": "e522462c7adb0ba62c9d2142a6dc31ac7e25152f",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/verdant.webp",
+      "gitBlob": "eed43f422988cb12efc50a55277432dba53eeeed",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/cargo-hawk.webp",
+      "gitBlob": "a64dbced7257009aca5d5bb8390ead5ebf495693",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/core-carrier.webp",
+      "gitBlob": "f705f13cf9c5dd0a49f14fdf2176ec286a45cb0e",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/dark-delta.webp",
+      "gitBlob": "4bb33a1e51c6b1533a8917124265069c0bac2c43",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/gold-streak.webp",
+      "gitBlob": "95464b855a9c3ae43e6a74afcb4a4a15e7144f40",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/grey-scout.webp",
+      "gitBlob": "72fe49fb9c4b54116f1f53b0ca8357ee2375c2ba",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/iron-guard.webp",
+      "gitBlob": "8b190eb7158943daecb54358591faf5c87262e78",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/night-guard.webp",
+      "gitBlob": "9ad753e5aec92cf4f4046ae830f1e776198d93ca",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/nova-wing.webp",
+      "gitBlob": "e91d38a877bda026548cf60d74a3b5e0afb89c86",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/olive-fortress.webp",
+      "gitBlob": "478ab4d52a6d8af0b160cb7715811854470e8801",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/orbit-arc.webp",
+      "gitBlob": "2645e776c3c5d7deec79221008bbd42bf3a41b78",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/pi-vanguard.webp",
+      "gitBlob": "b9b9a268cf77cc6adb4d33e5a811fa2d570653c5",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/red-comet.webp",
+      "gitBlob": "5b954f28c95618eb629e97a98c6fd9cffe1d6e80",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/ring-flare.webp",
+      "gitBlob": "6657a400ae64198ca9cbf97e42446733801c81ac",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/sky-breaker.webp",
+      "gitBlob": "126d639406b090a5ca1c2770d6e36505721c8bd7",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/solar-lance.webp",
+      "gitBlob": "4c69c8047d5914bd44670ae5c48e03a67b8092c9",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/storm-wing.webp",
+      "gitBlob": "259c6eacc548abdac66be39eafa9230e105188b1",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/striker.webp",
+      "gitBlob": "e34f6222b00da4f9732ce99e1f3d28b74e42bc3e",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/twin-core.webp",
+      "gitBlob": "46776c7a2ab04a535bce26301342b08d8c7b1e06",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/vector.webp",
+      "gitBlob": "db12ddbe98819644dabaefd2d02c9a0383f64bbd",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/elite/verdant.webp",
+      "gitBlob": "966eb67c4a6db8f174e8aa60636875b46c6f8b3c",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/cargo-hawk.webp",
+      "gitBlob": "94ee37b9fe3efa191fb25a871aa240aeba2246f4",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/core-carrier.webp",
+      "gitBlob": "bccdc1f89bf4fe18bf2074ed1ba3f80eab577657",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/dark-delta.webp",
+      "gitBlob": "af7e2ef0150e1b0aec9d47c177192bb805992b0e",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/gold-streak.webp",
+      "gitBlob": "7798e5afccb6f23fc740eb306532c2e325a2a985",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/grey-scout.webp",
+      "gitBlob": "ad129dd047984326d83caa862c2c7bc66305287c",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/iron-guard.webp",
+      "gitBlob": "1e8237fdb4912c87c39a7f5040d34c59ba5349ef",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/night-guard.webp",
+      "gitBlob": "429f725208b739580c42383747977bcd9ba6158f",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/nova-wing.webp",
+      "gitBlob": "2cf7760b16b833160ec705bc94c4a16920d1a688",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/olive-fortress.webp",
+      "gitBlob": "f7d4e4bada4846d7b933a58b69d9f4a3707346ec",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/orbit-arc.webp",
+      "gitBlob": "d374a42ed1a097454d96feecbf8633f70a1e6126",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/pi-vanguard.webp",
+      "gitBlob": "451edfc38f3e1c0ac6f3a2b6bcc5e3a512c26a08",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/red-comet.webp",
+      "gitBlob": "4706e3a98cd77c49c475cb117f409e67a0460aef",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/ring-flare.webp",
+      "gitBlob": "312e50ab3d1162c48de0372f63700ec92baeb873",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/sky-breaker.webp",
+      "gitBlob": "4a61aa5727671d36b95810ca3c366e93418331ea",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/solar-lance.webp",
+      "gitBlob": "340bfd712c1ce7118b5b21115dccec80ae3ad665",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/storm-wing.webp",
+      "gitBlob": "58221ca64c8f4a34920b7e6552ed22a71161e55f",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/striker.webp",
+      "gitBlob": "df1c6a5fa17f6c0ae4321cde10cec64bf81bd2a0",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/twin-core.webp",
+      "gitBlob": "92dab7789eb1bb1ee76d9612dd909cdd874171eb",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/vector.webp",
+      "gitBlob": "60a925df29f9b0c84c46c33b9cabfd4a2891e822",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    },
+    {
+      "path": "backend/ship-nft-previews/fleet-liveries-20261113/standard/verdant.webp",
+      "gitBlob": "856628dd38a5898d3bcbc39eae02e27ce4970b21",
+      "embeddedTextLanguage": "en",
+      "localizedAsset": false,
+      "localizedAssociatedDescription": true,
+      "classification": "original-NFT-artwork; embedded English remains",
+      "languageEvidence": "shared card-template source and observed elite/grey-scout sample; no per-image OCR asserted"
+    }
+  ],
+  "changedMediaPaths": [],
+  "otherMedia": [
+    {
+      "source": "backend/retro-nft-previews/*.webp",
+      "count": 40,
+      "classification": "original illustrations",
+      "sample": "backend/retro-nft-previews/limited-capacity.webp",
+      "sampleContainsVisibleLanguageText": false,
+      "allAssetsVisuallyInspected": false
+    },
+    {
+      "source": "frontend/public/cards/space/**/*.webp",
+      "count": 107,
+      "classification": "original card backgrounds",
+      "sample": "frontend/public/cards/space/unique/advanced-11.webp",
+      "sampleContainsVisibleLanguageText": false,
+      "allAssetsVisuallyInspected": false
+    },
+    {
+      "source": "boss_nft_preview_art / protected premium NFT artwork",
+      "classification": "original NFT editions; localized surrounding text",
+      "allAssetsVisuallyInspected": false,
+      "limitation": "Database story text snapshot was read without modifying records. Private artwork was not copied into this report or decrypted."
+    }
+  ],
+  "limitations": [
+    "Original voice recordings and music are unchanged.",
+    "The 60 ship NFT artwork files retain their embedded English edition text and story; the localized UI description is not an edited picture.",
+    "No assertion that every raster asset is free of language text. Original NFT imagery and inaccessible private artwork require separate visual approval if localized artwork editions are required."
+  ]
+}

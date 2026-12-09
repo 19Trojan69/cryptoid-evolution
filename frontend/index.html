@@ -50,11 +50,12 @@
           zh: ["无法加载此页面。", "请重新加载以打开当前版本。已保存的数据会保留。", "重新加载页面", "返回首页"],
           vi: ["Không thể tải trang này.", "Tải lại để mở phiên bản hiện tại. Dữ liệu đã lưu của bạn được giữ nguyên.", "Tải lại trang", "Về trang chủ"],
         };
-        const supported = "en de es fr pt it pl tr ru hr cs sk hu ro sr uk th zh vi".split(" ");
+        // The standalone recovery catalog is checked against supportedLocaleCodes by the release gate.
+        const supported = Object.keys(copy);
         const normalize = value => {
           if (typeof value !== "string") return null;
           const [code, ...subtags] = value.trim().toLowerCase().replaceAll("_", "-").split("-");
-          if (code === "zh" && subtags.some(part => ["hant", "tw", "hk", "mo"].includes(part))) return null;
+          if (code === "zh" && (subtags.includes("hant") || (!subtags.includes("hans") && subtags.some(part => ["tw", "hk", "mo"].includes(part))))) return null;
           return supported.includes(code) ? code : null;
         };
         let panel, timer, stopped = false;

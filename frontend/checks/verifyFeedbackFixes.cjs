@@ -8,7 +8,7 @@ global.document={visibilityState:'visible',documentElement:{dataset:{},style:{se
 Object.defineProperty(global,'navigator',{value:{userAgent:'Node feedback verification',language:'de',languages:['de']},configurable:true});
 Object.defineProperty(global,'performance',{value:{now:()=>clock,getEntriesByType:()=>[]},configurable:true});
 const e=require('./engine.cjs');
-function mount(){localStorage.clear();sessionStorage.clear();e.effects.length=0;e.GamePage();e.effects.find(fn=>fn.toString().includes('startGuardedGameLoop'))();engineStep(clock+=16);engineDebug.setAdmin();return engineDebug;}
+function mount(){localStorage.clear();sessionStorage.clear();localStorage.setItem('cryptoid-story-briefings','off');e.effects.length=0;e.GamePage({ownerDiagnostics:false,authenticated:false});e.effects.find(fn=>fn.toString().includes('startGuardedGameLoop'))();engineStep(clock+=16);engineDebug.setAdmin();return engineDebug;}
 const tick=(d,ms,action)=>{for(let t=0;t<ms;t+=16){action?.(d.raw());engineStep(clock+=16);}return d.snapshot();};
 const protect=s=>{s.hearts=99;s.player={x:.92,y:.91};s.enemyShots=[];s.shots=[];};
 const checks=[];

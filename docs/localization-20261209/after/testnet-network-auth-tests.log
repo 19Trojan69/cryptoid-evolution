@@ -1,0 +1,82 @@
+✔ OAuth requires actual portal configuration bound to exact origin and network (1.488066ms)
+✔ OAuth return routes reject absolute, encoded, query and protocol-relative targets (0.274184ms)
+✔ OAuth transaction validates state, age, origin, network and return route (1.992099ms)
+✔ OAuth callback consumes the transaction once and commits only server-verified credentials (80.625122ms)
+✔ invalid state, missing config and cancelled OAuth preserve existing credentials and never call server (243.009716ms)
+✔ retired callback responses cannot replace or clear a newer account token (69.330339ms)
+✔ callback rejects a superseded attempt while mounted and survives StrictMode setup replay (88.358232ms)
+✔ a stalled Pi Browser no longer holds the startup and retry controls forever (287.623354ms)
+✔ late native replies are ignored and a new attempt can sign in normally (75.590314ms)
+✔ SDK rejection unlocks manual sign-in without writing an invalid session (70.032324ms)
+✔ an existing Web App session is restored without replacing it with native authentication (78.662342ms)
+✔ game entry can start as a guest without a second native sign-in, and explicit sign-in still works (37.341172ms)
+✔ game entry verifies existing sessions and waits for explicit reauthentication if expired (104.826353ms)
+✔ a native sign-in response from an unmounted route cannot replace the current token or session (45.439651ms)
+✔ an old failed sign-in request cannot clear credentials belonging to a later route (80.669317ms)
+✔ an old successful sign-in response cannot change the new route admin/session flags (27.198318ms)
+✔ late host detection from a retired manual attempt cannot navigate the current document (27.496087ms)
+✔ StrictMode startup setup cleanup setup produces only one current native authentication (25.824151ms)
+✔ current native authentication retains the original permissions and incomplete-payment replay (52.593365ms)
+✔ the pinned released hook reproduces all four retired-attempt counterexamples (84.529883ms)
+✔ ordinary production browser login stays on its origin and explains missing portal configuration (23.810199ms)
+✔ configured OAuth requests use this environment callback and persist a bounded state transaction (33.877863ms)
+✔ signout retires a pending native sign-in without touching guest progress or stored purchases (42.279513ms)
+(node:14) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/shipLivery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ account mismatch guidance has explicit translations for every supported language (2.869093ms)
+✔ checkout controls show the actual network and preserve exact quantity and total (787.225005ms)
+✔ ship upgrade checkout requires released capability, existing base hull and prior stage (9.59049ms)
+✔ paused mission purchase UI requires Mainnet release and carries matching product, model, quantity and total (74.235345ms)
+✔ all 19 languages localize mission payment memos and saved diagnostics while retaining exact order metadata (653.729262ms)
+(node:15) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/shipLivery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ owner permission expands every catalog item strictly on Pi Testnet (1.422819ms)
+✔ all Standard hulls in the prepared Mainnet catalog keep their original Shard prices (153.019642ms)
+✔ public Testnet offers the free starter and exactly two Shard hulls, while owner and Mainnet catalogs remain separate (1.347778ms)
+✔ the actual Testnet panel keeps all hull previews visible but locks new purchases beyond Solar Lance (104.314083ms)
+✔ Advanced and Elite list planned Pi prices and keep checkout locked (6.226356ms)
+✔ expanded collection still requires an acquired hull and its actually bought stage (0.72523ms)
+✔ the actual ship panel describes the selected pickup benefit in every selectable language (59.675093ms)
+✔ three exact controller permission arguments restore the complete released controller (135.410382ms)
+(node:16) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/shipLivery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all versions use one preview with the corresponding stage, fixed livery and actual offer (33.037994ms)
+✔ shard balance, released hulls, busy state and Pi locks still gate purchases (11.835902ms)
+✔ owned stages use explicit selection rather than highest ownership (12.645437ms)
+✔ an owned legacy hull can equip the fixed livery and an unowned hull cannot be equipped (2.438919ms)
+✔ shop comparisons reflect the actual equipped hull and owned stage rather than paint or preview stage (9.282444ms)
+✔ purchase ownership exposes Select for each owned stage; only the confirmed exact hull and stage says Equipped (8.854985ms)
+✔ the ship purchase note names the correct edition only in the released Mainnet shop (12.688961ms)
+(node:22) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/hangarCatalog.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all 19 languages localize only the Shop memo name while preserving product ids, amounts and confirmation callbacks (692.725251ms)
+✔ direct A-to-B account switch refetches inventory and rejects the late A result (38.135785ms)
+✔ a manual refresh from the retired account cannot overwrite the next account inventory (15.744008ms)
+✔ an older same-account read cannot replace a newer confirmed inventory result (7.214013ms)
+✔ retired refresh errors and unmounted refresh results cannot change Shop state (20.731517ms)
+✔ a retired equip reply cannot start a read or claim success for the new account (6.887832ms)
+✔ a payment confirmation that retires during inventory reload cannot claim success for another account (31.755862ms)
+✔ the current account still refreshes confirmed stock and saves its selected loadout (6.259235ms)
+✔ the current account retains its confirmed purchase message after the inventory reload (6.385761ms)
+✔ an old normal-mode equip reply cannot refresh or overwrite the same owner preview (12.787376ms)
+✔ normal-mode purchase callbacks are retired by a same-owner preview context (27.108976ms)
+✔ pending account cards are hidden before the next owner can render or remember them (20.104171ms)
+✔ guest cards cannot become account cards and normal cards stay hidden in owner preview (32.464167ms)
+✔ retired reveal continuation cannot consume the next account queue (4.027733ms)
+✔ current owner and guest retain manual card continuation and presentation receipts (10.032682ms)
+ℹ tests 58
+ℹ suites 0
+ℹ pass 58
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2888.138945

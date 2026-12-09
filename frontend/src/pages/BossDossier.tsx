@@ -25,11 +25,11 @@ export default function BossDossier({ id, stars, onClose }: { id: number; stars:
   const dialog = useRef<HTMLDialogElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const cardLanguage = useCollectionLore(locale, stars > 0);
-  const lore = bossLore(id, locale, cardLanguage.lore);
   const loreReady = !cardLanguage.pending && !cardLanguage.failed;
+  const lore = loreReady ? bossLore(id, locale, cardLanguage.lore) : undefined;
   const config = bossManifest.find(boss => boss.id === id);
   const guns = bossWeapons[id - 1];
-  const valid = Boolean(stars > 0 && lore && config && guns);
+  const valid = Boolean(stars > 0 && config && guns);
   useEffect(() => {
     if (!valid) return;
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -38,7 +38,7 @@ export default function BossDossier({ id, stars, onClose }: { id: number; stars:
     close.current?.focus({ preventScroll: true });
     return () => { element?.close(); if (previous?.isConnected) previous.focus({ preventScroll: true }); };
   }, [valid, id]);
-  if (!valid || !lore || !config || !guns) return null;
+  if (!valid || !config || !guns) return null;
   const difficulty = levelDifficulty(config.level);
   const pressure = bossDifficulty(id);
   const format = (value: number) => value.toLocaleString(locale, { maximumFractionDigits: 1 });
@@ -49,15 +49,15 @@ export default function BossDossier({ id, stars, onClose }: { id: number; stars:
       <header className="boss-dossier-header">
         <div><p className="boss-dossier-eyebrow">{say('FEINDAKTE · ENTSCHLÜSSELT', 'ENEMY DOSSIER · DECRYPTED')}</p>
           <h2 id="boss-dossier-title">#{String(id).padStart(2, '0')} · {bossName(id)}</h2>
-          {loreReady && <p>{lore.title}</p>}</div>
+          {loreReady && lore && <p>{lore.title}</p>}</div>
         <span className="boss-dossier-hostile">{say('FEINDLICH', 'HOSTILE')}</span>
       </header>
       <div className="boss-dossier-scroll" tabIndex={0} aria-label={say('Schiffsgeschichte und Kampfdaten', 'Ship story and combat data')}>
         <figure className="boss-dossier-hero"><BossPortrait id={id} silhouette={false} /><figcaption>{say('Aktuelles Schiff mit montierten Geschützen', 'Current ship with mounted weapons')}</figcaption></figure>
-        <p className="boss-dossier-stars" aria-label={say(`${stars} von 3 Sternen`, t("{value0} of 3 stars", {value0: stars}))}>{'★'.repeat(Math.min(3, stars))}{'☆'.repeat(Math.max(0, 3 - stars))} <span>{say('Deine Auszeichnung', 'Your award')}</span></p>
+        <p className="boss-dossier-stars" aria-label={t("{value0} of 3 stars", {value0: stars.toLocaleString(locale)})}>{'★'.repeat(Math.min(3, stars))}{'☆'.repeat(Math.max(0, 3 - stars))} <span>{say('Deine Auszeichnung', 'Your award')}</span></p>
         <section aria-labelledby="boss-lore-heading"><h3 id="boss-lore-heading">{say('Die Geschichte', 'The story')}</h3>
           <p className="boss-dossier-note">{say('Fiktive Geschichte aus dem Cryptoid-Universum. Keine zusätzlichen Kampffähigkeiten.', 'Fiction from the Cryptoid universe. Does not add combat abilities.')}</p>
-          {loreReady ? lore.story.map((paragraph, index) => <p key={index}>{paragraph}</p>) : <CollectionLoreStatus {...cardLanguage} />}
+          {loreReady && lore ? lore.story.map((paragraph, index) => <p key={index}>{paragraph}</p>) : <CollectionLoreStatus {...cardLanguage} />}
         </section>
         <section aria-labelledby="boss-data-heading"><h3 id="boss-data-heading">{say('Tatsächliche Kampfdaten', 'Actual combat data')}</h3>
           <p className="boss-dossier-note">{say('Direkt aus der aktuellen Spielkonfiguration. Panzerung = Lebenspunkte, nicht Materialstärke; Kaliber = relativer Spielwert, nicht Millimeter.', 'Read from the current game configuration. Armour means health points, not material thickness; calibre is a relative game value, not millimetres.')}</p>

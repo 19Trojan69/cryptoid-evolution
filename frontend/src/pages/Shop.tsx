@@ -493,7 +493,7 @@ const Shop = () => {
     const current = () => context.active && inventoryContextRef.current === context && inventoryOwnerRef.current === owner;
     if (!current() || context.adminMode !== adminMode) return;
     const units = batch ? `${batch.quantity} × · ` : '';
-    void orderProduct(`Cryptoid ${offer.name || offer.id} · ${units}${shipSaveNetwork === "testnet" ? "Test-Pi" : "Pi"}`, batch?.total ?? offer.pricePi, {
+    void orderProduct(`Cryptoid ${offer.name ? t(offer.name) : offer.id} · ${units}${shipSaveNetwork === "testnet" ? "Test-Pi" : "Pi"}`, batch?.total ?? offer.pricePi, {
       productId: offer.id,
       ...(batch ? { quantity: batch.quantity, powerModel: 1 } : {}),
     }, async () => {
@@ -761,7 +761,7 @@ const Shop = () => {
                 diagnostic={activeProductId === offer.id ? paymentDiagnostic : undefined}
                 onBuy={(quantity, total) => buyPiOffer(offer, { quantity, total })} />}
               {owned && kind === "power" ? <button className="button button-secondary" type="button" disabled={Boolean(selected)} onClick={() => equip(null, offer.id)}>{t(selected ? "Selected" : "Equip for next mission")}</button> : null}
-              {kind === "weapon" && !lockedWeapon && <WeaponPurchase network={shipSaveNetwork} id={offer.id} price={offer.pricePi} count={inventory?.weaponStock?.[offer.id] || 0} pending={isLoading && activeProductId === offer.id} status={activeProductId === offer.id ? paymentStatus : undefined} diagnostic={activeProductId === offer.id ? paymentDiagnostic : undefined} disabled={adminMode || isLoading || !catalogReady} onBuy={(quantity, total) => { const context = inventoryContextRef.current; if (!context.active || context.adminMode !== adminMode) return; void orderProduct(`Cryptoid ${offer.name} · ${quantity} × 45s · ${shipSaveNetwork === "testnet" ? "Test-Pi" : "Pi"}`, total, { productId: offer.id, quantity, weaponModel: 2 }, async () => { if (!context.active || inventoryContextRef.current !== context || inventoryOwnerRef.current !== user?.uid) return; setLoadoutMessage("purchase confirmed."); await refreshInventory(); }); }} />}
+              {kind === "weapon" && !lockedWeapon && <WeaponPurchase network={shipSaveNetwork} id={offer.id} price={offer.pricePi} count={inventory?.weaponStock?.[offer.id] || 0} pending={isLoading && activeProductId === offer.id} status={activeProductId === offer.id ? paymentStatus : undefined} diagnostic={activeProductId === offer.id ? paymentDiagnostic : undefined} disabled={adminMode || isLoading || !catalogReady} onBuy={(quantity, total) => { const context = inventoryContextRef.current; if (!context.active || context.adminMode !== adminMode) return; void orderProduct(`Cryptoid ${t(offer.name)} · ${quantity} × 45s · ${shipSaveNetwork === "testnet" ? "Test-Pi" : "Pi"}`, total, { productId: offer.id, quantity, weaponModel: 2 }, async () => { if (!context.active || inventoryContextRef.current !== context || inventoryOwnerRef.current !== user?.uid) return; setLoadoutMessage("purchase confirmed."); await refreshInventory(); }); }} />}
             </div></article>;
           })}
         </div></div>)}
@@ -775,7 +775,7 @@ const Shop = () => {
               <h4>{t(offer.name)}</h4><p>{t(offer.description)}</p>
               {prerequisite && <p><strong>{t("Requires Reinforced Hull")}</strong></p>}
               <span className="offer-purchase-price">{!purchasable && `${t("Planned price")}: `}{piPrice(offer.pricePi, purchasable && shipSaveNetwork === "testnet")}</span>
-              {prerequisite && <span className="offer-purchase-price">{t("Total with Reinforced Hull")}: {piPrice(Math.round((prerequisite.pricePi + offer.pricePi) * 100) / 100)}</span>}
+              {prerequisite && <span className="offer-purchase-price">{t("Total with Reinforced Hull")}: {piPrice(Math.round((prerequisite.pricePi + offer.pricePi) * 100) / 100, shipSaveNetwork === "testnet")}</span>}
               <span className={!owned && !purchasable ? "mainnet-ready-badge" : undefined}>{owned || purchasable ? t("Permanent · every mission") : t("MAINNET READY")}</span>
               <strong>{owned ? t("OWNED") : purchasable ? t("NOT OWNED") : t("Locked")}</strong>
               {purchasable && !owned && <TestPiPurchase network={shipSaveNetwork} price={offer.pricePi} disabled={adminMode || isLoading || !catalogReady || Boolean(prerequisite && !inventory?.ownedArmor.includes(prerequisite.id))} reason={prerequisite && !inventory?.ownedArmor.includes(prerequisite.id) ? "Requires Reinforced Hull" : undefined} pending={isLoading && activeProductId === offer.id} status={activeProductId === offer.id ? paymentStatus : undefined} diagnostic={activeProductId === offer.id ? paymentDiagnostic : undefined} onBuy={() => buyPiOffer(offer)} />}

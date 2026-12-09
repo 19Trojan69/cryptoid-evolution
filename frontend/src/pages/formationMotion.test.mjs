@@ -11,6 +11,7 @@ import { attackDuration, attackPosition } from './attackPatterns.ts';
 import { bossEscortRosterIndex } from './bossEscorts.ts';
 import { enemyAppearance } from './shipFleet.ts';
 import { legacyFormationTargets, restoreMainnetCombatChange } from '../../scripts/mainnetCombatReviewedChanges.mjs';
+import { restoreLocalizationPresentationChanges } from '../../scripts/localizationPresentationReviewedChanges.mjs';
 
 // Execute the actual component's simulation functions without changing exports
 // or adding test hooks to the shipped game.
@@ -35,8 +36,9 @@ function simulation(network = 'testnet') {
 }
 const motion = simulation();
 test('the release normalizer reverses only one exact combat switch and rejects altered gates', () => {
-  const before = restoreMainnetCombatChange(source);
-  assert.equal(before.replace('const combatVarietyEnabled = shipSaveNetwork === "testnet";', 'const combatVarietyEnabled = true;').replace(legacyFormationTargets, ''), source);
+  const localizedBaseline = restoreLocalizationPresentationChanges(source);
+  const before = restoreMainnetCombatChange(localizedBaseline);
+  assert.equal(before.replace('const combatVarietyEnabled = shipSaveNetwork === "testnet";', 'const combatVarietyEnabled = true;').replace(legacyFormationTargets, ''), localizedBaseline);
   assert.throws(() => restoreMainnetCombatChange(source.replace('const combatVarietyEnabled = true;', 'const combatVarietyEnabled = false;')), /one exact/);
   assert.throws(() => restoreMainnetCombatChange(source + '\nconst combatVarietyEnabled = true;'), /one exact/);
 });

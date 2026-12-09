@@ -5,6 +5,7 @@ import { usePayments } from '../hooks/usePayments';
 import { useLocale } from '../i18n';
 import type { ShipStage } from './shipEvolution';
 import WeaponPurchase from './WeaponPurchase';
+import { paymentDiagnosticCodes } from './paymentDiagnosticCodes';
 import PowerPreview from './PowerPreview';
 import WeaponPreview from './WeaponPreview';
 import WeaponTutorial from './WeaponTutorial';
@@ -140,7 +141,7 @@ export default function MissionWeaponShop({ reloadLevel, autoReload = {}, onAuto
           {onSelect && <button type="button" className="mission-select" aria-pressed={selected} disabled={!available || busy} onClick={() => { if (selected && !pendingLevel) return; if (!usablePaid && pickup) onPickup?.(); else onSelect(level); }}>{pendingLevel === level ? t('Retry') : selected ? t('Active weapon') : available ? t('Select') : stockUnknown ? '…' : t('Not in stock')}</button>}
           {pickup && usablePaid && onPickup && <button className="mission-pickup-select" type="button" disabled={busy} aria-pressed={source === 'pickup' && activeLevel === level} onClick={onPickup}>{t('Select')} · {t('Weapon pickup')}</button>}
         </div>
-        {level > 1 && (locked ? <details className="mission-locked"><summary>{t('Purchases locked')}</summary><strong>{t('MAINNET READY')}</strong><p>{t(count > 0 || timer !== 0 ? 'Owned — activate in game' : 'Available only as a weapon pickup.')}</p><p>{t('Planned price')}: <PiPrice amount={offer.pricePi} locale={locale} /></p></details> : <WeaponPurchase network={shipSaveNetwork} showStock={false} id={offer.id} price={offer.pricePi} count={count} pending={isLoading && activeProductId === offer.id} status={activeProductId === offer.id ? paymentStatus : undefined} diagnostic={activeProductId === offer.id ? paymentDiagnostic : undefined} disabledReason={admin ? "Admin test mode: purchases and records are not saved." : !authenticated ? "Connect your Pi account to see your saved loadout." : !ready ? notice || "Loading account save…" : undefined} disabled={!ready || busy || !authenticated || admin || !!pendingLevel} onBuy={(quantity, total) => { void orderProduct(`Cryptoid ${offer.name} · ${quantity} × 45s · ${shipSaveNetwork === "testnet" ? "Test-Pi" : "Pi"}`, total, { productId: offer.id, quantity, weaponModel: 2 }, async () => { if (mounted.current) await refresh(true); }); }} />)}
+        {level > 1 && (locked ? <details className="mission-locked"><summary>{t('Purchases locked')}</summary><strong>{t('MAINNET READY')}</strong><p>{t(count > 0 || timer !== 0 ? 'Owned — activate in game' : 'Available only as a weapon pickup.')}</p><p>{t('Planned price')}: <PiPrice amount={offer.pricePi} locale={locale} /></p></details> : <WeaponPurchase network={shipSaveNetwork} showStock={false} id={offer.id} price={offer.pricePi} count={count} pending={isLoading && activeProductId === offer.id} status={activeProductId === offer.id ? paymentStatus : undefined} diagnostic={activeProductId === offer.id ? paymentDiagnostic : undefined} disabledReason={admin ? "Admin test mode: purchases and records are not saved." : !authenticated ? "Connect your Pi account to see your saved loadout." : !ready ? notice || "Loading account save…" : undefined} disabled={!ready || busy || !authenticated || admin || !!pendingLevel} onBuy={(quantity, total) => { void orderProduct(`Cryptoid ${t(offer.name)} · ${quantity} × 45s · ${shipSaveNetwork === "testnet" ? "Test-Pi" : "Pi"}`, total, { productId: offer.id, quantity, weaponModel: 2 }, async () => { if (mounted.current) await refresh(true); }); }} />)}
       </article>;
     })}</div>
     <WeaponTutorial />
@@ -158,7 +159,7 @@ export default function MissionWeaponShop({ reloadLevel, autoReload = {}, onAuto
             status={activeProductId === offer.id ? paymentStatus : undefined}
             diagnostic={activeProductId === offer.id ? paymentDiagnostic : undefined}
             onBuy={(quantity, total) => {
-              void orderProduct(`Cryptoid ${offer.name} · ${quantity} × · Test-Pi`, total,
+              void orderProduct(`Cryptoid ${t(offer.name)} · ${quantity} × · Test-Pi`, total,
                 { productId: offer.id, quantity, powerModel: 1 }, refreshPowerStock);
             }} /> : <p className="mission-duration">{t('Purchases locked')}</p>}
         </article>;
@@ -167,7 +168,7 @@ export default function MissionWeaponShop({ reloadLevel, autoReload = {}, onAuto
     </div>}
     <p role="status">{notice && t(notice)}</p>
     {selectionError && <p role="alert">{t(selectionError)}</p>}
-    {paymentDiagnostic && !activeProductId && <p role="alert">{paymentDiagnostic}</p>}
+    {paymentDiagnostic && !activeProductId && <p role="alert">{t('Payment could not be confirmed. Check your account and retry.')}<small>{paymentDiagnosticCodes(paymentDiagnostic)}</small></p>}
     </div>
     <footer className="mission-shop-footer">
       <button type="button" className="mission-refresh" aria-label={t('Retry')} title={t('Retry')} disabled={busy || refreshing || powerRefreshing} onClick={() => { void refresh(); if (tab === 'powers') void refreshPowerStock(); }}><span aria-hidden="true">↻</span></button>

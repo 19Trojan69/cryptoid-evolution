@@ -1,0 +1,32 @@
+✔ fresh owner verification gates arming, cancellation, stale views and storage access (1.560222ms)
+✔ ordinary players cannot obtain the host; non-admin rounds never consume an arm (0.348053ms)
+✔ malformed, future, expired and denied arms fail closed (0.280655ms)
+✔ 90 seconds finishes only the recording; off remains selected until route cleanup (1.480254ms)
+✔ StrictMode cleanup re-arms an unused audit without duplicate comparison records (0.594847ms)
+✔ only two bounded captures persist; clocks, startup events and technical fields survive (7.742676ms)
+✔ async completions cannot be attributed to a later audit (0.413701ms)
+✔ storage/quota and optional snapshot failures never interrupt a playing frame (0.347723ms)
+✔ off-mode marks incomplete or failed native close acknowledgements instead of claiming clean shutdown (0.436253ms)
+✔ the audit introduces no timer, RAF, event listener, fetch, debug global or URL switch (0.450886ms)
+✔ actual effects report overdue voices without stopping, clipping or cleaning any sound (110.214339ms)
+✔ the actual off gate prevents effects/music/card starts even after the capture limit (0.891145ms)
+✔ original mode retains music at zero gain and records card clock and voice lifecycle (0.960398ms)
+✔ a rejected initial effects resume is visible as a failure and a stopped context clock (67.986214ms)
+✔ the original audio audit adds only its observation hook and current published runtime stays preserved (155.021992ms)
+✔ actual layout setup retires primed engines before off-mode music setup; cleanup restores normal starts (186.453914ms)
+✔ actual ship source settles and retries after Canvas create failure (31.853125ms)
+✔ actual ship source settles and retries after Canvas allocation failure (22.395683ms)
+✔ actual ship source settles and retries after Canvas context failure (15.200391ms)
+✔ unused queued paints allocate nothing, while a new live consumer can request the same variant (17.043842ms)
+✔ failed painted Blob decoding never publishes an unready hull and releases its URL (19.045414ms)
+✔ complete colored decoded hull is cached before its future consumer mounts (16.17617ms)
+✔ obsolete prepared groups cancel before allocation and never exceed twelve unique pins (26.852395ms)
+✔ opt-in paint measurement keeps output/cache allocation unchanged and is silent by default (34.571185ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1012.226432

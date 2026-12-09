@@ -4,7 +4,10 @@ export type StoryTiming = {
 };
 export type StoryPresentation = {
   heading: string;
-  boss?: { id: number; name: string; subtitle: string };
+  language?: string;
+  crawl?: readonly { text: string; start: number; end: number; kind: string }[];
+  textLayoutVersion?: number;
+  boss?: { id: number; name: string; subtitle: string; label?: string };
 };
 export function createCinematic(
   context: CanvasRenderingContext2D,
@@ -17,5 +20,5 @@ export function createCinematic(
   timing: StoryTiming,
   surface: (width: number, height: number) => HTMLCanvasElement,
   appearance: { variant: number; seed: number },
-  presentation: StoryPresentation,
-): { resize(width: number, height: number): void; draw(seconds: number, reducedMotion: boolean, unlocked: boolean): void; dispose(): void };
+  presentation: StoryPresentation | (() => StoryPresentation),
+): { resize(width: number, height: number, pixelRatio?: number): void; draw(seconds: number, reducedMotion: boolean, unlocked: boolean): void; dispose(): void };

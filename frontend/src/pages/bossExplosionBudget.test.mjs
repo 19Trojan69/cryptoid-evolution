@@ -48,7 +48,8 @@ test('presentation changes do not alter boss pickups or boss-to-bonus progressio
     const state={hearts,maxHearts:3,shards:0};
     assert.equal(collectBossHeart(state,{x:.1,y:.9},390,760),false);
     assert.equal(collectBossHeart(state,{x:.5,y:.58},390,760),true);
-    assert.equal(state.hearts,Math.min(3,hearts+1));assert.equal(state.shards,hearts===3?5:0);
+    // Released full-health boss reward: 50 Shards. Localization must preserve it.
+    assert.equal(state.hearts,Math.min(3,hearts+1));assert.equal(state.shards,hearts===3?50:0);
     assert.equal(collectBossHeart(state,{x:.5,y:.58},390,760),false);
     const next=advanceAfterClear(id*10,'boss-clear');
     assert.equal(next.encounter,'bonus');assert.equal(next.sector,id*10);

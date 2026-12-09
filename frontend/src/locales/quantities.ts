@@ -9,7 +9,7 @@ const lifeLabels: Record<Locale, Partial<Record<Intl.LDMLPluralRule, string>> & 
   hr: { one: 'život', few: 'života', other: 'života' },
   cs: { one: 'život', few: 'životy', other: 'životů' },
   sk: { one: 'život', few: 'životy', other: 'životov' },
-  hu: { other: 'élet' }, ro: { one: 'viață', other: 'vieți' },
+  hu: { other: 'élet' }, ro: { one: 'viață', few: 'vieți', other: 'de vieți' },
   sr: { one: 'живот', few: 'живота', other: 'живота' },
   uk: { one: 'життя', few: 'життя', other: 'життів' }, th: { other: 'ชีวิต' },
   zh: { other: '条生命' }, vi: { other: 'mạng' }, id: { other: 'nyawa' },
@@ -18,9 +18,11 @@ const lifeLabels: Record<Locale, Partial<Record<Intl.LDMLPluralRule, string>> & 
   ur: { other: 'جان' }, fa: { other: 'جان' }, fil: { other: 'buhay' }, sw: { other: 'maisha' },
 };
 const rules = new Map<Locale, Intl.PluralRules>();
+const numbers = new Map<Locale, Intl.NumberFormat>();
 export const formatLives = (locale: Locale, count: number) => {
   if (!rules.has(locale)) rules.set(locale, new Intl.PluralRules(locale));
-  const category = count === 0 ? 'other' : rules.get(locale)!.select(count);
+  if (!numbers.has(locale)) numbers.set(locale, new Intl.NumberFormat(locale));
+  const category = rules.get(locale)!.select(count);
   const labels = lifeLabels[locale];
-  return `${count} ${labels[category] ?? labels.other}`;
+  return `${numbers.get(locale)!.format(count)} ${labels[category] ?? labels.other}`;
 };

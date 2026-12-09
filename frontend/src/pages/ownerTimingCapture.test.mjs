@@ -77,7 +77,7 @@ test('bounded schema excludes private fields, malformed input and oversized stor
   assert.ok(!JSON.stringify(clean).includes('private-'));
   data.set(OWNER_TIMING_KEY,JSON.stringify(input));
   const report=await readOwnerStabilityReport(async()=>({canAdmin:true}),()=>host);
-  assert.equal(report.version,5);assert.equal(report.timingCapture.samples[0].frameMaxMs,55);
+  assert.equal(report.version,7);assert.equal(report.timingCapture.samples[0].frameMaxMs,55);
   data.set(OWNER_TIMING_KEY,'x'.repeat(OWNER_TIMING_MAX_BYTES+1)); assert.equal(readTimingCapture(host),null);
   data.set(OWNER_TIMING_KEY,'{broken'); assert.equal(readTimingCapture(host),null);
 });

@@ -1,0 +1,381 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cryptoid-evolution-backend@0.11.0 test
+> npm run build && node --test src/*.test.mjs src/handlers/*.test.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cryptoid-evolution-backend@0.11.0 build
+> tsc
+
+NODE_ENV: undefined
+✔ only the configured verified UID is allowed (1.461897ms)
+✔ first verified owner login binds the UID and rejects another account (2.420862ms)
+✔ admin toggle rejects another Pi account and clears an active run (5.273931ms)
+✔ admin previews all inventory and starts a selected level without orders or score run (9.076872ms)
+✔ normal mode cannot jump to a level or claim admin inventory (0.350808ms)
+✔ admin mode does not approve real Pi purchases (0.734374ms)
+NODE_ENV: undefined
+✔ all dashboard routes require verified ownership, including downloads and writes (182.148113ms)
+✔ owner statistics are bounded hourly aggregates, with no visitor joins (33.705878ms)
+✔ boss and bonus tests expose the full fleet without creating orders, rewards or score runs (26.097063ms)
+✔ EUR valuation requires a confirmed Mainnet receipt and uses its actual timestamp (13.726652ms)
+✔ cookie-free admin intent restores privileges only after checking the verified owner (0.465718ms)
+✔ Mainnet and Testnet bind independent verified owner UIDs (1.32154ms)
+✔ receipt timestamp comes from the matching successful blockchain transaction (0.563341ms)
+✔ payment refresh verifies identity, network and completion before backfilling evidence (11.64463ms)
+NODE_ENV: undefined
+✔ artwork is Testnet-only and requires a verified owner bearer; previous player routes are closed (8.952949ms)
+✖ the owner can request each of the 400 variants without unlocking or buying any (14.088205ms)
+✔ premium catalog contains 100 unique boss editions with verified ship assets and consistent prices (2.383536ms)
+✔ other premium cards remain silhouettes and purchase eligibility requires wins against that boss (14.20009ms)
+﹣ a verified Testnet admin sees both Varneth illustrations even with zero wins (0.147858ms) # SKIP
+✔ arcade locale resolution honors explicit Chinese script before region (1.300859ms)
+✔ the official Testnet Arcade serves localized public stations with a distinct rating route (33.998164ms)
+✔ Galaxy Arcade is isolated to the enabled Testnet preview and requires a verified Pi owner (5.746919ms)
+✔ a personal Galaxy test code grants only an expiring, server-signed preview session (2.75862ms)
+✔ a Galaxy play page needs a verified launch or test session and stays isolated (3.056769ms)
+✔ real Vercel entry forwards the deletion guard without blocking an active Testnet login (93.036783ms)
+✔ Testnet serves its own public catalog without the production proxy or database startup (0.798448ms)
+✔ local Testnet preview overrides a Mainnet header, preserves queries and starts once (0.995008ms)
+✔ preview opt-in cannot change the production network or archive query (0.383005ms)
+✔ default Testnet proxy does not start the local backend and keeps authentication, body and response cookies (6.311862ms)
+✔ authenticated Testnet inventory writes use the Testnet account slot (0.549941ms)
+✔ local preview retains the existing Pi-key service for payments and payment administration (2.506318ms)
+✔ local score and reset routes stay Testnet and a failed startup can recover (3.420496ms)
+✔ local Testnet ledger and CSV do not require application API keys (0.584532ms)
+✔ Testnet translation gateway validates language, reference and public-list context before fetching (1.147413ms)
+✔ Testnet translation gateway reads public Testnet posts without credentials and translates posts/replies (14.719715ms)
+✔ Testnet translation gateway excludes hidden and Mainnet posts and handles upstream failures (0.690128ms)
+✔ Mainnet and opted-in local Testnet keep the native translation handler (0.224111ms)
+✔ official Testnet keeps legacy cookie-only progress writes on the existing proxy (1.141274ms)
+✔ only the NFT gallery uses the new local Testnet route (0.366721ms)
+✔ verified-session save routes are local only on the Testnet project (0.483293ms)
+✔ mission power requests use the verified local Testnet session and never the payment proxy (0.27108ms)
+✔ enabled account deletion blocks previous tokens before proxying and keeps Mainnet outside this guard (5.689784ms)
+NODE_ENV: undefined
+✔ anonymous and ordinary players cannot read NFT gallery artwork or progress (3.340639ms)
+✔ both editions show only confirmed wins from the current account and network (2.956962ms)
+✔ a full collection loads six cards at a time and rejects unsupported query values (2.821773ms)
+✔ test mode or a high reached level does not unlock unearned NFTs (0.44016ms)
+✔ fractional health and hull-enhanced projectiles survive checkpoint round trips (1.735701ms)
+✔ exposed boss cores can resume with less than one health point (0.214496ms)
+✔ zero, negative, non-finite and excessive health are still rejected (0.749035ms)
+✔ device locale normalization supports all app languages and rejects arbitrary targets (1.400296ms)
+✔ long CJK, emoji and word-based text keeps all characters within provider byte limit (19.623617ms)
+✔ cache identity changes with network, edit, reply and target language (0.560196ms)
+✔ same-language and empty text avoid provider calls (1.470139ms)
+✔ identical in-flight translation is deduplicated, cached and leaves originals intact (17.435033ms)
+✔ parallel translations never exceed three provider requests and keep fields ordered (48.434403ms)
+✔ provider failures, quotas and invalid response text fail safely without caching bad results (3.44319ms)
+NODE_ENV: undefined
+✔ failed pi sign-in exposes no token/provider/database details (1.740247ms)
+✔ failed storage sign-in exposes no token/provider/database details (0.368934ms)
+✔ the former public Boss NFT preview is retired on Testnet for every session (2.259874ms)
+✔ neither a mismatched token nor reaching a boss exposes artwork without a confirmed Testnet win (2.232704ms)
+✔ a confirmed win reveals each boss in its numbered slot in both editions (12.571659ms)
+✔ Holo interest can be retried or withdrawn after a confirmed win (0.880569ms)
+✔ only the verified owner receives interest totals and the player's artwork stays progress-gated (0.841001ms)
+✔ career top 100 sorts by network career total and labels best-run versus profile level (1.86335ms)
+✔ expanded record level belongs to its exact score; historical and unmatched levels stay unknown (4.582441ms)
+✔ feedback validates login and fields, separates ratings and scopes all operations to the network (8.080041ms)
+✔ one vote per account supports change, undo and concurrent retry without counter drift; every category supports downvotes (1.288461ms)
+✔ only verified admin can reply, assign status and moderate; editing a rating cannot unhide it (1.618738ms)
+✔ support sorting uses net votes and paginates, with network constraint inside vote lookup (17.361274ms)
+✔ net score accounts for negative votes and withdrawn votes retain their record (0.5827ms)
+✔ translation endpoint validates references and hides other-network or moderated content (0.551553ms)
+✔ translation endpoint reuses durable cache, invalidates edits and translates replies separately (1.489728ms)
+✔ Retro Mini Game names and launches require the reached Testnet level of the verified player (17.60955ms)
+✔ arcade equipment accepts a bounded PNG and embeds the ship label as data (0.518485ms)
+✔ Retro Sticker backups survive a fresh session and preserve the first ship per verified account and rank (5.966263ms)
+✔ localized rank names initialize before the arcade controls (27.871689ms)
+✔ anonymous and non-owner requests never construct or call a Pi client (3.124459ms)
+✔ server context determines owner and credential namespace despite browser network claims (1.710313ms)
+✔ missing, expired or different-key identities fail closed and mismatched bearer is rejected (0.984652ms)
+✔ dispatch needs explicit enabled network credentials and durable storage (0.815153ms)
+✔ unknown, unconsented, expired and other-app recipients cannot be sent to (1.19982ms)
+✔ server validates every field and quantity, including internal routes (1.065332ms)
+✔ durable request and payload deduplication suppresses repeated sends across handlers (0.767412ms)
+✔ uncertain upstream result consumes the claim and never exposes errors or credentials (0.722646ms)
+✔ atomic claims bound concurrent worker dispatches and per-user rolling 24 hour allowance (2.990181ms)
+✔ verified scopes and credential expiry come exclusively from Pi UserDTO (0.297359ms)
+✔ Testnet notification requests stay on their local backend and never invoke proxy fetch (1.216945ms)
+✔ Mainnet notification routing keeps server Mainnet context and cannot stamp Testnet (0.722456ms)
+NODE_ENV: undefined
+✔ mission power claims use one charge from a batch, survive a lost reply, and settle with the saved effect (26.493958ms)
+✔ one confirmed power-up payment credits the entered quantity once and mission start reserves one unit (8.653327ms)
+✔ catalog authorization requires the verified Testnet owner outside free preview (0.790356ms)
+✔ owner earns Shards in a saved mission before buying the last Standard ship (2.682448ms)
+✔ the verified owner can still purchase, equip and fly every Standard hull on Testnet (21.62216ms)
+✔ normal Testnet pilots can buy only Nova Wing and Solar Lance; forged owner flags cannot debit Shards or unlock other hulls (4.56929ms)
+✔ the Testnet purchase restriction preserves previously owned hulls and their selection (2.289478ms)
+✔ Mainnet keeps its existing Standard limits while the NFT launch is disabled (0.763567ms)
+✔ all paid catalog items require a confirmed Test-Pi payment, not free admin inventory (35.934186ms)
+✔ the owner still needs the base hull, matching Advanced, and Reinforced Hull (1.780266ms)
+✔ Mainnet payments, non-owner requests, incorrect totals and unverified completion grant nothing (3.008168ms)
+✔ ordinary Testnet pilots can buy Twin and Rapid Twin and see each payment credited once (4.601659ms)
+✔ owner Plasma charges activate for 45 seconds and replay one receipt without another debit (2.29758ms)
+✔ paid armor and one-mission power enter a normal saved run once and never a Mainnet run (1.666458ms)
+NODE_ENV: undefined
+✔ unsigned payment requests do not reach Pi (5.508407ms)
+✔ wrong account grants no paid order (1.384082ms)
+✔ wrong network grants no paid order (0.747032ms)
+✔ wrong amount grants no paid order (0.356165ms)
+✔ wrong product grants no paid order (0.447991ms)
+✔ wrong quantity grants no paid order (0.748364ms)
+✔ wrong cancelled grants no paid order (0.391798ms)
+✔ wrong transaction grants no paid order (0.353532ms)
+✔ the Testnet handler cannot approve Mainnet with either a browser or server release claim (0.576661ms)
+✔ a successful /complete response without confirmed Pi completion grants nothing (0.870985ms)
+✔ changed Pi response after completion is rejected before credit (0.588508ms)
+✔ concurrent and repeated Testnet completion credits one receipt and supports recovery (4.115462ms)
+✔ an order bound to the other network cannot be replayed into this inventory (0.202829ms)
+NODE_ENV: undefined
+✔ /approve rejects Titanium without this pilot's paid, uncancelled Reinforced Hull (3.252249ms)
+✔ /approve permits Titanium after this pilot's paid Reinforced Hull (0.484565ms)
+✔ /complete rejects Titanium without this pilot's paid, uncancelled Reinforced Hull (1.356641ms)
+✔ /complete permits Titanium after this pilot's paid Reinforced Hull (0.378608ms)
+✔ /incomplete rejects Titanium without this pilot's paid, uncancelled Reinforced Hull (0.825808ms)
+✔ /incomplete permits Titanium after this pilot's paid Reinforced Hull (0.350597ms)
+✔ paid legacy Titanium completion stays idempotent without Reinforced Hull (1.03705ms)
+✔ the release does not enable currently locked permanent Pi purchases (0.435703ms)
+✔ Elite still requires the matching Advanced ship rather than armor or another ship (0.554568ms)
+✔ profiles require verified account, isolate networks and reject locked favorites without gameplay writes (2.899717ms)
+✔ avatars decode as 128px WebP, strip metadata and reject wrong dimensions, formats and overlimit input (36.796664ms)
+✔ six badges use network evidence; legacy missing damage never implies a perfect block (0.909362ms)
+✔ Safari PNG fallback accepts only a resized avatar and stores metadata-free WebP (32.791035ms)
+✔ a quick run ending after a resumed bonus can commit its confirmed score and close exactly once (18.589424ms)
+✔ seen cards persist as a union per player and network without changing inventory or save versions (4.11505ms)
+✔ card presentation receipts reject stale or malformed owner/network context before touching storage (0.839789ms)
+✔ verified card receipt context works for cookie sessions while preserving legacy callers and network separation (2.599696ms)
+✔ full-heart boss Shards credit once, survive resume, and never increase maximum lives (79.007525ms)
+✔ legacy accumulated hearts are capped in the profile, resume, and repeated start response (4.923904ms)
+✔ campaign completion also rejects hearts beyond the purchased armor limit (0.831316ms)
+✔ cookie-less save requests restore only the authenticated active run and remain idempotent (1.483839ms)
+✔ save boundary requires authentication and separates users/networks (0.950843ms)
+✔ explicit import is one-time and each distinct hull is charged only once (2.126216ms)
+✔ repeated and concurrent start keys consume at most one specific power-up (1.765996ms)
+✔ checkpoint, automatic chain, device resume, stale writes and final credit are idempotent (4.10803ms)
+✔ leaving preserves last completed section without crediting replayable partial shards (0.649549ms)
+✔ leaving with one life resumes with one, while unfinished rewards stay discarded (0.826349ms)
+✔ leaving before the first block saves only the remaining lives at the start (0.647605ms)
+✔ snapshot whitelist rejects invalid data and preserves only supported fields (0.171173ms)
+✔ new mission keeps inventory and career, closes import and resets only run keys (0.940617ms)
+✔ forty-five-second inventory activation is atomic, retryable and survives resume without refilling (4.963883ms)
+✔ an already confirmed legacy sixty-second charge keeps its remaining time across retry and resume (2.003937ms)
+✔ power-up history survives a checkpoint and legacy saves remain readable (1.376181ms)
+✔ defeated boss waits across save/resume; pickup commits one heart and then bonus (3.482839ms)
+✔ combat checkpoints credit once, restore timers and groups, and reject stale devices (2.370317ms)
+✔ completed block wins over late combat checkpoint without replaying rewards (1.204136ms)
+✔ ship damage bonuses preserve wounded enemies and projectiles across account save and resume (2.834983ms)
+✔ combat validation rejects forged positions, ownership, stages and overlarge payloads (1.204167ms)
+✔ new score rules preserve legacy high scores and separate network records (1.80981ms)
+✔ unfinished bonus restores hits and targets without paying the bonus twice (1.58002ms)
+✔ checkpoint rejects a skipped reinforcement and a fabricated pending power (0.943722ms)
+✔ badge proof survives checkpoints, rejects counter rollback and commits with the reward exactly once (2.337989ms)
+✔ boss summary is saved once, blocks the bonus, survives resume and requires ten seconds plus explicit confirmation (4.023495ms)
+✔ new summary preparation upgrades the established backend checkpoint and isolates identity/network without cookies (0.938655ms)
+✔ new clients complete the bonus before their summary without weakening reward order or duplicating credits (3.30122ms)
+✔ a saved legacy boss stop can move to the level end without changing its snapshot, balance or network (1.099161ms)
+✔ mission snapshots preserve bounded remaining projectile protection, including zero and legacy absence (0.298741ms)
+✔ signed-in rewards follow mission order and Testnet stays separate from Mainnet (8.469805ms)
+NODE_ENV: undefined
+✔ owner reset requires typed identity, affects only this network and never touches inventory or other users (2.365189ms)
+✔ each of the 20 ship families has three distinct cards with the correct caps and upgrade IDs (1.407817ms)
+✔ the API is closed until launch and refuses Testnet even on the Mainnet project (2.414702ms)
+✖ Testnet uses the verified player's saved fleet and reveals only paid matching upgrades (6.91437ms)
+✔ Standard requires saved Mainnet ownership and handles imported and older confirmed hulls (1.69469ms)
+✔ Advanced and Elite reject other networks, cancelled and incomplete receipts, and enforce matching stages (1.294009ms)
+✔ a successful Mainnet Shard transaction records its proof with the atomic inventory update (3.583667ms)
+✔ all twenty hull identities share stage selection, prerequisite and legacy rules (1.458051ms)
+✔ confirmed Standard purchases add ownership and deduct once without changing the selected loadout (17.444775ms)
+✔ every owned stage can be explicitly selected and survives a new or resumed account start (11.923811ms)
+✔ selection rejects unpaid, orphan, foreign-hull and other-network upgrades without changing a save (4.920439ms)
+✔ invalid stages, unowned paint and stale versions never change the confirmed selection (0.830575ms)
+✔ existing hulls can equip their original livery at an owned stage without buying again (1.024ms)
+✔ legacy accounts preserve highest-owned gameplay until an explicit stage is confirmed (0.925004ms)
+(node:219) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/hangarCatalog.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ only paid permanent armor grants hearts and duplicate orders do not stack (2.136242ms)
+✔ all twenty Elite purchases require the matching paid Advanced stage (1.313528ms)
+✔ Titanium is the second armor purchase while existing paid armor keeps its hearts (0.379069ms)
+(node:226) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/leaderboardRules.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ ranking contains at most 100 accounts and accepts plausible run scores (0.655737ms)
+(node:250) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/lifeRules.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ armor defines a bounded life maximum, including existing standalone Titanium (1.237986ms)
+✔ boss hearts heal one or replace the heart with Shards, without exceeding the limit (1.323072ms)
+✔ legacy snapshot normalization preserves queued earnings and equipment without mutating the backup (0.275326ms)
+✔ missing scoped configuration fails before reading proof, orders or Pi (4.43315ms)
+✔ generic API keys and browser or environment readiness flags cannot replace scoped evidence (0.639173ms)
+✔ wrong deployment or server network cannot read or attest Mainnet checkout (0.856243ms)
+✔ valid owner-reviewed proof probes only its existing receipt without issuing payment operations (2.37292ms)
+✔ wallet approval alone does not attest that the wallet was connected to this app (0.850585ms)
+✔ connection evidence must explicitly match the reviewed app, network, wallet and revision (3.05001ms)
+✔ missing, stale, mismatched or unreviewed portal evidence cannot reach order or Pi reads (3.028858ms)
+✔ Pi approval proof must be approved, fingerprinted and from the exact official origin (1.35589ms)
+✔ an existing receipt cannot replace exact current-revision end-to-end acceptance (1.593281ms)
+✔ unsafe checkout identifiers, unavailable orders and malformed completion proof cannot be probed (1.554263ms)
+✔ Pi receipt mismatches never attest checkout (3.107514ms)
+✔ Pi outage and credential failures fail closed without reflecting remote secrets (0.743917ms)
+✔ even complete checkout proof and stored operator release cannot bypass unsupported NFT delivery (0.98964ms)
+✔ a fresh installation stays in preparation without a database write (1.827276ms)
+✔ client readiness fields cannot enable the unfinished NFT implementation (0.431266ms)
+✔ a stored release cannot bypass missing server readiness (0.273914ms)
+✔ completed readiness never replaces the owner's explicit release (0.219624ms)
+✔ the prepared release persists the verified owner and increments its revision (0.471786ms)
+✔ repeated release requests stay idempotent (0.322686ms)
+✔ a stale reverse action cannot overwrite a newer release (1.549546ms)
+✔ the owner can return a released application to preparation (0.27144ms)
+✔ Testnet requests cannot change the Mainnet release (0.364228ms)
+✔ missing storage fails closed for reads, writes and purchases (0.730748ms)
+✔ invalid changes and corrupt stored state fail closed (1.715861ms)
+✔ an explicit hold persists before a failed readiness inspection and is acknowledged (1.16542ms)
+✔ readiness failure cannot authorize a new release or bypass its revision (0.35236ms)
+✔ an already-held state remains idempotent during readiness failure (0.561458ms)
+✔ readable release state and revision remain available to the owner during inspection failure (0.177202ms)
+✔ a hold is never acknowledged when release storage cannot be read or written (0.222869ms)
+✔ the preparation contains every existing design once and stays unpublished (23.852188ms)
+✔ paid boss editions require a purchase and preserve their individual victory thresholds (8.31372ms)
+✔ ship metadata retains the released hull, stage, price and prerequisite mapping (4.288787ms)
+✔ retro definitions preserve all six rank terms and the token-specific ship traits (2.32485ms)
+✔ authored boss stories are copied exactly and affect the content fingerprint (4.870475ms)
+✔ the owner summary reads story fields without exporting protected image data (10.566744ms)
+✔ wrong networks, malformed download requests and unavailable storage cannot produce a preparation export (1.358214ms)
+✔ publication cannot certify caller-selected bytes without a separate original-art approval (2.747103ms)
+✔ every paid NFT has one stable product mapping without enabling new checkout offers (3.816049ms)
+✔ offline publication validates exact hashes and catalog metadata but cannot certify reachability or issuance (1.356151ms)
+✔ the trusted original-art record binds card, catalog, revision, kind and digest (0.666814ms)
+✔ preview, temporary, protected, unversioned and unauthorized references cannot become final metadata (0.410105ms)
+✔ unverified flags, clients or wallets cannot activate the unavailable NFT adapter (0.971473ms)
+✔ purchase evidence is bound to one verified account, product, network, amount and completion (1.104189ms)
+✔ imported hulls need a recorded server acquisition and previews do not establish minted ownership (0.53576ms)
+NODE_ENV: undefined
+POST /notifications/send 401 11.139 ms - 29
+127.0.0.1 - - [09/Dec/2026:05:32:14 +0000] "POST /notifications/send HTTP/1.1" 401 29
+POST /notifications/send 401 0.812 ms - 29
+127.0.0.1 - - [09/Dec/2026:05:32:14 +0000] "POST /notifications/send HTTP/1.1" 401 29
+GET /notification-login-fixture/regular 200 1.308 ms - 11
+127.0.0.1 - - [09/Dec/2026:05:32:14 +0000] "GET /notification-login-fixture/regular HTTP/1.1" 200 11
+POST /notifications/send 403 1.641 ms - 26
+127.0.0.1 - - [09/Dec/2026:05:32:14 +0000] "POST /notifications/send HTTP/1.1" 403 26
+GET /notification-login-fixture/expired 200 0.525 ms - 11
+127.0.0.1 - - [09/Dec/2026:05:32:14 +0000] "GET /notification-login-fixture/expired HTTP/1.1" 200 11
+POST /notifications/send 401 0.759 ms - 40
+127.0.0.1 - - [09/Dec/2026:05:32:14 +0000] "POST /notifications/send HTTP/1.1" 401 40
+GET /notification-login-fixture/owner 200 0.337 ms - 11
+127.0.0.1 - - [09/Dec/2026:05:32:14 +0000] "GET /notification-login-fixture/owner HTTP/1.1" 200 11
+POST /notifications/send 401 0.545 ms - 29
+127.0.0.1 - - [09/Dec/2026:05:32:14 +0000] "POST /notifications/send HTTP/1.1" 401 29
+POST /notifications/send 401 0.509 ms - 29
+127.0.0.1 - - [09/Dec/2026:05:32:14 +0000] "POST /notifications/send HTTP/1.1" 401 29
+GET /notification-login-fixture/owner 200 0.523 ms - 11
+127.0.0.1 - - [09/Dec/2026:05:32:14 +0000] "GET /notification-login-fixture/owner HTTP/1.1" 200 11
+POST /notifications/send 400 0.842 ms - 33
+127.0.0.1 - - [09/Dec/2026:05:32:14 +0000] "POST /notifications/send HTTP/1.1" 400 33
+✔ real Express authentication and notification routing reject unauthorized requests before every Pi client (451.430433ms)
+NODE_ENV: undefined
+✔ a Testnet proxy sign-in cannot refresh Mainnet notification consent or carry stale Mainnet consent forward (3.077359ms)
+✔ matching server app context retains only Pi-verified consent and malformed network hints cannot grant it (1.004642ms)
+✔ actual bearer rehydration keeps Testnet login working without stamping Mainnet notification proof (1.228061ms)
+✔ legacy consent snapshots remain unusable until a new matching app-context capture (0.540297ms)
+✔ failed bearer rehydration exposes neither upstream messages nor credential-bearing request data (1.201352ms)
+(node:306) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/hangarCatalog.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ only Twin and Rapid Twin can be purchased on Pi Testnet (1.475506ms)
+NODE_ENV: undefined
+✔ server verified network and original price are preserved; legacy network is not guessed (1.124358ms)
+✔ CSV blocks formula injection and retains quoted cell data (0.415984ms)
+✔ only the verified owner can download separate Mainnet and Testnet records (63.167298ms)
+✔ CSV exports every matching record beyond the 25-row ledger page, with honest filters and UTF-8 (33.228229ms)
+NODE_ENV: undefined
+✔ integration failures expose neither provider responses nor credentials (1.474906ms)
+✔ a readable connection retains an unknown capability instead of inventing readiness (0.151173ms)
+✔ live status uses reads only and never turns an available blockchain into NFT permission (2.378288ms)
+NODE_ENV: undefined
+✔ Mainnet operations use the explicit server key while Testnet stays on its separate key (64.61285ms)
+✔ legacy recovery client remains available without enabling missing Mainnet readiness (3.931931ms)
+✔ missing Testnet key never falls back to the legacy or Mainnet credential (1.203706ms)
+NODE_ENV: undefined
+✔ every player operation rechecks the server owner, exact literal names and request network (4.647016ms)
+✔ score deletion changes only selected network records and consumes an owner-bound review once (2.737799ms)
+✔ review expiry, changed save, active run and account-owner protections cannot delete data (0.893218ms)
+✔ account deletion atomically removes personal data and sessions, unlinks paid references and revokes previous tokens (2.860219ms)
+✔ account deletion rolls back all changes when any transactional write fails (17.059767ms)
+✔ cross-network data and missing transaction/configuration block account deletion before changes (1.954814ms)
+✔ timestamped USD and direct EUR are immutable snapshots of a contemporary purchase (2.579786ms)
+✔ old purchases, future prices, stale quotes and missing data are unavailable (0.20329ms)
+✔ Test-Pi never has a monetary value, even with a legacy valuation or mainnet quote (0.301245ms)
+✔ career and best-run records are separate for each network and missing records stay empty (1.182865ms)
+✔ best-run level comes from the active run, never from the highest profile level (0.337768ms)
+✔ /progress/checkpoint verifies a new Pi token instead of using the previous cookie account (43.447134ms)
+✔ /user/me verifies a new Pi token instead of using the previous cookie account (0.566526ms)
+✔ /hangar/power verifies a new Pi token instead of using the previous cookie account (0.308925ms)
+✔ /payments/approve verifies a new Pi token instead of using the previous cookie account (0.296748ms)
+✔ actual Vercel import and Testnet proxy requests never start MongoDB (1434.392192ms)
+✔ native backend retains Mongo sessions, secure cookies and warm reuse (1327.471142ms)
+✔ local Testnet session coexists with the established proxy cookie and retains its stored state (1408.764484ms)
+✔ actual backend and Mongo sessions accept a separate raw password with URI-special characters (1213.817031ms)
+✔ actual backend verifies enabled account deletion with a read-only transaction and releases the session (1195.599776ms)
+✔ actual backend fails closed on an unavailable transaction and safely retries startup (1476.201156ms)
+✔ native database failure returns a controlled error and retries without an unhandled rejection (1645.875852ms)
+✔ increments contain only shared hourly cohorts and bounded counters (2.457915ms)
+✔ unknown fields, personal data and unbounded durations are rejected (0.361263ms)
+✔ collection writes aggregate counters only without consulting authentication (57.932753ms)
+✔ usage evidence derives only totals and a time share, with unknown people and return rate (0.560877ms)
+✔ quantity and catalog total are bounded and computed without floating point drift (1.33536ms)
+✔ confirmed orders credit quantity once, retain legacy charge counts and isolate networks (0.491325ms)
+✔ verified Mainnet weapon batches credit once into their own stock without changing Testnet (0.263038ms)
+ℹ tests 274
+ℹ suites 0
+ℹ pass 271
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 11061.515518
+
+✖ failing tests:
+
+test at src/adminNftCollection.test.mjs:99:1
+✖ the owner can request each of the 400 variants without unlocking or buying any (14.088205ms)
+  AssertionError [ERR_ASSERTION]: grey-scout-standard
+  
+  503 !== 200
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/adminNftCollection.test.mjs:116:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 503,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/handlers/shipNftPreview.test.mjs:110:1
+✖ Testnet uses the verified player's saved fleet and reveals only paid matching upgrades (6.91437ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 20
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/handlers/shipNftPreview.test.mjs:143:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 20,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

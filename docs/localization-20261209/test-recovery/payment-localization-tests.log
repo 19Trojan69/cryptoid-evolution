@@ -1,0 +1,93 @@
+(node:12) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-evolution/backend/src/hangarCatalog.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-evolution/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ an automatic confirmation received in a manual or technical pause arms the confirmed weapon without resuming combat (122.277409ms)
+✔ a later deliberate manual selection keeps priority over a re-armed Auto choice (5.361701ms)
+✔ automatic feedback follows the actual delayed response and cannot return after its binary window was consumed (20.916775ms)
+✔ an expired automatic charge can be reconciled before choosing the standard weapon, with the same receipt (7.451998ms)
+✔ choosing an already running different weapon resolves the pending charge without refilling that timer (14.74521ms)
+✔ choosing a new different charge confirms the old receipt before saving and issuing exactly one new receipt (3.632007ms)
+✔ a picked-up weapon can be selected after pending confirmation without purchasing or refilling the pickup (4.425298ms)
+✔ the actual menu permits a new choice and makes the pending receipt retryable even if that weapon looks active (7.959645ms)
+✔ successful free or cached manual selections clear the old rejection text (7.426345ms)
+✔ failed inventory loading cannot disable replay of an uncertain activation or inventory refresh (4.08307ms)
+✔ a continuing connection failure retains the original receipt and cannot consume a different charge (4.408762ms)
+✔ a retry of the original charge never allocates a new id or overwrites it with a checkpoint (3.426212ms)
+✔ a pickup obtained while automatic confirmation waits keeps the player selection and receives no free refill (5.90452ms)
+✔ a late response after a replaced mission cannot mutate the new mission (3.522239ms)
+✔ automatic reload remains bounded over repeated cycles and rejected duplicate triggers (10.253814ms)
+✔ automatic reload still confirms exactly one charge without an obsolete feedback timeout (3.321602ms)
+✔ an already spent confirmed receipt does not silently allocate another charge on retry (5.539529ms)
+✔ an invalid confirmation retains the receipt and cannot introduce a non-finite timer (4.28488ms)
+✔ a definitive rejection releases the pending gate without starting a different activation (2.719881ms)
+✔ a failed automatic activation cannot erase a newer manual failure (4.417486ms)
+✔ actual account handlers reconcile a lost automatic response, then honor a new paid selection with no double consumption (243.921745ms)
+✔ actual account handlers accept a completed charge cycle and repeat its lost response without another debit (10.300809ms)
+✔ a stage reward between checkpoint and activation is repaired using the actual account handlers (12.110395ms)
+✔ only the explicit missing-combat rejection permits one checkpoint repair with the same receipt (7.11905ms)
+✔ a repeated missing-combat rejection stops after one repair and never consumes a charge (15.948012ms)
+✔ an uncertain reply after checkpoint repair remains retryable without another stock debit (9.118241ms)
+✔ other activation conflicts never checkpoint or retry automatically (48.462944ms)
+✔ a missing-combat rejection during a clear phase remains available for a later manual selection (5.974754ms)
+✔ a mission replaced while repairing a rejected activation receives no late grant (10.147877ms)
+✔ unavailable optional diagnostic storage does not prevent the purchase hook from mounting (6.481124ms)
+✔ quota failure while recording an approval error releases busy state and allows an explicit retry (5.768868ms)
+✔ a denied diagnostic removal cannot stop checkout or its successful confirmation (1.249682ms)
+✔ SDK failures use the current in-memory diagnostic even when a stale persisted message cannot be removed (0.784312ms)
+✔ a later SDK error preserves the specific approval failure without requiring a successful storage write (0.635602ms)
+✔ healthy checkout keeps the existing metadata, confirmation request and single callback (0.716822ms)
+✔ SDK account changes cannot replace mission credentials or open checkout (0.743132ms)
+✔ a stale native authentication after signout or unmount cannot create payments (1.614503ms)
+✔ delayed callbacks cannot contact API or claim a purchase after account switch (0.759205ms)
+✔ simultaneous repeated completion calls confirm the same payment only once (0.851872ms)
+✔ incomplete SDK payments for a different account never reach recovery API (1.071838ms)
+✔ cached SDK discovery resumes an incomplete payment in the latest same-account order (0.970398ms)
+✔ mission checkout without an account prop verifies the SDK account even with the same cached token (0.697559ms)
+✔ mission checkout binds incomplete-payment recovery to the verified session account (1.603216ms)
+✔ a same-token SDK reply without the authenticated user cannot open a mission checkout (0.353483ms)
+✔ a verified mission SDK session retains its account binding across cached checkouts (0.655251ms)
+✔ controlled checkout validates again after SDK authentication and before opening a payment (0.352071ms)
+✔ expired or held controlled preflight cannot create a new Pi payment (0.215429ms)
+✔ incomplete controlled payment recovery never runs a fresh preflight or creates a new charge (0.299554ms)
+(node:14) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-evolution/backend/src/shipLivery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-evolution/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ account mismatch guidance has explicit translations for every supported language (1.624738ms)
+✔ checkout controls show the actual network and preserve exact quantity and total (642.923948ms)
+✔ ship upgrade checkout requires released capability, existing base hull and prior stage (13.324915ms)
+✔ paused mission purchase UI requires Mainnet release and carries matching product, model, quantity and total (65.530405ms)
+✔ ordinary Mainnet release enables only the existing mission weapons while the full gate stays held (15.547168ms)
+✔ all 19 languages localize mission payment memos and saved diagnostics while retaining exact order metadata (761.554175ms)
+✔ payment explanations retain recognizable protocol codes and network identity (1.738085ms)
+✔ untranslated upstream prose and arbitrary diagnostic values never become visible payment copy (0.387795ms)
+(node:24) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-evolution/backend/src/shipLivery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-evolution/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all 19 languages localize only the Shop memo name while preserving product ids, amounts and confirmation callbacks (643.550252ms)
+✔ direct A-to-B account switch refetches inventory and rejects the late A result (31.726613ms)
+✔ a manual refresh from the retired account cannot overwrite the next account inventory (16.792504ms)
+✔ an older same-account read cannot replace a newer confirmed inventory result (15.759012ms)
+✔ retired refresh errors and unmounted refresh results cannot change Shop state (44.709257ms)
+✔ a retired equip reply cannot start a read or claim success for the new account (16.956396ms)
+✔ a payment confirmation that retires during inventory reload cannot claim success for another account (15.523628ms)
+✔ the current account still refreshes confirmed stock and saves its selected loadout (33.070274ms)
+✔ the current account retains its confirmed purchase message after the inventory reload (15.958608ms)
+✔ an old normal-mode equip reply cannot refresh or overwrite the same owner preview (31.231024ms)
+✔ normal-mode purchase callbacks are retired by a same-owner preview context (59.942685ms)
+✔ pending account cards are hidden before the next owner can render or remember them (59.012286ms)
+✔ guest cards cannot become account cards and normal cards stay hidden in owner preview (6.435216ms)
+✔ retired reveal continuation cannot consume the next account queue (4.424567ms)
+✔ current owner and guest retain manual card continuation and presentation receipts (11.896208ms)
+✔ ordinary commerce catalog flag cannot unlock Standard hulls and missing flags remain closed (7.394848ms)
+✔ late catalog release responses cannot cross an account or Admin-mode change (4.775275ms)
+ℹ tests 73
+ℹ suites 0
+ℹ pass 73
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2448.306884

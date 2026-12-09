@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "scope": "Mainnet-based development working tree; no deployed-version or Testnet-build claim",
+  "runs": [
+    {
+      "log": "frontend-tests-mainnet-final.log",
+      "tests": 1177,
+      "pass": 1177,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 121824.516598
+    },
+    {
+      "log": "historical-runtime-tests.log",
+      "tests": 64,
+      "pass": 64,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 122417.167808
+    },
+    {
+      "log": "historical-runtime-followup.log",
+      "tests": 24,
+      "pass": 24,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 1012.226432
+    },
+    {
+      "log": "simulation-feedback-tests.log",
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 4606.245762
+    },
+    {
+      "log": "collection-data-localization-tests.log",
+      "tests": 19,
+      "pass": 19,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 872.30404
+    },
+    {
+      "log": "payment-localization-tests.log",
+      "tests": 73,
+      "pass": 73,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 2448.306884
+    }
+  ],
+  "ordering": "The complete 1177-test run preceded the new 19-test collection card matrix and the final memo/diagnostic presentation fixes. The matrix and the 73-test payment/regression group were run separately afterwards. Final release checks must include those new tests.",
+  "historicalFixtures": {
+    "manifest": "../../../frontend/scripts/fixtures/historical-runtime/manifest.json",
+    "provenance": "../../../frontend/scripts/fixtures/historical-runtime/README.md",
+    "source": "Exact historical Git blobs from documented historical release commits, not copies of the implementation under test.",
+    "validation": [
+      "byte length",
+      "SHA-256",
+      "Git blob SHA-1"
+    ],
+    "preservation": "Original historical before/after comparisons plus whole-file checks against the actual December Mainnet published commit. Only exactly reviewed localization presentation hunks are normalized.",
+    "negativeControls": "Previously broken historical implementations remain actual executed controls; new deliberate owner-permission, boss-point and boss-shard mutations are rejected by the whole-controller preservation assertion."
+  },
+  "gameplayHostRepairs": [
+    "Resolve pure weaponSpentNotice.ts explicitly to avoid the differently cased visual WeaponSpentNotice.tsx.",
+    "Provide current named/default React, locale, canvas cleanup and image cleanup exports in isolated test hosts.",
+    "Use the existing stories-off user preference because the combat-only host does not mount cinematics.",
+    "Wake the synthetic game loop on pause/resume because the minimal React host does not rerender effects.",
+    "Assert exactly one live RAF owner while playing/destroying/effects, and the already published idle sleep behavior otherwise.",
+    "Pass current explicit GamePage props in the feedback engine host."
+  ],
+  "preservedGameplayAssertions": [
+    "projectile and timer rates at 60/30/20 Hz, 88 ms stalls, and irregular delivery",
+    "kill-origin drops",
+    "nonlethal-hit behavior",
+    "weapon pickup duration",
+    "boss-wreck collision safety",
+    "boss-heart progression",
+    "post-boss input steering and listener disposal"
+  ],
+  "collectionCardMatrix": {
+    "languages": 19,
+    "bossCardsPerLanguage": 50,
+    "shipCardsPerLanguage": 60,
+    "totalCardCompositions": 2090,
+    "productionSource": "frontend/src/pages/collectionData.ts",
+    "test": "frontend/src/pages/collectionDataLocalization.test.mjs",
+    "realLorePacks": true,
+    "runtimeLocalizationFailures": 0,
+    "checks": [
+      "all required story, equipment, statistics, names, serials and backgrounds present",
+      "original proper names retained",
+      "complete 110 unique cards per locale",
+      "50 unique boss titles per locale",
+      "translated stage categories",
+      "no unresolved placeholders",
+      "no emergency localization fallback"
+    ],
+    "fixes": [
+      "remove repeated translation of the upgrade subtitle",
+      "remove repeated translation of the central weapon cadence paragraph",
+      "remove repeated translation of the shot-fan paragraph",
+      "translate German stage categories through the same catalog as the other languages"
+    ]
+  },
+  "limits": [
+    "No real payments or NFT issuance were performed.",
+    "No physical iPhone, Android or Pi Browser visual result is claimed by these Node tests.",
+    "The complete repository/build and deployed-domain results belong to the final release report."
+  ],
+  "paymentPresentation": {
+    "languages": 19,
+    "networks": [
+      "mainnet",
+      "testnet"
+    ],
+    "productionFiles": [
+      "frontend/src/pages/Shop.tsx",
+      "frontend/src/pages/MissionWeaponShop.tsx"
+    ],
+    "changes": [
+      "Only the offer display name inside four existing payment memo templates is translated.",
+      "A missing offer name preserves the technical product id unchanged.",
+      "Saved mission payment diagnostics render the existing translated explanation and only validated protocol codes; raw diagnostic state remains unchanged."
+    ],
+    "verified": [
+      "exact amount and quantity",
+      "exact productId and model metadata",
+      "network-specific Pi/Test-Pi labels",
+      "confirmation callback retained",
+      "no raw foreign provider prose",
+      "zero runtime localization failures"
+    ],
+    "realPayments": 0,
+    "tests": [
+      "frontend/src/pages/environmentPurchases.test.mjs",
+      "frontend/src/pages/shopInventoryContext.test.mjs",
+      "frontend/src/pages/paymentDiagnosticCodes.test.mjs",
+      "frontend/scripts/weaponReloadRecovery.test.mjs",
+      "frontend/src/hooks/usePayments.test.mjs"
+    ]
+  }
+}

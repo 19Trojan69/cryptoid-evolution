@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { isAxiosError } from "axios";
 import { useAuth } from "../hooks/useAuth";
-import { useLocale } from "../i18n";
+import { reportLocalizationFailure, useLocale } from "../i18n";
 import { axiosClient } from "../lib/axiosClient";
 import { nftGalleryCopy, type BossNftGalleryCopy } from "../locales/bossNftGallery";
 import { bossName } from "./bossNames";
+import { useNftCopy } from './NftLocalizedText';
 import "./bossNftGallery.css";
 
 type Edition = "victory" | "holo";
@@ -23,6 +24,8 @@ function GalleryCards({ edition, page, copy, retryLabel, onRetry, onPage, sessio
   connectLabel: string;
   onSignIn: () => void;
 }) {
+  const { locale, t } = useLocale();
+  const nft = useNftCopy();
   const [result, setResult] = useState<Page | "error" | "denied" | "expired" | null>(null);
   useEffect(() => {
     const request = new AbortController();
@@ -55,16 +58,21 @@ function GalleryCards({ edition, page, copy, retryLabel, onRetry, onPage, sessio
 
   const pageCount = Math.ceil(result.total / result.pageSize);
   const editionName = edition === "victory" ? "Victory Edition" : "Holo Edition";
+  const localizedEdition = nft.text(editionName);
   return <>
+    {nft.failed && <p role="alert">{t('Content unavailable. Please retry.')} <button type="button" onClick={nft.retry}>{t('Retry')}</button></p>}
     <ul className="boss-nft-grid">
-      {result.cards.map(card => <li key={card.id}>
+      {result.cards.map(card => {
+        const story = nft.text(card.story);
+        if (!nft.pending && !nft.failed && story === undefined) reportLocalizationFailure(locale, `nft:${card.story}`, 'missing');
+        return <li key={card.id}>
         <img src={"data:image/webp;base64," + card.webp} width={540} height={720}
-          decoding="async" loading="lazy" alt={bossName(card.id) + " · " + editionName + ". " + card.story} />
-      </li>)}
+          decoding="async" loading="lazy" alt={bossName(card.id) + " · " + (localizedEdition ?? t('NFTs')) + ". " + (story ?? t(nft.pending ? 'Loading…' : 'Content unavailable. Please retry.'))} />
+      </li>; })}
     </ul>
     {(pageCount > 1 || page > 1) && <div className="boss-nft-pagination">
       <button type="button" onClick={() => onPage(page - 1)} disabled={page <= 1}>{copy.previous}</button>
-      <span>{page} / {pageCount}</span>
+      <span>{page.toLocaleString(locale)} / {pageCount.toLocaleString(locale)}</span>
       <button type="button" onClick={() => onPage(page + 1)} disabled={page >= pageCount}>{copy.next}</button>
     </div>}
   </>;

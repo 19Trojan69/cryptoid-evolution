@@ -1,3 +1,6 @@
+import * as evolution from './shipEvolution.ts';
+import * as paint from '../locales/paint.ts';
+import * as paymentDiagnostics from './paymentDiagnosticCodes.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -133,6 +136,8 @@ test('home actions reach the existing game, ship shop, career, cards, feedback a
   Object.assign(imports['./shipFleet'],{shipSaveNetwork:'mainnet',playerSkins:[skin],playerColors:[color],allPlayerColors:[color],selectedShip:()=>({skin,color}),readShipFleet:()=>({}),fleetCount:()=>1,shardBalance:()=>150,standardHullAvailable:()=>true});
   Object.assign(imports['./rewardProgress'],{emptyRewardProgress:()=>({highestLevel:1,linkedBlocks:{},completedChains:[],bossWins:{},bonusMedals:{}}),rankForLevel:()=>({name:'Rookie'}),CHAIN_MILESTONES:[]});
   imports['../../../backend/src/hangarCatalog']={hangarCatalog:[]};
+  imports['./shipEvolution']=evolution;
+  imports['../locales/paint']=paint;
   imports['./shipNftVisibility']={shipNftMainnetVisible:false};
   imports['../components/BlockchainIcon']={default:()=>null};
   imports['./musicPreferences']={readMusicVolume:()=>50,readEffectsVolume:()=>50,MUSIC_STORAGE_KEY:'music'};

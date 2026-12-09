@@ -2,12 +2,12 @@
 // is counted; this host does not emulate iPhone/WebKit process memory.
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { execFileSync } from 'node:child_process';
+import { historicalRuntimeSource } from './historicalRuntime.mjs';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { build } from 'esbuild';
 
 const root = new URL('../', import.meta.url).pathname;
-export const previousHullSource = 'ab587934596011a05294ead81490ee510efac8a0';
+export const previousHullSource = 'a765aab60841b4aa3cdc6a543529a36a91fd250f';
 export const turn = () => new Promise(resolve => setImmediate(resolve));
 export async function until(check) {
   for (let i = 0; i < 10000; i++) { if (check()) return; await turn(); }
@@ -15,7 +15,7 @@ export async function until(check) {
 }
 
 export async function staticHullHost({ before = false, holdLoads = false, holdDecode = false, failLoad = 0, failDecode = 0, explicitDecodeControl = false } = {}) {
-  let source = before ? execFileSync('git', ['show', `${previousHullSource}:frontend/src/pages/paintedShip.ts`], { cwd: root, encoding: 'utf8' })
+  let source = before ? historicalRuntimeSource('hull-before-static', 'paintedShip.ts')
     : fs.readFileSync(root + 'src/pages/paintedShip.ts', 'utf8');
   if (explicitDecodeControl) source = source.replace("hullPreparationStep('variant-decode-skipped', diagnostic);",
     "hullPreparationStep('variant-decode-before', diagnostic);\n  if (typeof decoded.decode === 'function') await decoded.decode();\n  hullPreparationStep('variant-decode-after', diagnostic);");

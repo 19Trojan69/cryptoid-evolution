@@ -9,6 +9,7 @@ import {isTestnetWeaponPurchaseEnabled} from '../../../backend/src/paymentPolicy
 import {restoreWeaponMenuGameChanges} from '../../scripts/weaponMenuReviewedChanges.mjs';
 import {weaponMenu} from '../../scripts/weaponReloadRecoveryHost.mjs';
 import {restoreMainnetOwnedWeaponChanges, mainnetOwnedWeaponChanges} from '../../scripts/mainnetOwnedWeaponReviewedChanges.mjs';
+import {restoreLocalizationPresentationChanges} from '../../scripts/localizationPresentationReviewedChanges.mjs';
 
 const source=readFileSync(new URL('./GamePage.tsx',import.meta.url),'utf8');
 const start=source.indexOf('  useEffect(() => {\n    const state = stateRef.current, runId = scoreRunRef.current;');
@@ -63,12 +64,13 @@ test('actual expiry condition only requests owned paid charges for the intended 
 
 test('only the two reviewed Mainnet stock permissions restore the full published controller', () => {
   const hash = text=>createHash('sha256').update(text).digest('hex');
-  const restored = restoreMainnetOwnedWeaponChanges(source);
+  const restore = value => restoreMainnetOwnedWeaponChanges(restoreLocalizationPresentationChanges(value));
+  const restored = restore(source);
   assert.equal(hash(restored),'a9744063c943510ed15d25229f45c493fc4e45e417078c3531cb0146b9a776db');
-  assert.equal(restoreMainnetOwnedWeaponChanges(restored),restored);
-  assert.throws(()=>restoreMainnetOwnedWeaponChanges(source+mainnetOwnedWeaponChanges[0].after),/one exact/);
-  assert.throws(()=>restoreMainnetOwnedWeaponChanges(source.replace("shipSaveNetwork === 'mainnet') ?", "true) ?")),/one exact/);
-  assert.notEqual(hash(restoreMainnetOwnedWeaponChanges(source.replace('watch: callback => window.setInterval(callback, 500)','watch: callback => window.setInterval(callback, 1000)'))),hash(restored));
+  assert.equal(restore(restored),restored);
+  assert.throws(()=>restore(source+mainnetOwnedWeaponChanges[0].after),/one exact/);
+  assert.throws(()=>restore(source.replace("shipSaveNetwork === 'mainnet') ?", "true) ?")),/one exact/);
+  assert.notEqual(hash(restore(source.replace('watch: callback => window.setInterval(callback, 500)','watch: callback => window.setInterval(callback, 1000)'))),hash(restored));
 });
 
 test('the real drawer marks only its scrollable offer body for the existing route touch lock',()=>{

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { execFileSync } from 'node:child_process';
+import { historicalRuntimeSource } from '../../scripts/historicalRuntime.mjs';
 import ts from 'typescript';
 import { AudioClockRecovery } from './audioClockRecovery.ts';
 import { GameAudio } from './gameAudio.ts';
@@ -15,7 +15,7 @@ import { reloadTechnicalContext } from './reloadDiagnostics.ts';
 
 // Actual preceding released implementation, under the same controlled host.
 function baselineGameAudio() {
-  const source = execFileSync('git', ['show', '9087ef938b7b1520357c11eaa34320c33c2eaef4'], { encoding: 'utf8' });
+  const source = historicalRuntimeSource('initial-effects', 'source');
   const exports = {};
   const deps = { './bossWeaponSound.ts': boss, './enemyWeaponSound.ts': enemy,
     './musicPreferences.ts': preferences, './ownerAudioAudit.ts': audit };
@@ -26,7 +26,7 @@ function baselineGameAudio() {
 }
 
 function precedingClock() {
-  const source = execFileSync('git', ['show', 'adb330660a6dbee5fd5e08d06ed65ebfcf976923'], { encoding: 'utf8' });
+  const source = historicalRuntimeSource('preceding-clock', 'source');
   const exports = {};
   const js = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText;
   vm.runInNewContext(js, { exports, performance, document: globalThis.document });
@@ -34,7 +34,7 @@ function precedingClock() {
 }
 
 function gestureReleaseClock() {
-  const source = execFileSync('git', ['show', '1dc329f210346eedfeea0f40ca80b66dc54b7601:frontend/src/pages/audioClockRecovery.ts'], { encoding: 'utf8' });
+  const source = historicalRuntimeSource('gesture-release', 'audioClockRecovery.ts');
   const exports = {};
   vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText,
     { exports, performance, document: globalThis.document });

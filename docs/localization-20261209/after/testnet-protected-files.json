@@ -1,0 +1,1223 @@
+{
+  "schemaVersion": 1,
+  "testnetBase": "cf6d644238d63ac3928d843165538bc13a0d67d0",
+  "localizationSourceCommit": "7954a86b604f62374386feb1dea00a88a113effd",
+  "protectedFileCount": 196,
+  "byteIdenticalFileCount": 193,
+  "reviewedChanges": [
+    {
+      "file": "backend/src/apiGateway.test.mjs",
+      "before": "804c609fdf56faacad35db3a682adf33304fb18f",
+      "after": "599382571fc67d3f2f0b86a684d5503fa5f0d5e5",
+      "unchanged": false,
+      "kind": "test",
+      "reviewedReason": "Adds explicit Hans/Hant-versus-region locale resolution tests only; backend gateway implementation unchanged."
+    },
+    {
+      "file": "frontend/scripts/startupRecovery.test.mjs",
+      "before": "55e9dfc2a7cdaa3bffa63d96f25f85acaad9b9f0",
+      "after": "b3c73e54911819e9f04fb1fa1957cccff67b6f52",
+      "unchanged": false,
+      "kind": "test",
+      "reviewedReason": "Adds Hans/Hant-versus-region language preference test cases only; existing assertions preserved."
+    },
+    {
+      "file": "frontend/src/locales/bossNftGallery.ts",
+      "before": "4f0484c37fea5d27abeb918b78e59cf173f0cdf2",
+      "after": "54edbf79d04679d0e591641887202ca6db27ded5",
+      "unchanged": false,
+      "kind": "localized-display-copy",
+      "reviewedReason": "Replaces the German embedded English Mainnet ready with a German phrase. No network conditions or gallery logic changed."
+    }
+  ],
+  "protectedProductionBehaviorUnchanged": true,
+  "vercelConfigurationUnchangedExceptDisabledLocalizationBranches": true,
+  "mainnetOnlyFilesRemainAbsent": [
+    "frontend/src/pages/AdminMainnetCommerce.tsx",
+    "frontend/src/pages/mainnetCommerce.test.mjs"
+  ],
+  "files": [
+    {
+      "file": "TERMS_OF_SERVICE.md",
+      "before": "7d0a9aac80cbb7f2bce42f80ee3d7cff6fe1be8d",
+      "after": "7d0a9aac80cbb7f2bce42f80ee3d7cff6fe1be8d",
+      "unchanged": true
+    },
+    {
+      "file": "api/index.ts",
+      "before": "747c365a7d88f27b9d05476df917a513ed0b2737",
+      "after": "747c365a7d88f27b9d05476df917a513ed0b2737",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/adminAccess.test.mjs",
+      "before": "eae023cb3014324fdbac9950a54a6078953fd124",
+      "after": "eae023cb3014324fdbac9950a54a6078953fd124",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/adminAccess.ts",
+      "before": "14385fb36b535d56ebc233af5c4a82e0c49ac006",
+      "after": "14385fb36b535d56ebc233af5c4a82e0c49ac006",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/adminDashboard.test.mjs",
+      "before": "8d6d871d1fb26c2542d138c95b74bc35eb010d27",
+      "after": "8d6d871d1fb26c2542d138c95b74bc35eb010d27",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/adminNftCollection.test.mjs",
+      "before": "9fe9ef1ba0c6c6a5a14f7d17b0f5cacda76effcd",
+      "after": "9fe9ef1ba0c6c6a5a14f7d17b0f5cacda76effcd",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/apiGateway.test.mjs",
+      "before": "804c609fdf56faacad35db3a682adf33304fb18f",
+      "after": "599382571fc67d3f2f0b86a684d5503fa5f0d5e5",
+      "unchanged": false,
+      "kind": "test",
+      "reviewedReason": "Adds explicit Hans/Hant-versus-region locale resolution tests only; backend gateway implementation unchanged."
+    },
+    {
+      "file": "backend/src/apiGateway.ts",
+      "before": "9c27545b51fa05e14c30354ca00872bb34d982d2",
+      "after": "9c27545b51fa05e14c30354ca00872bb34d982d2",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/avatarImage.ts",
+      "before": "8f4ac762a800953f819a00155c28d36972ac4fed",
+      "after": "8f4ac762a800953f819a00155c28d36972ac4fed",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/blockFlights.ts",
+      "before": "6e594875b40763b0f04613fe6ce14a6c0d6303f2",
+      "after": "6e594875b40763b0f04613fe6ce14a6c0d6303f2",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/bossIntermission.ts",
+      "before": "87dcf79657eaf07244f24aa08f4aae133581de26",
+      "after": "87dcf79657eaf07244f24aa08f4aae133581de26",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/bossNames.ts",
+      "before": "07289a1a82ac842ee9be92fa636aad5072ed767e",
+      "after": "07289a1a82ac842ee9be92fa636aad5072ed767e",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/bossNftGallery.test.mjs",
+      "before": "f4582b27f36c44f381a12c9febfcb734c4a0076c",
+      "after": "f4582b27f36c44f381a12c9febfcb734c4a0076c",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/bossNftGallery.ts",
+      "before": "17c3fe65308e6c532fc8641304353487a37e1e37",
+      "after": "17c3fe65308e6c532fc8641304353487a37e1e37",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/chargePurchase.ts",
+      "before": "7d47e60b64f8c5688deb1e6a3cdb4d67b82c6228",
+      "after": "7d47e60b64f8c5688deb1e6a3cdb4d67b82c6228",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/combatCheckpoint.test.mjs",
+      "before": "d506333a472590509d3d15640885709a67046d00",
+      "after": "d506333a472590509d3d15640885709a67046d00",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/combatCheckpoint.ts",
+      "before": "66b4f6396cb37307f46396202b0348ea544ddd38",
+      "after": "66b4f6396cb37307f46396202b0348ea544ddd38",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/communityTranslation.test.mjs",
+      "before": "d9603e986b129f5d14474c7b6c21f9786cb20e77",
+      "after": "d9603e986b129f5d14474c7b6c21f9786cb20e77",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/communityTranslation.ts",
+      "before": "80fc03eee811b1b29c429f3278d2707798228fb3",
+      "after": "80fc03eee811b1b29c429f3278d2707798228fb3",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/countries.ts",
+      "before": "d2c3c4af049ac1f89fa09f5236b36157dfa60dc1",
+      "after": "d2c3c4af049ac1f89fa09f5236b36157dfa60dc1",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/environments.ts",
+      "before": "585e3abe3a18c9fec6bcf98d0fde41955cee4a0f",
+      "after": "585e3abe3a18c9fec6bcf98d0fde41955cee4a0f",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcade.ts",
+      "before": "8549a1617e4135fb325315b5f16fb70bbe4877da",
+      "after": "8549a1617e4135fb325315b5f16fb70bbe4877da",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeAudio.ts",
+      "before": "0dcbd63b5c1b5ec30ce7760dfd5f1366448ed568",
+      "after": "0dcbd63b5c1b5ec30ce7760dfd5f1366448ed568",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeBaseWords.ts",
+      "before": "3697b219ecc6f75c8ad62299c7ac1b471c2f9c15",
+      "after": "3697b219ecc6f75c8ad62299c7ac1b471c2f9c15",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeControls.ts",
+      "before": "b1b295923e03536b6d176512beeba5b33c19a540",
+      "after": "b1b295923e03536b6d176512beeba5b33c19a540",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeDifficulty.ts",
+      "before": "14414a0ab3565f20de89cdb9a36c3e24a591a692",
+      "after": "14414a0ab3565f20de89cdb9a36c3e24a591a692",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeDocking.ts",
+      "before": "8b80a2642c5b9b0b46c933bfe7d2135a095e365c",
+      "after": "8b80a2642c5b9b0b46c933bfe7d2135a095e365c",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeEquipment.ts",
+      "before": "66648a970af1c5bdd8e5870d8fb9e8a8c5479be5",
+      "after": "66648a970af1c5bdd8e5870d8fb9e8a8c5479be5",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeGameplayReview.ts",
+      "before": "0c8e13e14b59fa506002e444f069e80cbb225ac3",
+      "after": "0c8e13e14b59fa506002e444f069e80cbb225ac3",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeGermanCopy.ts",
+      "before": "1a05d7f85f0c7e03d1be14ca2d40b4ee13484d51",
+      "after": "1a05d7f85f0c7e03d1be14ca2d40b4ee13484d51",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeLanguages.ts",
+      "before": "1ba3ba588961d783336a6079a1a3d311eec7bf3a",
+      "after": "1ba3ba588961d783336a6079a1a3d311eec7bf3a",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeManeuvers.ts",
+      "before": "4c6c947e519dd9474dfe760aa13a511ed61c1ec4",
+      "after": "4c6c947e519dd9474dfe760aa13a511ed61c1ec4",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeMedals.ts",
+      "before": "e9615241466e37d9ed5bb89781182ea9084b704f",
+      "after": "e9615241466e37d9ed5bb89781182ea9084b704f",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeMissionLanguages.ts",
+      "before": "0180ee99c6dd5f129358339d595636322ffb36b5",
+      "after": "0180ee99c6dd5f129358339d595636322ffb36b5",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeMusicPayload.ts",
+      "before": "0e23665b1fd05e7267fdc1211a6b7e40178035ce",
+      "after": "0e23665b1fd05e7267fdc1211a6b7e40178035ce",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadePatterns.ts",
+      "before": "2bc866d08dbd7f96ef17e3b4e010e2b6352daff9",
+      "after": "2bc866d08dbd7f96ef17e3b4e010e2b6352daff9",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadePayload.ts",
+      "before": "a082d543261c56b36eb02c6dcdc4a904c025e2df",
+      "after": "a082d543261c56b36eb02c6dcdc4a904c025e2df",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadePublicLocale.ts",
+      "before": "04b5b995f35620f0bed988c7e692a28aed5aab83",
+      "after": "04b5b995f35620f0bed988c7e692a28aed5aab83",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeRetro.ts",
+      "before": "b7f7175bd584710f71e0d515ef6bf251ddf3f630",
+      "after": "b7f7175bd584710f71e0d515ef6bf251ddf3f630",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeSoundBank.ts",
+      "before": "7f4442d7d11842f46ed21e3110dd39b9ae76699b",
+      "after": "7f4442d7d11842f46ed21e3110dd39b9ae76699b",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeStickerAward.ts",
+      "before": "a15f13ce61f047d4b42cd420f027466fd2447ba6",
+      "after": "a15f13ce61f047d4b42cd420f027466fd2447ba6",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeStickerCopy.ts",
+      "before": "c37f633d4c621cbfac88ad7dc099fecd9d37a3bc",
+      "after": "c37f633d4c621cbfac88ad7dc099fecd9d37a3bc",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeStickerSchema.ts",
+      "before": "8efc44526e784d4abdc95622817b145d197ebf88",
+      "after": "8efc44526e784d4abdc95622817b145d197ebf88",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyArcadeSurvival.ts",
+      "before": "29952270471b305498700d9bb5e5b656e64555af",
+      "after": "29952270471b305498700d9bb5e5b656e64555af",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/galaxyProgress.ts",
+      "before": "88a3574c13d9cdd32f4f2b9f286e8bff3f049ded",
+      "after": "88a3574c13d9cdd32f4f2b9f286e8bff3f049ded",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/admin.ts",
+      "before": "bce16726db5161fb35d4b8423f30c3af15f07387",
+      "after": "bce16726db5161fb35d4b8423f30c3af15f07387",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/adminNftCollection.ts",
+      "before": "2ef8449b6dae00e968bfc7912bfd914e0098ae13",
+      "after": "2ef8449b6dae00e968bfc7912bfd914e0098ae13",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/authFailurePrivacy.test.mjs",
+      "before": "47b950fb2d472fb694550dbb1aa0865ea9dd3af4",
+      "after": "47b950fb2d472fb694550dbb1aa0865ea9dd3af4",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/bossNftPreview.test.mjs",
+      "before": "ff716a86a00fce4d4565d07d62b13ef522c6cd61",
+      "after": "ff716a86a00fce4d4565d07d62b13ef522c6cd61",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/bossNftPreview.ts",
+      "before": "ecd267c934bc0447c8c382df0b204a432913672d",
+      "after": "ecd267c934bc0447c8c382df0b204a432913672d",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/careerLeaderboard.test.mjs",
+      "before": "95115d2c054bde9eb6891333741f8ba792b758fa",
+      "after": "95115d2c054bde9eb6891333741f8ba792b758fa",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/feedback.test.mjs",
+      "before": "cf672a04bc0172d6987c74d406883a0dcd0dbbc7",
+      "after": "cf672a04bc0172d6987c74d406883a0dcd0dbbc7",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/feedback.ts",
+      "before": "a9645ac33e7a881b1b2054c8439e9e8e18c6df3c",
+      "after": "a9645ac33e7a881b1b2054c8439e9e8e18c6df3c",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/galaxyArcadeAccess.test.mjs",
+      "before": "95d70b5fe9bc647a7f5295455db5de96cf10e2e5",
+      "after": "95d70b5fe9bc647a7f5295455db5de96cf10e2e5",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/galaxyArcadeAccess.ts",
+      "before": "08a383928c2d761973162c0aa8f609adc3e43f61",
+      "after": "08a383928c2d761973162c0aa8f609adc3e43f61",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/galaxyArcadeRatings.ts",
+      "before": "c3dd36debc23bad28ea11624a3449f5e966f50a7",
+      "after": "c3dd36debc23bad28ea11624a3449f5e966f50a7",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/galaxyArcadeStickerBackup.ts",
+      "before": "e9b9d05e4b7067a31125b7108abdb48d8386b7fd",
+      "after": "e9b9d05e4b7067a31125b7108abdb48d8386b7fd",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/hangar.ts",
+      "before": "5ef9fcf0361e8bffe02e6dcd2ccaf912b276b113",
+      "after": "5ef9fcf0361e8bffe02e6dcd2ccaf912b276b113",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/leaderboard.ts",
+      "before": "f2d2294ca77a8219b3bb788e4be4df972728dbd1",
+      "after": "f2d2294ca77a8219b3bb788e4be4df972728dbd1",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/missionPower.ts",
+      "before": "d60942538f22493159e1e33dbb4a62a129eee18e",
+      "after": "d60942538f22493159e1e33dbb4a62a129eee18e",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/notifications.test.mjs",
+      "before": "417a0f5b63f0571a6c6473a6910940c03572ed21",
+      "after": "417a0f5b63f0571a6c6473a6910940c03572ed21",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/notifications.ts",
+      "before": "06528a460624c0767c2fcc783cf0d25a58a0a1be",
+      "after": "06528a460624c0767c2fcc783cf0d25a58a0a1be",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/ownerTestnetCatalog.test.mjs",
+      "before": "e6e572edac4d63a2756129dcfadffba16e450286",
+      "after": "e6e572edac4d63a2756129dcfadffba16e450286",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/paymentBoundaries.test.mjs",
+      "before": "87e4ddff95f6e7b4d1aa758e671cfe327f9a05cb",
+      "after": "87e4ddff95f6e7b4d1aa758e671cfe327f9a05cb",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/payments.test.mjs",
+      "before": "d9a355b16b0022a452fb8ba860816e68b9bfaba9",
+      "after": "d9a355b16b0022a452fb8ba860816e68b9bfaba9",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/payments.ts",
+      "before": "d1b830b6f524d48eea77d962a2ba69486657ca1a",
+      "after": "d1b830b6f524d48eea77d962a2ba69486657ca1a",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/pilots.test.mjs",
+      "before": "d1b7be8c695bdf93d768595cc9d548a94aeb5590",
+      "after": "d1b7be8c695bdf93d768595cc9d548a94aeb5590",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/pilots.ts",
+      "before": "62f8874ca0b2ce40100d3b7f7636b96254b3f872",
+      "after": "62f8874ca0b2ce40100d3b7f7636b96254b3f872",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/progress.test.mjs",
+      "before": "fe1dc3ee9b50d1e1b33f71c7c5a737dac00deeab",
+      "after": "fe1dc3ee9b50d1e1b33f71c7c5a737dac00deeab",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/progress.ts",
+      "before": "c485566496d0ac3baf7f2368d8a74958533d4b6f",
+      "after": "c485566496d0ac3baf7f2368d8a74958533d4b6f",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/rewards.test.mjs",
+      "before": "dfce1aa1bcb2132b4a2e827f41b31e3c857a06c9",
+      "after": "dfce1aa1bcb2132b4a2e827f41b31e3c857a06c9",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/rewards.ts",
+      "before": "730896772512197f854be9100295c2204bcaf43e",
+      "after": "730896772512197f854be9100295c2204bcaf43e",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/scoreReset.test.mjs",
+      "before": "652da60946bd8722d798925dc4ae9f9465b2bf20",
+      "after": "652da60946bd8722d798925dc4ae9f9465b2bf20",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/shipNftPreview.test.mjs",
+      "before": "47c945f361c7bfbd0c192f9cd1d7a674dd333b38",
+      "after": "47c945f361c7bfbd0c192f9cd1d7a674dd333b38",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/shipNftPreview.ts",
+      "before": "19357f5cc70c7150430f60b91a093d88cfaeecfb",
+      "after": "19357f5cc70c7150430f60b91a093d88cfaeecfb",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/shipSelection.test.mjs",
+      "before": "81ee82387c97150c4c0b313e974fb384acad3b34",
+      "after": "81ee82387c97150c4c0b313e974fb384acad3b34",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/usage.ts",
+      "before": "c365b1e6dc3b723b287f4707320c1e1d9d4ce5c2",
+      "after": "c365b1e6dc3b723b287f4707320c1e1d9d4ce5c2",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/handlers/users.ts",
+      "before": "eca706c95a46a721409fb1cf37531cb780f48798",
+      "after": "eca706c95a46a721409fb1cf37531cb780f48798",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/hangarCatalog.test.mjs",
+      "before": "e74458608328cfb82b94a39dfe104a83daa93bd0",
+      "after": "e74458608328cfb82b94a39dfe104a83daa93bd0",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/hangarCatalog.ts",
+      "before": "fa9a1dce0a1e80bf9a746284aeb8e167c8acada8",
+      "after": "fa9a1dce0a1e80bf9a746284aeb8e167c8acada8",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/index.ts",
+      "before": "27440986a2cc2057233d5ed17bbb77b63fc99872",
+      "after": "27440986a2cc2057233d5ed17bbb77b63fc99872",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/leaderboardRules.test.mjs",
+      "before": "7722d236936417755029b6f760157e6c535e606b",
+      "after": "7722d236936417755029b6f760157e6c535e606b",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/leaderboardRules.ts",
+      "before": "ae2110c8a21a31edc93e7ef9fccafc62f6d9ff88",
+      "after": "ae2110c8a21a31edc93e7ef9fccafc62f6d9ff88",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/lifeRules.test.mjs",
+      "before": "3c61d1c8f2e94282db5e0bd5b9f2c570fc06d0c5",
+      "after": "3c61d1c8f2e94282db5e0bd5b9f2c570fc06d0c5",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/lifeRules.ts",
+      "before": "6a961090373a434fc7b5bc27e8987f3f223041b9",
+      "after": "6a961090373a434fc7b5bc27e8987f3f223041b9",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/mainnetEvidence.test.mjs",
+      "before": "9b54bee5deacadef4f28e7f81267ae985cfda2ff",
+      "after": "9b54bee5deacadef4f28e7f81267ae985cfda2ff",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/mainnetEvidence.ts",
+      "before": "199063187c7f5f35cc6b74032fd862a75c2e0236",
+      "after": "199063187c7f5f35cc6b74032fd862a75c2e0236",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/mainnetRelease.test.mjs",
+      "before": "785464ba9d49e65baaffdcce396875ca0619e128",
+      "after": "785464ba9d49e65baaffdcce396875ca0619e128",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/mainnetRelease.ts",
+      "before": "40d284380b72a66a0d18d9a56abbacd2b5b1877b",
+      "after": "40d284380b72a66a0d18d9a56abbacd2b5b1877b",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/missionPower.ts",
+      "before": "104f6639cc34ca9797c27cd670a47605688761d7",
+      "after": "104f6639cc34ca9797c27cd670a47605688761d7",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/nftCollectionTerms.ts",
+      "before": "e382cfa7feb7dff23c85b94206b007a19c563cbd",
+      "after": "e382cfa7feb7dff23c85b94206b007a19c563cbd",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/nftPreparation.test.mjs",
+      "before": "d74816f11af515f5336ffa251ff20b29ec95ac34",
+      "after": "d74816f11af515f5336ffa251ff20b29ec95ac34",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/nftPreparation.ts",
+      "before": "ce57e773663d03cf37c1949be561873973ecd225",
+      "after": "ce57e773663d03cf37c1949be561873973ecd225",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/nftPreviewLimits.ts",
+      "before": "cb2be13f1d9779ff892512c1d404781ef6b5edc6",
+      "after": "cb2be13f1d9779ff892512c1d404781ef6b5edc6",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/nftPublication.test.mjs",
+      "before": "e2a09de91aac25ff1efef1765054445258290753",
+      "after": "e2a09de91aac25ff1efef1765054445258290753",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/nftPublication.ts",
+      "before": "a40a9b8b9a10139fbee460de74fa74528d473574",
+      "after": "a40a9b8b9a10139fbee460de74fa74528d473574",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/nftReadiness.ts",
+      "before": "bdd3a46d8f77425a1657e2f2d7fb35ea70d07510",
+      "after": "bdd3a46d8f77425a1657e2f2d7fb35ea70d07510",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/notificationBootstrap.test.mjs",
+      "before": "05ddde6011a964fa504204a75ef1bac39116bb14",
+      "after": "05ddde6011a964fa504204a75ef1bac39116bb14",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/notificationConsentProvenance.test.mjs",
+      "before": "bdcd31088f76e49084e31c9b43bec33f2771ad4a",
+      "after": "bdcd31088f76e49084e31c9b43bec33f2771ad4a",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/notificationSecurity.ts",
+      "before": "689536858ee4d53749d00f59920d3bf0267a05f8",
+      "after": "689536858ee4d53749d00f59920d3bf0267a05f8",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/paymentPolicy.test.mjs",
+      "before": "480f1aa49751cbb9470d2c9a0327036433ebcfeb",
+      "after": "480f1aa49751cbb9470d2c9a0327036433ebcfeb",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/paymentPolicy.ts",
+      "before": "a25b5bc36479406d093aac7a57e6784c1a3871dc",
+      "after": "a25b5bc36479406d093aac7a57e6784c1a3871dc",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/paymentReceipt.ts",
+      "before": "842773dd4f054eebbf95ec4d6379357f3e948176",
+      "after": "842773dd4f054eebbf95ec4d6379357f3e948176",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/paymentRecords.test.mjs",
+      "before": "f92cb4d2afe5db49a8c3a46ce0b6feb9564a3177",
+      "after": "f92cb4d2afe5db49a8c3a46ce0b6feb9564a3177",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/paymentRecords.ts",
+      "before": "7b6c6ad3597c0673adcccec5b85095a878683500",
+      "after": "7b6c6ad3597c0673adcccec5b85095a878683500",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/piIntegrationHealth.test.mjs",
+      "before": "8bda3b995bf56ce539989a0abafc992b46421a39",
+      "after": "8bda3b995bf56ce539989a0abafc992b46421a39",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/piIntegrationHealth.ts",
+      "before": "93065e755cddf83d4d766b4d4877a0fca6874abc",
+      "after": "93065e755cddf83d4d766b4d4877a0fca6874abc",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/pilotRules.ts",
+      "before": "6a6b26c90aaaa1f11e714a122921720935a520f0",
+      "after": "6a6b26c90aaaa1f11e714a122921720935a520f0",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/platformAPIClient.test.mjs",
+      "before": "23405e061d288753e55fbddf703116dae5ef51df",
+      "after": "23405e061d288753e55fbddf703116dae5ef51df",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/playerAdministration.test.mjs",
+      "before": "0b3dd0eec8a30d232d52bbec884ee0ee52e271f6",
+      "after": "0b3dd0eec8a30d232d52bbec884ee0ee52e271f6",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/playerAdministration.ts",
+      "before": "13bdd928591cc042afc20e11af683b9b583d8429",
+      "after": "13bdd928591cc042afc20e11af683b9b583d8429",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/playerSave.ts",
+      "before": "599cf5a0f3e897edbd1790741ab164994cea17e8",
+      "after": "599cf5a0f3e897edbd1790741ab164994cea17e8",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/powerStock.ts",
+      "before": "43e5311026f8f187a565f6a2caf8c85bd4e81d9d",
+      "after": "43e5311026f8f187a565f6a2caf8c85bd4e81d9d",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/premiumBossNft.ts",
+      "before": "5bce743408d0431c0175ad4923eb67c90b53904a",
+      "after": "5bce743408d0431c0175ad4923eb67c90b53904a",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/premiumBossScenes.ts",
+      "before": "aae5894ba316d65e6f75fd3ee2b27ee0b2fb00f0",
+      "after": "aae5894ba316d65e6f75fd3ee2b27ee0b2fb00f0",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/purchaseQuote.test.mjs",
+      "before": "39d46bed7cebe68cb3f13fc211c7adb89942185a",
+      "after": "39d46bed7cebe68cb3f13fc211c7adb89942185a",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/purchaseQuote.ts",
+      "before": "3a8cf66470d7f43f35fbd5aab262fe84dd253612",
+      "after": "3a8cf66470d7f43f35fbd5aab262fe84dd253612",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/restoreScoreRun.ts",
+      "before": "366c0a79dda2c4b76e9349b4a4a090570762d023",
+      "after": "366c0a79dda2c4b76e9349b4a4a090570762d023",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/retroNftScenes.ts",
+      "before": "7e3f4cbcf10cc458bf7ff3c8c00d2e9271732cc5",
+      "after": "7e3f4cbcf10cc458bf7ff3c8c00d2e9271732cc5",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/rewardNetwork.ts",
+      "before": "9c576c71498469434b20e14e04ff37b1f2728d4b",
+      "after": "9c576c71498469434b20e14e04ff37b1f2728d4b",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/rewardRules.ts",
+      "before": "f40aec9b8bca7b42d38e49f87e809d3cabc667e5",
+      "after": "f40aec9b8bca7b42d38e49f87e809d3cabc667e5",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/scoreRules.test.mjs",
+      "before": "b4479ee77b71865c0a8996b81d867067b157fbc3",
+      "after": "b4479ee77b71865c0a8996b81d867067b157fbc3",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/scoreRules.ts",
+      "before": "171308a84d02ecf6bdaaa0a47aa5cf417e2d8f5a",
+      "after": "171308a84d02ecf6bdaaa0a47aa5cf417e2d8f5a",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/services/platformAPIClient.ts",
+      "before": "a268281d02cdaf1394aff6483c9d2497c4a5da0a",
+      "after": "a268281d02cdaf1394aff6483c9d2497c4a5da0a",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/sessionInitialization.test.mjs",
+      "before": "5d0d874aceddca3338738bd853c26fd39961b929",
+      "after": "5d0d874aceddca3338738bd853c26fd39961b929",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/shipLivery.ts",
+      "before": "9283e2a7439e356c4861c3e30b69eb531037df7f",
+      "after": "9283e2a7439e356c4861c3e30b69eb531037df7f",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/shipLoadout.ts",
+      "before": "5bd724aa7956661b2ebeb197ad0afa61da0fe3ab",
+      "after": "5bd724aa7956661b2ebeb197ad0afa61da0fe3ab",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/shipNftCatalog.ts",
+      "before": "dceca8152a431dba8337e38637002eac18c0b36f",
+      "after": "dceca8152a431dba8337e38637002eac18c0b36f",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/shipNftEligibility.ts",
+      "before": "b15683d5d9783c6a9e3e61003bdc51ac2400d928",
+      "after": "b15683d5d9783c6a9e3e61003bdc51ac2400d928",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/shipReleasePolicy.ts",
+      "before": "fc697eb79fe6e7d82e5f8a5fdc25f98ee1076dd8",
+      "after": "fc697eb79fe6e7d82e5f8a5fdc25f98ee1076dd8",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/types/session.ts",
+      "before": "556788ae7bbdd2bfb66f4312a8f8b8719ca1bcee",
+      "after": "556788ae7bbdd2bfb66f4312a8f8b8719ca1bcee",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/types/user.ts",
+      "before": "7349f1d69a9f467469b5ef5e033c575fd92e892c",
+      "after": "7349f1d69a9f467469b5ef5e033c575fd92e892c",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/usageStats.test.mjs",
+      "before": "9a4a40c51bbb819dc5bad83f07bc5d238344f189",
+      "after": "9a4a40c51bbb819dc5bad83f07bc5d238344f189",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/usageStats.ts",
+      "before": "1265ed3553f251bafbc73ec65cbf357be6bbc2fa",
+      "after": "1265ed3553f251bafbc73ec65cbf357be6bbc2fa",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/weaponStock.test.mjs",
+      "before": "7b9600895b49ec761346425badf2337da3832d36",
+      "after": "7b9600895b49ec761346425badf2337da3832d36",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/weaponStock.ts",
+      "before": "aa1f0d64119a444a3a7a4170cae1454fe1b7bcf7",
+      "after": "aa1f0d64119a444a3a7a4170cae1454fe1b7bcf7",
+      "unchanged": true
+    },
+    {
+      "file": "docs/mainnet-evidence-contract.md",
+      "before": "6be7217e8a0176729b3978d333c4ec01964e4f9d",
+      "after": "6be7217e8a0176729b3978d333c4ec01964e4f9d",
+      "unchanged": true
+    },
+    {
+      "file": "docs/ship-nft-mainnet-preparation.md",
+      "before": "15e884915e32a885273d11c164f1176acbf12c8a",
+      "after": "15e884915e32a885273d11c164f1176acbf12c8a",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/scripts/balanceReloadReviewedChanges.mjs",
+      "before": "eacdeb6f01c2e9ae38bb88ffec2c9cf34caf4328",
+      "after": "eacdeb6f01c2e9ae38bb88ffec2c9cf34caf4328",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/scripts/startupRecovery.test.mjs",
+      "before": "55e9dfc2a7cdaa3bffa63d96f25f85acaad9b9f0",
+      "after": "b3c73e54911819e9f04fb1fa1957cccff67b6f52",
+      "unchanged": false,
+      "kind": "test",
+      "reviewedReason": "Adds Hans/Hant-versus-region language preference test cases only; existing assertions preserved."
+    },
+    {
+      "file": "frontend/scripts/weaponReloadRecoveryHost.mjs",
+      "before": "2836e1a01ca2f5e800d0ebc899e8ea2146c3d4f0",
+      "after": "2836e1a01ca2f5e800d0ebc899e8ea2146c3d4f0",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/Router.tsx",
+      "before": "468d7ac8d96144621f2c35791247a9e4d18aab5e",
+      "after": "468d7ac8d96144621f2c35791247a9e4d18aab5e",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/components/QuickAccessMenu.tsx",
+      "before": "90f6976278624234d9972cd5e7b2ed31a8428e7f",
+      "after": "90f6976278624234d9972cd5e7b2ed31a8428e7f",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/config/piOAuth.test.mjs",
+      "before": "6a1c894942870f2392bbdad1c328e7cc94b68183",
+      "after": "6a1c894942870f2392bbdad1c328e7cc94b68183",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/config/piOAuth.ts",
+      "before": "adc867bddf3cf31b265fd519b9cf1d15d37360a4",
+      "after": "adc867bddf3cf31b265fd519b9cf1d15d37360a4",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/fleetMenus.css",
+      "before": "26d664c1e3cb1e3b9f089bf8c06ccf57322ca67e",
+      "after": "26d664c1e3cb1e3b9f089bf8c06ccf57322ca67e",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/generated/paintedHullManifest.ts",
+      "before": "744bc2d4c9177b93b655ec533aa1327de56f9f17",
+      "after": "744bc2d4c9177b93b655ec533aa1327de56f9f17",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/hooks/modalScroll.test.mjs",
+      "before": "f0cf661ce93dbb7087c1a7f24c5d2b199f34b80d",
+      "after": "f0cf661ce93dbb7087c1a7f24c5d2b199f34b80d",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/hooks/useAuth.test.mjs",
+      "before": "978f56be892e2994904f1e354cf1a0e2821d8b01",
+      "after": "978f56be892e2994904f1e354cf1a0e2821d8b01",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/hooks/useAuth.ts",
+      "before": "5b2c64035c05ee257c52cf0989454ea5b5b0bcb0",
+      "after": "5b2c64035c05ee257c52cf0989454ea5b5b0bcb0",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/hooks/useModalNavigation.ts",
+      "before": "305dcbd6f528152c51357b5d68064510b9e99971",
+      "after": "305dcbd6f528152c51357b5d68064510b9e99971",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/hooks/usePayments.test.mjs",
+      "before": "2a03f4d03650fef4e7aca11b9311c80419fe473b",
+      "after": "2a03f4d03650fef4e7aca11b9311c80419fe473b",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/hooks/usePayments.ts",
+      "before": "aff9e17651055cb5c739879175819a2f3c9f2e97",
+      "after": "aff9e17651055cb5c739879175819a2f3c9f2e97",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/accountSave.ts",
+      "before": "d966bdcc4284917b21c459c89a70d4ec52216964",
+      "after": "d966bdcc4284917b21c459c89a70d4ec52216964",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/accountSaveQueue.test.mjs",
+      "before": "afaf155c241402f47dd868c67c12c4a558865e4a",
+      "after": "afaf155c241402f47dd868c67c12c4a558865e4a",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/accountSaveRetry.test.mjs",
+      "before": "dbeee35eb01afd3c20b42f239cd71e42768ab88e",
+      "after": "dbeee35eb01afd3c20b42f239cd71e42768ab88e",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/aggregateUsage.test.mjs",
+      "before": "736c589adbd3885d6e12745107e0b33885c8d693",
+      "after": "736c589adbd3885d6e12745107e0b33885c8d693",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/aggregateUsage.ts",
+      "before": "675b7ac051e1fb9de410c91fdbaecbb871ba86f7",
+      "after": "675b7ac051e1fb9de410c91fdbaecbb871ba86f7",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/axiosClient.ts",
+      "before": "9755c22ed8b08375a14848d13546e647c285a758",
+      "after": "9755c22ed8b08375a14848d13546e647c285a758",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/cssFramePacing.test.mjs",
+      "before": "dbe99e0ab7785fcf1a152492334e983acf304751",
+      "after": "dbe99e0ab7785fcf1a152492334e983acf304751",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/cssFramePacing.ts",
+      "before": "5d9cc3e5b40792277d9813b2953196affbc0eaf3",
+      "after": "5d9cc3e5b40792277d9813b2953196affbc0eaf3",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/frameScheduler.test.mjs",
+      "before": "2863548cef93c763d138a9454b8b0493be201bf2",
+      "after": "2863548cef93c763d138a9454b8b0493be201bf2",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/frameScheduler.ts",
+      "before": "5de751102dd2f9c9adf640a9b24f8a83413f47f4",
+      "after": "5de751102dd2f9c9adf640a9b24f8a83413f47f4",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/gameViewport.test.mjs",
+      "before": "ac11f9ca54126053336a3a14dbda885c1db1b08c",
+      "after": "ac11f9ca54126053336a3a14dbda885c1db1b08c",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/gameViewport.ts",
+      "before": "8309d341eef5c5b87b5065fb2787ec48ae0b4704",
+      "after": "8309d341eef5c5b87b5065fb2787ec48ae0b4704",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/localRecordKeys.ts",
+      "before": "3aa0ab83fdd241a3b24ab93248e453d58d972ddd",
+      "after": "3aa0ab83fdd241a3b24ab93248e453d58d972ddd",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/menuViewport.test.mjs",
+      "before": "0f17d2d436e6f9be4a90870bcdc73da0871309f4",
+      "after": "0f17d2d436e6f9be4a90870bcdc73da0871309f4",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/nativeFrameEasing.ts",
+      "before": "cb0b45871da02de5bf0bb02800dda10fb8193488",
+      "after": "cb0b45871da02de5bf0bb02800dda10fb8193488",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/ownerLifecycle.ts",
+      "before": "09ba17ae8e298e11a375ed0a90b786a393eb2060",
+      "after": "09ba17ae8e298e11a375ed0a90b786a393eb2060",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/ownerLifecycleCapture.d.mts",
+      "before": "97cc4061b5432c01c49c47e3f9748991707aad34",
+      "after": "97cc4061b5432c01c49c47e3f9748991707aad34",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/ownerLifecycleCapture.mjs",
+      "before": "8ef6cd1f7792576651eef96c02552c4f977cb878",
+      "after": "8ef6cd1f7792576651eef96c02552c4f977cb878",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/ownerLifecycleCapture.test.mjs",
+      "before": "b7710f148ebdd625659856da546937aecc4e5f23",
+      "after": "b7710f148ebdd625659856da546937aecc4e5f23",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/ownerLifecycleEvidence.d.mts",
+      "before": "7c3ac7cb79b43b1c69403c986456ee1067196605",
+      "after": "7c3ac7cb79b43b1c69403c986456ee1067196605",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/ownerLifecycleEvidence.mjs",
+      "before": "36cf74dd9605cd532360b44337bb7ea369f35b2f",
+      "after": "36cf74dd9605cd532360b44337bb7ea369f35b2f",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/piAuthTimeout.ts",
+      "before": "1bc3ad202e8a4fa136ab1afdda928828f73d9d4f",
+      "after": "1bc3ad202e8a4fa136ab1afdda928828f73d9d4f",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/pilotPresentation.ts",
+      "before": "14a15c95b162a6d6d13b539d6458db8d3ba129fb",
+      "after": "14a15c95b162a6d6d13b539d6458db8d3ba129fb",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/requestDiagnosticCodes.ts",
+      "before": "435630b3bf38d3efda7c553415eb58bf25cabef8",
+      "after": "435630b3bf38d3efda7c553415eb58bf25cabef8",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/saveOutbox.ts",
+      "before": "fa7168357eabcdab175d853783acb355b037d91d",
+      "after": "fa7168357eabcdab175d853783acb355b037d91d",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/sessionDiagnosticEvents.ts",
+      "before": "060d8fafb6669b7964eb9ee8e729920e0c98667b",
+      "after": "060d8fafb6669b7964eb9ee8e729920e0c98667b",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/lib/sessionRequestDiagnostics.ts",
+      "before": "b263a66bcd53a6733caf4e03e24e8eecd1d3ecf3",
+      "after": "b263a66bcd53a6733caf4e03e24e8eecd1d3ecf3",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/locales/authEnvironment.ts",
+      "before": "319ad0b241ce439b635871df8e2a61d617871d8c",
+      "after": "319ad0b241ce439b635871df8e2a61d617871d8c",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/locales/bossNftGallery.ts",
+      "before": "4f0484c37fea5d27abeb918b78e59cf173f0cdf2",
+      "after": "54edbf79d04679d0e591641887202ca6db27ded5",
+      "unchanged": false,
+      "kind": "localized-display-copy",
+      "reviewedReason": "Replaces the German embedded English Mainnet ready with a German phrase. No network conditions or gallery logic changed."
+    },
+    {
+      "file": "frontend/src/locales/ownerTestnet.ts",
+      "before": "375cb11d34090a1905c2a7eb43d54b0cad633c88",
+      "after": "375cb11d34090a1905c2a7eb43d54b0cad633c88",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/locales/regional.ts",
+      "before": "8e9e3d712970ddfd821f606b112571c710d7bf97",
+      "after": "8e9e3d712970ddfd821f606b112571c710d7bf97",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/locales/uiKeys.json",
+      "before": "5e72a5f9ee7b0c687ff49ed83782f4e386f4be63",
+      "after": "5e72a5f9ee7b0c687ff49ed83782f4e386f4be63",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/pages/CinematicHome.tsx",
+      "before": "c9bf69ca5aec89e9e30c3c8231f3c4f4c4aa2054",
+      "after": "c9bf69ca5aec89e9e30c3c8231f3c4f4c4aa2054",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/pages/FleetShipPanel.tsx",
+      "before": "ac18e2630ad515914968f0fee3d233cb7c0d6918",
+      "after": "ac18e2630ad515914968f0fee3d233cb7c0d6918",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/pages/admin.css",
+      "before": "7bb439f8802a994054a6e37afe8ed81a2266cef0",
+      "after": "7bb439f8802a994054a6e37afe8ed81a2266cef0",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/pages/bossNames.ts",
+      "before": "07289a1a82ac842ee9be92fa636aad5072ed767e",
+      "after": "07289a1a82ac842ee9be92fa636aad5072ed767e",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/pages/bossNftEditions.ts",
+      "before": "081a563b0ca76f59b63e3dbf3a7660e0306e43c4",
+      "after": "081a563b0ca76f59b63e3dbf3a7660e0306e43c4",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/pages/cardAvailability.ts",
+      "before": "fc82fc6362c8d1793ef17ccf7dd749445fe7c352",
+      "after": "fc82fc6362c8d1793ef17ccf7dd749445fe7c352",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/pages/galaxyMap.test.mjs",
+      "before": "55ed42b5847fdb2f1456421bfdd503181baa597e",
+      "after": "55ed42b5847fdb2f1456421bfdd503181baa597e",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/pages/guestShipPurchase.test.mjs",
+      "before": "3d2f3fa7c98ab8603a6e65317fd7c56ab1ca9e9a",
+      "after": "3d2f3fa7c98ab8603a6e65317fd7c56ab1ca9e9a",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/pages/shipFleet.test.mjs",
+      "before": "a12a4102a4f8d1a769e10abf97017a1d5051a83d",
+      "after": "a12a4102a4f8d1a769e10abf97017a1d5051a83d",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/pages/shipFleet.ts",
+      "before": "a0c07fc64f11cad9e80d7b71c08cf20c3b985396",
+      "after": "a0c07fc64f11cad9e80d7b71c08cf20c3b985396",
+      "unchanged": true
+    },
+    {
+      "file": "frontend/src/smartphoneUi.css",
+      "before": "23f66941640f977914dfa920ff99cc3534dec5e3",
+      "after": "23f66941640f977914dfa920ff99cc3534dec5e3",
+      "unchanged": true
+    }
+  ]
+}

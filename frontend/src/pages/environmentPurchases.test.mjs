@@ -1,3 +1,5 @@
+import * as paint from '../locales/paint.ts';
+import * as paymentDiagnostics from './paymentDiagnosticCodes.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -5,7 +7,7 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import * as jsx from 'react/jsx-runtime';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { languages, translate } from '../i18n.ts';
+import { getLocalizationFailures, languages, resetLocalizationFailures, translate } from '../i18n.ts';
 import * as fleet from './shipFleet.ts';
 import * as evolution from './shipEvolution.ts';
 import * as attributes from './shipAttributes.ts';
@@ -28,11 +30,11 @@ test('account mismatch guidance has explicit translations for every supported la
 function component(file, imports = {}) {
   const exports = {};
   const code = ts.transpileModule(readFileSync(new URL(file, import.meta.url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText;
-  vm.runInNewContext(code, { exports, require: name => { assert.ok(name in imports, `Unmapped ${name}`); return imports[name]; } });
+  vm.runInNewContext(code, { exports, sessionStorage: { getItem: () => null }, require: name => { if(name === '../locales/paint') return paint; if(name === './paymentDiagnosticCodes') return paymentDiagnostics; assert.ok(name in imports, `Unmapped ${name}`); return imports[name]; } });
   return exports.default;
 }
 const nodes = tree => { const result = []; const walk = node => { if (!node || typeof node !== 'object') return; if (node.type) result.push(node); [node.props?.children].flat(Infinity).forEach(walk); }; walk(tree); return result; };
-const base = { 'react/jsx-runtime': jsx, '../components/PiPrice': { default: Price }, '../i18n': { useLocale: () => ({ locale: 'en', t: value => value }) } };
+const base = { '../locales/paint': paint, './paymentDiagnosticCodes': paymentDiagnostics, 'react/jsx-runtime': jsx, '../components/PiPrice': { default: Price }, '../i18n': { useLocale: () => ({ locale: 'en', t: value => value }) } };
 
 test('checkout controls show the actual network and preserve exact quantity and total', () => {
   for (const locale of Object.keys(languages)) for (const network of ['mainnet', 'testnet']) {
@@ -78,7 +80,7 @@ test('ship upgrade checkout requires released capability, existing base hull and
   }
 });
 
-function missionHost(network, released) {
+function missionHost(network, released, { locale = 'en', diagnostic = '' } = {}) {
   const states = [], refs = [], effects = [], orders = [];
   let stateIndex = 0, refIndex = 0, mounted = false;
   const react = {
@@ -87,8 +89,8 @@ function missionHost(network, released) {
     useEffect(fn) { if (!mounted) effects.push(fn); },
   };
   const Purchase = () => null;
-  const Mission = component('./MissionWeaponShop.tsx', { ...base, react, '../lib/axiosClient': { axiosClient: { get: async () => ({ data: { offers: hangarCatalog, mainnetReleased: released } }) } },
-    '../hooks/usePayments': { usePayments: () => ({ orderProduct: (...args) => orders.push(args), isLoading: false }) },
+  const Mission = component('./MissionWeaponShop.tsx', { ...base, '../i18n': { useLocale: () => ({ locale, t: (value, params) => translate(locale, value, params) }) }, react, '../lib/axiosClient': { axiosClient: { get: async () => ({ data: { offers: hangarCatalog, mainnetReleased: released } }) } },
+    '../hooks/usePayments': { usePayments: () => ({ orderProduct: (...args) => orders.push(args), isLoading: false, paymentDiagnostic: diagnostic }) },
     './shipFleet': { shipSaveNetwork: network, selectedShip: () => ({ skin: { sprite: 1 }, color: { id: 'grey' } }) },
     '../../../backend/src/hangarCatalog': { hangarCatalog }, '../../../backend/src/paymentPolicy': { piPurchaseAllowed, testPiPurchaseAllowed },
     '../../../backend/src/missionPower': { missionPowerOffers: hangarCatalog.filter(offer => offer.kind === 'power') },
@@ -113,4 +115,34 @@ test('paused mission purchase UI requires Mainnet release and carries matching p
   const publicTestnet = testnet.render().filter(node => node.type === testnet.Purchase);
   assert.deepEqual(publicTestnet.map(node => node.props.id), ['weapon_twin', 'weapon_rapid_twin']);
   assert.ok(publicTestnet.every(node => node.props.network === 'testnet'));
+});
+
+
+test('all 19 languages localize mission payment memos and saved diagnostics while retaining exact order metadata', async () => {
+  const providerText = 'Untranslated provider explanation';
+  const diagnostic = `${providerText} · HTTP 502 · payment_approval_failed`;
+  const source = 'Payment could not be confirmed. Check your account and retry.';
+  const offer = hangarCatalog.find(item => item.id === 'weapon_twin');
+  assert.ok(offer);
+  assert.equal(Object.keys(languages).length, 19);
+  resetLocalizationFailures();
+  for (const locale of Object.keys(languages)) {
+    for (const network of ['mainnet', 'testnet']) {
+      const h = missionHost(network, network === 'mainnet', { locale, diagnostic });
+      for (let i = 0; i < 40; i++) await Promise.resolve();
+      const rendered = h.render();
+      const purchase = rendered.find(node => node.type === h.Purchase && node.props.id === offer.id);
+      assert.ok(purchase, `${locale}/${network}: existing weapon purchase must remain available`);
+      purchase.props.onBuy(5, 0.1);
+      assert.equal(h.orders[0][0], `Cryptoid ${translate(locale, offer.name)} · 5 × 45s · ${network === 'testnet' ? 'Test-Pi' : 'Pi'}`);
+      assert.deepEqual(structuredClone(h.orders[0].slice(1, 3)), [0.1, { productId: 'weapon_twin', quantity: 5, weaponModel: 2 }]);
+      assert.equal(typeof h.orders[0][3], 'function', 'the original confirmation callback is retained');
+      const alerts = rendered.filter(node => node.props.role === 'alert').map(node => renderToStaticMarkup(node)).join('');
+      assert.ok(alerts.includes(translate(locale, source)), `${locale}/${network}: payment explanation must be localized`);
+      assert.ok(alerts.includes('HTTP 502 · payment_approval_failed'), 'only the recognized protocol codes remain visible');
+      assert.ok(!alerts.includes(providerText), `${locale}/${network}: arbitrary provider prose must not become UI copy`);
+    }
+  }
+  assert.deepEqual(getLocalizationFailures(), [], 'actual payment presentation must never use an emergency translation fallback');
+  resetLocalizationFailures();
 });

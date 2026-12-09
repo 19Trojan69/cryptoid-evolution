@@ -1,0 +1,1049 @@
+{
+  "schemaVersion": 1,
+  "network": "testnet",
+  "branch": "codex/localization-all19-testnet-20261209",
+  "baseCommit": "cf6d644238d63ac3928d843165538bc13a0d67d0",
+  "mainnetLocalizationCommit": "7954a86b604f62374386feb1dea00a88a113effd",
+  "mainnetEvidenceTransportCommit": "4d4d9eb205c51db96197c59b5046368ad5ce637f",
+  "supportedLanguages": [
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "it",
+    "pl",
+    "tr",
+    "ru",
+    "hr",
+    "cs",
+    "sk",
+    "hu",
+    "ro",
+    "sr",
+    "uk",
+    "th",
+    "zh",
+    "vi"
+  ],
+  "inventoryReleaseReady": true,
+  "fullAcceptance": false,
+  "fullAcceptanceBlockers": [
+    "Browser visual matrix has zero executed cases because Chromium and WebKit executables are unavailable.",
+    "Physical iPhone/Safari, Android/Chrome and Pi Browser are not verified.",
+    "One existing encrypted premium-illustration backend test requires PREMIUM_NFT_ART_KEY and remains skipped."
+  ],
+  "publicationPerformed": false,
+  "tests": {
+    "frontendFull": {
+      "log": "docs/localization-20261209/after/testnet-frontend-complete-tests.log",
+      "tests": 1206,
+      "pass": 1206,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 127450.824928
+    },
+    "localization": {
+      "log": "docs/localization-20261209/after/testnet-test-i18n.log",
+      "tests": 163,
+      "pass": 163,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 16547.371681
+    },
+    "backend": {
+      "log": "docs/localization-20261209/after/testnet-backend-tests.log",
+      "tests": 274,
+      "pass": 273,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "duration_ms": 11028.735383
+    },
+    "compressedBaseline": {
+      "log": "docs/localization-20261209/after/testnet-compressed-baseline-tests.log",
+      "tests": 20,
+      "pass": 20,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 6943.70684
+    },
+    "frontendAndFixtureTypeScript": {
+      "exitCode": 0,
+      "log": "docs/localization-20261209/after/testnet-browser-fixture-types.log"
+    },
+    "networkAuthShop": {
+      "tests": 58,
+      "pass": 58,
+      "fail": 0,
+      "skipped": 0,
+      "log": "docs/localization-20261209/after/testnet-network-auth-tests.log"
+    }
+  },
+  "requiredNegativeTests": [
+    {
+      "test": "release rejects removed French translation",
+      "passed": true
+    },
+    {
+      "test": "release rejects removed Thai translation",
+      "passed": true
+    },
+    {
+      "test": "release rejects Vietnamese replaced with English",
+      "passed": true
+    },
+    {
+      "test": "release rejects empty catalog entry",
+      "passed": true
+    },
+    {
+      "test": "release rejects missing required placeholder",
+      "passed": true
+    },
+    {
+      "test": "release rejects a newly added unlocalized JSX sentence in any component",
+      "passed": true
+    },
+    {
+      "test": "release rejects an unreadable Collection Lore file instead of skipping its locale",
+      "passed": true
+    },
+    {
+      "test": "release rejects a missing supported language independently of catalogs",
+      "passed": true
+    }
+  ],
+  "languages": {
+    "en": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 2644,
+          "failed": 409,
+          "unresolved": 0,
+          "percent": 86.6033,
+          "missingExplicit": 157,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 409,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "de": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1895,
+          "failed": 1158,
+          "unresolved": 0,
+          "percent": 62.0701,
+          "missingExplicit": 363,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1156,
+          "staleContent": 2
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "es": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1458,
+          "failed": 1595,
+          "unresolved": 0,
+          "percent": 47.7563,
+          "missingExplicit": 545,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1595,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "fr": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1446,
+          "failed": 1607,
+          "unresolved": 0,
+          "percent": 47.3632,
+          "missingExplicit": 646,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1607,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "pt": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1445,
+          "failed": 1608,
+          "unresolved": 0,
+          "percent": 47.3305,
+          "missingExplicit": 647,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1608,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "it": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1446,
+          "failed": 1607,
+          "unresolved": 0,
+          "percent": 47.3632,
+          "missingExplicit": 647,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1607,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "pl": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1433,
+          "failed": 1620,
+          "unresolved": 0,
+          "percent": 46.9374,
+          "missingExplicit": 805,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1620,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "tr": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1427,
+          "failed": 1626,
+          "unresolved": 0,
+          "percent": 46.7409,
+          "missingExplicit": 807,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1626,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "ru": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1442,
+          "failed": 1611,
+          "unresolved": 0,
+          "percent": 47.2322,
+          "missingExplicit": 647,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1611,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "hr": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1429,
+          "failed": 1624,
+          "unresolved": 0,
+          "percent": 46.8064,
+          "missingExplicit": 807,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1624,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "cs": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1430,
+          "failed": 1623,
+          "unresolved": 0,
+          "percent": 46.8392,
+          "missingExplicit": 806,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1623,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "sk": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1430,
+          "failed": 1623,
+          "unresolved": 0,
+          "percent": 46.8392,
+          "missingExplicit": 806,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1623,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "hu": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1428,
+          "failed": 1625,
+          "unresolved": 0,
+          "percent": 46.7737,
+          "missingExplicit": 807,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1625,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "ro": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1430,
+          "failed": 1623,
+          "unresolved": 0,
+          "percent": 46.8392,
+          "missingExplicit": 806,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1623,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "sr": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1428,
+          "failed": 1625,
+          "unresolved": 0,
+          "percent": 46.7737,
+          "missingExplicit": 807,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1625,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "uk": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1428,
+          "failed": 1625,
+          "unresolved": 0,
+          "percent": 46.7737,
+          "missingExplicit": 807,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1625,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "th": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1428,
+          "failed": 1625,
+          "unresolved": 0,
+          "percent": 46.7737,
+          "missingExplicit": 807,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1625,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "zh": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1456,
+          "failed": 1597,
+          "unresolved": 0,
+          "percent": 47.6908,
+          "missingExplicit": 545,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1597,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    },
+    "vi": {
+      "currentFullScope": {
+        "required": 3122,
+        "translated": 3122,
+        "percent": 100,
+        "missing": 0,
+        "empty": 0,
+        "invalidTypes": 0,
+        "unapprovedCopies": 0,
+        "invalidPlaceholders": 0,
+        "unlocalized": 0,
+        "collectionLoadErrors": 0,
+        "domainLoadErrors": 0,
+        "staleSources": 0
+      },
+      "comparableScope": {
+        "before": {
+          "required": 3053,
+          "translated": 1457,
+          "failed": 1596,
+          "unresolved": 0,
+          "percent": 47.7236,
+          "missingExplicit": 545,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 1596,
+          "staleContent": 0
+        },
+        "after": {
+          "required": 3053,
+          "translated": 3053,
+          "failed": 0,
+          "unresolved": 0,
+          "percent": 100,
+          "missingExplicit": 0,
+          "empty": 0,
+          "invalidTypes": 0,
+          "invalidPlaceholders": 0,
+          "foreignOrFallback": 0,
+          "staleContent": 0
+        }
+      },
+      "automatedCatalogResult": "passed",
+      "visualResult": "not-executed-browser-executable-unavailable"
+    }
+  },
+  "protectedFilesEvidence": "docs/localization-20261209/after/testnet-protected-files.json",
+  "conflictEvidence": "docs/localization-20261209/after/testnet-port-conflict-resolutions.json",
+  "assetEvidence": "docs/localization-20261209/after/testnet-artwork-materialization.json",
+  "originalAudioPreserved": true,
+  "realPaymentsOrNftIssuance": false,
+  "builds": {
+    "frontend": {
+      "exitCode": 0,
+      "command": "VITE_CRYPTOID_DIAGNOSTICS=0 npm run build --prefix frontend",
+      "log": "docs/localization-20261209/after/testnet-build.log",
+      "warning": "Vite reports chunks larger than 500 kB; compilation completed."
+    },
+    "backend": {
+      "exitCode": 0,
+      "command": "env -u VERCEL -u CRYPTOID_TESTNET_ACCOUNT_DELETION npm test --prefix backend",
+      "log": "docs/localization-20261209/after/testnet-backend-tests.log",
+      "includes": "npm run build with TypeScript, followed by the existing backend test collection"
+    },
+    "paintedHulls": {
+      "exitCode": 0,
+      "variants": 1740,
+      "revision": "456c6c3014ef50da18d7",
+      "manifestUnchanged": true,
+      "log": "docs/localization-20261209/after/testnet-prepare-hulls.log"
+    }
+  },
+  "browserEngines": {
+    "chromium": {
+      "executedCases": 0,
+      "passed": false,
+      "reason": "browser executable not installed; existing installation attempt blocked by CDN access",
+      "resultFile": "docs/localization-20261209/after/testnet-browser-chromium/results.json"
+    },
+    "webkit": {
+      "executedCases": 0,
+      "passed": false,
+      "reason": "browser executable not installed; existing installation attempt blocked by CDN access",
+      "resultFile": "docs/localization-20261209/after/testnet-browser-webkit/results.json"
+    }
+  },
+  "scopedSemanticReview": {
+    "scope": "Effective translations of the two additional Testnet guide sources, all 19 languages. Four READY/network paragraphs use the separately reviewed Testnet mapping; two additional German-authored Admin release sources translated in all languages.",
+    "guideSources": [
+      "Each confirmed Mainnet ship acquisition or upgrade includes the NFT for that edition. Elite requires Advanced.",
+      "With a connected Pi account, Testnet pilots can buy Twin Laser and Rapid Twin charges with Test-Pi. Verified owner access also opens Triple Laser, Plasma, start power-ups and armor."
+    ],
+    "materialDiscrepanciesFound": 0,
+    "humanNativeSpeakerSignoff": false
+  }
+}

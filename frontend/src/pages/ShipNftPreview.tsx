@@ -15,6 +15,7 @@ import type { ShipStage } from "./shipEvolution";
 import { playerSkins, shipSaveNetwork } from "./shipFleet";
 import { shipNftMainnetVisible } from "./shipNftVisibility";
 import NftCardCover from "./NftCardCover";
+import NftLocalizedText from './NftLocalizedText';
 import { NftMusicButton } from "./NftMusic";
 import "./bossNftGallery.css";
 import "./bossNftPreview.css";
@@ -31,7 +32,7 @@ const testnet = shipSaveNetwork === "testnet";
 function CardDetail({ card, stage, close }: { card: Card; stage: ShipStage; close: () => void }) {
   const { locale, t } = useLocale();
   const copy = shipNftCopy(locale);
-  const edition = editionName(stage);
+  const edition = t(editionName(stage));
   const maxSupply = t("{count} per ship model", { count: card.maxSupply.toLocaleString(locale) });
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -54,10 +55,10 @@ function CardDetail({ card, stage, close }: { card: Card; stage: ShipStage; clos
         <button className="nft-preview-close" type="button" aria-label={t("Close")} onClick={close}>×</button>
       </header>
       <div className="nft-preview-content">
-        <p className="nft-preview-story" lang="en">{card.story}</p>
+        <p className="nft-preview-story"><NftLocalizedText source={card.story} /></p>
         <figure className="nft-preview-figure">
           <img src={cardImage(card)} width={540} height={720} alt={`${card.name} · ${edition}`} />
-          <figcaption>{card.livery === vanguardMetallic.name ? vanguardMetallic.name : t("Original Livery")}{" · "}{maxSupply}</figcaption>
+          <figcaption>{card.livery === vanguardMetallic.name ? t(vanguardMetallic.name) : t("Original Livery")}{" · "}{maxSupply}</figcaption>
         </figure>
         {!testnet && <p className="nft-preview-status">{copy.ready}</p>}
       </div>
@@ -174,7 +175,7 @@ function ShipNftPreviewPage() {
     </header>
     <div className="boss-nft-editions ship-nft-editions" role="group" aria-label={t("Ship NFTs")}>
       {([1, 2, 3] as const).map(level => <button key={level} type="button" data-stage={level} aria-pressed={stage === level}
-        onClick={() => navigateCards(level, 1)}>{editionName(level)}</button>)}
+        onClick={() => navigateCards(level, 1)}>{t(editionName(level))}</button>)}
     </div>
     <p className="nft-card-count">{t("{count} card designs", { count: number(playerSkins.length) })}{" · "}
       {t("{count} per ship model", { count: number(shipNftMaxSupply[editionName(stage)]) })}</p>

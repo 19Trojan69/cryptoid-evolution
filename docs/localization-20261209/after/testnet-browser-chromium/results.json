@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "network": "testnet",
+  "engine": "chromium",
+  "sourceCommit": null,
+  "fixtureOnly": true,
+  "productionPayments": false,
+  "productionDatabaseWrites": false,
+  "physicalIPhone": false,
+  "physicalAndroid": false,
+  "realPiBrowser": false,
+  "permittedExternalFontHosts": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com"
+  ],
+  "productionWebFontMetricsVerified": false,
+  "cinematicFrames": {
+    "scenes": [
+      "campaign",
+      "drazevorn"
+    ],
+    "selection": "longest-localized-cue-midpoint",
+    "actualRenderer": true,
+    "audioPlayed": false
+  },
+  "nftPackTextsChecked": 354,
+  "nftStandaloneVisualSamples": 14,
+  "premiumNftLayouts": [
+    "platinum",
+    "diamond"
+  ],
+  "profiles": [
+    {
+      "name": "portrait",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "isMobile": true,
+      "hasTouch": true
+    },
+    {
+      "name": "landscape",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "isMobile": true,
+      "hasTouch": true
+    },
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1365,
+        "height": 900
+      },
+      "isMobile": false,
+      "hasTouch": false
+    }
+  ],
+  "languages": [
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "it",
+    "pl",
+    "tr",
+    "ru",
+    "hr",
+    "cs",
+    "sk",
+    "hu",
+    "ro",
+    "sr",
+    "uk",
+    "th",
+    "zh",
+    "vi"
+  ],
+  "cases": [],
+  "negativeTests": [],
+  "errors": [
+    {
+      "infrastructure": "Error: browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+    }
+  ],
+  "passed": false
+}

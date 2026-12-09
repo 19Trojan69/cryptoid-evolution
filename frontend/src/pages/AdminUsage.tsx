@@ -5,15 +5,15 @@ import { axiosClient } from "../lib/axiosClient";
 type Row = { hour: string; browser: string; network: string; visits: number; activeSeconds: number; gameSeconds: number };
 type Result = { since: string; until: string; rows: Row[]; evidence?: { unpausedShareOfActiveSeconds: number | null } };
 const names: Record<string, string> = { pi: "Pi Browser", external: "Externe Browser", unknown: "Nicht erkennbar" };
-const number = (n: number) => n.toLocaleString("de-AT", { maximumFractionDigits: 1 });
-const time = (s: number) => `${number(s / 60)} Min.`;
 const totals = (rows: Row[]) => rows.reduce((sum, r) => ({ visits: sum.visits + r.visits, activeSeconds: sum.activeSeconds + r.activeSeconds, gameSeconds: sum.gameSeconds + r.gameSeconds }), { visits: 0, activeSeconds: 0, gameSeconds: 0 });
-const stamp = (s: string) => new Date(s).toLocaleString("de-AT", { timeZone: "Europe/Vienna", dateStyle: "short", timeStyle: "short" });
 const dayFormat = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Vienna" });
 const hourFormat = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Vienna", hour: "2-digit", hourCycle: "h23" });
 
 export default function AdminUsage() {
-  const { t } = useAdminLocale();
+  const { t, locale } = useAdminLocale();
+  const number = (n: number) => n.toLocaleString(locale, { maximumFractionDigits: 1 });
+  const time = (seconds: number) => new Intl.NumberFormat(locale, { style: "unit", unit: "minute", unitDisplay: "short", maximumFractionDigits: 1 }).format(seconds / 60);
+  const stamp = (value: string) => new Date(value).toLocaleString(locale, { timeZone: "Europe/Vienna", dateStyle: "short", timeStyle: "short" });
   const [days, setDays] = useState(7), [network, setNetwork] = useState("mainnet"), [reload, setReload] = useState(0);
   const [result, setResult] = useState<Result | null>(null), [error, setError] = useState("");
   useEffect(() => {
@@ -55,7 +55,7 @@ export default function AdminUsage() {
       <h3>{t("Browser-Verteilung")}</h3>
       <div className="admin-usage-scroll"><table><thead><tr><th>{t("Browser")}</th><th>{t("Aufrufe")}</th><th>{t("Anteil")}</th><th>{t("Aktive Nutzung")}</th><th>{t("Spielansicht")}</th></tr></thead><tbody>{Object.entries(names).map(([key, label]) => { const s = totals(rows.filter(r => r.browser === key)); return <tr key={key}><th>{t(label)}</th><td>{number(s.visits)}</td><td>{total.visits ? number(s.visits / total.visits * 100) : 0}%</td><td>{time(s.activeSeconds)}</td><td>{time(s.gameSeconds)}</td></tr>; })}</tbody></table></div>
       <h3>{t("Tagesübersicht")}</h3>
-      <div className="admin-usage-scroll"><table><thead><tr><th>{t("Tag (Wien)")}</th><th>Pi</th><th>{t("Extern")}</th><th>{t("Unbekannt")}</th><th>{t("Aktive Nutzung")}</th><th>{t("Spielansicht")}</th></tr></thead><tbody>{[...daily.entries()].sort(([a], [b]) => b.localeCompare(a)).map(([day, entries]) => <tr key={day}><th>{day}</th>{Object.keys(names).map(b => <td key={b}>{number(totals(entries.filter(r => r.browser === b)).visits)}</td>)}<td>{time(totals(entries).activeSeconds)}</td><td>{time(totals(entries).gameSeconds)}</td></tr>)}</tbody></table></div>
+      <div className="admin-usage-scroll"><table><thead><tr><th>{t("Tag (Wien)")}</th><th>Pi</th><th>{t("Extern")}</th><th>{t("Unbekannt")}</th><th>{t("Aktive Nutzung")}</th><th>{t("Spielansicht")}</th></tr></thead><tbody>{[...daily.entries()].sort(([a], [b]) => b.localeCompare(a)).map(([day, entries]) => <tr key={day}><th>{new Date(`${day}T12:00:00+01:00`).toLocaleDateString(locale, { timeZone: "Europe/Vienna" })}</th>{Object.keys(names).map(b => <td key={b}>{number(totals(entries.filter(r => r.browser === b)).visits)}</td>)}<td>{time(totals(entries).activeSeconds)}</td><td>{time(totals(entries).gameSeconds)}</td></tr>)}</tbody></table></div>
       <details><summary>{t("Verteilung nach Tageszeit (Wien)")}</summary><p>{t("Summen über alle ausgewählten Tage, keine individuellen Besuchszeiten.")}</p><div className="admin-usage-scroll"><table><thead><tr><th>{t("Stunde")}</th><th>{t("Aufrufe")}</th><th>{t("Aktive Nutzung")}</th><th>{t("Spielansicht")}</th></tr></thead><tbody>{hourly.map(h => <tr key={h.hour}><th>{String(h.hour).padStart(2, "0")}:00</th><td>{number(h.visits)}</td><td>{time(h.activeSeconds)}</td><td>{time(h.gameSeconds)}</td></tr>)}</tbody></table></div></details>
     </>}
     <p>{t("Aufrufe sind keine eindeutigen Personen: Neuladen zählt erneut. Aktive Zeit wird in maximal 30-Sekunden-Beiträgen geschätzt; versteckte Seiten und mehr als 60 Sekunden ohne Eingabe werden nicht mitgezählt. Teilintervalle, Verbindungsabbrüche und blockierte Erfassung können zu Unterzählung führen. Browserangaben sind technische Hinweise, keine bestätigten Identitäten; automatisierte oder gefälschte Aufrufe können nicht vollständig ausgeschlossen werden. Admin- und Rechtstextseiten werden nicht gezählt.")}</p>

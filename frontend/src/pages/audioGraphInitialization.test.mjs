@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import vm from 'node:vm';
-import { execFileSync } from 'node:child_process';
+import { historicalRuntimeSource, historicalRuntimeTree, assertPublishedRuntimePreserved } from '../../scripts/historicalRuntime.mjs';
 import ts from 'typescript';
 import { GameAudio } from './gameAudio.ts';
 import { MusicPlayer } from './musicPlayback.ts';
@@ -12,12 +11,12 @@ import * as preferences from './musicPreferences.ts';
 import * as audit from './ownerAudioAudit.ts';
 import * as clock from './audioClockRecovery.ts';
 
-// Exact locally verified equivalent of published 9b5f07c5, not a handwritten model.
-const baseline = '759b63e853023a1c9bf44e91c69d6872cef9b029';
+// Exact published 9b5f07c5 Git blobs, not a handwritten model.
+const baseline = 'victory-release';
 const deps = { './bossWeaponSound.ts': boss, './enemyWeaponSound.ts': enemy,
   './musicPreferences.ts': preferences, './ownerAudioAudit.ts': audit, './audioClockRecovery.ts': clock };
 function preceding(file, name) {
-  const source = execFileSync('git', ['show', `${baseline}:frontend/src/pages/${file}`], { encoding: 'utf8' });
+  const source = historicalRuntimeSource(baseline, file);
   const exports = {};
   const js = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText;
   vm.runInNewContext(js, { exports, require: key => { assert.ok(deps[key], key); return deps[key]; },
@@ -88,12 +87,27 @@ function host(t, fault = '', failures = 1) {
     get plays() { return plays; }, get closes() { return closes; }, get resumes() { return resumes; } };
 }
 
-test('initialization tests use the exact published source tree and preserve unrelated runtime', () => {
-  assert.equal(execFileSync('git', ['rev-parse', `${baseline}^{tree}`], { encoding: 'utf8' }).trim(),
+test('initialization controls retain the exact historical trees and current published runtime remains intact', () => {
+  assert.equal(historicalRuntimeTree(baseline),
     'd92cd586d6257357de893c2357960e6c2cd116bc');
+  assert.equal(historicalRuntimeTree('graph-fix'), '344722edc99426ef63551d7f04ea7deb6c598819');
   for (const file of ['GamePage.tsx', 'audioClockRecovery.ts', 'cardSound.ts', 'bossReward.ts']) {
-    assert.equal(fs.readFileSync(new URL(file, import.meta.url), 'utf8'),
-      execFileSync('git', ['show', `${baseline}:frontend/src/pages/${file}`], { encoding: 'utf8' }), file);
+    assert.equal(historicalRuntimeSource('graph-fix', file), historicalRuntimeSource(baseline, file),
+      `The original graph-initialization change preserved ${file}`);
+    assertPublishedRuntimePreserved(file);
+  }
+});
+
+test('published-runtime preservation rejects changes to rewards, score and owner permission', () => {
+  const source = historicalRuntimeSource('published-december', 'GamePage.tsx');
+  for (const [before, after] of [
+    ['ownerDiagnostics={canAdmin}', 'ownerDiagnostics={true}'],
+    ['bossPoints(state.sector)', 'bossPoints(state.sector) + 1'],
+    ['bossShardReward(state.sector)', 'bossShardReward(state.sector) + 1'],
+  ]) {
+    assert.equal(source.split(before).length, 2, `Unique negative control: ${before}`);
+    assert.throws(() => assertPublishedRuntimePreserved('GamePage.tsx', source.replace(before, after)),
+      /changed outside the reviewed localization presentation/);
   }
 });
 

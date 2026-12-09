@@ -1,0 +1,16 @@
+{
+  "network": "mainnet",
+  "workingDirectory": "frontend",
+  "command": "node --experimental-strip-types --test <all 165 discovered .test.mjs files>",
+  "exitCode": 0,
+  "tests": 1229,
+  "pass": 1229,
+  "fail": 0,
+  "skipped": 0,
+  "testFiles": 165,
+  "logSha256": "ea1ddf4f6cc7434ddc6bf59ab4b107eee1ffc2ba4eb585e3a0d07086097acd1b",
+  "notes": [
+    "Executed after the final Canvas crawl and typed-table source changes.",
+    "An earlier invocation from the repository root failed because legacy tests resolve src/ paths from frontend. The corrected project working directory was used for this full successful run."
+  ]
+}

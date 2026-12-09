@@ -1,3 +1,5 @@
+import * as paint from '../locales/paint.ts';
+import * as paymentDiagnostics from './paymentDiagnosticCodes.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -14,7 +16,7 @@ import {shipNftCopy} from '../locales/shipNft.ts';
 const ShipPreview=()=>null;
 const code=ts.transpileModule(readFileSync(new URL('./ShipSelectionPanel.tsx',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
 const loadPanel=shipNftMainnetVisible=>{const exports={};
-vm.runInNewContext(code,{exports,require:name=>({'react/jsx-runtime':jsx,'./ShipPreview':{default:ShipPreview},'../components/PiPrice':{default:()=>null},'./shipFleet':fleet,'./shipEvolution':evolution,'./shipAttributes':attributes,'./shipPreviewPlacement':{shipPreviewPlacement:()=>({})},'../../../backend/src/shipNftCatalog':{shipNftEditions},'../../../backend/src/shipLivery.ts':liveries,'../locales/shipNft':{shipNftCopy},'./shipNftVisibility':{shipNftMainnetVisible}})[name]});
+vm.runInNewContext(code,{exports,require:name=>({'react/jsx-runtime':jsx,'../locales/paint':paint,'./paymentDiagnosticCodes':paymentDiagnostics,'./ShipPreview':{default:ShipPreview},'../components/PiPrice':{default:()=>null},'./shipFleet':fleet,'./shipEvolution':evolution,'./shipAttributes':attributes,'./shipPreviewPlacement':{shipPreviewPlacement:()=>({})},'../../../backend/src/shipNftCatalog':{shipNftEditions},'../../../backend/src/shipLivery.ts':liveries,'../locales/shipNft':{shipNftCopy},'./shipNftVisibility':{shipNftMainnetVisible}})[name]});
 return exports.default;};
 const Panel=loadPanel(false);
 const nodes=tree=>{const out=[];function walk(node){if(!node||typeof node!=='object')return;if(node.type)out.push(node);for(const child of [node.props?.children].flat(Infinity))walk(child);}walk(tree);return out;};
@@ -98,7 +100,7 @@ test('the ship purchase note names the correct edition only in the released Main
     assert.equal(note(Panel,props),undefined);
     assert.equal(note(LivePanel,{...props,view:'hangar'}),undefined);
     assert.equal(note(LivePanel,{...props,adminPreview:true}),undefined);
-    assert.ok(label(note(LivePanel,props)).includes(`Nova Wing ${shipNftEditions[focusStage-1]} NFT`));
+    assert.ok(label(note(LivePanel,props)).includes(`Nova Wing ${shipNftEditions[focusStage-1].toUpperCase()} NFT`));
     assert.match(label(note(LivePanel,props)),focusStage===1?/mit Shards.*kostenlos/:/Kauf.*ohne Aufpreis/);
   }
   assert.match(label(note(LivePanel,{})),/kostenloses Startschiff/);

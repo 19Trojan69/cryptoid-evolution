@@ -1,0 +1,1008 @@
+{
+  " Test-Pi": {
+    "value": " Test-Pi",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Exact currency/product name or standard unit; translated surrounding text supplies its context."
+  },
+  "(Level": {
+    "value": "(Level",
+    "locales": [
+      "de"
+    ],
+    "reason": "Level is the established German game-stage loanword; opening parenthesis is surrounding UI punctuation."
+  },
+  "Admiral": {
+    "value": "Admiral",
+    "locales": [
+      "de",
+      "hr"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Anthracite": {
+    "value": "Anthracite",
+    "locales": [
+      "fr"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "App": {
+    "value": "App",
+    "locales": [
+      "it",
+      "de"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Avatar": {
+    "value": "Avatar",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "hr",
+      "cs",
+      "sk",
+      "ro"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Base": {
+    "value": "Base",
+    "locales": [
+      "es",
+      "fr",
+      "pt",
+      "it"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Beschreibung": {
+    "value": "Description",
+    "locales": [
+      "fr"
+    ],
+    "reason": "The French noun Description is naturally identical to the English target of this German-authored label; exact semantic equivalent of the existing Description key."
+  },
+  "Block": {
+    "value": "Block",
+    "locales": [
+      "de"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Bombe": {
+    "value": "Bombe",
+    "locales": [
+      "fr"
+    ],
+    "reason": "Bombe is the normal French noun for a bomb and is spelled identically to the German source."
+  },
+  "Boss": {
+    "value": "Boss",
+    "locales": [
+      "de",
+      "fr",
+      "it",
+      "pl",
+      "cs",
+      "sk"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Boss {id}: {status}": {
+    "value": "Boss {id}: {status}",
+    "locales": [
+      "de",
+      "it",
+      "pl",
+      "cs",
+      "sk"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Bronze": {
+    "value": "Bronze",
+    "locales": [
+      "de",
+      "fr",
+      "pt"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Browser": {
+    "value": "Browser",
+    "locales": [
+      "it",
+      "de"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "CRYPTOID EVOLUTION": {
+    "value": "CRYPTOID EVOLUTION",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Exact currency/product name or standard unit; translated surrounding text supplies its context."
+  },
+  "Calibre": {
+    "value": "Calibre",
+    "locales": [
+      "es",
+      "fr",
+      "pt"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Centre": {
+    "value": "Centre",
+    "locales": [
+      "fr"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Charges": {
+    "value": "Charges",
+    "locales": [
+      "fr"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Combos": {
+    "value": "Combos",
+    "locales": [
+      "es",
+      "fr",
+      "pt"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Community": {
+    "value": "Community",
+    "locales": [
+      "de"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Community & Feedback": {
+    "value": "Community & Feedback",
+    "locales": [
+      "de"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Contributions": {
+    "value": "Contributions",
+    "locales": [
+      "fr"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Cryptoid": {
+    "value": "Cryptoid",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Existing product, currency, network or franchise name; spelling intentionally retained."
+  },
+  "Cryptoid Evolution": {
+    "value": "Cryptoid Evolution",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Existing product, currency, network or franchise name; spelling intentionally retained."
+  },
+  "Cryptoids": {
+    "value": "Cryptoids",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Existing product, currency, network or franchise name; spelling intentionally retained."
+  },
+  "Datenbank": {
+    "value": "Database",
+    "locales": [
+      "it"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Description": {
+    "value": "Description",
+    "locales": [
+      "fr"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Details": {
+    "value": "Details",
+    "locales": [
+      "de"
+    ],
+    "reason": "Established German loanword used in administration."
+  },
+  "ELITE": {
+    "value": "ELITE",
+    "locales": [
+      "de"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "EUR je Pi": {
+    "value": "EUR per Pi",
+    "locales": [
+      "it"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Edition": {
+    "value": "Edition",
+    "locales": [
+      "de"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Elite": {
+    "value": "Elite",
+    "locales": [
+      "de",
+      "pt"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Extern": {
+    "value": "Extern",
+    "locales": [
+      "ro"
+    ],
+    "reason": "Extern is the natural Romanian adjective meaning external, with the same spelling as German."
+  },
+  "Gold": {
+    "value": "Gold",
+    "locales": [
+      "de"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "HOSTILE": {
+    "value": "HOSTILE",
+    "locales": [
+      "fr"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "HOSTILE · BOSS": {
+    "value": "HOSTILE · BOSS",
+    "locales": [
+      "fr"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "HP": {
+    "value": "HP",
+    "locales": [
+      "th",
+      "vi"
+    ],
+    "reason": "Standard measurement unit or technical abbreviation."
+  },
+  "Hangar": {
+    "value": "Hangar",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "hr",
+      "ro"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Hangar & Testnet": {
+    "value": "Hangar & Testnet",
+    "locales": [
+      "de"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Home": {
+    "value": "Home",
+    "locales": [
+      "it"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "LEVEL": {
+    "value": "LEVEL",
+    "locales": [
+      "de"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Laser": {
+    "value": "Laser",
+    "locales": [
+      "de",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "hr",
+      "cs",
+      "sk",
+      "ro",
+      "vi"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Leistungsboost": {
+    "value": "Overdrive",
+    "locales": [
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Exact German UI alias of the existing Overdrive power-up name. Its established cross-language product spelling is intentionally retained, as for the Overdrive source key."
+  },
+  "Level": {
+    "value": "Level",
+    "locales": [
+      "de"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Lieutenant": {
+    "value": "Lieutenant",
+    "locales": [
+      "fr"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Mainnet": {
+    "value": "Mainnet",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Existing product, currency, network or franchise name; spelling intentionally retained."
+  },
+  "NFTs": {
+    "value": "NFTs",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Existing product, currency, network or franchise name; spelling intentionally retained."
+  },
+  "Navigator": {
+    "value": "Navigator",
+    "locales": [
+      "de",
+      "hr",
+      "ro"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Normal": {
+    "value": "Normal",
+    "locales": [
+      "de",
+      "es",
+      "pt",
+      "tr",
+      "ro"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Overdrive": {
+    "value": "Overdrive",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Existing product, currency, network or franchise name; spelling intentionally retained."
+  },
+  "Pause": {
+    "value": "Pause",
+    "locales": [
+      "de",
+      "fr"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Pi": {
+    "value": "Pi",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Existing product, currency, network or franchise name; spelling intentionally retained."
+  },
+  "Pi Browser": {
+    "value": "Pi Browser",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Exact currency/product name or standard unit; translated surrounding text supplies its context."
+  },
+  "Pi ID": {
+    "value": "Pi",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Existing product, currency, network or franchise name; spelling intentionally retained."
+  },
+  "Pilot": {
+    "value": "Pilot",
+    "locales": [
+      "de",
+      "pl",
+      "tr",
+      "hr",
+      "cs",
+      "sk",
+      "ro"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Pink": {
+    "value": "Pink",
+    "locales": [
+      "de"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Plasma": {
+    "value": "Plasma",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "vi"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Power-ups": {
+    "value": "Power-ups",
+    "locales": [
+      "de"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Produkt": {
+    "value": "Produkt",
+    "locales": [
+      "pl",
+      "cs",
+      "sk"
+    ],
+    "reason": "Produkt is the normal product noun in Polish, Czech and Slovak, with the same spelling as the German source."
+  },
+  "Rapid": {
+    "value": "Rapid",
+    "locales": [
+      "ro"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "STANDARD": {
+    "value": "STANDARD",
+    "locales": [
+      "de",
+      "fr"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Score": {
+    "value": "Score",
+    "locales": [
+      "fr"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Sector": {
+    "value": "Sector",
+    "locales": [
+      "es",
+      "ro"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Seite": {
+    "value": "Page",
+    "locales": [
+      "fr"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Shard": {
+    "value": "Shard",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Existing product, currency, network or franchise name; spelling intentionally retained."
+  },
+  "Shards": {
+    "value": "Shards",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Existing product, currency, network or franchise name; spelling intentionally retained."
+  },
+  "Shop": {
+    "value": "Shop",
+    "locales": [
+      "de"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Shop / Hangar": {
+    "value": "Shop / Hangar",
+    "locales": [
+      "de"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Standard": {
+    "value": "Standard",
+    "locales": [
+      "de",
+      "fr",
+      "it",
+      "pl",
+      "hr",
+      "ro"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Status": {
+    "value": "Status",
+    "locales": [
+      "de",
+      "pt",
+      "pl",
+      "hr"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Test-Pi": {
+    "value": "Test-Pi",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Existing product, currency, network or franchise name; spelling intentionally retained."
+  },
+  "Testnet": {
+    "value": "Testnet",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Existing product, currency, network or franchise name; spelling intentionally retained."
+  },
+  "Top 100": {
+    "value": "Top 100",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Existing product, currency, network or franchise name; spelling intentionally retained."
+  },
+  "Triple": {
+    "value": "Triple",
+    "locales": [
+      "es",
+      "fr"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "Wallet": {
+    "value": "Wallet",
+    "locales": [
+      "de"
+    ],
+    "reason": "Established German loanword used in administration."
+  },
+  "asteroids": {
+    "value": "Cryptoids",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Existing product, currency, network or franchise name; spelling intentionally retained."
+  },
+  "bronze": {
+    "value": "Bronze",
+    "locales": [
+      "de",
+      "fr",
+      "pt"
+    ],
+    "reason": "Bronze is the native medal material word; this exception is limited to its capitalized label.",
+    "values": {
+      "de": "Bronze",
+      "fr": "Bronze",
+      "pt": "Bronze"
+    }
+  },
+  "gold": {
+    "value": "Gold",
+    "locales": [
+      "de"
+    ],
+    "reason": "Gold is the native German medal material word.",
+    "values": {
+      "de": "Gold"
+    }
+  },
+  "ms": {
+    "value": "ms",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Exact currency/product name or standard unit; translated surrounding text supplies its context."
+  },
+  "{count} per boss": {
+    "value": "{count} per boss",
+    "locales": [
+      "it"
+    ],
+    "reason": "Established loanword, cognate or identical grammatical form in the listed target languages."
+  },
+  "{size} KiB": {
+    "value": "{size} KiB",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "ru",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "sr",
+      "uk",
+      "th",
+      "zh",
+      "vi"
+    ],
+    "reason": "Exact currency/product name or standard unit; translated surrounding text supplies its context."
+  },
+  "· Konto:": {
+    "value": "· Account:",
+    "values": {
+      "pl": "· Konto:"
+    },
+    "locales": [
+      "pl",
+      "it"
+    ],
+    "reason": "Polish Konto is identical to the German original; Italian Account is an established computing loanword."
+  }
+}

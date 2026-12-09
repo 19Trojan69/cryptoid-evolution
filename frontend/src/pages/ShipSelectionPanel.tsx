@@ -1,3 +1,4 @@
+import { paintSource } from '../locales/paint';
 import ShipPreview from "./ShipPreview";
 import PiPrice from "../components/PiPrice";
 import { fleetCount, shipFactoryPaint, standardHullAvailable, standardShipPrice, type ShipFleet } from "./shipFleet";
@@ -37,7 +38,6 @@ type Props = {
   onOpenShop: (stage: ShipStage) => void;
 };
 
-const stageLabel = (stage: ShipStage) => shipNftEditions[stage - 1].toUpperCase();
 
 export default function ShipSelectionPanel({
   view, skin, focusStage, ownedStage, fleet, shards, locale, offers,
@@ -48,6 +48,7 @@ export default function ShipSelectionPanel({
   const hullCount = fleetCount(fleet, skin.id);
   const stage = focusStage;
   const price = standardShipPrice(skin);
+  const stageLabel = (value: ShipStage) => t(shipNftEditions[value - 1].toUpperCase());
   const shardPrice = price.toLocaleString(locale);
   const piPrice = (amount: number) => <PiPrice amount={amount} locale={locale} testnet={paymentNetwork === "testnet"} />;
   const standardAvailable = standardHullAvailable(skin.id, shipNftMainnetVisible, ownerTestnet || adminPreview);
@@ -88,10 +89,10 @@ export default function ShipSelectionPanel({
     </div>
     <div className="ship-one-hero">
       <div className="ship-one-info">
-        <h3>{skin.name} <small>· {stageLabel(stage)}{metallic && ` · ${factoryPaint.name}`}</small></h3>
+        <h3>{skin.name} <small>· {stageLabel(stage)}{metallic && ` · ${t(paintSource(factoryPaint.name))}`}</small></h3>
         <strong className="ship-stage-status" data-owned={stageOwned}>{status}{stage === 1 && hullCount > 0 ? ` ×${hullCount}` : ""}</strong>
       </div>
-      <div className="ship-one-art-wrap" role="img" aria-label={`${skin.name} · ${stageLabel(stage)}${metallic ? ` · ${factoryPaint.name}` : ''}`}>
+      <div className="ship-one-art-wrap" role="img" aria-label={`${skin.name} · ${stageLabel(stage)}${metallic ? ` · ${t(paintSource(factoryPaint.name))}` : ''}`}>
         <span className="ship-one-art-frame">
           <span className="ship-one-art">
             <ShipPreview sprite={skin.sprite} color={factoryPaint.id} stage={stage} />
@@ -105,7 +106,7 @@ export default function ShipSelectionPanel({
             ? `◆ ${shardPrice} ${t("Shards")}`
             : focusedOffer ? <>{!upgradeAvailable && <>{t("Planned price")} · </>}{piPrice(focusedOffer.pricePi)}</> : t("Price unavailable")}</span>}
           {shipNftMainnetVisible && (stage === 1 || focusedOffer) && <small className="ship-nft-purchase-note">
-            <strong>{`${skin.name} ${shipNftEditions[stage - 1]} NFT`}</strong> · {metallic ? factoryPaint.name : nftCopy.livery}. {nftPurchaseNote} {nftCopy.account}
+            <strong>{`${skin.name} ${stageLabel(stage)} NFT`}</strong> · {metallic ? t(paintSource(factoryPaint.name)) : nftCopy.livery}. {nftPurchaseNote} {nftCopy.account}
           </small>}
           {stage === 1 ? !hullCount && <>
             <button className="button button-secondary ship-shard-button" type="button" onClick={onBuyStandard} aria-label={`${t("Buy ship")} · ${skin.name} · ${shardPrice} ${t("Shards")}`} aria-busy={purchaseBusy || undefined} disabled={purchaseBusy || !standardAvailable || shards < price}>

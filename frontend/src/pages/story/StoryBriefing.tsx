@@ -1,13 +1,18 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { requestGameFrame, cancelGameFrame } from '../../lib/frameScheduler';
-import { useLocale } from '../../i18n';
+import { reportLocalizationFailure, useLocale } from '../../i18n';
 import type { MusicPlayer } from '../musicPlayback';
-import { createCinematic } from './cinematic.js';
+import { createCinematic, type StoryPresentation } from './cinematic.js';
 import { documentLanguage } from '../../locales/config';
 import { loadStorySubtitles, storyCues, type StorySubtitles } from './storyCaptions';
 import { storyScenes, type StoryScene } from './storyScenes';
 import { storyCopy } from './storyCopy';
 import { storyFadeMs } from './storyFades';
+import { isValidSceneSubtitles, localizedStoryCrawl } from './storyLocalization';
+import { storyFontFamily } from './storyTextLayout.js';
+import { localizedStoryHeading, localizedStoryTitle, useStoryTitles } from '../../locales/storyTitles';
+import { useCollectionLore } from '../useCollectionLore';
+import { bossLore } from '../bossLore';
 import './storyBriefing.css';
 
 type Props = {
@@ -51,7 +56,7 @@ const loadImage = (name: string) => {
 };
 
 export default function StoryBriefing({ scene, preview, withAudio, volume, prepareAudio, unlocked, onCovered, onReturn, onFinish }: Props) {
-  const { locale } = useLocale();
+  const { locale, t } = useLocale();
   const dialogRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const appearanceRef = useRef<ReturnType<typeof chooseAppearance> | null>(null);
@@ -68,12 +73,31 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
   const [coverBlend, setCoverBlend] = useState(false);
   const [cueIndex, setCueIndex] = useState(-1);
   const [offerAudioRetry, setOfferAudioRetry] = useState(false);
-  const [subtitles, setSubtitles] = useState<{ locale: typeof locale; captions: StorySubtitles }>();
-  const [skipLabel, , retryLabel] = storyCopy(locale);
+  const [subtitles, setSubtitles] = useState<{ locale: typeof locale; scene: StoryScene; captions: StorySubtitles }>();
+  const [subtitleError, setSubtitleError] = useState<string>();
+  const [subtitleAttempt, setSubtitleAttempt] = useState(0);
+  const [textLayoutVersion, setTextLayoutVersion] = useState(0);
+  const [skipLabel, briefingLabel, retryLabel] = storyCopy(locale);
   const definition = storyScenes[scene];
+  const titles = useStoryTitles(locale);
+  const cardLanguage = useCollectionLore(locale, Boolean(definition.boss));
+  const dossier = definition.boss && !cardLanguage.pending && !cardLanguage.failed ? bossLore(definition.boss.id, locale, cardLanguage.lore) : undefined;
   const cues = useMemo(() => storyCues(scene, definition.timing), [scene, definition]);
-  const translation = subtitles?.locale === locale ? subtitles.captions[scene]?.[cueIndex] : undefined;
-  const caption = translation ?? (!artReady ? cues[cueIndex]?.text : undefined);
+  const selectedSubtitles = subtitles?.locale === locale && subtitles.scene === scene ? subtitles.captions[scene] : undefined;
+  const crawl = useMemo(() => locale === 'en' ? undefined : localizedStoryCrawl(cues, selectedSubtitles, definition.timing), [cues, selectedSubtitles, definition, locale]);
+  const presentationRef = useRef<StoryPresentation>({ heading: '' });
+  presentationRef.current = {
+    heading: localizedStoryHeading(scene, definition.heading, locale, titles.pack),
+    language: documentLanguage(locale),
+    crawl, textLayoutVersion,
+    ...(definition.boss ? { boss: { id: definition.boss.id, name: definition.boss.name,
+      label: `${t('Boss')} ${new Intl.NumberFormat(documentLanguage(locale), { minimumIntegerDigits: 2, useGrouping: false }).format(definition.boss.id)}`.toLocaleUpperCase(documentLanguage(locale)),
+      subtitle: dossier?.title.toLocaleUpperCase(documentLanguage(locale)) ?? '' } } : {}),
+  };
+  const translation = selectedSubtitles?.[cueIndex];
+  // Original audio remains unchanged; both the crawl and DOM captions use the selected locale.
+  const caption = translation ?? (locale === 'en' && !artReady ? cues[cueIndex]?.text : undefined);
+  const subtitleKey = `${locale}/${scene}`;
 
   useEffect(() => {
     coveredRef.current = onCovered;
@@ -85,11 +109,27 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
 
   useEffect(() => {
     let active = true;
-    void loadStorySubtitles(locale).then(captions => {
-      if (active && captions) setSubtitles({ locale, captions });
-    }).catch(() => { /* The English crawl remains available if captions cannot load. */ });
+    void document.fonts.load(`600 20px ${storyFontFamily(documentLanguage(locale))}`)
+      .then(() => { if (active) setTextLayoutVersion(value => value + 1); })
+      .catch(() => { /* The platform font fallback still preserves the selected text. */ });
     return () => { active = false; };
   }, [locale]);
+
+  useEffect(() => {
+    if (locale === 'en') return;
+    let active = true;
+    void loadStorySubtitles(locale).then(captions => {
+      if (!active) return;
+      if (!isValidSceneSubtitles(captions, scene, cues.length)) throw new Error('Story subtitles unavailable');
+      setSubtitles({ locale, scene, captions });
+      setSubtitleError(undefined);
+    }).catch(() => {
+      if (!active) return;
+      setSubtitleError(subtitleKey);
+      reportLocalizationFailure(locale, `story-subtitles/${scene}`, 'missing');
+    });
+    return () => { active = false; };
+  }, [locale, scene, cues.length, subtitleKey, subtitleAttempt]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -152,7 +192,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       if (canvas.width === w && canvas.height === h) return;
       try {
         canvas.width = w; canvas.height = h;
-        cinematic.resize(w, h);
+        cinematic.resize(w, h, ratio);
         const fadeElapsed = transition.phase === 'leaving' ? Math.max(0, performance.now() - transition.startedAt) : 0;
         paint(visualMs + fadeElapsed);
       } catch { showCaptions(); }
@@ -333,7 +373,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
           const surface = document.createElement('canvas');
           surface.width = width; surface.height = height;
           return surface;
-        }, appearance, definition);
+        }, appearance, () => presentationRef.current);
         resize();
         if (cinematic) { resizeObserver?.observe(canvas); setArtReady(true); }
       } catch { if (!disposed && transition.phase !== 'leaving' && transition.phase !== 'returning') showCaptions(); }
@@ -357,16 +397,24 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     };
   }, [definition, cues, initialPhase, preview, withAudio, unlocked, prepareAudio]);
 
-  return <section ref={dialogRef} className="story-briefing" role="dialog" aria-modal="true" tabIndex={-1} aria-label={definition.title}
+  return <section ref={dialogRef} className="story-briefing" role="dialog" aria-modal="true" tabIndex={-1} aria-label={localizedStoryTitle(scene, locale, titles.pack) ?? briefingLabel}
     data-phase={phase} data-overlap={phase === 'covering' && coverBlend ? true : undefined} style={fadeStyle}
     onKeyDown={event => { if (event.key === 'Escape') exitRef.current(); }}>
     <div className="story-briefing-content">
       <div className="story-briefing-frame" data-ready={artReady || undefined}>
-        <canvas ref={canvasRef} aria-hidden="true" />
+        <canvas ref={canvasRef} aria-hidden="true" lang={documentLanguage(locale)} data-crawl-language={documentLanguage(locale)} />
         {caption && <p className={artReady ? 'story-briefing-subtitle' : 'story-briefing-caption'}
           data-translated={Boolean(translation) || undefined}
           lang={translation ? documentLanguage(locale) : 'en'}>{caption}</p>}
       </div>
+      {(subtitleError === subtitleKey || titles.failed || cardLanguage.failed) && <div className="story-briefing-subtitle-error" role="alert" lang={documentLanguage(locale)}>
+        <p>{t('Content unavailable. Please retry.')}</p>
+        <button type="button" onClick={() => {
+          if (subtitleError === subtitleKey) { setSubtitleError(undefined); setSubtitleAttempt(attempt => attempt + 1); }
+          if (titles.failed) titles.retry();
+          if (cardLanguage.failed) cardLanguage.retry();
+        }}>{t('Retry')}</button>
+      </div>}
       {withAudio && offerAudioRetry && phase === 'briefing' &&
         <button className="story-briefing-audio" type="button" onClick={() => retryAudioRef.current()}>{retryLabel}</button>}
       <button className="story-briefing-skip" type="button" disabled={phase !== 'briefing'} onClick={() => exitRef.current()}>{skipLabel}</button>

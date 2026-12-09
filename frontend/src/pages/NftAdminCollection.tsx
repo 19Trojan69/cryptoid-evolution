@@ -1,3 +1,4 @@
+import { paintSource } from '../locales/paint';
 import { useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { arcadeRankIds, arcadeStickerAlbumName } from '../../../backend/src/galaxyArcadeStickerSchema.ts';
@@ -20,6 +21,7 @@ import { retroMiniGamesName } from './galaxyArcadeRecords';
 import { allPlayerColors, playerSkins, shipFactoryPaint, shipPaintAvailable, shipSaveNetwork } from './shipFleet';
 import type { ShipStage } from './shipEvolution';
 import { useAdminNftArtwork } from './useAdminNftArtwork';
+import NftLocalizedText, { useNftCopy } from './NftLocalizedText';
 import { NftMusicButton, NftMusicProvider } from './NftMusic';
 import './bossNftGallery.css';
 import './adminNftCollection.css';
@@ -59,12 +61,13 @@ function StoredArtwork({ path, title }: { path: string; title: string }) {
   if (!result) return <p className="boss-nft-state" role="status">{copy.loading}</p>;
   return <figure className="admin-nft-art">
     <img src={result.artwork} alt={title} width={540} height={720} decoding="async" />
-    {result.story && <figcaption lang="en">{result.story}</figcaption>}
+    {result.story && <figcaption><NftLocalizedText source={result.story} /></figcaption>}
   </figure>;
 }
 
 function BossCollection() {
   const { t, locale } = useLocale();
+  const nft = useNftCopy();
   const [id, setId] = useState(1);
   const [edition, setEdition] = useState<keyof typeof bossEditions>('victory');
   const plan = bossEditions[edition];
@@ -75,7 +78,7 @@ function BossCollection() {
       <strong>{t('Coming to Mainnet')}</strong>
       <ul className="premium-edition-notice">
         {Object.values(premiumBossEditions).map(edition => <li key={edition.name}>
-          <strong lang="en">{edition.name}</strong> · {edition.pricePi.toLocaleString(locale)} <span>Pi</span> · {t('{count} copies per boss', {
+          <strong><NftLocalizedText source={edition.name} /></strong> · {edition.pricePi.toLocaleString(locale)} <span>Pi</span> · {t('{count} copies per boss', {
             count: edition.supply.toLocaleString(locale),
           })}
           <p>{t('{count} confirmed wins against the same boss on its level unlock its card for purchase.', {
@@ -92,12 +95,12 @@ function BossCollection() {
         const selected = bossEditionKeys.find(key => key === event.currentTarget.value);
         if (selected) setEdition(selected);
       }}>
-        {bossEditionKeys.map(key => <option key={key} value={key}>{bossEditions[key].name}</option>)}
+        {bossEditionKeys.map(key => <option key={key} value={key}>{nft.text(bossEditions[key].name) ?? t('Loading…')}</option>)}
       </select></label>
     </div>
     <NftTerms supply={plan.supply} price={'pricePi' in plan ? plan.pricePi : 0} currency="Pi"/>
     {premium ? <PremiumBossNftPreview key={path} card={premium}/>
-      : <StoredArtwork path={path} key={path} title={`${bossName(id)} · ${plan.name}`}/>}
+      : <StoredArtwork path={path} key={path} title={`${bossName(id)} · ${nft.text(plan.name) ?? t('NFTs')}`}/>}
   </>;
 }
 
@@ -122,12 +125,13 @@ function ShipCollection() {
     <NftTerms supply={shipNftMaxSupply[edition]} price={stage === 1 ? ship.price : upgrade?.pricePi} currency={stage === 1 ? 'Shards' : 'Pi'}/>
     <p>{t(stage === 1 ? 'Grey Scout is free. Other Standard ships cost Shards. The NFT is included.'
       : stage === 2 ? 'NFT included with the ship upgrade.' : 'NFT included with the ship upgrade. Requires Advanced.')}</p>
-    <StoredArtwork path={path} key={path} title={`${ship.name} · ${edition}`}/>
+    <StoredArtwork path={path} key={path} title={`${ship.name} · ${t(edition)}`}/>
   </>;
 }
 
 function RetroCollection({ uid }: { uid: string }) {
   const { t, locale } = useLocale();
+  const nft = useNftCopy();
   const [level, setLevel] = useState(5);
   const [rank, setRank] = useState(1);
   const [stage, setStage] = useState<ShipStage>(1);
@@ -141,7 +145,7 @@ function RetroCollection({ uid }: { uid: string }) {
     <Link className="boss-nft-home" to="/galaxy?album=retro" state={{ fromNfts: true, owner: uid }}>{arcadeStickerAlbumName} <span aria-hidden="true">›</span></Link>
     <div className="admin-nft-filters">
       <label>{retroMiniGamesName}<select value={level} onChange={event => setLevel(Number(event.currentTarget.value))}>
-        {stationLevels.map(station => <option key={station} value={station}>{station.toLocaleString(locale)} · {retroNftScenes[station]?.title}</option>)}
+        {stationLevels.map(station => <option key={station} value={station}>{station.toLocaleString(locale)} · {nft.text(retroNftScenes[station]?.title ?? '') ?? t('Loading…')}</option>)}
       </select></label>
       <label>{t('Rank')}<select value={rank} onChange={event => setRank(Number(event.currentTarget.value))}>
         {labels.ranks.map((name, index) => <option key={arcadeRankIds[index]} value={index + 1}>{name}</option>)}
@@ -157,7 +161,7 @@ function RetroCollection({ uid }: { uid: string }) {
         {stages.map((name, index) => <option key={name} value={index + 1}>{t(name)}</option>)}
       </select></label>
       <label>{t('Paint')}<select value={colorId} onChange={event => setPaintId(event.currentTarget.value)}>
-        {paints.map(color => <option key={color.id} value={color.id}>{t(color.name)}</option>)}
+        {paints.map(color => <option key={color.id} value={color.id}>{t(paintSource(color.name))}</option>)}
       </select></label>
     </fieldset>
     {preview && <>

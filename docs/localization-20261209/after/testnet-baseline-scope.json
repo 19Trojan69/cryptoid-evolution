@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "note": "Mainnet before/after remains the frozen Mainnet report from 7954a86. Testnet historical comparison was regenerated from the final Testnet localization scope. Each network uses the same resolved source units before/after within its comparable scope. Full current scope additionally includes explicitly classified new/other-network/external-source texts.",
+  "mainnetSourceCommit": "7954a86b604f62374386feb1dea00a88a113effd",
+  "mainnetCurrentRequired": 3174,
+  "testnetCurrentRequired": 3122,
+  "testnetComparableSourceCount": 3053,
+  "testnetScopes": {
+    "comparable": 3053,
+    "absent-historical-source": 5,
+    "other-network-document": 14,
+    "external-snapshot": 50
+  },
+  "revalidationErrors": []
+}

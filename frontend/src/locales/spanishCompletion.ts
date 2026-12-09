@@ -66,7 +66,7 @@ export const spanishCompletionTranslations: Record<string, string> = {
   "Pulse": "Pulso",
   "Pulse cannon": "Cañón de pulso",
   "Pulse weapon, calibre 8. Initial warning: 1.8 s. Afterwards": "Arma de pulso, calibre 8. Aviso inicial: 1,8 s. Después",
-  "Purchase this upgrade to unlock its card. Elite requires Advanced.": "Compra esta mejora para desbloquear su carta. Elite requiere Advanced.",
+  "Purchase this upgrade to unlock its card. Elite requires Advanced.": "Compra esta mejora para desbloquear su carta. El nivel élite requiere el nivel avanzado.",
   "Read from the current game configuration. Armour means health points, not material thickness; calibre is a relative game value, not millimetres.": "Datos de la configuración actual del juego. Blindaje significa puntos de vida, no grosor del material; el calibre es un valor relativo, no milímetros.",
   "Refresh": "Actualizar",
   "Return to Launchpad": "Volver al Launchpad",

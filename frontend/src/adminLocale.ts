@@ -1,24 +1,21 @@
-import { useEffect } from "react";
-import { hasExplicitTranslation, translate, type TranslationParams } from "./i18n.ts";
+import { translate, useLocale, type Locale, type TranslationParams } from "./i18n.ts";
 
 const adminLabels: Record<string, string> = {
   "Advanced": "Fortgeschritten", "Overdrive": "Leistungsboost", "Rapid": "Schnellfeuer",
   "Start Overdrive": "Start-Leistungsboost", "Home-Musik": "Startseitenmusik",
 };
 
-// Admin copy is authored in German. Never fall back to the English admin catalog.
-export const adminText = (source: string, params: TranslationParams = {}) => {
-  const text = (adminLabels[source] ?? (hasExplicitTranslation("de", source) ? translate("de", source) : source))
+// Retain German-authored source labels while honoring the same language choice as the game.
+// The optional default preserves callers of this standalone formatter; UI callers bind locale.
+export const adminText = (source: string, params: TranslationParams = {}, locale: Locale = "de") => {
+  if (locale !== "de") return translate(locale, source, params);
+  const text = (adminLabels[source] ?? translate("de", source))
     .replace(/\bAdvanced\b/g, "Fortgeschritten");
   return text.replace(/\{(\w+)\}/g, (placeholder, name: string) =>
     Object.hasOwn(params, name) ? String(params[name]) : placeholder);
 };
 
 export const useAdminLocale = () => {
-  useEffect(() => {
-    document.documentElement.lang = "de";
-    document.documentElement.dir = "ltr";
-    document.documentElement.dataset.complexScript = "false";
-  }, []);
-  return { locale: "de" as const, t: adminText };
+  const selected = useLocale();
+  return { ...selected, t: (source: string, params?: TranslationParams) => adminText(source, params, selected.locale) };
 };
