@@ -1,4 +1,5 @@
 import { drawIntake, drawVortexDust, paintVortex, vortexPosition } from './storyVortex.js';
+import { drawStoryLabel, storyLabelLines, storyGraphemes, storyCrawlPieces, storyFontFamily } from './storyTextLayout.js';
 
 const clamp = (value, low, high) => Math.max(low, Math.min(value, high));
 const range = (value, from, to) => clamp((value - from) / (to - from), 0, 1);
@@ -31,6 +32,8 @@ function tracked(ctx, label, x, y, spacing) {
 }
 
 export function createCinematic(ctx, assets, timeline, createSurface, appearance, presentation) {
+  const readPresentation = typeof presentation === 'function' ? presentation : () => presentation;
+  let displayScale = 1;
   let backdrop;
   let vortex;
   let width;
@@ -39,6 +42,7 @@ export function createCinematic(ctx, assets, timeline, createSurface, appearance
   let typeSize;
   let rows = [];
   let anchors = [];
+  let layoutLanguage, layoutCrawl, layoutVersion;
   const lastWord = timeline.groups.at(-1).words.at(-1).end;
   const firstWord = timeline.groups[0].words[0].start;
   const contactTime = timeline.groups.find(group => group.kind === 'contact')?.words.at(-1).start;
@@ -55,67 +59,86 @@ export function createCinematic(ctx, assets, timeline, createSurface, appearance
     backdrop = undefined;
   }
 
-  function resize(w, h) {
-    width = w;
-    height = h;
-    unit = Math.min(w, h * 0.83);
-    typeSize = unit * 0.059;
-    const maxWidth = Math.min(w * 0.715, h * 0.79);
+  function rebuildCrawl(presentation = readPresentation()) {
+    const language = presentation.language ?? 'en';
+    layoutLanguage = language; layoutCrawl = presentation.crawl; layoutVersion = presentation.textLayoutVersion;
+    const family = storyFontFamily(language);
+    const maxWidth = Math.min(width * 0.715, height * 0.79);
     rows = [];
     anchors = [{ time: 0, row: firstWord < .15 ? -.13 : -3.1, area: 0 }];
     let position = 0;
+    const fontFor = kind => `${kind !== 'story' ? 800 : 600} ${typeSize * (kind !== 'story' ? 1.08 : 1)}px ${family}`;
 
-    for (const group of timeline.groups) {
-      const accent = group.kind !== 'story';
-      const font = `${accent ? 800 : 600} ${typeSize * (accent ? 1.08 : 1)}px ${typeface}`;
-      ctx.font = font;
-      let line = [];
-
-      function addLine() {
-        if (!line.length) return;
-        const start = line[0].start;
-        const row = position++;
-        const text = line.map(word => word.text).join(' ');
-        const width = ctx.measureText(text).width;
-        let advance = 0;
-        let prefix = '';
-        const letters = [];
-        for (const [index, letter] of Array.from(text).entries()) {
-          prefix += letter;
-          const next = ctx.measureText(prefix).width;
-          const x = (advance + next - width) * .5;
-          advance = next;
-          if (letter === ' ') continue;
-          const order = ((index * 17 + row * 11 + appearance.seed) % 31) / 31;
-          letters.push({ letter, x, order });
-        }
-        rows.push({
-          text,
-          width,
-          letters,
-          font,
-          position: row,
-          kind: group.kind,
-          start,
-          end: line.at(-1).end,
-        });
-        const prior = anchors.at(-1);
-        addAnchor(Math.max(start, prior.time + 0.035), row - 0.10);
-        line = [];
+    function addRow(text, kind, start, end) {
+      const font = fontFor(kind); ctx.font = font;
+      const row = position++;
+      const width = ctx.measureText(text).width;
+      let advance = 0, prefix = '';
+      const letters = [];
+      for (const [index, letter] of storyCrawlPieces(text, language).entries()) {
+        prefix += letter;
+        const next = ctx.measureText(prefix).width;
+        const x = (advance + next - width) * .5;
+        advance = next;
+        if (!letter.trim()) continue;
+        const order = ((index * 17 + row * 11 + appearance.seed) % 31) / 31;
+        letters.push({ letter, x, order });
       }
-
-      for (const word of group.words) {
-        const candidate = [...line, word].map(item => item.text).join(' ');
-        if (line.length && ctx.measureText(candidate).width > maxWidth) addLine();
-        line.push(word);
-      }
-      addLine();
-      position += accent ? 0.76 : 0.55;
+      rows.push({ text, width, letters, font, position: row, kind, start, end });
+      const prior = anchors.at(-1);
+      addAnchor(Math.max(start, prior.time + 0.035), row - 0.10);
     }
 
-    const finalRow = rows.at(-1).position;
-    addAnchor(Math.max(lastWord + 0.15, anchors.at(-1).time + 0.12), finalRow + 0.20);
-    addAnchor(Math.max(revealTime + 1.2, lastWord + 1.35), finalRow + 10);
+    if (language.split('-')[0] === 'en') {
+      // The source-language layout retains its original recorded word timing.
+      for (const group of timeline.groups) {
+        ctx.font = fontFor(group.kind);
+        let line = [];
+        const addLine = () => {
+          if (!line.length) return;
+          addRow(line.map(word => word.text).join(' '), group.kind, line[0].start, line.at(-1).end);
+          line = [];
+        };
+        for (const word of group.words) {
+          const candidate = [...line, word].map(item => item.text).join(' ');
+          if (line.length && ctx.measureText(candidate).width > maxWidth) addLine();
+          line.push(word);
+        }
+        addLine();
+        position += group.kind !== 'story' ? 0.76 : 0.55;
+      }
+    } else {
+      // Translation lines occupy their existing cue interval. Narration, boss reveal
+      // and scene duration remain on the untouched original timeline.
+      for (const cue of presentation.crawl ?? []) {
+        ctx.font = fontFor(cue.kind);
+        const lines = storyLabelLines(ctx, cue.text, 0, maxWidth, language);
+        const weights = lines.map(text => Math.max(1, storyGraphemes(text, language).length));
+        const total = weights.reduce((sum, value) => sum + value, 0);
+        const duration = Math.max(0, Math.min(cue.end, lastWord) - cue.start);
+        let used = 0;
+        for (const [index, line] of lines.entries()) {
+          const start = cue.start + duration * used / total;
+          used += weights[index];
+          addRow(line, cue.kind, start, cue.start + duration * used / total);
+        }
+        position += cue.kind !== 'story' ? 0.76 : 0.55;
+      }
+    }
+    if (rows.length) {
+      const finalRow = rows.at(-1).position;
+      addAnchor(Math.max(lastWord + 0.15, anchors.at(-1).time + 0.12), finalRow + 0.20);
+      addAnchor(Math.max(revealTime + 1.2, lastWord + 1.35), finalRow + 10);
+    }
+  }
+
+  function resize(w, h, pixelRatio = 1) {
+    displayScale = pixelRatio;
+    width = w;
+    height = h;
+    unit = Math.min(w, h * 0.83);
+    typeSize = Math.max(unit * 0.059, 14 * displayScale);
+    rebuildCrawl();
 
     releaseBackdrop();
     backdrop = createSurface(w, h);
@@ -156,20 +179,21 @@ export function createCinematic(ctx, assets, timeline, createSurface, appearance
   }
 
   function openingTitle(time) {
+    const presentation = readPresentation();
     const opacity = smooth(time, 0, 0.65) * (1 - smooth(time, Math.max(1.05, firstWord - 0.3), Math.max(3.15, firstWord + 1.65)));
     if (opacity <= 0) return;
     const y = height * 0.277;
     ctx.save();
     ctx.globalAlpha = opacity;
     ctx.fillStyle = '#f5cc80';
-    ctx.font = `800 ${unit * .058}px ${typeface}`;
+    ctx.font = `800 ${unit * .058}px ${storyFontFamily(presentation.language)}`;
     ctx.textBaseline = 'middle';
-    tracked(ctx, presentation.heading, width / 2, y, unit * .005);
+    const titleLines = drawStoryLabel(ctx, presentation.heading, width / 2, y, unit * .005, width * .88, unit * .072, presentation.language);
     ctx.strokeStyle = 'rgba(245, 204, 128, .42)';
     ctx.lineWidth = unit * .0015;
     ctx.beginPath();
-    ctx.moveTo(width / 2 - unit * .15, y + unit * .057);
-    ctx.lineTo(width / 2 + unit * .15, y + unit * .057);
+    ctx.moveTo(width / 2 - unit * .15, y + Math.max(unit * .057, titleLines * unit * .041));
+    ctx.lineTo(width / 2 + unit * .15, y + Math.max(unit * .057, titleLines * unit * .041));
     ctx.stroke();
     ctx.restore();
   }
@@ -200,6 +224,7 @@ export function createCinematic(ctx, assets, timeline, createSurface, appearance
   }
 
   function crawl(time, reveal, reducedMotion) {
+    if (!rows.length) return;
     const scroll = scrollAt(time);
     const opticalHorizon = height * .205;
     const focus = height * .56;
@@ -301,7 +326,8 @@ export function createCinematic(ctx, assets, timeline, createSurface, appearance
   }
 
   function boss(reveal, time, unlocked, firing = false) {
-    if (!reveal) return;
+    const presentation = readPresentation();
+    if (!reveal || !presentation.boss) return;
     const titleY = height * .624;
     const shipWidth = Math.min(width * .87, height * .93) * (.75 + .25 * reveal + Math.min(Math.max(0, time - timeline.duration), 3) * .009);
     const centerY = height * (.358 + reveal * .055);
@@ -314,22 +340,26 @@ export function createCinematic(ctx, assets, timeline, createSurface, appearance
     ctx.globalAlpha = reveal;
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#edbd72';
-    ctx.font = `700 ${unit * .029}px ${typeface}`;
-    tracked(ctx, `BOSS ${String(presentation.boss.id).padStart(2, '0')}`, width / 2, titleY - unit * .099, unit * .0095);
+    const labelSize = Math.max(unit * .029, 13 * displayScale);
+    ctx.font = `700 ${labelSize}px ${storyFontFamily(presentation.language)}`;
+    drawStoryLabel(ctx, presentation.boss.label ?? '', width / 2, titleY - unit * .099, unit * .005, width * .88, labelSize * 1.25, presentation.language);
     ctx.font = `900 ${unit * .141}px ${typeface}`;
     ctx.fillStyle = '#fff1d3';
     ctx.shadowColor = 'rgba(0, 0, 0, .8)';
     ctx.shadowBlur = unit * .023;
     tracked(ctx, presentation.boss.name.toUpperCase(), width / 2, titleY, unit * .0073);
     ctx.shadowBlur = 0;
-    ctx.font = `600 ${unit * .0245}px ${typeface}`;
+    const subtitleSize = Math.max(unit * .0245, 14 * displayScale);
+    ctx.font = `600 ${subtitleSize}px ${storyFontFamily(presentation.language)}`;
     ctx.fillStyle = '#a9bac8';
-    tracked(ctx, presentation.boss.subtitle.toUpperCase(), width / 2, titleY + unit * .105, unit * .0053);
+    drawStoryLabel(ctx, presentation.boss.subtitle, width / 2, titleY + unit * .105, unit * .003, width * .88, subtitleSize * 1.25, presentation.language);
     ctx.restore();
   }
 
   function draw(time, reducedMotion = false, unlocked = false) {
     if (!backdrop) return;
+    const presentation = readPresentation();
+    if ((presentation.language ?? 'en') !== layoutLanguage || presentation.crawl !== layoutCrawl || presentation.textLayoutVersion !== layoutVersion) rebuildCrawl(presentation);
     ctx.drawImage(backdrop, 0, 0);
     if (!reducedMotion) {
       ctx.save();

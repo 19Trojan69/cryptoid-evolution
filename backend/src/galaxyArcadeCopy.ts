@@ -11,7 +11,9 @@ export type { ArcadeLocale } from "./galaxyArcadeLanguages";
 export const arcadeLocales = Object.keys(arcadeBaseWords) as ArcadeLocale[];
 
 export function arcadeLocale(language: string | null): ArcadeLocale {
-  const base = language?.trim().toLowerCase().split(/[-_]/)[0];
+  const [base, ...subtags] = language?.trim().toLowerCase().split(/[-_]/) ?? [];
+  // Explicit script wins over region; this app supplies Simplified Chinese only.
+  if (base === 'zh' && (subtags.includes('hant') || (!subtags.includes('hans') && ['tw', 'hk', 'mo'].some(region => subtags.includes(region))))) return 'en';
   return arcadeLocales.find(locale => locale === base) ?? "en";
 }
 

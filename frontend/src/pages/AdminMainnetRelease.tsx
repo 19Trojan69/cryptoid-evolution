@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { axiosClient } from "../lib/axiosClient";
-import { adminText, useAdminLocale } from "../adminLocale";
+import { useAdminLocale } from "../adminLocale";
 import { readinessLabel, readinessReason, type ReadinessCheck } from "./mainnetReadinessCopy";
 
 type ReleaseStatus = {
@@ -12,7 +12,7 @@ type ReleaseStatus = {
 };
 
 export default function AdminMainnetRelease() {
-  useAdminLocale();
+  const { t: adminText } = useAdminLocale();
   const [status, setStatus] = useState<ReleaseStatus | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -28,7 +28,7 @@ export default function AdminMainnetRelease() {
     void Promise.resolve().then(() => {
       if (!controller.signal.aborted) return load(controller.signal);
     }).catch(() => {
-      if (!controller.signal.aborted) setError(adminText("Der Freigabestatus konnte nicht geladen werden."));
+      if (!controller.signal.aborted) setError("Der Freigabestatus konnte nicht geladen werden.");
     });
     return () => controller.abort();
   }, [load]);
@@ -44,7 +44,7 @@ export default function AdminMainnetRelease() {
       });
       setStatus(data);
     } catch {
-      setError(adminText("Die Änderung wurde nicht bestätigt. Bitte den aktuellen Status prüfen."));
+      setError("Die Änderung wurde nicht bestätigt. Bitte den aktuellen Status prüfen.");
       try { await load(); } catch { setStatus(null); }
     } finally { setBusy(false); }
   };
@@ -68,7 +68,7 @@ export default function AdminMainnetRelease() {
         </button>
         <button type="button" className="admin-button" disabled={busy} onClick={() => {
           setError("");
-          void load().catch(() => setError(adminText("Der Freigabestatus konnte nicht geladen werden.")));
+          void load().catch(() => setError("Der Freigabestatus konnte nicht geladen werden."));
         }}>{adminText("Status aktualisieren")}</button>
       </div>
       {!status && !error && <p role="status">{adminText("Freigabestatus wird geladen…")}</p>}

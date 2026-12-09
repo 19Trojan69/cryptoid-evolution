@@ -1,0 +1,31 @@
+{
+  "reason": "Preserve previous evaluated scope before generic CSS/HTML/SVG/imperative source discovery",
+  "createdAt": "2026-12-09T06:45:53.935129+00:00",
+  "previousHead": "2454d4c9afd296af77374894d86736cd1d6b2b80",
+  "records": [
+    {
+      "file": "docs/localization-20261209/before/scope-history/pre-visible-assets/revalidated-mainnet.json.gz",
+      "sha256": "7dc490bae828446448cccd99ba28413bdaab0126b6cdb8dd4200c66f0808a0b4",
+      "bytes": 2377292,
+      "byteIdentical": true
+    },
+    {
+      "file": "docs/localization-20261209/before/scope-history/pre-visible-assets/revalidated-testnet.json.gz",
+      "sha256": "4fc72caa370b03a60ae096b62b1cc5d9b0aa8f0526fd477c653979857052ef1a",
+      "bytes": 2338355,
+      "byteIdentical": true
+    },
+    {
+      "file": "docs/localization-20261209/before/scope-history/pre-visible-assets/compressed-baselines.json",
+      "sha256": "d8f3590d24395765aabfa8e4e87d95e3f13184ff722dfa94b437adad65b739f2",
+      "bytes": 1032,
+      "byteIdentical": true
+    },
+    {
+      "file": "docs/localization-20261209/before/scope-history/pre-visible-assets/vergleichbare-baselines.md",
+      "sha256": "5c5f2e2c8eff9df1011cd39ab8724f1bfbf0b8de52a9d1151f95c614a2c8a67f",
+      "bytes": 8862,
+      "byteIdentical": true
+    }
+  ]
+}

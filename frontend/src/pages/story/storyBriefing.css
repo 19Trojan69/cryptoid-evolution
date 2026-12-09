@@ -148,3 +148,20 @@
 }
 
 html[data-motion="reduced"] .story-briefing { --story-motion: 0; }
+
+.story-briefing-subtitle-error {
+  position: absolute;
+  left: 50%;
+  bottom: max(4rem, calc(env(safe-area-inset-bottom) + 3.5rem));
+  translate: -50% 0;
+  width: min(calc(100% - 2rem), 32rem);
+  padding: .65rem;
+  border-radius: .4rem;
+  background: #03060be6;
+  color: #edf1f5;
+  text-align: center;
+  font: 500 .95rem / 1.4 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.story-briefing-subtitle-error p { margin: 0 0 .4rem; }
+.story-briefing-subtitle-error button { min-height: 44px; padding: .3rem .8rem; }

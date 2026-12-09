@@ -1,3 +1,9 @@
+import { completionTranslations } from './locales/completion/index.ts';
+import editorialCorrections from './locales/editorialCorrections.json' with { type: 'json' };
+import backendMessages from './locales/backendMessages.json' with { type: 'json' };
+import storyLabels from './locales/storyLabels.json' with { type: 'json' };
+import standaloneUi from './locales/standaloneUi.json' with { type: 'json' };
+import dataDisplay from './locales/dataDisplay.json' with { type: 'json' };
 import { purchaseEnvironmentTranslations } from "./locales/purchaseEnvironment.ts";
 import { authEnvironmentTranslations } from "./locales/authEnvironment.ts";
 import { mainnetPreviewTranslations } from "./locales/mainnetPreview.ts";
@@ -44,11 +50,21 @@ for (const [locale, entries] of Object.entries(playerMenuTranslations)) {
   for (const [source, translated] of Object.entries(entries)) localeCatalog[locale][source] ??= translated;
 }
 
+for (const [locale, entries] of Object.entries(completionTranslations)) Object.assign(localeCatalog[locale] ??= {}, entries);
+for (const [locale, entries] of Object.entries(editorialCorrections)) Object.assign(localeCatalog[locale] ??= {}, entries);
+for (const [locale, entries] of Object.entries(backendMessages)) Object.assign(localeCatalog[locale] ??= {}, entries);
+for (const [locale, entries] of Object.entries(storyLabels)) Object.assign(localeCatalog[locale] ??= {}, entries);
+for (const [locale, entries] of Object.entries(standaloneUi)) Object.assign(localeCatalog[locale] ??= {}, entries);
+for (const [locale, entries] of Object.entries(dataDisplay)) Object.assign(localeCatalog[locale] ??= {}, entries);
+
 import { languageLabels, supportedLanguages, resolveLocale, documentLanguage, localeDirection, complexScript, type Locale } from './locales/config.ts';
 import { languagePreferences, deviceLanguages, LANGUAGE_STORAGE_KEY } from './locales/preferences.ts';
 export type { Locale } from './locales/config.ts';
 export { resolveLocale } from './locales/config.ts';
 export const languages = supportedLanguages;
+// Both authored branches express exactly the same collection hull note.
+localeAliases['Diese Baureihe wird von Spielern UND gegnerischen Flotten eingesetzt. Die Silhouette verrät keine Zugehörigkeit; Gegnerwerte richten sich nach ihrer eigenen Klasse und dem Level.'] = 'This hull family is used by BOTH players and enemy fleets. Its silhouette does not identify allegiance; enemy stats depend on their own class and level.';
+
 const translations: Partial<Record<Exclude<Locale, "en">, Record<string, string>>> = {
   de: {
     "Signed in as": "Eingeloggt als", "Signing in…": "Anmeldung läuft …", "Open PiNet": "PiNet öffnen",
@@ -249,7 +265,7 @@ const failedMissionTranslations: Partial<Record<Locale, string>> = {
 const evolutionShopTranslations: Partial<Record<Locale, Record<string, string>>> = {
   de: {
     "Planned price": "Geplanter Preis", "Price unavailable": "Preis nicht verfügbar",
-    "Purchases locked": "Kauf gesperrt", "Total with Advanced": "Gesamt mit Advanced",
+    "Purchases locked": "Kauf gesperrt", "Total with Advanced": "Gesamt einschließlich fortgeschrittener Stufe",
     "Additional ship": "Weiteres Exemplar", "Starter issued free; price is for an additional ship.": "Startschiff kostenlos erhalten; der Preis gilt für ein weiteres Exemplar.",
     "Buy with Test-Pi": "Mit Test-Pi kaufen",
     "Choose a ship type to compare its stages. Advanced and Elite are permanent Pi upgrades; colors stay separate.": "Wähle ein Schiff und vergleiche seine Stufen. Advanced und Elite sind dauerhafte Pi-Upgrades; Farben bleiben separat.",
@@ -322,7 +338,7 @@ const guideTranslations: Partial<Record<Locale, Record<string, string>>> = {
     "Hangar & Testnet": "Hangar & Testnet", "Expand your fleet": "Erweitere deine Flotte",
     "Grey Scout is free. Use earned Shards for available Standard ships.": "Grey Scout ist kostenlos. Für verfügbare Standardschiffe verwendest du verdiente Shards.",
     "On Testnet, ten Standard hulls are available, including Grey Scout. The remaining ten are visible as PLANNED FOR MAINNET and cannot be newly bought here.": "Auf Testnet sind zehn Standardrümpfe einschließlich Grey Scout verfügbar. Die übrigen zehn sind für Mainnet geplant und hier nicht neu kaufbar.",
-    "Advanced and Elite ship stages, armor and new start power-up purchases are marked PLANNED FOR MAINNET. Previously owned items remain usable.": "Advanced- und Elite-Schiffsstufen, Panzerung und neue Start-Power-up-Käufe sind für Mainnet geplant. Bereits vorhandene Gegenstände bleiben nutzbar.",
+    "Advanced and Elite ship stages, armor and new start power-up purchases are marked PLANNED FOR MAINNET. Previously owned items remain usable.": "Fortgeschrittene und Elite-Schiffsstufen, Panzerung und neue Start-Power-up-Käufe sind als FÜR MAINNET GEPLANT gekennzeichnet. Bereits vorhandene Gegenstände bleiben nutzbar.",
     "Only weapon shots can currently be purchased with Test-Pi. Test-Pi purchases require a connected Pi account; Shards and collectible awards have no Pi or cash value.": "Derzeit kannst du nur Waffenschüsse mit Test-Pi kaufen. Dafür brauchst du ein verbundenes Pi-Konto; Shards und Sammelabzeichen haben keinen Pi- oder Geldwert.",
     "Progress & settings": "Fortschritt & System", "Find your way around": "Alle Funktionen im Blick",
     "The home screen opens Hangar, Shop, Weapons, Power-ups, Progress, Rewards and Top 100.": "Vom Startbildschirm erreichst du Hangar, Shop, Waffen, Power-ups, Fortschritt, Belohnungen und Top 100.",
@@ -356,7 +372,7 @@ const quickAccessTranslations: Partial<Record<Locale, Record<string, string>>> =
     "End test mode": "Testmodus beenden",
     "Game description": "Spielbeschreibung", "Ship shop": "Schiff-Shop", "Ship evolution": "Schiff-Upgrades", "Metallic colors": "Metallic-Farben", "Music & sound": "Musik & Sound", "Display & effects": "Anzeige & Effekte", "Vibration": "Vibration", "Illustrated guide": "Bildübersicht", "Shards & combos": "Shards & Kombos", "Boss stickers": "Boss-Sticker", "Bonus medals": "Bonus-Medaillen", "Chain milestones": "Chain-Meilensteine", "Admin center": "Admin-Zentrale", "Privacy policy": "Datenschutz", "Terms of service": "Nutzungsbedingungen", "Back to quick access": "Zurück zum Schnellzugriff",
     "Defend Earth. Evolve your fleet.": "Verteidige die Erde. Entwickle deine Flotte.", "Cryptoid Evolution is an arcade space shooter. Pilot your ship, defeat formations and bosses, collect boosts and build your fleet.": "Cryptoid Evolution ist ein Arcade-Weltraumshooter. Steuere dein Schiff, besiege Formationen und Bosse, sammle Power-ups und baue deine Flotte aus.",
-    "Ships at a glance": "Schiffe auf einen Blick", "Recognize your ship stages and the boss hulls before your mission.": "Lerne vor deiner Mission die Schiffsstufen und die Boss-Schiffe kennen.", "Standard, Advanced and Elite share the same ship design, with increasingly reinforced parts.": "Standard, Advanced und Elite behalten dieselbe Bauform und erhalten zunehmend verstärkte Bauteile.", "Bosses have their own silhouettes, weapon turrets and engine positions. Their appearance differs from the normal ships.": "Bosse haben eigene Silhouetten, Geschütztürme und Triebwerkspositionen. Sie unterscheiden sich optisch von den normalen Schiffen.", "Standard ship": "Standardschiff", "Advanced ship": "Advanced-Schiff", "Elite ship": "Elite-Schiff", "Boss ship": "Boss-Schiff",
+    "Ships at a glance": "Schiffe auf einen Blick", "Recognize your ship stages and the boss hulls before your mission.": "Lerne vor deiner Mission die Schiffsstufen und die Boss-Schiffe kennen.", "Standard, Advanced and Elite share the same ship design, with increasingly reinforced parts.": "Die Standard-, fortgeschrittene und Elite-Stufe nutzen dieselbe Schiffsform mit zunehmend verstärkten Bauteilen.", "Bosses have their own silhouettes, weapon turrets and engine positions. Their appearance differs from the normal ships.": "Bosse haben eigene Silhouetten, Geschütztürme und Triebwerkspositionen. Sie unterscheiden sich optisch von den normalen Schiffen.", "Standard ship": "Standardschiff", "Advanced ship": "Fortgeschrittenes Schiff", "Elite ship": "Elite-Schiff", "Boss ship": "Boss-Schiff",
   },
 };
 const mobileMenuTranslations: Partial<Record<Locale, Record<string, string>>> = {
@@ -368,6 +384,9 @@ const mobileMenuTranslations: Partial<Record<Locale, Record<string, string>>> = 
     "Completed blocks stay saved. The current section restarts when you return.": "Abgeschlossene Blöcke bleiben gespeichert. Der aktuelle Abschnitt startet beim Fortsetzen neu.",
   },
 };
+
+import { sourceLanguage, identityException, validateTranslationValue, type TranslationFailureReason, type TranslationInspection } from './locales/validation.ts';
+import { isSupportedLocale } from './locales/config.ts';
 
 export type TranslationParams = Record<string, string | number>;
 const extraLifeTranslations: Partial<Record<Locale, Record<string,string>>> = {
@@ -384,28 +403,63 @@ for (const locale of Object.keys(languageLabels) as Locale[]) {
 const sharedNames = new Set(["Shards", "Shard", "Cryptoids", "Cryptoid", "Cryptoid Evolution", "Pi", "Test-Pi", "Testnet", "Mainnet", "NFTs", "Top 100", "Overdrive"]);
 const localizedValue = (locale: Locale, source: string, seen = new Set<string>()): string | undefined => {
   if (sharedNames.has(source)) return source;
-  const explicit = localeCatalog[locale]?.[source] ?? legacyCatalog[locale]?.[source];
-  if (explicit !== undefined) return explicit;
+  // An explicit invalid value must not be hidden by a valid older pack.
+  if (localeCatalog[locale] && Object.hasOwn(localeCatalog[locale], source)) return localeCatalog[locale][source];
+  if (legacyCatalog[locale] && Object.hasOwn(legacyCatalog[locale], source)) return legacyCatalog[locale][source];
   const shipOffer = source.match(/^Ship (\d+) · (Advanced|Elite)$/);
   if (shipOffer) {
     const template = localeCatalog[locale]?.['Ship {number} · {stage}'];
     const stage = localizedValue(locale, shipOffer[2].toUpperCase(), seen);
     if (template && stage) return template.replace('{number}', shipOffer[1]).replace('{stage}', stage);
   }
+  if (identityException(locale, source, source)) return source;
   if (seen.has(source)) return undefined;
   seen.add(source);
   const alias = localeAliases[source];
-  if (typeof alias === "string") return localizedValue(locale, alias, seen);
+  if (typeof alias === "string") return localizedValue(locale, alias, seen) ?? (locale === "en" && sourceLanguage(alias) === "en" ? alias : undefined);
   if (alias) {
     const parts = alias.map(key => localizedValue(locale, key, new Set(seen)));
     if (parts.every(part => part !== undefined)) return parts.join(" · ");
   }
   return undefined;
 };
-export const hasExplicitTranslation = (locale: Locale, source: string) => localizedValue(locale, source) !== undefined;
-export const hasTranslation = (locale: Locale, source: string) => locale === "en" || hasExplicitTranslation(locale, source);
+export const inspectTranslation = (locale: Locale, source: string, authoredLanguage = sourceLanguage(source)): TranslationInspection => {
+  const explicit = localizedValue(locale, source);
+  const value = explicit === undefined && locale === authoredLanguage ? source : explicit;
+  const englishValue = localizedValue('en', source);
+  const english = typeof englishValue === 'string' && englishValue.trim() ? englishValue : source;
+  return validateTranslationValue({ locale, source, value, english, authoredLanguage });
+};
+/** Explicit means a valid catalog value or a documented invariant, never an English fallback. */
+export const hasExplicitTranslation = (locale: Locale, source: string) => {
+  const value = localizedValue(locale, source);
+  const nativeValue = value === undefined && locale === 'de' && sourceLanguage(source) === 'de' ? source : value;
+  return validateTranslationValue({ locale, source, value: nativeValue, english: typeof localizedValue('en', source) === 'string' ? localizedValue('en', source)! : source }).valid;
+};
+export const hasTranslation = (locale: Locale, source: string) => inspectTranslation(locale, source).valid;
+export type LocalizationFailure = { locale: Locale; source: string; reason: TranslationFailureReason; count: number };
+const localizationFailures = new Map<string, LocalizationFailure>();
+let failureHandler: ((failure: LocalizationFailure) => void) | undefined;
+/** Bounded local diagnostics; no account data, network request, timer or telemetry. */
+export const getLocalizationFailures = (): readonly LocalizationFailure[] => [...localizationFailures.values()].map(value => ({ ...value }));
+export const resetLocalizationFailures = () => { localizationFailures.clear(); };
+export const setLocalizationFailureHandler = (handler?: (failure: LocalizationFailure) => void) => { failureHandler = handler; };
+export const reportLocalizationFailure = (locale: Locale, source: string, reason: TranslationFailureReason) => {
+  if (!isSupportedLocale(locale)) return;
+  const key = `${locale}:${reason}:${source}`;
+  const previous = localizationFailures.get(key);
+  const failure = { locale, source, reason, count: (previous?.count ?? 0) + 1 };
+  if (previous || localizationFailures.size < 1000) localizationFailures.set(key, failure);
+  failureHandler?.(failure);
+  if (!previous && typeof window !== 'undefined' && typeof CustomEvent !== 'undefined')
+    window.dispatchEvent(new CustomEvent('cryptoid-localization-error', { detail: failure }));
+};
 export const translate = (locale: Locale, source: string, params: TranslationParams = {}) => {
-  const text = localizedValue(locale, source) ?? localeCatalog.en?.[source] ?? source;
+  const result = inspectTranslation(locale, source);
+  if (!result.valid) reportLocalizationFailure(locale, source, result.reason!);
+  // Emergency rendering keeps the game usable; the failure above remains observable to QA.
+  const fallback = localizedValue('en', source);
+  const text = result.value ?? (typeof fallback === 'string' && fallback.trim() ? fallback : source);
   return text.replace(/\{(\w+)\}/g, (placeholder, name: string) => Object.hasOwn(params, name) ? String(params[name]) : placeholder);
 };
 export const useLocale = () => {
@@ -415,6 +469,12 @@ export const useLocale = () => {
     document.documentElement.lang = documentLanguage(locale);
     document.documentElement.dir = localeDirection(locale);
     document.documentElement.dataset.complexScript = String(complexScript(locale));
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[data-i18n-content]')) {
+      const source = meta.dataset.i18nContent;
+      if (!source?.trim()) continue;
+      const content = translate(locale, source);
+      if (meta.content !== content) meta.content = content;
+    }
   }, [locale]);
   useEffect(() => {
     const update = () => {

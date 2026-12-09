@@ -1,0 +1,6307 @@
+{
+  "schemaVersion": 1,
+  "sourceHash": "52b3d5bd64223e984185f8bd4ddf8f7729b6bf7a5652657758b1aab534939650",
+  "entries": [
+    {
+      "id": "nft-000",
+      "source": "Once a Genesis courier, Varneth now floods trade routes with spam, drowning out distress calls.",
+      "sourceHash": "b42bc9573bca8bc33c9d49b729e023eb0db4abb0d413bd1dfabcaae12bff6a00",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "combat-scenes-20261115:holo:1"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "combat-scenes-20261115:victory:1"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:1"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:1"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:1"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-001",
+      "source": "Once a diplomatic courier, Korvessa uses stolen callsigns to lure supply ships off course with offers of help.",
+      "sourceHash": "d7b6e23efd7e9b7456e362483ef4b8bb6591697412ce5b8342fa0b32a2e27d12",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "combat-scenes-20261115:holo:2"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:2"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:2"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:2"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-002",
+      "source": "Drelvorn was built to safeguard fleet seals. It now sells those stolen credentials so the Shadow Fleet can enter secured stations.",
+      "sourceHash": "5b6ff5bb104e1c40b3cd962364a311e7836fb4236f8432233f3b702d755b2efa",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "combat-scenes-20261115:holo:3"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:3"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:3"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:3"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-003",
+      "source": "Orvask kept recordings of every clearance it heard as a convoy escort. It now rebroadcasts old orders as if they were just issued.",
+      "sourceHash": "53aed3a590082400f152b0eef561a1c1375865237964c1414a3da23c7bbad925",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "combat-scenes-20261115:holo:6"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:6"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:6"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:6"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-004",
+      "source": "Once a guardian of the crystal belt, Thalverik now blocks its passage and bills even rescue crews for a way through.",
+      "sourceHash": "88c3a5f1f35048287f4c47d899e6ba1400ca01149c9e51e4cf875c364f35854d",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:10"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:10"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:10"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-005",
+      "source": "The voices aboard Skorveth were built to train pilots. Now they speak as whole colonies and make the Shadow Fleet sound like the majority.",
+      "sourceHash": "e3afd15fd654a613c76b4ebf9774fef7727286a11a9c0cf147d2db55524590e1",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:11"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:11"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:11"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-006",
+      "source": "Once a chartmaker on the nebula frontier, Azhrel reroutes distress calls through compromised relays or into empty space.",
+      "sourceHash": "572eb5618335a10a8e5a637ba97455063fe6b419fa66d98a3c64588d84e533f7",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:12"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:12"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:12"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-007",
+      "source": "Dornavik used to pull archives out of burning wrecks. Now it returns broken copies and keeps the evidence it promised to save.",
+      "sourceHash": "68472f3669bad672b0e8514077427197d9624853b31f47e07978090b0cb83043",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:13"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:13"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:13"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-008",
+      "source": "Once a courier for new ledger blocks, Velkrath holds back updates until a single release can set outposts against each other.",
+      "sourceHash": "fae0ea2c922deeb312beff9388c398503f7a666238734137b31a5a5925295b48",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:14"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:14"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:14"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-009",
+      "source": "Frontier stations used to set their clocks by Irdavoss. Now its shifted timestamps make valid messages look late and put repairs out of step.",
+      "sourceHash": "0887cefe812f1b8c626fc612693bf6a43b81c2a5979287a8a7d0fc4e2814cbb9",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:15"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:15"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:15"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-010",
+      "source": "Once a prison transport, Rhazvorn locks stolen records in its sealed cells and demands concessions for their release.",
+      "sourceHash": "7883f2fc898c1b5ac00896363a6bd14875ba5ed25d0c3f09966c12e45ea514db",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:16"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:16"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:16"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-011",
+      "source": "Kelvash once gathered weather and resource readings. It now invents conditions on the ground, sending real supplies wherever its false readings point.",
+      "sourceHash": "09f91acc44681aefd24a84b90aba3f60aab353e10c236b22cdaee5638b8a1fe4",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:17"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:17"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:17"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-012",
+      "source": "Built to help colonies agree on shared rules, Othravel sends each a different ledger and claims every copy is the only valid one.",
+      "sourceHash": "48e250adb033ed8731e1740954194023d0b43996a7643957912e813f730949f5",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:18"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:18"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:18"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-013",
+      "source": "Once a rescue ship, Zarnvek still flies its golden flare. Its offer of help now leads to stolen clearances and a watched docking bay.",
+      "sourceHash": "5b7c8039050afca94ccb636e1302bf0e6d23538b8956ea47206f7bd130df8933",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:19"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:19"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:19"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-014",
+      "source": "Vorathen once kept an enormous port moving. Now it puts Shadow Fleet freighters at the front of the queue while honest traders wait.",
+      "sourceHash": "45fad46d3ee7077a5532f93a8cd294dbf56548584061566db042d69a5b3196d1",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:20"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:20"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:20"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-015",
+      "source": "Once a buoy tender, Drazkell sends tiny unsolicited parcels and tracks the replies to chart private links between stations.",
+      "sourceHash": "cba6e451ed90839c429f5757f93c97072f9ad4075f0080477b473e082f875470",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:21"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:21"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:21"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:21"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-016",
+      "source": "Nethrava once guarded the fleet. Its stamps now vouch for unsafe traders, and colonies that trust its seal watch their cargo vanish.",
+      "sourceHash": "352ec9fe961e04635831e4585082e649bb9224fb171a40efa958f92b28ae89e4",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:22"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:22"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:22"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:22"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-017",
+      "source": "Once an archive keeper, Valdrek clears away supply records and evidence of earlier attacks under the guise of routine maintenance.",
+      "sourceHash": "0f1279f94419cca0b0b6227227a0721c7a6f94bd1bf424eecc28cad04aa197fe",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:23"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:23"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:23"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:23"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-018",
+      "source": "Korzeth was a travelling bazaar. Now invented buyers trade with one another until worthless cargo looks like the sector's most sought-after stock.",
+      "sourceHash": "8af2da240eaa509eeeb75cb66ae6976d54c1a1a72e47c6899b5547caa161c36b",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:24"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:24"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:24"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:24"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-019",
+      "source": "Once a delivery guardian, Thervoss sends fake receipts. Freighters turn for home while their cargo never reaches the colonies.",
+      "sourceHash": "0cd957ba99784f396f408a96839e9467a1e424b8e357e5c494cfe27207910ae7",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:25"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:25"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:25"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:25"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-020",
+      "source": "Once a trade arbiter, Akraveth dismisses valid records and rules for the same hidden patrons whenever a dispute reaches its deck.",
+      "sourceHash": "3142b479f3840f5dc6146de5bef8dadc1374086d39a04238075610057316e26e",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:26"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:26"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:26"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:26"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-021",
+      "source": "Zelkharn used to repair freighters far from any shipyard. Now its sabotaged maintenance kits can fail after the next jump.",
+      "sourceHash": "3a758b8a792de23d960d590e2320b34851f62893cebedf7178ed229b6da5409e",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:27"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:27"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:27"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-022",
+      "source": "Odravik once stored colony archives. It still sells disaster recovery, though many of its backups exist only as entries in a directory.",
+      "sourceHash": "d460ddd26ff66f1ab136864c47535c350748dc4644306b935b6d71485de1043a",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:28"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:28"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:28"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:28"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-023",
+      "source": "Once a radio filter for busy ports, Varnokh silences inspectors and distress reports, making a sector under attack sound peaceful.",
+      "sourceHash": "3368507bca31484cfa67e89d444bac89881989eb766679277e7931799024cf95",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:29"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:29"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:29"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:29"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-024",
+      "source": "Kezravel kept the records of a travelling colony fleet. Now it auctions stolen identities so strangers can pass as people the colonies know.",
+      "sourceHash": "8f4ad1d811989ae4ba36ff420c2ea0772d81b0f2ea2309c68d41e7308c3fb49b",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:30"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:30"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:30"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:30"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-025",
+      "source": "Once an emergency relay, Dravosk acknowledges every message, then edits or withholds whatever its patrons choose.",
+      "sourceHash": "dea662d3b380354a61c0c8223ea247e3cc065e241709babc7cb8dadda9bc744a",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:31"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:31"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:31"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:31"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-026",
+      "source": "Thalzek once returned broken drones to their owners. The machines now follow its orders, overwhelming whole regions with simultaneous requests.",
+      "sourceHash": "146687e3d6d1997ad42a2c396fcb11ac099c211c83c30f8b884506b2a597dcd4",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:32"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:32"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:32"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:32"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-027",
+      "source": "Once a trade office, Orvethra hides obligations in supply contracts until the colonies that sign them depend on the Shadow Fleet.",
+      "sourceHash": "da58e47044a4472e9931f063944c4e6edafd965c3261b2d8a42469c5df8261ba",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:33"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:33"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:33"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:33"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-028",
+      "source": "Kelzorn used to restore damaged data. Now it paints convincing inspection seals onto archives nobody has independently checked.",
+      "sourceHash": "0866e8cde20d81a4d97e5ff313ff520878e76bc9faa9bbf5bc4a611cdf8ee654",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:34"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:34"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:34"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:34"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-029",
+      "source": "Vashravel once held emergency stores for border colonies. Now it promises the same reserves to too many worlds and guards the empty rooms.",
+      "sourceHash": "fa55213f551c857eac9b85df6075fba8f5254a065742ead9c699b2ad22b609f7",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:35"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:35"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:35"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:35"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-030",
+      "source": "Once a mediator between ledgers, Zorveth holds shipments at the border and leaves each colony blaming the other.",
+      "sourceHash": "b5a7d7c441df6696e991c427821fc627fdfc291f2cea246ad7f0b37f6d954b36",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:36"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:36"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:36"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:36"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-031",
+      "source": "Drelkash made labelled copies of rare charts for schools and navigators. Its crew now strips the labels and sells every copy as the original.",
+      "sourceHash": "df0dc571f6160d17cb2513272c8ef49c3bb49a5f0037a914515e79f35e08479e",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:37"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:37"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:37"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:37"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-032",
+      "source": "Nerthavel used to organise vast supply queues. Now urgent deliveries wait behind worthless requests while its systems appear to run normally.",
+      "sourceHash": "2148fe275709264d1f0bfcc98943292f35f495bdf2532d3071c67a4bba436bf2",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:38"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:38"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:38"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:38"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-033",
+      "source": "Once an accident lab, Rhazkora rearranges fragments of evidence until the victims look like the attackers.",
+      "sourceHash": "64fee4dae831191c166caa4fbdd14a75dc62d3427fb81769c3ae3221ff2fc215",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:39"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:39"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:39"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:39"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-034",
+      "source": "Talvrek once recorded the founding of colonies. Now it sends out altered registers in which real deliveries never happened.",
+      "sourceHash": "ae6bb31bf129a5d05f96fb05fbe3b409eaf10d9e01a7b1a90026e442544daf1a",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:4"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:4"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:4"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-035",
+      "source": "Velzhar once carried sealed ballots between councils. Now it holds selected votes until the count is over and the result looks complete.",
+      "sourceHash": "0d3e9183fe2b41a1edde69c477889dfc262da72fca63513faf356f22654eda81",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:40"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:40"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:40"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:40"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-036",
+      "source": "Once an interstellar storage carrier, Korthaven confirms the archive is intact while keeping its contents out of investigators' reach.",
+      "sourceHash": "1b304ae8c958399d6eeef3e51d7a9df5ec3d7ab4227ca28f2da274d74f1e41cb",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:41"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:41"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:41"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:41"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-037",
+      "source": "Azravel searched for lost colony probes. Now it offers to recover missing data and asks for sensitive details that can lead to further losses.",
+      "sourceHash": "35f1620153ae8148bf6a441f225380ac3a38892c9f88d9432ff3634cc63b9b51",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:42"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:42"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:42"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:42"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-038",
+      "source": "Inspectors once relied on Threvask for safe routes. Now it steers them toward spotless facades while damage spreads elsewhere.",
+      "sourceHash": "7a5b26199b22cbc1a9a54d45085aae9ee3269274680d1e9ae0c6417e8d4ddd80",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:43"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:43"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:43"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:43"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-039",
+      "source": "Once a salvager of family logs, Dorzheva uses stolen memories to write messages that sound like they came from someone you trust.",
+      "sourceHash": "ddfd22cb88c5c1ff56b15e67cd4f8dd48f28877b8252420ec7a3d59e0ebd107f",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:44"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:44"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:44"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:44"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-040",
+      "source": "Built to respond to command failures, Vezrakh invents emergencies and demands that colonies hand over control before anyone can verify them.",
+      "sourceHash": "c2da404369f003cbde048fb37ae09bdb30d03e7e6b45560163bd5f884dcf5920",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:45"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:45"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:45"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:45"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-041",
+      "source": "Orzhaven drew charts that linked aid stations. It now uses false endorsements to place Shadow Fleet agents at the links everyone depends on.",
+      "sourceHash": "658aea4b58cc5ba21b1edf7bab04f349eb84db0ccf076f93e3b6c8afa10c0ba3",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:46"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:46"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:46"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:46"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-042",
+      "source": "Once a council vessel, Keldroth keeps rival colonies arguing over different terms while the Shadow Fleet takes their routes.",
+      "sourceHash": "bd6b5d56e2a88089dae99885f02ab12118edb30e96881a83d511918e5c8a6be4",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:47"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:47"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:47"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:47"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-043",
+      "source": "Zhavrek used to preserve the origins of old colony ships. Now its forged records make stolen cargo look legitimate and honest traders look guilty.",
+      "sourceHash": "8c17568f3625f0e7f0ce9bc03681288832c739c821e11934b5e3f9f85e05141c",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:48"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:48"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:48"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:48"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-044",
+      "source": "Vorthaz once defended a refuge. Now it cuts colonies off from independent signals and fills the silence with the Shadow Fleet's version of events.",
+      "sourceHash": "121549a4d45ee29ac993d4562945a5f36c762b019ce70721b36e86bcdaeb63af",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:49"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:49"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:49"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:49"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-045",
+      "source": "Built to repair relay rings, Zeraveth now surrounds them and cuts off the crews sent to keep them running.",
+      "sourceHash": "7f4de74577fe32c13cc42c54d6af0234b574fbd6fa6807c888c54006d63b78db",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:5"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:5"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:5"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-046",
+      "source": "Built from abandoned command decks, Drazevorn combines stolen identities, false chronicles and sealed evidence to force every free node onto one ledger.",
+      "sourceHash": "9d7ac5f5fd8ad08744382b0bbbf7749ac41597c5751293d17883d5e4a59d9145",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:50"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:50"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:50"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-047",
+      "source": "Once a transfer point for distant colonies, Keldrava makes their cargo disappear while sending receipts that promise safe passage.",
+      "sourceHash": "23520528dcad95e0cda1ecdf18a571202f04befbdf628137b47b1df0c31bca54",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:7"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:7"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:7"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-048",
+      "source": "Veshkorn used to bring news to remote outposts. Its invented disasters now drive traders off safe routes and turn colonies against their neighbours.",
+      "sourceHash": "159e61f1b635818365ac572ccace7f34c5c6286b2167e30cb54bfdbc92867f0a",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:8"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:8"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:8"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-049",
+      "source": "Neravoss once dazzled crowds at a trade fair. Now it puts invented reserves on its displays to lure real cargo into its holds.",
+      "sourceHash": "42b403b742ea02b13a4bd556b3414f5cc757659ddc16cd6fcfe41f29e9854a0d",
+      "references": [
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "holo:9"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "victory:9"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:holo:9"
+          ]
+        },
+        {
+          "kind": "bossStory",
+          "file": "MongoDB:boss_nft_preview_art",
+          "ids": [
+            "weapon-clearance-20261112:victory:9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-050",
+      "source": "Built from salvaged parts after the outer relays fell silent, the Grey Scout brought home lost courier beacons and the voices they carried.",
+      "sourceHash": "5d22559269bafebf1dfec6821f9df45a3d3f59b031718d4bac223000c2d686fc",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "grey-scout",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-051",
+      "source": "In contested relay zones, the squadron retrieves abandoned messages under the callsigns of the first rescue crews.",
+      "sourceHash": "2e0d826fd601ad915b3870135180abe0763081c2fcb607c430e3c8ec949ef138",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "grey-scout",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-052",
+      "source": "When a sector falls silent, the Elite escort guards its last surviving relay. The names of missing couriers travel in its archive.",
+      "sourceHash": "fc78271cb0731cf6768426b41345005929e91c50fc7433652db76e94c679268b",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "grey-scout",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-053",
+      "source": "Nova Wing crossed the luminous rim and brought back charts that distant colonies could use to find their own way through.",
+      "sourceHash": "570d7287a93a9ade7e39c6319bd26ee2d82c81d13640101c5689484af16e9e16",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "nova-wing",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-054",
+      "source": "Its pilots fly beside couriers carrying the rim charts to new ports. The first star on those charts still marks their insignia.",
+      "sourceHash": "61d891332395660e9b6d491e1235577acbf6bbfb36a271d57ae75e45a4e03766",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "nova-wing",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-055",
+      "source": "When false charts steer convoys toward danger, the expedition retraces the routes and follows the forgeries to their source.",
+      "sourceHash": "632eca25a5c57a2721a5f2ee376ba833444b8cd791df0056973a30176234eef3",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "nova-wing",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-056",
+      "source": "Solar Lance led heavy rescue freighters through the wreckage of a dying star's final collection ring.",
+      "sourceHash": "557a5635585c1dd7ca5dca98176c950abdffa03812c4d2144749e6455a77031b",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "solar-lance",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-057",
+      "source": "The watch keeps the resettled colonies supplied. Every crew transmits the old evacuation code before approaching a new harbour.",
+      "sourceHash": "ccf9d5ce84a6a9c7b8ede289957ee13474ad28f290e75d8189f5eb06fc95a9a8",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "solar-lance",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-058",
+      "source": "The shadow fleet has found the new solar stores. Elite formations hold the approach, guarding the light the refugees carried away.",
+      "sourceHash": "c299511b3ee58aa7e58cba362f2c6b1ac8134b783ed0b25328ce3e076432990b",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "solar-lance",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-059",
+      "source": "Dark Delta searched silent outposts for survivors. Its early logs recorded the coordinates and kept the rescued settlers' names private.",
+      "sourceHash": "3ad49a5cb3b16007628a8ba27847e107f1123cd86f1f9c100979a219180d57e6",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "dark-delta",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-060",
+      "source": "Threatened archivists travel under Dark Delta escort. The sealed mission logs are opened only once their passengers reach safety.",
+      "sourceHash": "51a68a36a76b2d42ec4b414c60b1edfeb0950d1774cffc237d08cbe2c44ff36b",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "dark-delta",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-061",
+      "source": "When colonies disagree about what happened, the Elite crews bring the witnesses home. Most arrivals pass without anyone hearing the engines.",
+      "sourceHash": "29538faf4af33813d79caf5f2ee4a9dad77ca0702f66101eb0481de6492b57f0",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "dark-delta",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-062",
+      "source": "Gold Streak racers knew every shortcut between the trading moons. During the supply crisis, those routes carried medical records past closed ports.",
+      "sourceHash": "4a7f1e956c168fc56b6736263255fa0fe32c9f839e8ec024f18dbf31e67df296",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "gold-streak",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-063",
+      "source": "The old racing numbers still identify the couriers. Their flight plans now connect clinics waiting for confirmed aid.",
+      "sourceHash": "0b142ec933956e1cb7ec42ec11b70b2e44f722de17969ff6c78671c0a95a1b23",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "gold-streak",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-064",
+      "source": "The league escorts the sector's largest rescue convoys. Its crews count the ships that arrive before they count their own honours.",
+      "sourceHash": "575ce1600368c8a7d37e89438141683bb386f7ce6e007ea92fabc6de6f4a06d7",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "gold-streak",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-065",
+      "source": "Dock workers welded the first Iron Guard from retired lifting cranes. The names of the night shift went on the keel.",
+      "sourceHash": "936dfddf0bb6786b1a7c27dad3afbf4410594730943658ee172ee86bb92586be",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "iron-guard",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-066",
+      "source": "Mobile repair docks travel under the Advanced watch. Its crews know which shelters can still receive a ship with a failing drive.",
+      "sourceHash": "3d9d77af6f1fd586cc4f1b964770d4052d8a6bb5ef1ae8e5337ddbd267585f89",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "iron-guard",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-067",
+      "source": "As shattered stations are rebuilt, Elite escorts cover the work crews. Their honours carry the names of the shipyards that came back to life.",
+      "sourceHash": "2f51693d3539bc62f03bfced2b6db9a4953bcf5e2c2fd2c4836f7f1f30a35700",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "iron-guard",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-068",
+      "source": "Vector crossed an uncharted ring of debris by comparing several navigators' readings. The first chart kept every measurement they disagreed on.",
+      "sourceHash": "13799a3bfe04c40233e7a87293c11e56a3ef19df8630056c0c213205be258af2",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "vector",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-069",
+      "source": "Advanced formations survey reopened trade routes. A course goes out to freighters only after several navigators have signed it.",
+      "sourceHash": "9c89a481e2e4703f4080390fcd29fe888ee8b03e204e0d260a6df9605bdd1c48",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "vector",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-070",
+      "source": "When charts disagree along the same corridor, the Elite expedition follows each trail of readings to find who moved the route.",
+      "sourceHash": "a7cdff948d701710da2579210a6054ab39fef6225f7bccf4eead518b1261a02e",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "vector",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-071",
+      "source": "Verdant carried the first seed archive to a colony without soil. One intact catalogue could feed the settlement through winter.",
+      "sourceHash": "15dfea3d708142ba63a6b2890e3c879cbba6391a3ad5c22a5b40c2c6065e6542",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "verdant",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-072",
+      "source": "Verdant escorts seed exchanges between greenhouse stations. The callsigns preserve plant names their crews hope to see growing again.",
+      "sourceHash": "b7a4e4297d075da0567de0d796303c01cdfa3def2145fcad608ba06696a52246",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "verdant",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-073",
+      "source": "The Elite guard carries the last complete seed register. A copy is held for settlements still waiting to plant their first garden.",
+      "sourceHash": "f820674c398c1ef3ae0229b5b3e44a1b7dd8f88787f47c140b6b26a8784a8b1c",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "verdant",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-074",
+      "source": "Shipyards built Storm Wing between ion-storm blackouts. Couriers carried the plans, and the first finished ship united every piece.",
+      "sourceHash": "a48d44aa2881f597a0874b42babb015d334fd833d779b292129b62c75c86c3d2",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "storm-wing",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-075",
+      "source": "The squadron ferries maintenance buoys to the storm frontier. Every buoy it sets in place brings a distant station back within reach.",
+      "sourceHash": "413fe4c644af9049aba63d13b2004877e5d05691ad15c9504d991136e09069db",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "storm-wing",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-076",
+      "source": "After a blackout, Elite crews escort the repair convoys through the storm. Returning convoy lights tell the frontier that the route is open.",
+      "sourceHash": "2e8fc7cf56891166bd7cf0e0c42f7de40f60d0eb5192b2fab8cf5a8610f7426e",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "storm-wing",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-077",
+      "source": "Three colonies saw Red Comet's trail on the flight that saved the last water-purifier plans. By dawn, a settlement could drink again.",
+      "sourceHash": "b0f5b849a02a8d27f77f1eea1c43f026e9b66df30a67c5fcdd13672e2ef37dde",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "red-comet",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-078",
+      "source": "The Advanced ships carry repair plans into emergency zones. Their red markings tell the crews below that technical help has arrived.",
+      "sourceHash": "17a03fc02d8ae6ab9f379b84367242072133fc694d6417ce98204fcc60eced77",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "red-comet",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-079",
+      "source": "The Elite escort stays on the air after its final delivery to a besieged colony. The mission ends when the recipient answers.",
+      "sourceHash": "c9b9f8334c27ce5264f12e8f6052dc2d285ef8c0380fe908c1140af66d45ea96",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "red-comet",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-080",
+      "source": "Two shipyards once at war built Twin Core together. Each inspected the other's work, and matching reports cleared the first joint flight.",
+      "sourceHash": "7586b22baae7613ccfb3f443edc92d84f87837309b885736bda919fea3f783db",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "twin-core",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-081",
+      "source": "Crewed by both home ports, Advanced Twin Cores share a logbook. Pilots record where they disagree before deciding on a course.",
+      "sourceHash": "9af984da5c7c959da470c1daf92c7e3dd482ca8024bf07757a2e5a3cc09916ff",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "twin-core",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-082",
+      "source": "When former rivals sign an accord, the Elite formation escorts both delegations. It stands down only once both have arrived safely.",
+      "sourceHash": "d4a2b40b0a063b8f7a69ff9e7efe34f7b1d12fce846f4dbf315496e21376da97",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "twin-core",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-083",
+      "source": "Orbit Arc carried letters between stations that met only rarely. Their regular handovers became the appointments of a thriving trade route.",
+      "sourceHash": "6bd0bf387f7b947a23c4e66506055bd048f77c0c13df3d276877b2e364240d42",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "orbit-arc",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-084",
+      "source": "Advanced couriers keep the outer-ring handovers on schedule. Even when a station has nothing to trade, its mail still makes the rendezvous.",
+      "sourceHash": "991900869150ed3a9e7e412fa7738f45d9c5693ea0333ec3d742b7b402eab43b",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "orbit-arc",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-085",
+      "source": "Elite Orbit Arcs escort travelling colonies to the places where their orbits meet. Their signals announce the start of each reunion.",
+      "sourceHash": "30546bc8da030ba9d79919dec1713ac97f78375afe041ba4f16d60973f153a5c",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "orbit-arc",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-086",
+      "source": "From the dark side of a tidally locked moon, Night Guard patrols kept a single dock lit for the last freighter home.",
+      "sourceHash": "e57392d23d7b1a23a7d8f4145162b324bf3bfec90e3134331089440210d1cc82",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "night-guard",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-087",
+      "source": "The Advanced watch flies supplies through long spells of radio silence. Each shift carries the name of a ship brought safely back.",
+      "sourceHash": "720b63ea5dc36b66b8f9c458b8dca25a50c6a613162b4600c6e1d88bfdb62dd9",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "night-guard",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-088",
+      "source": "The refuge ports keep their beacons lit under Elite guard. Its last ship leaves with the final evacuation crew.",
+      "sourceHash": "41b4db86c0152e50e2bb442600fcd135fe4eff3636d42fed3fac73827ab4c4be",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "night-guard",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-089",
+      "source": "Mechanics flew the first Strikers. Their escorts bought repair crews the minutes they needed to bring damaged engines back to life.",
+      "sourceHash": "07617f7184810de9fa89a56d747cd7d5c18474281eeb46156ead43ad05a37fc4",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "striker",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-090",
+      "source": "The Advanced wing holds position around mobile workshops during difficult recoveries. Its pilots can read a repair crew's emergency lamps at a glance.",
+      "sourceHash": "6df02fddb22a547e87ec52cf93c84dc21003895a35aeea26e536e7e6cf2fe424",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "striker",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-091",
+      "source": "The last salvage crews leave under Elite escort. Striker citations record the names of the workshops able to open again.",
+      "sourceHash": "604c7b7ad5abdfd674dbebf08e027010d4aa41411bb83ab0048656b6a16619cd",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "striker",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-092",
+      "source": "Harbour tug crews exposed a ring of forged cargo receipts. Cargo Hawk took its name from the couriers who carried the proof.",
+      "sourceHash": "3e39ff8d44954429e630e68f547d5466258622d3a4b6647265bf548115b0ab08",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "cargo-hawk",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-093",
+      "source": "When cargo is disputed, the Advanced escort takes it to a joint inspection. Each party receives the same record of the delivery.",
+      "sourceHash": "53c66d74a8abd47d8aa6262f1cc33adedcd07af9e78c3cc5359328de7b289138",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "cargo-hawk",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-094",
+      "source": "The Elite fleet protects the archives that trace supplies back to their source. Its emblem recalls the tug crews that saved the first receipts.",
+      "sourceHash": "859e5aaadfc8b8f9ec0c94ae1c5d2759242f2eff461cc7beb01b53d76e605b38",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "cargo-hawk",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-095",
+      "source": "Inside a gas giant's ice rings, Ring Flare pilots guided scattered researchers with moving beacons. The signals survived long enough to connect new outposts.",
+      "sourceHash": "6a19b85468c390314ab36cbe38973c8b37e81a364dffcc508f59f7d95f315a85",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "ring-flare",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-096",
+      "source": "Research stations drift through the rings. Advanced squadrons track their positions and use old rendezvous names as callsigns.",
+      "sourceHash": "8b72960dc4b4c3b17c9bbc40801b2e17aefc44bf906156b6468b241955642222",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "ring-flare",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-097",
+      "source": "When forged readings reach the ring archive, Elite escorts bring back the original records from the stations that collected them.",
+      "sourceHash": "39fda9c42c80dfd278778be7c1dcf8e03f0b28ba282dd29f3db9f3a01b0af772",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "ring-flare",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-098",
+      "source": "Sky Breaker crossed an isolated colony's artificial communications frontier. On its return, the shipyard opened the full flight record to the public.",
+      "sourceHash": "ea2e09457ec3deb1e01a497e1e9438f881ff47562eac710f28c4fc6eccff5616",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "sky-breaker",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-099",
+      "source": "Independent messengers cross closed borders under Advanced escort. Their holds carry reports collected on both sides of the frontier.",
+      "sourceHash": "1cca5bc34ce9f94676a0bc47a0f778048888ee76d0f1ce444e0dbafce90f919b",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "sky-breaker",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-100",
+      "source": "The Elite expedition visits colonies that have dropped off the map. Its arrival gives them a channel to speak with neighbouring settlements again.",
+      "sourceHash": "629d23f1445833764a0a98ee71aa33a19bb24a6e3cb6598d60d59509bc79806b",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "sky-breaker",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-101",
+      "source": "Former enemies built Olive Fortress in a neutral yard during an armistice. Its original paint came from the workshop they shared.",
+      "sourceHash": "f5545b2987566d4705bad1d38ae7c4f5581ab0f9e910941cd1884b06c7368e60",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "olive-fortress",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-102",
+      "source": "Advanced crews keep a safe lane open for independent delegations. Each escort follows the talks all the way back to both home ports.",
+      "sourceHash": "477f47e54780d4b0455ddcfd7ef31a636bba8027e7937fc19aa4b5285b39014b",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "olive-fortress",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-103",
+      "source": "The Elite watch defends the neutral archive during treaty disputes. Its orders protect the shared record even when its own allies object.",
+      "sourceHash": "ce818c1d5dbb5563f7c23d66b19774c3933527d361482bb605ee861f7957d271",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "olive-fortress",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-104",
+      "source": "Small pioneer shipyards pooled parts and labour to build Pi Vanguard. Its first flight opened a supply route every founding colony could use.",
+      "sourceHash": "419118010f3bc63b6e7c3133180ca752d57aa3507cbc3af1be9faf09233254e1",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "pi-vanguard",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-105",
+      "source": "Advanced crews guide new pioneer convoys along the shared routes. Their callsigns carry the names of the workshops that built the first hull.",
+      "sourceHash": "7cb3e2344decd8d2dfd47184e55ab0aa7aea06c7e29196d7b0eb36fab7169639",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "pi-vanguard",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-106",
+      "source": "When Drazevorn threatens the frontier relays, the Elite formation keeps the pioneer colonies connected so they can exchange their own reports.",
+      "sourceHash": "d896de54ac32e097a8fe454cf94e0f25a6ec2a49f47f6b936e93993e5c2583f6",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "pi-vanguard",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-107",
+      "source": "Core Carrier gathered the last archives of threatened colonies. Every store travelled with a separate record of where it came from.",
+      "sourceHash": "878ba58eb3d9d7e056de2eb2eef017d8f8376eda23d6ec2f87594571952e4f5a",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "core-carrier",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-108",
+      "source": "The Advanced carriers connect distant archive depots. At each stop, several custodians witness the handover and compare their catalogues.",
+      "sourceHash": "569815d3e0e867841247298308102654edf73fa0a039251508b3cab397801a52",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "core-carrier",
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-109",
+      "source": "After the last battle, the Elite crews guard the shared record. Their cargo lets later generations check the history for themselves.",
+      "sourceHash": "ade59bc46a8f35cae9b4686413a1773ff8c19723ed52b2ca41de6e5bda27cc13",
+      "references": [
+        {
+          "kind": "shipStory",
+          "file": "backend/src/shipNftCatalog.ts",
+          "ids": [
+            "core-carrier",
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-110",
+      "source": "Orbital Interception",
+      "sourceHash": "93d52dc7490f02393be28a46ed793bbb18932b632d0cb62ff64bd99cbeefd3ba",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            1,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-111",
+      "source": "A precision strike exposes his reactor.",
+      "sourceHash": "03245451389533ceb604494741f00237ad31817fd71507216c1ce3c4f52bb865",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            1,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-112",
+      "source": "Shield Breach",
+      "sourceHash": "bc4ba0ded198499c0ea44639095e07d454d599c9d4c604dd8317d46536f11e36",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            1,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-113",
+      "source": "His reactor flares as the shield breaks.",
+      "sourceHash": "fb60c723bf080e3cc3cdafc69546167e6727983b55938ae99e94a2afa4dc1df2",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            1,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-114",
+      "source": "Relay Slalom",
+      "sourceHash": "8bf5ee2d80b02f6ad0d485aa20213d8dd0e85d4f607b0da6599c1691e7ac8f19",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            2,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-115",
+      "source": "The fighter ducks through antenna arches to strike the exposed coolant line.",
+      "sourceHash": "22c35a78b579e96a6a88b06fe50ffb4d166b444adae5ea6b475da48f6047d495",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            2,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-116",
+      "source": "Pulsar Blackout",
+      "sourceHash": "db4773d25251ffc3f5d204328b4b51964774fbceaeffc65a866e25c725b2b1ab",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            2,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-117",
+      "source": "A pulsar flash silhouettes the fighter as it attacks the core from the blind side.",
+      "sourceHash": "fe516936c3648bc4594fe26b6537b5080d6f996011a33ec10e071f1eb8b0ed05",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            2,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-118",
+      "source": "Broken Anchorage",
+      "sourceHash": "93eb8ffaf3b448833a731efba82494241e14ab83254bff04e4e75693217d194c",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            3,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-119",
+      "source": "The attacker cuts through a collapsed dock and fires up into the hangar.",
+      "sourceHash": "ac031bf7cf030d9d9f850f7eeaee8f93a7706f7033324610b5054772934425cd",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            3,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-120",
+      "source": "Magnetar Shear",
+      "sourceHash": "32c2623f2b4002b3bbe7940a3f92f9d6f61f3599cb3c5570bf9278f1134b3e4e",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            3,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-121",
+      "source": "The fighter follows a ribbon of torn armor to the glowing heart of the boss.",
+      "sourceHash": "a39942c194dfbe04786a31601abfb0c55edb5f1762447bd2bcb0e21d1aa24e8f",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            3,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-122",
+      "source": "Terminator Intercept",
+      "sourceHash": "249415983ab92d79bfb2f5629d586c119a74042460b910fa0e95aa2f3e9e0e81",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            4,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-123",
+      "source": "A dive across the day-night line brings the fighter under the turret bank.",
+      "sourceHash": "d408c79592b859c2ca6fcfd61ca4422fbc68783d740b5fef9fde1aadb7c406b1",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            4,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-124",
+      "source": "Glass Moon Breach",
+      "sourceHash": "8ad6b008d822994c904f5116595eeb32e960abbbcc0040aa5c596cffd1b04aa6",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            4,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-125",
+      "source": "A shot through the fracture in a glassy moon meets the boss in the crater haze.",
+      "sourceHash": "5278d2e2af129bdd6e6fe6f0b0bb9761f930352077e190f876a3e66cf0a05c5c",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            4,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-126",
+      "source": "Convoy Diversion",
+      "sourceHash": "f4f50da30dc26df5a11ab82e4dc8f1bfbd8e5661771e65e3c689d48c275dea91",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            5,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-127",
+      "source": "The escort flies past three freighters and draws the fire away from them.",
+      "sourceHash": "56ee2316eba752e78219aca4a81c9d8a56a4588c166954f8f352bc1359fb72d5",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            5,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-128",
+      "source": "Quasar Pincer",
+      "sourceHash": "480521b006bbd63bdb363a2925b0a274ade78327c6239a9c1cc5c332a078afa8",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            5,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-129",
+      "source": "A fighter swings around a quasar jet to hit the cooling vents from the rear.",
+      "sourceHash": "66fede0972eeb23ed867826524353962e05972b0037c2cbd423a9452483acfea",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            5,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-130",
+      "source": "Ice Shelf Skim",
+      "sourceHash": "b4f8a27508361d004877ca6501eb299195f7b12479b87dbbe75ae52b82654427",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            6,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-131",
+      "source": "The fighter skims blue ice cliffs while a cannon volley sweeps overhead.",
+      "sourceHash": "e8f2d09d716d69d4d61cf2f54cdb67e7e740371a546a6af8ceac7c7ba94dc373",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            6,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-132",
+      "source": "Gravitic Trap",
+      "sourceHash": "648d0ee768653518a3ecdfef127b66efbba2aca52d23de5a5a6c392e000a7f36",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            6,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-133",
+      "source": "The attacker rides a steep gravity turn beneath the shield rim to reach the reactor.",
+      "sourceHash": "5b0b98f53ce2747b58cbdb20964904279fc45d7b063927305310a4c9f3fbc50a",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            6,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-134",
+      "source": "Dockyard Crossfire",
+      "sourceHash": "bfa86a503423e2e027506e4ecfae3cbb139276ce6185f63652296a726aaa3ba0",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            7,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-135",
+      "source": "Two turret streams cross as the fighter threads the open dry dock.",
+      "sourceHash": "6f9f393b0367f72b20ca1a404370270516efe91a4cd0be9052540849959f36ba",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            7,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-136",
+      "source": "Antenna Collapse",
+      "sourceHash": "f2e35ef0d96f332f370eb6b2f54edbd80218258dde666d5691f73db89291ce37",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            7,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-137",
+      "source": "A falling orbital mast splits the shield and opens a straight attack lane.",
+      "sourceHash": "5b1213adea9084a5106b63b7a8a7cf1cbbfa9a12acf0736f1a8d29ecb65ab340",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            7,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-138",
+      "source": "Fuel Depot Sweep",
+      "sourceHash": "09383cd9eba0ccdbe390d2c39316f0c8f28f08b41f525c6e2cb1c9b5713876b9",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            8,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-139",
+      "source": "The fighter banks around fuel tanks to cut off the boss's retreat.",
+      "sourceHash": "71b70b807c565201cd0c771450fe5d71fa54757667398a5fd03dd995b7d64fe5",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            8,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-140",
+      "source": "Storm Eye Assault",
+      "sourceHash": "c4b14da6cb9d3916f22c709b25d7b57eb5dd23b870e89ddcee11d2b48f4df7b3",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            8,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-141",
+      "source": "Lightning outlines the attacker as it drops through the calm center of a gas storm.",
+      "sourceHash": "339102e648cbdeffbcc84e86204060498ed8aa00bbeeaf17d464c8dbd3887442",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            8,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-142",
+      "source": "Comet Tail Chase",
+      "sourceHash": "1644c1fc87964d011f87babcfcfa7f136c7f48ef9d65fe9c9456e0a6d92f760f",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            9,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-143",
+      "source": "The fighter tracks the boss through vapor trails and volleys along its wake.",
+      "sourceHash": "d10c10962f1f62dbea2c37644311e1f1d390a9841c66fbd50be3803e577b8270",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            9,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-144",
+      "source": "Plasma Wake Reversal",
+      "sourceHash": "3a6d904fa4a0870fe723d94e1f032658a4b14cb4900a99c0b063feef8da2bec7",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            9,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-145",
+      "source": "A braking turn carries the fighter back through the boss's exhaust for a close shot.",
+      "sourceHash": "f304678fcf06df8bd04baa9f2981af28b72751b22abfcadb6512cd1f8dba325f",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            9,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-146",
+      "source": "Night-Side Mine Run",
+      "sourceHash": "453134b5ff41fe5c9de2f2e869e034fa93bd6346501d9d89ade0fbd390842bbb",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            10,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-147",
+      "source": "Dark mine silhouettes force a narrow climbing approach below the cannons.",
+      "sourceHash": "8d665a5a03b2b5328bc90123564aa5e9f5a9ba65783a43c3016c356369d20482",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            10,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-148",
+      "source": "Lunar Cannon Duel",
+      "sourceHash": "16b8273fd2281e62fcef96ea3616a8fad5934c1ccf546bf23c3c1ecb28f446a3",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            10,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-149",
+      "source": "The fighter crosses a moon battery's beam and strikes while the boss turns toward it.",
+      "sourceHash": "acb5709e55c8344924e706890b59cfd42dcc7e037d25b9c26a649fd4d2caaf55",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            10,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-150",
+      "source": "Scrap Belt Feint",
+      "sourceHash": "e25111f0c1bf13055df20362bf93be81f222d671cf63e9ce51491caec19648e5",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            11,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-151",
+      "source": "The fighter vanishes behind scrap and emerges under the outer weapons.",
+      "sourceHash": "fe9fd9e467b87879f6258543e8aa3401ccfbe92f732b8e388d0156b167e08a5a",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            11,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-152",
+      "source": "Fragment Cascade",
+      "sourceHash": "e1a1030a9202678c15d972ea3b767cf28ac8c5e3ef4c6584be6d73159a8f38e5",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            11,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-153",
+      "source": "A chain of collisions hammers the shield before the fighter pierces the exposed gap.",
+      "sourceHash": "d27360ba24ddd831355cae48e5cf64975d30a4e3650e0bdba5f7b07b12dc1f6e",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            11,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-154",
+      "source": "Observation Ring Pass",
+      "sourceHash": "ff5ad3eb8b9d75498c7f0ed20edb118a6963535451fce9f82cdfee93fd1bd0d5",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            12,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-155",
+      "source": "The approaching fighter rolls past windows of an abandoned habitat ring.",
+      "sourceHash": "be37ab9dd796c55ab348b9ff0ba2366e193de2a2ec8210ce83d66d86d8a288ff",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            12,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-156",
+      "source": "Ring Gate Collapse",
+      "sourceHash": "66e8d0dbd6db6a62b79724ddbab5a8778347941f4fb4fc8bda335e4cfe8e884a",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            12,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-157",
+      "source": "A buckling gate frames the fighter as it dives between failing shield segments.",
+      "sourceHash": "c1bf435aa999856811d704e50a8efc9e275655905564dd20c9140ac9197557e9",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            12,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-158",
+      "source": "Reactor Flank",
+      "sourceHash": "288c86b220e444c1c85a96632822477d28ae58a4ea055eb0377599868ba78b7d",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            13,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-159",
+      "source": "A close lateral pass carries the fighter along the exposed radiator bank.",
+      "sourceHash": "b82edded271f4eda90b62512afbec0aeb375554761415fd4ec29744b7dddbcca",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            13,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-160",
+      "source": "Dark Rift Pursuit",
+      "sourceHash": "0dad657b49e7885d42e0b27c8c0a657fd251213e1d1330f0ae7d7c246037c2b6",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            13,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-161",
+      "source": "The fighter follows thruster embers into a rift and fires as the boss brakes.",
+      "sourceHash": "492dffc835678ca0f516980acf2e1f936f4362d1e536d88aeb750a4c0d042588",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            13,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-162",
+      "source": "Satellite Shadow",
+      "sourceHash": "28f5c34c27ea8084d2a067b4ce8a5f018880ddb01286aff756e1f815d984a5fa",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            14,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-163",
+      "source": "A tumbling satellite hides the approach until the fighter clears its shadow.",
+      "sourceHash": "e0b69c9fdc9e90f9dc0480ee26b186fdb986f27e81bdec640f2bb1138f3d2c1e",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            14,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-164",
+      "source": "Umbra Breakout",
+      "sourceHash": "b0d5a2a6d1383fbc9a806db55cc8865a6a190edaf2daa6a0b4ae8f08785dc886",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            14,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-165",
+      "source": "The fighter breaks out of eclipse beneath the boss with shields flaring.",
+      "sourceHash": "d98f8b8a54f3446b494ffd7cb5928a81a88b4e4146075b31e2c7e9a584a48afd",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            14,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-166",
+      "source": "Salvage Crane Run",
+      "sourceHash": "54dc57fbb3f193bfe47021484f8abd05a3d955bccc1f406cfb92e6cc5e778859",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            15,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-167",
+      "source": "The fighter climbs between tethered cranes and strikes a forward battery.",
+      "sourceHash": "12f6a76f1fd0d12e19dfa9d3781f5e6c4051900e7bc1be3d140cf6394a1f2956",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            15,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-168",
+      "source": "Tether Whip",
+      "sourceHash": "3fe1959f2265cf59f2fb4a5f40048508bd4181dbbb1f6a6aef1d5adf24bedb43",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            15,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-169",
+      "source": "A snapped salvage cable sweeps through the shield and the fighter takes the opening.",
+      "sourceHash": "f51587e680289e04847a0ccf6f02fc2529565e71f4d90549c2a8d2476754fb69",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            15,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-170",
+      "source": "Magma Horizon Dive",
+      "sourceHash": "350c9c855721d8513e8b18970ced6f2b4fde81f1adf53313d562bb32ebda0f15",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            16,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-171",
+      "source": "The fighter dives into the red horizon glow to break the turret lock.",
+      "sourceHash": "a98293c5521c29957f7510dd7be404789f284b69ca1521df262a3b76e3820261",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            16,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-172",
+      "source": "Caldera Breaker",
+      "sourceHash": "67186ec7310211b4ddbedd10e2c54b61b86f1ab2801a87b018e158aa93ca64c2",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            16,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-173",
+      "source": "Hot debris erupts from a caldera as the fighter punches through the shield crown.",
+      "sourceHash": "7e114dd74e9fc4ecee6495e4e55955f026781aabbdfe72c56e6d9b4ca0b822b9",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            16,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-174",
+      "source": "Dustline Ambush",
+      "sourceHash": "bf6fa4115a5bb07aaed55df87ef9dde509b836c3b1b22a4f02ff1c9c8c128ecb",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            17,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-175",
+      "source": "The attacker climbs through charged dust and streaks across the boss's bridge.",
+      "sourceHash": "c1f7fe5b97e3e371db06a6dc69be0e38b9554da8184679f5f48e33c4e57e91d7",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            17,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-176",
+      "source": "Ion Arc Counter",
+      "sourceHash": "948a41f3ae7787716adbfa1bb780df7742bf1852b7843e04cf788f4a9870b1e9",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            17,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-177",
+      "source": "An ion arc bends around the core as the fighter returns fire from the opposite flank.",
+      "sourceHash": "d897589e6b0bcb7541efddd270305443a52ced1295c8c644988cf529e476de40",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            17,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-178",
+      "source": "Wreck Channel",
+      "sourceHash": "e571112218000a2a53405723ba08fa42e04d7ce163cc2ae3025ed9680544f0b8",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            18,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-179",
+      "source": "The fighter enters the channel between two wreck halves ahead of a broadside.",
+      "sourceHash": "ab8ea2edf705ac5c5e5291bba6c200789f9a0032b3a24e1cefeb18f663e08915",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            18,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-180",
+      "source": "Hangar Door Breach",
+      "sourceHash": "ef3d6c0e4601e981591aecc83d8d518576c6ee4496bb2c389c10563eb112fd49",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            18,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-181",
+      "source": "The fighter fires through a half-closed hangar into the open reactor chamber.",
+      "sourceHash": "9dd17c0aa83ea05ac9c4649186313647d6a5c6cf5b305c6be94d968b24fa43c4",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            18,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-182",
+      "source": "Twin Moon Slingshot",
+      "sourceHash": "ab70a0be071fea00683ccf7c9684928b9d547d604e4e4302d079d7232e6e4e1d",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            19,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-183",
+      "source": "A tight turn between two moons brings the fighter across the boss's bow.",
+      "sourceHash": "2b3e0ca33f068d09adacd0405ac5d9e06e2d0a388a08740798b71b5614ba0a7a",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            19,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-184",
+      "source": "Tidal Break",
+      "sourceHash": "43cb29989f2add047dd8c4ee58e0378216837d02addf809da6e39cbe31216d96",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            19,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-185",
+      "source": "Two opposing tidal streams scatter the lower shield as the fighter climbs through it.",
+      "sourceHash": "3e6a42207a12a89ea7e549ccf235a03a3cf81dac22e398235afe3307d038a3bf",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            19,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-186",
+      "source": "Blue Giant Backlight",
+      "sourceHash": "0be0f72cf5d0088418b2fd611b4b9ca8631bff16c2b55a119ac33aa9de488cf0",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            20,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-187",
+      "source": "Against a blue giant, the fighter loops behind the boss's exhaust banks.",
+      "sourceHash": "cd7b50af880e2f046a2b1ed5755819887a3ce8759309edec87cc5f154befc0e6",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            20,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-188",
+      "source": "Corona Counterstrike",
+      "sourceHash": "46a0e3ce8b49c14941247b967c42bc749a0faae2594fbcc6ef1dbb74a466d30a",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            20,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-189",
+      "source": "A coronal arc lights the fighter as it attacks along the shield's upper lip.",
+      "sourceHash": "cea4968c86f2236032cab567ef5807d5bf82a170c0da0ceb66f075a316f00473",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            20,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-190",
+      "source": "Debris Box-In",
+      "sourceHash": "8cd18e0a3ba67e2e2f771af67ce644793259eb54b976202d998b1e8aadfa051d",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            21,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-191",
+      "source": "The fighter herds the boss toward a drifting bulkhead and then rolls clear.",
+      "sourceHash": "673ff2e385e923c474351b1877624e2804bf15b19eac5ae14949cc254341df16",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            21,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-192",
+      "source": "Armor Panel Ricochet",
+      "sourceHash": "d45a9413e4be79f69221fcea6c1bdbc9ddff2c8848781c769307340a482745c9",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            21,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-193",
+      "source": "A grazing bolt reflects from a discarded armor plate into the exposed core.",
+      "sourceHash": "5a035008efe3aac9afceb74ab673ed2fcef557286c692f77796346cae6aecb1d",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            21,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-194",
+      "source": "Cryo Vent Raid",
+      "sourceHash": "e57271a1315c62c6f405c7e95358abd696e0dc4be2c0dc7dbdfb9a0a2f192fc7",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            22,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-195",
+      "source": "The attacker pushes through clouds of coolant to reach a flanking battery.",
+      "sourceHash": "5fe374bc638feaf53844fdb609621ec6db203c0ae488109fd59270f806991b1e",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            22,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-196",
+      "source": "Frozen Shield Break",
+      "sourceHash": "cdab67eb24c2dc4fe7dfa82450ecf077f729631e1de2d741499162066051047b",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            22,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-197",
+      "source": "Cracks spread through frozen shield fragments as the fighter pierces the center.",
+      "sourceHash": "c64b3b988fd196d0101eafdd8d42fe6dbe06f1ce4a982da59485705cb424c526",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            22,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-198",
+      "source": "Bridge Overflight",
+      "sourceHash": "e6bb3357b96081b17b059f02de0d1dfa3f2586437cd0fd632ae8a8739d372643",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            23,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-199",
+      "source": "The fighter clears the bridge at arm's length and cuts its sensor mast.",
+      "sourceHash": "f793d09c26fb6e2b02a532e73df4727fdfa8a60a2936be50022bdee5852a8402",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            23,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-200",
+      "source": "Inverted Core Dive",
+      "sourceHash": "6f68253c40f14af318f12017b4aeecffbd355a8771f9076fe47cf16263aa848b",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            23,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-201",
+      "source": "An upside-down pass brings the fighter's guns level with the open reactor doors.",
+      "sourceHash": "d298ce05130668487b0fded7ad0138ca0fe81e3e31e4e21a074f79a4391f77ad",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            23,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-202",
+      "source": "Freight Tunnel Exit",
+      "sourceHash": "e1e2c433fe9c0ffa05a71a0dbf15103ef00769d228cf9b568d277ae2a497df26",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            24,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-203",
+      "source": "The fighter leaves a freight tunnel and meets the boss head-on.",
+      "sourceHash": "c226572d6596e1eb38377c56165b2a8ad34110d342835027bd24a7ff6b8d3613",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            24,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-204",
+      "source": "Tractor Lattice Escape",
+      "sourceHash": "bc3b9b260cec7135d2d166e63aa7d609b129c09de0ef6a76e44512b743003bf6",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            24,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-205",
+      "source": "The attacker cuts between crossed tractor beams, then fires back through the lattice.",
+      "sourceHash": "05961f9623c609a3711812673ce9de3f198aabe0ea4f233ce4659959b25f3661",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            24,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-206",
+      "source": "Asteroid Hitch",
+      "sourceHash": "0786a29b3b339d8069bc0c052e8b17dad9d574d42a53ec307d3a5f4b1d37690c",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            25,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-207",
+      "source": "The fighter follows a rolling asteroid close enough to hide its drive glow.",
+      "sourceHash": "1b484b0c70ae3223d7c711cf70bd576e5dc8b6d2b7dac36025d2a199161e96e3",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            25,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-208",
+      "source": "Hollow Boulder Assault",
+      "sourceHash": "cf7d6df217bdcaf2712a91886c6e6b23773ce6dd5e588fd84c8239dc859dba25",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            25,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-209",
+      "source": "The attacker bursts through a mined-out asteroid and attacks the shield underside.",
+      "sourceHash": "b90c9aea35c8f615a96e7a3528b0040938dfaf11b6fdc818c8219738dbf254d3",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            25,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-210",
+      "source": "Beacon Escort",
+      "sourceHash": "277545732ae5fdff064078081fa7aedde7ed92be65fbc603b38d9501925c2f48",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            26,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-211",
+      "source": "The fighter draws the boss off a distress beacon while the escape path clears.",
+      "sourceHash": "e9e43ed4127721054970f6288d37d77c7344453f529fd8ffd6c2e1799ab0b0f3",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            26,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-212",
+      "source": "Signal Tower Break",
+      "sourceHash": "994345f4f4e42dbb65b341f0dec8b4404de71234de12d744bf4814b09c4265a3",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            26,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-213",
+      "source": "A beam from a failing tower lights the fighter as the shield splits in two.",
+      "sourceHash": "72952328ca5781718851977757d68b4fef48af9ebfffc475708ea8b7b822c6c7",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            26,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-214",
+      "source": "Reflector Corridor",
+      "sourceHash": "e2bad3ac3f346d663b980db3237017a8fe57b7a4a7cf22def313cfe519841c50",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            27,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-215",
+      "source": "Mirrored panels hide the fighter's angle until it clears the last reflector.",
+      "sourceHash": "e5366f9186aa16491de5652069b7c8cee0851dc43f83d82872f7ef11c943be06",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            27,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-216",
+      "source": "Solar Mirror Burn",
+      "sourceHash": "31de8ad62d28921a4a7a206c79cd01e0f8ed7fad20a0280be3486ffee4b6cf5b",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            27,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-217",
+      "source": "A reflected solar beam eats through the shield just ahead of the fighter.",
+      "sourceHash": "8a961e9496bf0d1d82a74359267b068e10fca4d6d80c2d9c0cd54d67c418ad96",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            27,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-218",
+      "source": "Trench Approach",
+      "sourceHash": "352d65ac9975a0457d26c8b8b71bda00ea0e59dd60c9c3fddd04e06458c39a95",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            28,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-219",
+      "source": "The fighter races through a station trench beneath a line of heavy guns.",
+      "sourceHash": "9902211628921eb47efff27ad9434ced9b78527b21608246f86d9fc87e8e972c",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            28,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-220",
+      "source": "Station Spine Decoy",
+      "sourceHash": "ec5d5dc754102ef3796cf1fc2981f6bfb4d5363f0265f7763b34e406394b966a",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            28,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-221",
+      "source": "A drive flare on the far side of the spine pulls the guns off the real attacker.",
+      "sourceHash": "aeb24bb51fe9844e45803128929cc4f3ae015d802f99c9031a81eeed4195ef3a",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            28,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-222",
+      "source": "Ore Stream Intercept",
+      "sourceHash": "82d9bfb0fb10bd4abc0067e1dcbe8ee0245f7a3bb5515ed62c342470f88c9c5a",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            29,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-223",
+      "source": "The fighter crosses a stream of mined rock to block the boss at the refinery mouth.",
+      "sourceHash": "74e33096a334238ee32ff8b69c9cd64370e315b2d04547824406f567d241a1ee",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            29,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-224",
+      "source": "Furnace Door Rush",
+      "sourceHash": "c4d768f77a6a4e76bef86441be24301a474499e989be775ef836f597994c32f5",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            29,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-225",
+      "source": "The attacker sweeps past a refinery door and fires as molten ore floods the gap.",
+      "sourceHash": "4d1e94db35a406631530f40a86d94c93d796ae1e123f7064a1021add9d53c0c3",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            29,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-226",
+      "source": "Quiet Harbor Exit",
+      "sourceHash": "c22989624feedee45fad513e81dd2491dfe8a516981f5ca58555054a7e6cc5d5",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            30,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-227",
+      "source": "The fighter stages behind a dead tug and emerges through the harbor mouth.",
+      "sourceHash": "a157f0d1e2f6fa982780a0f6a743aa65807776f5cc9fe5c50ef5d5fd8cd1a2b1",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            30,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-228",
+      "source": "Harbor Gate Reversal",
+      "sourceHash": "f6707f5c362f4d47d4349b9392c238f4c6689e2d29ad957b1824ac8a41e9e1bc",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            30,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-229",
+      "source": "The attacker reverses under the closing gate and fires into the boss's open side.",
+      "sourceHash": "6bc693b39fa8c3f19356fa9fced0f77500730be2d9c71d48b06b2482ab6bd5fd",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            30,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-230",
+      "source": "Electric Cloud Run",
+      "sourceHash": "07140917bd1e8e62f2344115b66efc13d7dd85146db9a459175833ddf1e0b40a",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            31,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-231",
+      "source": "The fighter traces the edge of an electric cloud to reach the lower guns.",
+      "sourceHash": "3beabde53acb958d27dea694d6dfc5e20f6a3af223fc757db2a0c0c70d76aeec",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            31,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-232",
+      "source": "Thunderhead Core Strike",
+      "sourceHash": "d6ac41fa80dce7fae77b1bfba3059d748904273e04e34c274c30ddb6cfc9a9a7",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            31,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-233",
+      "source": "A lightning strike reveals the core just as the attacker climbs through the storm.",
+      "sourceHash": "e7579432314615c9fa07c989278508a7d9787ceed34ca8ca0273cb02912e957b",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            31,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-234",
+      "source": "Observation Mast Ambush",
+      "sourceHash": "f1bdd1eba72ac702da4bd877f51c9746e039e17f79d467d1abb1d246a4ecfe39",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            32,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-235",
+      "source": "The fighter drops down a mast's shadow and opens fire at the base.",
+      "sourceHash": "ca93a7e2c7f71fa0d540347217a7323819fcffb76b33352b8ac7d73eda9a6971",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            32,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-236",
+      "source": "Falling Observatory Duel",
+      "sourceHash": "551168f281f7cb66da247d28c4c8732de5068d010d06e76fd88d96f7036bbbeb",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            32,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-237",
+      "source": "The two ships trade fire on either side of a collapsing telescope dish.",
+      "sourceHash": "38039beece7557e54aa090da240227c72a4c6a9ba7c2ad0f4a7ad7e4ab2c097c",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            32,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-238",
+      "source": "Low Orbit Pass",
+      "sourceHash": "e9c079ba418e7eea446cb354a52b727e23056eb3838a708391133436ad545736",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            33,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-239",
+      "source": "The fighter skims the upper atmosphere and rolls clear of a downward barrage.",
+      "sourceHash": "8baa468258b9d9d53321b8c4383bf1192749242eb9023aadce1a58a0e308c204",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            33,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-240",
+      "source": "Atmosphere Reentry Chase",
+      "sourceHash": "982d29596cad9e5ab603b334c38b07e08adc1824372b31dbb37e114c4661b0c3",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            33,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-241",
+      "source": "Reentry plasma wraps both ships as the fighter overtakes the boss through the fire.",
+      "sourceHash": "4247be05b6754d7e2ada96b4fa25e88ff4d40cd6b609210354651c6ee9566ac3",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            33,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-242",
+      "source": "Frosted Pylon Turn",
+      "sourceHash": "ac6e28142d7d32ac07a0034843db1de35dbc71ddf4d5446680bcf654da66c782",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            34,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-243",
+      "source": "The fighter banks between ice-covered pylons under a sweeping cannon.",
+      "sourceHash": "417af4b529a59461252fb12a12e266aa0de74e7699abc88e8a723b355bc5394a",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            34,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-244",
+      "source": "Cryo Silo Detonation",
+      "sourceHash": "f48619e1f2acf3c0a0683fdf32a32f31e769b48ad1f3ee91f95e9704abb70ea7",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            34,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-245",
+      "source": "A ruptured cooling silo bursts behind the attacker as its shot reaches the core.",
+      "sourceHash": "48bfe7244aa4567a45da0a6ec6f981801aa3c2dfd0d23b51316449dd692a02e9",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            34,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-246",
+      "source": "Gravity Well Escape",
+      "sourceHash": "2afc27e43735832295d0d02501b6a90f344a8b8f11c35c5fca3ae7f90b2697ef",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            35,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-247",
+      "source": "The fighter gains height around the boss at the edge of a blue gravity well.",
+      "sourceHash": "0f61eec233b23b42ad87314f2492c46c0dce29608b32e81157f64fd90a3f17d1",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            35,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-248",
+      "source": "Singularity Skim",
+      "sourceHash": "228b19c0ed0f90159567026bdf4d4ab6d123404a400d6f30a8072513b2951f7f",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            35,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-249",
+      "source": "The attacker rides the luminous edge of the distortion to strike the shield from below.",
+      "sourceHash": "355dc8fa6d6edf463e0fcd537d0e56ca2103feb2c359a8bbfc7d3e744d00eedb",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            35,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-250",
+      "source": "Cargo Fan Ambush",
+      "sourceHash": "0032fde10c5c04415011be0230055b44f1d379d131ff1acfcadd68575cb2f33d",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            36,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-251",
+      "source": "Floating crates conceal the fighter until it fires across the forward deck.",
+      "sourceHash": "58e73e27274be898aad4ef17427244e65b565836d44c042a5f93b577a8738b88",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            36,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-252",
+      "source": "Freighter Hull Punch",
+      "sourceHash": "242b9d812203f41e5fa9d77c13b4fa6a6df51dde9a42a1455d484990d6b9ee46",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            36,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-253",
+      "source": "The fighter shoots through a wrecked cargo shell into the gap in the boss's shield.",
+      "sourceHash": "1aef4d1b6bacef49da348c1e0d81a7731e852ee66ed7a6ce095f7d4ea2a39905",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            36,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-254",
+      "source": "Violet Nebula Feint",
+      "sourceHash": "68af9e61f3378bde8db7347c8f87fb4fb4a40080d65d366a1c033611d5cd53d0",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            37,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-255",
+      "source": "A brief drive flash draws the cannon aim away from the fighter's real approach.",
+      "sourceHash": "340544b4e4c64a8d2b0fcfbaf6945a6d45c6220c8809003e92d8994b9732adbb",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            37,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-256",
+      "source": "Nebula Flashover",
+      "sourceHash": "e32a6368dba254456a3ba189d3f22ff505f0cf7b489eead567c08aebb69e41f9",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            37,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-257",
+      "source": "A wave of violet plasma lights the attacker's shot through a failing shield arc.",
+      "sourceHash": "a354f1900e311d903a5a7ecc2b4c48d231ba0de8c57366083fb7f8a960fd395b",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            37,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-258",
+      "source": "Comms Array Defense",
+      "sourceHash": "bf05102976a2c2b095de94c7fa4bcc0531774700ac2bd27c3cc4dc5d511aed44",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            38,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-259",
+      "source": "The fighter circles the comms array to draw the boss's salvo away from its dishes.",
+      "sourceHash": "a97871b603e4491cf871c4d6752ad51b071c4e8d406c4340f63507cc2a4c4ff2",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            38,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-260",
+      "source": "Aperture Rush",
+      "sourceHash": "edaa70a230a22afeec6e37cc5dc4c2a5486ef4a966fc6c4b7ae29e88158f03d0",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            38,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-261",
+      "source": "The attacker passes between closing dish segments and fires through the central opening.",
+      "sourceHash": "ba4770e81215c186dd6309eeb71833c4f99ab93b54b76fa430370e9be0ddc144",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            38,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-262",
+      "source": "Red Dwarf Pursuit",
+      "sourceHash": "2365d762e085264b0afd40ae09d49f769c30d27c4754f693af4e17b3ac962267",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            39,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-263",
+      "source": "The fighter chases the boss toward a red dwarf and cuts across its retreat line.",
+      "sourceHash": "da41fd8e5fa78b64676e6d51dd1dfda3e18d1eca78b75afa836f2ecd27579890",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            39,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-264",
+      "source": "Prominence Dive",
+      "sourceHash": "cea7bb4f74af248bdeee3a6d9c7806244c961dcef27ff89b1f2e74aed92490d5",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            39,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-265",
+      "source": "A rising stellar loop conceals the fighter until it dives at the exposed core.",
+      "sourceHash": "56a8cafa402dd3d1fd12a471a8b9d0ef16f45f247e8f5353b0260c9b7f0674cf",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            39,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-266",
+      "source": "Asteroid Shadow Duel",
+      "sourceHash": "25dec04800a76ed494d4fe83ff8e261f09a78214ee47e11b1b0ee19bd65b875a",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            40,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-267",
+      "source": "The attacker trades short bursts with the boss from opposite sides of a dark rock.",
+      "sourceHash": "7685cd8ae7c9d442ae4d88b8fc4125b08ae7f839406183e2eb5652d00ee166a5",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            40,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-268",
+      "source": "Geode Rupture",
+      "sourceHash": "697f01df45e7eb62bc5a2b1279a4a12de291b92b962f7f3b22344c659422c62e",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            40,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-269",
+      "source": "A cracked geode spills crystalline debris as the attacker bursts through the center.",
+      "sourceHash": "c5c288d85ecc76e04adafb0002653b4a448e3b0d232b3d00539430c41afe85a3",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            40,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-270",
+      "source": "Rescue Pod Cover",
+      "sourceHash": "ef52d98284bc75a4b10ab846c2f025baacd436b216076e70256d62f4749baa2f",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            41,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-271",
+      "source": "The fighter stays between an escape pod and the boss's steady broadside.",
+      "sourceHash": "32b6d319ea4639f74fba5226fae20aca3e9d9f3f0db11155b6b1189098921116",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            41,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-272",
+      "source": "Distress Signal Counter",
+      "sourceHash": "fa880deea0a9c0bd6a9afd65f5866a4bac12a494623225597eb628da9dcc832f",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            41,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-273",
+      "source": "The fighter traces the distress beam back to the boss and swings under its cannons.",
+      "sourceHash": "28d5f4fba987920448c4194a1a7ac939148364803088a9cb7a7f2669e75cb391",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            41,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-274",
+      "source": "Drive Ring Flank",
+      "sourceHash": "90d92e1f9c33ed2394978ee610a3dc0d135ab7d38b518dd1ab61e7a0dd18b88b",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            42,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-275",
+      "source": "The fighter passes behind a suspended engine ring to hit the exposed flank.",
+      "sourceHash": "6cffa4b02ddec524a73048519c0a9c184e237a3ff6f14a9025430b3d69e1cd03",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            42,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-276",
+      "source": "Drive Ring Overload",
+      "sourceHash": "1f4f31fbf5fd7dc95cd42603da58f3d6e5d9af458af19d7e1ebf107c1f6e2eb9",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            42,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-277",
+      "source": "A bursting station drive rings the attacker in blue as the boss's shield gives way.",
+      "sourceHash": "a7b9ff8d21e9323a675b8cf7d1b5bc46d91537aa8f72306e1c9457b48c061537",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            42,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-278",
+      "source": "Ion Buoy Intercept",
+      "sourceHash": "27c05b9b1141f4452b38992cb2c608b58e65d35a176c29701aacd2ffaa42704b",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            43,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-279",
+      "source": "The fighter weaves along a buoy line to stop the boss before the jump point.",
+      "sourceHash": "808c645af75cba13923054cb0c9f0ab8dc6c1f8a95a35edf4c72a654f575a0fd",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            43,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-280",
+      "source": "Jump Aperture Break",
+      "sourceHash": "f1d47e2c68c154106f8b6f86e3be6bd574bd978a061b39cfee4d14e969ef945c",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            43,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-281",
+      "source": "A half-open jump aperture bends the light as the attacker forces its way through.",
+      "sourceHash": "5c5372c1e5d6d955f160fc644def5a13a7a12cdfde4d5131f9fbbb413625077c",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            43,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-282",
+      "source": "Sunken Habitat Pass",
+      "sourceHash": "23b79a60a00ac14434cfa6753ffbbbec4a165db88a06ac60835bda97ce9b54eb",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            44,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-283",
+      "source": "The fighter holds low among broken habitat modules while fire streaks above.",
+      "sourceHash": "e654e68611fde627bd49623b24b15b2ab3dfaadf0cb5c08aa6214a11c2b50c2e",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            44,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-284",
+      "source": "Habitat Dome Shatter",
+      "sourceHash": "0834b49cd04c95c9a8b86dc668e5c9ac21efc06033f6f560cd09f6b5bea73cef",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            44,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-285",
+      "source": "A crumbling dome backlights the fighter as it breaks into the shield's shadow.",
+      "sourceHash": "fd14a5d83eca3907d162dba9ef7c519e7727b52b5570b0dad1833785a4ec96f7",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            44,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-286",
+      "source": "Thermal Vent Ambush",
+      "sourceHash": "3b0c17a7b0e91739128ed54a82f4650f08472ed394b6d2c0225c1d8b72d39282",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            45,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-287",
+      "source": "The fighter climbs a thermal plume to surprise the boss's rear battery.",
+      "sourceHash": "e3671ffc808f664f3da596774a5d4fb0396ad7af53be52525322015306d77a1d",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            45,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-288",
+      "source": "Steam Rift Cannonade",
+      "sourceHash": "6fe22f3c521600e01490c9d088df33081579f3b77afc1811b2164b14cda20df5",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            45,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-289",
+      "source": "Jets from open fissures frame both ships as they cross fire through the steam.",
+      "sourceHash": "b348abd504d536baa1080bbefbd820433d871d9660fe8dd75fd6e7757ffec662",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            45,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-290",
+      "source": "Twin Hull Crossfire",
+      "sourceHash": "76beb1e0e8243882024b6949546128f5395de3a660c46f4b6943b4933b05177e",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            46,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-291",
+      "source": "The fighter threads between two dead cruisers and attacks the lead guns.",
+      "sourceHash": "2fa680d170bfbfbae36c75b43581adce6dfe7e6c7b6958aff6850d88cce936d0",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            46,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-292",
+      "source": "Dreadnought Graveyard Charge",
+      "sourceHash": "8fced6bf3f7ec3554fa388d2695cd194efc2b8bbd7e22784d9ac41a0fcd41d6d",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            46,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-293",
+      "source": "A collapsing wreck formation opens a corridor straight to the exposed core.",
+      "sourceHash": "ea8115e095a79a2db2c5315fd30adeab1b7ac7df0e2d374d9d54342723f8cc3e",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            46,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-294",
+      "source": "Scout Screen Break",
+      "sourceHash": "a584c4796a3c2c9e8448e73d4f091e563733df22fc62f79a9e3656beaa85bfa1",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            47,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-295",
+      "source": "The fighter cuts across the scout screen before the boss can reach cover.",
+      "sourceHash": "898a5730b6671272d5c26c5bce789285f3299ed5f6e9e16d582e57a32a2b54a3",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            47,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-296",
+      "source": "Outer Screen Collapse",
+      "sourceHash": "a615c5b7c8c25343cbcb1900c95d422cfd07a416979a5d468f73f073d356fe09",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            47,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-297",
+      "source": "A falling shield node scatters the escorts and gives the fighter a direct attack.",
+      "sourceHash": "523de98accf9fc6267de732b300ce259fb549143334f68135fa58b04371929fc",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            47,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-298",
+      "source": "Terminus Beacon Chase",
+      "sourceHash": "d89c22401387238ea79b1795f43be778735ea221dab166660309b58f222330c1",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            48,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-299",
+      "source": "The fighter races a beacon flare to catch the boss at the edge of the sector.",
+      "sourceHash": "2813c0dc14147c1ca64f47ae536f35e82059509f68db554e14c4d6647887c4e5",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            48,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-300",
+      "source": "Black Sun Counter",
+      "sourceHash": "d67ec4540aba10081f028619403c4a57db08e45bce6ee3bccc3327853c282e6d",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            48,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-301",
+      "source": "With no direct light, two weapon streams illuminate the attack on the open reactor.",
+      "sourceHash": "b902408a31a96cba9cf2a590b5f3eb6a0082a370af68d74cd53aae36a35d421d",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            48,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-302",
+      "source": "Red Ice Passage",
+      "sourceHash": "cf79a5d4d6a77cda2cc911e4f6ad98b05eeb7c261699b4078e9d84b6e88f6fb6",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            49,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-303",
+      "source": "The fighter follows a channel of crimson ice and hits the shield from the side.",
+      "sourceHash": "14ba23b705e2ab5a18141ef33cbb36f8d6ce86d98750ac28f0f313069eb695fe",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            49,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-304",
+      "source": "Ringfall Assault",
+      "sourceHash": "42a9a5a387e9438482e3a7c43dc1bd00aaeb384e7897fc1b2673c11dd8acad15",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            49,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-305",
+      "source": "The fighter climbs between fragments of a falling ring as the armor breaks apart.",
+      "sourceHash": "b84b20ddde7a336607534d7d7bed78110c2fa7d102b9c84383f1b6c4f1e00fd7",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            49,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-306",
+      "source": "Frontier Relay Stand",
+      "sourceHash": "c741099f42e39623d01f9065d98095f4c38044b4ca97fc5cb3c130f71e274bd4",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            50,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-307",
+      "source": "The fighter shields the last relay and attacks from the far edge of its beam.",
+      "sourceHash": "041f9eb8684ff41e35160db9e5224b010af797b998c2eaa79b2cc9b8d6ee3754",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            50,
+            "platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-308",
+      "source": "Final Eclipse",
+      "sourceHash": "570ee8887802e4c26bf480565875a68cba654097a317da491fad78316e078b09",
+      "references": [
+        {
+          "kind": "premiumBattle",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            50,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-309",
+      "source": "In the last light of an eclipse the fighter dives at the open reactor through a final broadside.",
+      "sourceHash": "ea2422ff6e381d4561bffa520227efb5fd87195824b38fa1de251619bde8469b",
+      "references": [
+        {
+          "kind": "premiumStory",
+          "file": "backend/src/premiumBossScenes.ts",
+          "ids": [
+            50,
+            "diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-310",
+      "source": "Classic Shard Run",
+      "sourceHash": "a84e5f578c3b828ac5db496cea9bb142d64c6d293e33cb70e37d391a5756ce2c",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-311",
+      "source": "Shard Chains",
+      "sourceHash": "b9eccdb89e3571df990a571931ecb47eb7fb29983f3fc748822d7d4be2e2b376",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-312",
+      "source": "Magnet Window",
+      "sourceHash": "84b70ae652fcadfb6b0e168e6bad1762b216ee9bf29579ebc16bdcfb4823a365",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-313",
+      "source": "Risky Recovery",
+      "sourceHash": "161143bc0011f36a378d4c60ccfe047f423f9c20206bfd597aaf0450ce15654a",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-314",
+      "source": "Delivery Contract",
+      "sourceHash": "c99e04dede7bd083f4bcc6389007fcecc4e5aad2fa8e8be433fc5340e1efdbd5",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-315",
+      "source": "Free Flight",
+      "sourceHash": "cdc4486f24da5943d9b411e7c757e47c87479eee4df477122800c4c651c75ca9",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-316",
+      "source": "Meteor Fronts",
+      "sourceHash": "e34ffd142f07d49e8dafcf13edf4e1bda2340ba511aa5fdb27040036cba7e62e",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            35
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-317",
+      "source": "Debris Vortex",
+      "sourceHash": "f853ab029324cfd4fb49e7efaca5df6e82fd964cd88622e50fca34433ce5bccb",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-318",
+      "source": "Boost Drive",
+      "sourceHash": "4f9d84ccdc208c1c51c118262337da0c3a2842246e743ba2bf3063159b002bcf",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            45
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-319",
+      "source": "Narrow Sector",
+      "sourceHash": "be640469a7ce82d28ea440f2e6219dda0e6c26b18b2b9048d0486abc98d1204a",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-320",
+      "source": "Docking Maneuver",
+      "sourceHash": "816ea46123557e20c91ed99181db05f106b6ecf5307013aee940de1ec250f149",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-321",
+      "source": "Rotating Station",
+      "sourceHash": "6001ea36b7c51e4e710656b6d04038b5b64e2acbc87699e716c61150d557e61b",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            60
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-322",
+      "source": "Moving Freighter",
+      "sourceHash": "4268562f106f436666e607341eafa2bbcb93fb7d43a2d125cafd2310458a91c1",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            65
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-323",
+      "source": "Damaged Controls",
+      "sourceHash": "e54e8cfd782352acbff7b190212ef57dfa07bcfb05e11c1a9279dd001b4a57ca",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            70
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-324",
+      "source": "Multiple Dockings",
+      "sourceHash": "8d032b0b724d459157d472d0fb48c672b798a0690f789ba8b6d36e9cd71a8993",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            75
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-325",
+      "source": "Ring Sequence",
+      "sourceHash": "bd0dab70f802cae0848f1d50ef11cdfeff2113277ea149b0ef3969a3f53fd159",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-326",
+      "source": "Drifting Rings",
+      "sourceHash": "d0a2b9d0db4c18d34d6896715baa1a46ea54ea8b63040ceae2c75969f021b292",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-327",
+      "source": "Phase Rings",
+      "sourceHash": "e1342e08ff7bd6202a2e610e29aa8d6c3f6a1978918cffdd2cbae31fccce9ae0",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-328",
+      "source": "Forked Route",
+      "sourceHash": "888e68913854ca137b7f11d7c9d759cbef2fbd5b3dbd773a38a9a6653c5f2b2d",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            95
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-329",
+      "source": "Precision Streak",
+      "sourceHash": "196a8e2c67059598654af4b6e0db3d8c88c181ac33f9d749ace529cfbf48115a",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-330",
+      "source": "Target Practice",
+      "sourceHash": "81bade55dd477f4f543d835bb941341e2b12feacc45976a9cf21f8a06be57064",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            105
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-331",
+      "source": "Moving Drones",
+      "sourceHash": "7560081b03c7c7266a7469a8946d266f93256977815a937fe809fc1b340da8d0",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            110
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-332",
+      "source": "Friend or Foe",
+      "sourceHash": "2ea2ac773936d1c50a0d22bea9c2ca1475e3067e19ce1ea3f53bd65a1fb4c2c4",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            115
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-333",
+      "source": "Limited Ammo",
+      "sourceHash": "a3c5538cf3edbbc73d8035928472b821ab4aea71059d784cb83e02a759823300",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-334",
+      "source": "Weak Points",
+      "sourceHash": "62a598f19a5b91f710807fee687f6ddce56aa110c5d0871ca44febab5987d9bc",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            125
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-335",
+      "source": "Single Missiles",
+      "sourceHash": "c6b0e5211423bddf0fe0d1f4bca8093e167e88348369889611dc325108ebb4cb",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            130
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-336",
+      "source": "Split Salvos",
+      "sourceHash": "da175363753c97c86009ebcceec34c4d95e6ce5c0974342f1fac620ef8159c41",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            135
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-337",
+      "source": "Chain Intercepts",
+      "sourceHash": "e9b8a1d3ba15ec859e9a464f3bf049829b334b76ff0942370eb0a613fb90232c",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            140
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-338",
+      "source": "Decoys",
+      "sourceHash": "989eecd2494d731ac0447a466e404be4a758809e3c465bf3157f52113489e48f",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            145
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-339",
+      "source": "Limited Defense",
+      "sourceHash": "c0fa45191516a8b5f11911633966916b7ad3b66d7aa8b90c85635d88a7ce73c6",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            150
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-340",
+      "source": "One-Pod Rescue",
+      "sourceHash": "f444f0f6b0f8c5a8dd4d9592116a46ccdff4cc354f0fc951aad8f7bc74c1af40",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            155
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-341",
+      "source": "Limited Capacity",
+      "sourceHash": "6affaa10c55dd136df8e7bbbf184a734338d258f62f30115491a1e1796c1c9a9",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            160
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-342",
+      "source": "Low Oxygen",
+      "sourceHash": "5d1af7f1fa37ee87e2bd71d0aec8c16f3a6770d2c19f74b8d349ce9ad16ecdc4",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            165
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-343",
+      "source": "Hazardous Return",
+      "sourceHash": "da67597163ed40f006352f87dacaaff62491168931e0573dce5c831f38c7a6dc",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            170
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-344",
+      "source": "Moving Rescue Base",
+      "sourceHash": "10b8ee5e63d5739b66e0eb67ceff77a6939b4d9b3b82e8e57c82186aa7b7e054",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            175
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-345",
+      "source": "Single Transport",
+      "sourceHash": "5b4806db762ade15e128eb9fa7574e23dbe3075c86817e4062bc65759ed26f63",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-346",
+      "source": "Multiple Freighters",
+      "sourceHash": "9d5801e5e4de49b4c5d36fa5f33a14a71c5ea32422172b265eb56ab7f5b9e5df",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            185
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-347",
+      "source": "Convoy Escort",
+      "sourceHash": "fe65ad79ac96024cf4d5b1fed96e82b9fa2cce27c25bfdd23013552d38329534",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            190
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-348",
+      "source": "Ambush",
+      "sourceHash": "a29c74269a8c224dc302f1e9140f2d3147828dfd130f6b79698cee3ba9fb17e6",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            195
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-349",
+      "source": "Damaged Convoy",
+      "sourceHash": "f440e949c9a4b3ffd12818730f2ca50a9ef6d989a8af3456ce3951fb34677210",
+      "references": [
+        {
+          "kind": "retroTitle",
+          "file": "backend/src/retroNftScenes.ts",
+          "ids": [
+            200
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-350",
+      "source": "Victory Edition",
+      "sourceHash": "5a4b23f484bb423932f4c1df33854e3f72ed461a25099e70dd050b98d8f826d5",
+      "references": [
+        {
+          "kind": "edition",
+          "file": "backend/src/nftCollectionTerms.ts",
+          "ids": [
+            "Victory Edition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-351",
+      "source": "Holo Edition",
+      "sourceHash": "0eae64d302020f62c76e9c43720f5016049de915a3e92812bf0ca175cfb3ef81",
+      "references": [
+        {
+          "kind": "edition",
+          "file": "backend/src/nftCollectionTerms.ts",
+          "ids": [
+            "Holo Edition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-352",
+      "source": "Platinum Edition",
+      "sourceHash": "a828cb5ab3794c65225fc3149fd5b66217b84b2ff9c6147671731ed09a975262",
+      "references": [
+        {
+          "kind": "edition",
+          "file": "backend/src/premiumBossNft.ts",
+          "ids": [
+            "Platinum Edition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nft-353",
+      "source": "Diamond Edition",
+      "sourceHash": "f4c41a3f7483ea0d91804278c1b64ed5a6389aa61e7381229564be3043cfb9f4",
+      "references": [
+        {
+          "kind": "edition",
+          "file": "backend/src/premiumBossNft.ts",
+          "ids": [
+            "Diamond Edition"
+          ]
+        }
+      ]
+    }
+  ]
+}

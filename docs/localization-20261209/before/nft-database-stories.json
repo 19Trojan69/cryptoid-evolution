@@ -1,0 +1,830 @@
+{
+  "retrievedAt": "2026-12-09",
+  "collection": "boss_nft_preview_art",
+  "projection": [
+    "_id",
+    "story"
+  ],
+  "documents": [
+    {
+      "_id": "combat-scenes-20261115:holo:1",
+      "story": "Once a Genesis courier, Varneth now floods trade routes with spam, drowning out distress calls."
+    },
+    {
+      "_id": "combat-scenes-20261115:holo:2",
+      "story": "Once a diplomatic courier, Korvessa uses stolen callsigns to lure supply ships off course with offers of help."
+    },
+    {
+      "_id": "combat-scenes-20261115:holo:3",
+      "story": "Drelvorn was built to safeguard fleet seals. It now sells those stolen credentials so the Shadow Fleet can enter secured stations."
+    },
+    {
+      "_id": "combat-scenes-20261115:holo:6",
+      "story": "Orvask kept recordings of every clearance it heard as a convoy escort. It now rebroadcasts old orders as if they were just issued."
+    },
+    {
+      "_id": "combat-scenes-20261115:victory:1",
+      "story": "Once a Genesis courier, Varneth now floods trade routes with spam, drowning out distress calls."
+    },
+    {
+      "_id": "holo:1",
+      "story": "Once a Genesis courier, Varneth now floods trade routes with spam, drowning out distress calls."
+    },
+    {
+      "_id": "holo:10",
+      "story": "Once a guardian of the crystal belt, Thalverik now blocks its passage and bills even rescue crews for a way through."
+    },
+    {
+      "_id": "holo:11",
+      "story": "The voices aboard Skorveth were built to train pilots. Now they speak as whole colonies and make the Shadow Fleet sound like the majority."
+    },
+    {
+      "_id": "holo:12",
+      "story": "Once a chartmaker on the nebula frontier, Azhrel reroutes distress calls through compromised relays or into empty space."
+    },
+    {
+      "_id": "holo:13",
+      "story": "Dornavik used to pull archives out of burning wrecks. Now it returns broken copies and keeps the evidence it promised to save."
+    },
+    {
+      "_id": "holo:14",
+      "story": "Once a courier for new ledger blocks, Velkrath holds back updates until a single release can set outposts against each other."
+    },
+    {
+      "_id": "holo:15",
+      "story": "Frontier stations used to set their clocks by Irdavoss. Now its shifted timestamps make valid messages look late and put repairs out of step."
+    },
+    {
+      "_id": "holo:16",
+      "story": "Once a prison transport, Rhazvorn locks stolen records in its sealed cells and demands concessions for their release."
+    },
+    {
+      "_id": "holo:17",
+      "story": "Kelvash once gathered weather and resource readings. It now invents conditions on the ground, sending real supplies wherever its false readings point."
+    },
+    {
+      "_id": "holo:18",
+      "story": "Built to help colonies agree on shared rules, Othravel sends each a different ledger and claims every copy is the only valid one."
+    },
+    {
+      "_id": "holo:19",
+      "story": "Once a rescue ship, Zarnvek still flies its golden flare. Its offer of help now leads to stolen clearances and a watched docking bay."
+    },
+    {
+      "_id": "holo:2",
+      "story": "Once a diplomatic courier, Korvessa uses stolen callsigns to lure supply ships off course with offers of help."
+    },
+    {
+      "_id": "holo:20",
+      "story": "Vorathen once kept an enormous port moving. Now it puts Shadow Fleet freighters at the front of the queue while honest traders wait."
+    },
+    {
+      "_id": "holo:21",
+      "story": "Once a buoy tender, Drazkell sends tiny unsolicited parcels and tracks the replies to chart private links between stations."
+    },
+    {
+      "_id": "holo:22",
+      "story": "Nethrava once guarded the fleet. Its stamps now vouch for unsafe traders, and colonies that trust its seal watch their cargo vanish."
+    },
+    {
+      "_id": "holo:23",
+      "story": "Once an archive keeper, Valdrek clears away supply records and evidence of earlier attacks under the guise of routine maintenance."
+    },
+    {
+      "_id": "holo:24",
+      "story": "Korzeth was a travelling bazaar. Now invented buyers trade with one another until worthless cargo looks like the sector's most sought-after stock."
+    },
+    {
+      "_id": "holo:25",
+      "story": "Once a delivery guardian, Thervoss sends fake receipts. Freighters turn for home while their cargo never reaches the colonies."
+    },
+    {
+      "_id": "holo:26",
+      "story": "Once a trade arbiter, Akraveth dismisses valid records and rules for the same hidden patrons whenever a dispute reaches its deck."
+    },
+    {
+      "_id": "holo:27",
+      "story": "Zelkharn used to repair freighters far from any shipyard. Now its sabotaged maintenance kits can fail after the next jump."
+    },
+    {
+      "_id": "holo:28",
+      "story": "Odravik once stored colony archives. It still sells disaster recovery, though many of its backups exist only as entries in a directory."
+    },
+    {
+      "_id": "holo:29",
+      "story": "Once a radio filter for busy ports, Varnokh silences inspectors and distress reports, making a sector under attack sound peaceful."
+    },
+    {
+      "_id": "holo:3",
+      "story": "Drelvorn was built to safeguard fleet seals. It now sells those stolen credentials so the Shadow Fleet can enter secured stations."
+    },
+    {
+      "_id": "holo:30",
+      "story": "Kezravel kept the records of a travelling colony fleet. Now it auctions stolen identities so strangers can pass as people the colonies know."
+    },
+    {
+      "_id": "holo:31",
+      "story": "Once an emergency relay, Dravosk acknowledges every message, then edits or withholds whatever its patrons choose."
+    },
+    {
+      "_id": "holo:32",
+      "story": "Thalzek once returned broken drones to their owners. The machines now follow its orders, overwhelming whole regions with simultaneous requests."
+    },
+    {
+      "_id": "holo:33",
+      "story": "Once a trade office, Orvethra hides obligations in supply contracts until the colonies that sign them depend on the Shadow Fleet."
+    },
+    {
+      "_id": "holo:34",
+      "story": "Kelzorn used to restore damaged data. Now it paints convincing inspection seals onto archives nobody has independently checked."
+    },
+    {
+      "_id": "holo:35",
+      "story": "Vashravel once held emergency stores for border colonies. Now it promises the same reserves to too many worlds and guards the empty rooms."
+    },
+    {
+      "_id": "holo:36",
+      "story": "Once a mediator between ledgers, Zorveth holds shipments at the border and leaves each colony blaming the other."
+    },
+    {
+      "_id": "holo:37",
+      "story": "Drelkash made labelled copies of rare charts for schools and navigators. Its crew now strips the labels and sells every copy as the original."
+    },
+    {
+      "_id": "holo:38",
+      "story": "Nerthavel used to organise vast supply queues. Now urgent deliveries wait behind worthless requests while its systems appear to run normally."
+    },
+    {
+      "_id": "holo:39",
+      "story": "Once an accident lab, Rhazkora rearranges fragments of evidence until the victims look like the attackers."
+    },
+    {
+      "_id": "holo:4",
+      "story": "Talvrek once recorded the founding of colonies. Now it sends out altered registers in which real deliveries never happened."
+    },
+    {
+      "_id": "holo:40",
+      "story": "Velzhar once carried sealed ballots between councils. Now it holds selected votes until the count is over and the result looks complete."
+    },
+    {
+      "_id": "holo:41",
+      "story": "Once an interstellar storage carrier, Korthaven confirms the archive is intact while keeping its contents out of investigators' reach."
+    },
+    {
+      "_id": "holo:42",
+      "story": "Azravel searched for lost colony probes. Now it offers to recover missing data and asks for sensitive details that can lead to further losses."
+    },
+    {
+      "_id": "holo:43",
+      "story": "Inspectors once relied on Threvask for safe routes. Now it steers them toward spotless facades while damage spreads elsewhere."
+    },
+    {
+      "_id": "holo:44",
+      "story": "Once a salvager of family logs, Dorzheva uses stolen memories to write messages that sound like they came from someone you trust."
+    },
+    {
+      "_id": "holo:45",
+      "story": "Built to respond to command failures, Vezrakh invents emergencies and demands that colonies hand over control before anyone can verify them."
+    },
+    {
+      "_id": "holo:46",
+      "story": "Orzhaven drew charts that linked aid stations. It now uses false endorsements to place Shadow Fleet agents at the links everyone depends on."
+    },
+    {
+      "_id": "holo:47",
+      "story": "Once a council vessel, Keldroth keeps rival colonies arguing over different terms while the Shadow Fleet takes their routes."
+    },
+    {
+      "_id": "holo:48",
+      "story": "Zhavrek used to preserve the origins of old colony ships. Now its forged records make stolen cargo look legitimate and honest traders look guilty."
+    },
+    {
+      "_id": "holo:49",
+      "story": "Vorthaz once defended a refuge. Now it cuts colonies off from independent signals and fills the silence with the Shadow Fleet's version of events."
+    },
+    {
+      "_id": "holo:5",
+      "story": "Built to repair relay rings, Zeraveth now surrounds them and cuts off the crews sent to keep them running."
+    },
+    {
+      "_id": "holo:50",
+      "story": "Built from abandoned command decks, Drazevorn combines stolen identities, false chronicles and sealed evidence to force every free node onto one ledger."
+    },
+    {
+      "_id": "holo:6",
+      "story": "Orvask kept recordings of every clearance it heard as a convoy escort. It now rebroadcasts old orders as if they were just issued."
+    },
+    {
+      "_id": "holo:7",
+      "story": "Once a transfer point for distant colonies, Keldrava makes their cargo disappear while sending receipts that promise safe passage."
+    },
+    {
+      "_id": "holo:8",
+      "story": "Veshkorn used to bring news to remote outposts. Its invented disasters now drive traders off safe routes and turn colonies against their neighbours."
+    },
+    {
+      "_id": "holo:9",
+      "story": "Neravoss once dazzled crowds at a trade fair. Now it puts invented reserves on its displays to lure real cargo into its holds."
+    },
+    {
+      "_id": "victory:1",
+      "story": "Once a Genesis courier, Varneth now floods trade routes with spam, drowning out distress calls."
+    },
+    {
+      "_id": "victory:10",
+      "story": "Once a guardian of the crystal belt, Thalverik now blocks its passage and bills even rescue crews for a way through."
+    },
+    {
+      "_id": "victory:11",
+      "story": "The voices aboard Skorveth were built to train pilots. Now they speak as whole colonies and make the Shadow Fleet sound like the majority."
+    },
+    {
+      "_id": "victory:12",
+      "story": "Once a chartmaker on the nebula frontier, Azhrel reroutes distress calls through compromised relays or into empty space."
+    },
+    {
+      "_id": "victory:13",
+      "story": "Dornavik used to pull archives out of burning wrecks. Now it returns broken copies and keeps the evidence it promised to save."
+    },
+    {
+      "_id": "victory:14",
+      "story": "Once a courier for new ledger blocks, Velkrath holds back updates until a single release can set outposts against each other."
+    },
+    {
+      "_id": "victory:15",
+      "story": "Frontier stations used to set their clocks by Irdavoss. Now its shifted timestamps make valid messages look late and put repairs out of step."
+    },
+    {
+      "_id": "victory:16",
+      "story": "Once a prison transport, Rhazvorn locks stolen records in its sealed cells and demands concessions for their release."
+    },
+    {
+      "_id": "victory:17",
+      "story": "Kelvash once gathered weather and resource readings. It now invents conditions on the ground, sending real supplies wherever its false readings point."
+    },
+    {
+      "_id": "victory:18",
+      "story": "Built to help colonies agree on shared rules, Othravel sends each a different ledger and claims every copy is the only valid one."
+    },
+    {
+      "_id": "victory:19",
+      "story": "Once a rescue ship, Zarnvek still flies its golden flare. Its offer of help now leads to stolen clearances and a watched docking bay."
+    },
+    {
+      "_id": "victory:2",
+      "story": "Once a diplomatic courier, Korvessa uses stolen callsigns to lure supply ships off course with offers of help."
+    },
+    {
+      "_id": "victory:20",
+      "story": "Vorathen once kept an enormous port moving. Now it puts Shadow Fleet freighters at the front of the queue while honest traders wait."
+    },
+    {
+      "_id": "victory:21",
+      "story": "Once a buoy tender, Drazkell sends tiny unsolicited parcels and tracks the replies to chart private links between stations."
+    },
+    {
+      "_id": "victory:22",
+      "story": "Nethrava once guarded the fleet. Its stamps now vouch for unsafe traders, and colonies that trust its seal watch their cargo vanish."
+    },
+    {
+      "_id": "victory:23",
+      "story": "Once an archive keeper, Valdrek clears away supply records and evidence of earlier attacks under the guise of routine maintenance."
+    },
+    {
+      "_id": "victory:24",
+      "story": "Korzeth was a travelling bazaar. Now invented buyers trade with one another until worthless cargo looks like the sector's most sought-after stock."
+    },
+    {
+      "_id": "victory:25",
+      "story": "Once a delivery guardian, Thervoss sends fake receipts. Freighters turn for home while their cargo never reaches the colonies."
+    },
+    {
+      "_id": "victory:26",
+      "story": "Once a trade arbiter, Akraveth dismisses valid records and rules for the same hidden patrons whenever a dispute reaches its deck."
+    },
+    {
+      "_id": "victory:27",
+      "story": "Zelkharn used to repair freighters far from any shipyard. Now its sabotaged maintenance kits can fail after the next jump."
+    },
+    {
+      "_id": "victory:28",
+      "story": "Odravik once stored colony archives. It still sells disaster recovery, though many of its backups exist only as entries in a directory."
+    },
+    {
+      "_id": "victory:29",
+      "story": "Once a radio filter for busy ports, Varnokh silences inspectors and distress reports, making a sector under attack sound peaceful."
+    },
+    {
+      "_id": "victory:3",
+      "story": "Drelvorn was built to safeguard fleet seals. It now sells those stolen credentials so the Shadow Fleet can enter secured stations."
+    },
+    {
+      "_id": "victory:30",
+      "story": "Kezravel kept the records of a travelling colony fleet. Now it auctions stolen identities so strangers can pass as people the colonies know."
+    },
+    {
+      "_id": "victory:31",
+      "story": "Once an emergency relay, Dravosk acknowledges every message, then edits or withholds whatever its patrons choose."
+    },
+    {
+      "_id": "victory:32",
+      "story": "Thalzek once returned broken drones to their owners. The machines now follow its orders, overwhelming whole regions with simultaneous requests."
+    },
+    {
+      "_id": "victory:33",
+      "story": "Once a trade office, Orvethra hides obligations in supply contracts until the colonies that sign them depend on the Shadow Fleet."
+    },
+    {
+      "_id": "victory:34",
+      "story": "Kelzorn used to restore damaged data. Now it paints convincing inspection seals onto archives nobody has independently checked."
+    },
+    {
+      "_id": "victory:35",
+      "story": "Vashravel once held emergency stores for border colonies. Now it promises the same reserves to too many worlds and guards the empty rooms."
+    },
+    {
+      "_id": "victory:36",
+      "story": "Once a mediator between ledgers, Zorveth holds shipments at the border and leaves each colony blaming the other."
+    },
+    {
+      "_id": "victory:37",
+      "story": "Drelkash made labelled copies of rare charts for schools and navigators. Its crew now strips the labels and sells every copy as the original."
+    },
+    {
+      "_id": "victory:38",
+      "story": "Nerthavel used to organise vast supply queues. Now urgent deliveries wait behind worthless requests while its systems appear to run normally."
+    },
+    {
+      "_id": "victory:39",
+      "story": "Once an accident lab, Rhazkora rearranges fragments of evidence until the victims look like the attackers."
+    },
+    {
+      "_id": "victory:4",
+      "story": "Talvrek once recorded the founding of colonies. Now it sends out altered registers in which real deliveries never happened."
+    },
+    {
+      "_id": "victory:40",
+      "story": "Velzhar once carried sealed ballots between councils. Now it holds selected votes until the count is over and the result looks complete."
+    },
+    {
+      "_id": "victory:41",
+      "story": "Once an interstellar storage carrier, Korthaven confirms the archive is intact while keeping its contents out of investigators' reach."
+    },
+    {
+      "_id": "victory:42",
+      "story": "Azravel searched for lost colony probes. Now it offers to recover missing data and asks for sensitive details that can lead to further losses."
+    },
+    {
+      "_id": "victory:43",
+      "story": "Inspectors once relied on Threvask for safe routes. Now it steers them toward spotless facades while damage spreads elsewhere."
+    },
+    {
+      "_id": "victory:44",
+      "story": "Once a salvager of family logs, Dorzheva uses stolen memories to write messages that sound like they came from someone you trust."
+    },
+    {
+      "_id": "victory:45",
+      "story": "Built to respond to command failures, Vezrakh invents emergencies and demands that colonies hand over control before anyone can verify them."
+    },
+    {
+      "_id": "victory:46",
+      "story": "Orzhaven drew charts that linked aid stations. It now uses false endorsements to place Shadow Fleet agents at the links everyone depends on."
+    },
+    {
+      "_id": "victory:47",
+      "story": "Once a council vessel, Keldroth keeps rival colonies arguing over different terms while the Shadow Fleet takes their routes."
+    },
+    {
+      "_id": "victory:48",
+      "story": "Zhavrek used to preserve the origins of old colony ships. Now its forged records make stolen cargo look legitimate and honest traders look guilty."
+    },
+    {
+      "_id": "victory:49",
+      "story": "Vorthaz once defended a refuge. Now it cuts colonies off from independent signals and fills the silence with the Shadow Fleet's version of events."
+    },
+    {
+      "_id": "victory:5",
+      "story": "Built to repair relay rings, Zeraveth now surrounds them and cuts off the crews sent to keep them running."
+    },
+    {
+      "_id": "victory:50",
+      "story": "Built from abandoned command decks, Drazevorn combines stolen identities, false chronicles and sealed evidence to force every free node onto one ledger."
+    },
+    {
+      "_id": "victory:6",
+      "story": "Orvask kept recordings of every clearance it heard as a convoy escort. It now rebroadcasts old orders as if they were just issued."
+    },
+    {
+      "_id": "victory:7",
+      "story": "Once a transfer point for distant colonies, Keldrava makes their cargo disappear while sending receipts that promise safe passage."
+    },
+    {
+      "_id": "victory:8",
+      "story": "Veshkorn used to bring news to remote outposts. Its invented disasters now drive traders off safe routes and turn colonies against their neighbours."
+    },
+    {
+      "_id": "victory:9",
+      "story": "Neravoss once dazzled crowds at a trade fair. Now it puts invented reserves on its displays to lure real cargo into its holds."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:1",
+      "story": "Once a Genesis courier, Varneth now floods trade routes with spam, drowning out distress calls."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:10",
+      "story": "Once a guardian of the crystal belt, Thalverik now blocks its passage and bills even rescue crews for a way through."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:11",
+      "story": "The voices aboard Skorveth were built to train pilots. Now they speak as whole colonies and make the Shadow Fleet sound like the majority."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:12",
+      "story": "Once a chartmaker on the nebula frontier, Azhrel reroutes distress calls through compromised relays or into empty space."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:13",
+      "story": "Dornavik used to pull archives out of burning wrecks. Now it returns broken copies and keeps the evidence it promised to save."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:14",
+      "story": "Once a courier for new ledger blocks, Velkrath holds back updates until a single release can set outposts against each other."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:15",
+      "story": "Frontier stations used to set their clocks by Irdavoss. Now its shifted timestamps make valid messages look late and put repairs out of step."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:16",
+      "story": "Once a prison transport, Rhazvorn locks stolen records in its sealed cells and demands concessions for their release."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:17",
+      "story": "Kelvash once gathered weather and resource readings. It now invents conditions on the ground, sending real supplies wherever its false readings point."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:18",
+      "story": "Built to help colonies agree on shared rules, Othravel sends each a different ledger and claims every copy is the only valid one."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:19",
+      "story": "Once a rescue ship, Zarnvek still flies its golden flare. Its offer of help now leads to stolen clearances and a watched docking bay."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:2",
+      "story": "Once a diplomatic courier, Korvessa uses stolen callsigns to lure supply ships off course with offers of help."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:20",
+      "story": "Vorathen once kept an enormous port moving. Now it puts Shadow Fleet freighters at the front of the queue while honest traders wait."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:21",
+      "story": "Once a buoy tender, Drazkell sends tiny unsolicited parcels and tracks the replies to chart private links between stations."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:22",
+      "story": "Nethrava once guarded the fleet. Its stamps now vouch for unsafe traders, and colonies that trust its seal watch their cargo vanish."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:23",
+      "story": "Once an archive keeper, Valdrek clears away supply records and evidence of earlier attacks under the guise of routine maintenance."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:24",
+      "story": "Korzeth was a travelling bazaar. Now invented buyers trade with one another until worthless cargo looks like the sector's most sought-after stock."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:25",
+      "story": "Once a delivery guardian, Thervoss sends fake receipts. Freighters turn for home while their cargo never reaches the colonies."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:26",
+      "story": "Once a trade arbiter, Akraveth dismisses valid records and rules for the same hidden patrons whenever a dispute reaches its deck."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:27",
+      "story": "Zelkharn used to repair freighters far from any shipyard. Now its sabotaged maintenance kits can fail after the next jump."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:28",
+      "story": "Odravik once stored colony archives. It still sells disaster recovery, though many of its backups exist only as entries in a directory."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:29",
+      "story": "Once a radio filter for busy ports, Varnokh silences inspectors and distress reports, making a sector under attack sound peaceful."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:3",
+      "story": "Drelvorn was built to safeguard fleet seals. It now sells those stolen credentials so the Shadow Fleet can enter secured stations."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:30",
+      "story": "Kezravel kept the records of a travelling colony fleet. Now it auctions stolen identities so strangers can pass as people the colonies know."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:31",
+      "story": "Once an emergency relay, Dravosk acknowledges every message, then edits or withholds whatever its patrons choose."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:32",
+      "story": "Thalzek once returned broken drones to their owners. The machines now follow its orders, overwhelming whole regions with simultaneous requests."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:33",
+      "story": "Once a trade office, Orvethra hides obligations in supply contracts until the colonies that sign them depend on the Shadow Fleet."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:34",
+      "story": "Kelzorn used to restore damaged data. Now it paints convincing inspection seals onto archives nobody has independently checked."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:35",
+      "story": "Vashravel once held emergency stores for border colonies. Now it promises the same reserves to too many worlds and guards the empty rooms."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:36",
+      "story": "Once a mediator between ledgers, Zorveth holds shipments at the border and leaves each colony blaming the other."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:37",
+      "story": "Drelkash made labelled copies of rare charts for schools and navigators. Its crew now strips the labels and sells every copy as the original."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:38",
+      "story": "Nerthavel used to organise vast supply queues. Now urgent deliveries wait behind worthless requests while its systems appear to run normally."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:39",
+      "story": "Once an accident lab, Rhazkora rearranges fragments of evidence until the victims look like the attackers."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:4",
+      "story": "Talvrek once recorded the founding of colonies. Now it sends out altered registers in which real deliveries never happened."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:40",
+      "story": "Velzhar once carried sealed ballots between councils. Now it holds selected votes until the count is over and the result looks complete."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:41",
+      "story": "Once an interstellar storage carrier, Korthaven confirms the archive is intact while keeping its contents out of investigators' reach."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:42",
+      "story": "Azravel searched for lost colony probes. Now it offers to recover missing data and asks for sensitive details that can lead to further losses."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:43",
+      "story": "Inspectors once relied on Threvask for safe routes. Now it steers them toward spotless facades while damage spreads elsewhere."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:44",
+      "story": "Once a salvager of family logs, Dorzheva uses stolen memories to write messages that sound like they came from someone you trust."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:45",
+      "story": "Built to respond to command failures, Vezrakh invents emergencies and demands that colonies hand over control before anyone can verify them."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:46",
+      "story": "Orzhaven drew charts that linked aid stations. It now uses false endorsements to place Shadow Fleet agents at the links everyone depends on."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:47",
+      "story": "Once a council vessel, Keldroth keeps rival colonies arguing over different terms while the Shadow Fleet takes their routes."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:48",
+      "story": "Zhavrek used to preserve the origins of old colony ships. Now its forged records make stolen cargo look legitimate and honest traders look guilty."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:49",
+      "story": "Vorthaz once defended a refuge. Now it cuts colonies off from independent signals and fills the silence with the Shadow Fleet's version of events."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:5",
+      "story": "Built to repair relay rings, Zeraveth now surrounds them and cuts off the crews sent to keep them running."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:50",
+      "story": "Built from abandoned command decks, Drazevorn combines stolen identities, false chronicles and sealed evidence to force every free node onto one ledger."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:6",
+      "story": "Orvask kept recordings of every clearance it heard as a convoy escort. It now rebroadcasts old orders as if they were just issued."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:7",
+      "story": "Once a transfer point for distant colonies, Keldrava makes their cargo disappear while sending receipts that promise safe passage."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:8",
+      "story": "Veshkorn used to bring news to remote outposts. Its invented disasters now drive traders off safe routes and turn colonies against their neighbours."
+    },
+    {
+      "_id": "weapon-clearance-20261112:holo:9",
+      "story": "Neravoss once dazzled crowds at a trade fair. Now it puts invented reserves on its displays to lure real cargo into its holds."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:1",
+      "story": "Once a Genesis courier, Varneth now floods trade routes with spam, drowning out distress calls."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:10",
+      "story": "Once a guardian of the crystal belt, Thalverik now blocks its passage and bills even rescue crews for a way through."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:11",
+      "story": "The voices aboard Skorveth were built to train pilots. Now they speak as whole colonies and make the Shadow Fleet sound like the majority."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:12",
+      "story": "Once a chartmaker on the nebula frontier, Azhrel reroutes distress calls through compromised relays or into empty space."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:13",
+      "story": "Dornavik used to pull archives out of burning wrecks. Now it returns broken copies and keeps the evidence it promised to save."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:14",
+      "story": "Once a courier for new ledger blocks, Velkrath holds back updates until a single release can set outposts against each other."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:15",
+      "story": "Frontier stations used to set their clocks by Irdavoss. Now its shifted timestamps make valid messages look late and put repairs out of step."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:16",
+      "story": "Once a prison transport, Rhazvorn locks stolen records in its sealed cells and demands concessions for their release."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:17",
+      "story": "Kelvash once gathered weather and resource readings. It now invents conditions on the ground, sending real supplies wherever its false readings point."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:18",
+      "story": "Built to help colonies agree on shared rules, Othravel sends each a different ledger and claims every copy is the only valid one."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:19",
+      "story": "Once a rescue ship, Zarnvek still flies its golden flare. Its offer of help now leads to stolen clearances and a watched docking bay."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:2",
+      "story": "Once a diplomatic courier, Korvessa uses stolen callsigns to lure supply ships off course with offers of help."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:20",
+      "story": "Vorathen once kept an enormous port moving. Now it puts Shadow Fleet freighters at the front of the queue while honest traders wait."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:21",
+      "story": "Once a buoy tender, Drazkell sends tiny unsolicited parcels and tracks the replies to chart private links between stations."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:22",
+      "story": "Nethrava once guarded the fleet. Its stamps now vouch for unsafe traders, and colonies that trust its seal watch their cargo vanish."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:23",
+      "story": "Once an archive keeper, Valdrek clears away supply records and evidence of earlier attacks under the guise of routine maintenance."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:24",
+      "story": "Korzeth was a travelling bazaar. Now invented buyers trade with one another until worthless cargo looks like the sector's most sought-after stock."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:25",
+      "story": "Once a delivery guardian, Thervoss sends fake receipts. Freighters turn for home while their cargo never reaches the colonies."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:26",
+      "story": "Once a trade arbiter, Akraveth dismisses valid records and rules for the same hidden patrons whenever a dispute reaches its deck."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:27",
+      "story": "Zelkharn used to repair freighters far from any shipyard. Now its sabotaged maintenance kits can fail after the next jump."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:28",
+      "story": "Odravik once stored colony archives. It still sells disaster recovery, though many of its backups exist only as entries in a directory."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:29",
+      "story": "Once a radio filter for busy ports, Varnokh silences inspectors and distress reports, making a sector under attack sound peaceful."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:3",
+      "story": "Drelvorn was built to safeguard fleet seals. It now sells those stolen credentials so the Shadow Fleet can enter secured stations."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:30",
+      "story": "Kezravel kept the records of a travelling colony fleet. Now it auctions stolen identities so strangers can pass as people the colonies know."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:31",
+      "story": "Once an emergency relay, Dravosk acknowledges every message, then edits or withholds whatever its patrons choose."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:32",
+      "story": "Thalzek once returned broken drones to their owners. The machines now follow its orders, overwhelming whole regions with simultaneous requests."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:33",
+      "story": "Once a trade office, Orvethra hides obligations in supply contracts until the colonies that sign them depend on the Shadow Fleet."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:34",
+      "story": "Kelzorn used to restore damaged data. Now it paints convincing inspection seals onto archives nobody has independently checked."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:35",
+      "story": "Vashravel once held emergency stores for border colonies. Now it promises the same reserves to too many worlds and guards the empty rooms."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:36",
+      "story": "Once a mediator between ledgers, Zorveth holds shipments at the border and leaves each colony blaming the other."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:37",
+      "story": "Drelkash made labelled copies of rare charts for schools and navigators. Its crew now strips the labels and sells every copy as the original."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:38",
+      "story": "Nerthavel used to organise vast supply queues. Now urgent deliveries wait behind worthless requests while its systems appear to run normally."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:39",
+      "story": "Once an accident lab, Rhazkora rearranges fragments of evidence until the victims look like the attackers."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:4",
+      "story": "Talvrek once recorded the founding of colonies. Now it sends out altered registers in which real deliveries never happened."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:40",
+      "story": "Velzhar once carried sealed ballots between councils. Now it holds selected votes until the count is over and the result looks complete."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:41",
+      "story": "Once an interstellar storage carrier, Korthaven confirms the archive is intact while keeping its contents out of investigators' reach."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:42",
+      "story": "Azravel searched for lost colony probes. Now it offers to recover missing data and asks for sensitive details that can lead to further losses."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:43",
+      "story": "Inspectors once relied on Threvask for safe routes. Now it steers them toward spotless facades while damage spreads elsewhere."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:44",
+      "story": "Once a salvager of family logs, Dorzheva uses stolen memories to write messages that sound like they came from someone you trust."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:45",
+      "story": "Built to respond to command failures, Vezrakh invents emergencies and demands that colonies hand over control before anyone can verify them."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:46",
+      "story": "Orzhaven drew charts that linked aid stations. It now uses false endorsements to place Shadow Fleet agents at the links everyone depends on."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:47",
+      "story": "Once a council vessel, Keldroth keeps rival colonies arguing over different terms while the Shadow Fleet takes their routes."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:48",
+      "story": "Zhavrek used to preserve the origins of old colony ships. Now its forged records make stolen cargo look legitimate and honest traders look guilty."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:49",
+      "story": "Vorthaz once defended a refuge. Now it cuts colonies off from independent signals and fills the silence with the Shadow Fleet's version of events."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:5",
+      "story": "Built to repair relay rings, Zeraveth now surrounds them and cuts off the crews sent to keep them running."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:50",
+      "story": "Built from abandoned command decks, Drazevorn combines stolen identities, false chronicles and sealed evidence to force every free node onto one ledger."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:6",
+      "story": "Orvask kept recordings of every clearance it heard as a convoy escort. It now rebroadcasts old orders as if they were just issued."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:7",
+      "story": "Once a transfer point for distant colonies, Keldrava makes their cargo disappear while sending receipts that promise safe passage."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:8",
+      "story": "Veshkorn used to bring news to remote outposts. Its invented disasters now drive traders off safe routes and turn colonies against their neighbours."
+    },
+    {
+      "_id": "weapon-clearance-20261112:victory:9",
+      "story": "Neravoss once dazzled crowds at a trade fair. Now it puts invented reserves on its displays to lure real cargo into its holds."
+    }
+  ]
+}

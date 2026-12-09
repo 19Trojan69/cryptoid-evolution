@@ -4,6 +4,7 @@ import { bossLore, bossLoreDe, bossLoreEn } from './bossLore.ts';
 import { BOSS_NAMES } from './bossNames.ts';
 import { bossManifest } from './bossManifest.ts';
 import { bossWeapons } from './bossWeapons.ts';
+import { getLocalizationFailures, resetLocalizationFailures, translate } from '../i18n.ts';
 
 for (const [locale, records] of Object.entries({ de: bossLoreDe, en: bossLoreEn })) {
   test(`${locale}: all 50 bosses have distinct, correctly mapped, substantial stories`, () => {
@@ -24,9 +25,14 @@ for (const [locale, records] of Object.entries({ de: bossLoreDe, en: bossLoreEn 
     });
   });
 }
-test('locale fallback and invalid ids', () => {
+test('regional locale resolves and a missing supported lore pack reports failure without English prose', () => {
   assert.equal(bossLore(1, 'de-AT'), bossLoreDe[0]);
-  assert.equal(bossLore(50, 'fr'), bossLoreEn[49]);
+  resetLocalizationFailures();
+  const unavailable = bossLore(50, 'fr');
+  assert.deepEqual(unavailable, { title: translate('fr', 'Content unavailable. Please retry.'), story: [] });
+  assert.ok(getLocalizationFailures().some(failure => failure.locale === 'fr'));
+  assert.notEqual(unavailable.title, bossLoreEn[49].title);
   assert.equal(bossLore(0, 'de'), undefined);
   assert.equal(bossLore(51, 'en'), undefined);
+  resetLocalizationFailures();
 });

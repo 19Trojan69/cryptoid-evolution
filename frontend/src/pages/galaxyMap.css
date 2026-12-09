@@ -316,3 +316,39 @@
   font-size: 11px; line-height: 1.2; text-align: start; overflow-wrap: anywhere;
 }
 .galaxy-music svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+/* Keep translated map titles out of the narrow gap between mobile controls. */
+@media (max-width: 480px) {
+  .galaxy-toolbar, .galaxy-toolbar:has(.galaxy-music) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+  }
+  .galaxy-toolbar > div {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .galaxy-toolbar .galaxy-back {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    max-width: 100%;
+  }
+  .galaxy-toolbar .galaxy-music {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: min(48vw, 180px);
+  }
+  .galaxy-toolbar .galaxy-preview-badge {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  .galaxy-toolbar h1 { line-height: 1.2; }
+}
+
+/* Use the free space below each mini-game node for long translated stage labels. */
+.galaxy-mini small {
+  width: max-content;
+  max-width: min(128px, calc(44vw - 28px));
+  hyphens: auto;
+}

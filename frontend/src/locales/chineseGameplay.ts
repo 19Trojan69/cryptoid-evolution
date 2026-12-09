@@ -343,7 +343,7 @@ export const chineseGameplayTranslations: Record<string, string> = {
   "Titanium Plating": "钛合金装甲",
   "To demonstrate this mechanism on the Testnet, we have simplified the process: for this test app, engagement is defined by simply pushing the buttons below.": "为在测试网上演示这一机制，我们简化了流程：在此测试应用中，点击下方按钮即视为完成互动。",
   "Total destroyed across all missions.": "所有任务累计摧毁数量。",
-  "Total with Advanced": "包含高级配置后的总数",
+  "Total with Advanced": "含进阶阶段的总价",
   "Triple": "三联",
   "Triple Laser": "三束激光",
   "Turret {number}": "炮塔 {number}",

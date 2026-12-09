@@ -40,17 +40,17 @@ export default function GalaxyInfoDialog({ selection, progress, miniGameName, lo
   const station = galaxyPoint(selection.level);
   const boss = selection.kind === 'boss' ? station.boss : undefined;
   const state = boss ? galaxyBossState(progress, boss.id) : undefined;
-  const title = boss ? station.name : selection.kind === 'mini' ? miniGameName ?? (lockedRetro ? retroMiniGameName : onEnterTestCode ? t('Private mini-game test') : `${t('Mini-game')} · ${t('In development')}`) : selection.kind === 'trade' ? t('Trading station') : `${t('Campaign stage')} ${selection.level}`;
+  const title = boss ? station.name : selection.kind === 'mini' ? miniGameName ?? (lockedRetro ? t(retroMiniGameName) : onEnterTestCode ? t('Private mini-game test') : `${t('Mini-game')} · ${t('In development')}`) : selection.kind === 'trade' ? t('Trading station') : `${t('Campaign stage')} ${selection.level}`;
   const playLabel = t(launch === 'loading' ? 'Loading…' : launch === 'error' ? 'Retry' : 'Play');
   return <dialog ref={dialog} className="galaxy-dialog" aria-labelledby="galaxy-dialog-title" onCancel={event => { event.preventDefault(); onClose(); }} onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
     <div className="galaxy-dialog-content">
-      <header><span>{miniGameName ? `${retroMiniGameName} · ` : ''}{t('Campaign stage')} {selection.level}</span><button className="galaxy-dialog-close" type="button" onClick={onClose} aria-label={t('Close')}>×</button></header>
+      <header><span>{miniGameName ? `${t(retroMiniGameName)} · ` : ''}{t('Campaign stage')} {selection.level}</span><button className="galaxy-dialog-close" type="button" onClick={onClose} aria-label={t('Close')}>×</button></header>
       <h2 id="galaxy-dialog-title">{title}</h2>
       {arcade ? <>
         {launch === 'error' && <p role="alert">{t('This page could not be loaded.')}</p>}
         <button type="button" className="galaxy-primary" disabled={launch === 'loading'} onClick={() => setLaunch('loading')}>{playLabel}</button>
         <GalaxyArcadePanel key={arcade.owner ?? 'guest'} game={arcade.game} labels={arcade.labels} record={arcade.record} canRate={!!arcade.owner}/>
-        <button type="button" className="galaxy-secondary" aria-haspopup="dialog" onClick={arcade.openAlbum}>{arcadeStickerAlbumName}</button>
+        <button type="button" className="galaxy-secondary" aria-haspopup="dialog" onClick={arcade.openAlbum}>{t(arcadeStickerAlbumName)}</button>
       </> : lockedRetro ? <>
         <div className="galaxy-dialog-portal" aria-hidden="true">✧</div>
         <p className="galaxy-note">{t('Reach campaign stage {stage} to unlock this game.', { stage: selection.level })}</p>

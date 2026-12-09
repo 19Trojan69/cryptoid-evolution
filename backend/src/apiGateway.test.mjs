@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 const require = createRequire(import.meta.url);
 const { createApiGateway } = require('../build/apiGateway.js');
-const { arcadeLocales } = require('../build/galaxyArcadeCopy.js');
+const { arcadeLocales, arcadeLocale } = require('../build/galaxyArcadeCopy.js');
 const { publicArcadeCatalog, publicArcadeTicket } = require('../build/galaxyArcade.js');
 const { hangarCatalog } = require('../build/hangarCatalog.js');
 const ts = require('typescript');
@@ -26,6 +26,12 @@ const backendFixture = () => {
     app(req, res) { calls.push({ url: req.url, network: req.headers['x-cryptoid-app-network'] }); return res.json({ ok: true }); },
   } };
 };
+
+test('arcade locale resolution honors explicit Chinese script before region', () => {
+  for (const locale of arcadeLocales) assert.equal(arcadeLocale(`${locale}-XX`), locale);
+  for (const tag of ['zh', 'zh-CN', 'zh-SG', 'zh-Hans', 'zh-Hans-TW', 'zh-Hans-HK', 'zh_Hans_MO']) assert.equal(arcadeLocale(tag), 'zh', tag);
+  for (const tag of ['zh-Hant', 'zh-Hant-CN', 'zh-TW', 'zh-HK', 'zh-MO', 'zh_Hant_HK']) assert.equal(arcadeLocale(tag), 'en', tag);
+});
 
 test('the official Testnet Arcade serves localized public stations with a distinct rating route', async () => {
   const env = {

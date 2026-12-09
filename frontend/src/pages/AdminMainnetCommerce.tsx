@@ -3,7 +3,7 @@ import { axiosClient } from "../lib/axiosClient";
 import { PI_AUTH_ATTEMPT_KEY } from "../config/piOAuth";
 import { usePayments } from "../hooks/usePayments";
 import { useLocale } from "../i18n";
-import { adminText, useAdminLocale } from "../adminLocale";
+import { useAdminLocale } from "../adminLocale";
 import PiPrice from "../components/PiPrice";
 import { shipSaveNetwork } from "./shipFleet";
 import { readinessLabel, readinessReason, type ReadinessCheck } from "./mainnetReadinessCopy";
@@ -40,7 +40,7 @@ const validAcceptance = (value: AcceptanceStatus) => value && typeof value.avail
 
 export default function AdminMainnetCommerce({ accountId, canAdmin, adminMode, onRequireAuth }: Props) {
   const { t, locale } = useLocale();
-  useAdminLocale();
+  const { t: adminText } = useAdminLocale();
   const authEpoch = sessionStorage.getItem(PI_AUTH_ATTEMPT_KEY);
   const scope = `${shipSaveNetwork}:${accountId ?? ""}:${canAdmin}:${adminMode}:${authEpoch ?? ""}`;
   const scopeRef = useRef(scope);

@@ -1,3 +1,4 @@
+import { paintSource } from '../locales/paint';
 import type { CSSProperties } from "react";
 import ShipPreview from "./ShipPreview";
 import PiPrice from "../components/PiPrice";
@@ -42,7 +43,6 @@ type Props = {
   onOpenShop: (stage: ShipStage) => void;
 };
 
-const stageLabel = (stage: ShipStage) => shipNftEditions[stage - 1].toUpperCase();
 
 export default function ShipSelectionPanel({
   view, skin, focusStage, ownedStage, fleet, shards, locale, offers,
@@ -53,6 +53,7 @@ export default function ShipSelectionPanel({
   const hullCount = fleetCount(fleet, skin.id);
   const stage = focusStage;
   const price = standardShipPrice(skin);
+  const stageLabel = (value: ShipStage) => t(shipNftEditions[value - 1].toUpperCase());
   const shardPrice = price.toLocaleString(locale);
   const piPrice = (amount: number) => <PiPrice amount={amount} locale={locale} testnet={paymentNetwork === "testnet"} />;
   const standardAvailable = standardHullAvailable(skin.id, mainnetReleased, ownerTestnet || adminPreview);
@@ -100,10 +101,10 @@ export default function ShipSelectionPanel({
     </div>
     <div className="ship-one-hero">
       <div className="ship-one-info">
-        <h3>{skin.name} <small>· {stageLabel(stage)}{metallic && ` · ${factoryPaint.name}`}</small></h3>
+        <h3>{skin.name} <small>· {stageLabel(stage)}{metallic && ` · ${t(paintSource(factoryPaint.name))}`}</small></h3>
         <strong className="ship-stage-status" data-owned={stageOwned}>{status}{stage === 1 && hullCount > 0 ? ` ×${hullCount}` : ""}</strong>
       </div>
-      <div className="ship-one-art-wrap" role="img" aria-label={`${skin.name} · ${stageLabel(stage)} · ${t(color.name)}`}>
+      <div className="ship-one-art-wrap" role="img" aria-label={`${skin.name} · ${stageLabel(stage)} · ${t(paintSource(color.name))}`}>
         <span className="ship-one-art-frame">
           <span className="ship-one-art">
             <ShipPreview sprite={skin.sprite} color={color.id} stage={stage} />
@@ -112,10 +113,10 @@ export default function ShipSelectionPanel({
       </div>
       <div className="ship-configuration-summary">
         {showPaint && <div className="ship-one-colors">
-          <div className="ship-one-colors-heading"><strong>{t("Color variants")}</strong><span>{t(color.name)}</span></div>
+          <div className="ship-one-colors-heading"><strong>{t("Color variants")}</strong><span>{t(paintSource(color.name))}</span></div>
           <div className="ship-color-dots" role="group" aria-label={t("Color variants")}>
             {paints.map(paint => <button key={paint.id} type="button" aria-pressed={paint.id === color.id}
-              aria-label={t(paint.name)} title={t(paint.name)} style={{ "--paint": paint.glow } as CSSProperties}
+              aria-label={t(paintSource(paint.name))} title={t(paintSource(paint.name))} style={{ "--paint": paint.glow } as CSSProperties}
               onClick={() => onColorChange(paint.id)}><span aria-hidden="true">{paint.id === color.id ? "✓" : ""}</span></button>)}
           </div>
         </div>}
@@ -125,7 +126,7 @@ export default function ShipSelectionPanel({
             ? `◆ ${shardPrice} ${t("Shards")}`
             : focusedOffer ? <>{!upgradeAvailable && <>{t("Planned price")} · </>}{piPrice(focusedOffer.pricePi)}</> : t("Price unavailable")}</span>}
           {shipNftMainnetVisible && (stage === 1 || focusedOffer) && <small className="ship-nft-purchase-note">
-            <strong>{`${skin.name} ${shipNftEditions[stage - 1]} NFT`}</strong> · {metallic ? factoryPaint.name : nftCopy.livery}. {nftPurchaseNote} {nftCopy.account}
+            <strong>{`${skin.name} ${stageLabel(stage)} NFT`}</strong> · {metallic ? t(paintSource(factoryPaint.name)) : nftCopy.livery}. {nftPurchaseNote} {nftCopy.account}
           </small>}
           {stage === 1 ? !hullCount && <>
             <button className="button button-secondary ship-shard-button" type="button" onClick={onBuyStandard} aria-label={`${t("Buy ship")} · ${skin.name} · ${shardPrice} ${t("Shards")}`} aria-busy={purchaseBusy || undefined} disabled={purchaseBusy || !standardAvailable || shards < price}>

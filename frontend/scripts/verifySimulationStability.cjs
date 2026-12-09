@@ -24,8 +24,8 @@ globalThis.__campaignQA = {
  heart:()=>{stateRef.current.player={...BOSS_HEART_POSITION};lastPlayerRef.current={...stateRef.current.player};},
  clearBonus:()=>{stateRef.current.bonusTargets=[];bonusIndexRef.current=BONUS_TARGET_COUNT;},
  cards:()=>{rewardCardsRef.current=[];pendingBossCardRef.current=null;setRewardCards([]);stateRef.current.status='playing';lastFrameRef.current=0;},
- pause:()=>{stateRef.current.status='paused';setGame({...stateRef.current});},
- resume:()=>{stateRef.current.status='playing';lastFrameRef.current=0;setGame({...stateRef.current});},
+ pause:()=>{stateRef.current.status='paused';setGame({...stateRef.current});wakeGameLoopRef.current?.();},
+ resume:()=>{stateRef.current.status='playing';lastFrameRef.current=0;setGame({...stateRef.current});wakeGameLoopRef.current?.();},
  timers:()=>{Object.assign(stateRef.current,{paidWeaponLevel:2,paidWeaponMs:60000,weaponSource:'paid',weaponTimers:[0,0,60000,0,0,0],unlockedWeapons:[1,2],weaponCap:2,rapidFireMs:15000});},
  seedCadence:()=>{const s=stateRef.current;fieldSizeRef.current.height=10000;s.player={x:.8,y:.9};lastPlayerRef.current={...s.player};s.phase='ATTACK_CYCLE';formationStartedRef.current=true;for(const e of s.asteroids)e.health=e.maxHealth=1000000;s.shots=[{id:-1,x:30,y:5000,speedX:.1,damage:1,empowered:false}];s.enemyShots=[{id:-2,x:50,y:1000,vx:.1,vy:.2,radius:3}];s.effects=[];lastFrameRef.current=performance.now();},
  cadence:()=>({shot:stateRef.current.shots.find(s=>s.id===-1),enemyShot:stateRef.current.enemyShots.find(s=>s.id===-2),elapsed:elapsedRef.current,paid:stateRef.current.paidWeaponMs,rapid:stateRef.current.rapidFireMs,status:stateRef.current.status}),
@@ -60,6 +60,11 @@ const presentation =
       {
         name: "simulation-only-host",
         setup(b) {
+          // Logic and view differ by case and extension. Resolve the pure logic
+          // explicitly so esbuild never aliases it to WeaponSpentNotice.tsx.
+          b.onResolve({ filter: /^\.\/weaponSpentNotice(?:\.ts)?$/ }, () => ({
+            path: path.join(root, 'src/pages/weaponSpentNotice.ts'),
+          }));
           b.onResolve(
             { filter: /^(react|react\/jsx-runtime|react-router-dom|axios)$/ },
             (a) => ({ path: a.path, namespace: "host" }),
@@ -76,7 +81,7 @@ const presentation =
             (a) => ({ path: a.path, namespace: "host" }),
           );
           b.onLoad({ filter: /.*/, namespace: "presentation" }, () => ({
-            contents: "export default function Presentation(){return null;}export const CanvasEffectLayer=({children})=>children,CanvasImpact=({original})=>original,canvasEffectResources=()=>({});",
+            contents: "export default function Presentation(){return null;}export const CanvasEffectLayer=({children})=>children,CanvasImpact=({original})=>original,canvasEffectResources=()=>({}),releaseIdleCanvasEffects=()=>{};",
             loader: "js",
           }));
           b.onLoad({ filter: /.*/, namespace: "host" }, (a) => {
@@ -91,14 +96,14 @@ const presentation =
               contents =
                 "export const useNavigate=()=>path=>globalThis.__navigation.push(path);";
             else if (a.path === "axios")
-              contents = "export default {isAxiosError:()=>false};";
+              contents = "export const isAxiosError=()=>false;export default {isAxiosError};";
             else if (a.path.endsWith("useAuth"))
               contents =
                 'export const useAuth=()=>({authReady:true,isLoading:false,authError:"",isAuthenticated:false,user:null,signIn:async()=>{}});';
             else if (a.path.endsWith("useModalNavigation"))
               contents = "export default ()=>{};";
             else if (a.path.endsWith("paintedShip"))
-              contents = "export const useShipVisualOffset=()=>({}),paintedShipResourceStats=()=>({painted:0,estimatedBytes:0,sources:0,pending:0}),useHullSourceReady=()=>true,preloadHullSources=()=>{},retainPreparedHulls=()=>({settled:Promise.resolve([]),release(){}});";
+              contents = "export const useShipVisualOffset=()=>({}),paintedShipResourceStats=()=>({painted:0,estimatedBytes:0,sources:0,pending:0}),useHullSourceReady=()=>true,preloadHullSources=()=>{},releaseUnusedPaintedShips=()=>{},retainPreparedHulls=()=>({settled:Promise.resolve([]),release(){}});";
             else if (a.path.endsWith("gameAudio"))
               contents =
                 "export class GameAudio{};export const hasPrimedGameAudio=()=>false,takePrimedGameAudio=()=>null;";
@@ -181,6 +186,8 @@ const presentation =
     session = storage();
   local.setItem("cryptoid_home_music", "off");
   local.setItem("cryptoid_language", "en");
+  // Exercise combat with the real user preference, without mounting story media.
+  local.setItem("cryptoid-story-briefings", "off");
   const events = {
     addEventListener: (type, fn) => {
       const set = listeners.get(type) || new Set();
@@ -227,6 +234,12 @@ const presentation =
     hidden: false,
     visibilityState: "visible",
     documentElement: { dataset: {}, style: { setProperty() {} } },
+    // This scheduler-only VM has no document-head metadata. Keep this selector
+    // explicit so another DOM dependency cannot silently pass without a host.
+    querySelectorAll(selector) {
+      assert.equal(selector, "meta[data-i18n-content]", "Unexpected selector in simulation document");
+      return [];
+    },
     addEventListener: events.addEventListener,
     removeEventListener: events.removeEventListener,
   };
@@ -326,9 +339,10 @@ const presentation =
       for (const [, fn] of ready) fn(clock);
       sceneRequestsPerFrameMax = Math.max(sceneRequestsPerFrameMax, sceneRequests - publishedBeforeFrame);
       histSample(before.status !== 'playing' ? 'paused' : before.encounter.startsWith('boss') ? before.encounter : before.phase === 'SECTOR_CLEAR' || before.phase === 'SECTOR_INTRO' ? 'transition' : before.attackers ? 'attack' : before.returning ? 'return' : 'formation', Number(process.hrtime.bigint() - cpuStart) / 1e6);
-      assert.equal(frames.size, 1, "one RAF owner");
       assert.ok(qa.finite(), "finite coordinates");
       const live = qa.info();
+      assert.equal(frames.size, live.status === 'playing' || live.status === 'destroying' || live.effects > 0 ? 1 : 0,
+        "one active RAF owner; the published idle pause sleeps when effects are empty");
       assert.equal(live.status, before.status === 'playing' ? 'playing' : before.status, 'no unexpected interruption');
       activeAttackFrames += Number(live.attackers > 0); returningFrames += Number(live.returning > 0);
       live.patterns.forEach(p => observedAttackPatterns.add(p));

@@ -7,7 +7,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#071b2b" />
-    <meta name="description" content="Pilot your ship through 9-block chains, defeat bosses, and collect power-ups in this evolving space shooter." />
+    <meta name="description" content="Pilot your ship through 9-block chains, defeat bosses, and collect power-ups in this evolving space shooter." data-i18n-content="Pilot your ship through 9-block chains, defeat bosses, and collect power-ups in this evolving space shooter." />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -50,11 +50,12 @@
           zh: ["无法加载此页面。", "请重新加载以打开当前版本。已保存的数据会保留。", "重新加载页面", "返回首页"],
           vi: ["Không thể tải trang này.", "Tải lại để mở phiên bản hiện tại. Dữ liệu đã lưu của bạn được giữ nguyên.", "Tải lại trang", "Về trang chủ"],
         };
-        const supported = "en de es fr pt it pl tr ru hr cs sk hu ro sr uk th zh vi".split(" ");
+        // The standalone recovery catalog is checked against supportedLocaleCodes by the release gate.
+        const supported = Object.keys(copy);
         const normalize = value => {
           if (typeof value !== "string") return null;
           const [code, ...subtags] = value.trim().toLowerCase().replaceAll("_", "-").split("-");
-          if (code === "zh" && subtags.some(part => ["hant", "tw", "hk", "mo"].includes(part))) return null;
+          if (code === "zh" && (subtags.includes("hant") || (!subtags.includes("hans") && subtags.some(part => ["tw", "hk", "mo"].includes(part))))) return null;
           return supported.includes(code) ? code : null;
         };
         let panel, timer, stopped = false;
@@ -115,7 +116,29 @@
   </head>
 
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      <ul style="margin: 1rem; padding: 1rem 2rem; color: #eaf3fa; background: #071827; font: 16px/1.5 system-ui, sans-serif;">
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="en">You need to enable JavaScript to run this app.</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="de">Du musst JavaScript aktivieren, um diese App auszuführen.</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="es">Debes activar JavaScript para ejecutar esta aplicación.</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="fr">Tu dois activer JavaScript pour utiliser cette application.</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="pt">Tens de ativar o JavaScript para executar esta aplicação.</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="it">Devi abilitare JavaScript per eseguire questa applicazione.</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="pl">Aby uruchomić tę aplikację, musisz włączyć JavaScript.</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="tr">Bu uygulamayı çalıştırmak için JavaScript’i etkinleştirmelisin.</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="ru">Чтобы запустить это приложение, нужно включить JavaScript.</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="hr">Za pokretanje ove aplikacije moraš omogućiti JavaScript.</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="cs">Pro spuštění této aplikace musíš povolit JavaScript.</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="sk">Na spustenie tejto aplikácie musíš povoliť JavaScript.</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="hu">Az alkalmazás futtatásához engedélyezned kell a JavaScriptet.</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="ro">Trebuie să activezi JavaScript pentru a rula această aplicație.</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="sr">За покретање ове апликације мораш да омогућиш JavaScript.</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="uk">Щоб запустити цей застосунок, потрібно ввімкнути JavaScript.</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="th">คุณต้องเปิดใช้งาน JavaScript เพื่อเรียกใช้แอปนี้</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="zh-Hans">你需要启用 JavaScript 才能运行此应用。</li>
+        <li data-i18n-static="You need to enable JavaScript to run this app." lang="vi">Bạn cần bật JavaScript để chạy ứng dụng này.</li>
+      </ul>
+    </noscript>
 
     <div id="root"></div>
 

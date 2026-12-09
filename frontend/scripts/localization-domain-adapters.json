@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "adapters": [
+    {
+      "file": "frontend/src/locales/quantities.ts",
+      "declaration": "formatLives",
+      "domain": "lives",
+      "requiredEntries": 7,
+      "sourceHash": "4a4a33e30659b5dc4656b4b55f56f17bd209035fa3554f76f3987dd795f0ca2d",
+      "reason": "Exact localization adapter. Every required domain value and source revision is independently validated for all supported locales. Any function-source change requires a new explicit review."
+    },
+    {
+      "file": "frontend/src/locales/storyTitles.ts",
+      "declaration": "localizedStoryTitle",
+      "domain": "storyTitles",
+      "requiredEntries": 59,
+      "sourceHash": "b4de5dabfdda5fd4e90c45ef0470b422cb4354e453df9ca560ba7907e7e49fb0",
+      "reason": "Exact localization adapter. Every required domain value and source revision is independently validated for all supported locales. Any function-source change requires a new explicit review."
+    },
+    {
+      "file": "frontend/src/locales/storyTitles.ts",
+      "declaration": "localizedStoryHeading",
+      "domain": "storyTitles",
+      "requiredEntries": 59,
+      "sourceHash": "8df961f65a6ff1dad64bfe7cbaf31872c464c8fe1cf31aa3359a35a2dfe96e77",
+      "reason": "Exact localization adapter. Every required domain value and source revision is independently validated for all supported locales. Any function-source change requires a new explicit review."
+    },
+    {
+      "file": "backend/src/galaxyArcadeStickerCopy.ts",
+      "declaration": "arcadeStickerLabels",
+      "domain": "arcadeStickers",
+      "requiredEntries": 15,
+      "sourceHash": "a2eb365dd6ca6229770c7f2fbb44aeee104a2365df654f03d75bca67ca4af0b2",
+      "reason": "Exact localization adapter. Every required domain value and source revision is independently validated for all supported locales. Any function-source change requires a new explicit review."
+    }
+  ]
+}

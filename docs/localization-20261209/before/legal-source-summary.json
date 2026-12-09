@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "mainnetTerms": 29,
+    "testnetTerms": 25,
+    "privacy": 24
+  },
+  "uniqueTexts": 63,
+  "wordCount": 2358,
+  "sourceHash": "05bb1beca5662e98ea1790172d2acf3a423b0b7586c4c7621452d5516e4feb56"
+}

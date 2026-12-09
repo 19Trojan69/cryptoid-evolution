@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { startGuardedGameLoop } from './gameLoop.ts';
 import { createFrameScheduler } from '../lib/frameScheduler.ts';
 import { restoreStoryBriefingChanges } from '../../scripts/storyBriefingReviewedChanges.mjs';
+import { localizationPresentationChanges, restoreLocalizationPresentationChanges } from '../../scripts/localizationPresentationReviewedChanges.mjs';
 import { gameOverLoopChange, restoreGameOverLoopGameChange } from '../../scripts/gameOverLoopReviewedChanges.mjs';
 
 const source = restoreStoryBriefingChanges(readFileSync(new URL('./GamePage.tsx', import.meta.url), 'utf8'));
@@ -96,4 +97,21 @@ test('one reviewed predicate restores the full released controller; broadening s
   assert.equal(createHash('sha256').update(restoreGameOverLoopGameChange(source)).digest('hex'), '21d28b3a2c856eec20cd9b98798be7be6d3ac97d59d265846b1d163495e6fbc7');
   assert.throws(() => restoreGameOverLoopGameChange(source.replace("status === 'game-over' || (", "status !== 'playing' || (")), /one exact/);
   assert.notEqual(createHash('sha256').update(restoreGameOverLoopGameChange(source.replace('watch: callback => window.setInterval(callback, 500)', 'watch: callback => window.setInterval(callback, 1000)'))).digest('hex'), '21d28b3a2c856eec20cd9b98798be7be6d3ac97d59d265846b1d163495e6fbc7');
+});
+
+test('the exact already-restored story summary is idempotent without accepting altered or duplicate presentation fragments', () => {
+  const change = localizationPresentationChanges.find(entry => entry.restoredStoryBefore);
+  assert.ok(change);
+  assert.equal(source.split(change.restoredStoryBefore).length, 2);
+  assert.equal(restoreLocalizationPresentationChanges(source), source);
+
+  const changedSector = source.replace(change.restoredStoryBefore, change.restoredStoryBefore.replace('sectorName(game.sector)', 'sectorName(game.sector + 1)'));
+  assert.notEqual(changedSector, source);
+  assert.throws(() => restoreLocalizationPresentationChanges(changedSector), /one exact/);
+  assert.throws(() => restoreLocalizationPresentationChanges(source + '\n' + change.restoredStoryBefore), /Ambiguous/);
+  assert.throws(() => restoreLocalizationPresentationChanges(source + '\n' + change.after), /Ambiguous/);
+
+  const current = readFileSync(new URL('./GamePage.tsx', import.meta.url), 'utf8');
+  assert.equal(current.split(change.after).length, 2);
+  assert.throws(() => restoreLocalizationPresentationChanges(current.replace(change.after, change.after.replace('localizedSectorName(locale, game.sector)', 'localizedSectorName(locale, game.sector + 1)'))), /one exact/);
 });

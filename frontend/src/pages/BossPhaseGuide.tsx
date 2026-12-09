@@ -9,7 +9,7 @@ import { bossName } from './bossNames';
 import { BOSS_STICKER_COUNT, type RewardProgress } from './rewardProgress';
 
 export default function BossPhaseGuide({ bossWins }: { bossWins: RewardProgress['bossWins'] }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const [exposed, setExposed] = useState(false);
   const [bossId, setBossId] = useState(1);
   const defeated = (bossWins[bossId] ?? 0) > 0;
@@ -27,7 +27,7 @@ export default function BossPhaseGuide({ bossWins }: { bossWins: RewardProgress[
   return <div className="boss-phase-guide">
     <label className="boss-phase-guide-picker">{t('Boss')}
       <select value={bossId} onChange={event => setBossId(Number(event.target.value))}>
-        {Array.from({length:BOSS_STICKER_COUNT},(_,i)=><option key={i+1} value={i+1}>{String(i+1).padStart(2,'0')} · {bossName(i+1)}</option>)}
+        {Array.from({length:BOSS_STICKER_COUNT},(_,i)=><option key={i+1} value={i+1}>{String(i+1).padStart(2,'0')} · {bossName(i+1, locale)}</option>)}
       </select>
     </label>
     <div className="boss-phase-guide-tabs" role="group" aria-label={t('Boss')}>

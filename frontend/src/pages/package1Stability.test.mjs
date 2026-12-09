@@ -43,7 +43,9 @@ test('all 50 bosses and all 392 stations produce damaging shots with consistent 
         const contact = { ...shot, x: player.x * width, y: player.y * height };
         assert.equal(hit(contact), true, `boss ${id}, gun ${shot.sourceGun}`);
         assert.equal(projectileImpact(0, false).damage, 1);
-        assert.equal(projectileImpact(1, false).damage, 0);
+        // The released hull-stage rule has no passive projectile guard.
+        assert.equal(projectileImpact(1, false).damage, 1);
+        assert.equal(projectileImpact(1, false).blockedByHull, false);
         const shield = projectileImpact(1, true);
         const resolved = resolvePlayerDamage({ hearts: 3, shieldCharges: 1, shieldMs: 1000 }, shield.damage, true);
         assert.equal(resolved.hearts, 3); assert.equal(resolved.shieldCharges, 0);

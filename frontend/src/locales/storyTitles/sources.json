@@ -1,0 +1,843 @@
+{
+  "sourceHash": "8aee870ba12c0edc8156e4df9d2cce3fab8336d154cab2b3801aed5661351f10",
+  "entries": [
+    {
+      "id": "chapter-000",
+      "source": "Cleared for Launch"
+    },
+    {
+      "id": "chapter-001",
+      "source": "Cut That Signal"
+    },
+    {
+      "id": "chapter-002",
+      "source": "The First Reply"
+    },
+    {
+      "id": "chapter-003",
+      "source": "Bring Those Crews Home"
+    },
+    {
+      "id": "chapter-004",
+      "source": "Open a Way Home"
+    },
+    {
+      "id": "chapter-005",
+      "source": "Clear the Route"
+    },
+    {
+      "id": "chapter-006",
+      "source": "Stay on the Trail"
+    },
+    {
+      "id": "chapter-007",
+      "source": "Buy Us Time"
+    },
+    {
+      "id": "chapter-008",
+      "source": "Seal Revoked"
+    },
+    {
+      "id": "chapter-009",
+      "source": "The Missing Ledger"
+    },
+    {
+      "id": "chapter-010",
+      "source": "What the Books Say"
+    },
+    {
+      "id": "chapter-011",
+      "source": "Names on the Roll"
+    },
+    {
+      "id": "chapter-012",
+      "source": "A Station in the Dark"
+    },
+    {
+      "id": "chapter-013",
+      "source": "An Old Clearance"
+    },
+    {
+      "id": "chapter-014",
+      "source": "Two Ends of the Route"
+    },
+    {
+      "id": "chapter-015",
+      "source": "Two People Who Were There"
+    },
+    {
+      "id": "chapter-016",
+      "source": "No Weight on the Scales"
+    },
+    {
+      "id": "chapter-017",
+      "source": "The Crystal Passage"
+    },
+    {
+      "id": "chapter-018",
+      "source": "Thirty Pilots"
+    },
+    {
+      "id": "chapter-019",
+      "source": "The Missing Check-In"
+    },
+    {
+      "id": "chapter-020",
+      "source": "What the Recorder Saw"
+    },
+    {
+      "id": "chapter-021",
+      "source": "Last Week at the Outpost"
+    },
+    {
+      "id": "chapter-022",
+      "source": "One Hour, Two Clocks"
+    },
+    {
+      "id": "chapter-023",
+      "source": "Hold the Clinic Open"
+    },
+    {
+      "id": "chapter-024",
+      "source": "Look Out the Window"
+    },
+    {
+      "id": "chapter-025",
+      "source": "Put Both Copies on the Table"
+    },
+    {
+      "id": "chapter-026",
+      "source": "The Gold Flare"
+    },
+    {
+      "id": "chapter-027",
+      "source": "Who Was First"
+    },
+    {
+      "id": "chapter-028",
+      "source": "Someone Is Counting Replies"
+    },
+    {
+      "id": "chapter-029",
+      "source": "A Stamp for an Empty Check"
+    },
+    {
+      "id": "chapter-030",
+      "source": "Routine Cleanup"
+    },
+    {
+      "id": "chapter-031",
+      "source": "All Those Sales"
+    },
+    {
+      "id": "chapter-032",
+      "source": "The Hold Is Still Full"
+    },
+    {
+      "id": "chapter-033",
+      "source": "The Same Ruling Every Time"
+    },
+    {
+      "id": "chapter-034",
+      "source": "The Next Jump"
+    },
+    {
+      "id": "chapter-035",
+      "source": "A Directory Full of Names"
+    },
+    {
+      "id": "chapter-036",
+      "source": "A Harbor Too Quiet"
+    },
+    {
+      "id": "chapter-037",
+      "source": "The Names in the Lots"
+    },
+    {
+      "id": "chapter-038",
+      "source": "Two Acknowledgments"
+    },
+    {
+      "id": "chapter-039",
+      "source": "The Machines That Didn’t Come Home"
+    },
+    {
+      "id": "chapter-040",
+      "source": "Read the Last Page"
+    },
+    {
+      "id": "chapter-041",
+      "source": "Can We Run the Check Again"
+    },
+    {
+      "id": "chapter-042",
+      "source": "Three Colonies, One Bay"
+    },
+    {
+      "id": "chapter-043",
+      "source": "The Cargo Between Two Books"
+    },
+    {
+      "id": "chapter-044",
+      "source": "The Corner on Every Chart"
+    },
+    {
+      "id": "chapter-045",
+      "source": "Working Without Moving"
+    },
+    {
+      "id": "chapter-046",
+      "source": "The Seconds Before"
+    },
+    {
+      "id": "chapter-047",
+      "source": "A Seat Left Empty"
+    },
+    {
+      "id": "chapter-048",
+      "source": "A Record We Can Read"
+    },
+    {
+      "id": "chapter-049",
+      "source": "Help at the Point of Need"
+    },
+    {
+      "id": "chapter-050",
+      "source": "The Dock They Showed Us"
+    },
+    {
+      "id": "chapter-051",
+      "source": "A Line From Her Log"
+    },
+    {
+      "id": "chapter-052",
+      "source": "The Emergency Channel"
+    },
+    {
+      "id": "chapter-053",
+      "source": "The Link They All Use"
+    },
+    {
+      "id": "chapter-054",
+      "source": "Open the Same Channel"
+    },
+    {
+      "id": "chapter-055",
+      "source": "Under the New Paint"
+    },
+    {
+      "id": "chapter-056",
+      "source": "Let the Refuge Listen"
+    },
+    {
+      "id": "chapter-057",
+      "source": "Keep Your Own Copy"
+    },
+    {
+      "id": "chapter-058",
+      "source": "Earth, We Read You"
+    }
+  ],
+  "references": [
+    {
+      "scene": "campaign",
+      "source": "Cleared for Launch"
+    },
+    {
+      "scene": "varneth",
+      "source": "Cut That Signal"
+    },
+    {
+      "scene": "varneth-outro",
+      "source": "The First Reply"
+    },
+    {
+      "scene": "level-two",
+      "source": "Bring Those Crews Home"
+    },
+    {
+      "scene": "korvessa",
+      "source": "Open a Way Home"
+    },
+    {
+      "scene": "korvessa-outro",
+      "source": "Clear the Route"
+    },
+    {
+      "scene": "level-three",
+      "source": "Stay on the Trail"
+    },
+    {
+      "scene": "drelvorn",
+      "source": "Buy Us Time"
+    },
+    {
+      "scene": "drelvorn-outro",
+      "source": "Seal Revoked"
+    },
+    {
+      "scene": "level-four",
+      "source": "The Missing Ledger"
+    },
+    {
+      "scene": "talvrek",
+      "source": "What the Books Say"
+    },
+    {
+      "scene": "talvrek-outro",
+      "source": "Names on the Roll"
+    },
+    {
+      "scene": "level-five",
+      "source": "A Station in the Dark"
+    },
+    {
+      "scene": "zeraveth",
+      "source": "Intro Zeraveth"
+    },
+    {
+      "scene": "zeraveth-outro",
+      "source": "Outro Zeraveth"
+    },
+    {
+      "scene": "level-six",
+      "source": "An Old Clearance"
+    },
+    {
+      "scene": "orvask",
+      "source": "Intro Orvask"
+    },
+    {
+      "scene": "orvask-outro",
+      "source": "Outro Orvask"
+    },
+    {
+      "scene": "level-seven",
+      "source": "Two Ends of the Route"
+    },
+    {
+      "scene": "keldrava",
+      "source": "Intro Keldrava"
+    },
+    {
+      "scene": "keldrava-outro",
+      "source": "Outro Keldrava"
+    },
+    {
+      "scene": "level-eight",
+      "source": "Two People Who Were There"
+    },
+    {
+      "scene": "veshkorn",
+      "source": "Intro Veshkorn"
+    },
+    {
+      "scene": "veshkorn-outro",
+      "source": "Outro Veshkorn"
+    },
+    {
+      "scene": "level-nine",
+      "source": "No Weight on the Scales"
+    },
+    {
+      "scene": "neravoss",
+      "source": "Intro Neravoss"
+    },
+    {
+      "scene": "neravoss-outro",
+      "source": "Outro Neravoss"
+    },
+    {
+      "scene": "level-10",
+      "source": "The Crystal Passage"
+    },
+    {
+      "scene": "thalverik",
+      "source": "Intro Thalverik"
+    },
+    {
+      "scene": "thalverik-outro",
+      "source": "Outro Thalverik"
+    },
+    {
+      "scene": "level-11",
+      "source": "Thirty Pilots"
+    },
+    {
+      "scene": "skorveth",
+      "source": "Intro Skorveth"
+    },
+    {
+      "scene": "skorveth-outro",
+      "source": "Outro Skorveth"
+    },
+    {
+      "scene": "level-12",
+      "source": "The Missing Check-In"
+    },
+    {
+      "scene": "azhrel",
+      "source": "Intro Azhrel"
+    },
+    {
+      "scene": "azhrel-outro",
+      "source": "Outro Azhrel"
+    },
+    {
+      "scene": "level-13",
+      "source": "What the Recorder Saw"
+    },
+    {
+      "scene": "dornavik",
+      "source": "Intro Dornavik"
+    },
+    {
+      "scene": "dornavik-outro",
+      "source": "Outro Dornavik"
+    },
+    {
+      "scene": "level-14",
+      "source": "Last Week at the Outpost"
+    },
+    {
+      "scene": "velkrath",
+      "source": "Intro Velkrath"
+    },
+    {
+      "scene": "velkrath-outro",
+      "source": "Outro Velkrath"
+    },
+    {
+      "scene": "level-15",
+      "source": "One Hour, Two Clocks"
+    },
+    {
+      "scene": "irdavoss",
+      "source": "Intro Irdavoss"
+    },
+    {
+      "scene": "irdavoss-outro",
+      "source": "Outro Irdavoss"
+    },
+    {
+      "scene": "level-16",
+      "source": "Hold the Clinic Open"
+    },
+    {
+      "scene": "rhazvorn",
+      "source": "Intro Rhazvorn"
+    },
+    {
+      "scene": "rhazvorn-outro",
+      "source": "Outro Rhazvorn"
+    },
+    {
+      "scene": "level-17",
+      "source": "Look Out the Window"
+    },
+    {
+      "scene": "kelvash",
+      "source": "Intro Kelvash"
+    },
+    {
+      "scene": "kelvash-outro",
+      "source": "Outro Kelvash"
+    },
+    {
+      "scene": "level-18",
+      "source": "Put Both Copies on the Table"
+    },
+    {
+      "scene": "othravel",
+      "source": "Intro Othravel"
+    },
+    {
+      "scene": "othravel-outro",
+      "source": "Outro Othravel"
+    },
+    {
+      "scene": "level-19",
+      "source": "The Gold Flare"
+    },
+    {
+      "scene": "zarnvek",
+      "source": "Intro Zarnvek"
+    },
+    {
+      "scene": "zarnvek-outro",
+      "source": "Outro Zarnvek"
+    },
+    {
+      "scene": "level-20",
+      "source": "Who Was First"
+    },
+    {
+      "scene": "vorathen",
+      "source": "Intro Vorathen"
+    },
+    {
+      "scene": "vorathen-outro",
+      "source": "Outro Vorathen"
+    },
+    {
+      "scene": "level-21",
+      "source": "Someone Is Counting Replies"
+    },
+    {
+      "scene": "drazkell",
+      "source": "Intro Drazkell"
+    },
+    {
+      "scene": "drazkell-outro",
+      "source": "Outro Drazkell"
+    },
+    {
+      "scene": "level-22",
+      "source": "A Stamp for an Empty Check"
+    },
+    {
+      "scene": "nethrava",
+      "source": "Intro Nethrava"
+    },
+    {
+      "scene": "nethrava-outro",
+      "source": "Outro Nethrava"
+    },
+    {
+      "scene": "level-23",
+      "source": "Routine Cleanup"
+    },
+    {
+      "scene": "valdrek",
+      "source": "Intro Valdrek"
+    },
+    {
+      "scene": "valdrek-outro",
+      "source": "Outro Valdrek"
+    },
+    {
+      "scene": "level-24",
+      "source": "All Those Sales"
+    },
+    {
+      "scene": "korzeth",
+      "source": "Intro Korzeth"
+    },
+    {
+      "scene": "korzeth-outro",
+      "source": "Outro Korzeth"
+    },
+    {
+      "scene": "level-25",
+      "source": "The Hold Is Still Full"
+    },
+    {
+      "scene": "thervoss",
+      "source": "Intro Thervoss"
+    },
+    {
+      "scene": "thervoss-outro",
+      "source": "Outro Thervoss"
+    },
+    {
+      "scene": "level-26",
+      "source": "The Same Ruling Every Time"
+    },
+    {
+      "scene": "akraveth",
+      "source": "Intro Akraveth"
+    },
+    {
+      "scene": "akraveth-outro",
+      "source": "Outro Akraveth"
+    },
+    {
+      "scene": "level-27",
+      "source": "The Next Jump"
+    },
+    {
+      "scene": "zelkharn",
+      "source": "Intro Zelkharn"
+    },
+    {
+      "scene": "zelkharn-outro",
+      "source": "Outro Zelkharn"
+    },
+    {
+      "scene": "level-28",
+      "source": "A Directory Full of Names"
+    },
+    {
+      "scene": "odravik",
+      "source": "Intro Odravik"
+    },
+    {
+      "scene": "odravik-outro",
+      "source": "Outro Odravik"
+    },
+    {
+      "scene": "level-29",
+      "source": "A Harbor Too Quiet"
+    },
+    {
+      "scene": "varnokh",
+      "source": "Intro Varnokh"
+    },
+    {
+      "scene": "varnokh-outro",
+      "source": "Outro Varnokh"
+    },
+    {
+      "scene": "level-30",
+      "source": "The Names in the Lots"
+    },
+    {
+      "scene": "kezravel",
+      "source": "Intro Kezravel"
+    },
+    {
+      "scene": "kezravel-outro",
+      "source": "Outro Kezravel"
+    },
+    {
+      "scene": "level-31",
+      "source": "Two Acknowledgments"
+    },
+    {
+      "scene": "dravosk",
+      "source": "Intro Dravosk"
+    },
+    {
+      "scene": "dravosk-outro",
+      "source": "Outro Dravosk"
+    },
+    {
+      "scene": "level-32",
+      "source": "The Machines That Didn’t Come Home"
+    },
+    {
+      "scene": "thalzek",
+      "source": "Intro Thalzek"
+    },
+    {
+      "scene": "thalzek-outro",
+      "source": "Outro Thalzek"
+    },
+    {
+      "scene": "level-33",
+      "source": "Read the Last Page"
+    },
+    {
+      "scene": "orvethra",
+      "source": "Intro Orvethra"
+    },
+    {
+      "scene": "orvethra-outro",
+      "source": "Outro Orvethra"
+    },
+    {
+      "scene": "level-34",
+      "source": "Can We Run the Check Again"
+    },
+    {
+      "scene": "kelzorn",
+      "source": "Intro Kelzorn"
+    },
+    {
+      "scene": "kelzorn-outro",
+      "source": "Outro Kelzorn"
+    },
+    {
+      "scene": "level-35",
+      "source": "Three Colonies, One Bay"
+    },
+    {
+      "scene": "vashravel",
+      "source": "Intro Vashravel"
+    },
+    {
+      "scene": "vashravel-outro",
+      "source": "Outro Vashravel"
+    },
+    {
+      "scene": "level-36",
+      "source": "The Cargo Between Two Books"
+    },
+    {
+      "scene": "zorveth",
+      "source": "Intro Zorveth"
+    },
+    {
+      "scene": "zorveth-outro",
+      "source": "Outro Zorveth"
+    },
+    {
+      "scene": "level-37",
+      "source": "The Corner on Every Chart"
+    },
+    {
+      "scene": "drelkash",
+      "source": "Intro Drelkash"
+    },
+    {
+      "scene": "drelkash-outro",
+      "source": "Outro Drelkash"
+    },
+    {
+      "scene": "level-38",
+      "source": "Working Without Moving"
+    },
+    {
+      "scene": "nerthavel",
+      "source": "Intro Nerthavel"
+    },
+    {
+      "scene": "nerthavel-outro",
+      "source": "Outro Nerthavel"
+    },
+    {
+      "scene": "level-39",
+      "source": "The Seconds Before"
+    },
+    {
+      "scene": "rhazkora",
+      "source": "Intro Rhazkora"
+    },
+    {
+      "scene": "rhazkora-outro",
+      "source": "Outro Rhazkora"
+    },
+    {
+      "scene": "level-40",
+      "source": "A Seat Left Empty"
+    },
+    {
+      "scene": "velzhar",
+      "source": "Intro Velzhar"
+    },
+    {
+      "scene": "velzhar-outro",
+      "source": "Outro Velzhar"
+    },
+    {
+      "scene": "level-41",
+      "source": "A Record We Can Read"
+    },
+    {
+      "scene": "korthaven",
+      "source": "Intro Korthaven"
+    },
+    {
+      "scene": "korthaven-outro",
+      "source": "Outro Korthaven"
+    },
+    {
+      "scene": "level-42",
+      "source": "Help at the Point of Need"
+    },
+    {
+      "scene": "azravel",
+      "source": "Intro Azravel"
+    },
+    {
+      "scene": "azravel-outro",
+      "source": "Outro Azravel"
+    },
+    {
+      "scene": "level-43",
+      "source": "The Dock They Showed Us"
+    },
+    {
+      "scene": "threvask",
+      "source": "Intro Threvask"
+    },
+    {
+      "scene": "threvask-outro",
+      "source": "Outro Threvask"
+    },
+    {
+      "scene": "level-44",
+      "source": "A Line From Her Log"
+    },
+    {
+      "scene": "dorzheva",
+      "source": "Intro Dorzheva"
+    },
+    {
+      "scene": "dorzheva-outro",
+      "source": "Outro Dorzheva"
+    },
+    {
+      "scene": "level-45",
+      "source": "The Emergency Channel"
+    },
+    {
+      "scene": "vezrakh",
+      "source": "Intro Vezrakh"
+    },
+    {
+      "scene": "vezrakh-outro",
+      "source": "Outro Vezrakh"
+    },
+    {
+      "scene": "level-46",
+      "source": "The Link They All Use"
+    },
+    {
+      "scene": "orzhaven",
+      "source": "Intro Orzhaven"
+    },
+    {
+      "scene": "orzhaven-outro",
+      "source": "Outro Orzhaven"
+    },
+    {
+      "scene": "level-47",
+      "source": "Open the Same Channel"
+    },
+    {
+      "scene": "keldroth",
+      "source": "Intro Keldroth"
+    },
+    {
+      "scene": "keldroth-outro",
+      "source": "Outro Keldroth"
+    },
+    {
+      "scene": "level-48",
+      "source": "Under the New Paint"
+    },
+    {
+      "scene": "zhavrek",
+      "source": "Intro Zhavrek"
+    },
+    {
+      "scene": "zhavrek-outro",
+      "source": "Outro Zhavrek"
+    },
+    {
+      "scene": "level-49",
+      "source": "Let the Refuge Listen"
+    },
+    {
+      "scene": "vorthaz",
+      "source": "Intro Vorthaz"
+    },
+    {
+      "scene": "vorthaz-outro",
+      "source": "Outro Vorthaz"
+    },
+    {
+      "scene": "level-50",
+      "source": "Keep Your Own Copy"
+    },
+    {
+      "scene": "drazevorn",
+      "source": "Intro Drazevorn"
+    },
+    {
+      "scene": "drazevorn-outro",
+      "source": "Earth, We Read You"
+    }
+  ]
+}

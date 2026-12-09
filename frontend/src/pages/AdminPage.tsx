@@ -108,12 +108,6 @@ const stageNames = ["Standard", "Advanced", "Elite"];
 const weaponNames = ["Single Laser", "Twin Laser", "Rapid Twin", "Triple Laser", "Plasma"];
 const networkNames: Record<Network, string> = { mainnet: "Echte Pi", testnet: "Test-Pi", unknown: "Ungeklärt" };
 const statusNames = { confirmed: "Bestätigt", pending: "Offen", cancelled: "Storniert" };
-const date = (value: string | null) =>
-  value && Number.isFinite(Date.parse(value))
-    ? new Date(value).toLocaleString("de-AT", { timeZone: "Europe/Vienna", timeZoneName: "shortOffset" })
-    : "Nicht dokumentiert";
-const amount = (value: number | null) =>
-  value === null ? "Nicht dokumentiert" : value.toLocaleString("de-AT", { maximumFractionDigits: 7 });
 const errorMessage = (error: unknown) => {
   const status = axios.isAxiosError(error) ? error.response?.status : undefined;
   if (status === 401) return "Die Pi-Anmeldung ist abgelaufen. Bitte erneut anmelden.";
@@ -156,7 +150,7 @@ async function verifyReportOwner() {
 }
 
 function OwnerStabilityReport() {
-  const { t } = useAdminLocale();
+  const { t, locale } = useAdminLocale();
   const [report, setReport] = useState("");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
@@ -320,14 +314,14 @@ function OwnerStabilityReport() {
       && <p className="admin-error" role="alert">{t("Die vollständige Aufzeichnung konnte nicht gespeichert werden.")}</p>}
     {shipSaveNetwork === 'testnet' && <p>{t("Ein Download enthält den Gesamtlauf, die gesicherten letzten Ereignisse sowie Fehler- und Neustartdaten. Bei einem harten Prozessabbruch kann der letzte noch nicht geschriebene Moment fehlen.")}</p>}
     {shipSaveNetwork === 'testnet' && fullCapture?.sessions.map(session => <div key={session.id}>
-      <p>{new Date(session.startedAt).toLocaleString('de-AT')} · {t("{size} KiB", { size: Math.ceil(session.bytes / 1024) })}</p>
+      <p>{new Date(session.startedAt).toLocaleString(locale)} · {t("{size} KiB", { size: Math.ceil(session.bytes / 1024) })}</p>
       {session.state === 'limited' && <p role="alert">{t("Die Aufzeichnung wurde an einer Speicher- oder Zeitgrenze beendet.")}</p>}
       {session.state === 'recording' && <p>{t("Für diesen Lauf wurde kein Abschluss gespeichert.")}</p>}
       <button className="admin-button" disabled={busy} onClick={() => { void prepareFull(session.id); }}>{t("White-Screen-Bericht herunterladen")}</button>
       <button className="admin-button" disabled={busy} onClick={() => { void prepareFull(session.id, true); }}>{t("Bericht als Text anzeigen")}</button>
     </div>)}
     {shipSaveNetwork === 'testnet' && tailOnly.map(session => <div key={session.id}>
-      <p>{new Date(session.startedAt).toLocaleString('de-AT')}</p>
+      <p>{new Date(session.startedAt).toLocaleString(locale)}</p>
       <p>{t("Für diesen Lauf ist nur die unabhängige Sicherung der letzten Ereignisse verfügbar.")}</p>
       <button className="admin-button" disabled={busy} onClick={() => { void prepareFull(session.id); }}>{t("White-Screen-Bericht herunterladen")}</button>
       <button className="admin-button" disabled={busy} onClick={() => { void prepareFull(session.id, true); }}>{t("Bericht als Text anzeigen")}</button>
@@ -362,6 +356,11 @@ function OwnerStabilityReport() {
 
 export default function AdminPage() {
   const { t, locale } = useAdminLocale();
+  const date = (value: string | null) => value && Number.isFinite(Date.parse(value))
+    ? new Date(value).toLocaleString(locale, { timeZone: "Europe/Vienna", timeZoneName: "shortOffset" })
+    : t("Nicht dokumentiert");
+  const amount = (value: number | null) => value === null
+    ? t("Nicht dokumentiert") : value.toLocaleString(locale, { maximumFractionDigits: 7 });
   const auth = useAuth();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
@@ -944,7 +943,7 @@ export default function AdminPage() {
             <h2>{t("Eigene Rekorde zurücksetzen")}</h2>
             {!ownScores ? !error && <p role="status">{t("Rekorde werden geladen …")}</p> : <>
               <p>{t("Netzwerk:")} <strong>{ownScores.network === "testnet" ? "Testnet" : "Mainnet"}</strong> {t("· Konto:")} <strong>@{auth.user?.username}</strong></p>
-              <p>{t("Karrierepunkte:")} {ownScores.careerScore.toLocaleString("de-AT")} {t("· Bester Lauf:")} {ownScores.bestRun.score.toLocaleString("de-AT")} {t("(Level")} {ownScores.bestRun.level ?? "—"}{t(") · Bisheriger V2-Rekord:")} {ownScores.bestScore.toLocaleString("de-AT")}</p>
+              <p>{t("Karrierepunkte:")} {ownScores.careerScore.toLocaleString(locale)} {t("· Bester Lauf:")} {ownScores.bestRun.score.toLocaleString(locale)} {t("(Level")} {ownScores.bestRun.level ?? "—"}{t(") · Bisheriger V2-Rekord:")} {ownScores.bestScore.toLocaleString(locale)}</p>
               <p>{t("Nur deine Score-Werte in diesem Netzwerk werden auf null gesetzt. Spielstand, Shards, Käufe und das andere Netzwerk bleiben erhalten. Der ältere gemeinsame Archivrekord bleibt unverändert.")}</p>
               <label>{t("Zur Bestätigung deinen Pi-Namen eingeben:")} <input type="text" value={resetName} onChange={event => setResetName(event.target.value)} autoComplete="off" /></label>
               <label className="admin-score-confirm"><input type="checkbox" checked={resetChecked} onChange={event => setResetChecked(event.target.checked)} /> {t("Ich möchte meine Rekorde in diesem Netzwerk zurücksetzen.")}</label>
@@ -1022,7 +1021,7 @@ export default function AdminPage() {
                       ["Eingangsgegenwert (EUR)", amount(selectedPayment.receiptPrice?.eurAmount ?? null)],
                       ["Pi-Kurs am Wallet-Eingang (USD)", amount(selectedPayment.receiptPrice?.usdPerPi ?? null)],
                       ["Eingangsgegenwert (USD)", amount(selectedPayment.receiptPrice?.usdAmount ?? null)],
-                      ["Kursquelle am Wallet-Eingang", selectedPayment.receiptPrice?.source || "Nicht verfügbar"],
+                      ["Kursquelle am Wallet-Eingang", selectedPayment.receiptPrice?.source || t("Not available")],
                       ["Kurszeit am Wallet-Eingang", date(selectedPayment.receiptPrice?.quotedAt ?? null)],
                       ["Historical Pi price (USD)", amount(selectedPayment.purchasePrice.usdPerPi)],
                       ["Historical Pi price (EUR)", amount(selectedPayment.purchasePrice.eurPerPi)],
@@ -1032,8 +1031,8 @@ export default function AdminPage() {
                       ["Price timestamp", date(selectedPayment.purchasePrice.quotedAt)],
                       ["Historical price", t(selectedPayment.purchasePrice.availability === "test_payment" ? "Test payment: no monetary value" : selectedPayment.purchasePrice.availability === "available" ? "Available" : "Not available")],
                       ["EUR method", selectedPayment.purchasePrice.eurMethod === "provider_quote" ? t("Direct EUR quote from provider") : t("Not available")],
-                      ["Status", statusNames[selectedPayment.status]],
-                      ["Netzwerk", selectedPayment.network === "Pi Testnet" ? "Testnetz" : selectedPayment.network === "Pi Network" ? "Hauptnetz" : "Ungeklärt"],
+                      ["Status", t(statusNames[selectedPayment.status])],
+                      ["Netzwerk", t(selectedPayment.network === "Pi Testnet" ? "Testnet" : selectedPayment.network === "Pi Network" ? "Mainnet" : "Ungeklärt")],
                       [
                         "Betrag",
                         `${amount(selectedPayment.amountPi)}${selectedPayment.amountPi === null ? "" : selectedPayment.network === "Pi Testnet" ? " Test-Pi" : " Pi"}`,
@@ -1042,9 +1041,9 @@ export default function AdminPage() {
                       ["Zahlung angelegt", date(selectedPayment.createdAt)],
                       ["App-Abschluss", date(selectedPayment.completedAt)],
                       ["Pi-Zahlungs-ID", selectedPayment.id],
-                      ["Blockchain-TXID", selectedPayment.txid || "Nicht dokumentiert"],
-                      ["Sender-Wallet", selectedPayment.fromAddress || "Nicht dokumentiert"],
-                      ["Empfänger-Wallet", selectedPayment.toAddress || "Nicht dokumentiert"],
+                      ["Blockchain-TXID", selectedPayment.txid || t("Not recorded")],
+                      ["Sender-Wallet", selectedPayment.fromAddress || t("Not recorded")],
+                      ["Empfänger-Wallet", selectedPayment.toAddress || t("Not recorded")],
                       ["Pi-Konto-ID", selectedPayment.userUid],
                       ["Beschreibung", selectedPayment.memo || "—"],
                     ].map(([label, value]) => (
@@ -1125,7 +1124,7 @@ export default function AdminPage() {
                           {selectedPayment.valuation && (
                             <p>
                               {t("Gespeicherter Gegenwert:")}{" "}
-                              {selectedPayment.valuation.eurAmount.toLocaleString("de-AT", {
+                              {selectedPayment.valuation.eurAmount.toLocaleString(locale, {
                                 style: "currency",
                                 currency: "EUR",
                               })}
@@ -1229,7 +1228,7 @@ export default function AdminPage() {
                   <div>
                     <dt>{t("Datenbank")}</dt>
                     <dd>
-                      {services ? (services.services.database ? "Erreichbar" : "Nicht bereit") : t("Wird geprüft …")}
+                      {services ? t(services.services.database ? "Erreichbar" : "Nicht bereit") : t("Wird geprüft …")}
                     </dd>
                   </div>
                   <div>

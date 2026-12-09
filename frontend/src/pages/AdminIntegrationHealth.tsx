@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { isAxiosError } from "axios";
 import { axiosClient } from "../lib/axiosClient";
-import { adminText, useAdminLocale } from "../adminLocale";
+import { useAdminLocale } from "../adminLocale";
+import { localizedIntegrationDetail } from "../locales/integrationDetail";
 import { browserIntegrationPollingHost, integrationQuality, RESPONSE_SCALE_MS, startIntegrationPolling } from "./adminIntegrationHealth";
 import type { IntegrationCheck, IntegrationReport, IntegrationPollingMode } from "./adminIntegrationHealth";
 import { readinessLabel, readinessReason } from "./mainnetReadinessCopy";
@@ -10,9 +11,10 @@ import "./AdminIntegrationHealth.css";
 const statusNames = { ok: "Erreichbar", warning: "Eingeschränkt", error: "Störung", unknown: "Nicht bestätigt" };
 
 function IntegrationHealthCheck({ check, stale = false }: { check: IntegrationCheck; stale?: boolean }) {
+  const { t: adminText, locale } = useAdminLocale();
   const quality = integrationQuality(check, stale);
   const hasMeasurement = quality.responseMs !== null;
-  const response = Number.isFinite(check.responseMs) && check.responseMs >= 0 ? check.responseMs.toLocaleString("de-AT") : "—";
+  const response = Number.isFinite(check.responseMs) && check.responseMs >= 0 ? check.responseMs.toLocaleString(locale) : "—";
   return <div className={`admin-health-check ${quality.tone}`}>
     <dt>{adminText(check.label)}</dt>
     <dd>
@@ -22,18 +24,18 @@ function IntegrationHealthCheck({ check, stale = false }: { check: IntegrationCh
         <span className="admin-health-quality">{adminText(quality.label)}</span>
       </div>
       {hasMeasurement ? <div className="admin-health-meter" role="meter"
-        aria-label={adminText("Antwortzeit: {service}", { service: check.label })}
+        aria-label={adminText("Antwortzeit: {service}", { service: adminText(check.label) })}
         aria-valuemin={0} aria-valuemax={RESPONSE_SCALE_MS} aria-valuenow={Math.min(RESPONSE_SCALE_MS, quality.responseMs)}
         aria-valuetext={`${adminText(quality.label)} · ${response} ${adminText("ms")}`}>
         <span style={{ width: `${Math.min(100, quality.responseMs / RESPONSE_SCALE_MS * 100)}%` }} />
       </div> : <div className="admin-health-meter unrated" aria-hidden="true" />}
-      <span className="admin-health-detail">{adminText(check.detail)}</span>
+      <span className="admin-health-detail">{localizedIntegrationDetail(check.detail, locale, adminText)}</span>
     </dd>
   </div>;
 }
 
 export default function AdminIntegrationHealth() {
-  useAdminLocale();
+  const { t: adminText, locale } = useAdminLocale();
   const [report, setReport] = useState<IntegrationReport | null>(null);
   const [busy, setBusy] = useState(false), [error, setError] = useState("");
   const [stale, setStale] = useState(false);
@@ -75,7 +77,7 @@ export default function AdminIntegrationHealth() {
     {busy && <p role="status">{adminText("Verbindungen werden abgefragt …")}</p>}
     {error && <p className="admin-error" role="alert">{adminText(error)}</p>}
     {report && <>
-      <p>{adminText("Stand:")} {new Date(report.checkedAt).toLocaleString("de-AT", { timeZone: "Europe/Vienna", timeZoneName: "shortOffset" })}</p>
+      <p>{adminText("Stand:")} {new Date(report.checkedAt).toLocaleString(locale, { timeZone: "Europe/Vienna", timeZoneName: "shortOffset" })}</p>
       {stale && <p className="admin-health-stale">{adminText("Letzte Messung · Werte werden erst nach erfolgreicher Prüfung wieder als aktuell angezeigt.")}</p>}
       <dl className="admin-health-checks">{report.checks.map(check => <IntegrationHealthCheck key={check.id} check={check} stale={stale} />)}</dl>
       <p className="admin-health-legend">

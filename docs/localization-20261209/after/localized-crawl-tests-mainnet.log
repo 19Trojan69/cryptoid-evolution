@@ -1,0 +1,35 @@
+✔ the briefing image starts blending in while the game is covered before the voice starts (172.034126ms)
+✔ a briefing resumes the same recording at its position after returning to the app (12.517011ms)
+✔ blocked autoplay keeps the crawl moving and a tap rejoins at its current time (9.358835ms)
+✔ a stalled start falls back and its late failure cannot silence a newer attempt (5.50695ms)
+✔ muted briefings finish without preparing or retrying audio (7.054717ms)
+✔ the crawl advances between media time samples and continues through the fade (8.983032ms)
+✔ reduced motion still gives audible tracks their full fade (9.251438ms)
+✔ admin preview starts narration on the tap without muting the media element or rewinding (19.530415ms)
+✔ admin preview keeps its crawl and offers audio retry when the media ends too early (5.930514ms)
+✔ admin preview retains the tap playback request while a recording loads (6.218546ms)
+✔ a unavailable chunk reports a localization failure without an English DOM caption (8.941311ms)
+✔ a missing scene reports a localization failure without an English DOM caption (6.055898ms)
+✔ a empty caption reports a localization failure without an English DOM caption (4.931433ms)
+✔ a missing cue reports a localization failure without an English DOM caption (4.676478ms)
+✔ a invalid caption type reports a localization failure without an English DOM caption (5.334547ms)
+✔ subtitle retry can recover translated captions without restarting the scene or audio (10.410622ms)
+✔ changing the display language updates cinematic slates without restarting narration (5.184235ms)
+✔ all 150 chapter titles and cinematic slates use the selected language and existing boss dossier titles (166.23032ms)
+✔ all nineteen languages reuse every complete cue for the canvas without changing narration timing or assets (63.507533ms)
+✔ the real cinematic renderer draws selected-language lines and never an unloaded English fallback (451.754117ms)
+✔ missing, stale, empty and English-copied chapter titles cannot load as a valid target pack (0.721312ms)
+✔ long localized canvas labels wrap inside the viewport without splitting combining marks (12.043795ms)
+✔ the campaign provides all 50 boss pairs and briefings 2 through 50 at their existing handoffs (4.514591ms)
+✔ each recording has complete timed captions in every selectable language (41.107253ms)
+✔ the campaign opening leaves a full speech pause after spam (0.352389ms)
+✔ levels 13 through 50 use recorded narration at all three story handoffs (0.337626ms)
+✔ the voice tracks give cues audible separation and a quiet ending (0.754369ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2079.434487

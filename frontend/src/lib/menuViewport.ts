@@ -1,4 +1,4 @@
-import { requestGameFrame, cancelGameFrame } from './frameScheduler';
+import { requestGameFrame, cancelGameFrame } from './frameScheduler.ts';
 // The visual viewport shrinks when a phone keyboard opens. Keep menu actions
 // inside it without changing the simulation's coordinate system.
 export const watchMenuViewport = () => {
