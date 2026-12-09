@@ -12,6 +12,7 @@ import { openProductionLanguagePicker, closeProductionLanguageSettings } from '.
 import { inspectStandaloneViewport, requireStandaloneViewportEvidence, requireStandaloneReachability } from './localization-browser-wrapper-scope.mjs';
 import { BrowserHostTimeout, runBrowserLifecycle, withBrowserHostDeadline } from './localization-browser-lifecycle.mjs';
 import { verifyAdminReceipts, verifyAdminAudio, adminBrowserEvidenceErrors } from './localization-browser-admin.mjs';
+import { scanMarkedScrollArea } from './localization-browser-scroll.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const engine = process.env.CRYPTOID_BROWSER_ENGINE || 'chromium';
@@ -81,7 +82,9 @@ async function browserScope(name, entry, run, { cleanup, diagnose } = {}) {
       // Frequent checkpoints stay small; the complete report is saved at each
       // completed case and immediately on failure, before diagnostics/cleanup.
       const progress = { network, engine, scope: name, locale: entry?.locale ?? null,
-        profile: entry?.profile ?? null, phase, updatedAt: new Date().toISOString() };
+        profile: entry?.profile ?? null, phase, scrollScan: entry?.activeScrollScan ?? null,
+        languageRoute: entry?.activeLanguageRoute ?? null,
+        updatedAt: new Date().toISOString() };
       fs.writeFileSync(path.join(output, 'progress.json.tmp'), JSON.stringify(progress) + '\n');
       fs.renameSync(path.join(output, 'progress.json.tmp'), path.join(output, 'progress.json'));
     },
@@ -209,8 +212,18 @@ async function clickControl(page, locator, entry) {
 }
 
 async function openLanguage(page, entry) {
-  const route = await openProductionLanguagePicker(page);
-  if (entry) (entry.languageRoutes ??= []).push(route);
+  const route = {}, previousPhase = entry.phase;
+  (entry.languageRoutes ??= []).push(route);
+  await openProductionLanguagePicker(page, { evidence: route, onStep: (step, geometry) => {
+    entry.activeLanguageRoute = { attempt: entry.languageRoutes.length, step,
+      ...(geometry ? { geometry: { document: geometry.document, panel: geometry.panel, target: geometry.target,
+        viewport: geometry.viewport, activeElement: geometry.activeElement, hit: geometry.hit,
+        hitWithinTarget: geometry.hitWithinTarget, ancestorsChecked: geometry.ancestors?.length } } : {}),
+    };
+    setPhase(entry, `language-route/${entry.languageRoutes.length}/${step}`);
+  } });
+  entry.activeLanguageRoute = null;
+  setPhase(entry, previousPhase);
   return route;
 }
 
@@ -519,6 +532,7 @@ async function layout(page) {
 
 /** Visit every scroll interval, including paragraphs below the first screen and nested drawers. */
 async function scanScrollAreas(page, view, entry, capture, { observe } = {}) {
+  setPhase(entry, `${view}/scroll-discovery`);
   const areas = await page.evaluate(() => {
     document.querySelectorAll('[data-localization-scroll]').forEach(node => node.removeAttribute('data-localization-scroll'));
     const dialogs = [...document.querySelectorAll('dialog[open], [role="dialog"][aria-modal="true"]')].filter(node => node.getBoundingClientRect().width > 0);
@@ -529,26 +543,26 @@ async function scanScrollAreas(page, view, entry, capture, { observe } = {}) {
       if (!box.width || !box.height || style.display === 'none' || style.visibility === 'hidden') return [];
       if (node.scrollHeight <= node.clientHeight + 3 || node !== document.scrollingElement && !/(auto|scroll)/.test(style.overflowY)) return [];
       const id = `scroll-${index}`; node.setAttribute('data-localization-scroll', id);
-      return [{ id, document: node === document.scrollingElement, height: node.clientHeight }];
+      return [{ id, elementId: node.id, tag: node.tagName, className: String(node.className),
+        document: node === document.scrollingElement, height: node.clientHeight }];
     });
   });
   for (const area of areas) {
-    const target = page.locator(`[data-localization-scroll="${area.id}"]`);
-    if (!area.document && !await target.evaluate(node => Boolean(node.closest('dialog[open]'))))
-      await target.scrollIntoViewIfNeeded();
-    const maximum = await target.evaluate(node => node.scrollHeight - node.clientHeight);
-    const positions = [];
-    for (let top = 0; top < maximum; top += Math.max(100, Math.floor(area.height * .8))) positions.push(top);
-    positions.push(maximum);
-    for (const [index, top] of positions.entries()) {
-      await target.evaluate((node, top) => { node.scrollTop = top; }, top);
-      entry.layouts.push({ view: `${view}/${area.id}/${index}`, ...await layout(page) });
-      if (observe) await observe();
-    }
-    await capture(`${view}-${area.id}-bottom`);
-    await target.evaluate(node => { node.scrollTop = 0; });
+    const evidence = { view, ...area };
+    (entry.scrollScans ??= []).push(evidence);
+    await scanMarkedScrollArea({ page, area, evidence,
+      onStep: step => {
+        entry.activeScrollScan = { view, ...area, ...step };
+        setPhase(entry, `${view}/${area.id}/${step.index ?? 'area'}/${step.operation}${step.top === null ? '' : `@${step.top}`}`);
+      },
+      inspect: async index => { entry.layouts.push({ view: `${view}/${area.id}/${index}`, ...await layout(page) }); },
+      captureBottom: () => capture(`${view}-${area.id}-bottom`), observe,
+    });
   }
+  entry.activeScrollScan = null;
+  setPhase(entry, `${view}/document-scroll-reset`);
   await page.evaluate(() => { if (!document.querySelector('dialog:modal')) window.scrollTo(0, 0); });
+  setPhase(entry, view);
 }
 
 async function verifyAncestorClippingGuard() {
