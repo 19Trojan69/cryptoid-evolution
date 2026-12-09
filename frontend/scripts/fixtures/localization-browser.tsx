@@ -27,6 +27,10 @@ import TermsDialog from '../../src/components/TermsDialog';
 import LegalPage from '../../src/pages/LegalPage';
 import Shop from '../../src/pages/Shop';
 import GamePage from '../../src/pages/GamePage';
+import GalaxyMap from '../../src/pages/GalaxyMap';
+import { arcadeLocale } from '../../../backend/src/galaxyArcadeCopy';
+import { arcadePanelLabels } from '../../../backend/src/galaxyArcadeLanguages';
+import { arcadeStickerLabels } from '../../../backend/src/galaxyArcadeStickerCopy';
 import { GAME_DIAGNOSTICS_KEY } from '../../src/pages/gameDiagnostics';
 import GameGuide from '../../src/pages/GameGuide';
 import BossDossier from '../../src/pages/BossDossier';
@@ -59,6 +63,8 @@ axiosClient.defaults.adapter = async config => {
   transport.push({ method, path });
   if (method !== 'GET') throw new Error('Writes forbidden in localization fixture');
   const data = path === '/user/me' ? { user: null, canAdmin: false, adminMode: false }
+    : path === '/galaxy-minigames' ? { owner: null, levels: Array.from({ length: 40 }, (_, index) => (index + 1) * 5), stations: [],
+      labels: { ...arcadePanelLabels(arcadeLocale(String(config.params?.lang ?? 'en'))), stickers: arcadeStickerLabels(arcadeLocale(String(config.params?.lang ?? 'en'))) } }
     : path.includes('catalog') ? { offers: hangarCatalog, mainnetReleased: false }
     : path.includes('leaderboard') ? { entries: [], total: 0 }
     : /^\/admin\/nft-collection\/bosses\/50\/(platinum|diamond)$/.test(path) ? { wins: 3, eligible: true, design: 'silhouette' }
@@ -101,6 +107,21 @@ function NftCopy() {
 
 function HomeSurface({ children }: { children: ReactNode }) {
   return <main className="app-shell landing-shell cinematic-home">{children}</main>;
+}
+
+/** Only the production cloak CSS and translated attribute; no game-state mutation. */
+function CloakedLabel() {
+  const { t } = useLocale();
+  return <main style={{ padding: 24, minHeight: '100dvh', background: '#030e1b' }}>
+    <p>{t('PHASED')}</p>
+    <div style={{ position: 'relative', height: 280 }}>
+      <div className="asteroid cryptoid cryptoid-medium cryptoid-ghostCoin cryptoid-cloaked"
+        data-qa-cloaked-label data-phase-label={t('PHASED')}
+        style={{ position: 'absolute', left: '50%', top: 150, width: 80, height: 80, transform: 'translateX(-50%)' }}>
+        <div className="asteroid-shape" aria-hidden="true"/>
+      </div>
+    </div>
+  </main>;
 }
 
 function Hangar() {
@@ -200,6 +221,8 @@ function App() {
     <output data-qa-locale={selected.locale} data-qa-view={view} hidden>{selected.locale}</output>
     {view === 'home' && <Shop/>}
     {view === 'game' && <GamePage/>}
+    {view === 'galaxy' && <GalaxyMap/>}
+    {view === 'cloaked' && <CloakedLabel/>}
     {view === 'guide' && <HomeSurface><GameGuide onClose={close} initialTopic="overview" backLabel="Close" onNavigate={noop}
       nftPreviewAvailable ownerTestnet={shipSaveNetwork === 'testnet'} standardModelsAvailable={20} bossWins={{ 1: 3, 50: 3 }}/></HomeSurface>}
     {view === 'dossier' && <BossDossier id={50} stars={3} onClose={close}/>}

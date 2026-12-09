@@ -67,7 +67,7 @@ function GalleryCards({ edition, page, copy, retryLabel, onRetry, onPage, sessio
         if (!nft.pending && !nft.failed && story === undefined) reportLocalizationFailure(locale, `nft:${card.story}`, 'missing');
         return <li key={card.id}>
         <img src={"data:image/webp;base64," + card.webp} width={540} height={720}
-          decoding="async" loading="lazy" alt={bossName(card.id) + " · " + (localizedEdition ?? t('NFTs')) + ". " + (story ?? t(nft.pending ? 'Loading…' : 'Content unavailable. Please retry.'))} />
+          decoding="async" loading="lazy" alt={bossName(card.id, locale) + " · " + (localizedEdition ?? t('NFTs')) + ". " + (story ?? t(nft.pending ? 'Loading…' : 'Content unavailable. Please retry.'))} />
       </li>; })}
     </ul>
     {(pageCount > 1 || page > 1) && <div className="boss-nft-pagination">

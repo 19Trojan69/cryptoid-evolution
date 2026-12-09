@@ -136,6 +136,8 @@ export function buildDomainInventory({ projectRoot = defaultRoot, checkRevisions
           const title=runtime.localizedStoryTitle(reference.scene,locale,pack);
           const definition=runtime.storyScenes[reference.scene];
           if(typeof title!=='string'||!title.trim())errors.push({type:'story-title-runtime-missing',locale,scene:reference.scene});
+          const chapter=sources.entries.find(entry=>entry.source===reference.source);
+          if(chapter && title!==pack.entries?.[chapter.id])errors.push({type:'story-title-runtime-value',locale,scene:reference.scene,id:chapter.id});
           if(definition && !runtime.localizedStoryHeading(reference.scene,definition.heading,locale,pack).trim())errors.push({type:'story-heading-runtime-missing',locale,scene:reference.scene});
         }
       } catch(cause) { coverage[locale].loadErrors.push(`storyTitles:${locale}`);errors.push({type:'story-title-file-load',locale,file,message:String(cause.code??cause.message)}); }

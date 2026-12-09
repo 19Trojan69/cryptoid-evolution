@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { chromium, webkit } from 'playwright';
 import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts';
+import { browserViewportProfiles, productionFontSpecs, selectBrowserProfiles } from './localization-browser-aggregate.mjs';
+import { createOriginalFontCache, originalFontUrl } from './localization-browser-fonts.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const engine = process.env.CRYPTOID_BROWSER_ENGINE || 'chromium';
@@ -27,22 +29,23 @@ function verifyStylesheetOrder() {
 }
 
 const regions = { en: 'en-GB', de: 'de-AT', es: 'es-ES', fr: 'fr-CA', pt: 'pt-BR', it: 'it-IT', pl: 'pl-PL', tr: 'tr-TR', ru: 'ru-RU', hr: 'hr-HR', cs: 'cs-CZ', sk: 'sk-SK', hu: 'hu-HU', ro: 'ro-RO', sr: 'sr-Cyrl-RS', uk: 'uk-UA', th: 'th-TH', zh: 'zh-Hans-CN', vi: 'vi-VN' };
-const profiles = [
-  { name: 'portrait', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
-  { name: 'landscape', viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true },
-  { name: 'desktop', viewport: { width: 1365, height: 900 }, isMobile: false, hasTouch: false },
-];
+const profiles = browserViewportProfiles;
 const smoke = process.env.CRYPTOID_BROWSER_SMOKE === '1';
-const selectedProfiles = smoke ? profiles.slice(0, 1) : profiles;
+const profileFilter = process.env.CRYPTOID_BROWSER_PROFILE;
+const selectedProfiles = selectBrowserProfiles(profiles, profileFilter, smoke);
 const selectedLocales = smoke ? ['en'] : supportedLocaleCodes;
 const reportStarted = Date.now();
 const report = { schemaVersion: 2, network, engine, sourceCommit: process.env.GITHUB_SHA || null,
   startedAt: new Date(reportStarted).toISOString(), elapsedMs: null,
-  mode: smoke ? 'smoke' : 'full-matrix', expectedCases: selectedProfiles.length * selectedLocales.length,
+  mode: smoke ? 'smoke' : profileFilter ? 'profile-matrix' : 'full-matrix',
+  profileFilter: profileFilter || null, profileMatrixPassed: false, expectedCases: selectedProfiles.length * selectedLocales.length,
   all19LanguageMatrixPassed: false,
   fixtureOnly: true, productionPayments: false, productionDatabaseWrites: false,
   physicalIPhone: false, physicalAndroid: false, realPiBrowser: false,
   permittedExternalFontHosts: ['fonts.googleapis.com', 'fonts.gstatic.com'], productionWebFontMetricsVerified: false,
+  originalFontAssets: [], originalFontFailures: [], nativeInputProbes: [],
+  touchGestureVerified: false,
+  termsInputScope: 'All profiles inspect native DOM scroll positions. Wheel and keyboard are additionally exercised on the actual Terms UI in a desktop-input context at the same CSS dimensions; mobile gestures are not claimed.',
   cinematicFrames: { scenes: ['campaign', 'drazevorn'], selection: 'longest-localized-cue-midpoint', actualRenderer: true, audioPlayed: false },
   nftPackTextsChecked: 354, nftStandaloneVisualSamples: 14, premiumNftLayouts: ['platinum', 'diamond'],
   standaloneWrapperPages: { paths: ['/mobile-layout-check.html', '/galaxy-layout-check.html'],
@@ -57,6 +60,8 @@ for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
   save(); process.exit(signal === 'SIGINT' ? 130 : 143);
 });
 let server, browser, origin, url;
+const serveOriginalFont = createOriginalFontCache(report.originalFontAssets, report.originalFontFailures);
+const nativeProbeCache = new Map();
 
 async function contextFor(locale, profile) {
   const context = await browser.newContext({ ...profile, locale, reducedMotion: 'reduce', deviceScaleFactor: 1 });
@@ -83,8 +88,7 @@ async function contextFor(locale, profile) {
       return route.continue();
     }
     if (['data:', 'blob:'].includes(address.protocol)) return route.continue();
-    if (address.protocol === 'https:' && (address.hostname === 'fonts.googleapis.com' && address.pathname === '/css2'
-      || address.hostname === 'fonts.gstatic.com' && address.pathname.startsWith('/s/'))) return route.continue();
+    if (request.method() === 'GET' && originalFontUrl(address.href)) return serveOriginalFont(route);
     return route.abort('blockedbyclient');
   });
   return context;
@@ -106,15 +110,14 @@ async function boot(page, navigate = true) {
 }
 
 async function verifyFonts(page) {
-  const fonts = await page.evaluate(async () => {
-    const requested = ['400 16px "DM Mono"', '600 16px "Oxanium"', '600 16px "Rajdhani"', '400 16px "Space Grotesk"'];
+  const fonts = await page.evaluate(async requested => {
     return Promise.all(requested.map(async font => {
       try {
         const faces = await document.fonts.load(font, 'Cryptoid Evolution');
         return { font, loaded: faces.length > 0 && faces.every(face => face.status === 'loaded') };
       } catch (error) { return { font, loaded: false, error: String(error) }; }
     }));
-  });
+  }, productionFontSpecs);
   assert.ok(fonts.every(font => font.loaded), `Production webfonts unavailable: ${JSON.stringify(fonts)}`);
   return fonts;
 }
@@ -128,6 +131,169 @@ async function choose(page, locale) {
   await page.waitForFunction(({ code, tag }) => document.documentElement.lang === tag && window.localizationQA.locale === code, { code: locale, tag: documentLanguage(locale) });
   await page.locator('.language-picker[open]').waitFor({ state: 'detached' });
   assert.equal(await page.evaluate(() => localStorage.getItem('cryptoid_language')), locale);
+}
+
+const readScrollState = node => node.evaluate(element => {
+  const box = element.getBoundingClientRect(), last = element.lastElementChild?.getBoundingClientRect();
+  return { top: element.scrollTop, height: element.clientHeight, contentHeight: element.scrollHeight,
+    overflow: getComputedStyle(element).overflowY, focused: document.activeElement === element,
+    bounds: { left: box.left, right: box.right, top: box.top, bottom: box.bottom },
+    last: last ? { top: last.top, bottom: last.bottom } : null, viewportHeight: innerHeight };
+});
+
+// Native keyboard scrolling may still be animating on the first boundary sample.
+// Require the target and the same scroll offset over four subsequent frames.
+async function settledScroll(node, target, timeout = 5000) {
+  await node.evaluate(async (element, { target, timeout }) => {
+    const deadline = performance.now() + timeout;
+    let previous = NaN, stable = 0;
+    while (performance.now() < deadline) {
+      const position = element.scrollTop, maximum = element.scrollHeight - element.clientHeight;
+      const atTarget = target === 'start' ? position <= 3 : target === 'end' ? position >= maximum - 3 : true;
+      stable = atTarget && Math.abs(position - previous) < .1 ? stable + 1 : 0;
+      if (stable >= 4) return;
+      previous = position;
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
+    throw Error(`Native scroll did not settle at ${target}: ${element.scrollTop}/${element.scrollHeight - element.clientHeight}`);
+  }, { target, timeout });
+  return readScrollState(node);
+}
+
+function lastParagraphVisible(state) {
+  return state.top + state.height >= state.contentHeight - 3 && state.last
+    && state.last.bottom <= Math.min(state.bounds.bottom, state.viewportHeight) + 3
+    && state.last.bottom > Math.max(state.bounds.top, 0);
+}
+
+async function nativeInputProbe(profile) {
+  const key = `${profile.name}:${profile.isMobile ? 'mobile' : 'desktop'}`;
+  if (nativeProbeCache.has(key)) return nativeProbeCache.get(key);
+  const context = await contextFor('en-GB', { viewport: profile.viewport, isMobile: profile.isMobile, hasTouch: profile.hasTouch });
+  const page = await context.newPage();
+  const result = { profile, wheelSupportedByPlaywright: !(engine === 'webkit' && profile.isMobile),
+    ctrlHome: false, ctrlEnd: false, observations: [], keyboardEvents: [] };
+  try {
+    await page.setContent('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><div id="native-scroll-control" tabindex="0" style="height:160px;width:240px;overflow:auto"><div style="height:4000px">0</div></div>');
+    await page.bringToFront();
+    const control = page.locator('#native-scroll-control');
+    await control.evaluate(element => {
+      element.scrollTop = 1000; element.focus({ preventScroll: true });
+      window.nativeInputEvents = [];
+      element.addEventListener('keydown', event => queueMicrotask(() => window.nativeInputEvents.push({
+        key: event.key, code: event.code, ctrlKey: event.ctrlKey, defaultPrevented: event.defaultPrevented })));
+    });
+    await settledScroll(control);
+    for (const [key, target, field] of [['Control+Home', 'start', 'ctrlHome'], ['Control+End', 'end', 'ctrlEnd']]) {
+      await page.keyboard.press(key);
+      try { result.observations.push({ key, ...await settledScroll(control, target, 2000) }); result[field] = true; }
+      catch (error) { result.observations.push({ key, error: String(error), ...await readScrollState(control) }); }
+    }
+    result.keyboardEvents = await page.evaluate(() => window.nativeInputEvents);
+  } finally { await context.close(); }
+  nativeProbeCache.set(key, result); report.nativeInputProbes.push(result); save();
+  return result;
+}
+
+async function verifyTermsInput(page, profile, locale, entry, capture) {
+  const content = page.locator('.terms-dialog > .legal-document-content');
+  await settle(page);
+  const before = await readScrollState(content);
+  assert.ok(['auto', 'scroll'].includes(before.overflow), 'Terms must expose a native scroll range');
+  await content.evaluate(element => { element.scrollTop = element.scrollHeight; });
+  const geometryEnd = await settledScroll(content, 'end');
+  assert.ok(lastParagraphVisible(geometryEnd), `Terms final paragraph is not reachable: ${JSON.stringify(geometryEnd)}`);
+  entry.termsScroll = { geometry: { method: 'native-dom-scroll-position', userGestureVerified: false,
+    before, end: geometryEnd, lastParagraphVisible: true } };
+  await capture('legal-terms-geometry-last-paragraph');
+  await content.evaluate(element => { element.scrollTop = 0; }); await settledScroll(content, 'start');
+  entry.nativeInputCapability = await nativeInputProbe(profile);
+  const desktopProfile = { ...profile, isMobile: false, hasTouch: false };
+  const probe = await nativeInputProbe(desktopProfile);
+  assert.ok(probe.ctrlHome && probe.ctrlEnd, `Desktop input control failed independently of the app: ${JSON.stringify(probe)}`);
+  let extraContext, nativePage = page;
+  const input = { profile: desktopProfile, wheel: [], keyboard: [], wheelReachedEnd: false,
+    keyboardHomeReached: false, keyboardEndReached: false, lastParagraphVisible: false,
+    localizationFailures: [], pageErrors: [], networkSafety: { blockedWrites: [], unexpectedApi: [] } };
+  entry.termsScroll.nativeDesktopInput = input;
+  const onNativePageError = error => {
+    input.pageErrors.push(error.message);
+    if (nativePage !== page) entry.pageErrors.push(error.message);
+  };
+  try {
+    if (profile.isMobile || profile.hasTouch) {
+      extraContext = await contextFor(regions[locale], { viewport: profile.viewport, isMobile: false, hasTouch: false });
+      nativePage = await extraContext.newPage();
+    }
+    nativePage.on('pageerror', onNativePageError);
+    if (extraContext) {
+      await boot(nativePage); await verifyFonts(nativePage);
+      await nativePage.evaluate(() => window.localizationQA.setView('legal-terms'));
+      await nativePage.locator('.terms-dialog > .legal-document-content').waitFor();
+    }
+    const nativeContent = nativePage.locator('.terms-dialog > .legal-document-content');
+    await nativePage.bringToFront();
+    input.actualViewport = await nativePage.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+    input.configuredViewport = nativePage.viewportSize();
+    assert.deepEqual(input.actualViewport, profile.viewport, 'Native Terms must use the same actual CSS viewport');
+    assert.deepEqual(input.configuredViewport, profile.viewport, 'Native Terms must use the same configured viewport');
+    assert.equal(await nativeContent.getAttribute('lang'), documentLanguage(locale));
+    await settle(nativePage);
+    await nativeContent.evaluate(element => { element.scrollTop = 0; });
+    input.before = await settledScroll(nativeContent, 'start');
+    assert.ok(['auto', 'scroll'].includes(input.before.overflow));
+    const bounds = input.before.bounds;
+    await nativePage.mouse.move((Math.max(0, bounds.left) + Math.min(profile.viewport.width, bounds.right)) / 2,
+      (Math.max(0, bounds.top) + Math.min(profile.viewport.height, bounds.bottom)) / 2);
+    entry.phase = 'legal-terms/desktop-native-wheel';
+    const wheelDelta = Math.max(250, Math.round(input.before.height * .85));
+    const maxSteps = Math.ceil((input.before.contentHeight - input.before.height) / wheelDelta) + 4;
+    for (let step = 0; step < maxSteps; step++) {
+      const state = await readScrollState(nativeContent);
+      if (state.top + state.height >= state.contentHeight - 3) break;
+      await nativePage.mouse.wheel(0, wheelDelta);
+      await nativePage.waitForFunction(previous => document.querySelector('.terms-dialog > .legal-document-content').scrollTop > previous + 1,
+        state.top, { timeout: 5000 });
+      input.wheel.push(await settledScroll(nativeContent));
+    }
+    const wheelEnd = await settledScroll(nativeContent, 'end');
+    assert.ok(lastParagraphVisible(wheelEnd)); input.wheelReachedEnd = true;
+    await nativeContent.evaluate(element => {
+      element.focus({ preventScroll: true });
+      window.termsKeyboardEvents = [];
+      element.addEventListener('keydown', event => queueMicrotask(() => window.termsKeyboardEvents.push({
+        key: event.key, code: event.code, ctrlKey: event.ctrlKey, defaultPrevented: event.defaultPrevented })));
+    });
+    assert.equal(await nativeContent.evaluate(element => document.activeElement === element), true);
+    await settledScroll(nativeContent);
+    entry.phase = 'legal-terms/desktop-keyboard-home';
+    await nativePage.keyboard.press('Control+Home');
+    input.keyboard.push({ key: 'Control+Home', ...await settledScroll(nativeContent, 'start') });
+    input.keyboardHomeReached = true;
+    entry.phase = 'legal-terms/desktop-keyboard-end';
+    await nativePage.keyboard.press('Control+End');
+    const keyboardEnd = await settledScroll(nativeContent, 'end');
+    input.keyboard.push({ key: 'Control+End', ...keyboardEnd });
+    input.keyboardEvents = await nativePage.evaluate(() => window.termsKeyboardEvents);
+    assert.ok(lastParagraphVisible(keyboardEnd)); input.keyboardEndReached = true; input.lastParagraphVisible = true;
+    await capture('legal-terms-desktop-native-last-paragraph', nativePage);
+    input.localizationFailures = await nativePage.evaluate(() => window.localizationQA.failures());
+    input.networkSafety = nativePage.context().localizationSafety;
+    assert.deepEqual(input.localizationFailures, []); assert.deepEqual(input.pageErrors, []);
+    assert.deepEqual(input.networkSafety, { blockedWrites: [], unexpectedApi: [] });
+    await nativePage.keyboard.press('Control+Home'); await settledScroll(nativeContent, 'start');
+    entry.checks.push('terms-geometry-and-desktop-native-wheel-keyboard-scopes-verified');
+  } catch (error) {
+    input.failure = String(error);
+    input.keyboardEvents = await nativePage.evaluate(() => window.termsKeyboardEvents ?? []).catch(() => []);
+    input.failureState = await readScrollState(nativePage.locator('.terms-dialog > .legal-document-content')).catch(() => null);
+    await capture('legal-terms-desktop-input-failure', nativePage).catch(() => {});
+    throw error;
+  } finally {
+    input.networkSafety = nativePage.context().localizationSafety;
+    nativePage.off('pageerror', onNativePageError);
+    await extraContext?.close(); await page.bringToFront();
+  }
 }
 
 async function settle(page) {
@@ -371,6 +537,14 @@ async function verifyStandaloneDocuments(profile, locale, entry, capture) {
         });
         assert.equal(status.text, status.expected); assert.equal(status.width, '320px'); assert.equal(status.height, '568px');
         await page.locator('#size').selectOption('390,844');
+        await page.locator('#measure').click();
+        const measurement = await page.locator('#result').textContent();
+        assert.equal(typeof JSON.parse(measurement).horizontalOverflow, 'boolean');
+        await page.evaluate(() => { for (const event of ['focus', 'pageshow', 'languagechange', 'cryptoid-language']) window.dispatchEvent(new Event(event)); });
+        await settle(page);
+        assert.equal(await page.locator('#result').textContent(), measurement, 'Measurement JSON must survive unchanged-locale focus and return events');
+        await select(alternate); await ready(alternate); await select(locale); await ready(locale);
+        assert.equal(await page.locator('#result').textContent(), measurement, 'Machine-readable measurement data must survive language changes');
       } else {
         await page.locator('#viewport').selectOption('375');
         assert.equal(await page.locator('#galaxy-check').evaluate(node => node.style.width), '375px');
@@ -441,7 +615,7 @@ try {
       await scanScrollAreas(page, 'language-picker', entry, capture);
       await page.locator(`.language-picker-options > button[lang="${documentLanguage(locale)}"]`).click();
 
-      for (const view of ['game', 'guide', 'ship', 'card-boss', 'card-ship', 'dossier', 'nft', 'nft-platinum', 'nft-diamond', 'legal-terms', 'legal-terms-page', 'legal-privacy', 'settings', 'admin-scenes', 'story-campaign', 'story-boss']) {
+      for (const view of ['game', 'guide', 'galaxy', 'ship', 'card-boss', 'card-ship', 'dossier', 'nft', 'nft-platinum', 'nft-diamond', 'cloaked', 'legal-terms', 'legal-terms-page', 'legal-privacy', 'settings', 'admin-scenes', 'story-campaign', 'story-boss']) {
         const viewStarted = Date.now();
         entry.phase = view;
         await page.evaluate(view => window.localizationQA.setView(view), view);
@@ -478,6 +652,54 @@ try {
             await scanScrollAreas(page, `guide-${topic}`, entry, capture);
           }
           entry.checks.push(`all-${options.length}-guide-topics`);
+        } else if (view === 'galaxy') {
+          await page.locator('.galaxy-page[data-progress-status="ready"]').waitFor();
+          const regionTitles = await page.evaluate(async () => {
+            const { galaxyRegions } = await import('/src/pages/galaxyModel.ts');
+            const { translate } = await import('/src/i18n.ts');
+            return galaxyRegions.map(([source], index) => ({ source,
+              expected: translate(window.localizationQA.locale, source),
+              actual: document.querySelector(`#galaxy-region-${index}`)?.textContent }));
+          });
+          assert.equal(regionTitles.length, 10);
+          assert.deepEqual(regionTitles.filter(item => item.actual !== item.expected), [], 'All ten actual Galaxy region titles must be localized');
+          assert.equal(await page.locator('.galaxy-level').count(), 500);
+          entry.galaxy = { actualComponent: true, guest: true, regionTitles, levelButtons: 500, stationDialogs: [], launchesAttempted: 0 };
+          for (let index = 0; index < 10; index++) {
+            await page.locator(`#galaxy-region-${index}`).scrollIntoViewIfNeeded();
+            await page.waitForFunction(index => document.querySelector(`#galaxy-region-${index}`).closest('.galaxy-sector').dataset.visible === 'true', index);
+            await capture(`galaxy-region-${index + 1}`);
+          }
+          for (const [kind, selector] of [
+            ['stage', '.galaxy-level[data-level="1"]'], ['mini', '.galaxy-mini[data-mini-level="5"]'],
+            ['boss', '.galaxy-boss[data-boss-level="10"]'], ['trade', '.galaxy-trade[data-trade-level="50"]'],
+          ]) {
+            await page.locator(selector).scrollIntoViewIfNeeded(); await page.locator(selector).click();
+            await page.locator('.galaxy-dialog[open]').waitFor();
+            await capture(`galaxy-${kind}-info`); await scanScrollAreas(page, `galaxy-${kind}-info`, entry, capture);
+            entry.galaxy.stationDialogs.push(kind);
+            await page.locator('.galaxy-dialog-close').click(); await page.locator('.galaxy-dialog[open]').waitFor({ state: 'detached' });
+          }
+          if (profile.name === 'portrait') {
+            await page.setViewportSize({ width: 320, height: profile.viewport.height }); await settle(page);
+            entry.galaxy.narrow320 = await page.locator('.galaxy-toolbar h1').evaluate(element => {
+              const box = element.getBoundingClientRect();
+              const node = element.firstChild, text = element.textContent;
+              const words = [...new Intl.Segmenter(document.documentElement.lang, { granularity: 'word' }).segment(text)]
+                .filter(part => part.isWordLike).map(part => {
+                  const range = document.createRange(); range.setStart(node, part.index); range.setEnd(node, part.index + part.segment.length);
+                  return { text: part.segment, lines: [...new Set([...range.getClientRects()].map(rect => Math.round(rect.top)))] };
+                });
+              return { width: innerWidth, titleWidth: box.width, documentWidth: document.documentElement.scrollWidth,
+                title: text, words, splitWords: words.filter(word => word.lines.length > 1) };
+            });
+            assert.ok(entry.galaxy.narrow320.titleWidth >= 280, '320px Galaxy header must provide full title width');
+            assert.ok(entry.galaxy.narrow320.documentWidth <= 323, '320px Galaxy page must not overflow horizontally');
+            assert.deepEqual(entry.galaxy.narrow320.splitWords, [], 'Galaxy title words must not break into isolated letters');
+            await capture('galaxy-narrow-320');
+            await page.setViewportSize(profile.viewport); await settle(page);
+          }
+          entry.checks.push('actual-guest-galaxy-map-all10-region-titles-and-read-only-station-dialogs');
         } else if (view.startsWith('card-')) {
           await page.locator('[data-card-ready]').waitFor();
           if (profile.name === 'portrait') {
@@ -509,57 +731,33 @@ try {
             `${view}: premium artwork must be decoded before layout measurement`);
           entry.checks.push({ view, decodedArtwork: images });
           entry.checks.push(`${view}-real-component-synthetic-read-only-response`);
+        } else if (view === 'cloaked') {
+          await page.locator('[data-qa-cloaked-label]').waitFor();
+          entry.phaseLabel = await page.locator('[data-qa-cloaked-label]').evaluate(async element => {
+            const { translate } = await import('/src/i18n.ts');
+            const expected = translate(window.localizationQA.locale, 'PHASED');
+            const style = getComputedStyle(element, '::before'), box = element.getBoundingClientRect();
+            const content = style.content;
+            return { source: 'PHASED', value: element.dataset.phaseLabel, expected, content,
+              localized: element.dataset.phaseLabel === expected && (content.includes(expected) || content === 'attr(data-phase-label)'),
+              usesActualProductionCss: element.classList.contains('cryptoid-cloaked') && style.position === 'absolute'
+                && Number.parseFloat(style.maxWidth) === 160 && style.overflowWrap === 'anywhere',
+              language: document.documentElement.lang, width: Number.parseFloat(style.width), height: Number.parseFloat(style.height),
+              font: style.font, fontSize: Number.parseFloat(style.fontSize), maxWidth: style.maxWidth,
+              parentBounds: { top: box.top, bottom: box.bottom, left: box.left, right: box.right } };
+          });
+          assert.equal(entry.phaseLabel.localized, true); assert.equal(entry.phaseLabel.usesActualProductionCss, true);
+          assert.equal(entry.phaseLabel.language, documentLanguage(locale));
+          assert.ok(entry.phaseLabel.width > 0 && entry.phaseLabel.width <= 160 && entry.phaseLabel.height > 0);
+          assert.ok(entry.phaseLabel.fontSize >= 12);
+          entry.checks.push('actual-cloaked-pseudo-label-localized');
         } else if (view.startsWith('legal-')) {
           await page.locator('.legal-document-content').waitFor();
           const key = view === 'legal-privacy' ? 'privacy' : network === 'testnet' ? 'testnetTerms' : 'mainnetTerms';
           assert.equal(await page.locator('.legal-document-content > *').count(), legalSources.documents[key].length);
           assert.equal(await page.locator('.legal-document-content').getAttribute('lang'), documentLanguage(locale));
           entry.checks.push(`${key}-all-paragraphs`);
-          if (view === 'legal-terms') {
-            const legalContent = page.locator('.terms-dialog > .legal-document-content');
-            await settle(page);
-            const state = () => legalContent.evaluate(node => {
-              const box = node.getBoundingClientRect(), last = node.lastElementChild.getBoundingClientRect();
-              return { top: node.scrollTop, height: node.clientHeight, contentHeight: node.scrollHeight,
-                overflow: getComputedStyle(node).overflowY, focused: document.activeElement === node,
-                bounds: { left: box.left, right: box.right, top: box.top, bottom: box.bottom },
-                last: { top: last.top, bottom: last.bottom }, viewportHeight: innerHeight };
-            });
-            entry.termsScroll = { before: await state(), wheel: [], keyboard: [] };
-            assert.ok(['auto', 'scroll'].includes(entry.termsScroll.before.overflow), 'Terms content must expose native scrolling');
-            const bounds = entry.termsScroll.before.bounds;
-            await page.mouse.move((Math.max(0, bounds.left) + Math.min(profile.viewport.width, bounds.right)) / 2,
-              (Math.max(0, bounds.top) + Math.min(profile.viewport.height, bounds.bottom)) / 2);
-            entry.phase = 'legal-terms/wheel';
-            for (let step = 0; step < 40; step++) {
-              const before = await state();
-              if (before.top + before.height >= before.contentHeight - 3) break;
-              // Exercise native wheel inputs at a visible content point and
-              // retain each position instead of assuming a large delta is final.
-              await page.mouse.wheel(0, Math.max(250, Math.round(before.height * .85)));
-              await page.waitForFunction(previous => document.querySelector('.terms-dialog > .legal-document-content').scrollTop > previous + 1,
-                before.top, { timeout: 5000 });
-              entry.termsScroll.wheel.push(await state());
-            }
-            const wheelEnd = await state();
-            assert.ok(wheelEnd.top + wheelEnd.height >= wheelEnd.contentHeight - 3, `Terms wheel did not reach the end: ${JSON.stringify(wheelEnd)}`);
-            entry.phase = 'legal-terms/keyboard-home';
-            await legalContent.focus(); await page.keyboard.press('Control+Home');
-            await page.waitForFunction(() => document.querySelector('.terms-dialog > .legal-document-content').scrollTop <= 3, undefined, { timeout: 5000 });
-            entry.termsScroll.keyboard.push({ key: 'Control+Home', ...await state() });
-            entry.phase = 'legal-terms/keyboard-end';
-            await page.keyboard.press('Control+End');
-            await page.waitForFunction(() => {
-              const content = document.querySelector('.terms-dialog > .legal-document-content');
-              const last = content.lastElementChild.getBoundingClientRect(), bounds = content.getBoundingClientRect();
-              return content.scrollTop + content.clientHeight >= content.scrollHeight - 3
-                && last.bottom <= Math.min(bounds.bottom, innerHeight) + 3 && last.bottom > Math.max(bounds.top, 0);
-            }, undefined, { timeout: 5000 });
-            entry.termsScroll.keyboard.push({ key: 'Control+End', ...await state() });
-            await capture('legal-terms-last-paragraph');
-            entry.checks.push('actual-terms-dialog-last-paragraph-reached-by-wheel-and-keyboard');
-            await page.keyboard.press('Control+Home');
-          }
+          if (view === 'legal-terms') await verifyTermsInput(page, profile, locale, entry, capture);
         } else if (view === 'ship') {
           await page.locator('.ship-one-screen').waitFor();
           for (const stage of [1, 2, 3]) {
@@ -653,9 +851,19 @@ try {
   await traditional.close();
   report.productionWebFontMetricsVerified = report.cases.length === report.expectedCases
     && report.cases.every(entry => entry.fonts?.length === 4 && entry.fonts.every(font => font.loaded));
-  report.passed = report.errors.length === 0 && report.productionWebFontMetricsVerified;
-  report.all19LanguageMatrixPassed = !smoke && report.passed;
+  report.passed = report.errors.length === 0 && report.originalFontFailures.length === 0 && report.productionWebFontMetricsVerified;
+  report.profileMatrixPassed = !smoke && Boolean(profileFilter) && report.passed;
+  report.all19LanguageMatrixPassed = !smoke && !profileFilter && report.passed;
 } catch (error) { report.errors.push({ infrastructure: String(error) }); console.error(JSON.stringify({ event: 'localization-browser-infrastructure-failure', mode: report.mode, error: String(error) })); }
-finally { await browser?.close(); await server?.close(); report.elapsedMs = Date.now() - reportStarted; save(); }
+finally {
+  await browser?.close(); await server?.close();
+  // Closing additional contexts may deliver a final asynchronous page/font
+  // failure. A previously computed pass must never survive that late evidence.
+  report.passed = report.passed && report.errors.length === 0 && report.originalFontFailures.length === 0
+    && report.cases.every(entry => entry.passed && entry.pageErrors.length === 0 && entry.failures.length === 0);
+  report.profileMatrixPassed = !smoke && Boolean(profileFilter) && report.passed;
+  report.all19LanguageMatrixPassed = !smoke && !profileFilter && report.passed;
+  report.elapsedMs = Date.now() - reportStarted; save();
+}
 console.log(JSON.stringify({ network, engine, mode: report.mode, passed: report.passed, all19LanguageMatrixPassed: report.all19LanguageMatrixPassed, cases: report.cases.length, expectedCases: report.expectedCases, failures: report.errors.length }));
 if (!report.passed) process.exitCode = 1;

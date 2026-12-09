@@ -104,7 +104,7 @@ function NftOverviewPage() {
           {(["victory", "holo"] as const).map(edition => {
             const { name, supply } = bossNftEditions[edition];
             const terms = <>
-              <strong>{name}</strong>
+              <strong>{t(name)}</strong>
               <span>{designs(BOSS_STICKER_COUNT)}{" · "}{t("{count} per boss", { count: number(supply) })}</span>
               <p>{edition === "victory" ? bossCopy.victory : <b>{pi(bossNftEditions.holo.pricePi)} Pi</b>}</p>
               <EditionProgress unlocked={progress?.boss} total={BOSS_STICKER_COUNT} />
@@ -130,7 +130,7 @@ function NftOverviewPage() {
                 : t("NFT included with the ship upgrade. Requires Advanced.");
             return <li key={stage}>
               <Link data-edition={name.toLowerCase()} className="nft-overview-edition" to={stage === 1 ? "/nft-ships" : `/nft-ships?stage=${stage}`}>
-                <strong>{name}</strong>
+                <strong>{t(name)}</strong>
                 <span>{designs(playerSkins.length)}{" · "}{t("{count} per ship model", { count: number(shipNftMaxSupply[name]) })}</span>
                 <p>{price !== undefined && <b>{pi(price)} Pi{" · "}</b>}{terms}</p>
                 <EditionProgress unlocked={progress?.ships[stage - 1]} total={playerSkins.length} />
@@ -140,10 +140,10 @@ function NftOverviewPage() {
         </ul>
       </section>
       {testnet && <section aria-labelledby="nft-overview-retro-heading">
-        <h2 id="nft-overview-retro-heading">{retroMiniGamesName}</h2>
+        <h2 id="nft-overview-retro-heading">{t(retroMiniGamesName)}</h2>
         <Link data-edition="retro" className="nft-overview-edition" to="/galaxy?album=retro"
           state={{ fromNfts: true, owner: user?.uid }}>
-          <strong>{arcadeStickerAlbumName}</strong>
+          <strong>{t(arcadeStickerAlbumName)}</strong>
           <span>{retroNftCopy(locale).previewCount.replace('{count}', number(retroNftPreviewCount))}</span>
         </Link>
       </section>}

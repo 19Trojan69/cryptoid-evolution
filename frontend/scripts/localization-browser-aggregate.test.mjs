@@ -1,0 +1,214 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import {
+  aggregateBrowserReports, selectBrowserProfiles, browserEngines, browserProfiles,
+  browserViewportProfiles, productionFontSpecs,
+} from './localization-browser-aggregate.mjs';
+import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts';
+
+const expected = { network: 'testnet', sourceCommit: 'a'.repeat(40) };
+const clone = value => structuredClone(value);
+const regionSources = ['Genesis Sector', 'Violet Expanse', 'Inferno Belt', 'Frozen Frontier', 'Emerald Rift',
+  'Golden Dominion', 'Void Abyss', 'Quantum Storm', 'Crimson Dominion', 'Final Singularity'];
+function reports() {
+  return browserEngines.flatMap(engine => browserViewportProfiles.map(profile => ({
+    ...expected, schemaVersion: 2, engine, profileFilter: profile.name, profiles: [clone(profile)], mode: 'profile-matrix',
+    passed: true, profileMatrixPassed: true, all19LanguageMatrixPassed: false, errors: [], expectedCases: 19,
+    languages: [...supportedLocaleCodes], supportedLanguages: [...supportedLocaleCodes],
+    productionWebFontMetricsVerified: true, fixtureOnly: true, productionPayments: false, productionDatabaseWrites: false,
+    originalFontFailures: [], originalFontAssets: [{ url: 'https://fonts.gstatic.com/s/oxanium/review/font.woff2',
+      method: 'GET', status: 200, bytes: 16, sha256: 'f'.repeat(64), requestVariantSha256: 'd'.repeat(64), attempts: [{ attempt: 1, passed: true }] }],
+    negativeTests: [
+      'ancestor-clipping-detected-with-visible-and-native-scroll-positive-controls',
+      'aria-hidden-prose-still-fails-with-binary-and-zero-area-label-positive-controls',
+      'collection-file-unavailable-no-English-fallback-and-retry',
+      'traditional-Chinese-is-not-Simplified-support',
+    ].map(name => ({ name, passed: true })),
+    cases: supportedLocaleCodes.map(locale => ({
+      locale, profile: profile.name, passed: true, failures: [], pageErrors: [],
+      networkSafety: { blockedWrites: [], unexpectedApi: [] }, transport: [{ method: 'GET' }],
+      fonts: productionFontSpecs.map(font => ({ font, loaded: true })), layouts: [{ issues: [] }],
+      checks: ['first-start-regional-device-language', 'manual-picker-all19-persistence-and-return-events',
+        'actual-guest-hud-and-paused-weapon-drawer', 'all-three-ship-stages-and-expanded-details',
+        'all-354-nft-texts-loaded-and-14-visual-examples', 'terms-geometry-and-desktop-native-wheel-keyboard-scopes-verified',
+        'actual-cloaked-pseudo-label-localized', 'all-four-settings-sections',
+        'actual-guest-galaxy-map-all10-region-titles-and-read-only-station-dialogs',
+        'both-public-wrapper-pages-localized-including-titles-parameters-controls-and-manual-persistence'],
+      galaxy: { actualComponent: true, guest: true,
+        regionTitles: regionSources.map(source => ({ source, expected: `synthetic ${locale}: ${source}`, actual: `synthetic ${locale}: ${source}` })),
+        levelButtons: 500, stationDialogs: ['stage', 'mini', 'boss', 'trade'], launchesAttempted: 0,
+        ...(profile.name === 'portrait' ? { narrow320: { width: 320, titleWidth: 288, documentWidth: 320, splitWords: [] } } : {}),
+      },
+      termsScroll: {
+        geometry: { lastParagraphVisible: true, method: 'native-dom-scroll-position', userGestureVerified: false },
+        nativeDesktopInput: {
+          profile: { ...clone(profile), isMobile: false, hasTouch: false },
+          wheelReachedEnd: true, keyboardHomeReached: true, keyboardEndReached: true, lastParagraphVisible: true,
+          localizationFailures: [], pageErrors: [], networkSafety: { blockedWrites: [], unexpectedApi: [] },
+        },
+      },
+      phaseLabel: { localized: true, usesActualProductionCss: true, language: documentLanguage(locale) },
+      standaloneWrappers: ['mobile-layout-check.html', 'galaxy-layout-check.html'].map(page => ({
+        page, manualPreferenceAndReload: true, controls: true, embeddedFramesSynthetic: true, localizedTexts: 10, localizedTitles: 1,
+      })),
+    })),
+  })));
+}
+
+test('synthetic positive metadata proves exactly 19 x 3 x 2 distinct cases, without claiming device execution', () => {
+  const result = aggregateBrowserReports(reports(), expected);
+  assert.deepEqual(result.errors, []); assert.equal(result.uniqueCases, 114); assert.equal(result.all19LanguageMatrixPassed, true);
+  assert.equal(result.physicalIPhone, false); assert.equal(result.physicalAndroid, false); assert.equal(result.realPiBrowser, false);
+});
+test('shared profiles and fonts retain exact production measurement identities', () => {
+  assert.deepEqual(browserViewportProfiles, [
+    { name: 'portrait', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+    { name: 'landscape', viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true },
+    { name: 'desktop', viewport: { width: 1365, height: 900 }, isMobile: false, hasTouch: false },
+  ]);
+  assert.deepEqual(productionFontSpecs, ['400 16px "DM Mono"', '600 16px "Oxanium"', '600 16px "Rajdhani"', '400 16px "Space Grotesk"']);
+  assert.ok(Object.isFrozen(browserViewportProfiles)); assert.ok(Object.isFrozen(browserViewportProfiles[0].viewport));
+});
+test('profile selection is exact; smoke and full mode keep their declared scope', () => {
+  assert.deepEqual(selectBrowserProfiles(browserViewportProfiles, undefined, false), browserViewportProfiles);
+  assert.deepEqual(selectBrowserProfiles(browserViewportProfiles, undefined, true), [browserViewportProfiles[0]]);
+  for (const profile of browserViewportProfiles) {
+    assert.deepEqual(selectBrowserProfiles(browserViewportProfiles, profile.name, false), [profile]);
+    assert.deepEqual(selectBrowserProfiles(browserViewportProfiles, profile.name, true), [profile]);
+  }
+  for (const invalid of ['', 'phone', 'PORTRAIT', 'portrait,desktop', ' portrait']) {
+    assert.throws(() => selectBrowserProfiles(browserViewportProfiles, invalid, false));
+  }
+  const wrong = clone(browserViewportProfiles); wrong[0].viewport.width = 391;
+  assert.throws(() => selectBrowserProfiles(wrong, 'portrait', false));
+  assert.throws(() => selectBrowserProfiles(browserProfiles.map(name => ({ name })), undefined, false));
+});
+
+for (const [name, mutate] of [
+  ['missing profile job', r => r.pop()],
+  ['missing complete engine', r => r.splice(3)],
+  ['duplicate engine/profile job', r => { r[5] = r[0]; }],
+  ['missing French case', r => { r[0].cases = r[0].cases.filter(c => c.locale !== 'fr'); }],
+  ['duplicate Thai case replacing Vietnamese', r => { r[0].cases[18] = r[0].cases[16]; }],
+  ['missing supported language', r => { r[0].supportedLanguages.pop(); }],
+  ['unknown profile', r => { r[0].profileFilter = 'phone'; }],
+  ['unknown engine', r => { r[0].engine = 'firefox'; }],
+  ['mixed source commits', r => { r[0].sourceCommit = 'b'.repeat(40); }],
+  ['wrong network', r => { r[0].network = 'mainnet'; }],
+  ['smoke masquerading as complete profile', r => { r[0].mode = 'smoke'; }],
+  ['failed report with otherwise valid fields', r => { r[0].passed = false; }],
+  ['profile claims the complete matrix', r => { r[0].all19LanguageMatrixPassed = true; }],
+  ['report error despite pass flag', r => { r[0].errors.push({ infrastructure: 'stopped' }); }],
+  ['report lacks explicit error list', r => { delete r[0].errors; }],
+  ['unknown report schema', r => { r[0].schemaVersion = 99; }],
+  ['runtime language fallback', r => { r[0].cases[0].failures.push({ source: 'missing' }); }],
+  ['browser exception', r => { r[0].cases[0].pageErrors.push('render failure'); }],
+  ['case error despite pass flag', r => { r[0].cases[0].error = 'stopped'; }],
+  ['blocked write attempt', r => { r[0].cases[0].networkSafety.blockedWrites.push({ method: 'POST' }); }],
+  ['unsafe synthetic transport', r => { r[0].cases[0].transport.push({ method: 'POST' }); }],
+  ['missing webfont', r => { r[0].cases[0].fonts[0].loaded = false; }],
+  ['duplicate font identity', r => { r[0].cases[0].fonts[1].font = r[0].cases[0].fonts[0].font; }],
+  ['unnamed loaded fonts', r => { for (const f of r[0].cases[0].fonts) delete f.font; }],
+  ['substitute font identity', r => { r[0].cases[0].fonts[0].font = '400 16px Arial'; }],
+  ['exhausted original-font failure', r => { r[0].originalFontFailures.push({ exhausted: true }); }],
+  ['missing original font byte evidence', r => { r[0].originalFontAssets = []; }],
+  ['invalid original font SHA256', r => { r[0].originalFontAssets[0].sha256 = 'not-a-hash'; }],
+  ['missing original font request variant hash', r => { delete r[0].originalFontAssets[0].requestVariantSha256; }],
+  ['substitute original font origin', r => { r[0].originalFontAssets[0].url = 'https://unapproved.test/font.woff2'; }],
+  ['unbounded font fetch attempts', r => { r[0].originalFontAssets[0].attempts = Array.from({ length: 4 }, (_, i) => ({ attempt: i + 1, passed: i === 3 })); }],
+  ['last font fetch attempt failed', r => { r[0].originalFontAssets[0].attempts[0].passed = false; }],
+  ['wrong viewport width', r => { r[0].profiles[0].viewport.width = 391; }],
+  ['wrong viewport height', r => { r[0].profiles[0].viewport.height = 843; }],
+  ['missing viewport dimensions', r => { delete r[0].profiles[0].viewport; }],
+  ['wrong mobile flag', r => { r[0].profiles[0].isMobile = false; }],
+  ['wrong touch flag', r => { r[0].profiles[0].hasTouch = false; }],
+  ['missing touch flag', r => { delete r[0].profiles[0].hasTouch; }],
+  ['clipped visible prose', r => { r[0].cases[0].layouts[0].issues.push({ type: 'ancestor-clip' }); }],
+  ['required negative control omitted', r => { r[0].negativeTests.pop(); }],
+  ['failed additional negative control', r => { r[0].negativeTests.push({ name: 'additional-review', passed: false }); }],
+  ['duplicate negative control with contradictory outcome', r => { r[0].negativeTests.push({ ...r[0].negativeTests[0], passed: false }); }],
+  ['wrapper manual preference not tested', r => { r[0].cases[0].standaloneWrappers[0].manualPreferenceAndReload = false; }],
+  ['missing Terms scope check', r => { r[0].cases[0].checks.splice(5, 1); }],
+  ['mobile geometry misrepresented as native gestures', r => { r[0].cases[0].termsScroll.geometry.userGestureVerified = true; }],
+  ['native Terms evidence still uses mobile input', r => { r[0].cases[0].termsScroll.nativeDesktopInput.profile.isMobile = true; }],
+  ['native Terms evidence uses another viewport', r => { r[0].cases[0].termsScroll.nativeDesktopInput.profile.viewport.width = 1365; }],
+  ['native Terms keyboard did not reach end', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keyboardEndReached = false; }],
+  ['native Terms localization fallback', r => { r[0].cases[0].termsScroll.nativeDesktopInput.localizationFailures.push({ source: 'missing' }); }],
+  ['native Terms missing network safety', r => { delete r[0].cases[0].termsScroll.nativeDesktopInput.networkSafety; }],
+  ['PHASED fixture does not use production CSS', r => { r[0].cases[0].phaseLabel.usesActualProductionCss = false; }],
+  ['PHASED has the wrong language', r => { r[0].cases[0].phaseLabel.language = 'de'; }],
+  ['missing actual Galaxy component', r => { r[0].cases[0].galaxy.actualComponent = false; }],
+  ['missing Galaxy region title', r => { r[0].cases[0].galaxy.regionTitles.pop(); }],
+  ['duplicate Galaxy region title', r => { r[0].cases[0].galaxy.regionTitles[9] = r[0].cases[0].galaxy.regionTitles[0]; }],
+  ['untranslated actual Galaxy title', r => { r[0].cases[0].galaxy.regionTitles[0].actual = 'raw source'; }],
+  ['missing Galaxy station dialog', r => { r[0].cases[0].galaxy.stationDialogs.pop(); }],
+  ['Galaxy launch attempted', r => { r[0].cases[0].galaxy.launchesAttempted = 1; }],
+  ['missing portrait 320px probe', r => { delete r[0].cases[0].galaxy.narrow320; }],
+  ['narrow Galaxy title column', r => { r[0].cases[0].galaxy.narrow320.titleWidth = 100; }],
+  ['Galaxy title split across letters', r => { r[0].cases[0].galaxy.narrow320.splitWords = ['Galaxy']; }],
+  ['320px Galaxy horizontal overflow', r => { r[0].cases[0].galaxy.narrow320.documentWidth = 360; }],
+  ['null report', r => { r[0] = null; }],
+  ['null case', r => { r[0].cases[0] = null; }],
+  ['malformed negative-control list', r => { r[0].negativeTests = {}; }],
+  ['malformed wrapper list', r => { r[0].cases[0].standaloneWrappers = [null]; }],
+]) test(`aggregation rejects ${name}`, () => {
+  const input = reports(); mutate(input); const result = aggregateBrowserReports(input, expected);
+  assert.equal(result.passed, false); assert.equal(result.all19LanguageMatrixPassed, false); assert.ok(result.errors.length > 0);
+});
+
+test('invalid expected identity and malformed collections fail closed with a report', () => {
+  for (const options of [null, {}, { ...expected, sourceCommit: '' }, { ...expected, network: 'development' }]) {
+    assert.equal(aggregateBrowserReports(reports(), options).passed, false);
+  }
+  for (const input of [null, {}, 'not a report collection', []]) assert.equal(aggregateBrowserReports(input, expected).passed, false);
+});
+test('bounded retries ending in the original successful font response remain valid', () => {
+  const input = reports();
+  input[0].originalFontAssets[0].attempts = [
+    { attempt: 1, passed: false, error: 'temporary response' },
+    { attempt: 2, passed: false, error: 'temporary response' },
+    { attempt: 3, passed: true },
+  ];
+  assert.equal(aggregateBrowserReports(input, expected).passed, true);
+});
+test('the same original font URL may have distinct genuine request variants', () => {
+  const input = reports();
+  input[0].originalFontAssets.push({ ...clone(input[0].originalFontAssets[0]),
+    requestVariantSha256: 'c'.repeat(64), sha256: 'e'.repeat(64) });
+  assert.equal(aggregateBrowserReports(input, expected).passed, true);
+});
+
+function runCli(input, output) {
+  return spawnSync(process.execPath, ['--experimental-strip-types', fileURLToPath(new URL('./localization-browser-aggregate.mjs', import.meta.url)), input, output], {
+    env: { ...process.env, CRYPTOID_BROWSER_NETWORK: expected.network, GITHUB_SHA: expected.sourceCommit }, encoding: 'utf8',
+  });
+}
+function writeReports(directory) {
+  for (const report of reports()) {
+    const folder = path.join(directory, `${report.engine}-${report.profileFilter}`);
+    fs.mkdirSync(folder, { recursive: true }); fs.writeFileSync(path.join(folder, 'results.json'), JSON.stringify(report));
+  }
+}
+for (const scenario of ['complete', 'missing', 'invalid-json', 'unreadable-results', 'missing-directory']) {
+  test(`actual CLI ${scenario} artifacts produce the correct exit and machine-readable result`, () => {
+    const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'cryptoid-browser-aggregate-'));
+    try {
+      const input = path.join(temp, 'input'), output = path.join(temp, 'aggregate.json');
+      if (scenario !== 'missing-directory') writeReports(input);
+      const victim = path.join(input, 'webkit-desktop', 'results.json');
+      if (scenario === 'missing') fs.unlinkSync(victim);
+      if (scenario === 'invalid-json') fs.writeFileSync(victim, '{broken');
+      if (scenario === 'unreadable-results') { fs.unlinkSync(victim); fs.mkdirSync(victim); }
+      const result = runCli(input, output), parsed = JSON.parse(fs.readFileSync(output, 'utf8'));
+      assert.equal(result.status, scenario === 'complete' ? 0 : 1, result.stderr);
+      assert.equal(parsed.passed, scenario === 'complete'); assert.equal(parsed.all19LanguageMatrixPassed, scenario === 'complete');
+      if (scenario !== 'complete') assert.ok(parsed.errors.length > 0);
+      else { assert.equal(parsed.uniqueCases, 114); assert.equal(parsed.reportFiles.length, 6); }
+    } finally { fs.rmSync(temp, { recursive: true, force: true }); }
+  });
+}

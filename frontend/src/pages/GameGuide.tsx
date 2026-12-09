@@ -194,7 +194,7 @@ const GameGuide = ({ onClose, initialTopic, backLabel, onNavigate, nftPreviewAva
           </figure>)}
           <figure className="guide-boss-example">
             <BossPortrait id={1} silhouette={(bossWins[1] ?? 0) <= 0} />
-            <figcaption>#01 · {bossName(1)}</figcaption>
+            <figcaption>#01 · {bossName(1, locale)}</figcaption>
           </figure>
         </div>}
         {(topic.id === "boosts" || topic.id === "controls") && <WeaponTutorial />}

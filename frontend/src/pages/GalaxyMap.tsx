@@ -219,16 +219,16 @@ export default function GalaxyMap() {
     {previewAccess && <GalaxyArcadeAccess onReady={previewReady} onLocked={setPreviewLevels}/>}
     {picker?.length ? <div className="galaxy-arcade-menu">
       <details className="galaxy-arcade-picker" open={arcadeListOpen} onToggle={event => setArcadeListOpen(event.currentTarget.open)}>
-        <summary>{retroMiniGamesName} <span>{picker.length}</span></summary>
+        <summary>{t(retroMiniGamesName)} <span>{picker.length}</span></summary>
         <ul>{picker.map(game => <li key={game.level}><button type="button" onClick={() => {
           setArcadeListOpen(false);
           setSelection({ kind: 'mini', level: game.level });
-        }}><span>{game.name ?? retroMiniGameName}</span><small>{t('Campaign stage')} {game.level}</small></button></li>)}</ul>
+        }}><span>{game.name ?? t(retroMiniGameName)}</span><small>{t('Campaign stage')} {game.level}</small></button></li>)}</ul>
       </details>
       {retroLevels && officialArcade && <button type="button" className="galaxy-sticker-entry" aria-haspopup="dialog"
         disabled={!unlocked} onClick={() => openAlbum()}>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4zM9 4v16m4-10 2-2 2 2-2 2z"/></svg>
-        <span>{arcadeStickerAlbumName}</span>
+        <span>{t(arcadeStickerAlbumName)}</span>
       </button>}
     </div> : null}
     {status !== 'ready' && <p className="galaxy-data-status" role="status">{status === 'loading' ? t('Loading saved progress…') : t('Saved progress is unavailable. You can still explore; your data is unchanged.')}</p>}
@@ -242,7 +242,7 @@ export default function GalaxyMap() {
       <article className="galaxy-intro">
         <BlockchainIcon kind="galaxy"/>
         {officialArcade && !previewAccess ? <>
-          <h2>{retroMiniGamesName}</h2>
+          <h2>{t(retroMiniGamesName)}</h2>
           <p>{t('{count} Retro Mini Games on Testnet. Each station unlocks when you reach its stage.', { count: officialArcade.levels.length.toLocaleString(locale) })}</p>
         </> : <>
           <p className="galaxy-eyebrow">{t('{stages} campaign stages · {bosses} bosses', { stages: MAX_DIFFICULTY_LEVEL, bosses: BOSS_STICKER_COUNT })}</p>

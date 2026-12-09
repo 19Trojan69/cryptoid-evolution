@@ -68,7 +68,7 @@ export default function AdminPlayers() {
   };
   return <section className="admin-panel">
     <h2>{t('Manage players')}</h2>
-    <p>{t('Network')}: <strong>{shipSaveNetwork}</strong></p>
+    <p>{t('Network')}: <strong>{t(shipSaveNetwork === 'testnet' ? 'Testnet' : 'Mainnet')}</strong></p>
     <form onSubmit={event => { event.preventDefault(); void find(); }}>
       <label>{t('Full Pi name')} <input value={username} maxLength={80} autoComplete="off" disabled={busy}
         onChange={event => { setUsername(event.target.value); setPlayers([]); setSelected(null); resetReview(); }} /></label>

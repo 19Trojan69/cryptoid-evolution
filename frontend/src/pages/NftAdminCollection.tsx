@@ -89,7 +89,7 @@ function BossCollection() {
     </section>
     <div className="admin-nft-filters">
       <label>{t('Boss')}<select value={id} onChange={event => setId(Number(event.currentTarget.value))}>
-        {bossIds.map(boss => <option key={boss} value={boss}>{boss.toLocaleString(locale)} · {bossName(boss)}</option>)}
+        {bossIds.map(boss => <option key={boss} value={boss}>{boss.toLocaleString(locale)} · {bossName(boss, locale)}</option>)}
       </select></label>
       <label>{t('Edition')}<select value={edition} onChange={event => {
         const selected = bossEditionKeys.find(key => key === event.currentTarget.value);
@@ -100,7 +100,7 @@ function BossCollection() {
     </div>
     <NftTerms supply={plan.supply} price={'pricePi' in plan ? plan.pricePi : 0} currency="Pi"/>
     {premium ? <PremiumBossNftPreview key={path} card={premium}/>
-      : <StoredArtwork path={path} key={path} title={`${bossName(id)} · ${nft.text(plan.name) ?? t('NFTs')}`}/>}
+      : <StoredArtwork path={path} key={path} title={`${bossName(id, locale)} · ${nft.text(plan.name) ?? t('NFTs')}`}/>}
   </>;
 }
 
@@ -142,9 +142,9 @@ function RetroCollection({ uid }: { uid: string }) {
   const colorId = paints.find(color => color.id === paintId)?.id ?? shipFactoryPaint(shipId).id;
   const preview = retroNftPreviewFor({ level, rank });
   return <>
-    <Link className="boss-nft-home" to="/galaxy?album=retro" state={{ fromNfts: true, owner: uid }}>{arcadeStickerAlbumName} <span aria-hidden="true">›</span></Link>
+    <Link className="boss-nft-home" to="/galaxy?album=retro" state={{ fromNfts: true, owner: uid }}>{t(arcadeStickerAlbumName)} <span aria-hidden="true">›</span></Link>
     <div className="admin-nft-filters">
-      <label>{retroMiniGamesName}<select value={level} onChange={event => setLevel(Number(event.currentTarget.value))}>
+      <label>{t(retroMiniGamesName)}<select value={level} onChange={event => setLevel(Number(event.currentTarget.value))}>
         {stationLevels.map(station => <option key={station} value={station}>{station.toLocaleString(locale)} · {nft.text(retroNftScenes[station]?.title ?? '') ?? t('Loading…')}</option>)}
       </select></label>
       <label>{t('Rank')}<select value={rank} onChange={event => setRank(Number(event.currentTarget.value))}>
@@ -177,7 +177,7 @@ function TestnetNftCollection() {
   const { t, locale } = useLocale();
   const [search, setSearch] = useSearchParams();
   const section = sections.find(key => key === search.get('collection')) ?? sections[0];
-  const names = { bosses: nftGalleryCopy(locale).title, ships: t('Ship NFTs'), retro: retroMiniGamesName };
+  const names = { bosses: nftGalleryCopy(locale).title, ships: t('Ship NFTs'), retro: t(retroMiniGamesName) };
   const counts = { bosses: bossIds.length * bossEditionKeys.length, ships: playerSkins.length * stages.length, retro: retroNftPreviewCount };
   const total = counts.bosses + counts.ships + counts.retro;
   const verifiedAdmin = authReady && !isLoading && !!user && canAdmin;

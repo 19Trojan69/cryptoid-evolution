@@ -3,10 +3,13 @@ import fs from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { materializePublishedTree, loadPublishedRuntime, strictResult } from './localization-baseline.mjs';
 import { indexHistoricalVisibleSources, mainnetMetaSource, testnetMetaSource } from './localization-historical-visible-sources.mjs';
+import { indexHistoricalDataSources, historicalDataVariants } from './localization-historical-data-sources.mjs';
+import { identityException } from '../src/locales/validation.ts';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = name => JSON.parse(gunzipSync(fs.readFileSync(path.join(root, `docs/localization-20261209/before/${name}`))).toString('utf8'));
@@ -125,7 +128,7 @@ for (const report of reports) {
   });
 
   test(`${report.network}: conditional German/English hull paragraph uses the actual selected-language branch`, () => {
-    const entry = find(report, 'Diese Baureihe wird von Spielern UND gegnerischen Flotten eingesetzt. Die Silhouette verrät keine Zugehörigkeit; Gegnerwerte richten sich nach ihrer eigenen Klasse und dem Level.');
+    const entry = find(report, 'This hull family is used by BOTH players and enemy fleets. Its silhouette does not identify allegiance; enemy stats depend on their own class and level.');
     assert.equal(entry.before.en.valid, true);
     assert.equal(entry.before.de.valid, true);
     assert.equal(entry.before.fr.valid, true);
@@ -192,6 +195,116 @@ for (const [network, sha, ownMeta, otherMeta] of [
       fs.appendFileSync(path.join(snapshot.directory, 'frontend/src/index.css'), '\n.mutation::after{content:"Changed snapshot"}');
       const corrupt = indexHistoricalVisibleSources(snapshot);
       assert.ok(corrupt.errors.some(error => error.type === 'historical-visible-blob-mismatch'));
+    } finally { fs.rmSync(snapshot.directory, { recursive: true, force: true }); }
+  });
+}
+
+for (const [network, sha] of [
+  ['mainnet', 'ed587ca9e2722b29e0a3dd857363499b3fd078be'],
+  ['testnet', 'cf6d644238d63ac3928d843165538bc13a0d67d0'],
+]) {
+  test(`${network}: all 115 historical mounted names retain actual native names and non-native generic substitutions`, async () => {
+    const snapshot = materializePublishedTree(sha);
+    try {
+      const result = indexHistoricalDataSources(snapshot), runtime = await loadPublishedRuntime(snapshot);
+      assert.deepEqual(result.errors, []);
+      assert.equal(result.entries.size, 145);
+      const names = [...result.entries].filter(([, item]) => item.mountedKinds);
+      assert.equal(names.length, 115);
+      assert.equal(names.reduce((sum, [, item]) => sum + item.evidence.references.length, 0), 392);
+      for (const [source, item] of names) {
+        assert.ok(item.evidence.renderer.expression.includes('weaponLabels[gun.kind][1]'));
+        assert.equal(item.evidence.nativeLanguage, 'de');
+        for (const locale of Object.keys(runtime.languages)) {
+          for (const { value, ...options } of historicalDataVariants(source, item, locale, runtime)) {
+            const inspected = strictResult(locale, { source, language: 'de' }, value, options);
+            if (locale === 'de') {
+              assert.equal(inspected.valid, true, source);
+              assert.equal(value, source);
+            } else {
+              assert.equal(value, runtime.translate(locale, options.catalogSource), `${source}/${locale}`);
+              assert.equal(inspected.valid, false, `${source}/${locale}`);
+              assert.equal(inspected.reason, 'incomplete-mounted-weapon-name');
+            }
+          }
+        }
+        for (const reference of item.evidence.references) {
+          assert.match(reference.gitBlob, /^[a-f0-9]{40}$/u);
+          assert.match(reference.sha256, /^[a-f0-9]{64}$/u);
+          assert.ok(reference.boss >= 1 && reference.boss <= 50);
+          assert.ok(reference.genericLabel.en.length > 0);
+        }
+      }
+      const native = historicalDataVariants('Open dossier ↗', result.entries.get('Open dossier ↗'), 'de', runtime)[0];
+      assert.equal(native.value, 'Feindakte öffnen ↗');
+      assert.equal(native.mode, 'original-native-dossier-label');
+      assert.equal(strictResult('de', { source: 'Open dossier ↗', language: 'en' }, native.value, native).valid, true);
+      for (const locale of Object.keys(runtime.languages).filter(locale => locale !== 'de')) {
+        const [item] = historicalDataVariants('Open dossier ↗', result.entries.get('Open dossier ↗'), locale, runtime);
+        assert.equal(item.value, runtime.translate(locale, 'Open dossier ↗'));
+      }
+    } finally { fs.rmSync(snapshot.directory, { recursive: true, force: true }); }
+  });
+
+  test(`${network}: newly inventoried imported text and case-normalized classes preserve original raw render evidence`, () => {
+    const snapshot = materializePublishedTree(sha);
+    try {
+      const result = indexHistoricalDataSources(snapshot);
+      assert.deepEqual(result.errors, []);
+      const raw = [...result.entries].filter(([, item]) => item.variants);
+      assert.equal(raw.length, 27);
+      for (const [source, item] of raw) {
+        assert.equal(item.scope, 'comparable');
+        assert.equal(item.evidence.method, 'verified-original-raw-data-renderer');
+        for (const locale of Object.keys(reports[0].comparableCoverage)) {
+          const [{ value, ...options }] = historicalDataVariants(source, item, locale, {});
+          assert.equal(strictResult(locale, { source, language: 'en' }, value, options).valid,
+            locale === 'en' || Boolean(identityException(locale, source, value)), `${source}/${locale}`);
+        }
+      }
+      for (const [source, original] of [['Light','light'],['Medium','medium'],['Heavy','heavy'],['Elite','elite']]) {
+        const item = result.entries.get(source);
+        assert.equal(item.variants[0].value, original);
+        assert.ok(item.evidence.occurrences[0].note.includes('not newly introduced UI'));
+      }
+      for (const source of ['Genesis Sector','Final Singularity','Retro Mini Game','Retro Mini Games','Retro Games Sticker Album','Metallic Edition','Victory Edition','Holo Edition']) {
+        assert.equal(result.entries.get(source).variants[0].value, source);
+      }
+      for (const source of ['GENESIS BELT','CRYSTAL CHAIN','MEME NEBULA','DARK LEDGER','MAINNET CORE','QUANTUM VAULT']) {
+        assert.equal(result.entries.get(source).variants[0].value, source);
+        assert.ok(result.entries.get(source).evidence.occurrences[0].renderer.functionReturn.expression.includes('pass + 1'));
+      }
+      for (const source of ['Mainnet','Testnet']) {
+        const item = result.entries.get(source);
+        assert.equal(item.networkIdentifier, source.toLowerCase());
+        assert.equal(item.evidence.method, 'verified-original-network-identifier');
+        for (const locale of Object.keys(reports[0].comparableCoverage)) {
+          const [variant] = historicalDataVariants(source, item, locale, {});
+          assert.equal(variant.value, source.toLowerCase());
+          assert.ok(variant.historicalIdentity.includes('language-neutral'));
+          assert.equal(strictResult(locale, { source, language: 'en' }, variant.value, variant).valid, true);
+        }
+      }
+    } finally { fs.rmSync(snapshot.directory, { recursive: true, force: true }); }
+  });
+
+  test(`${network}: changed historical data bytes and an unrecognized name renderer fail the reconstruction`, () => {
+    const snapshot = materializePublishedTree(sha);
+    try {
+      const file = 'frontend/src/pages/BossDossier.tsx', absolute = path.join(snapshot.directory, file);
+      const original = fs.readFileSync(absolute, 'utf8');
+      const changed = original.replace('de ? gun.name : t(weaponLabels[gun.kind][1])', 't(gun.name)');
+      assert.notEqual(changed, original);
+      fs.writeFileSync(absolute, changed);
+      assert.ok(indexHistoricalDataSources(snapshot).errors.some(error => error.type === 'historical-data-blob-mismatch' && error.file === file));
+      // Synthetic fixture metadata proves the separate AST contract check too;
+      // no Git object or published tree is ever modified by this negative test.
+      const bytes = Buffer.from(changed), row = snapshot.provenance.find(value => value.file === file);
+      row.sha256 = createHash('sha256').update(bytes).digest('hex');
+      row.gitBlob = createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
+      const result = indexHistoricalDataSources(snapshot);
+      assert.ok(result.errors.some(error => error.type === 'historical-data-render-contract' && error.file === file));
+      assert.equal([...result.entries.values()].filter(item => item.mountedKinds).length, 0);
     } finally { fs.rmSync(snapshot.directory, { recursive: true, force: true }); }
   });
 }

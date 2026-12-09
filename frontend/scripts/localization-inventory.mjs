@@ -8,6 +8,9 @@ import { translationRevisionState, checkTranslationRevisions, assertRevisionUpda
 import { buildDomainInventory } from './localization-domains.mjs';
 import { buildOriginalMediaInventory } from './localization-original-media.mjs';
 import { backendUiSources } from './backend-localization-sources.mjs';
+import { createStaticCopyResolver, staticSourceAddress } from './localization-static-values.mjs';
+import dataIdentities from './localization-data-identities.json' with { type: 'json' };
+import domainAdapterContract from './localization-domain-adapters.json' with { type: 'json' };
 import { collectVisibleAssets, collectMarkupVisibleCopy, collectCssVisibleCopy, visibleAttributeNames, isVisibleAssetIdentity, hasVisibleLetters } from './localization-visible-assets.mjs';
 import { languages, inspectTranslation, translate } from '../src/i18n.ts';
 import { completeLanguages, supportedLocaleCodes } from '../src/locales/config.ts';
@@ -37,12 +40,87 @@ const codes = options.supportedCodes ?? supportedLocaleCodes;
 const inspect = options.inspectTranslation ?? inspectTranslation;
 const collectionErrors = [];
 const registryErrors = [];
+const localizedFunctionSources = [];
+const staticResolver = createStaticCopyResolver({
+  localeCodes: codes,
+  onTranslationSource(call, values) {
+    const collect = node => {
+      const value = template(node);
+      if (value !== null) {
+        const source = node.getSourceFile();
+        record(value, path.relative(root, source.fileName), 'en', node.pos >= 0 ? source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1 : null);
+        const usage = call.getSourceFile();
+        record(value, path.relative(root, usage.fileName), 'en', call.pos >= 0 ? usage.getLineAndCharacterOfPosition(call.getStart(usage)).line + 1 : null);
+      } else if (ts.isArrayLiteralExpression(node)) node.elements.forEach(collect);
+    };
+    values.forEach(collect);
+  },
+  isValidatedLocalizationFunction(fn) {
+    const file = path.relative(path.resolve(root, '../..'), fn.getSourceFile().fileName);
+    const declaration = fn.name?.text ?? (ts.isVariableDeclaration(fn.parent) ? fn.parent.name.getText() : undefined);
+    const contract = (options.domainAdapterContracts ?? domainAdapterContract.adapters)
+      .find(adapter => adapter.file === file && adapter.declaration === declaration);
+    if (!contract) return false;
+    const sourceHash = createHash('sha256').update(fn.getText()).digest('hex');
+    if (sourceHash !== contract.sourceHash) {
+      if (!registryErrors.some(error => error.type === 'domain-adapter-source-changed' && error.file === file && error.declaration === declaration))
+        registryErrors.push({ type: 'domain-adapter-source-changed', file, declaration, expected: contract.sourceHash, actual: sourceHash });
+      return false;
+    }
+    const domain = getDomainCoverage();
+    const entries = domain.entries.filter(entry => entry.domain === contract.domain);
+    if (entries.length !== contract.requiredEntries || entries.some(entry => codes.some(locale => typeof entry.values[locale] !== 'string'))) {
+      if (!registryErrors.some(error => error.type === 'domain-adapter-coverage' && error.file === file && error.declaration === declaration))
+        registryErrors.push({ type: 'domain-adapter-coverage', file, declaration, domain: contract.domain, required: contract.requiredEntries, actual: entries.length });
+      return false;
+    }
+    if (!localizedFunctionSources.some(entry => entry.file === file && entry.declaration === declaration))
+      localizedFunctionSources.push({ file, declaration, sourceHash, domain: contract.domain, required: entries.length,
+        domainIds: entries.map(entry => entry.id), reason: contract.reason });
+    return true;
+  },
+  onCycle(node) {
+    const source = node.getSourceFile();
+    const file = path.relative(root, source.fileName);
+    const line = node.pos >= 0 ? source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1 : null;
+    if (!registryErrors.some(error => error.type === 'source-resolution-cycle' && error.file === file && error.line === line))
+      registryErrors.push({ type: 'source-resolution-cycle', file, line, message: 'A cyclic visible source cannot be resolved; replace it with a finite translation source.' });
+  },
+  onModuleError(error) { registryErrors.push({ type: 'visible-import-parse', ...error, file: path.relative(root, error.file) }); },
+});
 const expected = 'en,de,es,fr,pt,it,pl,tr,ru,hr,cs,sk,hu,ro,sr,uk,th,zh,vi'.split(',');
 for (const [label, actual] of [['supported', codes], ['picker', Object.keys(options.languages ?? languages)], ['complete', options.completeCodes ?? completeLanguages]]) {
   if (JSON.stringify([...actual]) !== JSON.stringify(expected)) registryErrors.push({ type: 'locale-contract', registry: label, expected, actual });
 }
 const texts = new Map();
 const unwrapped = [];
+const dataIdentityExceptions = [];
+const localizedDataSources = [];
+let checkedDomainCoverage;
+const getDomainCoverage = () => checkedDomainCoverage ??= (options.buildDomainInventory ?? buildDomainInventory)();
+const isCheckedDomainData = node => {
+  const values = staticResolver.localizedValues(node);
+  if (!values || typeof values.en !== 'string') return false;
+  const file = path.relative(path.resolve(root, '../..'), node.getSourceFile().fileName);
+  const entry = getDomainCoverage().entries.find(entry => entry.source === values.en && entry.files.includes(file)
+    && codes.every(locale => entry.values[locale] === values[locale]));
+  if (!entry) return false;
+  if (!localizedDataSources.some(item => item.id === entry.id)) localizedDataSources.push({ id: entry.id, source: entry.source, file,
+    reason: 'Dynamic locale-indexed data exactly matches the separately validated domain values and source-revision contract.' });
+  return true;
+};
+const isDataIdentity = (value, node) => {
+  const address = staticSourceAddress(node);
+  if (!address) return false;
+  const file = path.relative(root, address.file);
+  const exception = dataIdentities.entries.find(entry => entry.source === value && entry.file === file
+    && entry.declaration === address.declaration && JSON.stringify(entry.fields) === JSON.stringify(address.fields));
+  if (!exception) return false;
+  if (!dataIdentityExceptions.some(entry => entry.source === value && entry.file === file
+    && entry.declaration === address.declaration && JSON.stringify(entry.fields) === JSON.stringify(address.fields)))
+    dataIdentityExceptions.push(exception);
+  return true;
+};
 const record = (source, file, _language = 'en', line = null) => {
   const language = sourceLanguage(source);
   if (!source.trim() || !hasVisibleLetters(source)) return;
@@ -56,7 +134,7 @@ const template = node => {
   node = unwrapExpression(node);
   if (!node) return null;
   if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
-  if (ts.isTemplateExpression(node)) return node.head.text + node.templateSpans.map((span, index) => `{value${index}}${span.literal.text}`).join('');
+  if (ts.isTemplateExpression(node)) return staticResolver.templateText(node);
   return null;
 };
 const assetInventory = collectVisibleAssets({ sourceRoot: root, additionalDirectories: options.additionalSourceDirectories ?? [], inspect, locales: codes });
@@ -128,16 +206,24 @@ function scan(directory) {
 function scanScript(file, fileText, relative, lineOffset = 0) {
     const name = path.basename(file);
     const scriptKind = /\.[jt]sx$/.test(file) ? ts.ScriptKind.TSX : /\.[cm]?js$/.test(file) ? ts.ScriptKind.JS : ts.ScriptKind.TS;
-    const source = ts.createSourceFile(file, fileText, ts.ScriptTarget.Latest, true, scriptKind);
-    const sourceLine = node => source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1 + lineOffset;
+    const sourceFilename = path.isAbsolute(file) ? file : path.resolve(root, file);
+    const source = staticResolver.register(ts.createSourceFile(sourceFilename, fileText, ts.ScriptTarget.Latest, true, scriptKind));
+    const sourceLine = node => {
+      const owner = node.getSourceFile();
+      return owner.getLineAndCharacterOfPosition(node.getStart(owner)).line + 1 + (owner === source ? lineOffset : 0);
+    };
+    const sourcePath = node => node.getSourceFile() === source ? relative : path.relative(root, node.getSourceFile().fileName);
     for (const diagnostic of source.parseDiagnostics) registryErrors.push({ type: 'visible-script-parse', file: relative, line: source.getLineAndCharacterOfPosition(diagnostic.start ?? 0).line + 1 + lineOffset, message: ts.flattenDiagnosticMessageText(diagnostic.messageText, ' ') });
-    const collect = (node, language = 'en') => {
+    const collect = (node, language = 'en', usage = node) => {
       node = unwrapExpression(node);
       if (!node) return;
       const text = template(node);
-      if (text !== null) record(text, relative, language, sourceLine(node));
-      else if (ts.isConditionalExpression(node)) { collect(node.whenTrue, language); collect(node.whenFalse, language); }
-      else if (ts.isArrayLiteralExpression(node)) node.elements.forEach(child => collect(child, language));
+      if (text !== null) {
+        record(text, sourcePath(node), language, sourceLine(node));
+        if (usage && usage !== node && usage.pos >= 0) record(text, sourcePath(usage), language, sourceLine(usage));
+      }
+      else if (ts.isConditionalExpression(node)) { collect(node.whenTrue, language, usage); collect(node.whenFalse, language, usage); }
+      else if (ts.isArrayLiteralExpression(node)) node.elements.forEach(child => collect(child, language, usage));
     };
     // Bindings such as const { t: label } = useLocale() are translation calls too.
     const translationMethods = new Set(['t', 'adminText']);
@@ -192,73 +278,9 @@ function scanScript(file, fileText, relative, lineOffset = 0) {
         registryErrors.push({ type: 'source-resolution-cycle', file: relative, line,
           message: 'A cyclic visible source cannot be resolved; replace it with a finite translation source.' });
     };
-    // Follow table values through map/filter/find callbacks. Only the selected
-    // property/tuple field reaches the copy scanner; route IDs and other fields
-    // are not inferred to be visible merely because they share a table.
-    const staticValues = (expression, seen = new Set()) => {
-      const node = unwrapExpression(expression);
-      if (!node) return [];
-      if (seen.has(node)) { resolutionCycle(node); return []; }
-      const next = new Set(seen).add(node);
-      const values = child => staticValues(child, next);
-      const items = child => values(child).flatMap(value => ts.isArrayLiteralExpression(value) ? [...value.elements] : []);
-      const member = (value, key) => {
-        value = unwrapExpression(value);
-        if (ts.isArrayLiteralExpression(value) && /^\d+$/.test(key)) return value.elements[Number(key)];
-        if (ts.isObjectLiteralExpression(value)) return value.properties.find(property => ts.isPropertyAssignment(property)
-          && property.name.getText(source).replace(/^['"]|['"]$/g, '') === key)?.initializer;
-        return undefined;
-      };
-      if (ts.isIdentifier(node)) {
-        const parameter = parameterBinding(node);
-        if (parameter) {
-          if (parameter.index !== 0) return [node];
-          let callback = parameter.fn;
-          while (callback.parent && callback.parent.expression === callback
-            && unwrapExpression(callback.parent) !== callback.parent) callback = callback.parent;
-          const call = callback.parent;
-          if (!ts.isCallExpression(call) || !ts.isPropertyAccessExpression(call.expression)
-            || !['map', 'filter', 'find', 'some', 'every', 'forEach'].includes(call.expression.name.text)) return [node];
-          return items(call.expression.expression).flatMap(item => {
-            const selected = parameter.fields.reduce((value, key) => value ? member(value, key) : undefined, item);
-            return selected ? values(selected) : [];
-          });
-        }
-        return localValues.has(node.text) ? values(localValues.get(node.text)) : [node];
-      }
-      if (ts.isConditionalExpression(node)) return [...values(node.whenTrue), ...values(node.whenFalse)];
-      if (ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)) {
-        const key = ts.isPropertyAccessExpression(node) ? node.name.text : node.argumentExpression?.getText(source).replace(/^['"]|['"]$/g, '');
-        return values(node.expression).flatMap(value => {
-          const selected = key === undefined ? undefined : member(value, key);
-          return selected ? values(selected) : [];
-        });
-      }
-      if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)) {
-        const method = node.expression.name.text;
-        if (['filter', 'slice', 'sort', 'toSorted', 'reverse', 'toReversed'].includes(method)) return values(node.expression.expression);
-        if (method === 'concat') return [ts.factory.createArrayLiteralExpression([
-          ...items(node.expression.expression), ...node.arguments.flatMap(argument => values(argument).flatMap(value =>
-            ts.isArrayLiteralExpression(value) ? [...value.elements] : [value])),
-        ])];
-        if (method === 'find') return items(node.expression.expression).flatMap(values);
-        if (method === 'map') {
-          const fn = unwrapExpression(node.arguments[0]);
-          if (fn && (ts.isArrowFunction(fn) || ts.isFunctionExpression(fn))) {
-            const mapped = [];
-            const returns = child => {
-              if (ts.isReturnStatement(child) && child.expression) mapped.push(...values(child.expression));
-              else if (!ts.isFunctionLike(child)) ts.forEachChild(child, returns);
-            };
-            if (ts.isBlock(fn.body)) returns(fn.body); else mapped.push(...values(fn.body));
-            // A synthetic array is used only as a container; original children
-            // retain their source locations and lexical callback bindings.
-            return [ts.factory.createArrayLiteralExpression(mapped)];
-          }
-        }
-      }
-      return [node];
-    };
+    // Resolve local and imported finite data tables with lexical bindings.
+    // Only values selected by the actual visible sink enter the inventory.
+    const staticValues = expression => staticResolver.resolve(expression);
     // A local render helper may receive visible text in an arbitrary argument position.
     // Infer only parameters used as JSX copy; route names, IDs and callbacks stay internal.
     const visibleArguments = new Map();
@@ -296,44 +318,21 @@ function scanScript(file, fileText, relative, lineOffset = 0) {
       if (fn.body) inspect(fn.body);
       if (indices.size) visibleArguments.set(name, indices);
     }
-    const resolveCopy = (node, seen = new Set()) => {
+    const resolveCopy = (node, seen = new Set(), usage = node) => {
       node = unwrapExpression(node);
       if (!node) return;
       if (seen.has(node)) { resolutionCycle(node); return; }
       seen.add(node);
-      if (ts.isIdentifier(node) || ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)) {
+      if (ts.isIdentifier(node) || ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node) || ts.isCallExpression(node)) {
         const resolved = staticValues(node);
         if (resolved.some(value => value !== node)) {
-          resolved.forEach(value => resolveCopy(value, new Set(seen)));
+          resolved.forEach(value => resolveCopy(value, new Set(seen), usage));
           return;
         }
       }
-      if (ts.isIdentifier(node) && localValues.has(node.text) && !seen.has(node.text)) {
-        if (parameterBinding(node)) return;
-        seen.add(node.text); return resolveCopy(localValues.get(node.text), seen);
-      }
-      if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && localFunctions.has(node.expression.text) && !seen.has(`fn:${node.expression.text}`)) {
-        seen.add(`fn:${node.expression.text}`);
-        const fn = localFunctions.get(node.expression.text);
-        const returns = child => {
-          if (ts.isReturnStatement(child) && child.expression) resolveCopy(child.expression, new Set(seen));
-          else if (!ts.isFunctionLike(child) || child === fn) ts.forEachChild(child, returns);
-        };
-        if (fn.body && !ts.isBlock(fn.body)) resolveCopy(fn.body, seen);
-        else if (fn.body) returns(fn.body);
-        return;
-      }
-      if (ts.isPropertyAccessExpression(node) && ts.isIdentifier(node.expression) && localValues.has(node.expression.text)) {
-        let value = localValues.get(node.expression.text);
-        value = unwrapExpression(value);
-        if (ts.isObjectLiteralExpression(value)) {
-          const property = value.properties.find(property => ts.isPropertyAssignment(property) && property.name.getText(source).replace(/^['"]|['"]$/g, '') === node.name.text);
-          if (property) { resolveCopy(property.initializer, seen); return; }
-        }
-      }
-      if (ts.isConditionalExpression(node)) { resolveCopy(node.whenTrue, new Set(seen)); resolveCopy(node.whenFalse, new Set(seen)); return; }
-      if (ts.isArrayLiteralExpression(node)) { node.elements.forEach(item => resolveCopy(item, new Set(seen))); return; }
-      collect(node);
+      if (ts.isConditionalExpression(node)) { resolveCopy(node.whenTrue, new Set(seen), usage); resolveCopy(node.whenFalse, new Set(seen), usage); return; }
+      if (ts.isArrayLiteralExpression(node)) { node.elements.forEach(item => resolveCopy(item, new Set(seen), usage)); return; }
+      collect(node, 'en', usage);
     };
     const statusCopy = node => {
       node = unwrapExpression(node);
@@ -408,7 +407,9 @@ function scanScript(file, fileText, relative, lineOffset = 0) {
       if (name === 'BossDossier.tsx' && ts.isVariableDeclaration(node) && node.name.getText(source) === 'weaponLabels' && node.initializer && ts.isObjectLiteralExpression(node.initializer)) {
         for (const property of node.initializer.properties) if (ts.isPropertyAssignment(property) && ts.isArrayLiteralExpression(property.initializer)) collect(property.initializer.elements[1]);
       }
-      const recordUnwrapped = (value, sink = 'jsx') => {
+      const recordUnwrapped = (value, sink = 'jsx', definition = node) => {
+        if (typeof value === 'string' && isDataIdentity(value, definition)) return;
+        if (isCheckedDomainData(definition)) return;
         if (typeof value === 'string' && ((sink === 'css-variable' && /^\s*['"]/.test(value)) || sink === 'css-declarations')) {
           const css = collectCssVisibleCopy(sink === 'css-declarations' ? `x{${value}}` : `x{content:${value}}`, relative);
           registryErrors.push(...css.errors.map(error => ({ ...error, line: sourceLine(node) })));
@@ -432,23 +433,25 @@ function scanScript(file, fileText, relative, lineOffset = 0) {
         }
         if (value && !properNames.has(value.trim()) && !isVisibleAssetIdentity(value, relative, sink) && hasVisibleLetters(value)) {
           record(value, relative, 'en', sourceLine(node));
-          unwrapped.push({ file: relative, line: sourceLine(node), source: value, sink });
+          if (definition !== node && definition.pos >= 0) record(value, sourcePath(definition), 'en', sourceLine(definition));
+          unwrapped.push({ file: relative, line: sourceLine(node), source: value, sink,
+            ...(definition !== node && definition.pos >= 0 ? { sourceFile: sourcePath(definition), sourceLine: sourceLine(definition) } : {}) });
         }
       };
       const direct = (expression, seen = new Set(), sink = 'jsx') => {
         expression = unwrapExpression(expression);
         if (seen.has(expression)) { resolutionCycle(expression); return; }
         seen.add(expression);
-        if (ts.isIdentifier(expression) || ts.isPropertyAccessExpression(expression) || ts.isElementAccessExpression(expression)) {
+        if (ts.isIdentifier(expression) || ts.isPropertyAccessExpression(expression) || ts.isElementAccessExpression(expression) || ts.isCallExpression(expression)) {
           const resolved = staticValues(expression);
           if (resolved.some(value => value !== expression)) {
             resolved.forEach(value => direct(value, new Set(seen), sink));
             return;
           }
         }
-        if (ts.isStringLiteral(expression) || ts.isNoSubstitutionTemplateLiteral(expression)) recordUnwrapped(expression.text, sink);
+        if (ts.isStringLiteral(expression) || ts.isNoSubstitutionTemplateLiteral(expression)) recordUnwrapped(expression.text, sink, expression);
         else if (ts.isTemplateExpression(expression)) {
-          recordUnwrapped(template(expression), sink);
+          recordUnwrapped(template(expression), sink, expression);
           for (const span of expression.templateSpans) direct(span.expression, new Set(seen), sink);
         }
         else if (ts.isBinaryExpression(expression) && expression.operatorToken.kind === ts.SyntaxKind.PlusToken) {
@@ -467,10 +470,6 @@ function scanScript(file, fileText, relative, lineOffset = 0) {
         }
         else if (ts.isConditionalExpression(expression)) { direct(expression.whenTrue, new Set(seen), sink); direct(expression.whenFalse, new Set(seen), sink); }
         else if (ts.isParenthesizedExpression(expression) || ts.isAsExpression(expression)) direct(expression.expression, seen, sink);
-        else if (ts.isIdentifier(expression) && localValues.has(expression.text) && !seen.has(expression.text)) {
-          if (parameterBinding(expression)) return;
-          seen.add(expression.text); direct(localValues.get(expression.text), seen, sink);
-        }
       };
       if (ts.isJsxExpression(node) && node.expression && !ts.isJsxAttribute(node.parent)) direct(node.expression);
       if (ts.isJsxExpression(node) && node.expression && ts.isJsxAttribute(node.parent)
@@ -568,7 +567,7 @@ if (options.writeRevisions) {
   previousRevisions = revisionState;
 }
 const sourceRevisionErrors = checkTranslationRevisions(previousRevisions, revisionState);
-const domainCoverage = (options.buildDomainInventory ?? buildDomainInventory)();
+const domainCoverage = getDomainCoverage();
 const originalMedia = (options.buildOriginalMediaInventory ?? buildOriginalMediaInventory)({ domainMedia: domainCoverage.media });
 registryErrors.push(...originalMedia.errors);
 const combinedCoverage = Object.fromEntries(codes.map(locale => {
@@ -591,7 +590,7 @@ const combinedCoverage = Object.fromEntries(codes.map(locale => {
 }));
 const report = {
   schemaVersion: 3, staticCopyOnly: true, entries, unwrapped, coverage, completeLanguages: codes,
-  supportedLanguages: codes, visibleAssets: { files: assetInventory.files, identityExceptions: assetInventory.identityExceptions, cssAttributes: assetInventory.attributes, cssVariables: assetInventory.variables }, backendUiSources: backendUi.entries, registryErrors, collectionErrors, sourceRevisionErrors, domainCoverage, originalMedia, combinedCoverage,
+  supportedLanguages: codes, dataIdentityExceptions, localizedDataSources, localizedFunctionSources, visibleAssets: { files: assetInventory.files, identityExceptions: assetInventory.identityExceptions, cssAttributes: assetInventory.attributes, cssVariables: assetInventory.variables }, backendUiSources: backendUi.entries, registryErrors, collectionErrors, sourceRevisionErrors, domainCoverage, originalMedia, combinedCoverage,
   missionCoverage: { required: missionEntries.size, missing: missionMissing },
   collectionCoverage: { required: collectionEntries.size, missing: collectionMissing },
   playerMenuCoverage: { required: playerMenuEntries.size, missing: playerMenuMissing },
