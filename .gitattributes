@@ -1,0 +1,11 @@
+# Generated evidence stays versioned and mandatory in CI; collapse only its PR diff.
+docs/localization-20261209/before/*inventory.json linguist-generated=true
+docs/localization-20261209/before/revalidated-*.json linguist-generated=true
+docs/localization-20261209/before/revalidated-*.json.gz -text linguist-generated=true
+docs/localization-20261209/after/*inventory.json linguist-generated=true
+frontend/src/locales/translation-revisions.json linguist-generated=true
+frontend/src/locales/domainRevisions.json linguist-generated=true
+# Preserve original Git blobs and captured command output byte-for-byte.
+frontend/scripts/fixtures/historical-runtime/*.txt -text -whitespace linguist-generated=true
+docs/localization-20261209/**/*.log -whitespace
+docs/localization-20261209/before/deployments.json -whitespace

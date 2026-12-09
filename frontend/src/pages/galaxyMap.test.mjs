@@ -249,8 +249,8 @@ test('actual sector buttons have labels and independent level, boss, mini-game a
   for(const button of buttons.filter(node=>node.props.className==='galaxy-mini')) assert.match(text(button),/Minispiel/);
   for(const kind of ['level','boss','mini'])assert.ok(hits.some(hit=>hit.kind===kind&&hit.level===10));
   const retro=elements(Sector({region:0,progress:model.emptyGalaxyProgress(),onSelect:()=>{},retroLevels:[5,10],unlockedGames:[{level:5,name:'Klassischer Sammelflug'}]}));
-  assert.match(text(retro.find(node=>node.props['data-mini-level']===5)),/Retro Mini GameKlassischer Sammelflug/);
-  assert.equal(text(retro.find(node=>node.props['data-mini-level']===10)),'✧Retro Mini GameKampagnenabschnitt 10');
+  assert.match(text(retro.find(node=>node.props['data-mini-level']===5)),/Retro-MinispielKlassischer Sammelflug/);
+  assert.equal(text(retro.find(node=>node.props['data-mini-level']===10)),'✧Retro-MinispielKampagnenabschnitt 10');
 });
 
 test('dialogs preserve future-only mini-games and route trades into the supplied existing shop',()=>{
@@ -264,9 +264,9 @@ test('dialogs preserve future-only mini-games and route trades into the supplied
   assert.equal(arcade.filter(node=>node.type==='button').length,2);
   assert.ok(arcade.some(node=>node.type==='button'&&node.props.className==='galaxy-primary'));
   assert.ok(arcade.every(node=>node.type!=='iframe'));
-  assert.match(text(arcade.find(node=>node.type==='header')),/Retro Mini Game · Kampagnenabschnitt 5/);
+  assert.match(text(arcade.find(node=>node.type==='header')),/Retro-Minispiel · Kampagnenabschnitt 5/);
   const lockedRetro=elements(Dialog({...props,selection:{kind:'mini',level:90},lockedRetro:'level'}));
-  assert.equal(text(lockedRetro.find(node=>node.type==='h2')),'Retro Mini Game');
+  assert.equal(text(lockedRetro.find(node=>node.type==='h2')),'Retro-Minispiel');
   assert.ok(lockedRetro.some(node=>node.type==='p'&&text(node)==='Erreiche Kampagnenabschnitt 90, um dieses Spiel freizuschalten.'));
   assert.equal(lockedRetro.filter(node=>node.type==='button').length,1);
   let enter=0;

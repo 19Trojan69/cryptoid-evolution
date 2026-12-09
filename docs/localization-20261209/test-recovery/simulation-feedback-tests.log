@@ -1,0 +1,16 @@
+✔ actual engine verifies kill-origin drops, wreck safety and post-boss steering (678.340906ms)
+✔ late frames consume real time with collision steps at most 34 ms (1.609337ms)
+✔ long stalls stay bounded without a backlog; pause keeps the full wall-time shift (0.230786ms)
+✔ actual GamePage: player/enemy shots and timers retain speed at 60 Hz (1282.517392ms)
+✔ actual GamePage: player/enemy shots and timers retain speed at 30 Hz (834.515849ms)
+✔ actual GamePage: player/enemy shots and timers retain speed at 20 Hz (720.371015ms)
+✔ actual GamePage: player/enemy shots and timers retain speed at 88 ms stalls (934.790396ms)
+✔ actual GamePage: player/enemy shots and timers retain speed at irregular delivery (634.108261ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4606.245762

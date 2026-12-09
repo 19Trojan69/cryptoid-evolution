@@ -190,11 +190,11 @@ const GameGuide = ({ onClose, initialTopic, backLabel, onNavigate, nftPreviewAva
         {topic.id === "visuals" && <div className="guide-ship-gallery">
           {([1, 2, 3] as const).map(stage => <figure key={stage}>
             <ShipPortrait src={shipEvolutionAsset(0, stage)} name={t(stage === 1 ? "Standard ship" : stage === 2 ? "Advanced ship" : "Elite ship")} />
-            <figcaption>{shipNftEditions[stage - 1]}</figcaption>
+            <figcaption>{t(shipNftEditions[stage - 1].toUpperCase())}</figcaption>
           </figure>)}
           <figure className="guide-boss-example">
             <BossPortrait id={1} silhouette={(bossWins[1] ?? 0) <= 0} />
-            <figcaption>#01 · {bossName(1)}</figcaption>
+            <figcaption>#01 · {bossName(1, locale)}</figcaption>
           </figure>
         </div>}
         {(topic.id === "boosts" || topic.id === "controls") && <WeaponTutorial />}

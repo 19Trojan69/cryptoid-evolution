@@ -21,7 +21,7 @@ export const bossNftGalleryCopy = {
   },
   de: {
     title: "NFT-Bosse", free: "Frei erspielbare NFTs", buyable: "Kaufbare NFTs",
-    status: "Als „Mainnet ready“-Vorschau vorbereitet.",
+    status: "Als Vorschau für das Mainnet vorbereitet.",
     empty: "Hier erscheinen deine NFTs nach einem bestätigten Boss-Sieg.",
     loading: "NFTs werden geladen …", error: "Die Galerie konnte nicht geladen werden.", previous: "Zurück", next: "Weiter",
   },

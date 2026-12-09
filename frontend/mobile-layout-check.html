@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-layout-check="mobile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title data-i18n="Cryptoid · Mobile layout check">Cryptoid · Mobile layout check</title>
+<style>
+  select{color-scheme:dark}
+  *{box-sizing:border-box}body{margin:0;background:#071827;color:#eaf3fa;font:16px/1.5 system-ui,sans-serif}
+  header{padding:18px 24px;border-bottom:1px solid #6c879b;max-width:1200px;margin:auto}h1{font-size:23px;margin:0 0 6px;color:#edd6a4}p{margin:0 0 12px;color:#becedc}
+  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{display:grid;gap:5px;font-size:14px}select,button{min-height:48px;padding:9px 14px;border:1px solid #8da5b6;border-radius:10px;color:#eaf3fa;background:#173249;font:inherit}
+  main{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,380px);gap:20px;align-items:start;padding:20px;max-width:1400px;margin:auto}.device{justify-self:center;max-width:100%;border:2px solid #ad9a79;border-radius:18px;overflow:hidden;background:#071827}iframe{display:block;border:0;background:#071827;max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#10273a;border-radius:12px;padding:14px;margin:0}a{color:#a2edf1}
+  @media(max-width:780px){main{grid-template-columns:1fr}.device{justify-self:start}header{padding:14px}main{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+  <h1 data-i18n="Cryptoid · Smartphone layout check">Cryptoid · Smartphone layout check</h1>
+  <p data-i18n="The actual game interface is shown at the selected CSS size. This does not simulate real touch hardware, Pi Browser, device performance, a screen notch or an on-screen keyboard. Fullscreen is disabled in the test frame.">The actual game interface is shown at the selected CSS size. This does not simulate real touch hardware, Pi Browser, device performance, a screen notch or an on-screen keyboard. Fullscreen is disabled in the test frame.</p>
+  <div class="controls">
+    <label><span data-i18n="Viewport size">Viewport size</span><select id="size">
+      <option value="320,568">320 × 568</option><option value="360,800">360 × 800</option><option value="375,667">375 × 667</option><option value="390,844" selected>390 × 844</option><option value="430,932">430 × 932</option>
+      <option data-i18n="{width} × {height} · Landscape" value="852,393" data-i18n-params="{&quot;width&quot;:852,&quot;height&quot;:393}">852 × 393 · Landscape</option><option data-i18n="{width} × {height} · Tablet" value="800,1100" data-i18n-params="{&quot;width&quot;:800,&quot;height&quot;:1100}">800 × 1100 · Tablet</option><option data-i18n="{width} × {height} · Short viewport" value="320,320" data-i18n-params="{&quot;width&quot;:320,&quot;height&quot;:320}">320 × 320 · Short viewport</option>
+    </select></label>
+    <label><span data-i18n="Initial view">Initial view</span><select id="route"><option data-i18n="Home and menus" value="/">Home and menus</option><option data-i18n="Game and HUD" value="/game">Game and HUD</option><option data-i18n="Admin control center" value="/admin">Admin control center</option></select></label>
+    <button data-i18n="Reload view" id="reload" type="button">Reload view</button><button data-i18n="Measure layout" id="measure" type="button">Measure layout</button>
+    <a data-i18n="Back to the home page" href="/">Back to the home page</a>
+  </div>
+</header>
+<main><div class="device"><iframe id="game" title="Cryptoid mobile test view" data-i18n-title="Cryptoid mobile test view" src="/" allow="fullscreen 'none'"></iframe></div><section><p data-i18n="Open menus directly inside the test frame. Change the language using the usual quick menu. Measurements cover the current view, horizontal overflow and visible controls.">Open menus directly inside the test frame. Change the language using the usual quick menu. Measurements cover the current view, horizontal overflow and visible controls.</p><pre data-i18n="No measurements yet." id="result" aria-live="polite">No measurements yet.</pre></section></main>
+<script type="module" src="/src/standalone/layoutCheck.ts"></script>
+</body>
+</html>

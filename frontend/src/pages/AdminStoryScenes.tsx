@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { adminText } from '../adminLocale';
+import { useAdminLocale } from '../adminLocale';
+import { documentLanguage } from '../locales/config';
+import { localizedStoryTitle, useStoryTitles } from '../locales/storyTitles';
 import { BOSS_NAMES } from './bossNames';
 import { MusicPlayer } from './musicPlayback';
 import { MUSIC_STORAGE_KEY, readMusicVolume } from './musicPreferences';
@@ -14,10 +16,12 @@ const levels = BOSS_NAMES.flatMap((name, index) => {
   const outro = bossOutroAtSector(bossSector);
   return briefing || intro || outro ? [{ level, name, briefing, intro, outro }] : [];
 });
-const seconds = new Intl.NumberFormat('de-AT', { maximumFractionDigits: 1 });
 const ignoreReturn = () => {};
 
 export default function AdminStoryScenes({ onStartPreview }: { onStartPreview: () => void }) {
+  const { t: adminText, locale } = useAdminLocale();
+  const titles = useStoryTitles(locale);
+  const seconds = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
   const [preview, setPreview] = useState<{ scene: StoryScene; volume: number; unlocked: boolean; playback?: Promise<boolean> } | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const playerRef = useRef<MusicPlayer | null>(null);
@@ -52,20 +56,22 @@ export default function AdminStoryScenes({ onStartPreview }: { onStartPreview: (
 
   const sceneButton = (scene: StoryScene, label: string, unlocked = false) => (
     <button className="admin-button admin-story-scene" type="button" aria-haspopup="dialog" onClick={() => start(scene, unlocked)}>
-      <span>{label}</span>
-      <strong lang="en">{storyScenes[scene].chapterTitle}</strong>
+      <span>{adminText(label)}</span>
+      <strong lang={documentLanguage(locale)}>{localizedStoryTitle(scene, locale, titles.pack)}</strong>
       <small>{seconds.format(storyScenes[scene].timing.duration)} s</small>
     </button>
   );
 
   return <section className="admin-panel" aria-labelledby="admin-story-heading">
     <h2 id="admin-story-heading">{adminText('Story-Szenen')}</h2>
+    {titles.failed && <div role="alert"><p>{adminText('Content unavailable. Please retry.')}</p>
+      <button className="admin-button" type="button" onClick={titles.retry}>{adminText('Retry')}</button></div>}
     <div className="admin-story-grid">
       {sceneButton('campaign', 'Spieleinleitung · Beim Start')}
     </div>
     {levels.map(({ level, name, briefing, intro, outro }) => (
       <section className="admin-story-level" key={level}>
-        <h3>{`${adminText('Level')} ${level} · ${name}`}</h3>
+        <h3>{`${adminText('Level')} ${level.toLocaleString(locale)} · ${name}`}</h3>
         <div className="admin-story-grid">
           {briefing && sceneButton(briefing, 'Level-Briefing')}
           {intro && sceneButton(intro, 'Boss-Intro')}
@@ -73,7 +79,7 @@ export default function AdminStoryScenes({ onStartPreview }: { onStartPreview: (
         </div>
       </section>
     ))}
-    {preview && <dialog ref={dialogRef} className="admin-story-preview" aria-label={storyScenes[preview.scene].chapterTitle}
+    {preview && <dialog ref={dialogRef} className="admin-story-preview" aria-label={localizedStoryTitle(preview.scene, locale, titles.pack) ?? adminText('Story-Szenen')}
       onCancel={event => { event.preventDefault(); finish(); }}>
       <StoryBriefing preview={preview} scene={preview.scene} withAudio={preview.volume > 0} volume={preview.volume}
         unlocked={preview.unlocked} prepareAudio={prepareAudio} onReturn={ignoreReturn} onFinish={finish} />

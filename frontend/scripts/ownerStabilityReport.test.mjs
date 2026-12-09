@@ -23,7 +23,7 @@ function panel(verify, clipboard = async () => {}, network = 'testnet') {
   const jsx=(type,props)=>({type,props});
   const t=value=>value;
   const sandbox={ module:{exports:{}}, exports:{}, require:()=>({jsx,jsxs:jsx}), useState:state,useRef:ref,useCallback:callback,useEffect:effect,
-    useAdminLocale:()=>({t}), errorMessage:()=> 'denied', readOwnerStabilityReport, armOwnerTimingCapture, armOwnerAudioAudit, shipSaveNetwork:network,
+    useAdminLocale:()=>({t,locale:"de"}), errorMessage:()=> 'denied', readOwnerStabilityReport, armOwnerTimingCapture, armOwnerAudioAudit, shipSaveNetwork:network,
     installReloadDiagnostics:()=>{installations++;}, updateOwnerLifecycleAccess:()=>{}, __CRYPTOID_BUILD__:{sourceCommit:'a'.repeat(40),sourceTree:'b'.repeat(40),workingTreeDirty:false},
     cssFramePacingStats:()=>({mode:'native-easing',targetHz:60,active:3,fallbacks:0}),
     axiosClient:{get:async path=>{assert.equal(path,'/admin/status');return {data:await verify()};}},

@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { drawBossPortrait, loadBossArtwork } from './bossArtwork';
 import { bossName } from './bossNames';
@@ -8,6 +9,7 @@ export default function GalaxyBossArt({ id, defeated, large = false }: { id: num
 }
 
 function GalaxyBossCanvas({ id, silhouette, large }: { id: number; silhouette: boolean; large: boolean }) {
+  const { locale } = useLocale();
   const canvas = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -18,5 +20,5 @@ function GalaxyBossCanvas({ id, silhouette, large }: { id: number; silhouette: b
     }, () => {});
     return () => { active = false; };
   }, [id, silhouette, large]);
-  return <canvas ref={canvas} className="galaxy-boss-art" role="img" aria-label={bossName(id)} aria-busy={!ready} data-ready={ready} data-silhouette={silhouette} />;
+  return <canvas ref={canvas} className="galaxy-boss-art" role="img" aria-label={bossName(id, locale)} aria-busy={!ready} data-ready={ready} data-silhouette={silhouette} />;
 }

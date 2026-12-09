@@ -1,0 +1,898 @@
+{
+  "schemaVersion": 1,
+  "documents": {
+    "mainnetTerms": [
+      {
+        "id": "legal-000",
+        "heading": 1
+      },
+      {
+        "id": "legal-001",
+        "heading": 0
+      },
+      {
+        "id": "legal-002",
+        "heading": 0
+      },
+      {
+        "id": "legal-003",
+        "heading": 2
+      },
+      {
+        "id": "legal-004",
+        "heading": 0
+      },
+      {
+        "id": "legal-005",
+        "heading": 2
+      },
+      {
+        "id": "legal-006",
+        "heading": 0
+      },
+      {
+        "id": "legal-007",
+        "heading": 0
+      },
+      {
+        "id": "legal-008",
+        "heading": 2
+      },
+      {
+        "id": "legal-009",
+        "heading": 0
+      },
+      {
+        "id": "legal-010",
+        "heading": 0
+      },
+      {
+        "id": "legal-011",
+        "heading": 0
+      },
+      {
+        "id": "legal-012",
+        "heading": 0
+      },
+      {
+        "id": "legal-013",
+        "heading": 0
+      },
+      {
+        "id": "legal-014",
+        "heading": 2
+      },
+      {
+        "id": "legal-015",
+        "heading": 0
+      },
+      {
+        "id": "legal-016",
+        "heading": 0
+      },
+      {
+        "id": "legal-017",
+        "heading": 2
+      },
+      {
+        "id": "legal-018",
+        "heading": 0
+      },
+      {
+        "id": "legal-019",
+        "heading": 0
+      },
+      {
+        "id": "legal-020",
+        "heading": 0
+      },
+      {
+        "id": "legal-021",
+        "heading": 0
+      },
+      {
+        "id": "legal-022",
+        "heading": 2
+      },
+      {
+        "id": "legal-023",
+        "heading": 0
+      },
+      {
+        "id": "legal-024",
+        "heading": 2
+      },
+      {
+        "id": "legal-025",
+        "heading": 0
+      },
+      {
+        "id": "legal-026",
+        "heading": 2
+      },
+      {
+        "id": "legal-027",
+        "heading": 0
+      },
+      {
+        "id": "legal-028",
+        "heading": 0
+      }
+    ],
+    "testnetTerms": [
+      {
+        "id": "legal-000",
+        "heading": 1
+      },
+      {
+        "id": "legal-029",
+        "heading": 0
+      },
+      {
+        "id": "legal-030",
+        "heading": 0
+      },
+      {
+        "id": "legal-003",
+        "heading": 2
+      },
+      {
+        "id": "legal-004",
+        "heading": 0
+      },
+      {
+        "id": "legal-005",
+        "heading": 2
+      },
+      {
+        "id": "legal-031",
+        "heading": 0
+      },
+      {
+        "id": "legal-007",
+        "heading": 0
+      },
+      {
+        "id": "legal-032",
+        "heading": 2
+      },
+      {
+        "id": "legal-033",
+        "heading": 0
+      },
+      {
+        "id": "legal-034",
+        "heading": 0
+      },
+      {
+        "id": "legal-035",
+        "heading": 0
+      },
+      {
+        "id": "legal-014",
+        "heading": 2
+      },
+      {
+        "id": "legal-036",
+        "heading": 0
+      },
+      {
+        "id": "legal-016",
+        "heading": 0
+      },
+      {
+        "id": "legal-017",
+        "heading": 2
+      },
+      {
+        "id": "legal-037",
+        "heading": 0
+      },
+      {
+        "id": "legal-038",
+        "heading": 0
+      },
+      {
+        "id": "legal-022",
+        "heading": 2
+      },
+      {
+        "id": "legal-023",
+        "heading": 0
+      },
+      {
+        "id": "legal-024",
+        "heading": 2
+      },
+      {
+        "id": "legal-025",
+        "heading": 0
+      },
+      {
+        "id": "legal-026",
+        "heading": 2
+      },
+      {
+        "id": "legal-027",
+        "heading": 0
+      },
+      {
+        "id": "legal-028",
+        "heading": 0
+      }
+    ],
+    "privacy": [
+      {
+        "id": "legal-039",
+        "heading": 1
+      },
+      {
+        "id": "legal-040",
+        "heading": 0
+      },
+      {
+        "id": "legal-041",
+        "heading": 3
+      },
+      {
+        "id": "legal-042",
+        "heading": 0
+      },
+      {
+        "id": "legal-043",
+        "heading": 0
+      },
+      {
+        "id": "legal-044",
+        "heading": 3
+      },
+      {
+        "id": "legal-045",
+        "heading": 0
+      },
+      {
+        "id": "legal-046",
+        "heading": 0
+      },
+      {
+        "id": "legal-047",
+        "heading": 0
+      },
+      {
+        "id": "legal-048",
+        "heading": 0
+      },
+      {
+        "id": "legal-049",
+        "heading": 0
+      },
+      {
+        "id": "legal-050",
+        "heading": 3
+      },
+      {
+        "id": "legal-051",
+        "heading": 0
+      },
+      {
+        "id": "legal-052",
+        "heading": 0
+      },
+      {
+        "id": "legal-053",
+        "heading": 3
+      },
+      {
+        "id": "legal-054",
+        "heading": 0
+      },
+      {
+        "id": "legal-055",
+        "heading": 3
+      },
+      {
+        "id": "legal-056",
+        "heading": 0
+      },
+      {
+        "id": "legal-057",
+        "heading": 3
+      },
+      {
+        "id": "legal-058",
+        "heading": 0
+      },
+      {
+        "id": "legal-059",
+        "heading": 3
+      },
+      {
+        "id": "legal-060",
+        "heading": 0
+      },
+      {
+        "id": "legal-061",
+        "heading": 3
+      },
+      {
+        "id": "legal-062",
+        "heading": 0
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "legal-000",
+      "source": "Cryptoid Evolution – Terms of Service / Nutzungsbedingungen",
+      "language": "de",
+      "sourceHash": "7c0e5fcfe4746675ace5d837aeb4c5541c9882ed03e44b0b5ff1de551424d552",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-001",
+      "source": "Stand: 17. November 2026 · Fassung 0.12 · Pi Mainnet und Pi Testnet",
+      "language": "de",
+      "sourceHash": "62f9fc2088465c4b25821b633ef5cdb47df7ec5bf194028a0deaee1fb0886240",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-002",
+      "source": "Diese Fassung gilt für Cryptoid Evolution im Pi Mainnet und im Pi Testnet. Der angezeigte Funktionsumfang richtet sich nach dem verwendeten Netzwerk und dem Spielstand.",
+      "language": "de",
+      "sourceHash": "a8ba56e5eee2cbc8a54ca2a12f4cee669337601b53f59f717e98c22dc192f2ff",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-003",
+      "source": "1. Betreiber und Kontakt",
+      "language": "de",
+      "sourceHash": "119436c20f870bb0dadb1de69f4676a163ca332c86f445af9c4584163580adcb",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-004",
+      "source": "Betreiber: Marc Wolf. Kontakt für Fragen zum Spiel, Zahlungen und Erstattungsanfragen: marc.wolf@outlook.at.",
+      "language": "de",
+      "sourceHash": "f3ec3438b35bb7eaff58debfd9ec63b1ea9ef6aafa57ffa0a399f71d25b9c003",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-005",
+      "source": "2. Spiel und Konten",
+      "language": "de",
+      "sourceHash": "71ccc3458bb4f075bebafd39a825af36454d41dbb54812dbf69fbe871fac0100",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-006",
+      "source": "Cryptoid Evolution ist ein Arcade-Spiel. Du kannst als Gast spielen. Die Anmeldung mit einem Pi-Konto im Pi Browser erfolgt über das Pi-SDK. Für Kontofunktionen wie den gespeicherten Kontospielstand und die Teilnahme an der öffentlichen Bestenliste ist die Anmeldung erforderlich. Die Nutzung von Pi Network unterliegt zusätzlich den jeweils geltenden Bedingungen von Pi Network. Diese Nutzungsbedingungen regeln die Nutzung von Cryptoid Evolution.",
+      "language": "de",
+      "sourceHash": "b772f1dfd530fa8392a62fe708e2e03ca54eea62766e1037f38c5dfb49007d96",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-007",
+      "source": "Cryptoid Evolution ist keine offizielle Anwendung von Pi Network. Es besteht keine behauptete Unterstützung, Genehmigung oder Partnerschaft durch Pi Network, Pi Community Company oder SocialChain.",
+      "language": "de",
+      "sourceHash": "f12ae3997884c2b31ab1445dcbd8f2ded73ac04e3c94c0a17831b2040730af71",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-008",
+      "source": "3. Spielressourcen, Raumschiffe und Sammlung",
+      "language": "de",
+      "sourceHash": "d1b101776a7d5041e2244dd1f9bc454aeeaef6cee5111172f865fe0c983f882d",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-009",
+      "source": "Shards sind ausschließlich im Spiel verdiente Ressourcen ohne zugesagten Geldwert. Du kannst sie im jeweiligen Spielstand für freigegebene Standardschiffe ausgeben. Die im Spiel angezeigten Netzwerkblöcke und die dafür vergebenen Shards sind Teil der Spielmechanik.",
+      "language": "de",
+      "sourceHash": "393f6dc30181714d122157b7e982f1dc413c04b25246fad86d3aabbd572fc3b7",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-010",
+      "source": "Der erste Grey Scout ist kostenlos. Im Schiff-Shop siehst du die verfügbaren Standardmodelle, ihre Lackierungen und den jeweiligen Shard-Preis vor dem Erwerb. Im aktuellen Mainnet-Build ist der Erwerb auf je ein Exemplar pro freigegebenem Standardmodell und Spielstand begrenzt. Die Anzeige „Im Besitz / Owned“ mit Stückzahl beschreibt den gespeicherten Spielbestand. Sie begründet kein Eigentum an einer Datei, Marke oder einem physischen Gegenstand.",
+      "language": "de",
+      "sourceHash": "742c43e74e6095b08f35b8dce18a619c906ff1525659c8d512395f2d75d1701d",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-011",
+      "source": "Bei angemeldeten Pi-Spielern speichert das Spiel bestätigte Shard-Bestände, den Schiffsbestand und die zuletzt bestätigte Schiffsauswahl im Kontospielstand des jeweiligen Netzwerks. Gastbestände und Gastrekorde werden im verwendeten Browser gespeichert. Sie können beim Löschen der Browserdaten, bei einem Gerätewechsel oder beim Schließen eines privaten Fensters verloren gehen. Wenn die Importfunktion angeboten wird, können dafür zulässige lokale Shards und Standardschiffe einmal vor der ersten Kontomission in den Spielstand desselben Netzwerks übernommen werden.",
+      "language": "de",
+      "sourceHash": "7dd070b4f1be3d7063f647ca666a7a7fbab10e15d29b4525aab52a3a259aa1d7",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-012",
+      "source": "Testnet-Belohnungen, Testnet-Shards und im Testnet erworbene Schiffe verbleiben im Testnet-Spielstand. Ein neuer Mainnet-Spielstand startet separat mit null Shards und dem kostenlosen Startschiff. Bei angemeldeten Pi-Spielern speichert das Spiel bestätigte Punktestände und Belohnungen im Konto. Die öffentliche Bestenliste zeigt je Rangliste bis zu 100 Einträge mit Pi-Benutzernamen und dem jeweiligen Punktestand. Die Karrierewertung summiert die Punkte aus bestätigten abgeschlossenen Missionen. Die Ranglisten für Missionsrekorde und das Archiv zeigen Höchstwerte. Neue Runden beginnen mit null Punkten. Der Server prüft die vom Browser gemeldeten Spielergebnisse nach den Spielregeln.",
+      "language": "de",
+      "sourceHash": "0cb7175ca67d10253f972cd7c8e8a1364d50d4ef52e36a9cc0e1b12f532871a8",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-013",
+      "source": "Freigeschaltete Sammelkarten und andere erspielte Belohnungen gehören zum Spielstand. Die Galaxiekarte ist im Mainnet eine interaktive Vorschau auf den Ausbau der Kampagne mit Stationen und geplanten Minispielen. NFT-Belohnungen und NFT-Käufe im Mainnet sind für eine spätere Freischaltung vorgesehen.",
+      "language": "de",
+      "sourceHash": "f8c1f842cedad83e0e8b80b9ca7702234edf704422423a8faddcc0bc3f770b89",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-014",
+      "source": "4. Waffen und Power-ups",
+      "language": "de",
+      "sourceHash": "bbdebeceaa63ccad664a7feb1e8b2d8ad2689ecf5bbd0c4eeb8db6199f07f1cf",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-015",
+      "source": "Der Standardschuss ist kostenlos. Im Mainnet sind vorübergehende Waffen-Upgrades und Power-ups durch Einsammeln im Spiel verfügbar. Im öffentlichen Testnet können angemeldete Spieler Ladungen für Doppellaser und Schnellen Doppellaser mit Test-Pi kaufen. Jede Ladung liefert ab Aktivierung 45 Sekunden Nutzungszeit. Die Aktivierung erfolgt während der Mission über die seitliche Waffenauswahl. Bei aktivierter automatischer Nachladung kann das Spiel eine weitere verfügbare Ladung derselben Waffe verwenden. Nach Ablauf greift die im Spiel vorgesehene Waffenfolge. Dreifachlaser und Plasma sind für reguläre Spieler vorübergehend über eingesammelte Power-ups verfügbar.",
+      "language": "de",
+      "sourceHash": "0e593922fa27e016cec5067bfe03c6ded5b94e0c9bca23ef4cc6b9c9b0c13178",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-016",
+      "source": "Der Betreiberzugang im Testnet umfasst zusätzlich Dreifachlaser, Plasma, Start-Power-ups, Panzerungen und Schiffs-Upgrades. Im Testnet werden vorhandene Start-Power-ups am Spielfeldrand aktiviert. Start-Schild und Start-Overdrive wirken je 45 Sekunden, Start-Schnellfeuer 60 Sekunden. Die Timer pausieren bei Missionsübergängen. Eingesammelte Power-ups sind ohne Kauf verfügbar. Ein eingesammeltes Waffen-Upgrade wirkt bis zu 20 Sekunden. Bestehende Grenzen für Waffenstufen, Treffer und Kombinationen bleiben maßgeblich.",
+      "language": "de",
+      "sourceHash": "304a27e0531893a3dccbe8a6bc389561b394ee9a4b64421336f78e6b96d7ab2f",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-017",
+      "source": "5. Pi-Zahlungen und fehlgeschlagene Käufe",
+      "language": "de",
+      "sourceHash": "f23686ee098052d0e62328eed0874948d8bdea1a2d8fc744daf36f35fbac79a8",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-018",
+      "source": "Pi ist der einzige vorgesehene Zahlungsweg für kostenpflichtige Angebote in Cryptoid Evolution. Für einen verfügbaren Kauf über die Pi-Zahlungsintegration sind ein Pi-Konto, die Anmeldung und eine vom Pi-System bestätigte Zahlung erforderlich. Testkäufe werden im Testnet mit Test-Pi durchgeführt. Käufe mit echten Pi stehen im Mainnet zur späteren Freischaltung an. Als geplant angezeigte Angebote und Preise dienen der Vorschau.",
+      "language": "de",
+      "sourceHash": "6d5ac308738de64e8c91ee001ab05c924275d3171a26c7d11a9064cb0687995f",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-019",
+      "source": "Ein Testnet-Kauf mit Test-Pi wird nur gutgeschrieben, wenn die Zahlungsintegration die Zahlung erfolgreich abschließt und der Server sie dem richtigen Konto, Produkt und Betrag zuordnet und bestätigt. Ein abgebrochener, fehlgeschlagener oder nicht verifizierter Zahlungsvorgang schaltet keine Inhalte frei. Dieselbe bestätigte Zahlung wird höchstens einmal gutgeschrieben. Test-Pi dient dem Testbetrieb.",
+      "language": "de",
+      "sourceHash": "327088826c570dd6a6e2465e0e8d9ec413529152906c853b07e8576132bd0316",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-020",
+      "source": "Falls Test-Pi abgebucht wurde, die gekaufte Leistung aber nicht erscheint, kontaktiere den Betreiber unter der oben genannten E-Mail-Adresse mit dem Pi-Benutzernamen, dem Produkt, dem ungefähren Zeitpunkt und – falls vorhanden – der Zahlungs- oder Transaktionskennung. Bitte **niemals** Passphrase, Passwort oder andere geheime Zugangsdaten senden. Fälle unvollständiger Zahlungen und Anfragen zu Erstattungen werden einzeln geprüft.",
+      "language": "de",
+      "sourceHash": "7851e04fded9fcaff267cc606347243e92c2770cb097e17a17864501b9136fa1",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-021",
+      "source": "Gesetzliche Verbraucherrechte bleiben unberührt. Das gilt insbesondere für anwendbare Rechte bei ausbleibenden oder mangelhaften digitalen Leistungen sowie für gesetzliche Rücktritts- und Erstattungsansprüche.",
+      "language": "de",
+      "sourceHash": "998bb6d150cf5b12d24f94ddab551db4a271352d085a49c7dcae524362419f38",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-022",
+      "source": "6. Zulässige Nutzung",
+      "language": "de",
+      "sourceHash": "ad2d4732806dbd38c2562fa16f4e09ab3ee85e73121b11a041a8e859ea80b9a9",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-023",
+      "source": "Nicht erlaubt sind Eingriffe in Zahlungen oder gespeicherte Bestände, das Ausnutzen von Sicherheitslücken, die Täuschung über Käufe oder Identitäten und sonstige technische Manipulationen, die anderen Spielern oder dem Dienst schaden. Bei begründetem Verdacht können betroffene Spielfunktionen im gesetzlich zulässigen Umfang vorübergehend gesperrt oder fehlerhafte Gutschriften berichtigt werden. Berechtigte Reklamationen können über die Kontaktadresse geltend gemacht werden.",
+      "language": "de",
+      "sourceHash": "045e782bdebba79b59cd4b66a0fbacb51c77d0d2724d48c63aa7335f21fc008b",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-024",
+      "source": "7. Verfügbarkeit und Änderungen",
+      "language": "de",
+      "sourceHash": "85af0714dc186d02846806a888498ec0fa223366b84da701b2c196b174f30b0b",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-025",
+      "source": "Das Spiel kann für Wartung, Fehlerbehebung und Weiterentwicklung aktualisiert oder zeitweise unterbrochen werden. Funktionsweisen und Angebote können sich künftig ändern; bereits bestätigte Käufe und zwingende gesetzliche Rechte werden dabei berücksichtigt. Änderungen dieser Bedingungen werden mit neuer Versionsnummer und neuem Datum im Spiel und im Repository veröffentlicht. Rechtlich erhebliche Änderungen bedürfen einer Prüfung, bevor sie angewendet werden.",
+      "language": "de",
+      "sourceHash": "56bede633ff59432c9b7c4ccd8eef50442bf2cdd4c2c0cc5eeb4ae99c06e9b16",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-026",
+      "source": "8. Verhältnis zu Softwarelizenz und Pi-Bedingungen",
+      "language": "de",
+      "sourceHash": "8554fced41bdfce77e5d2d78a38895a79514af7c2c4984c7a8637695d20c7a10",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-027",
+      "source": "Diese Nutzungsbedingungen regeln die Verwendung des Spiels. Sie ersetzen **nicht** die separate Softwarelizenz des GitHub-Repositories (LICENSE.md) und übertragen keine Rechte an fremden Marken oder Inhalten. Für Pi-Konto, Pi-Wallet, Pi-Zahlungen und Pi-Plattform gelten ergänzend die jeweils einschlägigen offiziellen Bedingungen von Pi Network. Bei einem Konflikt über die Nutzung der Pi-Plattform sind die dort maßgeblichen Bedingungen zu beachten.",
+      "language": "de",
+      "sourceHash": "b64be59c3e25476b2b4c64ab9178d5c14c64a3d52dd6c23e75a5c6fb5219b5fd",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-028",
+      "source": "Offizielle Referenzen zum Abgleich: https://socialchain.app/developer_terms und https://socialchain.app/tos . Diese externen Texte sind nicht Bestandteil dieser Cryptoid-Bedingungen.",
+      "language": "de",
+      "sourceHash": "bef4c38e207ab217bd7d8867ec4d14c59cdcf3780774df0d6e9939c447e3ef47",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-029",
+      "source": "Stand: 30. September 2026 · Version 0.11 · Pi-Testnet-Beta",
+      "language": "de",
+      "sourceHash": "9cfd784f39d6ffdb5106bf0537ea9c9514433ecfd7be03706f9a357ad92c567d",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-030",
+      "source": "Diese Fassung beschreibt die derzeit öffentlich testbaren Spielfunktionen. Zahlungen im Testnet verwenden ausschließlich Test-Pi; Mainnet-Käufe mit echten Pi sind derzeit nicht freigeschaltet.",
+      "language": "de",
+      "sourceHash": "574b3580ef4cf95d8c5a18ec30b102d5dbd4bb1e83d390ba021080fce4f359a1",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-031",
+      "source": "Cryptoid Evolution ist ein Arcade-Spiel. Die Teilnahme erfolgt nach den im Spiel angebotenen Funktionen. Für Käufe mit Pi sind ein entsprechendes Pi-Konto, die Anmeldung und eine vom Pi-System bestätigte Zahlung erforderlich. Die Nutzung von Pi Network unterliegt zusätzlich den jeweils geltenden Bedingungen von Pi Network; diese Bedingungen sind eigenständige Regeln für Cryptoid Evolution.",
+      "language": "de",
+      "sourceHash": "38c283b7d12b3377bb40f2954f81be0a4a954c627df09a74a9fe43f59ea06c4c",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-032",
+      "source": "3. Spielressourcen und Raumschiffe",
+      "language": "de",
+      "sourceHash": "92907c2f71a9dd1255dc33b6241633a2fbbef1462b5d4471656930838e54a6e4",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-033",
+      "source": "Shards sind ausschließlich im Spiel verdiente Ressourcen ohne zugesagten Geldwert. Die Anzeige „Im Besitz / Owned“ mit Stückzahl beschreibt den gespeicherten Spielbestand. Sie begründet kein Eigentum an einer Datei, Marke oder einem physischen Gegenstand.",
+      "language": "de",
+      "sourceHash": "71009d1095caf79a1cf9078a4d8f8cfa553e95250197fd3e7e0354c5cbdfa597",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-034",
+      "source": "Im Testnet ist der erste Grey Scout kostenlos. Weitere Exemplare kosten 150 Shards. Die übrigen 19 Standardmodelle sind zum jeweils im Schiff-Shop angezeigten Shard-Preis erhältlich. Jedes Modell hat eine feste Lackierung. Käufe desselben Modells erhöhen dessen Stückzahl. Bei angemeldeten Pi-Spielern speichert das Spiel Schiffe und Shards im jeweiligen Netzwerk-Spielstand des Kontos. Gastbestände liegen im lokalen Browserspeicher. Sie können beim Löschen der Browserdaten, einem Gerätewechsel oder dem Schließen eines privaten Fensters verloren gehen. Eine geräteübergreifende Wiederherstellung ist für Gastbestände nicht zugesagt.",
+      "language": "de",
+      "sourceHash": "7578696ea4927871a9eb9e4e236283105537a1026f1a96bece8d54084f533152",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-035",
+      "source": "Bei angemeldeten Pi-Spielern speichert das Spiel Punktestände und Belohnungen im Konto. Die öffentliche Bestenliste zeigt je Rangliste bis zu 100 Einträge mit Pi-Benutzernamen und dem jeweiligen Punktestand. Die Karrierewertung summiert die Punkte aus bestätigten abgeschlossenen Missionen. Die Ranglisten für Missionsrekorde und das Archiv zeigen Höchstwerte. Neue Runden beginnen mit null Punkten. Gast-Rekorde werden nur im verwendeten Browser gespeichert. Testnet-Belohnungen, Shards und mit Shards erworbene Schiffe werden nicht ins Mainnet übertragen. Dort beginnen diese Bestände bei null. Die im Spiel angezeigten Netzwerkblöcke und dafür vergebenen Shards sind fiktive Spielmechaniken und keine Blockchain-Einträge oder realen Krypto-Assets. Spielergebnisse werden derzeit vom Browser gemeldet und serverseitig nur auf offensichtliche Ungültigkeit geprüft; eine vollständig manipulationssichere Rangliste wird nicht zugesagt.",
+      "language": "de",
+      "sourceHash": "5c70396c2539befe7835d5858533c719ba2f648f6e9286d1b7743c7e80a012b6",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-036",
+      "source": "Der Standardschuss ist kostenlos. Im öffentlichen Testnet können angemeldete Spieler Ladungen für Doppellaser und Schnellen Doppellaser mit Test-Pi kaufen. Jede Ladung liefert ab Aktivierung 45 Sekunden Nutzungszeit. Die Aktivierung erfolgt während der Mission über die seitliche Waffenauswahl. Bei aktivierter automatischer Nachladung kann das Spiel eine weitere verfügbare Ladung derselben Waffe verwenden. Nach Ablauf greift die im Spiel vorgesehene Waffenfolge. Dreifachlaser und Plasma sind für reguläre Spieler vorübergehend über eingesammelte Power-ups verfügbar.",
+      "language": "de",
+      "sourceHash": "5c227ac965ad8863d9c1a04c60e17b371ad93155ac106bb8064fe1d291e2e791",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-037",
+      "source": "Ein Testnet-Kauf mit Test-Pi wird nur gutgeschrieben, wenn die Zahlungsintegration die Zahlung erfolgreich abschließt und der Server sie dem richtigen Konto, Produkt und Betrag zuordnet und bestätigt. Ein abgebrochener, fehlgeschlagener oder nicht verifizierter Zahlungsvorgang schaltet keine Inhalte frei. Dieselbe bestätigte Zahlung wird höchstens einmal gutgeschrieben. Test-Pi hat in dieser Beta keinen Geldwert. Mainnet-Zahlungen mit echten Pi sind derzeit gesperrt.",
+      "language": "de",
+      "sourceHash": "7e48d0024db1bc70ab01af58adfb6a6180bdb04890c7d45866938f4719818d51",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-038",
+      "source": "Falls Test-Pi abgebucht wurde, die gekaufte Leistung aber nicht erscheint, kontaktiere den Betreiber unter der oben genannten E-Mail-Adresse mit dem Pi-Benutzernamen, dem Produkt, dem ungefähren Zeitpunkt und – falls vorhanden – der Zahlungs- oder Transaktionskennung. Bitte **niemals** Passphrase, Passwort oder andere geheime Zugangsdaten senden. Fälle unvollständiger Zahlungen und Anfragen zu Erstattungen werden einzeln geprüft. Gesetzliche Verbraucherrechte bleiben unberührt; diese Bedingungen versprechen keine automatische Rückzahlung und schließen gesetzliche Ansprüche nicht aus.",
+      "language": "de",
+      "sourceHash": "230a66e8a72ed3e10db7b61e408a308309083b0f4f76fd3c1b438af35504efc4",
+      "files": [
+        "TERMS_OF_SERVICE.md"
+      ]
+    },
+    {
+      "id": "legal-039",
+      "source": "Cryptoid Evolution – Privacy Policy / Datenschutzerklärung",
+      "language": "en",
+      "sourceHash": "46af5602c55fb97074fddf9ae70a9a74649bf20981feaa7b6a160531b98c96e5",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-040",
+      "source": "Effective date / Stand: 25 November 2026 · Version 0.4",
+      "language": "en",
+      "sourceHash": "dd0c916672489a9102666f3ef0436909df5d9e6b35938a8fbf6a21050abf969d",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-041",
+      "source": "1. Controller and contact",
+      "language": "en",
+      "sourceHash": "e5495d5090bd89eddfb3bd55434d381fb55c26068bc06019f4bcdd49a7e7b06e",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-042",
+      "source": "Cryptoid Evolution is operated by Marc Wolf, Austria. Privacy and data-protection enquiries may be sent to marc.wolf@outlook.at.",
+      "language": "en",
+      "sourceHash": "bdb81f65ef63a671bde127df2a19c8d86ffee4d6a4ae346dbffc6c5439c810ea",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-043",
+      "source": "Cryptoid Evolution is an independent application and is not an official Pi Network application. Pi Network processes data under its own privacy policy at https://socialchain.app/privacy.",
+      "language": "en",
+      "sourceHash": "493f12497a27570424f69bcc1bf8f56a6376adaf2be5d39e7471251bbd6adbf3",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-044",
+      "source": "2. Data processed by the app",
+      "language": "en",
+      "sourceHash": "5a1f90cfad3e25ef25d0b71c783964ceb3acb9d9661689dcae7ddfb57a9da756",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-045",
+      "source": "You can play as a guest. Guest progress, settings, selected ships, colours, Shards and local records are stored in your browser and remain on that device unless you delete browser data.",
+      "language": "en",
+      "sourceHash": "0a327b50088855962fa73b09680e383d890e861dc612cb6cdca11ec140805bbc",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-046",
+      "source": "If you sign in with Pi, the app receives and processes the Pi user identifier, username, account roles made available by Pi and the access token required to verify the session. The app stores a server-side session and a session cookie. Depending on your use, the app also stores your best score, selected loadout, purchased inventory, earned rewards and service rank. Testnet rewards and Mainnet rewards are kept separately.",
+      "language": "en",
+      "sourceHash": "cea981d6180259655a5e6bb8056a2c5444531a61d5590de50e3cbf53b648ad68",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-047",
+      "source": "For Pi payments, the app processes the payment identifier, Pi user identifier, product, amount, payment status, transaction identifier and relevant timestamps. Secret wallet passphrases and passwords are never requested by Cryptoid Evolution.",
+      "language": "en",
+      "sourceHash": "c8375052527f606507c232fa426613b2d87f2a531ab365160385b3298f7bc54b",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-048",
+      "source": "For app notifications, the server stores only the permissions and expiry verified by Pi, bound to the relevant app and network. Dispatch remains disabled until explicitly configured and recipients must have granted the notification permission. Security admission records contain request identifiers, payload digests, hashed recipient identifiers and dispatch times to prevent repeated or excessive sends. They are used for a rolling 24-hour limit and expire after two days. Message text is not stored in these admission records. This information is not joined to anonymous usage statistics.",
+      "language": "en",
+      "sourceHash": "62a9ea2cd76763ced714eb2a96e909cfcbe87aa2f36f3a0892942bfaee4bad29",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-049",
+      "source": "Technical access and error logs may include the time of access, requested route, IP address, browser or device information and error details. The app does not use third-party advertising trackers and does not sell personal data.",
+      "language": "en",
+      "sourceHash": "5b14d3d98effe4969254e5153147b6a0fc862adfab80d5723944e18fdf385b8e",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-050",
+      "source": "3. Purposes and legal bases",
+      "language": "en",
+      "sourceHash": "d589f4ecb3c049e53423002b22e5891cba973e9bdb4dd3c180b267bc02525fe7",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-051",
+      "source": "The owner dashboard includes aggregate usage statistics: page openings and estimated active seconds, grouped by hour, app environment and the broad categories Pi Browser / external browser / unknown. No visitor identifiers, Pi account information, IP addresses, full user-agent strings, individual session histories or exact event timestamps are stored in this statistics collection. Contributions are added directly to shared counters; there is no event log. No analytics cookies, local-storage identifiers or device fingerprints are used. Requests omit credentials and referrers and bypass application session/authentication middleware and application access logging. Ordinary hosting/network infrastructure still necessarily handles requests and may keep technical logs separately. Statistics are used to understand overall app usage, are accessible only to the verified owner and expire after 90 days. Browser detection and durations are estimates, not unique-person counts. Hidden pages, idle time beyond 60 seconds and admin/legal pages are excluded. The dashboard derives totals, browser-category shares and the share of estimated active time reported as an unpaused game view from these same counters. A page opening is counted at most once per document; reloading counts again. These statistics cannot identify unique players, session lengths or returning players, and the dashboard marks unique-player counts and retention rates as unavailable. No historical individual usage is reconstructed and no account activity is joined into this collection.",
+      "language": "en",
+      "sourceHash": "264542cadf9b1df77f95027945c956b6e9212fcf8d9f7097ba49a4be087ac6c4",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-052",
+      "source": "Data is processed to authenticate users, maintain sessions, provide the game and leaderboard, save account-based inventory, verify Pi payments, prevent duplicate or fraudulent credits, provide support, maintain security and comply with legal obligations. Depending on the context, processing is based on performance of the requested service, legitimate interests in secure and reliable operation, consent where required, and compliance with legal obligations.",
+      "language": "en",
+      "sourceHash": "676871820d76ac84c8182d058cc4f3a5f95b3551febb0155c75d902b13b96900",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-053",
+      "source": "4. Public leaderboard",
+      "language": "en",
+      "sourceHash": "f4e2043809581e216cded8b9114caed52850e57b214d054963a87462de48dc33",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-054",
+      "source": "If a signed-in player submits a valid score, the Pi username, highest score and current service rank may appear publicly in the Top 100 leaderboard. Do not use a Pi username that you do not want displayed in this context.",
+      "language": "en",
+      "sourceHash": "477d6570296e93f6dcaa77c96b10275a5928f7fccda34412d034bff01d5b76a4",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-055",
+      "source": "5. Recipients and international processing",
+      "language": "en",
+      "sourceHash": "c91c6d3ce7e1ee98ae4a88ad5dd8512a18ca68313648deb11698642baeac2a6c",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-056",
+      "source": "The app uses Pi Network for authentication and payment verification, Vercel for hosting and server execution, and MongoDB Atlas for database and session storage. These providers may process data in countries outside Austria or the European Economic Area under their applicable contractual and legal safeguards. Data is disclosed to authorities only where legally required.",
+      "language": "en",
+      "sourceHash": "db611c77f42e5bda23512b89b3a45470612507cd105b1d0e080c02e3fe195950",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-057",
+      "source": "6. Retention",
+      "language": "en",
+      "sourceHash": "62d82fda7569512ce57a089ba55d40abb604654c5f01643b17cf29fad8d8fb14",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-058",
+      "source": "Account, inventory and payment records are kept for as long as required to provide the service, document transactions, resolve disputes, prevent abuse and meet legal obligations. Session data is removed after expiry or when no longer required. Browser-local data remains until you remove it or clear the browser storage. Support messages are kept only as long as needed to handle the request and related obligations.",
+      "language": "en",
+      "sourceHash": "04282ddf3ed4f078a740e4df2d8921423fe7159aaf90f6b5613e37cc91602ecd",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-059",
+      "source": "7. Your rights",
+      "language": "en",
+      "sourceHash": "52a1791fa137217e6b30e25dce640ab6a3a01b7874c25d1ec128a88e733d33b5",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-060",
+      "source": "Subject to applicable law, you may request access, correction, deletion, restriction, portability or objection, and may withdraw consent for future processing. Requests can be sent to marc.wolf@outlook.at. You may also lodge a complaint with the Austrian Data Protection Authority at https://www.dsb.gv.at.",
+      "language": "en",
+      "sourceHash": "c22de435a4e6d3eff02908d1a2efb9766bed248147b4c1b99b110594a839aea8",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-061",
+      "source": "8. Security and changes",
+      "language": "en",
+      "sourceHash": "ae095cbf7efffeb22b4788cc5daf1f79865da565471f7b00994f815adf9b0cc7",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    },
+    {
+      "id": "legal-062",
+      "source": "Reasonable technical and organisational safeguards are used to protect the app and its records. No internet service can guarantee absolute security. This policy may be updated when the game, providers or legal requirements change; the current version and date will remain available on this page.",
+      "language": "en",
+      "sourceHash": "41153026f60a3754430eef333f351e44ed9dd49e5eeb5af199a6996cf250dcea",
+      "files": [
+        "PRIVACY_POLICY.md"
+      ]
+    }
+  ],
+  "originalDocumentHashes": {
+    "mainnetTerms": "4aa5b3d26edf547fbaff00fb9b2b763b4b2fb4569a72006f1cb7d95d5591adf3",
+    "testnetTerms": "e5dccc5183827ab267d4eabc6ebca385dfcfd11798676e27aa76839a347a57fd",
+    "privacy": "9f6cf1382c315c3d88060e3fd1a1160d4893b67459a90a3eb0df282244299cb8"
+  },
+  "sourceHash": "05bb1beca5662e98ea1790172d2acf3a423b0b7586c4c7621452d5516e4feb56"
+}

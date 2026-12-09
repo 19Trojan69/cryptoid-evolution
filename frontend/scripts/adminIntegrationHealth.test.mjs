@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { componentHost } from './componentTestHost.mjs';
 import { adminText } from '../src/adminLocale.ts';
+import { localizedIntegrationDetail } from '../src/locales/integrationDetail.ts';
 import { integrationQuality, INTEGRATION_REFRESH_MS, RESPONSE_SCALE_MS, startIntegrationPolling } from '../src/pages/adminIntegrationHealth.ts';
 import { readinessLabel, readinessReason, readinessLabels, readinessReasons } from '../src/pages/mainnetReadinessCopy.ts';
 import { mainnetReadinessTranslations } from '../src/locales/mainnetReadiness.ts';
@@ -57,7 +58,7 @@ test('readiness distinguishes configuration, wallet, checkout, Pi approval and N
 test('release view keeps the global gate disabled and explains actual unmet capabilities', async () => {
   const pending = [], writes = [];
   const h = componentHost('src/pages/AdminMainnetRelease.tsx', 'AdminMainnetRelease', {}, {
-    adminText, useAdminLocale: () => ({}), useCallback: fn => fn, readinessLabel, readinessReason,
+    adminText, useAdminLocale: () => ({t: adminText, locale: "de"}), useCallback: fn => fn, readinessLabel, readinessReason,
     axiosClient: { get: () => new Promise(resolve => pending.push(resolve)), post: (...args) => { writes.push(args); throw Error('unexpected release'); } },
   });
   await h.flush();
@@ -81,7 +82,7 @@ test('release view keeps the global gate disabled and explains actual unmet capa
 test('a confirmed operator hold explains an unavailable readiness inspection and keeps new release disabled', async () => {
   const writes = [], reads = [];
   const h = componentHost('src/pages/AdminMainnetRelease.tsx', 'AdminMainnetRelease', {}, {
-    adminText, useAdminLocale: () => ({}), useCallback: fn => fn, readinessLabel, readinessReason,
+    adminText, useAdminLocale: () => ({t: adminText, locale: "de"}), useCallback: fn => fn, readinessLabel, readinessReason,
     axiosClient: {
       get: () => new Promise(resolve => reads.push(resolve)),
       post: async (path, body) => {
@@ -125,7 +126,7 @@ function polling() {
 test('NFT preparation keeps prepared product mappings distinct from a working checkout', async () => {
   let respond;
   const h = componentHost('src/pages/AdminNftPreparation.tsx', 'AdminNftPreparation', {}, {
-    adminText, useAdminLocale: () => ({}), useCallback: fn => fn,
+    adminText, useAdminLocale: () => ({t: adminText, locale: "de"}), useCallback: fn => fn,
     axiosClient: {get: () => new Promise(resolve => {respond = resolve;})},
   });
   await h.flush();
@@ -229,7 +230,7 @@ test('unmount removes listeners, aborts a pending read and rejects its late resp
 });
 
 test('actual cards render readable ratings, truthful capped meter values and neutral unavailable states', () => {
-  const env = { adminText, integrationQuality, RESPONSE_SCALE_MS };
+  const env = { adminText, useAdminLocale: () => ({t: adminText, locale: "de"}), integrationQuality, localizedIntegrationDetail, RESPONSE_SCALE_MS };
   for (const [ms, tone] of [[98, 'good'], [592, 'fair'], [1800, 'slow'], [3000, 'bad'], [9000, 'bad']]) {
     const h = componentHost('src/pages/AdminIntegrationHealth.tsx', 'IntegrationHealthCheck', { check: check(ms) }, env);
     assert.ok(h.nodes().some(n => n.props.className === `admin-health-check ${tone}`));
@@ -250,8 +251,8 @@ test('actual cards render readable ratings, truthful capped meter values and neu
 test('actual panel keeps the last result during refresh, marks failures stale and clears it after access denial', async () => {
   const clock = clockHost(), requests = [];
   const h = componentHost('src/pages/AdminIntegrationHealth.tsx', 'AdminIntegrationHealth', {}, {
-    adminText, useAdminLocale: () => {}, browserIntegrationPollingHost: () => clock.host,
-    startIntegrationPolling, integrationQuality, RESPONSE_SCALE_MS,
+    adminText, useAdminLocale: () => ({t: adminText, locale: "de"}), browserIntegrationPollingHost: () => clock.host,
+    startIntegrationPolling, integrationQuality, localizedIntegrationDetail, RESPONSE_SCALE_MS,
     window: {}, isAxiosError: error => error?.isAxiosError === true,
     axiosClient: { get(path, config) {
       assert.equal(path, '/admin/integration-health');

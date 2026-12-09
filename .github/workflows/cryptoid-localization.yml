@@ -1,0 +1,163 @@
+name: Mandatory localization in all 19 languages
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  localization:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Install declared frontend and backend dependencies
+        run: |
+          npm install --prefix frontend --include=optional --ignore-scripts --no-audit --no-fund
+          npm ci --prefix backend --include=optional --ignore-scripts --no-audit --no-fund
+      - name: Save fully resolved localization inventory
+        run: |
+          mkdir -p localization-results
+          node --experimental-strip-types frontend/scripts/localization-inventory.mjs --json > localization-results/inventory.json
+      - name: Require every supported language and every source revision
+        run: npm run check:i18n:release --prefix frontend
+      - name: Exercise positive controls and required negative mutations
+        run: npm run test:i18n --prefix frontend
+      - name: Verify exact browser matrix aggregation
+        run: node --experimental-strip-types --test frontend/scripts/localization-browser-aggregate.test.mjs
+      - name: Preserve the existing backend, game, authentication and build regression gates
+        env:
+          VITE_CRYPTOID_DIAGNOSTICS: '0'
+        run: |
+          env -u VERCEL -u CRYPTOID_TESTNET_ACCOUNT_DELETION npm test --prefix backend
+          npm run build --prefix frontend
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: localization-inventory
+          path: localization-results
+          retention-days: 30
+
+  browser-localization:
+    needs: localization
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        profile: [portrait, landscape, desktop]
+    env:
+      CRYPTOID_BROWSER_ENGINE: ${{ matrix.engine }}
+      CRYPTOID_BROWSER_PROFILE: ${{ matrix.profile }}
+      CRYPTOID_BROWSER_NETWORK: testnet
+      CRYPTOID_BROWSER_OUTPUT: ${{ github.workspace }}/localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Install declared dependencies and browser engines
+        run: |
+          npm install --prefix frontend --include=optional --ignore-scripts --no-audit --no-fund
+          cd frontend
+          npx playwright install --with-deps "${CRYPTOID_BROWSER_ENGINE}"
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core fonts-noto-cjk
+      - name: Prepare the unchanged ship artwork
+        run: npm run prepare:hulls --prefix frontend
+      - name: Smoke test the real browser harness (English in selected viewport, not a full language check)
+        timeout-minutes: 5
+        env:
+          CRYPTOID_BROWSER_SMOKE: '1'
+          CRYPTOID_BROWSER_OUTPUT: ${{ github.workspace }}/localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/smoke
+        run: npm run test:browser:i18n --prefix frontend
+      - name: Upload immediate smoke evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: localization-browser-smoke-${{ matrix.engine }}-${{ matrix.profile }}
+          path: localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/smoke
+          retention-days: 30
+      - name: Test all 19 languages in this selected viewport
+        timeout-minutes: 45
+        run: npm run test:browser:i18n --prefix frontend
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: localization-browser-${{ matrix.engine }}-${{ matrix.profile }}
+          path: localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full
+          retention-days: 30
+      - name: Upload original visual review selection
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: localization-browser-visual-review-testnet-${{ matrix.engine }}-${{ matrix.profile }}
+          path: |
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/results.json
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/home.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/dossier.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/story-campaign.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/ship-stage-3.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/game-weapon-dialog.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/admin-receipts-*.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/admin-checks*.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/galaxy-narrow-320.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/legal-terms-geometry-last-paragraph.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/standalone-mobile-initial.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/standalone-galaxy-initial.png
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Upload compact profile result for exact aggregation
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: localization-browser-profile-result-${{ matrix.engine }}-${{ matrix.profile }}
+          path: localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/results.json
+          if-no-files-found: error
+          retention-days: 30
+
+  browser-matrix-complete:
+    if: always()
+    needs: [localization, browser-localization]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CRYPTOID_BROWSER_NETWORK: testnet
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: localization-browser-profile-result-*
+          path: localization-results/profile-reports
+          merge-multiple: false
+      - name: Require exactly all 19 languages in all three viewports and both engines
+        if: always()
+        run: node --experimental-strip-types frontend/scripts/localization-browser-aggregate.mjs localization-results/profile-reports localization-results/browser-aggregate.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: localization-browser-complete-matrix
+          path: localization-results/browser-aggregate.json
+          if-no-files-found: error
+          retention-days: 30

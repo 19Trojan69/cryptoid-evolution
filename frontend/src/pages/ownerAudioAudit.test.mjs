@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
-import { execFileSync } from "node:child_process";
+import { historicalRuntimeSource, assertPublishedRuntimePreserved } from '../../scripts/historicalRuntime.mjs';
 import ts from "typescript";
 import {
   armOwnerAudioAudit,
@@ -552,12 +552,9 @@ const find = (node, predicate) => {
   });
   return result;
 };
-test("the whole simulation matches approved runtime after removing the single audio observation hook", () => {
-  const base = parse(
-    execFileSync("git", ["show", "53640c01a16c921645d05502d9e5b34f6dc6eeec:frontend/src/pages/GamePage.tsx"], {
-      encoding: "utf8",
-    })
-  );
+test("the original audio audit adds only its observation hook and current published runtime stays preserved", () => {
+  const base = parse(historicalRuntimeSource('audio-audit-before', 'GamePage.tsx'));
+  const originalAudit = parse(historicalRuntimeSource('audio-audit-preparation', 'GamePage.tsx'));
   const printed = file => {
     const simulate = find(file, n => ts.isVariableDeclaration(n) && n.name.getText(file) === "simulate");
     const result = ts.transform(simulate, [
@@ -575,14 +572,15 @@ test("the whole simulation matches approved runtime after removing the single au
     result.dispose();
     return text;
   };
-  assert.equal(printed(ast), printed(base));
+  assert.equal(printed(originalAudit), printed(base));
   const entry = file =>
     ts.createPrinter({ removeComments: true }).printNode(
       ts.EmitHint.Unspecified,
       find(file, n => ts.isFunctionDeclaration(n) && n.name?.text === "GameEntry"),
       file
     );
-  assert.equal(entry(ast), entry(base), "the server owner gate is unchanged");
+  assert.equal(entry(originalAudit), entry(base), "the original audio audit preserves the server owner gate");
+  assertPublishedRuntimePreserved('GamePage.tsx', source);
 });
 test("actual layout setup retires primed engines before off-mode music setup; cleanup restores normal starts", async () => {
   const h = audioHost(),

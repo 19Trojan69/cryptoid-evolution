@@ -358,6 +358,11 @@
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 10px;
 }
+.admin-sound-grid > .admin-button {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .admin-network-switch {
   display: flex;
   gap: 8px;

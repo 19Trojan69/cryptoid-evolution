@@ -1,0 +1,1291 @@
+{
+  "schemaVersion": 1,
+  "base": "cf6d644238d63ac3928d843165538bc13a0d67d0",
+  "count": 321,
+  "files": [
+    {
+      "status": "A",
+      "file": ".gitattributes"
+    },
+    {
+      "status": "A",
+      "file": ".github/workflows/cryptoid-localization.yml"
+    },
+    {
+      "status": "M",
+      "file": ".gitignore"
+    },
+    {
+      "status": "M",
+      "file": "backend/src/apiGateway.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "backend/src/galaxyArcadeCopy.ts"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/MEDIEN.md"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/QUALITY_GATES.md"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/README.md"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/arcade-api-tests-mainnet.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/backend-build-mainnet.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/backend-tests-mainnet.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/browser-harness-static-review.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/frontend-complete-tests-mainnet.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/frontend-complete-tests-mainnet.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/localized-crawl-tests-mainnet.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/localized-crawl-types-mainnet.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/localized-crawl-verification.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/mainnet-build-result.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/mainnet-build.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/mainnet-inventory.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/qa-core-domain-mainnet.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/record-core-revisions-mainnet.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/record-domain-revisions-mainnet.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/release-check-mainnet.txt"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/test-i18n-mainnet.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-artwork-materialization.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-backend-tests-setup-attempt.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-backend-tests.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-baseline-scope.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-browser-chromium.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-browser-chromium/results.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-browser-fixture-types.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-browser-webkit.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-browser-webkit/results.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-build-setup-attempt.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-build-source-assets-attempt.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-build.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-changed-files.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-compressed-baseline-tests.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-frontend-complete-tests.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-historical-baseline-revalidation.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-inventory.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-network-auth-tests.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-port-conflict-resolutions.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-port.md"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-prepare-hulls.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-protected-files.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-record-core-revisions.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-record-domain-revisions.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-release-check.txt"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-test-i18n.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/testnet-verification.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/after/typescript-mainnet.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/compressed-baselines.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/deployments.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/legal-source-summary.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/mainnet-check.txt"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/mainnet-inventory.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-cs.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-de.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-en.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-es.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-fr.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-hr.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-hu.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-it.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-pl.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-pt.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-ro.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-ru.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-sk.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-sr.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-th.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-tr.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-uk.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-vi.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/missing-zh.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/nft-database-stories.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/revalidated-mainnet.json.gz"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/revalidated-testnet.json.gz"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/testnet-check.txt"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/testnet-inventory.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/vergleichbare-baselines.md"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/before/working-inventory.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/media-inventory.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/test-recovery/collection-data-localization-tests.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/test-recovery/frontend-tests-mainnet-final.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/test-recovery/historical-runtime-followup.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/test-recovery/historical-runtime-tests.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/test-recovery/payment-localization-tests.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/test-recovery/results.json"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/test-recovery/simulation-feedback-tests.log"
+    },
+    {
+      "status": "A",
+      "file": "docs/localization-20261209/translation-review-authored.json"
+    },
+    {
+      "status": "M",
+      "file": "frontend/checks/build.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/checks/locale-stub.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/checks/react-stub.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/checks/verifyFeedbackFixes.cjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/index.html"
+    },
+    {
+      "status": "M",
+      "file": "frontend/package.json"
+    },
+    {
+      "status": "M",
+      "file": "frontend/scripts/adminIntegrationHealth.test.mjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/backend-localization-sources.mjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/404e697a99590e25bd0ec69bc8a18b52fddffe6e.txt"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/454d5c1505f0204619f371829e5c4cb68051f2df.txt"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/4e43891ef3e1ba761427fbf49b87de97a8683f70.txt"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/5d63566407d1c838e5cb49b3831ce18157c2bf17.txt"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/5fe95d79ce9263818a33e27688dee0cb4d0caae8.txt"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/6c88faef93be60a4e3926c31c3121ac90b96ec6d.txt"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/7a6d530558715447a40414e77876086ba2c7f524.txt"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/886735d260679d5156b0f913d6d05a436ab4e9d7.txt"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/9087ef938b7b1520357c11eaa34320c33c2eaef4.txt"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/9154c17b6a283e1d7b2ee7b225b71426d08fc6d2.txt"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/README.md"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/a889b4a849987c55ff3cff723e7caef3864091d7.txt"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/adb330660a6dbee5fd5e08d06ed65ebfcf976923.txt"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/d15358cf5ec771de3c5016bbc46925bc90bb7e44.txt"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/de0a57a6a8ed176fd7bbf67300113f4f00da85d2.txt"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/e95669da14d2dd861ca540af477cd54a8b0d8c7b.txt"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/historical-runtime/manifest.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/localization-browser.html"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/fixtures/localization-browser.tsx"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/historicalRuntime.mjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/localization-baseline.mjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/localization-baseline.test.mjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/localization-browser.mjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/localization-domains.mjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/localization-domains.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/scripts/localization-inventory.mjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/localization-inventory.test.mjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/localization-revisions.mjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/scripts/localizationPresentationReviewedChanges.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/scripts/ownerStabilityReport.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/scripts/startupRecovery.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/scripts/staticHullHost.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/scripts/storyBriefingReviewedChanges.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/scripts/verifySimulationStability.cjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/adminLocale.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/components/LegalDocument.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/components/PiPrice.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/i18n.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/i18n.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/lib/menuViewport.ts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/backendMessages.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/backendMessages.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/bossNftGallery.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/catalog.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/chineseGameplay.ts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/collectionLoreContract.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/collectionLoreRuntime.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/collectionUi.ts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/cs.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/de.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/en.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/es.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/fr.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/hr.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/hu.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/index.ts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/it.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/pl.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/pt.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/ro.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/ru.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/sk.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/sr.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/th.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/tr.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/uk.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/vi.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/completion/zh.json"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/config.ts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/domainIdentityExceptions.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/domainRevisions.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/editorialCorrections.json"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/frenchCompletion.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/gameGuide.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/germanCompletion.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/germanLoreCompletion.ts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/identityExceptions.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/integrationDetail.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/italianCompletion.ts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal.ts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/cs.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/de.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/en.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/es.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/fr.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/hr.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/hu.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/it.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/pl.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/pt.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/ro.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/ru.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/sk.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/sources.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/sr.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/th.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/tr.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/uk.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/vi.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/legal/zh.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft.ts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/cs.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/de.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/en.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/es.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/fr.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/hr.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/hu.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/it.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/pl.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/pt.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/ro.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/ru.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/sk.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/sources.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/sr.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/th.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/tr.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/uk.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/vi.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/nft/zh.json"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/nftOverview.ts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/paint.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/playerMenus.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/portugueseCompletion.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/preferences.test.mjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/quantities.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/quantities.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/russianCompletion.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/shipBalance.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/shipNft.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/smartphonePackages.ts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/sourceLanguages.json"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/spanishCompletion.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/spanishLoreCompletion.ts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyLabels.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles.ts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/cs.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/de.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/en.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/es.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/fr.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/hr.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/hu.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/it.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/pl.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/pt.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/ro.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/ru.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/sk.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/sources.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/sr.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/th.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/tr.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/uk.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/vi.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/storyTitles/zh.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/translation-revisions.json"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/locales/validation.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/locales/vietnameseGuide.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/AdminIntegrationHealth.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/AdminMainnetRelease.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/AdminNftPreparation.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/AdminPage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/AdminStoryScenes.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/AdminUsage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/BossDossier.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/BossNftGallery.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/BossNftPreview.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/Collection.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/GameGuide.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/GamePage.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/MissionWeaponShop.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/NftAdminCollection.tsx"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/pages/NftLocalizedText.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/PilotProfile.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/PremiumBossNftPreview.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/RetroNftCardPreview.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/ShipNftPreview.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/ShipSelectionPanel.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/Shop.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/TestPiPurchase.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/WeaponPurchase.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/audioClockRecovery.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/audioGraphInitialization.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/bossExplosionBudget.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/bossLore.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/bossLore.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/bossVictoryAudio.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/cinematicHome.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/collectionData.ts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/pages/collectionDataLocalization.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/collectionLore.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/environmentPurchases.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/formationMotion.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/ownerAudioAudit.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/ownerTestnetCatalog.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/ownerTimingCapture.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/package1Stability.test.mjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/pages/paymentDiagnosticCodes.test.mjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/pages/paymentDiagnosticCodes.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/reloadDiagnostics.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/shipImageLifetime.test.mjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/pages/shipLore.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/shipLore.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/shipSelection.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/shopInventoryContext.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/story/StoryBriefing.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/story/cinematic.d.ts"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/story/cinematic.js"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/story/storyAudio.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/story/storyBriefing.css"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/pages/story/storyLocalization.test.mjs"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/pages/story/storyLocalization.ts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/pages/story/storyTextLayout.d.ts"
+    },
+    {
+      "status": "A",
+      "file": "frontend/src/pages/story/storyTextLayout.js"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/useCollectionLore.tsx"
+    },
+    {
+      "status": "M",
+      "file": "frontend/src/pages/weaponMenuPersistence.test.mjs"
+    },
+    {
+      "status": "M",
+      "file": "frontend/tsconfig.app.json"
+    },
+    {
+      "status": "M",
+      "file": "vercel.json"
+    }
+  ]
+}

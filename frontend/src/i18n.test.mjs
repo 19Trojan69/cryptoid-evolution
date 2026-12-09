@@ -4,8 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
 import { formatLives } from './locales/quantities.ts';
-import { languages, hasTranslation, translate, resolveLocale } from './i18n.ts';
+import { languages, hasTranslation, translate, resolveLocale, getLocalizationFailures, resetLocalizationFailures } from './i18n.ts';
 import { completeLanguages } from './locales/config.ts';
+import { sourceLanguage } from './locales/validation.ts';
 import { bossNftGalleryCopy } from './locales/bossNftGallery.ts';
 import { hangarCatalog } from '../../backend/src/hangarCatalog.ts';
 
@@ -41,7 +42,7 @@ function discover(dir) {
       const recordRaw = (text) => {
         const value = text.trim();
         if (!/[A-Za-zÄÖÜäöüß]{2}/.test(value)) return;
-        if (['Cryptoid', 'Evolution', 'CRYPTOID EVOLUTION', 'Cryptoid Evolution – Trojan Wolf Games', 'Trojan Wolf Games', 'Pi', 'Test', '· Testnet-Beta 0.11', 'NFTs'].includes(value)) return;
+        if (['Cryptoid', 'Evolution', 'CRYPTOID EVOLUTION', 'Cryptoid Evolution – Trojan Wolf Games', 'Trojan Wolf Games', 'Pi', 'Test-Pi', '· Testnet-Beta 0.11', 'NFTs'].includes(value)) return;
         rawUiTexts.push(`${entry.name}: ${value}`);
       };
       if (ts.isJsxText(node)) recordRaw(node.text);
@@ -82,11 +83,11 @@ for (const locale of completeLanguages) {
     assert.deepEqual(missing, [], `${locale}: missing translations`);
     for (const key of keys) {
       assert.deepEqual(placeholders(translate(locale, key)), placeholders(key), `${locale}: ${key}`);
-      if (locale !== 'en' && key.length > 90) assert.notEqual(translate(locale, key), key, `${locale}: untranslated prose`);
+      if (locale !== sourceLanguage(key) && key.length > 90) assert.notEqual(translate(locale, key), key, `${locale}: untranslated prose`);
     }
   });
 }
-test('legacy locales remain selectable and use existing translations with English fallback', () => {
+test('all supported locales remain selectable and emergency fallback is observable', () => {
   const legacy = ['fr', 'pt', 'it', 'pl', 'tr', 'ru', 'hr', 'cs', 'sk', 'hu', 'ro', 'sr', 'uk', 'th'];
   for (const locale of legacy) {
     assert.ok(languages[locale], `${locale} is selectable`);
@@ -94,7 +95,11 @@ test('legacy locales remain selectable and use existing translations with Englis
     assert.ok(hasTranslation(locale, 'Play'), `${locale} keeps its existing play label`);
     assert.deepEqual(placeholders(translate(locale, 'Resume at section {section} · {phase} · {hearts} lives · {score} points.')), ['hearts', 'phase', 'score', 'section']);
   }
+  resetLocalizationFailures();
+  assert.equal(hasTranslation('th', 'Untranslated future message {count}'), false);
   assert.equal(translate('th', 'Untranslated future message {count}'), 'Untranslated future message {count}');
+  assert.equal(getLocalizationFailures().at(-1)?.reason, 'missing');
+  resetLocalizationFailures();
 });
 
 test('English mission resume contains no German source text', () => {

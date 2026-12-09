@@ -1,0 +1,78 @@
+{
+  "verifiedAt": "2026-12-09T03:29:59.171Z",
+  "teamId": "team_KzJmtl0QyoYZAOu5RQKsAR2i",
+  "records": [
+    {
+      "network": "mainnet",
+      "domain": "www.cryptoid-evolution.app",
+      "projectId": "prj_BAIJH4BzLLwun36kWVEnTdx69j0q",
+      "projectName": "cryptoid-evolution",
+      "nodeVersion": "24.x",
+      "deploymentId": "dpl_DqBVyeMRSvW2oRHFPgoDehqrj4YJ",
+      "deploymentUrl": "https://cryptoid-evolution-lzee8wplp-19-trojan69.vercel.app",
+      "target": "production",
+      "state": "READY",
+      "commitSha": "ed587ca9e2722b29e0a3dd857363499b3fd078be",
+      "gitCommitRef": "ed587ca9e2722b29e0a3dd857363499b3fd078be",
+      "alias": [
+        "www.cryptoid-evolution.app",
+        "cryptoid-evolution.vercel.app",
+        "cryptoid-evolution.app",
+        "cryptoid-evolution-19-trojan69.vercel.app",
+        "cryptoid-evolution-git-ed587ca9e2722b29e0a3d-0afda0-19-trojan69.vercel.app"
+      ],
+      "createdAt": 1796656348247,
+      "ready": 1796656509791,
+      "source": "Authenticated Vercel get_deployment(domain, withGitRepoInfo=true) and get_project(projectId)",
+      "branchEvidence": "Vercel gitCommitRef is a commit SHA; infer source branch only after checking Git repository refs.",
+      "matchingRemoteBranch": "codex/mainnet-signin-return-guide-20261207"
+    },
+    {
+      "network": "testnet",
+      "domain": "cryptoid-evolution-testnet.vercel.app",
+      "projectId": "prj_JpvzU9ZS8bFkn9jZgE51Gct8TZpF",
+      "projectName": "cryptoid-evolution-testnet",
+      "nodeVersion": "24.x",
+      "deploymentId": "dpl_4BwHEDi2jR34FFKJy7riTHnPiGYq",
+      "deploymentUrl": "https://cryptoid-evolution-testnet-65pymooub-19-trojan69.vercel.app",
+      "target": "production",
+      "state": "READY",
+      "commitSha": "cf6d644238d63ac3928d843165538bc13a0d67d0",
+      "gitCommitRef": "cf6d644238d63ac3928d843165538bc13a0d67d0",
+      "alias": [
+        "cryptoid-evolution-testnet.vercel.app",
+        "cryptoid-evolution-testnet-19-trojan69.vercel.app",
+        "cryptoid-evolution-testnet-git-cf6d644238d63-cfd27f-19-trojan69.vercel.app"
+      ],
+      "createdAt": 1795691188949,
+      "ready": 1795691365610,
+      "source": "Authenticated Vercel get_deployment(domain, withGitRepoInfo=true) and get_project(projectId)",
+      "branchEvidence": "Vercel gitCommitRef is a commit SHA; infer source branch only after checking Git repository refs.",
+      "matchingRemoteBranch": "codex/security-readiness-testnet-20261125"
+    }
+  ],
+  "repository": "19Trojan69/cryptoid-evolution",
+  "defaultBranch": {
+    "name": "main",
+    "commitSha": "ce073547cf573375d141bf846f70e294138dbd73",
+    "isLiveMainnet": false
+  },
+  "branchRelationships": {
+    "mainnetOnlyCommits": 42,
+    "testnetOnlyCommits": 21,
+    "mainToMainnet": {
+      "mainOnly": 0,
+      "mainnetOnly": 152
+    }
+  },
+  "releaseNotes": [
+    "Both live deployments were created with gitCommitRef equal to the SHA; matching branches are verified current Git refs, not deployment-record branch names.",
+    "Both live branch tips currently equal the deployed commit SHAs.",
+    "Both matching branches have git.deploymentEnabled=false in the Mainnet vercel.json.",
+    "Repository vercel.json runs backend tests and frontend build with VITE_CRYPTOID_DIAGNOSTICS=0; locale release checks need to be part of that frontend build.",
+    "Use separate feature branches/PRs based on the two deployed branch tips; avoid replacing Testnet with the Mainnet tree. Mainnet and Testnet have 42 and 21 unique commits respectively.",
+    "Default main is 152 commits behind the live Mainnet branch and is not a suitable automatic Mainnet release base.",
+    "Existing frontend/AGENTS.md carries historical requirements and requires explicit release authorization for game production or Testnet deployment; current user authorizes preparation, test/preview validation and PRs, not an unconditional public release."
+  ]
+}
+

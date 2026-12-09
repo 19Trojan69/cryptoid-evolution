@@ -1,0 +1,655 @@
+{
+  "schemaVersion": 1,
+  "documentedOn": "2026-12-09",
+  "documentaryOnly": true,
+  "purpose": "Exakte Dokumentation bewusst unveränderter vorhandener Namensfelder für alle 19 unterstützten Sprachen. Diese Datei aktiviert keine Laufzeit- oder Inventarausnahme und ändert keine Texte, IDs oder Spielregeln.",
+  "scopeRules": [
+    "Zulässig ist ausschließlich der aufgeführte exakte Wert im genannten Namensfeld bzw. als Verweis auf genau diese benannte Marke oder Figur.",
+    "Die Liste erteilt keine Ausnahme für vollständige Dateien, Komponenten, Sprachen, Sätze oder allgemeine englische Wörter.",
+    "Wörter wie Vector oder Striker sind hier ausschließlich Eigennamen der aufgeführten Schiffsmodelle; eine beschreibende Verwendung derselben Wörter ist nicht freigestellt.",
+    "Boss-/Schiffs-IDs und Fraktionscodes werden dokumentiert, nicht verändert. Keine Aussage über Markenrechte oder rechtliche Namensfreigaben.",
+    "Lexikalische Katalogidentitäten werden separat in identityExceptions.json und domainIdentityExceptions.json geprüft. Originalmedien werden separat in MEDIEN.md und media-inventory.json bewertet."
+  ],
+  "counts": {
+    "brands": 5,
+    "bossCallsigns": 50,
+    "shipModels": 20,
+    "cryptoidTypes": 6,
+    "factionCodes": 10,
+    "total": 91
+  },
+  "categories": {
+    "brands": [
+      {
+        "value": "Cryptoid Evolution",
+        "sourcePath": "frontend/index.html",
+        "sourceField": "head > title",
+        "reason": "Bestehender offizieller Spielname; die Schreibweise bleibt als Eigenname in allen unterstützten Sprachen erhalten."
+      },
+      {
+        "value": "CRYPTOID EVOLUTION",
+        "sourcePath": "frontend/src/pages/collectionExport.ts",
+        "sourceField": "export masthead",
+        "reason": "Bestehende Großschreibungsvariante desselben Spielnamens im Kartenexport; nur diese exakte Wortmarke, nicht der übrige Exporttext."
+      },
+      {
+        "value": "Trojan Wolf Games",
+        "sourcePath": "frontend/src/components/Header.tsx",
+        "sourceField": "brand-mark aria-label",
+        "reason": "Bestehender Studioname; nur der exakte Name innerhalb der zugänglichen Markenbeschriftung."
+      },
+      {
+        "value": "Pi Network",
+        "sourcePath": "frontend/src/locales/legal/sources.json",
+        "sourceField": "legal source paragraphs",
+        "reason": "Bestehender Plattformname; erklärende Sätze, Bedingungen und Hinweise um diesen Namen bleiben vollständig übersetzungspflichtig."
+      },
+      {
+        "value": "Pi Browser",
+        "sourcePath": "frontend/src/locales/legal/sources.json",
+        "sourceField": "legal source paragraphs",
+        "reason": "Bestehender Produktname des Browsers; keine Freistellung der Anmeldeanleitung oder anderer Browserbeschreibungen."
+      }
+    ],
+    "bossCallsigns": [
+      {
+        "value": "Varneth",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[0]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 1
+      },
+      {
+        "value": "Korvessa",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[1]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 2
+      },
+      {
+        "value": "Drelvorn",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[2]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 3
+      },
+      {
+        "value": "Talvrek",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[3]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 4
+      },
+      {
+        "value": "Zeraveth",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[4]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 5
+      },
+      {
+        "value": "Orvask",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[5]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 6
+      },
+      {
+        "value": "Keldrava",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[6]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 7
+      },
+      {
+        "value": "Veshkorn",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[7]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 8
+      },
+      {
+        "value": "Neravoss",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[8]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 9
+      },
+      {
+        "value": "Thalverik",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[9]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 10
+      },
+      {
+        "value": "Skorveth",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[10]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 11
+      },
+      {
+        "value": "Azhrel",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[11]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 12
+      },
+      {
+        "value": "Dornavik",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[12]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 13
+      },
+      {
+        "value": "Velkrath",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[13]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 14
+      },
+      {
+        "value": "Irdavoss",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[14]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 15
+      },
+      {
+        "value": "Rhazvorn",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[15]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 16
+      },
+      {
+        "value": "Kelvash",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[16]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 17
+      },
+      {
+        "value": "Othravel",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[17]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 18
+      },
+      {
+        "value": "Zarnvek",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[18]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 19
+      },
+      {
+        "value": "Vorathen",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[19]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 20
+      },
+      {
+        "value": "Drazkell",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[20]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 21
+      },
+      {
+        "value": "Nethrava",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[21]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 22
+      },
+      {
+        "value": "Valdrek",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[22]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 23
+      },
+      {
+        "value": "Korzeth",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[23]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 24
+      },
+      {
+        "value": "Thervoss",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[24]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 25
+      },
+      {
+        "value": "Akraveth",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[25]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 26
+      },
+      {
+        "value": "Zelkharn",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[26]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 27
+      },
+      {
+        "value": "Odravik",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[27]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 28
+      },
+      {
+        "value": "Varnokh",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[28]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 29
+      },
+      {
+        "value": "Kezravel",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[29]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 30
+      },
+      {
+        "value": "Dravosk",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[30]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 31
+      },
+      {
+        "value": "Thalzek",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[31]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 32
+      },
+      {
+        "value": "Orvethra",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[32]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 33
+      },
+      {
+        "value": "Kelzorn",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[33]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 34
+      },
+      {
+        "value": "Vashravel",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[34]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 35
+      },
+      {
+        "value": "Zorveth",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[35]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 36
+      },
+      {
+        "value": "Drelkash",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[36]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 37
+      },
+      {
+        "value": "Nerthavel",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[37]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 38
+      },
+      {
+        "value": "Rhazkora",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[38]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 39
+      },
+      {
+        "value": "Velzhar",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[39]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 40
+      },
+      {
+        "value": "Korthaven",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[40]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 41
+      },
+      {
+        "value": "Azravel",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[41]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 42
+      },
+      {
+        "value": "Threvask",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[42]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 43
+      },
+      {
+        "value": "Dorzheva",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[43]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 44
+      },
+      {
+        "value": "Vezrakh",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[44]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 45
+      },
+      {
+        "value": "Orzhaven",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[45]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 46
+      },
+      {
+        "value": "Keldroth",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[46]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 47
+      },
+      {
+        "value": "Zhavrek",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[47]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 48
+      },
+      {
+        "value": "Vorthaz",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[48]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 49
+      },
+      {
+        "value": "Drazevorn",
+        "sourcePath": "backend/src/bossNames.ts",
+        "sourceField": "BOSS_NAMES[49]",
+        "reason": "Bestehender fiktionaler Boss-Rufname mit stabiler Boss-ID; der Name wird nicht umbenannt. Dossier, Titel, Geschichte und beschreibende Bezeichnungen bleiben übersetzungspflichtig.",
+        "bossId": 50
+      }
+    ],
+    "shipModels": [
+      {
+        "value": "Grey Scout",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=grey-scout].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "grey-scout"
+      },
+      {
+        "value": "Nova Wing",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=nova-wing].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "nova-wing"
+      },
+      {
+        "value": "Solar Lance",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=solar-lance].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "solar-lance"
+      },
+      {
+        "value": "Dark Delta",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=dark-delta].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "dark-delta"
+      },
+      {
+        "value": "Gold Streak",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=gold-streak].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "gold-streak"
+      },
+      {
+        "value": "Iron Guard",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=iron-guard].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "iron-guard"
+      },
+      {
+        "value": "Vector",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=vector].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "vector"
+      },
+      {
+        "value": "Verdant",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=verdant].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "verdant"
+      },
+      {
+        "value": "Storm Wing",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=storm-wing].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "storm-wing"
+      },
+      {
+        "value": "Red Comet",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=red-comet].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "red-comet"
+      },
+      {
+        "value": "Twin Core",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=twin-core].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "twin-core"
+      },
+      {
+        "value": "Orbit Arc",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=orbit-arc].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "orbit-arc"
+      },
+      {
+        "value": "Night Guard",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=night-guard].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "night-guard"
+      },
+      {
+        "value": "Striker",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=striker].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "striker"
+      },
+      {
+        "value": "Cargo Hawk",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=cargo-hawk].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "cargo-hawk"
+      },
+      {
+        "value": "Ring Flare",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=ring-flare].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "ring-flare"
+      },
+      {
+        "value": "Sky Breaker",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=sky-breaker].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "sky-breaker"
+      },
+      {
+        "value": "Olive Fortress",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=olive-fortress].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "olive-fortress"
+      },
+      {
+        "value": "Pi Vanguard",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=pi-vanguard].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "pi-vanguard"
+      },
+      {
+        "value": "Core Carrier",
+        "sourcePath": "frontend/src/pages/shipFleet.ts",
+        "sourceField": "playerSkins[id=core-carrier].name",
+        "reason": "Bestehender Eigenname dieses Raumschiffmodells; die Ausnahme ist auf das Namensfeld begrenzt. Stufen, Farben, Fähigkeiten, Preise und Geschichten werden dadurch nicht ausgenommen.",
+        "modelId": "core-carrier"
+      }
+    ],
+    "cryptoidTypes": [
+      {
+        "value": "SolFlare",
+        "sourcePath": "frontend/src/pages/cryptoidRoster.ts",
+        "sourceField": "cryptoidDisplayName.solflare",
+        "reason": "Bestehender Eigenname dieses Cryptoid-Typs; allgemeine Klassen, Effekte und Zustandsbeschreibungen bleiben übersetzungspflichtig.",
+        "typeId": "solflare"
+      },
+      {
+        "value": "Ether Crystal",
+        "sourcePath": "frontend/src/pages/cryptoidRoster.ts",
+        "sourceField": "cryptoidDisplayName.etherCrystal",
+        "reason": "Bestehender Eigenname dieses Cryptoid-Typs; allgemeine Klassen, Effekte und Zustandsbeschreibungen bleiben übersetzungspflichtig.",
+        "typeId": "etherCrystal"
+      },
+      {
+        "value": "BitRock",
+        "sourcePath": "frontend/src/pages/cryptoidRoster.ts",
+        "sourceField": "cryptoidDisplayName.bitrock",
+        "reason": "Bestehender Eigenname dieses Cryptoid-Typs; allgemeine Klassen, Effekte und Zustandsbeschreibungen bleiben übersetzungspflichtig.",
+        "typeId": "bitrock"
+      },
+      {
+        "value": "Stable Core",
+        "sourcePath": "frontend/src/pages/cryptoidRoster.ts",
+        "sourceField": "cryptoidDisplayName.stableCore",
+        "reason": "Bestehender Eigenname dieses Cryptoid-Typs; allgemeine Klassen, Effekte und Zustandsbeschreibungen bleiben übersetzungspflichtig.",
+        "typeId": "stableCore"
+      },
+      {
+        "value": "Meme Swarm",
+        "sourcePath": "frontend/src/pages/cryptoidRoster.ts",
+        "sourceField": "cryptoidDisplayName.memeSwarm",
+        "reason": "Bestehender Eigenname dieses Cryptoid-Typs; allgemeine Klassen, Effekte und Zustandsbeschreibungen bleiben übersetzungspflichtig.",
+        "typeId": "memeSwarm"
+      },
+      {
+        "value": "Ghost Coin",
+        "sourcePath": "frontend/src/pages/cryptoidRoster.ts",
+        "sourceField": "cryptoidDisplayName.ghostCoin",
+        "reason": "Bestehender Eigenname dieses Cryptoid-Typs; allgemeine Klassen, Effekte und Zustandsbeschreibungen bleiben übersetzungspflichtig.",
+        "typeId": "ghostCoin"
+      }
+    ],
+    "factionCodes": [
+      {
+        "value": "X",
+        "sourcePath": "frontend/src/pages/cryptoidRoster.ts",
+        "sourceField": "factionCodes[0]",
+        "reason": "Bestehender stabiler Fraktionscode. Der Code bezeichnet die Fraktion sprachunabhängig; ergänzende Fraktionsbeschreibungen und UI-Sätze bleiben übersetzungspflichtig."
+      },
+      {
+        "value": "Z",
+        "sourcePath": "frontend/src/pages/cryptoidRoster.ts",
+        "sourceField": "factionCodes[1]",
+        "reason": "Bestehender stabiler Fraktionscode. Der Code bezeichnet die Fraktion sprachunabhängig; ergänzende Fraktionsbeschreibungen und UI-Sätze bleiben übersetzungspflichtig."
+      },
+      {
+        "value": "R",
+        "sourcePath": "frontend/src/pages/cryptoidRoster.ts",
+        "sourceField": "factionCodes[2]",
+        "reason": "Bestehender stabiler Fraktionscode. Der Code bezeichnet die Fraktion sprachunabhängig; ergänzende Fraktionsbeschreibungen und UI-Sätze bleiben übersetzungspflichtig."
+      },
+      {
+        "value": "K",
+        "sourcePath": "frontend/src/pages/cryptoidRoster.ts",
+        "sourceField": "factionCodes[3]",
+        "reason": "Bestehender stabiler Fraktionscode. Der Code bezeichnet die Fraktion sprachunabhängig; ergänzende Fraktionsbeschreibungen und UI-Sätze bleiben übersetzungspflichtig."
+      },
+      {
+        "value": "V",
+        "sourcePath": "frontend/src/pages/cryptoidRoster.ts",
+        "sourceField": "factionCodes[4]",
+        "reason": "Bestehender stabiler Fraktionscode. Der Code bezeichnet die Fraktion sprachunabhängig; ergänzende Fraktionsbeschreibungen und UI-Sätze bleiben übersetzungspflichtig."
+      },
+      {
+        "value": "Q",
+        "sourcePath": "frontend/src/pages/cryptoidRoster.ts",
+        "sourceField": "factionCodes[5]",
+        "reason": "Bestehender stabiler Fraktionscode. Der Code bezeichnet die Fraktion sprachunabhängig; ergänzende Fraktionsbeschreibungen und UI-Sätze bleiben übersetzungspflichtig."
+      },
+      {
+        "value": "XR",
+        "sourcePath": "frontend/src/pages/cryptoidRoster.ts",
+        "sourceField": "factionCodes[6]",
+        "reason": "Bestehender stabiler Fraktionscode. Der Code bezeichnet die Fraktion sprachunabhängig; ergänzende Fraktionsbeschreibungen und UI-Sätze bleiben übersetzungspflichtig."
+      },
+      {
+        "value": "VX",
+        "sourcePath": "frontend/src/pages/cryptoidRoster.ts",
+        "sourceField": "factionCodes[7]",
+        "reason": "Bestehender stabiler Fraktionscode. Der Code bezeichnet die Fraktion sprachunabhängig; ergänzende Fraktionsbeschreibungen und UI-Sätze bleiben übersetzungspflichtig."
+      },
+      {
+        "value": "ZX",
+        "sourcePath": "frontend/src/pages/cryptoidRoster.ts",
+        "sourceField": "factionCodes[8]",
+        "reason": "Bestehender stabiler Fraktionscode. Der Code bezeichnet die Fraktion sprachunabhängig; ergänzende Fraktionsbeschreibungen und UI-Sätze bleiben übersetzungspflichtig."
+      },
+      {
+        "value": "Q7",
+        "sourcePath": "frontend/src/pages/cryptoidRoster.ts",
+        "sourceField": "factionCodes[9]",
+        "reason": "Bestehender stabiler Fraktionscode. Der Code bezeichnet die Fraktion sprachunabhängig; ergänzende Fraktionsbeschreibungen und UI-Sätze bleiben übersetzungspflichtig."
+      }
+    ]
+  }
+}

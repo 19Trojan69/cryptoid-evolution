@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-09",
+  "scope": "Localized dynamic cinematic crawl, existing narration preserved",
+  "newTranslationSources": 0,
+  "languages": 19,
+  "scenes": 150,
+  "cuesPerLanguage": 789,
+  "checkedCueLocalePairs": 14991,
+  "verification": {
+    "storyAudioLocalizationSequenceTests": {
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0
+    },
+    "frontendTypeScript": "passed",
+    "fixtureTypeScript": "passed: 0 diagnostics",
+    "browserRunnerSyntax": "passed",
+    "browserExecution": "not available locally; deferred to CI"
+  },
+  "behavior": [
+    "Complete existing target-language cues feed both the cinematic canvas and DOM subtitles.",
+    "Target lines occupy the original cue intervals; narration, scene duration, boss contact and reveal clocks remain unchanged.",
+    "Absent, malformed or pending target chunks display no English canvas crawl.",
+    "Late chunks, retries, font readiness and language changes rebuild only the text layout, without replaying narration or rebuilding the backdrop.",
+    "Grapheme segmentation protects combining marks; Thai words keep shaping during the distant vortex effect.",
+    "Browser fixture renders two deterministic frames per locale/profile at the longest local campaign and final-boss cue, using actual renderer and artwork and no audio object or timer."
+  ],
+  "sourceHashes": {
+    "frontend/src/pages/story/StoryBriefing.tsx": "22c09c9fe24cdc10aade9dcfeffcad1f04235ed135adcc8e0efd681ae4be34f7",
+    "frontend/src/pages/story/cinematic.js": "46ef70d8569c62cfa7d6f330007c093c1f980364a4e3ec13a9c6b2543e2316d7",
+    "frontend/src/pages/story/cinematic.d.ts": "3540477927afa6b290bab1f7ffa52571345d101cf218fbc244729e99e45dade9",
+    "frontend/src/pages/story/storyLocalization.ts": "bece12d998ade9d7682662f215d47ab4969908d873fc25caeb5d8521498874b0",
+    "frontend/src/pages/story/storyTextLayout.js": "175d1c13fffb3098dc7f019a1d48dd258b8f21a13a1706adc71e96bcc689a8d5",
+    "frontend/src/pages/story/storyTextLayout.d.ts": "0d550451896a0c81c6ddd3ca2347d756ba46831663916fa100f57c3dfa10022d",
+    "frontend/src/pages/story/storyLocalization.test.mjs": "34bb2fc4f1159b8ec9dc678899e4ea266f422a9279a763871eb73b567e4f8496",
+    "frontend/src/pages/story/storyAudio.test.mjs": "7ae04de43dfbe6fd7bcc6444498f9cae576c1fc497ce9772e2ba4b8a35679fbe",
+    "frontend/scripts/fixtures/localization-browser.tsx": "61a1a717ea2861e01d2b56a09b8707efa5bed3ec5f49a7e4bdf0eade825821fa",
+    "frontend/scripts/localization-browser.mjs": "d8128d93de3873d597f17704a75a22a423df1d594545c996e8b4a868d3a3781c"
+  }
+}

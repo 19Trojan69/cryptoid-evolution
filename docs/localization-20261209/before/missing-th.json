@@ -1,0 +1,2069 @@
+[
+  {
+    "id": 0,
+    "source": " · {value0} Beträge fehlen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 1,
+    "source": " Test-Pi",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 2,
+    "source": ". Trage den belegten Kurs dieses Zeitpunkts ein.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 3,
+    "source": "· Bester Lauf:",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 4,
+    "source": "· Konto:",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 5,
+    "source": "· verifiziert",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 6,
+    "source": "(Level",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 7,
+    "source": "(Wien). Speicherung: 90 Tage.",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 8,
+    "source": ") · Bisheriger V2-Rekord:",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 9,
+    "source": "{size} KiB",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 10,
+    "source": "@{value0} ist für diesen Admin-Bereich nicht freigeschaltet.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 11,
+    "source": "← Schnellzugriff",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 14,
+    "source": "Abmelden",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 15,
+    "source": "Account deletion must be enabled on the server.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 16,
+    "source": "Admin-Seiten",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 17,
+    "source": "Admin-Testläufe schreiben keine Rekorde, Shards, Käufe oder Belohnungen gut.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 18,
+    "source": "Admin-Zentrale",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 19,
+    "source": "aktive Nutzung",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 20,
+    "source": "Aktive Nutzung",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 21,
+    "source": "Aktualisieren",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx",
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 22,
+    "source": "Alle 50 Bosse",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 23,
+    "source": "Alle Modelle, Stufen und Waffen stehen im Test zur Verfügung.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 24,
+    "source": "Alle Raumschiffe",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 25,
+    "source": "Alle Verwaltungsaktionen erfordern dein serverseitig bestätigtes Pi-Eigentümerkonto. Eine normale Spieleranmeldung erteilt keine Admin-Rechte.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 26,
+    "source": "Alle Vorgänge",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 28,
+    "source": "Ältere Vorgänge ohne gesicherte Netzwerkangabe erscheinen hier.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 29,
+    "source": "angezeigte Level mit jeweils neun Blocks, Boss und Bonusrunde.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 30,
+    "source": "Anteil",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 33,
+    "source": "App-Käufe und ihre Zahlungseingänge. Andere Überweisungen in deine private Wallet sind hier nicht enthalten.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 34,
+    "source": "App-Vorgang: {value0}",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 35,
+    "source": "Aufrufe",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 36,
+    "source": "Aufrufe sind keine eindeutigen Personen: Neuladen zählt erneut. Aktive Zeit wird in maximal 30-Sekunden-Beiträgen geschätzt; versteckte Seiten und mehr als 60 Sekunden ohne Eingabe werden nicht mitgezählt. Teilintervalle, Verbindungsabbrüche und blockierte Erfassung können zu Unterzählung führen. Browserangaben sind technische Hinweise, keine bestätigten Identitäten; automatisierte oder gefälschte Aufrufe können nicht vollständig ausgeschlossen werden. Admin- und Rechtstextseiten werden nicht gezählt.",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 37,
+    "source": "Ausgewähltes Schiff testen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 39,
+    "source": "Beide",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 40,
+    "source": "Belegnummer",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 41,
+    "source": "Berechtigung wird geprüft …",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 42,
+    "source": "Bereit zum Testen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 43,
+    "source": "Bericht als Text anzeigen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 44,
+    "source": "Bericht kopieren",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 45,
+    "source": "Bericht kopiert. Du kannst ihn jetzt hier im Chat einfügen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 46,
+    "source": "Best run",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 47,
+    "source": "bestätigt",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 48,
+    "source": "Bestätigt",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 49,
+    "source": "Bestätigte Eingänge",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 50,
+    "source": "Bestätigte Zahlungseingänge",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 51,
+    "source": "Bewertung speichern",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 52,
+    "source": "Bewertungszeitpunkt:",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 53,
+    "source": "Bitte den markierten Bericht über das Kopiermenü kopieren.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 54,
+    "source": "Bitte die Auswahl und Eingaben prüfen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 55,
+    "source": "Bitte diesen markierten Teil über das Kopiermenü kopieren und im Chat einfügen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 56,
+    "source": "Bitte zuerst den Wallet-Eingang mit Mainnet abgleichen. Ein aktueller Kurs wird nicht als historischer Eingangskurs verwendet.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 58,
+    "source": "Block starten",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 59,
+    "source": "Bonusrunde starten",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 61,
+    "source": "Boss starten",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 62,
+    "source": "Bosse",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 63,
+    "source": "Browser",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 64,
+    "source": "Browser-Verteilung",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 67,
+    "source": "Career score",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 68,
+    "source": "Career score and best run will be deleted. Saved progress, ships and purchases are retained.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 70,
+    "source": "Checking permission…",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 71,
+    "source": "Confirm deletion",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 73,
+    "source": "CRYPTOID EVOLUTION",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 74,
+    "source": "CSV herunterladen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 75,
+    "source": "CSV ready. Use Save or Share if the download does not start.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 76,
+    "source": "Datei herunterladen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 77,
+    "source": "Datei teilen / sichern",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 78,
+    "source": "Datenbank",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 79,
+    "source": "Deine Rekorde im {value0} wurden zurückgesetzt.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 80,
+    "source": "Deine Testnet-Spielrunden werden vom Start an technisch aufgezeichnet. Die letzten zwei Läufe bleiben als Datei auslesbar. Es wird nichts automatisch versendet.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 81,
+    "source": "Delete entire account",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 82,
+    "source": "Delete high scores",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 83,
+    "source": "Delete high scores on this network",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 84,
+    "source": "Der aktuelle Ablauf umfasst",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 85,
+    "source": "Der Kurs am Wallet-Eingang wird als zeitnaher Referenzkurs gespeichert. Fehlt ein belegter Kurs, bleibt der Wert als nicht verfügbar gekennzeichnet. Der Kurs bei Zahlungsbeginn wird separat ausgewiesen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 86,
+    "source": "Details",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 87,
+    "source": "Die Admin-Zentrale ist nur für dein verifiziertes Eigentümerkonto zugänglich.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 88,
+    "source": "Die Anfrage konnte nicht abgeschlossen werden. Bitte erneut versuchen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 89,
+    "source": "Die Aufzeichnung wurde an einer Speicher- oder Zeitgrenze beendet.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 90,
+    "source": "Die bereitgestellte Datei ist abgelaufen. Dein gespeicherter Lauf bleibt erhalten. Bereite die Datei erneut vor.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 91,
+    "source": "Die Datei wurde an das Teilen-Menü übergeben.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 92,
+    "source": "Die Pi-Anmeldung ist abgelaufen. Bitte erneut anmelden.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 93,
+    "source": "Die Prüfung bestätigt den Zugriff und die Konfiguration. Sie führt keinen Kauf durch.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 94,
+    "source": "Die vollständige Aufzeichnung konnte nicht gespeichert werden.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 95,
+    "source": "Die Zahlungsanbindung zeigt die technische Konfiguration. Den Freigabestand der Käufe und NFTs findest du unter Übersicht.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 96,
+    "source": "Die Zahlungsdaten konnten nicht eindeutig bestätigt werden. Bitte den Wallet-Eingang zuerst prüfen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 97,
+    "source": "Diesen Teil kopieren",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 98,
+    "source": "Dieser Ton konnte nicht gestartet werden. Bitte erneut antippen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 99,
+    "source": "Direct EUR quote from provider",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 100,
+    "source": "Direkt starten",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 101,
+    "source": "Download angefordert. Falls keine Datei erscheint, nutze Gesamtlauf als Text anzeigen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 102,
+    "source": "Echte Pi",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 103,
+    "source": "Eigene Rekorde zurücksetzen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 104,
+    "source": "Eigentümerkonto",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 105,
+    "source": "Ein Button startet den jeweiligen Boss mit deiner Testauswahl.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 106,
+    "source": "Ein Download enthält den Gesamtlauf, die gesicherten letzten Ereignisse sowie Fehler- und Neustartdaten. Bei einem harten Prozessabbruch kann der letzte noch nicht geschriebene Moment fehlen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 108,
+    "source": "Eingeschränkt",
+    "language": "de",
+    "files": [
+      "pages/AdminIntegrationHealth.tsx"
+    ]
+  },
+  {
+    "id": 109,
+    "source": "Einträge",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 110,
+    "source": "Erneut lesen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 111,
+    "source": "Erreichbar",
+    "language": "de",
+    "files": [
+      "pages/AdminIntegrationHealth.tsx"
+    ]
+  },
+  {
+    "id": 112,
+    "source": "EUR je Pi",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 113,
+    "source": "EUR-Bewertung am Wallet-Eingang",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 114,
+    "source": "EUR-Bewertung zum Wallet-Eingangszeitpunkt gespeichert.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 115,
+    "source": "Extern",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 116,
+    "source": "Externe Browser",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 117,
+    "source": "Find player",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 118,
+    "source": "Finish the active mission before deleting high scores.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 119,
+    "source": "Full Pi name",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 120,
+    "source": "Für diesen Lauf ist nur die unabhängige Sicherung der letzten Ereignisse verfügbar.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 121,
+    "source": "Für diesen Lauf wurde kein Abschluss gespeichert.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 122,
+    "source": "Für dieses Pi-Konto ist kein Admin-Zugriff freigeschaltet.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 123,
+    "source": "Gesamtlauf · Teil {part} von {total}",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 124,
+    "source": "Gesamtlauf bereit. Tippe jetzt auf Datei teilen / sichern oder Datei herunterladen. Falls nichts passiert, nutze Gesamtlauf als Text anzeigen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 125,
+    "source": "Geschützter Eigentümerzugriff",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 126,
+    "source": "Gespeicherter Gegenwert:",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 129,
+    "source": "I confirm deletion of the displayed high scores.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 130,
+    "source": "Ich möchte meine Rekorde in diesem Netzwerk zurücksetzen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 131,
+    "source": "Im Pi-Blockchain-Explorer öffnen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 132,
+    "source": "In diesem Browser sind keine auswertbaren Einträge vorhanden.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 133,
+    "source": "Karrierepunkte:",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 134,
+    "source": "Kein Admin-Zugriff",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 135,
+    "source": "Keine Einträge für diese Auswahl",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 137,
+    "source": "Keines",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 138,
+    "source": "Konfiguriert",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 139,
+    "source": "Kopiere die nummerierten Teile der Reihe nach in den Chat. Jeder Teil gehört zum vollständigen Lauf.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 140,
+    "source": "Kursquelle",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 141,
+    "source": "Letzte {value0} Tage",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 142,
+    "source": "Letzte 24 Stunden",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 145,
+    "source": "Lokaler Bericht",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 147,
+    "source": "Mainnet-Zahlungsanbindung",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 148,
+    "source": "Manage players",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 149,
+    "source": "Mit deinem Pi-Konto anmelden",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 150,
+    "source": "Mit Mainnet abgleichen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 151,
+    "source": "Mit Pi anmelden",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 152,
+    "source": "Mit Testnet abgleichen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 153,
+    "source": "Nächste",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 154,
+    "source": "Nächster Teil",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 156,
+    "source": "Network",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 157,
+    "source": "Netzwerk:",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 159,
+    "source": "Nicht bestätigt",
+    "language": "de",
+    "files": [
+      "pages/AdminIntegrationHealth.tsx"
+    ]
+  },
+  {
+    "id": 160,
+    "source": "Nicht eingerichtet",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 161,
+    "source": "Nicht erkennbar",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 164,
+    "source": "Noch keine {value0}-Zahlungen für diesen Filter gespeichert.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 167,
+    "source": "Nur deine Score-Werte in diesem Netzwerk werden auf null gesetzt. Spielstand, Shards, Käufe und das andere Netzwerk bleiben erhalten. Der ältere gemeinsame Archivrekord bleibt unverändert.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 168,
+    "source": "Nur für dein verifiziertes Eigentümerkonto. Gelesen werden vorhandene technische Einträge aus diesem Browser. Der Bericht wird nicht automatisch versendet.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 169,
+    "source": "Nur stündliche Summen. Keine Namen, Pi-IDs, IP-Adressen, Besuchskennungen, Cookies oder Fingerprints in dieser Statistik. Keine Verknüpfung mit Anmeldung, Zahlungen oder Bestenliste.",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 170,
+    "source": "Offen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 171,
+    "source": "Öffne diesen Bereich möglichst im bisherigen Pi-Browser-Tab des betroffenen Spiels.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 172,
+    "source": "Öffnen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 180,
+    "source": "Permanently remove player account",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 181,
+    "source": "Pi Browser",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 182,
+    "source": "Pi-Sitzung erneut geprüft.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 183,
+    "source": "Pi-Zugriff wird geprüft …",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 184,
+    "source": "Player not found.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 188,
+    "source": "Quelle oder Beleg zum historischen Kurs",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 189,
+    "source": "Raumschiff",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 190,
+    "source": "Re-enter the Pi name to confirm",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 192,
+    "source": "Rekorde werden geladen …",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 195,
+    "source": "Save CSV",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 196,
+    "source": "Schiffsmodelle",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 197,
+    "source": "Schiffsstufe",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 198,
+    "source": "Schiffsstufen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 199,
+    "source": "Schnellzugriff",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 200,
+    "source": "Seite",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 201,
+    "source": "Select the correct player",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 202,
+    "source": "Share CSV",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 203,
+    "source": "Sitzung erneut prüfen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 204,
+    "source": "Sitzung prüfen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 205,
+    "source": "Sounds & Musik testen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 207,
+    "source": "Spielabschnitte",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 208,
+    "source": "Spielansicht",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 209,
+    "source": "Start-Power-up",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 210,
+    "source": "Startseite",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 211,
+    "source": "Statistik nicht verfügbar. Bitte Anmeldung prüfen und erneut versuchen.",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 212,
+    "source": "Statistik wird geladen …",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 214,
+    "source": "Status nicht abrufbar. Bitte Pi-Anmeldung prüfen und erneut abrufen.",
+    "language": "de",
+    "files": [
+      "pages/AdminIntegrationHealth.tsx"
+    ]
+  },
+  {
+    "id": 215,
+    "source": "Storniert",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 216,
+    "source": "Störung",
+    "language": "de",
+    "files": [
+      "pages/AdminIntegrationHealth.tsx"
+    ]
+  },
+  {
+    "id": 217,
+    "source": "Stunde",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 218,
+    "source": "Summen über alle ausgewählten Tage, keine individuellen Besuchszeiten.",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 220,
+    "source": "Tag (Wien)",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 221,
+    "source": "Tagesübersicht",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 222,
+    "source": "Technische Details anzeigen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 223,
+    "source": "Technische Rohdaten (API)",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 224,
+    "source": "Teil {part} wurde kopiert. Füge ihn im Chat ein.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 225,
+    "source": "Teilen ist in diesem Browser nicht verfügbar. Nutze Datei herunterladen oder Gesamtlauf als Text anzeigen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 226,
+    "source": "Teilen wurde abgebrochen. Dein gespeicherter Lauf bleibt erhalten.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 227,
+    "source": "Test payment: no monetary value",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 229,
+    "source": "Testauswahl",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 230,
+    "source": "Testnet-Zahlungsanbindung",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 231,
+    "source": "The export includes all pages for the selected network and status.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 232,
+    "source": "The high scores were deleted.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 233,
+    "source": "The player account was deleted.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 234,
+    "source": "The player requested deletion of their entire account.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 236,
+    "source": "This account contains data on the other network. This panel cannot delete that data.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 240,
+    "source": "This removes the account profile, saved games, leaderboard records, community content and sessions. Payment references are retained without a player link to prevent duplicate credits.",
+    "language": "de",
+    "files": [
+      "pages/AdminPlayers.tsx"
+    ]
+  },
+  {
+    "id": 241,
+    "source": "Tippe auf einen Ton, um ihn abzuspielen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 242,
+    "source": "Ton stoppen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 244,
+    "source": "Umgebung",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 245,
+    "source": "Unbekannt",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 246,
+    "source": "Ungeklärt",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 247,
+    "source": "unpausierte Spielansicht",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 248,
+    "source": "Use your browser menu to save or share the file.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 250,
+    "source": "Verteilung nach Tageszeit (Wien)",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 251,
+    "source": "Vorhandene technische Einträge wurden gelesen.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 252,
+    "source": "Vorherige",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 253,
+    "source": "Vorheriger Teil",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 254,
+    "source": "Waffe",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 256,
+    "source": "Wallet-Eingang = bestätigter Blockchain-Zeitpunkt. Der App-Abschluss wird getrennt angezeigt. Alle Uhrzeiten: Wien.",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 257,
+    "source": "Wallet-Eingang: {value0}",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 259,
+    "source": "White-Screen-Bericht herunterladen",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 260,
+    "source": "White-Screen-Diagnose",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 261,
+    "source": "Wiedergabe: {value0}",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 263,
+    "source": "Wird geprüft …",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 264,
+    "source": "Zahlungen werden geladen …",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 265,
+    "source": "Zahlungsdetails",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 266,
+    "source": "Zahlungseingänge",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 267,
+    "source": "Zahlungsnetzwerk",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 268,
+    "source": "Zeitraum",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 269,
+    "source": "Zugriff & Verbindung",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 270,
+    "source": "Zugriffsstatistik – ohne persönliche Nutzungsverläufe",
+    "language": "de",
+    "files": [
+      "pages/AdminUsage.tsx"
+    ]
+  },
+  {
+    "id": 271,
+    "source": "Zum normalen Spiel",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 272,
+    "source": "Zur Bestätigung deinen Pi-Namen eingeben:",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 273,
+    "source": "Zur Liste",
+    "language": "de",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 320,
+    "source": "Advanced",
+    "language": "en",
+    "files": [
+      "pages/AdminPage.tsx",
+      "pages/PremiumBossNftPreview.tsx"
+    ]
+  },
+  {
+    "id": 496,
+    "source": "Complete this activity to earn points",
+    "language": "en",
+    "files": [
+      "pages/EngagementTasksPage.tsx"
+    ]
+  },
+  {
+    "id": 534,
+    "source": "CSV ready. Use Save or Share if the download does not start.",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 551,
+    "source": "Demo App Tasks",
+    "language": "en",
+    "files": [
+      "pages/EngagementTasksPage.tsx"
+    ]
+  },
+  {
+    "id": 559,
+    "source": "Direct EUR quote from provider",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 588,
+    "source": "Elite",
+    "language": "en",
+    "files": [
+      "pages/AdminPage.tsx",
+      "pages/PremiumBossNftPreview.tsx"
+    ]
+  },
+  {
+    "id": 610,
+    "source": "Engagement is a broad concept, like visiting the app to taking specific actions within its interface. In the future, individual apps will guide you through the specific interactions that define their unique engagement criteria.",
+    "language": "en",
+    "files": [
+      "pages/EngagementTasksPage.tsx"
+    ]
+  },
+  {
+    "id": 615,
+    "source": "EUR method",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 681,
+    "source": "Historical Pi price (EUR)",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 682,
+    "source": "Historical Pi price (USD)",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 683,
+    "source": "Historical price",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 709,
+    "source": "IRRA pricing is for demo purposes.",
+    "language": "en",
+    "files": [
+      "components/ProductCard.tsx"
+    ]
+  },
+  {
+    "id": 821,
+    "source": "New engagement task available",
+    "language": "en",
+    "files": [
+      "pages/EngagementTasksPage.tsx"
+    ]
+  },
+  {
+    "id": 908,
+    "source": "Pay with IRRA",
+    "language": "en",
+    "files": [
+      "components/ProductCard.tsx"
+    ]
+  },
+  {
+    "id": 909,
+    "source": "Pay with Pi",
+    "language": "en",
+    "files": [
+      "components/ProductCard.tsx"
+    ]
+  },
+  {
+    "id": 952,
+    "source": "POWER ITEM",
+    "language": "en",
+    "files": [
+      "components/ProductCard.tsx"
+    ]
+  },
+  {
+    "id": 966,
+    "source": "Price source",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 967,
+    "source": "Price timestamp",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 973,
+    "source": "Product ID",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 987,
+    "source": "Purchase time",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 988,
+    "source": "Purchase value (EUR)",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 989,
+    "source": "Purchase value (USD)",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 1035,
+    "source": "Return to Launchpad",
+    "language": "en",
+    "files": [
+      "pages/EngagementTasksPage.tsx"
+    ]
+  },
+  {
+    "id": 1050,
+    "source": "Save CSV",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 1088,
+    "source": "Share CSV",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 1140,
+    "source": "Single Laser",
+    "language": "en",
+    "files": [
+      "pages/AdminPage.tsx"
+    ]
+  },
+  {
+    "id": 1184,
+    "source": "Tap",
+    "language": "en",
+    "files": [
+      "pages/EngagementTasksPage.tsx"
+    ]
+  },
+  {
+    "id": 1186,
+    "source": "Tap the Button",
+    "language": "en",
+    "files": [
+      "pages/EngagementTasksPage.tsx"
+    ]
+  },
+  {
+    "id": 1187,
+    "source": "Tap the new button",
+    "language": "en",
+    "files": [
+      "pages/EngagementTasksPage.tsx"
+    ]
+  },
+  {
+    "id": 1192,
+    "source": "Test payment: no monetary value",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 1249,
+    "source": "The export includes all pages for the selected network and status.",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 1318,
+    "source": "To demonstrate this mechanism on the Testnet, we have simplified the process: for this test app, engagement is defined by simply pushing the buttons below.",
+    "language": "en",
+    "files": [
+      "pages/EngagementTasksPage.tsx"
+    ]
+  },
+  {
+    "id": 1344,
+    "source": "Unlock {countdown}",
+    "language": "en",
+    "files": [
+      "pages/EngagementTasksPage.tsx"
+    ]
+  },
+  {
+    "id": 1352,
+    "source": "Use your browser menu to save or share the file.",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  },
+  {
+    "id": 1356,
+    "source": "Username",
+    "language": "en",
+    "files": [
+      "locales/uiKeys.json"
+    ]
+  }
+]

@@ -13,6 +13,7 @@ import { shipSaveNetwork } from "./shipFleet";
 import { BOSS_NFT_PREVIEW_PAGE_SIZE as pageSize } from "../../../backend/src/nftPreviewLimits";
 import { BOSS_STICKER_COUNT } from "../../../backend/src/rewardRules";
 import NftCardCover from "./NftCardCover";
+import NftLocalizedText, { useNftCopy } from './NftLocalizedText';
 import { NftMusicButton } from "./NftMusic";
 import "./bossNftGallery.css";
 import "./bossNftPreview.css";
@@ -41,6 +42,7 @@ function CardDetail({ card, edition, saving, saveError, onInterest, onClose }: {
 }) {
   const { locale, t } = useLocale();
   const copy = bossNftPreviewCopy(locale);
+  const nft = useNftCopy();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const progressId = useId();
@@ -68,15 +70,15 @@ function CardDetail({ card, edition, saving, saveError, onInterest, onClose }: {
       <div className="nft-preview-panel">
         <header className="nft-preview-heading">
           <div>
-            <span className="nft-preview-edition">{name}</span>
-            <h2 id={titleId}>{bossName(card.id)}</h2>
+            <span className="nft-preview-edition"><NftLocalizedText source={name} /></span>
+            <h2 id={titleId}>{bossName(card.id, locale)}</h2>
           </div>
           <button className="nft-preview-close" type="button" aria-label={t("Close")} onClick={onClose}>×</button>
         </header>
         <div className="nft-preview-content">
-          <p className="nft-preview-story" lang="en">{card.story}</p>
+          <p className="nft-preview-story"><NftLocalizedText source={card.story} /></p>
           <figure className="nft-preview-figure">
-            <img src={cardImage(card)} width={540} height={720} decoding="async" alt={`${bossName(card.id)} · ${name}`} />
+            <img src={cardImage(card)} width={540} height={720} decoding="async" alt={`${bossName(card.id, locale)} · ${nft.text(name) ?? t('NFTs')}`} />
             <figcaption>{copy.artwork}</figcaption>
           </figure>
           <section className="nft-preview-progress">
@@ -113,7 +115,7 @@ function InterestSummary({ summary }: { summary: InterestCount[] }) {
   return <details className="boss-nft-state nft-preview-summary">
     <summary>{copy.interestCount}</summary>
     {summary.length ? <dl>
-      {summary.map(({ id, count }) => <div key={id}><dt>{bossName(id)}</dt><dd>{number(count)}</dd></div>)}
+      {summary.map(({ id, count }) => <div key={id}><dt>{bossName(id, locale)}</dt><dd>{number(count)}</dd></div>)}
     </dl> : <p>{copy.noInterest}</p>}
   </details>;
 }
@@ -126,6 +128,7 @@ function BossCardSlots({ cards = [], edition, page, onOpen }: {
 }) {
   const { locale, t } = useLocale();
   const copy = bossNftPreviewCopy(locale);
+  const nft = useNftCopy();
   const number = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2, useGrouping: false }).format;
   const start = (page - 1) * pageSize;
   const ids = Array.from({ length: Math.min(pageSize, BOSS_STICKER_COUNT - start) }, (_, index) => start + index + 1);
@@ -134,9 +137,9 @@ function BossCardSlots({ cards = [], edition, page, onOpen }: {
       const card = cards.find(entry => entry.id === id && entry.defeated);
       return <li key={id}>
         {card && onOpen ? <button className="nft-preview-tile" type="button"
-          aria-label={`${bossName(id)} · ${bossNftEditions[edition].name}`} aria-haspopup="dialog" onClick={() => onOpen(id)}>
+          aria-label={`${bossName(id, locale)} · ${nft.text(bossNftEditions[edition].name) ?? t('NFTs')}`} aria-haspopup="dialog" onClick={() => onOpen(id)}>
           <img src={cardImage(card)} width={540} height={720} decoding="async" loading="lazy" alt="" />
-          <span><strong>{bossName(id)}</strong>{card.interested && <small>{copy.interested}</small>}</span>
+          <span><strong>{bossName(id, locale)}</strong>{card.interested && <small>{copy.interested}</small>}</span>
         </button> : <NftCardCover number={number(id)} label={t("Locked")} />}
       </li>;
     })}
@@ -259,7 +262,7 @@ function TestnetBossNftPreview() {
     </header>
     <div className="boss-nft-editions" role="group" aria-label={gallery.title}>
       {(["victory", "holo"] as const).map(tab => <button key={tab} type="button" aria-pressed={edition === tab}
-        onClick={() => navigateCards(tab, 1)}>{bossNftEditions[tab].name}</button>)}
+        onClick={() => navigateCards(tab, 1)}><NftLocalizedText source={bossNftEditions[tab].name} retryable={false} /></button>)}
     </div>
     <p className="nft-card-count">{t("{count} card designs", { count: number(BOSS_STICKER_COUNT) })}</p>
     {!busy && user

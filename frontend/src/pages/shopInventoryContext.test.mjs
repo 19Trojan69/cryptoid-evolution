@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
+import { getLocalizationFailures, languages, resetLocalizationFailures, translate } from '../i18n.ts';
+import { hangarCatalog } from '../../../backend/src/hangarCatalog.ts';
 
 // Execute the actual Shop callbacks/effect with isolated transport and React
 // dependency scheduling. No browser save, Pi session or account is modified.
@@ -40,6 +42,7 @@ function harness() {
     setInventory: value => { state.inventory = value; }, setLoadoutMessage: value => state.messages.push(value),
     setNewCards() { throw Error('No card grants belong to this isolated inventory read'); },
     requireAuth() { throw Error('Already signed in'); },
+    t: value => value,
     piPurchaseAllowed: () => true, orderProduct: (...args) => callbacks.push(args.at(-1)),
     shipSaveNetwork: 'mainnet', ownerTestnet: false, catalogReady: true, mainnetReleased: true, isLoading: false,
   };
@@ -65,6 +68,30 @@ function harness() {
   };
   return { state, requests, callbacks, shared, render, unmount: () => cleanup?.() };
 }
+
+test('all 19 languages localize only the Shop memo name while preserving product ids, amounts and confirmation callbacks', () => {
+  const offer = hangarCatalog.find(item => item.kind === 'power');
+  assert.ok(offer);
+  assert.equal(Object.keys(languages).length, 19);
+  resetLocalizationFailures();
+  for (const locale of Object.keys(languages)) for (const network of ['mainnet', 'testnet']) {
+    const h = harness(), orders = [];
+    h.shared.t = source => translate(locale, source);
+    h.shared.shipSaveNetwork = network;
+    h.shared.orderProduct = (...args) => orders.push(args);
+    const api = h.render('localized-pilot');
+    api.buyPiOffer(offer, { quantity: 5, total: 0.1 });
+    api.buyPiOffer({ ...offer, name: undefined });
+    const networkLabel = network === 'testnet' ? 'Test-Pi' : 'Pi';
+    assert.equal(orders[0][0], `Cryptoid ${translate(locale, offer.name)} · 5 × · ${networkLabel}`);
+    assert.deepEqual(orders[0].slice(1, 3), [0.1, { productId: offer.id, quantity: 5, powerModel: 1 }]);
+    assert.equal(orders[1][0], `Cryptoid ${offer.id} · ${networkLabel}`, 'a missing display name must preserve the technical product id');
+    assert.deepEqual(orders[1].slice(1, 3), [offer.pricePi, { productId: offer.id }]);
+    assert.ok(orders.every(order => typeof order[3] === 'function'));
+  }
+  assert.deepEqual(getLocalizationFailures(), []);
+  resetLocalizationFailures();
+});
 
 test('direct A-to-B account switch refetches inventory and rejects the late A result', async () => {
   const h = harness(); h.render('pilot-a'); h.render('pilot-b');
@@ -239,5 +266,21 @@ test('current owner and guest retain manual card continuation and presentation r
     const second = h.render(owner); second.commit();
     assert.equal(second.cards[0].key, 'nova-wing-2');
     assert.deepEqual(h.state.remembered, [{ uid: owner, key: 'nova-wing-1' }, { uid: owner, key: 'nova-wing-2' }]);
+  }
+});
+
+
+test('all 19 languages keep an absent hangar status empty without translating an empty source', () => {
+  for (const locale of Object.keys(languages)) {
+    resetLocalizationFailures();
+    const calls = [];
+    const t = (source, params) => { calls.push(source); return translate(locale, source, params); };
+    assert.equal(evaluate(initializer('hangarMessageText'), { hangarMessage: '', t }), '', locale);
+    assert.deepEqual(calls, [], `${locale}: absent status must not enter the catalog`);
+    assert.equal(evaluate(initializer('hangarMessageText'), { hangarMessage: 'Saved to your Pi account.', t }),
+      translate(locale, 'Saved to your Pi account.'), locale);
+    assert.equal(evaluate(initializer('hangarMessageText'), { hangarMessage: { ship: 'Grey Scout', status: 'EQUIPPED', count: 2 }, t }),
+      `Grey Scout · ${translate(locale, 'EQUIPPED')} ×2`, locale);
+    assert.deepEqual(getLocalizationFailures(), [], `${locale}: valid status rendering must not cause a fallback`);
   }
 });

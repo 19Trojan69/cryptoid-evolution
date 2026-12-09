@@ -1,0 +1,5469 @@
+{
+  "schemaVersion": 1,
+  "testnetBase": "cf6d644238d63ac3928d843165538bc13a0d67d0",
+  "note": "Sparse-checkout-excluded build/test assets materialized from verified exact Testnet Git blobs. No artwork, recordings, or music changed. Binary bytes from another worktree reused only when Git blob identity matches.",
+  "count": 910,
+  "bytes": 234872146,
+  "files": [
+    {
+      "file": "frontend/public/badges/final-boss.svg",
+      "testnetBlob": "c1beda4409e12a07e4c74979ecd05dfb5893affc",
+      "bytes": 564,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/badges/first-boss.svg",
+      "testnetBlob": "ecf83c6bfe087a47381a99c8a94c8e47fca164a6",
+      "bytes": 551,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/badges/full-fleet.svg",
+      "testnetBlob": "73aa4478584a4f7900710919cc6130551286a9f0",
+      "bytes": 490,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/badges/high-combo.svg",
+      "testnetBlob": "596e877a742f2bf5005f4893c571bd6257418267",
+      "bytes": 508,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/badges/perfect-formation.svg",
+      "testnetBlob": "4b1671abe786dc369b64f85a3290736bdde17999",
+      "bytes": 512,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/badges/ten-bosses.svg",
+      "testnetBlob": "fbb6ec574ce3e0551853ab94241201b37f4cdc43",
+      "bytes": 1135,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/amber-galaxy.png",
+      "testnetBlob": "5be9c769b79641e77ac61be97901cec891af7a1d",
+      "bytes": 2619201,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/blue-nebula.png",
+      "testnetBlob": "ce84343a5be7e6b831780d693eb5dc444fe3b626",
+      "bytes": 2196323,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/ringed-world.png",
+      "testnetBlob": "950ed12992590df3fcd751d8a73b0ff2c2e26e01",
+      "bytes": 2069346,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-01.webp",
+      "testnetBlob": "8404a6de2202811892496a14f2f3d2391806da68",
+      "bytes": 383034,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-02.webp",
+      "testnetBlob": "8f188158f5daa73831267a7dc8505446b92b3a07",
+      "bytes": 390628,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-03.webp",
+      "testnetBlob": "fe77f247d66ab98f1b7c8a9cf4b093254618b455",
+      "bytes": 591430,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-04.webp",
+      "testnetBlob": "8d554428fa68612e7557e9dd9639d93727a731db",
+      "bytes": 416892,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-05.webp",
+      "testnetBlob": "5bb9c24d1c7e71f1f72e5662f63847fb18f91968",
+      "bytes": 464946,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-06.webp",
+      "testnetBlob": "34820c599cb6741b7b7453a39ed4ecef5c05426e",
+      "bytes": 479256,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-07.webp",
+      "testnetBlob": "2acb475e1e4299eed0496d4cf94ed0ac3a6688a4",
+      "bytes": 396492,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-08.webp",
+      "testnetBlob": "9ec8505364aba12b7885d87cbdb9dd0bad39c5cc",
+      "bytes": 349872,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-09.webp",
+      "testnetBlob": "b902c788a395a8eed5faa10182874f5e6ae56ac5",
+      "bytes": 484540,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-10.webp",
+      "testnetBlob": "07b2c968e30b8b73c0ab16f3851253b37ca352ad",
+      "bytes": 403660,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-11.webp",
+      "testnetBlob": "4a2ad50be690c6bae42d06b2f4b931b562d708d9",
+      "bytes": 391314,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-12.webp",
+      "testnetBlob": "e2d695838906acf95b010ce1a3304fb836883e60",
+      "bytes": 399266,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-13.webp",
+      "testnetBlob": "faaba87446386a3fee7a770725a317000c83be8c",
+      "bytes": 352278,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-14.webp",
+      "testnetBlob": "ae49df9ffd94e9a4d0c0b6f08fe9c711cf01977a",
+      "bytes": 360328,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-15.webp",
+      "testnetBlob": "60f0d98545a345fdcfabc1a2b6c95bfd85e33e56",
+      "bytes": 403434,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-16.webp",
+      "testnetBlob": "9c4c781ae1faab5e814dff0472109f8ad1e5723d",
+      "bytes": 369786,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-17.webp",
+      "testnetBlob": "e6ad29e0c680d3418fd063357b261cba28952f73",
+      "bytes": 506362,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-18.webp",
+      "testnetBlob": "5fb7e4ef564d584d0b1bcd2cc5ee2d656851a0df",
+      "bytes": 404540,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-19.webp",
+      "testnetBlob": "b61b157709a206fcd994115602cef7efd04391b2",
+      "bytes": 245388,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/advanced-20.webp",
+      "testnetBlob": "d59916fcaded760f0f87821b38c61aeea3ce106d",
+      "bytes": 416652,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-04.webp",
+      "testnetBlob": "9749503408dab91964ad7941bb484ff40da57332",
+      "bytes": 266520,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-05.webp",
+      "testnetBlob": "1cb97cdcb97f325021b85f2f58a7ce1b91de4c3b",
+      "bytes": 383020,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-06.webp",
+      "testnetBlob": "dba5dd8b1f88452677fb8b0cae4370967c679216",
+      "bytes": 409578,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-07.webp",
+      "testnetBlob": "9034f822015d12aa65e1ac71f8786a715bce67de",
+      "bytes": 349644,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-08.webp",
+      "testnetBlob": "ef3ec25b239dc9ed2584a2c7458da112e61c23b4",
+      "bytes": 519936,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-09.webp",
+      "testnetBlob": "59c797269aee024f85f46e6897af0d9fc20b4d6e",
+      "bytes": 345424,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-10.webp",
+      "testnetBlob": "01740e7e569cfbe316bdbf9d1c1792309d715d6a",
+      "bytes": 310350,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-11.webp",
+      "testnetBlob": "207c2cf645a1a2ac9280861aad0ffa65501cb085",
+      "bytes": 432492,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-12.webp",
+      "testnetBlob": "2f3ecf73c2eb76430519bd1b3071af163c2e54cb",
+      "bytes": 305926,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-13.webp",
+      "testnetBlob": "179ce9891a5694a6be05188e7336eda668cb9ea7",
+      "bytes": 459284,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-14.webp",
+      "testnetBlob": "33e414e0709292240f0500fc5b39d691d4815bf3",
+      "bytes": 453950,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-15.webp",
+      "testnetBlob": "1cccacd3428afea34bf93bca102bef052db18fb9",
+      "bytes": 397412,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-16.webp",
+      "testnetBlob": "6667d2f5e224751bf384eecf51340861d352a220",
+      "bytes": 372156,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-17.webp",
+      "testnetBlob": "2db8a9feb1429128b1d5647af532c37d1788d13b",
+      "bytes": 460506,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-18.webp",
+      "testnetBlob": "2b19cab2e2984543addd1e695c2244a2f5e6c821",
+      "bytes": 407708,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-19.webp",
+      "testnetBlob": "3d2a3a27bab49612038f0671f0e696b8456bf231",
+      "bytes": 441338,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-20.webp",
+      "testnetBlob": "7ddc9dc20a4d6d623efeca594385c0346b0b2155",
+      "bytes": 315148,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-21.webp",
+      "testnetBlob": "ddc495f9e75103218187003a164f8c85e887dfeb",
+      "bytes": 201670,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-22.webp",
+      "testnetBlob": "d46aa2c39cee4ccc62b5e561a23b43e78addb148",
+      "bytes": 398374,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-23.webp",
+      "testnetBlob": "46c54bfbbec41a590426659aa11c022d6d2faa34",
+      "bytes": 461938,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-24.webp",
+      "testnetBlob": "1d0ab37f6905b1df754a41009efe574456bae62e",
+      "bytes": 374956,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-25.webp",
+      "testnetBlob": "bbaecc232f1b16b1082f74ef111cf127b5499b93",
+      "bytes": 385576,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-26.webp",
+      "testnetBlob": "219e9cf0539c7aefa48d7a38ed48ad0f1b45ade0",
+      "bytes": 419018,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-27.webp",
+      "testnetBlob": "b41aa2469cf1b7a7481e263d8b4b42c7393c1e69",
+      "bytes": 320956,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-28.webp",
+      "testnetBlob": "aa583a82af5a1d3c54b0e185a95871ab96cfd15f",
+      "bytes": 478598,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-29.webp",
+      "testnetBlob": "aaf44114bbb6ba4195b54e4b82e5f6f0bc87f544",
+      "bytes": 540660,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-30.webp",
+      "testnetBlob": "20d71de8301899091c2f61f9a32c39cccdd7ea73",
+      "bytes": 369832,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-31.webp",
+      "testnetBlob": "d141b2963f59fe9fd7dc371b23b2ef947a23b054",
+      "bytes": 368376,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-32.webp",
+      "testnetBlob": "7f154fbb2659bc8c6aa31826b1867b909444fbf9",
+      "bytes": 451316,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-33.webp",
+      "testnetBlob": "f9fcc0cc2cbd88b13c2005d1a8dd104315bb0f30",
+      "bytes": 355990,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-34.webp",
+      "testnetBlob": "4d97a526acc214fa37da2fe89b983b78954066a1",
+      "bytes": 354284,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-35.webp",
+      "testnetBlob": "6c9b8594bb067263fba884769d178af7109f90df",
+      "bytes": 397436,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-36.webp",
+      "testnetBlob": "ba92ee133519d8e2bf87d184c0c8afe0205f4d2d",
+      "bytes": 370158,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-37.webp",
+      "testnetBlob": "d568f8c9c0bc518f43f805a863cab2c5533c92ca",
+      "bytes": 454150,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-38.webp",
+      "testnetBlob": "3610888e8b5a2250e84d969e962a6ae3aaa1ce3f",
+      "bytes": 370554,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-39.webp",
+      "testnetBlob": "971ffe48a9a5e58595bcac2d70144e7c9398a31a",
+      "bytes": 298630,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-40.webp",
+      "testnetBlob": "75280d3ba14432bebdc56387374b52326b89d5a8",
+      "bytes": 329896,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-41.webp",
+      "testnetBlob": "f9ccf34eb6926aa25df07ac5ae25eafe27bdddd2",
+      "bytes": 374914,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-42.webp",
+      "testnetBlob": "1b2cb8a5812b59f07499dee76f541f8a8225e62e",
+      "bytes": 408014,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-43.webp",
+      "testnetBlob": "1139c5494c86b72ad90fd348c9a8eaeb87b817dc",
+      "bytes": 498776,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-44.webp",
+      "testnetBlob": "81a69e7f7447a3b5b9286b351413111f8253fb42",
+      "bytes": 356720,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-45.webp",
+      "testnetBlob": "7227432cb48fb0227f51add39aa51c94602f4733",
+      "bytes": 469350,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-46.webp",
+      "testnetBlob": "4c26132575c5eae5628a971eb66b564a7a292f08",
+      "bytes": 470994,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-47.webp",
+      "testnetBlob": "3c33d88c97575a8804ac967ac3e91a8e45aefc9e",
+      "bytes": 386124,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-48.webp",
+      "testnetBlob": "3bf2b7134a123b4c866e1e7dc3756052f552ccd5",
+      "bytes": 458764,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-49.webp",
+      "testnetBlob": "533328784d7d87ab8af10a912d44a423901d5b49",
+      "bytes": 389740,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/boss-50.webp",
+      "testnetBlob": "26ceec5b73710b180f9a7728d581a59b948db860",
+      "bytes": 340462,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-01.webp",
+      "testnetBlob": "97fbd200abfa34210f85aed2e6e0e920641967ef",
+      "bytes": 472244,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-02.webp",
+      "testnetBlob": "f2ebd85247a2ef3d60aadd6373764bbf8f1987fc",
+      "bytes": 327684,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-03.webp",
+      "testnetBlob": "a02133f3fabc3bad8c89fcc5de6e0fa9db708128",
+      "bytes": 399006,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-04.webp",
+      "testnetBlob": "3926f14aff77eb9c949a8284bf6945b4a8532ffb",
+      "bytes": 321858,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-05.webp",
+      "testnetBlob": "3b30fa72e767cdaf1e0c158bfd29a4ebb0c563b1",
+      "bytes": 491174,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-06.webp",
+      "testnetBlob": "e483af8849ea2162d2cce6c06cd88d9d9648bdb4",
+      "bytes": 454478,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-07.webp",
+      "testnetBlob": "569eda8b0e0e115d59846561edb58f78b61f131a",
+      "bytes": 390938,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-08.webp",
+      "testnetBlob": "dc127036dafda60c87f659148e4877f1f0dba603",
+      "bytes": 357216,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-09.webp",
+      "testnetBlob": "f3001bc13da71d943b34ffff6e916b1485722f8e",
+      "bytes": 345734,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-10.webp",
+      "testnetBlob": "98944786685e9c2eada486fc99ae9746be6444ff",
+      "bytes": 493140,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-11.webp",
+      "testnetBlob": "1dbcb6d100709620852b91255502d22d1ee0b982",
+      "bytes": 368920,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-12.webp",
+      "testnetBlob": "befb405fc7bbf06ff322676ad497439f66cdfdbf",
+      "bytes": 468924,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-13.webp",
+      "testnetBlob": "5cea7df62ea1c22d69d6f616b1f1476ccbaf0fdb",
+      "bytes": 431658,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-14.webp",
+      "testnetBlob": "8317416e3663df26bf3d0894f262a000be54f5be",
+      "bytes": 257800,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-15.webp",
+      "testnetBlob": "aab321958c6c453f912101f127c44bf92c0e5ad4",
+      "bytes": 460598,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-16.webp",
+      "testnetBlob": "5cc9fcdf36b7b9fd2b40602eb691ae9130c898a9",
+      "bytes": 244874,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-17.webp",
+      "testnetBlob": "e6bc9735d21dcf5a1255cc5d7a1c80677ccfad71",
+      "bytes": 412526,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-18.webp",
+      "testnetBlob": "ee27efe4f1358a686c45f267552aa7da407e3026",
+      "bytes": 245788,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-19.webp",
+      "testnetBlob": "b6c22bc0058a058d7108a00f9d0a8edd1c57e6a7",
+      "bytes": 202178,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/elite-20.webp",
+      "testnetBlob": "d4a437790727b1dc6f5ee54a21374fc2706cb78b",
+      "bytes": 378168,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-01.webp",
+      "testnetBlob": "400e1a6ac3fe8e7565d530d32538c8812471ac00",
+      "bytes": 385978,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-02.webp",
+      "testnetBlob": "ee717691ca1ccbfd33b281581c9e305287807356",
+      "bytes": 335726,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-03.webp",
+      "testnetBlob": "ae2dbb2b0c7958e6bdc5463410c71e8e5bb06b48",
+      "bytes": 396426,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-04.webp",
+      "testnetBlob": "f9dbdf02bee4af6e3ac9e1a24e0622975a7aaba8",
+      "bytes": 432380,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-05.webp",
+      "testnetBlob": "cec2612a209d84a25ef66542a36b7f80d17b17e9",
+      "bytes": 471426,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-06.webp",
+      "testnetBlob": "e97fae2e287ada0436ce412ee3023be987355f2a",
+      "bytes": 421006,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-07.webp",
+      "testnetBlob": "3424a611faf548f5b857760eb657ac7f938559d7",
+      "bytes": 454270,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-08.webp",
+      "testnetBlob": "7b5e14a88fc7b953172d98b560bf55b9b2e41f3d",
+      "bytes": 462776,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-09.webp",
+      "testnetBlob": "25c71a2ec1144a0681e3c4c1b0f5a04cdfc9de34",
+      "bytes": 326088,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-10.webp",
+      "testnetBlob": "d43672665912f33ffff4c6c73c69943bcbc33724",
+      "bytes": 468400,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-11.webp",
+      "testnetBlob": "9c6859466f75c60289cab1764967901a306b2888",
+      "bytes": 441018,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-12.webp",
+      "testnetBlob": "ae76d298bce87856cd70d69f75f344b96fa8bd90",
+      "bytes": 387446,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-13.webp",
+      "testnetBlob": "0a0ea6995eff68c84aecc842eb1377c391d592fa",
+      "bytes": 272976,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-14.webp",
+      "testnetBlob": "75587913b2febd1434a800e50bd840047de9ee19",
+      "bytes": 349078,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-15.webp",
+      "testnetBlob": "62e2f8d334f2b62d10538bbad69f2f8119c19bea",
+      "bytes": 459336,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-16.webp",
+      "testnetBlob": "07ec32b77ca7f528d4fd42790f736e5db120a313",
+      "bytes": 435964,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-17.webp",
+      "testnetBlob": "5a98f902bb7d2b833ba058c19f7843e4006dd007",
+      "bytes": 542822,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-18.webp",
+      "testnetBlob": "581c165fd7ac586aa95f45278c9e0231313093bc",
+      "bytes": 391828,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-19.webp",
+      "testnetBlob": "e310a8786919f4a7b861ad47f1e9ad2a5eaeb69f",
+      "bytes": 361774,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cards/space/unique/standard-20.webp",
+      "testnetBlob": "5a04baacbcacf52727bdfa38ae23eec692923d4b",
+      "bytes": 471420,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/cryptoid-icon.svg",
+      "testnetBlob": "71b2f20ccd0d3983e143e581e899b6b30133d511",
+      "bytes": 604,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/effects/hull-flame.webp",
+      "testnetBlob": "d4e91872114d89b11f6ca12518e1412e57ebee22",
+      "bytes": 8722,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/emblems/faction-0.svg",
+      "testnetBlob": "6667459429774d6394761d2be635e233c2e7d4c1",
+      "bytes": 205,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/emblems/faction-1.svg",
+      "testnetBlob": "22fad02b0adff119dd8c997ab41e5986d8e1afcd",
+      "bytes": 215,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/emblems/faction-2.svg",
+      "testnetBlob": "6cd9352b4de3fedabcb78b40308437d6d5b8e842",
+      "bytes": 215,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/emblems/faction-3.svg",
+      "testnetBlob": "e2e404d7877cbf6574dfc44cc2d05f07286add9b",
+      "bytes": 234,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/fonts/NotoSansThai.ttf",
+      "testnetBlob": "34b48ab6f74867dbfce19410a2f452abef34e3ff",
+      "bytes": 218652,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/galaxy/final-singularity-hd.webp",
+      "testnetBlob": "e7e6185dc3315ee3d5b5e2f7ca9cd2ea531abcad",
+      "bytes": 401450,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/home/cinematic-earth-fleet.webp",
+      "testnetBlob": "c38e709acf1d771ded5bd7eb483c845cf8306fc3",
+      "bytes": 333498,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/home/cinematic-vanguard-elite.webp",
+      "testnetBlob": "32988b434a7a570d2bbd91652d6b90ae9f2a26c9",
+      "bytes": 207914,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/pilots/alien-1.svg",
+      "testnetBlob": "d339ec68df9ca6ea4357dab5b68ea103fd41277a",
+      "bytes": 801,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/pilots/alien-2.svg",
+      "testnetBlob": "ae4d33619072d6f4c3aa4558a1164081c0b8b0c2",
+      "bytes": 926,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/pilots/alien-3.svg",
+      "testnetBlob": "4325c4542e203e677c831f4094de2e3967803192",
+      "bytes": 965,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/pilots/alien-4.svg",
+      "testnetBlob": "8f934711c4a92ff0a09e6cae332220c03135c080",
+      "bytes": 971,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/pilots/helmet-1.svg",
+      "testnetBlob": "cbc46c4711e51b8e96c66c8cce8d48c0f4b767b9",
+      "bytes": 898,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/pilots/helmet-2.svg",
+      "testnetBlob": "b4014c215ec9fd6c90d4695de1d446c121dc7d51",
+      "bytes": 995,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/pilots/helmet-3.svg",
+      "testnetBlob": "09845d79ac1e68ca52fee5a71252414188e98bd7",
+      "bytes": 936,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/pilots/helmet-4.svg",
+      "testnetBlob": "8b20a797c0f5818480c643a3de81715d9c778b03",
+      "bytes": 978,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/pilots/robot-1.svg",
+      "testnetBlob": "d2ed06e1ae2b4cbaac7a5151e281bea3362623f7",
+      "bytes": 887,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/pilots/robot-2.svg",
+      "testnetBlob": "1e0eb4216bfd906efee06fe19e7b83b20941bae9",
+      "bytes": 1098,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/pilots/robot-3.svg",
+      "testnetBlob": "34b58232cdd8a892091e64bb62f1e63a4930a710",
+      "bytes": 1077,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/pilots/trojan-wolf.svg",
+      "testnetBlob": "b62f8c8aecaaeda26bf2676aed46ab2d5bddaf14",
+      "bytes": 848,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/crystal-natural.webp",
+      "testnetBlob": "41a0ff3ff431d923a6b33e3b0a941fdec1044b45",
+      "bytes": 166280,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/crystal.svg",
+      "testnetBlob": "e886842d6ee5532460d95ac653e90123e1e4af84",
+      "bytes": 4673,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/desert-natural.webp",
+      "testnetBlob": "77206ff5bc71645bf463f33dc8eda3ce607509da",
+      "bytes": 130068,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/desert.svg",
+      "testnetBlob": "734988271f3d129c621e5e215dfb0b2a5bc9ee89",
+      "bytes": 4965,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/earth-map-hd.jpg",
+      "testnetBlob": "7b9baa41344c5626ea743efe4293592527333352",
+      "bytes": 100034,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/earth-map.jpg",
+      "testnetBlob": "e2d2454ba5bde93d76da343a7abba3c7b72c70b0",
+      "bytes": 25651,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/earth.png",
+      "testnetBlob": "3e0bd876570fd2a4d35a2d5151e8c91b26a89760",
+      "bytes": 2483769,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/gas.svg",
+      "testnetBlob": "a27a1a597ea46a0c483491cd768b9afa03272a26",
+      "bytes": 2956,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/ice-natural.webp",
+      "testnetBlob": "e6ad509273aad04673ee6e7cfee663f0beef9aca",
+      "bytes": 156478,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/ice.svg",
+      "testnetBlob": "8202643de1b668f71f6405b99197cbe6d5ea209e",
+      "bytes": 6389,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/ocean-natural.webp",
+      "testnetBlob": "a1b69e9d8b869d95debacbf3c450d846d10fcff5",
+      "bytes": 80358,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/ocean.svg",
+      "testnetBlob": "214fa5389748fcfcf060b7c5a27960a86e72828c",
+      "bytes": 4571,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/rock-natural.webp",
+      "testnetBlob": "ac1952dd63a2fb8a27109bd98427363dc885753c",
+      "bytes": 160632,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/rock.svg",
+      "testnetBlob": "b80cd72e78fba63390fdc4ee078ffb8e3880cd90",
+      "bytes": 4965,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/saturn.svg",
+      "testnetBlob": "91b732b27657722538e8b7f8e9a5a8aade570c93",
+      "bytes": 3424,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/volcanic-natural.webp",
+      "testnetBlob": "512b1829d8ea5228b07e996a90dbecf219e34ace",
+      "bytes": 165054,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/planets/volcanic.svg",
+      "testnetBlob": "7088f703b1a87aa5517a28e82c4d1253d94ce8ae",
+      "bytes": 4476,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ranks/admiral.svg",
+      "testnetBlob": "493fc78c8c27d41c5554fc4e03712f9fc0bfde93",
+      "bytes": 3657,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ranks/captain.svg",
+      "testnetBlob": "bd1a5944bd4f5dd435f511a93a098e4526a7e1e6",
+      "bytes": 1470,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ranks/commander.svg",
+      "testnetBlob": "c93de9f880607d3f667dbd18d5e63ed4dbc451a0",
+      "bytes": 1584,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ranks/legend.svg",
+      "testnetBlob": "2270be220102b7e78ec0ddf9f3cdcc802a11bb93",
+      "bytes": 3809,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ranks/lieutenant.svg",
+      "testnetBlob": "2c8d58c3cbd686320f8411418bdfa627be1aea7e",
+      "bytes": 1633,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ranks/navigator.svg",
+      "testnetBlob": "9c528c326730bcae7bd720e046b54a546a1dc216",
+      "bytes": 1619,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ranks/pilot.svg",
+      "testnetBlob": "32afc880843e7a07d348d0b223a01f5a05f0dc27",
+      "bytes": 1470,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ranks/rookie.svg",
+      "testnetBlob": "0a771c34aa9d4760f807617bcfbc35ea6ebc57f0",
+      "bytes": 1130,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/satellite.svg",
+      "testnetBlob": "276effd8d49d78912d99898e86deb1417b6efb48",
+      "bytes": 3831,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/boss-dreadnought.webp",
+      "testnetBlob": "708e5045eca670f42178db569b47486a668c178d",
+      "bytes": 45180,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_01.webp",
+      "testnetBlob": "e57f4f01702a13ea42476aff2a2c55312f8652af",
+      "bytes": 225294,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_02.webp",
+      "testnetBlob": "2fb1d8fc19cfeb0b4d6d33f16588fe90fdd71585",
+      "bytes": 328542,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_03.webp",
+      "testnetBlob": "8df417813773c961f0f6461e9d3946178aa52777",
+      "bytes": 252166,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_04.webp",
+      "testnetBlob": "b8d8fcc1054dcdf830e37b74b4d8fa8e50e90698",
+      "bytes": 353868,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_05.webp",
+      "testnetBlob": "f8212e5b4d94133edfd6a553f4384084c10e88b5",
+      "bytes": 288082,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_06.webp",
+      "testnetBlob": "60e4e012d7e43b882d5710d71959f7e06281649b",
+      "bytes": 228406,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_07.webp",
+      "testnetBlob": "d5231274c89ad006fc3b66b500c1a36a2631c5ea",
+      "bytes": 321228,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_08.webp",
+      "testnetBlob": "d302f8173d2f723b9c2c8c82614e2cfebee98c0f",
+      "bytes": 224510,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_09.webp",
+      "testnetBlob": "d4508d651485ed23b5fbe856ef602a0fb12239c3",
+      "bytes": 319042,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_10.webp",
+      "testnetBlob": "913d29fafcb4aeb7fa4bf4f75078b75558afba54",
+      "bytes": 282134,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_11.webp",
+      "testnetBlob": "f2dc9a6d3e9e81dc8f5f9c0d5ffdb47f132460d2",
+      "bytes": 178892,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_12.webp",
+      "testnetBlob": "5caa5de2cc543e678571161a10aa06763fdb5e53",
+      "bytes": 285118,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_13.webp",
+      "testnetBlob": "0472356166d75727e16a405564c6c9797b8d7fe8",
+      "bytes": 251856,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_14.webp",
+      "testnetBlob": "c113e0453a35c7e7002abc68104e3d45c5aa4cd8",
+      "bytes": 290470,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_15.webp",
+      "testnetBlob": "a12e86e6060118c1699278fd39083321ff87e97d",
+      "bytes": 321744,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_16.webp",
+      "testnetBlob": "f88c97494bb7e44d81d4c1052fb30f0714d5c039",
+      "bytes": 282842,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_17.webp",
+      "testnetBlob": "5f1b83214f7d8942dce151ff3df6e9163e653baa",
+      "bytes": 269644,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_18.webp",
+      "testnetBlob": "67827f0ee9e702c2f1be4ee538ae070d696ff08a",
+      "bytes": 281322,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_19.webp",
+      "testnetBlob": "53bd058eb5139ea6ec8257f6b88c7635789838e0",
+      "bytes": 299890,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_20.webp",
+      "testnetBlob": "314246587ec8de02a625821b3cdd77ada1c861a4",
+      "bytes": 288776,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_21.webp",
+      "testnetBlob": "d08df2104e45585b7ae207535456d1564f6588ed",
+      "bytes": 293568,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_22.webp",
+      "testnetBlob": "34b83d773d66f64b2eba0675ef584fe5406501f0",
+      "bytes": 262888,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_23.webp",
+      "testnetBlob": "fc53812bbadd8d57defe2f4b3c92174922e44ff0",
+      "bytes": 284412,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_24.webp",
+      "testnetBlob": "92887912055c3c9eb7bfef715455f96cb9b4dd55",
+      "bytes": 265240,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_25.webp",
+      "testnetBlob": "034fe65216b389005bc62752c3c7c5d42cd560c5",
+      "bytes": 270010,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_26.webp",
+      "testnetBlob": "7782a1acf2172d0fd020e8abc487af47aec1a9d0",
+      "bytes": 258680,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_27.webp",
+      "testnetBlob": "22f3dbbdf4f50fe569f2880c1a99a92ceddea012",
+      "bytes": 267850,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_28.webp",
+      "testnetBlob": "a496b604fadd3ec7aa16d65d2d6535761bf73466",
+      "bytes": 257188,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_29.webp",
+      "testnetBlob": "b1bd704d99bd491cddcc61065a221450a6bb6b00",
+      "bytes": 319730,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_30.webp",
+      "testnetBlob": "0615f754379f9f6347cf1f6fc63202708f10cdbc",
+      "bytes": 287064,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_31.webp",
+      "testnetBlob": "623035a4b2790b498aec1b3adbfa857cfb123c7a",
+      "bytes": 246814,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_32.webp",
+      "testnetBlob": "b0a05e396bf1e794f01be7cdd645ffa5e376496c",
+      "bytes": 222690,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_33.webp",
+      "testnetBlob": "f08c99185cd86fbaca13b7fbb1a412959d6f4e2a",
+      "bytes": 229628,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_34.webp",
+      "testnetBlob": "eaed785ab3051c254e7fdc4dc0e09fc64edf39b8",
+      "bytes": 214088,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_35.webp",
+      "testnetBlob": "ddc27281aa8548a9f3b3afced575aa6d7db86ad1",
+      "bytes": 246020,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_36.webp",
+      "testnetBlob": "0f16c47efadc3565792e6d156d600e64b8f6b2cf",
+      "bytes": 263660,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_37.webp",
+      "testnetBlob": "0bbbc4ce28fc5302071d63576daf26baf0ddd3fc",
+      "bytes": 316064,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_38.webp",
+      "testnetBlob": "d6956b2f7b8f21649896d10e20138ee213cd0212",
+      "bytes": 247470,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_39.webp",
+      "testnetBlob": "208249fa392c0274242f913ac4e8e3df3c8facc9",
+      "bytes": 244442,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_40.webp",
+      "testnetBlob": "29e6ad4637bd3e2287fb245f148a83ecb47b2a10",
+      "bytes": 239774,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_41.webp",
+      "testnetBlob": "824a9792c18ce040551db184e1f1a492c2f1e08d",
+      "bytes": 271858,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_42.webp",
+      "testnetBlob": "d3abef1342d54a945474a7145bae0a0fcb7db1b5",
+      "bytes": 306624,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_43.webp",
+      "testnetBlob": "54b76d7a7edf9aa1ddbeac1f38a3ea357c0c663c",
+      "bytes": 333434,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_44.webp",
+      "testnetBlob": "f677de20d217d4909fe5eb009fa5d506d0d81e01",
+      "bytes": 295408,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_45.webp",
+      "testnetBlob": "e1223da1da87c9c152bc827cd4727448a1d7ac77",
+      "bytes": 356908,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_46.webp",
+      "testnetBlob": "ad0e68400fe5825281d9fcdf5ab06f52ac9df4f9",
+      "bytes": 302844,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_47.webp",
+      "testnetBlob": "a5451a09b4611374ab7a5250397610a3f1e71416",
+      "bytes": 317456,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_48.webp",
+      "testnetBlob": "5dbb491f76d3dafffd05cbaa802c120f646f142d",
+      "bytes": 272002,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_49.webp",
+      "testnetBlob": "c81c73cf04c6703104ce9cabb05bc3835ca8272e",
+      "bytes": 303120,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/boss_50.webp",
+      "testnetBlob": "3442c78bf5495f5c5779ff9c8f9ca87145674d73",
+      "bytes": 324750,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-01-guns.webp",
+      "testnetBlob": "7c4ccfd27d0d03f1654e52267ba937e903efb514",
+      "bytes": 29720,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-01-hull.webp",
+      "testnetBlob": "7805c660ff396510acd57457a9e00ddb7a95916c",
+      "bytes": 80784,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-01-wreck.webp",
+      "testnetBlob": "476e8e52fce56b5796f68035333b68b38eaa2627",
+      "bytes": 84878,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-02-guns.webp",
+      "testnetBlob": "b66ef7fbd3b30f65cc7fcf272eae445e05859550",
+      "bytes": 72216,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-02-hull.webp",
+      "testnetBlob": "7271491611e671c9070801672dff1408bd06458c",
+      "bytes": 75408,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-02-wreck.webp",
+      "testnetBlob": "fc7e007ef1776788e69e486f3c54f01fc9b2a4c2",
+      "bytes": 75792,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-03-guns.webp",
+      "testnetBlob": "ccaf9ddc0ab57659bec994b081ecd1d715552378",
+      "bytes": 95858,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-03-hull.webp",
+      "testnetBlob": "7b509d02c38fe3c19489d17efee29aa0fa067ea4",
+      "bytes": 93760,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-03-wreck.webp",
+      "testnetBlob": "d445d233c49766d058d15383187b1598244b8302",
+      "bytes": 95730,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-04-guns.webp",
+      "testnetBlob": "63d3043953c6ad2c00a7931118912eb8a5918d57",
+      "bytes": 46594,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-04-hull.webp",
+      "testnetBlob": "58c0a40a1afeabb1c7ce1cc54947cc442f99e4b5",
+      "bytes": 79186,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-04-wreck.webp",
+      "testnetBlob": "a69300930dea4759d6c692d075bec05379e70fdb",
+      "bytes": 80052,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-05-guns.webp",
+      "testnetBlob": "ef675a4d4e8b3861ce4b02691d8679a3e5df1321",
+      "bytes": 87772,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-05-hull.webp",
+      "testnetBlob": "90fec5f4632b33105c9c72209bd93a8db8d0399a",
+      "bytes": 107992,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-05-wreck.webp",
+      "testnetBlob": "bea66e6e46d27beb0c87b67de4e873a0bfcb4dec",
+      "bytes": 109588,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-06-guns.webp",
+      "testnetBlob": "047b2e3e5b94b5a0e70ef419a138bf58df4e019c",
+      "bytes": 147390,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-06-hull.webp",
+      "testnetBlob": "6384dddbc74bfe7b5c54a2355e89ce3e225a6be7",
+      "bytes": 97276,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-06-wreck.webp",
+      "testnetBlob": "7a9e8a5f193b2e5d94146006b4f24dc2e77aa104",
+      "bytes": 99660,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-07-guns.webp",
+      "testnetBlob": "f2e1560e869ed30b84842a600aa78993c7260052",
+      "bytes": 121298,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-07-hull.webp",
+      "testnetBlob": "e9ea96d23b073785410da91f1766cd29911b9565",
+      "bytes": 88580,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-07-wreck.webp",
+      "testnetBlob": "5231d13340e77fca3240913d0043a510c0af1711",
+      "bytes": 90902,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-08-guns.webp",
+      "testnetBlob": "208117634ab02e515602ca8fb881879100a7b232",
+      "bytes": 43158,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-08-hull.webp",
+      "testnetBlob": "899a5c186bade8e985e9f41c4f922a334f295b62",
+      "bytes": 72770,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-08-wreck.webp",
+      "testnetBlob": "4e2df1276d6479061dc124a013b9185a52b132dc",
+      "bytes": 75518,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-09-guns.webp",
+      "testnetBlob": "157d1350b8d1165adf293ffbee91be3852f0bd20",
+      "bytes": 50316,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-09-hull.webp",
+      "testnetBlob": "cc7ceea368c6788a32bfc46479501d08fd43693b",
+      "bytes": 91578,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-09-wreck.webp",
+      "testnetBlob": "1dee8374f6c7653524bedb27598acdeb53139d61",
+      "bytes": 96158,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-10-guns.webp",
+      "testnetBlob": "5a5910335ff29ff042323c93dbf879fc123e8a61",
+      "bytes": 146850,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-10-hull.webp",
+      "testnetBlob": "070099a13aa87d1e74f10eb0680207f333ac78d2",
+      "bytes": 80164,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-10-wreck.webp",
+      "testnetBlob": "91a1924916d1796217808e7f427be87ab70596aa",
+      "bytes": 82320,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-11-guns.webp",
+      "testnetBlob": "c22dc9111eb3fdcf2db4eb650cc72f222bef68a3",
+      "bytes": 58414,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-11-hull.webp",
+      "testnetBlob": "365142e0c881cd25e85d2c7a59aa48de77cde983",
+      "bytes": 119866,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-11-wreck.webp",
+      "testnetBlob": "e50cebd5dbf557f802c03c5c64899b833b84e8cb",
+      "bytes": 122906,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-12-guns.webp",
+      "testnetBlob": "001136e0f47f9027ca78369912332e515b031a7b",
+      "bytes": 45204,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-12-hull.webp",
+      "testnetBlob": "a357f79ddaffca60d4de87d23d2d1c9e6d19faae",
+      "bytes": 90922,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-12-wreck.webp",
+      "testnetBlob": "57e747083e75e96f4ab7a2288633ee681703f0b5",
+      "bytes": 92206,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-13-guns.webp",
+      "testnetBlob": "6c898822bd72e260f6b98559ee63bfa0037280c8",
+      "bytes": 193498,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-13-hull.webp",
+      "testnetBlob": "364da85868c35d35dac2306df3ef7d37c9f6a803",
+      "bytes": 100710,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-13-wreck.webp",
+      "testnetBlob": "a8d0b29c55f358e6fd34fe6aaaeca4eac47c8bb2",
+      "bytes": 103310,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-14-guns.webp",
+      "testnetBlob": "f723acea442a8ee8ed87b81e1a137d932a5e4098",
+      "bytes": 153068,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-14-hull.webp",
+      "testnetBlob": "1afbd5a2f4817c3ac54cee3d5753f9e01f2c8f8a",
+      "bytes": 109624,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-14-wreck.webp",
+      "testnetBlob": "c3df5c58259b80160e5c5a19397d1e91f8989169",
+      "bytes": 111026,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-15-guns.webp",
+      "testnetBlob": "8ed602f073dc9d6fdf2d156b5dc9a40a92bb18d8",
+      "bytes": 57674,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-15-hull.webp",
+      "testnetBlob": "6cb79214d2d62fad54eb676f4171e62b8f8a7312",
+      "bytes": 92198,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-15-wreck.webp",
+      "testnetBlob": "adbd1d168cc8289e95c36a24a0d62b79d8a023e9",
+      "bytes": 99262,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-16-guns.webp",
+      "testnetBlob": "f1fcae33cb7ec12a1ab2be4249da477a817a645a",
+      "bytes": 362762,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-16-hull.webp",
+      "testnetBlob": "9d82b8cf661400a103675e6765e81834ca916211",
+      "bytes": 96912,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-16-wreck.webp",
+      "testnetBlob": "0daa179e28e9499b159e317201aa382b67d68429",
+      "bytes": 95988,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-17-guns.webp",
+      "testnetBlob": "8488139c76fe2eeb2fd6205323c9e5b9ab80804f",
+      "bytes": 59592,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-17-hull.webp",
+      "testnetBlob": "6d13c5b242340bf0268b26daa32e0a36cce582ac",
+      "bytes": 104374,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-17-wreck.webp",
+      "testnetBlob": "e6876eb476f7c06aff21e340222bf7172f72f6fc",
+      "bytes": 107614,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-18-guns.webp",
+      "testnetBlob": "8640ded144dd01ffad3cb813bab5f79ec30c6dbc",
+      "bytes": 214304,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-18-hull.webp",
+      "testnetBlob": "20316ef1aaaf63b6a2af6f6fe1634e212563dcfc",
+      "bytes": 99532,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-18-wreck.webp",
+      "testnetBlob": "3b466ac2b0e3ef7e325c29bd108e21553e4ce7b1",
+      "bytes": 100566,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-19-guns.webp",
+      "testnetBlob": "2d2b97a6698462ed8ac27ee40834f1bc1fa14a02",
+      "bytes": 265428,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-19-hull.webp",
+      "testnetBlob": "501da8ba4f7d2781f96a76fc8dcfe2de11c75ceb",
+      "bytes": 108826,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-19-wreck.webp",
+      "testnetBlob": "0ad694af1195b290ac1b8faa41f57a1242e74f1d",
+      "bytes": 109924,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-20-guns.webp",
+      "testnetBlob": "176dce9cedafd73f38e51d53fa1f2044f7569619",
+      "bytes": 203908,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-20-hull.webp",
+      "testnetBlob": "d4166c5a4ce8c6f834b6ac01b92a611159137b0f",
+      "bytes": 85902,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-20-wreck.webp",
+      "testnetBlob": "9eb454c01828f0b4b365f62e85134ba12e26b6b0",
+      "bytes": 88242,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-21-guns.webp",
+      "testnetBlob": "87febf1011d6d16ea614deeed35a68b33516419b",
+      "bytes": 196872,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-21-hull.webp",
+      "testnetBlob": "0d7a0c903089d1a21616dc21340f12c280957d8f",
+      "bytes": 105462,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-21-wreck.webp",
+      "testnetBlob": "a206e547ef16208b0ad2ffac6dfdda0628ebe9f7",
+      "bytes": 107518,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-22-guns.webp",
+      "testnetBlob": "df57606b3444496ad67237d0a222b51fdaa9e67d",
+      "bytes": 64750,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-22-hull.webp",
+      "testnetBlob": "628d0c65a29b582fb21cc67cffe2ca18d808b06e",
+      "bytes": 75522,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-22-wreck.webp",
+      "testnetBlob": "ec06b53ad4e42c986b820eb120e0dbe08e14b876",
+      "bytes": 80744,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-23-guns.webp",
+      "testnetBlob": "f3f0be554eb5073aa7d380ddbab22b4377646441",
+      "bytes": 217750,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-23-hull.webp",
+      "testnetBlob": "d310c08f327716dc07b53c0c5962f4c97b8e5da3",
+      "bytes": 90898,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-23-wreck.webp",
+      "testnetBlob": "0f0c14db48cc8343fc3bfa920402d83cc74db0d3",
+      "bytes": 94126,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-24-guns.webp",
+      "testnetBlob": "144d0e50b79eb92bce7fa89be8cf504de7486c63",
+      "bytes": 233436,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-24-hull.webp",
+      "testnetBlob": "6622e3ccb0d22d2df25ac05d331ef98a02540764",
+      "bytes": 87316,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-24-wreck.webp",
+      "testnetBlob": "8f4afbafec6f67233439dab623b7bbeb9d6696fa",
+      "bytes": 89582,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-25-guns.webp",
+      "testnetBlob": "6de8f143e89620fa342408ec54cd26cc9657f782",
+      "bytes": 254050,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-25-hull.webp",
+      "testnetBlob": "515f2c1e4259ae0390a7f35901dc48221538f373",
+      "bytes": 80958,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-25-wreck.webp",
+      "testnetBlob": "be5caeabb6a7610e1834e9ec4fd87b6cb9cdd6e1",
+      "bytes": 83272,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-26-guns.webp",
+      "testnetBlob": "b18d47409b86cb336c356e2ae003fb0486edcc43",
+      "bytes": 261308,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-26-hull.webp",
+      "testnetBlob": "8d1ee995f20622cef803acaa10700718459f86a1",
+      "bytes": 79964,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-26-wreck.webp",
+      "testnetBlob": "60c2f3aea5b7ff438766ecd54f6030e4365af058",
+      "bytes": 83104,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-27-guns.webp",
+      "testnetBlob": "ad30eaf67ae62cc7fcd16fb74e9909ad9351a0d1",
+      "bytes": 222504,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-27-hull.webp",
+      "testnetBlob": "5d3f969b48492d0e686731a2b096fc7f49b4445c",
+      "bytes": 93010,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-27-wreck.webp",
+      "testnetBlob": "718005ad8294ef67c9c69773da4a3e54bb2f956c",
+      "bytes": 97814,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-28-guns.webp",
+      "testnetBlob": "420ddef9fc5eb82c4833cdc98218e3fce8b151f0",
+      "bytes": 277822,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-28-hull.webp",
+      "testnetBlob": "65f59e3aa76fa66b1a6b0a0d0b9237baeb2d8265",
+      "bytes": 82918,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-28-wreck.webp",
+      "testnetBlob": "81f8c89d10f92e5a9d0d297551fd74b53d594043",
+      "bytes": 86440,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-29-guns.webp",
+      "testnetBlob": "e86e1fbcbd15a99ede7236ea3e34d12f98da4781",
+      "bytes": 369920,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-29-hull.webp",
+      "testnetBlob": "4295b33fbbeba2bd90a1c1c8bc57819b012401d1",
+      "bytes": 98232,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-29-wreck.webp",
+      "testnetBlob": "1e7317b028faa7bb8dd78e5511fbbfab37a70894",
+      "bytes": 102812,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-30-guns.webp",
+      "testnetBlob": "8c214f619ddd2543d5cee1e74b20e2e26dc2ec72",
+      "bytes": 332328,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-30-hull.webp",
+      "testnetBlob": "f41b8776efa5c6db3610f689f8747ccda220417a",
+      "bytes": 79352,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-30-wreck.webp",
+      "testnetBlob": "258b05317ab3e73a1efa2a4ba52dd0d907679a8a",
+      "bytes": 82910,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-31-guns.webp",
+      "testnetBlob": "2856f98c9b2ee8e2bbf41dd663711f53f971bb87",
+      "bytes": 238084,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-31-hull.webp",
+      "testnetBlob": "11668128a437e258e011a5a23dfc80c6b2a6516c",
+      "bytes": 76350,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-31-wreck.webp",
+      "testnetBlob": "de2c171bfde87eb8094247abfd7447220786f298",
+      "bytes": 81958,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-32-guns.webp",
+      "testnetBlob": "ef44a0ec327c252e37f0dba1dd0dc0da806e2082",
+      "bytes": 267608,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-32-hull.webp",
+      "testnetBlob": "ef1117959e4e20b3e89bf0ae3755932f458dc51a",
+      "bytes": 94844,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-32-wreck.webp",
+      "testnetBlob": "8e6313dc6586a0389ab106b0fbb2f7ff963f63a8",
+      "bytes": 100762,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-33-guns.webp",
+      "testnetBlob": "b92362ca533be95dd9e40697b29e8865110ac458",
+      "bytes": 234710,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-33-hull.webp",
+      "testnetBlob": "9ac70f51232c2446a989106a0a5931f7b45f6835",
+      "bytes": 85998,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-33-wreck.webp",
+      "testnetBlob": "3a61e61a706bbd1b6db7a386ff2ecd84e5d27f96",
+      "bytes": 91450,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-34-guns.webp",
+      "testnetBlob": "093e5ef709a77062edece8afbd94a3c719a50734",
+      "bytes": 326722,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-34-hull.webp",
+      "testnetBlob": "5add907bd533f13863b613025071f1e9ef97895e",
+      "bytes": 89316,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-34-wreck.webp",
+      "testnetBlob": "c1b2a20d8b8c356a9b54d1c4cf8e6f38b83d663b",
+      "bytes": 93960,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-35-guns.webp",
+      "testnetBlob": "680ece1d9cf28ddaec8ee01bea2bca6d478d2384",
+      "bytes": 389354,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-35-hull.webp",
+      "testnetBlob": "952e84c2cdd9095aa7383fe06f909f1900796cf3",
+      "bytes": 105862,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-35-wreck.webp",
+      "testnetBlob": "845f4efc20fef6cc3a871078e32430240e190d7e",
+      "bytes": 108842,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-36-guns.webp",
+      "testnetBlob": "b6ef43655678259643155d2b4ffa10a740415386",
+      "bytes": 306236,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-36-hull.webp",
+      "testnetBlob": "a68017b261d39be35c0ecf32b9409186338259d6",
+      "bytes": 95504,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-36-wreck.webp",
+      "testnetBlob": "2ff4f4a548d985dcee26f819da6175db23049019",
+      "bytes": 102626,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-37-guns.webp",
+      "testnetBlob": "c9b8f473eccf5213547b7a4f8799ee4a66c6b7ed",
+      "bytes": 261688,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-37-hull.webp",
+      "testnetBlob": "48a63f63087e0efff47aa0c1ea6765b03d27f548",
+      "bytes": 95202,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-37-wreck.webp",
+      "testnetBlob": "121ecd4f66f30f6d05c6ebf5e2d4a903496e2923",
+      "bytes": 98262,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-38-guns.webp",
+      "testnetBlob": "7ca3396c3f28c86004128321d0810fe1544f9a60",
+      "bytes": 285990,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-38-hull.webp",
+      "testnetBlob": "3d0d595b4500965789f2537b667d482dc58859b0",
+      "bytes": 91292,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-38-wreck.webp",
+      "testnetBlob": "b286c0fa4f79bf6d380196eb52250338052de12c",
+      "bytes": 94312,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-39-guns.webp",
+      "testnetBlob": "7f998afaa32579d6279cbb858d05456b6795f10f",
+      "bytes": 488846,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-39-hull.webp",
+      "testnetBlob": "a5d82158c2054650b7777d7d410c9921c52561fe",
+      "bytes": 84246,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-39-wreck.webp",
+      "testnetBlob": "807cad5c208bbcb2dabdd621b0e71719ef0353b2",
+      "bytes": 91824,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-40-guns.webp",
+      "testnetBlob": "aca7d909f80434236dff644f05862a5f11c7376d",
+      "bytes": 342230,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-40-hull.webp",
+      "testnetBlob": "1b7fbee8d1f87def488a07c2ae4cf87ab586adde",
+      "bytes": 79452,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-40-wreck.webp",
+      "testnetBlob": "ce9818f1308053bd9a8fe7d88f985b869bea6c97",
+      "bytes": 85920,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-41-guns.webp",
+      "testnetBlob": "bdd2f05c5beec4c7f1f829ddf4a5fcb0c4c964b4",
+      "bytes": 309662,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-41-hull.webp",
+      "testnetBlob": "25ee6b4aaa2e16300ad0ac2fdfcc5131709ef125",
+      "bytes": 105474,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-41-wreck.webp",
+      "testnetBlob": "e9c8721ef3956cf8e5a90431fd81c2131bf140e4",
+      "bytes": 108780,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-42-guns.webp",
+      "testnetBlob": "565f0b08bf1a1fd13b2580af3aedba10c660995a",
+      "bytes": 398406,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-42-hull.webp",
+      "testnetBlob": "1ee4b5a0a5a67f2af37c69d4430316cd3410906e",
+      "bytes": 102284,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-42-wreck.webp",
+      "testnetBlob": "42310f65e4b081e81a0c02087246c2c68e1b47d5",
+      "bytes": 105208,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-43-guns.webp",
+      "testnetBlob": "53ec4c1bb97d52e1e4f1911bac9c66533719c3a3",
+      "bytes": 394006,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-43-hull.webp",
+      "testnetBlob": "1f7d21bab9289bf0f32b542c06bea46c83bee43a",
+      "bytes": 99612,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-43-wreck.webp",
+      "testnetBlob": "269ee8af925ade5e84ebdf9fff1dc25f09e7fa81",
+      "bytes": 103896,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-44-guns.webp",
+      "testnetBlob": "2a3003e5719cb49b9311dd53622a445468ecc58f",
+      "bytes": 392734,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-44-hull.webp",
+      "testnetBlob": "f1ee2bc3bc5b22be1df74181fb4eceb5c7fedeb0",
+      "bytes": 93042,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-44-wreck.webp",
+      "testnetBlob": "d0861b8b9945dceefe4d1d365c65b0f7b925aef4",
+      "bytes": 101274,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-45-guns.webp",
+      "testnetBlob": "c407c523cbb9c690fb5295acdb618f78e143963b",
+      "bytes": 459110,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-45-hull.webp",
+      "testnetBlob": "cfd92dbc62ab41b1250a2ef5d4a2e3d3c0955641",
+      "bytes": 88264,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-45-wreck.webp",
+      "testnetBlob": "843dfa715cd7a8051bef79913319581875a72f98",
+      "bytes": 98346,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-46-guns.webp",
+      "testnetBlob": "180c0772dcd00dd3545ae1cf7c9b2013df79b4f4",
+      "bytes": 395672,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-46-hull.webp",
+      "testnetBlob": "47ec1798736f0ae1865f87b30900a733abdb63e6",
+      "bytes": 96780,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-46-wreck.webp",
+      "testnetBlob": "23f694db745c44f401b30e36c0637f5f755e4217",
+      "bytes": 100662,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-47-guns.webp",
+      "testnetBlob": "e60f9e74334c12c9c449ed443e117cb1e5b6b2ab",
+      "bytes": 429492,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-47-hull.webp",
+      "testnetBlob": "bfb3edcc825ea8d1661c16e83058bfcbfa164f70",
+      "bytes": 77282,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-47-wreck.webp",
+      "testnetBlob": "0c5d8d70d88dcd64d6e66371e87cd9893745ed27",
+      "bytes": 84122,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-48-guns.webp",
+      "testnetBlob": "7ea1058bd11ee9d2f69e45a1d177cf41fa7e50d6",
+      "bytes": 325956,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-48-hull.webp",
+      "testnetBlob": "98e58a9b39c806462c724846f85bed770564a4a1",
+      "bytes": 83634,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-48-wreck.webp",
+      "testnetBlob": "14f4a0fc1de95c8e86af2956649cc3c56f6d53e3",
+      "bytes": 88918,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-49-guns.webp",
+      "testnetBlob": "4e1de63a769d6cecf649902400a7259d5533ad70",
+      "bytes": 579150,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-49-hull.webp",
+      "testnetBlob": "c441a02a48a15a394284ae66c3cc87c4587993e8",
+      "bytes": 91738,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-49-wreck.webp",
+      "testnetBlob": "723aa6728a6a9d765ee368f2f92a557ba8e5cb85",
+      "bytes": 101402,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-50-guns.webp",
+      "testnetBlob": "5be022c6c9825034beff848212498795ce30b9bb",
+      "bytes": 503436,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-50-hull.webp",
+      "testnetBlob": "126d4a3d0be6d6365e5339b90010f0b6102e1a31",
+      "bytes": 106004,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/bosses/evolved/boss-50-wreck.webp",
+      "testnetBlob": "7b540c09fe8738063be416167a0d3df6c8ab268e",
+      "bytes": 109852,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/cryptoid-fleet.png",
+      "testnetBlob": "f563bee17552709af4ebdf26c13828b461d5ef97",
+      "bytes": 964521,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/fleet_overview.webp",
+      "testnetBlob": "ab723340dcd53f84de3a631ae159d7716a19b90c",
+      "bytes": 614454,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_01_stage_2.png",
+      "testnetBlob": "9613c421e66697547f004936d6173dddcb61ec0b",
+      "bytes": 34184,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_01_stage_3.png",
+      "testnetBlob": "9f761654d166aaa0fd00270d7bd180c89d6a8eeb",
+      "bytes": 44786,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_02_stage_2.png",
+      "testnetBlob": "17be3b0db3e29c031e9e36bbbea91b795e3671b6",
+      "bytes": 42903,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_02_stage_3.png",
+      "testnetBlob": "82fb2fab7c80bbe22f913a39150a44ee8186bcd4",
+      "bytes": 51918,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_03_stage_2.png",
+      "testnetBlob": "8f98ddc1635a16a149c58668bdaab8f7dc75c892",
+      "bytes": 44896,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_03_stage_3.png",
+      "testnetBlob": "3c526deaee8d311ba7b7f1845cb2cab52f82badd",
+      "bytes": 48226,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_04_stage_2.png",
+      "testnetBlob": "680f5078fa81a1d0c05b76155f176ccd7307bb99",
+      "bytes": 44108,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_04_stage_3.png",
+      "testnetBlob": "acf55242ebab37c66466fbbd30fcc559496c2013",
+      "bytes": 51699,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_05_stage_2.png",
+      "testnetBlob": "a665c4923139d27932253d2bedeb6ed142251cd1",
+      "bytes": 41789,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_05_stage_3.png",
+      "testnetBlob": "e4806fe11d00338098c55057a8aa077da5a75f95",
+      "bytes": 48997,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_06_stage_2.png",
+      "testnetBlob": "d54953b492ffe8c9f07809b0c1dd9d59e5556edf",
+      "bytes": 52598,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_06_stage_3.png",
+      "testnetBlob": "9bdf24131697d643faa6b6fb44158d75e4141f22",
+      "bytes": 65305,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_07_stage_2.png",
+      "testnetBlob": "d7ca3a2ac57512e14b3dab56548f78eb59681fea",
+      "bytes": 38080,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_07_stage_3.png",
+      "testnetBlob": "2c56267d097d06518b7c409e499c8895b3d256c2",
+      "bytes": 46078,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_08_stage_2.png",
+      "testnetBlob": "74a4ce7584407da984acd015d6438a9d85f06152",
+      "bytes": 51020,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_08_stage_3.png",
+      "testnetBlob": "f4f0b436f05957d888f7ff2c0486aac6960dda35",
+      "bytes": 67305,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_09_stage_2.png",
+      "testnetBlob": "14ca7906bbecfa586cd3678e4f30c59978690271",
+      "bytes": 52247,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_09_stage_3.png",
+      "testnetBlob": "0c61fc6305865cf3573a16740ce04b67fc5d37c1",
+      "bytes": 62703,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_10_stage_2.png",
+      "testnetBlob": "314044fe0cd3ae96a5717858bb5a961895417343",
+      "bytes": 41827,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_10_stage_3.png",
+      "testnetBlob": "c97114e22cfffac9121b6be3fb6bc8d0e986743e",
+      "bytes": 52716,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_11_stage_2.png",
+      "testnetBlob": "80e81d260020bf5901ecbaef5fc494e8472b6d2b",
+      "bytes": 57318,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_11_stage_3.png",
+      "testnetBlob": "05d511d0324662286c2ed70c4510ec44a4fe5396",
+      "bytes": 70904,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_12_stage_2.png",
+      "testnetBlob": "420d8f34754c8ae925c8377fd1ce6bb9cb047652",
+      "bytes": 59318,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_12_stage_3.png",
+      "testnetBlob": "d71a1377888b358f43da1c1907bf0602c2dbd71e",
+      "bytes": 70842,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_13_stage_2.png",
+      "testnetBlob": "32f45f4d5600a7be97374abaa2f8a6bc136a0741",
+      "bytes": 51055,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_13_stage_3.png",
+      "testnetBlob": "b5f34800d20c91b221ea4f802d09a045d52cbbe0",
+      "bytes": 63162,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_14_stage_2.png",
+      "testnetBlob": "33e2052f81d98906f79ea85113c2e122855c5f8a",
+      "bytes": 47100,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_14_stage_3.png",
+      "testnetBlob": "a013283c98937a920d61e00c080f5e2860f318f1",
+      "bytes": 55775,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_15_stage_2.png",
+      "testnetBlob": "f76de7f06a8f6a9f3f9e83fd39b058577fec9b96",
+      "bytes": 65629,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_15_stage_3.png",
+      "testnetBlob": "1e63d04aa85e9c375d70cfba0415974a819b6510",
+      "bytes": 76322,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_16_stage_2.png",
+      "testnetBlob": "9534961d9abad7cca7da9583b145b5adb5e95810",
+      "bytes": 53419,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_16_stage_3.png",
+      "testnetBlob": "005987208c58770dea842c7e7e21ff51c03beaab",
+      "bytes": 68454,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_17_stage_2.png",
+      "testnetBlob": "097600f18c741d1b8a6cc17b0496c99b504532f3",
+      "bytes": 58637,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_17_stage_3.png",
+      "testnetBlob": "123f4c16b06637311ee42623da4539da9f5b64a8",
+      "bytes": 67748,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_18_stage_2.png",
+      "testnetBlob": "ce0ecfc196e6997fe06ca42c12fe676ffe8e530b",
+      "bytes": 59344,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_18_stage_3.png",
+      "testnetBlob": "9d90d0e1c6943806f9eb9510a3bb177dfc04e6c3",
+      "bytes": 77408,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_19_stage_2.png",
+      "testnetBlob": "a86bc8f2172d7cce00d971b8e70c00b0d4e5b0e8",
+      "bytes": 55394,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_19_stage_3.png",
+      "testnetBlob": "6bfcf597061d3b7421bff32b2c8af4d2314aedfe",
+      "bytes": 70028,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_20_stage_2.png",
+      "testnetBlob": "7c2c783d3b0a7fda4c366dccfc8b727bcba545a5",
+      "bytes": 67322,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/liveries/ship_20_stage_3.png",
+      "testnetBlob": "ce8d67b1d624b6e05ddbda4f65b5869f93762d13",
+      "bytes": 84143,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_01_stage_1.png",
+      "testnetBlob": "761d29ea19898e7f40131e88b6b357ef66a32017",
+      "bytes": 34348,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_02_stage_1.png",
+      "testnetBlob": "7c2dc5c673b52cdc0e8dac8644c5c421b558654e",
+      "bytes": 39728,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_03_stage_1.png",
+      "testnetBlob": "dd5ff8b3f2538370ebf276fddf689f65c4bca932",
+      "bytes": 39018,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_04_stage_1.png",
+      "testnetBlob": "43d2c8d13bd85c85ef7388a265ab941a0bd1eeba",
+      "bytes": 41196,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_05_stage_1.png",
+      "testnetBlob": "9af32fce90b420b02b5d4ca00c6d7554b06bdbc3",
+      "bytes": 37645,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_06_stage_1.png",
+      "testnetBlob": "f902b4885da82a2f2c11691e655506ff4b2a668f",
+      "bytes": 47981,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_07_stage_1.png",
+      "testnetBlob": "87bedecd8b2c0d3ca6c3962e1cdaaca21575a5a3",
+      "bytes": 36645,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_08_stage_1.png",
+      "testnetBlob": "14210cf898c0740b3196e3c59d3cf6eea9f5ba63",
+      "bytes": 48094,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_09_stage_1.png",
+      "testnetBlob": "062801fa2de12d5579078719fac7dcb42283229c",
+      "bytes": 44521,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_10_stage_1.png",
+      "testnetBlob": "3c271d433b65603fca5d34223eeca00e52e7a879",
+      "bytes": 36499,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_11_stage_1.png",
+      "testnetBlob": "e20b5c75cf3bbc4cf480f88b50bb7452816a598f",
+      "bytes": 50573,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_12_stage_1.png",
+      "testnetBlob": "b1c68fdb9bf462954468bff26e97dd876e6645f4",
+      "bytes": 53162,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_13_stage_1.png",
+      "testnetBlob": "dc7e3cc8d6a0ba410b1983f1a88772044d6f466b",
+      "bytes": 43825,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_14_stage_1.png",
+      "testnetBlob": "24458f858e67606edfcfe808c68834449eb25cc8",
+      "bytes": 38430,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_15_stage_1.png",
+      "testnetBlob": "f067ddeedcfb775bb8ad664a5fdb585f21de151b",
+      "bytes": 53165,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_16_stage_1.png",
+      "testnetBlob": "fd77c078ab6cf140b58df96ff860330389daf344",
+      "bytes": 46893,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_17_stage_1.png",
+      "testnetBlob": "acfaf12ac6259de20f842518a309e76b6eef05c0",
+      "bytes": 54919,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_18_stage_1.png",
+      "testnetBlob": "f570f01a1b88e150e1eaafacfa307863cc3c6a18",
+      "bytes": 57500,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_19_stage_1.png",
+      "testnetBlob": "72c602b89df9fa007412daf11f1addc43e3d904f",
+      "bytes": 51997,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_19_stage_1_metallic.png",
+      "testnetBlob": "b69c248f3d9f1322c927a9b9071d90598aeacf30",
+      "bytes": 53644,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_19_stage_2_metallic.png",
+      "testnetBlob": "8400f4d9b613b0037bd97bbecf3b601fe2dd3863",
+      "bytes": 67449,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_19_stage_3_metallic.png",
+      "testnetBlob": "f51bb590fac334e96f7aa5437194910fcd8cdfe0",
+      "bytes": 82202,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/ships/evolution/ship_20_stage_1.png",
+      "testnetBlob": "2a2dbd0dc2f3a0d30a1adfae84fc8711c5e1d767",
+      "bytes": 64507,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/BarlowSemiCondensed.ttf",
+      "testnetBlob": "082c76327d21d663948c8ccd2271fa527bd0c145",
+      "bytes": 109772,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/akraveth-outline.webp",
+      "testnetBlob": "1506ca5fc5a78de8f4124ef438660b8076cb0360",
+      "bytes": 10562,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/amber-galaxy.webp",
+      "testnetBlob": "86d103ad93e5a18df867a809868b5b27ae811314",
+      "bytes": 210378,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/azhrel-outline.webp",
+      "testnetBlob": "dd2b21e3f0d84f362511e0f454119b9eb8a90481",
+      "bytes": 10964,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/azravel-outline.webp",
+      "testnetBlob": "cd1f125d59e8b5d9962aea356c0af921e0fe35f5",
+      "bytes": 9878,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/dornavik-outline.webp",
+      "testnetBlob": "45dccbfdbbe6616c4bd1d3e02491cd0ed8865927",
+      "bytes": 9714,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/dorzheva-outline.webp",
+      "testnetBlob": "5825f3099a432bdcae3a51dff0a753254f0173e8",
+      "bytes": 12480,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/dravosk-outline.webp",
+      "testnetBlob": "88bf9f206441135dd11ce624e496d29d891253b0",
+      "bytes": 9208,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/drazevorn-outline.webp",
+      "testnetBlob": "7c3ae5e1e5e8a2ac7f5df6d14a385e4259b6cac7",
+      "bytes": 11400,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/drazkell-outline.webp",
+      "testnetBlob": "d82dedd30a6faa6c1572d15e8d7a61ef7fab96c6",
+      "bytes": 15200,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/drelkash-outline.webp",
+      "testnetBlob": "06915180b8e288fc6bfbb0294583cea1eea04dad",
+      "bytes": 12168,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/drelvorn-outline.webp",
+      "testnetBlob": "bee9d3187da23750dfe33fa4d069d5a261fbd52e",
+      "bytes": 7548,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/irdavoss-outline.webp",
+      "testnetBlob": "9a208e13b703879efd8c95a322ce39ebaae65575",
+      "bytes": 10542,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/keldrava-outline.webp",
+      "testnetBlob": "993949c7ff269194d8dea55123fb15959d12777b",
+      "bytes": 5692,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/keldroth-outline.webp",
+      "testnetBlob": "e66af741c56c2bd67ab9f4915de5d5b3a8300869",
+      "bytes": 7414,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/kelvash-outline.webp",
+      "testnetBlob": "d30ec86bb275a3af111e94a7d362418608b8a755",
+      "bytes": 11916,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/kelzorn-outline.webp",
+      "testnetBlob": "f880f095bf5321a9129960e741362e06d194a6a6",
+      "bytes": 7980,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/kezravel-outline.webp",
+      "testnetBlob": "22dae71dbbe4eaf9cb57e757734405dd2a925ec1",
+      "bytes": 10704,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/korthaven-outline.webp",
+      "testnetBlob": "9732ee3c49b5c9f3ea553faca7f2ba993702ee25",
+      "bytes": 11496,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/korvessa-outline.webp",
+      "testnetBlob": "e0db1e3b7be58f6ee39f8899168b7f7df9fa6bce",
+      "bytes": 48582,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/korvessa-ship.webp",
+      "testnetBlob": "0483f3eec55c36369bbb5866026b6572a7493164",
+      "bytes": 99528,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/korzeth-outline.webp",
+      "testnetBlob": "940dac113b092fc84abb1273430faf5556fb790f",
+      "bytes": 10012,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/nebula.webp",
+      "testnetBlob": "f70c07fb797d3d4127b9acc1483e71253adaa20e",
+      "bytes": 158942,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/neravoss-outline.webp",
+      "testnetBlob": "35b57438bed60d7551c60f0c71f839cd60eeaaac",
+      "bytes": 9880,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/nerthavel-outline.webp",
+      "testnetBlob": "7bb20c624a9ea9163c7a63190bbc732d64393826",
+      "bytes": 9472,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/nethrava-outline.webp",
+      "testnetBlob": "96785faf79dc5acf7b059002d76cf4b4f3c29302",
+      "bytes": 8402,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/odravik-outline.webp",
+      "testnetBlob": "b1ea036ebe8bb847048b9d6e80f7067c4d8b3886",
+      "bytes": 10538,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/orvask-outline.webp",
+      "testnetBlob": "3fce0f25ae03bf294b73a89a25e279c25beeb622",
+      "bytes": 7130,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/orvethra-outline.webp",
+      "testnetBlob": "8ca641e94329b3f8c664846f88e38ee6e70ca333",
+      "bytes": 7972,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/orzhaven-outline.webp",
+      "testnetBlob": "74723b989ca702bf07d85a9ac081e59e15fc36b8",
+      "bytes": 11456,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/othravel-outline.webp",
+      "testnetBlob": "dfba93376514c875b6c33b609a99344dfce5d986",
+      "bytes": 9534,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/outline.webp",
+      "testnetBlob": "0a5edd3797e0d1371d64f52935541bc35eccd077",
+      "bytes": 46616,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/rhazkora-outline.webp",
+      "testnetBlob": "cffffe215aabdfc873789745de7613d7b8bc1dd7",
+      "bytes": 9062,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/rhazvorn-outline.webp",
+      "testnetBlob": "6e196d507ea5289999b5e556027d0c1c91adc438",
+      "bytes": 11382,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/ringed-world.webp",
+      "testnetBlob": "93a5fbc7702aaf3d5e4d069e43937ebb09132a75",
+      "bytes": 140970,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/ship.webp",
+      "testnetBlob": "f8a17575e6274c50389601a079e30c6183b4e2cd",
+      "bytes": 128538,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/skorveth-outline.webp",
+      "testnetBlob": "5256f101d9ec23cd57dd5c30882543596f6a92f2",
+      "bytes": 14988,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/talvrek-outline.webp",
+      "testnetBlob": "081ac9888e840fa792a7b089c4ee361f085d838f",
+      "bytes": 48894,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/thalverik-outline.webp",
+      "testnetBlob": "84fc568f8b66d7d8d9c23d1cce77bf8462700945",
+      "bytes": 11274,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/thalzek-outline.webp",
+      "testnetBlob": "6b949ac000df6ded9481f748683a2b5e0ddba954",
+      "bytes": 8602,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/thervoss-outline.webp",
+      "testnetBlob": "e1c5f89abcc38cceb0deece413b0bea3211fcb57",
+      "bytes": 9746,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/threvask-outline.webp",
+      "testnetBlob": "6a6b04a4b8ec7ec62410610cfbf9b6d5abbbfd73",
+      "bytes": 11044,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/valdrek-outline.webp",
+      "testnetBlob": "9841e7060b5a2733836d2314afec27e60f53d2c7",
+      "bytes": 9160,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/varnokh-outline.webp",
+      "testnetBlob": "f69d63d3b7859be4c132a691d8417c496d8c3cbf",
+      "bytes": 10196,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/vashravel-outline.webp",
+      "testnetBlob": "337b923ad50c12a82dcc85722ffec5db0748bad8",
+      "bytes": 11742,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/velkrath-outline.webp",
+      "testnetBlob": "07b12afd2aaa481ab3eee05110587847d3c6197f",
+      "bytes": 14654,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/velzhar-outline.webp",
+      "testnetBlob": "78eede6e6f4e043357e3834800e42f5e978c24cf",
+      "bytes": 9262,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/veshkorn-outline.webp",
+      "testnetBlob": "00ed87300bee1e738fb68d7de0bf867ff6dd5b41",
+      "bytes": 5238,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/vezrakh-outline.webp",
+      "testnetBlob": "272d5f28c8ff4836406f6b82df86326ac0ddf366",
+      "bytes": 10234,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/vorathen-outline.webp",
+      "testnetBlob": "7f480b0eaf2699a9a010af39308baafdaeaf27c8",
+      "bytes": 8770,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/vorthaz-outline.webp",
+      "testnetBlob": "1d86598ec0ec9a246a845b16afc948a746285ede",
+      "bytes": 8880,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/zarnvek-outline.webp",
+      "testnetBlob": "3a69be545c5ce860703c60c8e8bcccebae659289",
+      "bytes": 9620,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/zelkharn-outline.webp",
+      "testnetBlob": "1de7d8a82de43e99d0292122b817f8701bbffc21",
+      "bytes": 11190,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/zeraveth-outline.webp",
+      "testnetBlob": "0f1ef0bf94b2b967114dd984e8bf5a8f3017f8af",
+      "bytes": 7958,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/zhavrek-outline.webp",
+      "testnetBlob": "e15292fa76543d502606a717dc8b442cee52b414",
+      "bytes": 9006,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/zorveth-outline.webp",
+      "testnetBlob": "6d2c8ba251d19985a7a38d46d07bd68cf1695ff5",
+      "bytes": 12202,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/trojan-wolf-games.webp",
+      "testnetBlob": "25ebb62dbca497940345e623c43fc28e36f29dc5",
+      "bytes": 47980,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/ambush.webp",
+      "testnetBlob": "b69e96cf4edcfeda11594861360da734634e9058",
+      "bytes": 29132,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/boost-drive.webp",
+      "testnetBlob": "2230d7afd833dd2d46021d0f749d3c4f4f1ea642",
+      "bytes": 37636,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/chain-intercepts.webp",
+      "testnetBlob": "52508b6289764406e953371d7475a167d8d59591",
+      "bytes": 37094,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/classic-shard-run.webp",
+      "testnetBlob": "c912623bda80874de936b62a2c876ba5e111e299",
+      "bytes": 35210,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/convoy-escort.webp",
+      "testnetBlob": "532d358897868a9a042f7f1405244c37ce022061",
+      "bytes": 101230,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/damaged-controls.webp",
+      "testnetBlob": "ee3afbc6b97e78c54aa719d75ee6e228ad67bbf9",
+      "bytes": 49662,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/damaged-convoy.webp",
+      "testnetBlob": "c9f5b93d5aca350187fa2df866bba1831baea8e6",
+      "bytes": 82688,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/debris-vortex.webp",
+      "testnetBlob": "5a92a8b6b1fe1f311c39f21fb94204584f72be2e",
+      "bytes": 43344,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/decoys.webp",
+      "testnetBlob": "f33abceae6bee96c40961e965910043f7b66ea86",
+      "bytes": 29242,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/delivery-contract.webp",
+      "testnetBlob": "46a43a86f57b64b0fcb797059085e289f8aa702a",
+      "bytes": 43692,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/docking-maneuver.webp",
+      "testnetBlob": "a4492134578461aaccc57162393458a05a938499",
+      "bytes": 89556,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/drifting-rings.webp",
+      "testnetBlob": "0efd0a0941f8edc84db494454fe2d255b9aaad3d",
+      "bytes": 31958,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/forked-route.webp",
+      "testnetBlob": "471854b9fd1bddd7f899582df85da0d604700ba2",
+      "bytes": 57210,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/free-flight.webp",
+      "testnetBlob": "3f89af4661b41c900b0b98171e980806f56d3f11",
+      "bytes": 38786,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/friend-or-foe.webp",
+      "testnetBlob": "f68611d6e653c1b16b0d1d491dc573ecb562e500",
+      "bytes": 33344,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/hazardous-return.webp",
+      "testnetBlob": "e48a4044dfa9a2d02bf484e7e467a088d1762224",
+      "bytes": 27920,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/limited-ammo.webp",
+      "testnetBlob": "e3e9a15616455ae4a455c78dac094991ac24072a",
+      "bytes": 26946,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/limited-capacity.webp",
+      "testnetBlob": "e61340606281c578b68481960c13624eca573510",
+      "bytes": 39192,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/limited-defense.webp",
+      "testnetBlob": "a1c35e242e0630186074ec0472774536000e0935",
+      "bytes": 27886,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/low-oxygen.webp",
+      "testnetBlob": "4e340afba5975b61fa2c9d33a285ba261e754bf4",
+      "bytes": 14590,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/magnet-window.webp",
+      "testnetBlob": "4fba6655b9d84ec16365d106d4eeda9f988a55a4",
+      "bytes": 41146,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/meteor-fronts.webp",
+      "testnetBlob": "25e4da5b8af95454a3e1227df54f459a6e243093",
+      "bytes": 34888,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/moving-drones.webp",
+      "testnetBlob": "d1f6c1b888e586e0b8de3a6b6d433483e7960b33",
+      "bytes": 30758,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/moving-freighter.webp",
+      "testnetBlob": "6a3bf547f2580f5af3d9405cf94c18ed0748860d",
+      "bytes": 28624,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/moving-rescue-base.webp",
+      "testnetBlob": "2c7cfc6f78908b7e60a612db1ec02c7fc4f98189",
+      "bytes": 40932,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/multiple-dockings.webp",
+      "testnetBlob": "325472d0a7a218d351b59d2539223b0ec063abf2",
+      "bytes": 39468,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/multiple-freighters.webp",
+      "testnetBlob": "d1f15c6fd55ea192de9353c20a18fb18e93cc0ae",
+      "bytes": 33876,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/narrow-sector.webp",
+      "testnetBlob": "ce0382696a304e8a7288d43703d74f4d1d245808",
+      "bytes": 33110,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/one-pod-rescue.webp",
+      "testnetBlob": "7565845645164aec2da4a36870eff20ee8130eb9",
+      "bytes": 23966,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/phase-rings.webp",
+      "testnetBlob": "4b6d3a0c197feb0fd0c02cd441435ed3a66d392b",
+      "bytes": 108834,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/precision-streak.webp",
+      "testnetBlob": "63bab97858b74718e9715675a3effae7e2d4bed1",
+      "bytes": 46268,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/ring-sequence.webp",
+      "testnetBlob": "70342336b35c1ed2b7a14fda52b53181987942f7",
+      "bytes": 42942,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/risky-recovery.webp",
+      "testnetBlob": "7a3c5dd81367523b6a339c62a210453c164b9aae",
+      "bytes": 39224,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/rotating-station.webp",
+      "testnetBlob": "23a86a8cade95d18a64fd9884912f5593e6ddc81",
+      "bytes": 43748,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/shard-chains.webp",
+      "testnetBlob": "2c5fb1906c26ac75b023e9a780330eb8dcefd23e",
+      "bytes": 44242,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/single-missiles.webp",
+      "testnetBlob": "a4d1a35a1918fa1b59363eaa20f2689f5dbbd531",
+      "bytes": 24230,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/single-transport.webp",
+      "testnetBlob": "92dbf54d04e71263c675aa5705808ad287418fae",
+      "bytes": 33186,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/split-salvos.webp",
+      "testnetBlob": "5d31fe3d2af6e563b7684833def65031ccaac55f",
+      "bytes": 31752,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/target-practice.webp",
+      "testnetBlob": "833b2252e6ad244c73324495fa1aa24085dfc47b",
+      "bytes": 36856,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/retro-nft-previews/weak-points.webp",
+      "testnetBlob": "784ca0435f5d03f19b451cf90134c4aedd09852a",
+      "bytes": 41920,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/cargo-hawk.webp",
+      "testnetBlob": "d2cd36c868e163dd80c68eaa0b802ce57ff9ca3e",
+      "bytes": 66910,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/core-carrier.webp",
+      "testnetBlob": "4b517dd4c1f7b34b63c78d9ed5afa79fc92890be",
+      "bytes": 73658,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/dark-delta.webp",
+      "testnetBlob": "463110421756dc17c2763e33c351ecec30fca484",
+      "bytes": 67198,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/gold-streak.webp",
+      "testnetBlob": "9fe08d6f4913a7cb70c00081ea9a1cc24d64f259",
+      "bytes": 81032,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/grey-scout.webp",
+      "testnetBlob": "7acaa78c206494f8588b7b87ce6463b626cfb61f",
+      "bytes": 65512,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/iron-guard.webp",
+      "testnetBlob": "74d339b09d7942f6b7c8aec58cfd4de1ac1b164f",
+      "bytes": 86804,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/night-guard.webp",
+      "testnetBlob": "c89c8ca9d6e53be769932a9b76feefc90959c317",
+      "bytes": 70684,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/nova-wing.webp",
+      "testnetBlob": "0512e2825c8873b0978d58ffd171717921646501",
+      "bytes": 67128,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/olive-fortress.webp",
+      "testnetBlob": "823084f0d5ef415fefe7102007b3223262c660a1",
+      "bytes": 71228,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/orbit-arc.webp",
+      "testnetBlob": "8bd28cef8a7d237abbc742a607c27b41ca1b2423",
+      "bytes": 71306,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/pi-vanguard.webp",
+      "testnetBlob": "e0acfe5897ba57b4c9697547a959aefa167c2b4f",
+      "bytes": 58960,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/red-comet.webp",
+      "testnetBlob": "93f2b13e4c359f96e18b808328661823d1bb5a06",
+      "bytes": 69452,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/ring-flare.webp",
+      "testnetBlob": "54ea1d9cef0f910733ceabf8756e0ff7c27fe081",
+      "bytes": 67646,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/sky-breaker.webp",
+      "testnetBlob": "8ec62e87ce21636df8f2467711a1019713093f70",
+      "bytes": 90330,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/solar-lance.webp",
+      "testnetBlob": "547f02d68de9d5f506688b1ed90dda15112f8b3b",
+      "bytes": 95122,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/storm-wing.webp",
+      "testnetBlob": "6c68ad37e5f9999c0346ccb0c0eb60ac0a1ccf31",
+      "bytes": 84202,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/striker.webp",
+      "testnetBlob": "4744c2e1a552b0916f380f7da42624de8bfa42f2",
+      "bytes": 72854,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/twin-core.webp",
+      "testnetBlob": "9cfd786eb1f1f9cbb195550cbe34ffb33507e409",
+      "bytes": 72674,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/vector.webp",
+      "testnetBlob": "e522462c7adb0ba62c9d2142a6dc31ac7e25152f",
+      "bytes": 66554,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/advanced/verdant.webp",
+      "testnetBlob": "eed43f422988cb12efc50a55277432dba53eeeed",
+      "bytes": 66282,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/cargo-hawk.webp",
+      "testnetBlob": "a64dbced7257009aca5d5bb8390ead5ebf495693",
+      "bytes": 85638,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/core-carrier.webp",
+      "testnetBlob": "f705f13cf9c5dd0a49f14fdf2176ec286a45cb0e",
+      "bytes": 76990,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/dark-delta.webp",
+      "testnetBlob": "4bb33a1e51c6b1533a8917124265069c0bac2c43",
+      "bytes": 58634,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/gold-streak.webp",
+      "testnetBlob": "95464b855a9c3ae43e6a74afcb4a4a15e7144f40",
+      "bytes": 83144,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/grey-scout.webp",
+      "testnetBlob": "72fe49fb9c4b54116f1f53b0ca8357ee2375c2ba",
+      "bytes": 68618,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/iron-guard.webp",
+      "testnetBlob": "8b190eb7158943daecb54358591faf5c87262e78",
+      "bytes": 83190,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/night-guard.webp",
+      "testnetBlob": "9ad753e5aec92cf4f4046ae830f1e776198d93ca",
+      "bytes": 72204,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/nova-wing.webp",
+      "testnetBlob": "e91d38a877bda026548cf60d74a3b5e0afb89c86",
+      "bytes": 93904,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/olive-fortress.webp",
+      "testnetBlob": "478ab4d52a6d8af0b160cb7715811854470e8801",
+      "bytes": 59786,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/orbit-arc.webp",
+      "testnetBlob": "2645e776c3c5d7deec79221008bbd42bf3a41b78",
+      "bytes": 88728,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/pi-vanguard.webp",
+      "testnetBlob": "b9b9a268cf77cc6adb4d33e5a811fa2d570653c5",
+      "bytes": 58038,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/red-comet.webp",
+      "testnetBlob": "5b954f28c95618eb629e97a98c6fd9cffe1d6e80",
+      "bytes": 81410,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/ring-flare.webp",
+      "testnetBlob": "6657a400ae64198ca9cbf97e42446733801c81ac",
+      "bytes": 65170,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/sky-breaker.webp",
+      "testnetBlob": "126d639406b090a5ca1c2770d6e36505721c8bd7",
+      "bytes": 88704,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/solar-lance.webp",
+      "testnetBlob": "4c69c8047d5914bd44670ae5c48e03a67b8092c9",
+      "bytes": 73718,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/storm-wing.webp",
+      "testnetBlob": "259c6eacc548abdac66be39eafa9230e105188b1",
+      "bytes": 65254,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/striker.webp",
+      "testnetBlob": "e34f6222b00da4f9732ce99e1f3d28b74e42bc3e",
+      "bytes": 55408,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/twin-core.webp",
+      "testnetBlob": "46776c7a2ab04a535bce26301342b08d8c7b1e06",
+      "bytes": 74096,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/vector.webp",
+      "testnetBlob": "db12ddbe98819644dabaefd2d02c9a0383f64bbd",
+      "bytes": 70976,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/elite/verdant.webp",
+      "testnetBlob": "966eb67c4a6db8f174e8aa60636875b46c6f8b3c",
+      "bytes": 69194,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/cargo-hawk.webp",
+      "testnetBlob": "94ee37b9fe3efa191fb25a871aa240aeba2246f4",
+      "bytes": 79606,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/core-carrier.webp",
+      "testnetBlob": "bccdc1f89bf4fe18bf2074ed1ba3f80eab577657",
+      "bytes": 81788,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/dark-delta.webp",
+      "testnetBlob": "af7e2ef0150e1b0aec9d47c177192bb805992b0e",
+      "bytes": 63006,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/gold-streak.webp",
+      "testnetBlob": "7798e5afccb6f23fc740eb306532c2e325a2a985",
+      "bytes": 81516,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/grey-scout.webp",
+      "testnetBlob": "ad129dd047984326d83caa862c2c7bc66305287c",
+      "bytes": 59374,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/iron-guard.webp",
+      "testnetBlob": "1e8237fdb4912c87c39a7f5040d34c59ba5349ef",
+      "bytes": 64716,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/night-guard.webp",
+      "testnetBlob": "429f725208b739580c42383747977bcd9ba6158f",
+      "bytes": 49964,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/nova-wing.webp",
+      "testnetBlob": "2cf7760b16b833160ec705bc94c4a16920d1a688",
+      "bytes": 60502,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/olive-fortress.webp",
+      "testnetBlob": "f7d4e4bada4846d7b933a58b69d9f4a3707346ec",
+      "bytes": 57480,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/orbit-arc.webp",
+      "testnetBlob": "d374a42ed1a097454d96feecbf8633f70a1e6126",
+      "bytes": 72028,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/pi-vanguard.webp",
+      "testnetBlob": "451edfc38f3e1c0ac6f3a2b6bcc5e3a512c26a08",
+      "bytes": 71606,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/red-comet.webp",
+      "testnetBlob": "4706e3a98cd77c49c475cb117f409e67a0460aef",
+      "bytes": 69198,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/ring-flare.webp",
+      "testnetBlob": "312e50ab3d1162c48de0372f63700ec92baeb873",
+      "bytes": 79040,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/sky-breaker.webp",
+      "testnetBlob": "4a61aa5727671d36b95810ca3c366e93418331ea",
+      "bytes": 93160,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/solar-lance.webp",
+      "testnetBlob": "340bfd712c1ce7118b5b21115dccec80ae3ad665",
+      "bytes": 60298,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/storm-wing.webp",
+      "testnetBlob": "58221ca64c8f4a34920b7e6552ed22a71161e55f",
+      "bytes": 63744,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/striker.webp",
+      "testnetBlob": "df1c6a5fa17f6c0ae4321cde10cec64bf81bd2a0",
+      "bytes": 61696,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/twin-core.webp",
+      "testnetBlob": "92dab7789eb1bb1ee76d9612dd909cdd874171eb",
+      "bytes": 72776,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/vector.webp",
+      "testnetBlob": "60a925df29f9b0c84c46c33b9cabfd4a2891e822",
+      "bytes": 74320,
+      "hashVerified": true
+    },
+    {
+      "file": "backend/ship-nft-previews/fleet-liveries-20261113/standard/verdant.webp",
+      "testnetBlob": "856628dd38a5898d3bcbc39eae02e27ce4970b21",
+      "bytes": 76656,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/battle-orbit.mp3",
+      "testnetBlob": "526ca9b3d2ca03d77d95e909bd1bb72b4548c3fe",
+      "bytes": 4509339,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/beyond-the-last-star.mp3",
+      "testnetBlob": "370e54d76fcf90bb2bbdec7b8ae14a027ff2712a",
+      "bytes": 5915063,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/bonus-orbit.mp3",
+      "testnetBlob": "f94d43a710776c8b97971663e1339ccdd3dd628d",
+      "bytes": 216987,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/boost.mp3",
+      "testnetBlob": "84ccdea41c4d9e0d574b5813f8b38583ba630ae1",
+      "bytes": 9825,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/boss-destroy-v3.mp3",
+      "testnetBlob": "9182f1f40bd6a8b3c5eeb063ff74973d67b232d8",
+      "bytes": 26490,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/boss-destroy.mp3",
+      "testnetBlob": "1fb6e15483475ff41bac9ea6ba47e1ba8b320159",
+      "bytes": 8783,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/boss-victory-v2.mp3",
+      "testnetBlob": "410dad0af53bab0ae95ed8cd55b32fa481dd52f7",
+      "bytes": 82647,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/boss-warning-siren.mp3",
+      "testnetBlob": "85cf3ca3dae8a65d5c0ef14153031614d63584a5",
+      "bytes": 77809,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/dreadnought-duel.mp3",
+      "testnetBlob": "00f4f53c1b7f4b62694703dc066073534a38d3c4",
+      "bytes": 4290768,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/enemy-destroy-alt.mp3",
+      "testnetBlob": "02b636d04460e44d1532d15cd4d5a05a3eef884e",
+      "bytes": 17383,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/enemy-destroy.mp3",
+      "testnetBlob": "0e1b31c03ebbd519fb953438758cfda8ee79b676",
+      "bytes": 7648,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/enemy-hit.mp3",
+      "testnetBlob": "38435aa8f9bd75b279fef663fdac3f53b0335792",
+      "bytes": 3558,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/home-galactic-chain.mp3",
+      "testnetBlob": "dc1e37b78ac5ce990c676151b185010ce314590a",
+      "bytes": 3705633,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/keep-a-light-on-piano.mp3",
+      "testnetBlob": "0df28dbcbe9dc235748a6485574367ca3c3fd05d",
+      "bytes": 2700044,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/keep-a-light-on.mp3",
+      "testnetBlob": "97aa69f9d26e756da4f1231ae58c1baa66904d37",
+      "bytes": 3515653,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/last-signal.mp3",
+      "testnetBlob": "66f2d75d33ce76f1ac09ed9313099e594a754d70",
+      "bytes": 5517724,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/level-complete.mp3",
+      "testnetBlob": "b6bc45d4ce23e93f049840a798baf96d1a1c2dee",
+      "bytes": 51165,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/light-the-void.mp3",
+      "testnetBlob": "e2968fdf111ab286c6ba29d631a169cf5599ca36",
+      "bytes": 5280546,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/pickup-bomb.mp3",
+      "testnetBlob": "d34ea565e06dfeaf4a8ddb33d2e31c2590528a04",
+      "bytes": 12583,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/pickup-emp.mp3",
+      "testnetBlob": "3e06f2ba8bc49211cf21a16f4e25667f1236914a",
+      "bytes": 14778,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/pickup-overdrive.mp3",
+      "testnetBlob": "16216378a63c1bb6158e369fe60f67b414ab31e5",
+      "bytes": 5687,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/pickup-rapid.mp3",
+      "testnetBlob": "871f5a880c6b978c13e8d8a2204e29b9c5b0b1aa",
+      "bytes": 6000,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/pickup-shield.mp3",
+      "testnetBlob": "9da473b50946aefe48fbd4c331c03e1e0e83b72d",
+      "bytes": 12270,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/pickup-weapon.mp3",
+      "testnetBlob": "5390a52d37843f9ffa2bbee5a6877c07ed7b32a5",
+      "bytes": 11712,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/player-collision.mp3",
+      "testnetBlob": "db499440abb58e09c11f53404c2f2a44791a47e1",
+      "bytes": 4078,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/shield.mp3",
+      "testnetBlob": "be8edae5e001901d7616214e168e1c989ec184b4",
+      "bytes": 6523,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/shot-plasma.mp3",
+      "testnetBlob": "fe4b0a36c03ff5d6f3b9f0e1046f2f928a37ff3f",
+      "bytes": 5075,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/shot-rapid.mp3",
+      "testnetBlob": "bff9d9616e61efce293eb37639044fe5970467e0",
+      "bytes": 3434,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/shot-single.mp3",
+      "testnetBlob": "75276186b9b11db74fe1b5ec9bd475a62e2bd32a",
+      "bytes": 2493,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/shot-triple.mp3",
+      "testnetBlob": "eab185d5488b1f33f12cf5f0a3aa9a320116b8a2",
+      "bytes": 4082,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/audio/shot-twin.mp3",
+      "testnetBlob": "6a0a71c251c893e2cd75e565587b04d6909e5771",
+      "bytes": 3825,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/campaign-intro-phrased-v3.mp3",
+      "testnetBlob": "729599c1b0629db2a4b4754928e5b2f853748e05",
+      "bytes": 1457324,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/drelvorn-intro.mp3",
+      "testnetBlob": "35b912397eb7cfe432a6731f733c4f264e12f824",
+      "bytes": 680972,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/drelvorn-outro.mp3",
+      "testnetBlob": "87a63c6fddf325e3fe668bed04e7dc1b68324285",
+      "bytes": 932304,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/keldrava-intro.mp3",
+      "testnetBlob": "06ed05491854468d5a5c3680ae4841cb255abf71",
+      "bytes": 760820,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/keldrava-outro.mp3",
+      "testnetBlob": "c2e8eeb73f612207fc98554df47c06444a502220",
+      "bytes": 537260,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/korvessa-intro.mp3",
+      "testnetBlob": "afcafb1be661f74c6463e314fcec1b0d35f290ff",
+      "bytes": 644204,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/korvessa-outro.mp3",
+      "testnetBlob": "dab4a1172fc8e632d7700a1e3ccde2cc0d4fa3cd",
+      "bytes": 624476,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/level-eight.mp3",
+      "testnetBlob": "1b95b4470689a053bfd9c8b5f37ff8b8446f06ae",
+      "bytes": 599516,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/level-five.mp3",
+      "testnetBlob": "1d3ab65dea0a883fc47ace198c61d98670b1da9b",
+      "bytes": 444380,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/level-four.mp3",
+      "testnetBlob": "a34f51fb6972ad2ebf0e3f95f0125a199b0dbace",
+      "bytes": 421973,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/level-nine.mp3",
+      "testnetBlob": "5185e77be754472cd35cd094e6ec2ffc0178d507",
+      "bytes": 459415,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/level-seven.mp3",
+      "testnetBlob": "d947cf809042e6f700c46239e821408b466e3ede",
+      "bytes": 564764,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/level-six.mp3",
+      "testnetBlob": "214a54a6cc58d2c7566e51adf67803ee450824bc",
+      "bytes": 444932,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/level-three-intro-phrased.mp3",
+      "testnetBlob": "171a619121d18280dea1c42e9a2940631dbcb3fb",
+      "bytes": 789164,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/level-two-intro-phrased.mp3",
+      "testnetBlob": "084e55d9936145217159528a175b8254a8125312",
+      "bytes": 661484,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/neravoss-intro.mp3",
+      "testnetBlob": "219b805c2072b89a8a7d19cb3ca5cd0a0ebfe161",
+      "bytes": 487702,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/neravoss-outro.mp3",
+      "testnetBlob": "8eb73fbac2b22efa0c0938c99423edb272735ff5",
+      "bytes": 373006,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/orvask-intro.mp3",
+      "testnetBlob": "bc882b303d678303bdc4bcd4d8e6857fd3de8278",
+      "bytes": 645308,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/orvask-outro.mp3",
+      "testnetBlob": "551e6b3f4a6b8bf80dc54d5bfc7f45bb7a74a2e7",
+      "bytes": 611756,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-13-briefing.mp3",
+      "testnetBlob": "cc06cfb7406e882bb6b6ed9eff9d88ce62fd2b21",
+      "bytes": 204524,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-13-intro.mp3",
+      "testnetBlob": "dfe1ea4ddbeba8a4fedea18bf3c02be04a843a1b",
+      "bytes": 267644,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-13-outro.mp3",
+      "testnetBlob": "d4453e03460c48d1dfe2796372f3aa80a9f1169b",
+      "bytes": 217868,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-14-briefing.mp3",
+      "testnetBlob": "cc709827a10322843fbc239c8bcb95c5b33ae6a1",
+      "bytes": 209684,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-14-intro.mp3",
+      "testnetBlob": "d713348e2c5fecae2f6a3eda1e5fc9fbcf661039",
+      "bytes": 226916,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-14-outro.mp3",
+      "testnetBlob": "927505438ce057e93de8773a92e00920431973a3",
+      "bytes": 203204,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-15-briefing.mp3",
+      "testnetBlob": "86f9d6a8c87c01ac8694434581375db671cce316",
+      "bytes": 216092,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-15-intro.mp3",
+      "testnetBlob": "e9699b07223d1c5ed8d0efde523d5f40d6ca6363",
+      "bytes": 249572,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-15-outro.mp3",
+      "testnetBlob": "7a214a4495f2bd571152c874ca451ba798d83eb2",
+      "bytes": 186188,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-16-briefing.mp3",
+      "testnetBlob": "012e0eaed52cb5795b5eea5ac61f238603606281",
+      "bytes": 198692,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-16-intro.mp3",
+      "testnetBlob": "20136e6e471a748d1e7a85ecd839db627e224228",
+      "bytes": 238364,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-16-outro.mp3",
+      "testnetBlob": "31fd2cf2d195dbd4aafe564af88fcd2da71700ad",
+      "bytes": 208988,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-17-briefing.mp3",
+      "testnetBlob": "bbcd59020cff04b8b7e71c948d4fc382dd746f51",
+      "bytes": 209540,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-17-intro.mp3",
+      "testnetBlob": "eac3b499c673bab9a05f183b31ce773dac0c6522",
+      "bytes": 258548,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-17-outro.mp3",
+      "testnetBlob": "640d78564d172767c4a4fda9cd47dad30fec5ca8",
+      "bytes": 208820,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-18-briefing.mp3",
+      "testnetBlob": "186d9159cb17dad6c617f99c428ffa7692a00c22",
+      "bytes": 227132,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-18-intro.mp3",
+      "testnetBlob": "5753ae2845d95ee10b541df2cddd31c8d897962b",
+      "bytes": 235580,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-18-outro.mp3",
+      "testnetBlob": "3e92ad598b60df61a24e400ae929da0fac40d430",
+      "bytes": 229220,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-19-briefing.mp3",
+      "testnetBlob": "ab500b355a498ed2db26cfd4d725ceca1fae654a",
+      "bytes": 207860,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-19-intro.mp3",
+      "testnetBlob": "4758753d7a35016e9d6973913dc184eb15e9bd8e",
+      "bytes": 241172,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-19-outro.mp3",
+      "testnetBlob": "e4ae6a9c2ae696f2af8d08ffae93cb3523ce9423",
+      "bytes": 207836,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-20-briefing.mp3",
+      "testnetBlob": "10d5fc0ef77d6992c11d3ec4fcfc621c61be60e3",
+      "bytes": 221252,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-20-intro.mp3",
+      "testnetBlob": "2f41a1e09ff1e8f80ad74c1c92511dc81efd6cbd",
+      "bytes": 235220,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-20-outro.mp3",
+      "testnetBlob": "6a6806ee51db4bc8644ad2c55a5b34784bd990e9",
+      "bytes": 213308,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-21-briefing.mp3",
+      "testnetBlob": "582d1cf6b11e0db935b4a8d98d74c40323b1fcf5",
+      "bytes": 218276,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-21-intro.mp3",
+      "testnetBlob": "a286db3cf9135013192995a3d2e830a50b542b0b",
+      "bytes": 279020,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-21-outro.mp3",
+      "testnetBlob": "482cbd43fe843468c31adf77aa9346c99625f80d",
+      "bytes": 229004,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-22-briefing.mp3",
+      "testnetBlob": "2c1b74203da712a1ee62eb31791f459453803797",
+      "bytes": 208292,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-22-intro.mp3",
+      "testnetBlob": "e0311a55e46212fa5e7a14acba15fe02f60a45d4",
+      "bytes": 250556,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-22-outro.mp3",
+      "testnetBlob": "2a945e38b3ef0c6c4c856ed243a6ab25da739465",
+      "bytes": 213164,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-23-briefing.mp3",
+      "testnetBlob": "9b741a129a4e817ecd154a34e41f91826c3022dc",
+      "bytes": 211460,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-23-intro.mp3",
+      "testnetBlob": "0c866a5f2a5953b80f3f34aa0a98c0c7df1f403f",
+      "bytes": 244412,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-23-outro.mp3",
+      "testnetBlob": "9fc08337a94057f1aa21790b15640f8ca4160282",
+      "bytes": 217436,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-24-briefing.mp3",
+      "testnetBlob": "fc136dd6835801c1138d3f80ccb28d631d696c96",
+      "bytes": 219236,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-24-intro.mp3",
+      "testnetBlob": "88475edc9e98a22ad5b05a56654f49bd20ce48cf",
+      "bytes": 255596,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-24-outro.mp3",
+      "testnetBlob": "e2cd810ee5d445470508b008e5895bde5070d0c0",
+      "bytes": 206612,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-25-briefing.mp3",
+      "testnetBlob": "4f840c5b190e2451ad8f1f72960b9da155445359",
+      "bytes": 205604,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-25-intro.mp3",
+      "testnetBlob": "146b0776b1c0a5ac1cbce2215ee79a3392baf305",
+      "bytes": 251684,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-25-outro.mp3",
+      "testnetBlob": "b7c981d205d89a3563481d2ac6f94f5eb345b608",
+      "bytes": 192068,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-26-briefing.mp3",
+      "testnetBlob": "a4738c5e14ab8e7cd3fb4390a06e71ebbc28e59a",
+      "bytes": 222116,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-26-intro.mp3",
+      "testnetBlob": "2b8c05c9ce1471fb0d2c5ae9200244e00e586fe0",
+      "bytes": 268892,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-26-outro.mp3",
+      "testnetBlob": "94684948bbb69052778c4f5490b8f9f91fe7b0a5",
+      "bytes": 227132,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-27-briefing.mp3",
+      "testnetBlob": "1e63c6ee0bea55501ad716501eba4f8c5fd36e52",
+      "bytes": 219812,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-27-intro.mp3",
+      "testnetBlob": "1febd5d7677b7e2b521eb44b6823273abb9b8c3f",
+      "bytes": 221108,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-27-outro.mp3",
+      "testnetBlob": "3d2f33e780181011fe13556e9b4066afb611ef24",
+      "bytes": 196292,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-28-briefing.mp3",
+      "testnetBlob": "38c2c15d7b3bf4f7c3919e795f8a6123a14b1020",
+      "bytes": 216236,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-28-intro.mp3",
+      "testnetBlob": "527afa07540324516c5b912f65486dfb83a88264",
+      "bytes": 252020,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-28-outro.mp3",
+      "testnetBlob": "c1b96c0c2b43141f23dfa83b3a1d87eca3815c21",
+      "bytes": 206732,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-29-briefing.mp3",
+      "testnetBlob": "c4a65a042f80d813ce9eb1cea9700f6030d597ea",
+      "bytes": 210452,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-29-intro.mp3",
+      "testnetBlob": "7df7d5d2fa4ba36fe8319c118781cb9607df012f",
+      "bytes": 271028,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-29-outro.mp3",
+      "testnetBlob": "b7138d79bb7521d6814ffa4bbce09df10a931aa7",
+      "bytes": 217340,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-30-briefing.mp3",
+      "testnetBlob": "ad45b970adced8b8a7e532ee609cbed60f950442",
+      "bytes": 213524,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-30-intro.mp3",
+      "testnetBlob": "2dd2ce97940bd7933ae86776a126542617493385",
+      "bytes": 234692,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-30-outro.mp3",
+      "testnetBlob": "8edc4efa1a6abf2953b3084441adb283a9c6dd25",
+      "bytes": 224396,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-31-briefing.mp3",
+      "testnetBlob": "637b8307f8e876195563fa3fdfb64cc9b112c6b3",
+      "bytes": 208436,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-31-intro.mp3",
+      "testnetBlob": "75b910aa1bbd663d4f62a65d545bea8351c74c9e",
+      "bytes": 259004,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-31-outro.mp3",
+      "testnetBlob": "c112d09abc3d2f3912ee67314fda7698c8d92ce2",
+      "bytes": 207764,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-32-briefing.mp3",
+      "testnetBlob": "a71694146894449441974b24575f96893011ca27",
+      "bytes": 217580,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-32-intro.mp3",
+      "testnetBlob": "695277abf7a9e2cefcf9908eb07a22cf2f9ae1d2",
+      "bytes": 236588,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-32-outro.mp3",
+      "testnetBlob": "fd4fe81a1a2487b55878d23380f498f55bb029f6",
+      "bytes": 214124,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-33-briefing.mp3",
+      "testnetBlob": "511cfd76164758c4ee04918a6a658d3a3e63b497",
+      "bytes": 199052,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-33-intro.mp3",
+      "testnetBlob": "69cb16742da8372ea3c954ea28280e491297e905",
+      "bytes": 244268,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-33-outro.mp3",
+      "testnetBlob": "9b411e74542fc0e20cb1f2400efe7a916689ece7",
+      "bytes": 199052,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-34-briefing.mp3",
+      "testnetBlob": "2e5088af4bd883f1b94f779348a7de116993d9dd",
+      "bytes": 208556,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-34-intro.mp3",
+      "testnetBlob": "3f8a01310a899778e17c5311b72720c4fa2ee080",
+      "bytes": 254924,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-34-outro.mp3",
+      "testnetBlob": "822444ccca17970a14dda71a2275e573146951c1",
+      "bytes": 216908,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-35-briefing.mp3",
+      "testnetBlob": "0503483d87444412ce059eb5b877b130d691b4fb",
+      "bytes": 203372,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-35-intro.mp3",
+      "testnetBlob": "957d8b0ea2da7e629c879bb2e318fadc25e5e93d",
+      "bytes": 241964,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-35-outro.mp3",
+      "testnetBlob": "0736b7f7712c4a0f58c709835bb1a758d4dd0b28",
+      "bytes": 200204,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-36-briefing.mp3",
+      "testnetBlob": "1b7767369b341b8dc80fc54811c8fcb5258d1fb9",
+      "bytes": 199628,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-36-intro.mp3",
+      "testnetBlob": "cd871137382e7aa615989a9e9a6e0ce4120f8db8",
+      "bytes": 217196,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-36-outro.mp3",
+      "testnetBlob": "5e0cf65ab1425d1fabfad7f03f81244508d04507",
+      "bytes": 201932,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-37-briefing.mp3",
+      "testnetBlob": "345a7567264d237f48254643aa3a6447b546afad",
+      "bytes": 224972,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-37-intro.mp3",
+      "testnetBlob": "b9ee00df405df58f37f649648d8e57d9eff5469c",
+      "bytes": 251180,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-37-outro.mp3",
+      "testnetBlob": "b1d72c0bc8ae09dc03ca7df4670f85858c7b3484",
+      "bytes": 207692,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-38-briefing.mp3",
+      "testnetBlob": "60b06d936758e2256a22c7d4de48b136dc45a563",
+      "bytes": 206828,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-38-intro.mp3",
+      "testnetBlob": "4731642ee15a54b57e9ff8b0eb4a8eb3111e4367",
+      "bytes": 229868,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-38-outro.mp3",
+      "testnetBlob": "5d9c3e890f9a3e8e5d4ff9658545f397d210a2d3",
+      "bytes": 214892,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-39-briefing.mp3",
+      "testnetBlob": "7c4f775fe29b3b36ea7cb60abca8580ecb07b119",
+      "bytes": 209996,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-39-intro.mp3",
+      "testnetBlob": "a6719f6f8b3363b1a45fb8a40af2d69efdd4f9bd",
+      "bytes": 262124,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-39-outro.mp3",
+      "testnetBlob": "eea17b5020e67a81ee62ad92955b1bf6902a049f",
+      "bytes": 220076,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-40-briefing.mp3",
+      "testnetBlob": "0ffbe3d3757b0564535662c13712b81acbd58fda",
+      "bytes": 211436,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-40-intro.mp3",
+      "testnetBlob": "d9c0c11c160b460ef474352f2c3adff38d1554f4",
+      "bytes": 236780,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-40-outro.mp3",
+      "testnetBlob": "ebfca513fd1b62a9d064df6e701a7b019678a159",
+      "bytes": 225836,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-41-briefing.mp3",
+      "testnetBlob": "89b7bb5e86a85e6f60c64f701ef72698962499b6",
+      "bytes": 212012,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-41-intro.mp3",
+      "testnetBlob": "9b2fe0ed593c1b0c35788e03029134377acb6120",
+      "bytes": 242828,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-41-outro.mp3",
+      "testnetBlob": "68e19b9b2e343a74bdb00ef87d03687254012056",
+      "bytes": 224108,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-42-briefing.mp3",
+      "testnetBlob": "ffc0d2029f77615dbfb89a515b4fbd65295ab19d",
+      "bytes": 192716,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-42-intro.mp3",
+      "testnetBlob": "21efae9c387ea165dc6d14d549fe7049bcca070a",
+      "bytes": 232748,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-42-outro.mp3",
+      "testnetBlob": "7f6fbeb713ede3ce68e52af167d10d5de9a2089c",
+      "bytes": 216620,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-43-briefing.mp3",
+      "testnetBlob": "d2630dec2b5f080326149bdca5b0f44e8aff38a5",
+      "bytes": 189836,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-43-intro.mp3",
+      "testnetBlob": "8584d8543897be413d9c940c7a7bc8dff70c77c3",
+      "bytes": 238796,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-43-outro.mp3",
+      "testnetBlob": "688b08dbe342d81e463bbd99fd583f8ff5ba7ef7",
+      "bytes": 207116,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-44-briefing.mp3",
+      "testnetBlob": "2474fd2860ee75fbe6738f77c2f038c6e80521ef",
+      "bytes": 209708,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-44-intro.mp3",
+      "testnetBlob": "2798b4a3eb8adcbf9754f0a5452d485eb9852a87",
+      "bytes": 237932,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-44-outro.mp3",
+      "testnetBlob": "6cb95b690c0f2981561794e898a46a17adf20a97",
+      "bytes": 215180,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-45-briefing.mp3",
+      "testnetBlob": "513a50696b4cdc5ce358cd2e3aee7cfb7bebbcb1",
+      "bytes": 237932,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-45-intro.mp3",
+      "testnetBlob": "d8595fe538767eec56089178e10a3d20c44aa992",
+      "bytes": 255788,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-45-outro.mp3",
+      "testnetBlob": "ba06add99e6892308028bfa8ccd9d02a5a425a60",
+      "bytes": 237356,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-46-briefing.mp3",
+      "testnetBlob": "6fd77ac61742ba0ac2a72c3f4289b77c73eb126c",
+      "bytes": 229292,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-46-intro.mp3",
+      "testnetBlob": "f6af91b0fc5dd6b875602a73acc155f5bc124816",
+      "bytes": 227276,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-46-outro.mp3",
+      "testnetBlob": "3b55d996624604446e7ca8f8ff432433eb461a20",
+      "bytes": 199052,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-47-briefing.mp3",
+      "testnetBlob": "879af8cd9f2bda36e50a75977cdc29fc7c12fb04",
+      "bytes": 232748,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-47-intro.mp3",
+      "testnetBlob": "a1a3b4efdaf442e859075fafd299ad683c08b7ad",
+      "bytes": 256940,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-47-outro.mp3",
+      "testnetBlob": "ca7407c54c2af70f44a08f7fe02abe4f22854a30",
+      "bytes": 222956,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-48-briefing.mp3",
+      "testnetBlob": "9a5a4c95c070f9157354c9acbcaf63d581f0b598",
+      "bytes": 213164,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-48-intro.mp3",
+      "testnetBlob": "df934ea50d85d1bb022fa49c7af9b88d531906a8",
+      "bytes": 232748,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-48-outro.mp3",
+      "testnetBlob": "5777c4c5eab15b654067c94f1c65130b2b631d3b",
+      "bytes": 220940,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-49-briefing.mp3",
+      "testnetBlob": "db814b1505f48891fb44c3c93bd8c72e91eccabc",
+      "bytes": 217484,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-49-intro.mp3",
+      "testnetBlob": "b83b44f14bae116da6cad658bf03529ecab2c600",
+      "bytes": 251756,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-49-outro.mp3",
+      "testnetBlob": "aee9fdfb9d5a9b676de83fa585eefc18955edfc2",
+      "bytes": 230444,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-50-briefing.mp3",
+      "testnetBlob": "babbe13a27de335a22f290ebba9d4b03faa19ece",
+      "bytes": 260108,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-50-intro.mp3",
+      "testnetBlob": "cf25e3f3e48c71b335804ab0bdd195e92d3cfab8",
+      "bytes": 275660,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/recorded/level-50-outro.mp3",
+      "testnetBlob": "63291e5fbcf2cd0775b16fed92d6bcbc2dbe97dd",
+      "bytes": 837260,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-01-intro.mp3",
+      "testnetBlob": "28bf142ec55ac68fe9bbf689a71160dd897ee981",
+      "bytes": 261788,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-01-outro.mp3",
+      "testnetBlob": "2e093618f1873da3088bb848d0c90c93efa0f828",
+      "bytes": 311852,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-02-briefing.mp3",
+      "testnetBlob": "073c2087f2d8d331408e6a914cbc53fc3568b5d0",
+      "bytes": 302780,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-02-intro.mp3",
+      "testnetBlob": "433489fda15595153ed198d6ee442297aa106cde",
+      "bytes": 322268,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-02-outro.mp3",
+      "testnetBlob": "20df5612aea2927814b4b8e23b066e707344368e",
+      "bytes": 299420,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-03-briefing.mp3",
+      "testnetBlob": "e8fff2dc739cf63f139d5b0ea2f669fa5f5d5417",
+      "bytes": 347132,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-03-intro.mp3",
+      "testnetBlob": "6796444a33bf8e96cb2a08b6c0fb0809ed92d542",
+      "bytes": 370652,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-03-outro.mp3",
+      "testnetBlob": "f5b41baa623d781babd68471e4abe7a1bc76a38c",
+      "bytes": 367964,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-04-briefing.mp3",
+      "testnetBlob": "1d1344fd42f84fb8f65bf76e79eb2f2040417158",
+      "bytes": 334028,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-04-intro.mp3",
+      "testnetBlob": "7ab2586a81923d26053b5f1cdff6bfd3586323d6",
+      "bytes": 349820,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-04-outro.mp3",
+      "testnetBlob": "630b73d840121a86b877e4c144e198f3c786e6d8",
+      "bytes": 319916,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-05-briefing.mp3",
+      "testnetBlob": "3a4e5b1512265d46fb033bc87ef24f9e36d77fce",
+      "bytes": 233900,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-05-intro.mp3",
+      "testnetBlob": "0484e4c58a9540eb69512a65927942d77d9e04c4",
+      "bytes": 301772,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-05-outro.mp3",
+      "testnetBlob": "fb8f3fec33eb14345b01130d7ce05419c0765da0",
+      "bytes": 230876,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-06-briefing.mp3",
+      "testnetBlob": "4431e0bbda4cc0d52ab4ae02be4c23b862cbef70",
+      "bytes": 248012,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-06-intro.mp3",
+      "testnetBlob": "7d70e88e2f771bbaa7aa4e9328c34e7a2ba0c8a3",
+      "bytes": 283964,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-06-outro.mp3",
+      "testnetBlob": "91cd8434269e46555ee2f552780f4c1cd9887f00",
+      "bytes": 273548,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-07-briefing.mp3",
+      "testnetBlob": "cec68ee183db8e08ee5c92e2bbc850e7616fb42d",
+      "bytes": 227516,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-07-intro.mp3",
+      "testnetBlob": "e6f3598ff6af2a08032be620a7004889198d3832",
+      "bytes": 304460,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-07-outro.mp3",
+      "testnetBlob": "b9419d88ea81a4090d43177cb68cb58307a140a0",
+      "bytes": 260444,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-08-briefing.mp3",
+      "testnetBlob": "8c91af32aab684fba276928c8b2146fb7564544d",
+      "bytes": 261116,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-08-intro.mp3",
+      "testnetBlob": "6b31f2fe2d11da8bd8b915f09b7289c787e62824",
+      "bytes": 326300,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-08-outro.mp3",
+      "testnetBlob": "6ef2d635a7d0d716cd8ac1c0d509fe6c59ad4a82",
+      "bytes": 265820,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-09-briefing.mp3",
+      "testnetBlob": "d39385e392cadd459602483183753f3158b9fd02",
+      "bytes": 311516,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-09-intro.mp3",
+      "testnetBlob": "09fcbc0b9f8362be3856c386c141b43d2c31fe95",
+      "bytes": 342092,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-09-outro.mp3",
+      "testnetBlob": "041c55db1fe1a8697cf606530dcca5c43cba8f59",
+      "bytes": 255740,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-10-briefing.mp3",
+      "testnetBlob": "5a5f1e497cad15f9a1ed961506820f3cd73ac7a2",
+      "bytes": 235244,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-10-intro.mp3",
+      "testnetBlob": "6c46d529f46303d2dad8ccf8ada8f373544f33e4",
+      "bytes": 282284,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-10-outro.mp3",
+      "testnetBlob": "e2eeb7f09ef195dc01b73c133c28e4da7348adb4",
+      "bytes": 232220,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-11-briefing.mp3",
+      "testnetBlob": "d84939d3e4754df5389f8f62472e4c37c6a33123",
+      "bytes": 238268,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-11-intro.mp3",
+      "testnetBlob": "1a28c187e8aedfcca7e10465160421b95c3c0740",
+      "bytes": 253388,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-11-outro.mp3",
+      "testnetBlob": "5c48ff8e1847b3ecc78c140102e68f98c8520189",
+      "bytes": 228188,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-12-briefing.mp3",
+      "testnetBlob": "f524d413410b8753c925204bdbeae45f035cdc0c",
+      "bytes": 218780,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-12-intro.mp3",
+      "testnetBlob": "eb09552e81779690e1e10a0193c7bceb15d312d3",
+      "bytes": 289004,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-12-outro.mp3",
+      "testnetBlob": "ccac9441fb7fc08efd79730d168e5e33226de378",
+      "bytes": 247004,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-13-briefing.mp3",
+      "testnetBlob": "ff125001dd3831bd108611a26923b60bbf719970",
+      "bytes": 310973,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-13-intro.mp3",
+      "testnetBlob": "a3e9b05400531e0b0556fd860c1399c9e0f35ba2",
+      "bytes": 431182,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-13-outro.mp3",
+      "testnetBlob": "2f9df91361752b2d28ec4920901c2061a728e4d7",
+      "bytes": 357214,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-14-briefing.mp3",
+      "testnetBlob": "de200fbb8954d513d15110f0ed48e106f9c50d15",
+      "bytes": 317528,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-14-intro.mp3",
+      "testnetBlob": "713ea5006dcd4e715ac9772033d909f977e82276",
+      "bytes": 372982,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-14-outro.mp3",
+      "testnetBlob": "0b217a95b091cd84fb9205d9ed7ff2f1fc7431f1",
+      "bytes": 333790,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-15-briefing.mp3",
+      "testnetBlob": "9f3c8260b51e6af1b9701cbbb166217617df40db",
+      "bytes": 328684,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-15-intro.mp3",
+      "testnetBlob": "7d0694304ba9989234e36d085b8373ef66e861b2",
+      "bytes": 415486,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-15-outro.mp3",
+      "testnetBlob": "93786e080ddb0e55077abf18bb08fb902e2f86e5",
+      "bytes": 309958,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-16-briefing.mp3",
+      "testnetBlob": "120261907942084793c35ff288844452b8d4187c",
+      "bytes": 310732,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-16-intro.mp3",
+      "testnetBlob": "f48482de8dc84ea6963fb733d1755159a7b88b44",
+      "bytes": 385942,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-16-outro.mp3",
+      "testnetBlob": "24c990a76af0a58ff33bc3e8dbdce2e0a9b8d614",
+      "bytes": 334390,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-17-briefing.mp3",
+      "testnetBlob": "a31d33ab73aded2b65d9c8c106f513c70b8b48e9",
+      "bytes": 317139,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-17-intro.mp3",
+      "testnetBlob": "7ddeda4d630caaf5cd5747cf569f004df819d03a",
+      "bytes": 426741,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-17-outro.mp3",
+      "testnetBlob": "7b2cf7a7b7d9aaa835dcfb7ec243e3dc9580d33b",
+      "bytes": 354213,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-18-briefing.mp3",
+      "testnetBlob": "8dc9412e000d64c5db9531da116ddeab404c65b7",
+      "bytes": 366252,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-18-intro.mp3",
+      "testnetBlob": "2ca3a2e41cffe1831cc810505ee1b09f593be362",
+      "bytes": 390526,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-18-outro.mp3",
+      "testnetBlob": "7a96690081e83bdc1bc3db9960e637c910c9a28f",
+      "bytes": 376222,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-19-briefing.mp3",
+      "testnetBlob": "26c9f979999c60a0f636815531480724ea21a801",
+      "bytes": 318454,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-19-intro.mp3",
+      "testnetBlob": "6817893aea39c0bd23a0f1497ce147f8ff2dadf9",
+      "bytes": 390117,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-19-outro.mp3",
+      "testnetBlob": "10d7472c76645bf415383544dac74b51394e2da2",
+      "bytes": 337749,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-20-briefing.mp3",
+      "testnetBlob": "34c57b0224a2948147db264f6ffdbd0bc48abd15",
+      "bytes": 338397,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-20-intro.mp3",
+      "testnetBlob": "971f05683453bcb5a327fb9216abe3284d05ed77",
+      "bytes": 393862,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-20-outro.mp3",
+      "testnetBlob": "2655954dfe0d6fde468c8de50d252b27ae20c40c",
+      "bytes": 339934,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-21-briefing.mp3",
+      "testnetBlob": "bdc07794f78599cbee7a60331cacb9d7afc6bdf1",
+      "bytes": 335459,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-21-intro.mp3",
+      "testnetBlob": "e4ace4de0ab843fc7aaa5d986856df2f1d1a7f73",
+      "bytes": 441382,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-21-outro.mp3",
+      "testnetBlob": "9fbb8129d272ad933215ef44628ea05c6d99aad5",
+      "bytes": 364390,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-22-briefing.mp3",
+      "testnetBlob": "e15f00f0ce28cd918e519f72b4caa1678c3eb319",
+      "bytes": 326026,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-22-intro.mp3",
+      "testnetBlob": "79db29b16e1ca8013d5f8f568fb51621027f4efe",
+      "bytes": 395566,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-22-outro.mp3",
+      "testnetBlob": "4e4a487b92a3418d4023507c451aed2831219305",
+      "bytes": 350182,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-23-briefing.mp3",
+      "testnetBlob": "726d808dcf282ff8d2ecb548f252801bc506c865",
+      "bytes": 326303,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-23-intro.mp3",
+      "testnetBlob": "1e6cc0c341e9d1d2be3fd04447d2acf34963df85",
+      "bytes": 412773,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-23-outro.mp3",
+      "testnetBlob": "44881f522a71246ebe76d6a31eaa3fce65f6c4d0",
+      "bytes": 348813,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-24-briefing.mp3",
+      "testnetBlob": "abc6abda1700d0da333e3ea38c25ef1a00f39602",
+      "bytes": 346895,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-24-intro.mp3",
+      "testnetBlob": "2a143367879ad4ce95231bddabf45cf58e803eeb",
+      "bytes": 426381,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-24-outro.mp3",
+      "testnetBlob": "2181c01993d7575a9d8541476958d3174b1b2424",
+      "bytes": 345213,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-25-briefing.mp3",
+      "testnetBlob": "2b1de6f7725468ae243f6354b4adca291ee35cca",
+      "bytes": 320814,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-25-intro.mp3",
+      "testnetBlob": "d5dd003501d6b62c09df7c47fea8da1242bafa91",
+      "bytes": 418990,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-25-outro.mp3",
+      "testnetBlob": "8f870b1a18ce70b365601ebc0e17cc7d0146dd70",
+      "bytes": 316582,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-26-briefing.mp3",
+      "testnetBlob": "3bbb65f949158821b32a8ede9f26ef1e0abfa01c",
+      "bytes": 355906,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-26-intro.mp3",
+      "testnetBlob": "916a58e553824ec91981244ffc893fc5a7b4013f",
+      "bytes": 436822,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-26-outro.mp3",
+      "testnetBlob": "03c17296005455c9da4912ef9703ec29d7b292d9",
+      "bytes": 368446,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-27-briefing.mp3",
+      "testnetBlob": "66b0f7446096fdeaef917eb5bc52c8c9208ae727",
+      "bytes": 351717,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-27-intro.mp3",
+      "testnetBlob": "022ea6419966b9b146956cda501e6dc44e9bfede",
+      "bytes": 373126,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-27-outro.mp3",
+      "testnetBlob": "da2a03b90819170932dee8740e3d5b0bbf9695a8",
+      "bytes": 326806,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-28-briefing.mp3",
+      "testnetBlob": "430c427e998def227e5b8b6fcf06ea2a59c1de9e",
+      "bytes": 335265,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-28-intro.mp3",
+      "testnetBlob": "8f882914120c2a89e6cfa32c8a47543b1a41fae2",
+      "bytes": 424245,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-28-outro.mp3",
+      "testnetBlob": "ff59d92a783dafd35d6f648bd39ada0469c58da9",
+      "bytes": 351165,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-29-briefing.mp3",
+      "testnetBlob": "2f2bf079008141d8fe64ae35e87a82af1a5e08b2",
+      "bytes": 324770,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-29-intro.mp3",
+      "testnetBlob": "57a0815cb06196d4af038c4502c30d23d938fb04",
+      "bytes": 439389,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-29-outro.mp3",
+      "testnetBlob": "f78ea0832a2aa35474ef0e43ed83d6d266119b18",
+      "bytes": 352029,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-30-briefing.mp3",
+      "testnetBlob": "461532e0b260fc059c1e48e710529141e0c95e99",
+      "bytes": 325877,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-30-intro.mp3",
+      "testnetBlob": "05ea2afdad8d3a08eece2214965b54aa77bd8635",
+      "bytes": 385486,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-30-outro.mp3",
+      "testnetBlob": "61ce48d7ffcab2b92e4dfe1b201f68389af43b26",
+      "bytes": 377998,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-31-briefing.mp3",
+      "testnetBlob": "bb4da0b1c39847c7b6b5ba59ffa95ffaaa94e169",
+      "bytes": 340035,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-31-intro.mp3",
+      "testnetBlob": "a94f1605b9e7a1feda4bee9bb6ee305c23fb9cb6",
+      "bytes": 438597,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-31-outro.mp3",
+      "testnetBlob": "4b0cf324e8c4f56f54a721909e6c1d953fa86ba5",
+      "bytes": 342477,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-32-briefing.mp3",
+      "testnetBlob": "117166b43cfbdf7526a26ec269eba135995a9f23",
+      "bytes": 350612,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-32-intro.mp3",
+      "testnetBlob": "cfbafb513f2c6b15825b95ef9f8d6074da1a492a",
+      "bytes": 392061,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-32-outro.mp3",
+      "testnetBlob": "dabcd480b88e6db7c85ef7ed48330d4022ec2fe3",
+      "bytes": 352581,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-33-briefing.mp3",
+      "testnetBlob": "6efa4f5966e505bff8f846151c544260f2eeae2e",
+      "bytes": 324602,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-33-intro.mp3",
+      "testnetBlob": "9ee260e77335e4f749b15f32d88b587b6dbecc8b",
+      "bytes": 405070,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-33-outro.mp3",
+      "testnetBlob": "35121947b3af0ac0f2ff0f777d09f810bdb72a2f",
+      "bytes": 334798,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-34-briefing.mp3",
+      "testnetBlob": "5ecd10f4f50bc1dd95e13d79f02d9af5f34b2466",
+      "bytes": 328930,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-34-intro.mp3",
+      "testnetBlob": "a63f13fe545a5f7bf2dbfa35b9f581295369a21b",
+      "bytes": 429405,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-34-outro.mp3",
+      "testnetBlob": "07181f9b479a76756b3a84ff6fb7188abde8f177",
+      "bytes": 371037,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-35-briefing.mp3",
+      "testnetBlob": "e1f758b3dfd23c72d05cacc9854acf88cb7c1407",
+      "bytes": 321367,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-35-intro.mp3",
+      "testnetBlob": "e14beb98baa45fda5f10021d816b232b438cde71",
+      "bytes": 418199,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-35-outro.mp3",
+      "testnetBlob": "698365616407e3afa35eff9d2258d244b49a4dc3",
+      "bytes": 334391,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-36-briefing.mp3",
+      "testnetBlob": "fdffbcd972b231669568d56fe6a97fc3078e3432",
+      "bytes": 320939,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-36-intro.mp3",
+      "testnetBlob": "488caa736eb31773fda98595895df233d68cd4a7",
+      "bytes": 361101,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-36-outro.mp3",
+      "testnetBlob": "4b6734c431ebfd3de062fda7bc21cc93080ed931",
+      "bytes": 348429,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-37-briefing.mp3",
+      "testnetBlob": "c668ca956b4733ef78cc6b52f757cf68537436be",
+      "bytes": 354897,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-37-intro.mp3",
+      "testnetBlob": "79b86c586a8e4e4cefc5dffa2c62a4ed893b063d",
+      "bytes": 426190,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-37-outro.mp3",
+      "testnetBlob": "7a98c0d2fe766058fa0be09d10080887d7f185c9",
+      "bytes": 341854,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-38-briefing.mp3",
+      "testnetBlob": "ad8b2ddb6bbb244801b5bf698350b569e5fe6145",
+      "bytes": 346014,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-38-intro.mp3",
+      "testnetBlob": "c7d61c9bec2b475c791faf9ffb9d1683399eab9e",
+      "bytes": 394751,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-38-outro.mp3",
+      "testnetBlob": "0668aedd175372c22f431f318d65eff23ca8d9ce",
+      "bytes": 352631,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-39-briefing.mp3",
+      "testnetBlob": "3afa07b80fe65d67d1c1bc17a9cb745c40c9494f",
+      "bytes": 330290,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-39-intro.mp3",
+      "testnetBlob": "5d5ddc6b9d67eceeae9bba8331035ca28280732a",
+      "bytes": 436342,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-39-outro.mp3",
+      "testnetBlob": "3349881e74c1f10c71761822f306df575c139f32",
+      "bytes": 381646,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-40-briefing.mp3",
+      "testnetBlob": "04cc7601e9bbd4e84af61abbda9891075143f04b",
+      "bytes": 326305,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-40-intro.mp3",
+      "testnetBlob": "58976c93050d9d397e417ea7ace592e7b48d7620",
+      "bytes": 388365,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-40-outro.mp3",
+      "testnetBlob": "19fabf5805208a134e8e4661334159a29ce30639",
+      "bytes": 366597,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-41-briefing.mp3",
+      "testnetBlob": "e4b0268afbed9eab0b89fc89b70ae6f0c936ad8c",
+      "bytes": 354676,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-41-intro.mp3",
+      "testnetBlob": "c48926d77158d7dabf6f0becd58ac9daa3b1021a",
+      "bytes": 412391,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-41-outro.mp3",
+      "testnetBlob": "8188ddef92f9d0c814c510451aa07cb4ea4553ef",
+      "bytes": 387839,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-42-briefing.mp3",
+      "testnetBlob": "c73107f29aaea37cf46bb31548a9ad70b4c8eb91",
+      "bytes": 308313,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-42-intro.mp3",
+      "testnetBlob": "3490d0bb0a83b749e8ec12ca0b78780d2acc4672",
+      "bytes": 384981,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-42-outro.mp3",
+      "testnetBlob": "e4e1044cabfae8948122b4ff2052939e7d7e2e1a",
+      "bytes": 358965,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-43-briefing.mp3",
+      "testnetBlob": "77e26d2a49d6fe0b88d9a68330a1c9cbf1caf79b",
+      "bytes": 316807,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-43-intro.mp3",
+      "testnetBlob": "3bca5eba70d6ce33417997b915cabeaf093d41bb",
+      "bytes": 429502,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-43-outro.mp3",
+      "testnetBlob": "716d6791ff1d8ecf3002b63a076defb5744e5171",
+      "bytes": 347014,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-44-briefing.mp3",
+      "testnetBlob": "ea85963645d06d93d2e7f980b042f5808f9b8d7e",
+      "bytes": 354987,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-44-intro.mp3",
+      "testnetBlob": "86644b03b69427e9169ce35e857f3aaca5d4fdcd",
+      "bytes": 397486,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-44-outro.mp3",
+      "testnetBlob": "3c28f04488b9dfd3a13f358518811bc91c448379",
+      "bytes": 357742,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-45-briefing.mp3",
+      "testnetBlob": "b8206a7b589e74acaa9ab330524b73c1777f2e1a",
+      "bytes": 376613,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-45-intro.mp3",
+      "testnetBlob": "4138039c6a13e7b151cc47d1e001faa9a4bd9812",
+      "bytes": 430773,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-45-outro.mp3",
+      "testnetBlob": "f21db8ee41f3df1d2fe553fe15fffd63769ad809",
+      "bytes": 396429,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-46-briefing.mp3",
+      "testnetBlob": "f2908509a5c13c7844ec582a7784fddf389bc967",
+      "bytes": 374789,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-46-intro.mp3",
+      "testnetBlob": "08666e3146dd0883a9317dd71e0fd4741946f55f",
+      "bytes": 382750,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-46-outro.mp3",
+      "testnetBlob": "5cc7a940cfa58397f058a3a6417ea489495d3705",
+      "bytes": 340750,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-47-briefing.mp3",
+      "testnetBlob": "034bd0921dccca766b9730987ef1a9bde1f3ce7d",
+      "bytes": 373373,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-47-intro.mp3",
+      "testnetBlob": "db5b1a21b8670c268959fc500642c8d1e4378db5",
+      "bytes": 436654,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-47-outro.mp3",
+      "testnetBlob": "fc979e2efcdc7b39fefedeca75e934886569fc3a",
+      "bytes": 370798,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-48-briefing.mp3",
+      "testnetBlob": "732ad71880a94aaa191359b32efd7e034ff922bb",
+      "bytes": 326739,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-48-intro.mp3",
+      "testnetBlob": "f59866c78ac7f7cdf58ddbe73a91c7e759c6989e",
+      "bytes": 384861,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-48-outro.mp3",
+      "testnetBlob": "e8aa0c9819769e4f05af4a64f2aeeb17a927989a",
+      "bytes": 349989,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-49-briefing.mp3",
+      "testnetBlob": "0a33c1137000f995fdcfc6f772e5cafa4d661b7d",
+      "bytes": 342077,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-49-intro.mp3",
+      "testnetBlob": "cf009402d031801b5988f98bccb28897fbbb0097",
+      "bytes": 420477,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-49-outro.mp3",
+      "testnetBlob": "49fd3a3dd9a6748151f670769b5ef05180092990",
+      "bytes": 389325,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-50-briefing.mp3",
+      "testnetBlob": "2d8c8d056e22e5e63605e5d37d99842440620bf5",
+      "bytes": 450314,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-50-intro.mp3",
+      "testnetBlob": "6d25ce71d461f7808873480726fa668e5832bb2e",
+      "bytes": 467687,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/robot/level-50-outro.mp3",
+      "testnetBlob": "a721d7b243fed767646f1df1eb2f6e9a5dc9c517",
+      "bytes": 1133714,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/talvrek-outro.mp3",
+      "testnetBlob": "58b64b0d00dd9944189d9875da091d27b0faae33",
+      "bytes": 785808,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/talvrek.mp3",
+      "testnetBlob": "bb560692ea6faff2061dc4fa82d44f0224d3db78",
+      "bytes": 835968,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/varneth-intro-phrased.mp3",
+      "testnetBlob": "349bd3ed6a80be199105a4daba17527de0e6f0ed",
+      "bytes": 498092,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/varneth-outro.mp3",
+      "testnetBlob": "b9cc001e71011dff631aef08477b00b53046261a",
+      "bytes": 880656,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/veshkorn-intro.mp3",
+      "testnetBlob": "0983b2377a49867aef7c89258ac2e0216f2da5e2",
+      "bytes": 756908,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/veshkorn-outro.mp3",
+      "testnetBlob": "449cfce94e4803031f7a13fd127ba87895d88894",
+      "bytes": 700268,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/zeraveth-intro.mp3",
+      "testnetBlob": "23d24a87af1d46036fcdb103e28e53f83552a105",
+      "bytes": 655196,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/public/story/zeraveth-outro.mp3",
+      "testnetBlob": "ebc7fccb8b8dc228a8276000992cb673d19c627d",
+      "bytes": 570140,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/src/pages/assets/boss-diamond-emblem.webp",
+      "testnetBlob": "7ab13307115ad68cb75c16b7f7419b88aa666332",
+      "bytes": 50168,
+      "hashVerified": true
+    },
+    {
+      "file": "frontend/src/pages/assets/boss-platinum-emblem.webp",
+      "testnetBlob": "86b4c8f7e79163c669f57f72f2486dc4c0e82bbb",
+      "bytes": 25854,
+      "hashVerified": true
+    }
+  ]
+}

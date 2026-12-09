@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-09",
+  "scope": "Static review before the later localized-crawl and Google Font additions; see localized-crawl-verification.json",
+  "browserExecuted": false,
+  "checks": {
+    "runnerJavaScriptSyntax": "passed",
+    "fixtureWithProductionTypeScriptTypes": "passed: 0 diagnostics",
+    "viteFixtureTransform": "passed",
+    "runnerJavaScriptSyntaxAfterFontPatch": "passed",
+    "productionFontLoading": "requires browser execution; not asserted by static review"
+  },
+  "corrected": [
+    "Desktop guide uses its visible navigation buttons; mobile uses the real select.",
+    "GamePage mounts inside the production GameRoute viewport wrapper.",
+    "Guide, hangar, settings and Admin use their actual production CSS ancestors.",
+    "Testnet hangar prices receive the Testnet network prop.",
+    "Picker, all guide topics, three ship stages, all four settings sections, legal paragraphs, cards and all 150 Admin scene labels are scanned through their scroll intervals.",
+    "Ready checks wait for locale persistence and asynchronously loaded text before capture.",
+    "Two real PremiumBossNftPreview layouts use a synthetic read-only API response.",
+    "All non-GET/HEAD browser requests and every real /api request are blocked and fail the case.",
+    "NFT reporting separates 354 loaded/validated texts from 14 standalone visual text samples.",
+    "The runner permits only GET/HEAD requests to the actual Google Fonts CSS/font hosts; every case requires all four production font families to load before recording its layout.",
+    "Two deterministic frames per language use the actual localized cinematic renderer, original backgrounds and the longest target-language cue; no audio playback or timers."
+  ],
+  "limitations": [
+    "Browser binaries are unavailable locally; no Chromium, WebKit, iPhone, Android or Pi Browser result is asserted.",
+    "Synthetic guest/Admin display data does not exercise live account authentication, payments, NFT issuance or production saves.",
+    "Premium card layouts are sampled in two editions; the runner does not visually render all 354 NFT records or every collection card.",
+    "Existing narration and cinematic original media are not translated by these fixtures."
+  ],
+  "files": {
+    "frontend/scripts/localization-browser.mjs": "d8128d93de3873d597f17704a75a22a423df1d594545c996e8b4a868d3a3781c",
+    "frontend/scripts/fixtures/localization-browser.tsx": "61a1a717ea2861e01d2b56a09b8707efa5bed3ec5f49a7e4bdf0eade825821fa"
+  },
+  "supersededDetails": [
+    "The later runner permits GET-only production Google Font hosts.",
+    "The later fixture adds two deterministic localized cinematic frames without narration playback."
+  ],
+  "additionalVerification": "localized-crawl-verification.json"
+}

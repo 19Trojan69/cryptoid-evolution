@@ -1,0 +1,9 @@
+<!doctype html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cryptoid localization verification</title></head>
+<body><div id="root"></div>
+<script>
+// This test-only entry is not an input to the production build.
+window.__ENV = { appNetwork: new URLSearchParams(location.search).get('network') === 'testnet' ? 'testnet' : 'mainnet', backendURL: '/api' };
+window.Pi = { init(){}, getPiHostAppInfo: async () => ({ name: 'verification-browser' }), authenticate: async () => { throw new Error('Real authentication forbidden in localization fixture'); }, createPayment(){ throw new Error('Payments forbidden in localization fixture'); } };
+</script>
+<script type="module" src="./localization-browser.tsx"></script></body></html>

@@ -2,13 +2,19 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { componentHost } from '../../../scripts/componentTestHost.mjs';
 import { storyFadeMs } from './storyFades.ts';
+import { isValidSceneSubtitles, localizedStoryCrawl } from './storyLocalization.ts';
+import { storyFontFamily } from './storyTextLayout.js';
+import { documentLanguage } from '../../locales/config.ts';
+import { translate } from '../../i18n.ts';
 
-const definition = { title: 'Korvessa', audio: 'korvessa-intro.mp3', timing: { duration: 10 } };
+const definition = { title: 'Korvessa', audio: 'korvessa-intro.mp3', timing: { duration: 10, groups: [{ kind: 'story', words: [{ text: 'Pilot', start: .2, end: 9.4 }] }] } };
 const cues = [{ text: 'Pilot', start: .2, end: 10 }];
 const source = '/story/' + definition.audio;
 
-function setup({ preview, withAudio = true, startAudio, artwork = false, reducedMotion = false } = {}) {
+function setup({ preview, withAudio = true, startAudio, artwork = false, reducedMotion = false, locale = 'de', subtitleLoader = async language => ({ korvessa: [language === 'th' ? 'นักบิน' : language === 'fr' ? 'Pilote' : 'Pilotin'] }) } = {}) {
   let time = 1000;
+  let activeLocale = locale;
+  const presentations = [];
   let frameId = 0;
   const frames = new Map();
   const starts = [];
@@ -17,6 +23,7 @@ function setup({ preview, withAudio = true, startAudio, artwork = false, reduced
   const covers = [];
   const transitions = [];
   const drawings = [];
+  const localizationFailures = [];
   const window = Object.assign(new EventTarget(), { matchMedia: () => ({ matches: reducedMotion }) });
   const document = Object.assign(new EventTarget(), { hidden: false, documentElement: { dataset: {} },
     fonts: { load: async () => [] } });
@@ -57,12 +64,19 @@ function setup({ preview, withAudio = true, startAudio, artwork = false, reduced
     },
     onFinish: () => transitions.push('finish'),
   }, {
-    useMemo: () => cues, useLocale: () => ({ locale: 'de' }),
-    loadStorySubtitles: async () => undefined, storyCopy: () => ['Überspringen', 'Story-Vorspänne', 'Ton abspielen'],
+    useMemo: factory => factory(), storyCues: () => cues, useLocale: () => ({ locale: activeLocale, t: text => translate(activeLocale, text) }),
+    useStoryTitles: () => ({ pending: false, failed: false }),
+    localizedStoryTitle: () => undefined, localizedStoryHeading: () => `${activeLocale} heading`,
+    useCollectionLore: () => ({ pending: false, failed: false }), bossLore: () => undefined,
+    loadStorySubtitles: subtitleLoader, isValidSceneSubtitles, localizedStoryCrawl, storyFontFamily, documentLanguage,
+    reportLocalizationFailure: (language, key, reason) => localizationFailures.push({ language, key, reason }), storyCopy: () => ['Überspringen', 'Story-Vorspänne', 'Ton abspielen'],
     storyScenes: { korvessa: definition }, storyFadeMs,
     performance: { now: () => time }, window, document, sessionStorage: new Map(),
     Image: class { async decode() { if (!artwork) throw new Error('Artwork unavailable in audio fixture'); } },
-    createCinematic: () => ({ resize() {}, draw(seconds) { drawings.push(seconds); }, dispose() {} }),
+    createCinematic: (_context, _assets, _timing, _surface, _appearance, presentation) => {
+      presentations.push(presentation);
+      return { resize() {}, draw(seconds) { drawings.push(seconds); }, dispose() {} };
+    },
     requestGameFrame(callback) { frames.set(++frameId, callback); return frameId; },
     cancelGameFrame: id => frames.delete(id),
     element(type, props, ...children) {
@@ -72,7 +86,8 @@ function setup({ preview, withAudio = true, startAudio, artwork = false, reduced
   });
   const find = name => host.nodes().find(node => node.props.className === name)?.props;
   return {
-    ...host, player, audio, starts, unlocks, preparations, covers, transitions, drawings,
+    ...host, player, audio, starts, unlocks, preparations, covers, transitions, drawings, localizationFailures, presentations,
+    changeLocale(value) { activeLocale = value; host.update({}); },
     tick(ms) {
       time += ms;
       const callbacks = [...frames.values()];
@@ -255,7 +270,9 @@ test('admin preview starts narration on the tap without muting the media element
   const preview = componentHost('src/pages/AdminStoryScenes.tsx', 'AdminStoryScenes', {
     onStartPreview() {},
   }, {
-    adminText: text => text,
+    adminText: text => text, useAdminLocale: () => ({ t: text => text, locale: 'en' }),
+    useStoryTitles: () => ({ pending: false, failed: false }), documentLanguage,
+    localizedStoryTitle: scene => scene === 'campaign' ? 'Campaign' : 'Clear the Route',
     BOSS_NAMES: ['Varneth', 'Korvessa'],
     levelStoryAtSector: () => undefined,
     bossStoryAtSector: () => undefined,
@@ -324,4 +341,79 @@ test('admin preview retains the tap playback request while a recording loads', a
   assert.equal(story.retry(), undefined);
   assert.ok(story.player.volume > 0);
   story.unmount();
+});
+
+
+for (const [label, subtitleLoader] of [
+  ['unavailable chunk', async () => { throw new Error('offline'); }],
+  ['missing scene', async () => ({})],
+  ['empty caption', async () => ({ korvessa: [''] })],
+  ['missing cue', async () => ({ korvessa: [] })],
+  ['invalid caption type', async () => ({ korvessa: [12] })],
+]) {
+  test(`a ${label} reports a localization failure without an English DOM caption`, async () => {
+    const host = setup({ withAudio: false, artwork: true, locale: 'fr', subtitleLoader });
+    try {
+      await host.flush();
+      host.tick(storyFadeMs.gameOut);
+      host.tick(300);
+      const text = host.nodes().flatMap(node => node.props.children ?? []).filter(child => typeof child === 'string');
+      assert.equal(text.includes('Pilot'), false, 'English source text must never become the French subtitle');
+      assert.ok(text.includes(translate('fr', 'Content unavailable. Please retry.')));
+      assert.equal(host.presentations.length, 1);
+      assert.deepEqual(host.presentations[0]().crawl, [], 'English source must never become the French canvas crawl');
+      assert.equal(host.localizationFailures.length, 1);
+      assert.equal(host.localizationFailures[0].language, 'fr');
+      assert.equal(host.localizationFailures[0].key, 'story-subtitles/korvessa');
+    } finally { host.unmount(); }
+  });
+}
+
+test('subtitle retry can recover translated captions without restarting the scene or audio', async () => {
+  let attempts = 0;
+  const host = setup({ locale: 'fr', subtitleLoader: async () => {
+    if (++attempts === 1) throw new Error('temporary chunk failure');
+    return { korvessa: ['Pilote'] };
+  } });
+  try {
+    await host.flush();
+    host.tick(storyFadeMs.gameOut);
+    const starts = host.starts.length;
+    const retry = host.nodes().find(node => node.type === 'button' && node.props.children.includes(translate('fr', 'Retry')));
+    assert.ok(retry);
+    retry.props.onClick();
+    await host.flush();
+    host.audio.currentTime = .4;
+    host.tick(400);
+    assert.equal(attempts, 2);
+    assert.equal(host.starts.length, starts);
+    const caption = host.nodes().find(node => node.props.className === 'story-briefing-caption');
+    assert.equal(caption?.props.children[0], 'Pilote');
+    assert.equal(caption?.props.lang, 'fr');
+    assert.equal(host.nodes().some(node => node.props.role === 'alert'), false);
+  } finally { host.unmount(); }
+});
+
+
+test('changing the display language updates cinematic slates without restarting narration', async () => {
+  const host = setup({ preview: {}, artwork: true });
+  try {
+    await host.flush();
+    assert.equal(host.presentations.length, 1);
+    const presentation = host.presentations[0];
+    assert.equal(presentation().heading, 'de heading');
+    assert.equal(presentation().crawl[0].text, 'Pilotin');
+    const starts = host.starts.length, preparations = host.preparations.length;
+    host.changeLocale('th');
+    assert.deepEqual(presentation().crawl, [], 'A language switch clears the previous language before the target pack arrives');
+    await host.flush();
+    assert.equal(presentation().heading, 'th heading');
+    assert.equal(presentation().language, 'th');
+    assert.equal(presentation().crawl[0].text, 'นักบิน');
+    assert.equal(presentation().crawl[0].start, cues[0].start);
+    assert.equal(presentation().crawl[0].end, cues[0].end);
+    assert.equal(host.presentations.length, 1);
+    assert.equal(host.starts.length, starts);
+    assert.equal(host.preparations.length, preparations);
+  } finally { host.unmount(); }
 });

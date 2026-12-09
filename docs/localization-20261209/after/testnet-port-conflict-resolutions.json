@@ -1,0 +1,109 @@
+{
+  "mainnetCommit": "7954a86b604f62374386feb1dea00a88a113effd",
+  "testnetBase": "cf6d644238d63ac3928d843165538bc13a0d67d0",
+  "resolutions": [
+    {
+      "file": "frontend/package.json",
+      "block": 0,
+      "decision": "Retain Testnet purchase suite; add localization commands."
+    },
+    {
+      "file": "frontend/src/i18n.ts",
+      "block": 0,
+      "decision": "Retain Testnet source keys; reviewed Testnet translations override old text through catalog."
+    },
+    {
+      "file": "frontend/src/locales/catalog.ts",
+      "block": 0,
+      "decision": "Retain Testnet Ready wording; reviewed Thai copy applied in explicit catalog."
+    },
+    {
+      "file": "frontend/src/locales/gameGuide.ts",
+      "block": 0,
+      "decision": "Retain absence of Mainnet-only color-selection and NFT guide clauses."
+    },
+    {
+      "file": "frontend/src/pages/AdminPage.tsx",
+      "block": 0,
+      "decision": "Retain absence of Mainnet-specific receiptPrice fields."
+    },
+    {
+      "file": "frontend/src/pages/AdminPlayers.tsx",
+      "block": 0,
+      "decision": "Retain Testnet account deletion presentation and policy."
+    },
+    {
+      "file": "frontend/src/pages/MissionWeaponShop.tsx",
+      "block": 0,
+      "decision": "Preserve Testnet Ready badge and checkout code; translate only the memo name."
+    },
+    {
+      "file": "frontend/src/pages/ShipSelectionPanel.tsx",
+      "block": 0,
+      "decision": "Import only display-label normalization; no Mainnet paint controls."
+    },
+    {
+      "file": "frontend/src/pages/ShipSelectionPanel.tsx",
+      "block": 1,
+      "decision": "Preserve Testnet factory paint; translate the existing accessible label."
+    },
+    {
+      "file": "frontend/src/pages/ShipSelectionPanel.tsx",
+      "block": 2,
+      "decision": "Retain absence of Mainnet paint-selection controls."
+    },
+    {
+      "file": "frontend/src/pages/Shop.tsx",
+      "block": 0,
+      "decision": "Retain absence of Mainnet-only selected-paint summary."
+    },
+    {
+      "file": "frontend/src/pages/Shop.tsx",
+      "block": 1,
+      "decision": "Retain Testnet Ready badge and numeric price; show actual Test-Pi currency."
+    },
+    {
+      "file": "frontend/src/pages/environmentPurchases.test.mjs",
+      "block": 0,
+      "decision": "Use current render-host dependencies only."
+    },
+    {
+      "file": "frontend/src/pages/environmentPurchases.test.mjs",
+      "block": 1,
+      "decision": "Keep Testnet catalog shape; add locale/diagnostic fixture options."
+    },
+    {
+      "file": "frontend/src/pages/environmentPurchases.test.mjs",
+      "block": 2,
+      "decision": "Localize actual Testnet host without adding a Mainnet commerce capability."
+    },
+    {
+      "file": "frontend/src/pages/environmentPurchases.test.mjs",
+      "block": 3,
+      "decision": "Add 19-language localization assertion; retain absence of Mainnet-only commerce test."
+    },
+    {
+      "file": "frontend/src/pages/shipSelection.test.mjs",
+      "block": 0,
+      "decision": "Keep Testnet purchase assertion and absence of Mainnet paint-selection test."
+    },
+    {
+      "file": "frontend/src/pages/shopInventoryContext.test.mjs",
+      "block": 0,
+      "decision": "Import localization fixtures; keep Testnet-specific policy tests."
+    },
+    {
+      "file": "vercel.json",
+      "block": 0,
+      "decision": "Retain all Testnet settings and old branch rules; disable only the two new work branches."
+    },
+    {
+      "file": "frontend/src/pages/AdminMainnetCommerce.tsx",
+      "decision": "Preserve Testnet deletion; do not reintroduce Mainnet-only runtime or tests."
+    },
+    {
+      "file": "frontend/src/pages/mainnetCommerce.test.mjs",
+      "decision": "Preserve Testnet deletion; do not reintroduce Mainnet-only runtime or tests."
+    }
+  ]
+}

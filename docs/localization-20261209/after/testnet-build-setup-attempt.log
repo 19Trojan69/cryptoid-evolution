@@ -1,0 +1,692 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cryptoid-evolution@0.11.0 prebuild
+> npm run prepare:hulls
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cryptoid-evolution@0.11.0 prepare:hulls
+> node --experimental-strip-types scripts/buildPaintedHulls.mjs
+
+(node:31) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/shipLivery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"revision":"456c6c3014ef50da18d7","variants":1740,"totalBytes":95015291,"dimensions":"original","canvasVersion":"0.1.100"}
+
+> cryptoid-evolution@0.11.0 build
+> npm run test:shard-economy && npm run test:owner-catalog && npm run test:auth && npm run test:usage && npm run test:purchase-environment && npm run test:mobile-cockpit && npm run test:i18n && npm run check:i18n:release && npm run test:full-session && npm run test:white-screen && npm run test:boss-intermission && npm run test:audio-resume && npm run test:ship-overlays && npm run test:hull-ready && npm run test:admin-players && npm run test:canvas-static-url && npm run test:effect-paths && npm run test:render-memory && npm run test:weapon-reload-recovery && npm run test:rock-display-bounds && npm run test:game-loop && npm run test:smartphone-work && npm run test:transition-notices && npm run test:startup-recovery && npm run test:owner-lifecycle && npm run test:account-save && node_modules/.bin/tsc -b && vite build
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cryptoid-evolution@0.11.0 test:shard-economy
+> node --experimental-strip-types --test src/pages/doubleKillCombo.test.mjs src/pages/shardEarnings.test.mjs
+
+✔ a pair within 500 ms credits score and Shards once, including mission balance (1.526202ms)
+✔ pairs do not overlap and a late defeat starts a fresh window (0.277649ms)
+✔ pause/encounter reset breaks a pending pair, level reset retains mission totals (0.154848ms)
+✔ a resumed mission keeps its previously earned Shards and credits only new rewards (0.31188ms)
+✔ rapid bonus-target pairs use the same reduced reward without overlapping defeats (0.170923ms)
+✔ the first six mixed-size Cryptoids pay 22 Shards, not six (2.817467ms)
+✔ weighted defeats and each bonus target update the running Shards immediately (0.395023ms)
+✔ completion rewards are added once and mission saving matches the HUD (0.357918ms)
+✔ higher levels reward difficulty while capping the economy at the difficulty ceiling (0.588538ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 195.288109
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cryptoid-evolution@0.11.0 test:owner-catalog
+> node --experimental-strip-types --test src/pages/ownerTestnetCatalog.test.mjs src/pages/shipSelection.test.mjs src/pages/shipLoadoutSelection.test.mjs src/pages/modestShipBalance.test.mjs src/pages/shipAttributes.test.mjs src/pages/shipEvolution.test.mjs src/pages/fairShipStages.test.mjs
+
+(node:109) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/shipLivery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the actual projectile handler costs the same three unshielded hearts at every stage (1.852363ms)
+✔ legacy nonzero guard cannot absorb a hit, while real pickup and purchased shields still protect (0.45418ms)
+✔ the unchanged impact cooldown still prevents simultaneous projectiles from costing several hearts (0.204542ms)
+✔ the real normal-power-up collector obeys each circular pickup boundary and activates exactly once (1.790612ms)
+✔ the new convenience benefit reaches only drops that the selected stage can actually collect (0.265892ms)
+✔ five exact changes restore the entire published controller and reject a forced Elite pickup radius (190.469465ms)
+(node:110) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/shipLivery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all twenty hulls have bounded 100/115/130 base firepower with their original cadence and twin geometry (3.385395ms)
+✔ moderate stage damage reaches both boss turrets and the exposed reactor, without a discarded twin barrel (0.984493ms)
+✔ the actual heart-loss handler keeps legacy hull protection retired (0.441492ms)
+✔ the real snapshot serializer preserves an explicit remaining pool without inventing legacy protection (141.923557ms)
+✔ all stage descriptions, collection labels and mission protection rules are translated in all nineteen languages (1.596596ms)
+✔ eight fixed reviewed hunks restore the entire public controller before all historical fingerprints (166.783033ms)
+✔ actual legacy section Resume never refills protection after a lost heart, progress or a saved zero (0.395894ms)
+(node:116) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/shipLivery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ owner permission expands every catalog item strictly on Pi Testnet (1.36875ms)
+✔ all Standard hulls in the prepared Mainnet catalog keep their original Shard prices (84.589166ms)
+✔ public Testnet offers the free starter and exactly two Shard hulls, while owner and Mainnet catalogs remain separate (0.94914ms)
+✔ the actual Testnet panel keeps all hull previews visible but locks new purchases beyond Solar Lance (61.675466ms)
+✔ Advanced and Elite list planned Pi prices and keep checkout locked (3.716685ms)
+✔ expanded collection still requires an acquired hull and its actually bought stage (0.52856ms)
+✔ the actual ship panel describes the selected pickup benefit in every selectable language (40.116553ms)
+✔ three exact controller permission arguments restore the complete released controller (92.895473ms)
+(node:117) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/shipLivery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ every priced hull has distinct bonuses and increases firepower in price order within a bounded range (2.041051ms)
+✔ Standard starter retains its original damage and each upgrade is bounded at every weapon level (0.765029ms)
+✔ hull bonuses compose once with every permanent stage, paid/pickup weapon and power-up (4.381265ms)
+✔ bonus damage works on boss turrets and the exposed core without leaving rounding ghosts (1.047236ms)
+✔ new hull copy is translated in every selectable language (7.935981ms)
+(node:123) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/shipLivery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ each ship points to its own progression and an orphan Elite cannot be equipped (1.146351ms)
+✔ all twenty hulls gain the same permanent firepower and pickup range without invisible hit protection (1.786606ms)
+✔ the actual verified entry owns the guest/account decision, including a restored token without its persistent marker (130.185315ms)
+✔ restart reuses the confirmed owner and explicit stages do not regain saved hull protection (0.3519ms)
+✔ the complete current public controller is restored exactly and altered payment/pause gates still fail (103.460692ms)
+(node:130) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/shipLivery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all versions use one preview with the corresponding stage, fixed livery and actual offer (25.147858ms)
+✔ shard balance, released hulls, busy state and Pi locks still gate purchases (4.351271ms)
+✔ owned stages use explicit selection rather than highest ownership (2.15522ms)
+✔ an owned legacy hull can equip the fixed livery and an unowned hull cannot be equipped (1.234932ms)
+✔ shop comparisons reflect the actual equipped hull and owned stage rather than paint or preview stage (1.547634ms)
+✔ purchase ownership exposes Select for each owned stage; only the confirmed exact hull and stage says Equipped (4.068173ms)
+✔ the ship purchase note names the correct edition only in the released Mainnet shop (8.964356ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1113.940456
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cryptoid-evolution@0.11.0 test:auth
+> node --experimental-strip-types --test src/hooks/useAuth.test.mjs src/config/piOAuth.test.mjs
+
+✔ OAuth requires actual portal configuration bound to exact origin and network (3.291747ms)
+✔ OAuth return routes reject absolute, encoded, query and protocol-relative targets (0.438186ms)
+✔ OAuth transaction validates state, age, origin, network and return route (3.049881ms)
+✔ OAuth callback consumes the transaction once and commits only server-verified credentials (92.839104ms)
+✔ invalid state, missing config and cancelled OAuth preserve existing credentials and never call server (117.964053ms)
+✔ retired callback responses cannot replace or clear a newer account token (30.98223ms)
+✔ callback rejects a superseded attempt while mounted and survives StrictMode setup replay (27.896433ms)
+✔ a stalled Pi Browser no longer holds the startup and retry controls forever (220.265781ms)
+✔ late native replies are ignored and a new attempt can sign in normally (51.410975ms)
+✔ SDK rejection unlocks manual sign-in without writing an invalid session (34.097593ms)
+✔ an existing Web App session is restored without replacing it with native authentication (32.845995ms)
+✔ game entry can start as a guest without a second native sign-in, and explicit sign-in still works (34.452177ms)
+✔ game entry verifies existing sessions and waits for explicit reauthentication if expired (48.960555ms)
+✔ a native sign-in response from an unmounted route cannot replace the current token or session (22.331362ms)
+✔ an old failed sign-in request cannot clear credentials belonging to a later route (23.203718ms)
+✔ an old successful sign-in response cannot change the new route admin/session flags (18.498295ms)
+✔ late host detection from a retired manual attempt cannot navigate the current document (16.257228ms)
+✔ StrictMode startup setup cleanup setup produces only one current native authentication (19.426465ms)
+✔ current native authentication retains the original permissions and incomplete-payment replay (19.787468ms)
+✔ the pinned released hook reproduces all four retired-attempt counterexamples (74.958565ms)
+✔ ordinary production browser login stays on its origin and explains missing portal configuration (15.231425ms)
+✔ configured OAuth requests use this environment callback and persist a bounded state transaction (19.195674ms)
+✔ signout retires a pending native sign-in without touching guest progress or stored purchases (16.876372ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 973.908299
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cryptoid-evolution@0.11.0 test:usage
+> node --experimental-strip-types --test src/lib/aggregateUsage.test.mjs
+
+✔ anonymous usage sends only counters without credentials, identifiers, URLs or storage (50.697187ms)
+✔ resuming input after the idle cutoff does not backfill idle time between ticks (38.163082ms)
+✔ evidence limits are translated for all 19 supported languages (0.365469ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 407.599798
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cryptoid-evolution@0.11.0 test:purchase-environment
+> node --experimental-strip-types --test src/pages/environmentPurchases.test.mjs src/pages/shopInventoryContext.test.mjs src/pages/cardRevealMemory.test.mjs
+
+✔ current verified account syncs its own preferences with captured bearer authorization (3.588054ms)
+✔ a stale caller cannot upload account A preferences using already current account B credentials (0.771929ms)
+✔ retired identity verification cannot upload after a token or auth attempt changes (0.626795ms)
+✔ a retry is retired on account change without uploading A preferences into B (0.577111ms)
+✔ same-token auth attempt, network and preview changes retire a queued preference retry (0.832238ms)
+✔ healthy same-account retry retains its immutable preference payload and authorization (0.417005ms)
+✔ guest and empty account queues remain local without contacting a server (0.332211ms)
+✔ a cookie-only verified session still syncs its own seen flags with a server-side owner guard (0.457756ms)
+✔ a cookie replaced after verification cannot record account A flags on account B (0.455472ms)
+✔ preview mode retains local seen flags without remotely updating normal-account preferences (0.396676ms)
+✔ unavailable or incomplete server identity never uploads preferences (0.492126ms)
+(node:275) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/shipLivery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ account mismatch guidance has explicit translations for every supported language (1.486373ms)
+✔ checkout controls show the actual network and preserve exact quantity and total (656.529289ms)
+✔ ship upgrade checkout requires released capability, existing base hull and prior stage (9.744506ms)
+✔ paused mission purchase UI requires Mainnet release and carries matching product, model, quantity and total (100.464319ms)
+✔ all 19 languages localize mission payment memos and saved diagnostics while retaining exact order metadata (633.851461ms)
+(node:276) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/hangarCatalog.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all 19 languages localize only the Shop memo name while preserving product ids, amounts and confirmation callbacks (655.297052ms)
+✔ direct A-to-B account switch refetches inventory and rejects the late A result (30.136181ms)
+✔ a manual refresh from the retired account cannot overwrite the next account inventory (14.983636ms)
+✔ an older same-account read cannot replace a newer confirmed inventory result (13.918945ms)
+✔ retired refresh errors and unmounted refresh results cannot change Shop state (43.758599ms)
+✔ a retired equip reply cannot start a read or claim success for the new account (16.181914ms)
+✔ a payment confirmation that retires during inventory reload cannot claim success for another account (14.561954ms)
+✔ the current account still refreshes confirmed stock and saves its selected loadout (14.149565ms)
+✔ the current account retains its confirmed purchase message after the inventory reload (28.027139ms)
+✔ an old normal-mode equip reply cannot refresh or overwrite the same owner preview (28.034611ms)
+✔ normal-mode purchase callbacks are retired by a same-owner preview context (45.414261ms)
+✔ pending account cards are hidden before the next owner can render or remember them (29.198618ms)
+✔ guest cards cannot become account cards and normal cards stay hidden in owner preview (21.25598ms)
+✔ retired reveal continuation cannot consume the next account queue (4.2164ms)
+✔ current owner and guest retain manual card continuation and presentation receipts (11.449942ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1994.024105
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cryptoid-evolution@0.11.0 test:mobile-cockpit
+> node --experimental-strip-types --test src/lib/gameViewport.test.mjs src/pages/completionSaveFailure.test.mjs src/pages/levelCompletionEntrance.test.mjs src/pages/controlPreferences.test.mjs scripts/mobileCockpitScope.test.mjs
+
+✔ only the reviewed menu and summary-placement changes depart from the published game (129.27494ms)
+✔ the route blocks page pulls, permits menu scrolling in both directions and stops at menu edges (2.759372ms)
+✔ setup/cleanup/setup preserves pre-existing document ownership and has no leftover listeners (0.50878ms)
+✔ multi-touch and WebKit gestures are canceled only while the game owns the viewport (0.635648ms)
+✔ completion failure feedback distinguishes pending effects, confirmation, session and rejected saves (0.814592ms)
+✔ the above-finger position remains the default and touch mode follows the finger (1.399115ms)
+✔ right-handed steering is the initial choice while an explicit left-handed choice persists (0.250089ms)
+✔ blocked storage still starts right-handed and permits switching within this tab (0.337919ms)
+✔ the quiet beat begins only after the last effect and cannot accumulate through another explosion (1.807577ms)
+✔ completion has no reading/reveal delay with reduced motion false (77.112109ms)
+✔ completion has no reading/reveal delay with reduced motion true (4.168661ms)
+✔ actual block and boss transition guards wait for every ending effect; bonus still needs explicit Continue (1.017551ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 251.581387
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cryptoid-evolution@0.11.0 test:i18n
+> node --experimental-strip-types --test src/i18n.test.mjs src/locales/collectionEquipment.test.mjs src/locales/preferences.test.mjs src/locales/collectionLoreRuntime.test.mjs src/locales/backendMessages.test.mjs src/pages/shipLore.test.mjs src/pages/collectionDataLocalization.test.mjs src/pages/story/storyLocalization.test.mjs scripts/localization-inventory.test.mjs scripts/localization-domains.test.mjs src/locales/quantities.test.mjs src/pages/paymentDiagnosticCodes.test.mjs src/pages/bossLore.test.mjs src/pages/environmentPurchases.test.mjs src/pages/shopInventoryContext.test.mjs scripts/startupRecovery.test.mjs
+
+✔ all declared legal, NFT, subtitle, startup and feature sources have valid targets in all nineteen locales (751.178065ms)
+✔ missing French legal text blocks the domain release (534.649105ms)
+✔ missing Thai NFT description blocks the domain release (316.472003ms)
+✔ a missing startup locale cannot silently fall back to English (282.951728ms)
+✔ changed English source behind a stable startup key invalidates all target revisions (260.241309ms)
+✔ an unreadable subtitle file is an explicit release failure with its locale and path (226.366176ms)
+✔ a translated NFT description cannot be replaced by its English original (245.661364ms)
+✔ edited translation evidence must be explicitly recorded after review (412.224582ms)
+✔ a missing localized chapter title blocks the domain release (213.735849ms)
+(node:386) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/hangarCatalog.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ release rejects removed French translation (2461.000324ms)
+✔ release rejects removed Thai translation (981.953622ms)
+✔ release rejects Vietnamese replaced with English (947.932803ms)
+✔ release rejects empty catalog entry (731.080061ms)
+✔ release rejects wrong catalog value type (1052.286279ms)
+✔ release rejects missing required placeholder (754.55064ms)
+✔ release rejects a newly added unlocalized JSX sentence in any component (710.453742ms)
+✔ release rejects an unreadable Collection Lore file instead of skipping its locale (1134.328843ms)
+✔ release rejects a missing supported language independently of catalogs (768.727118ms)
+✔ release rejects silently enabling a prepared twentieth language (714.951326ms)
+✔ indirect and renamed translation calls are inventoried without filename conventions (898.050047ms)
+✔ typed tables preserve translated tuple and object fields through callbacks without collecting route IDs (734.276958ms)
+✔ type wrappers cannot hide an unlocalized JSX value (1036.720343ms)
+✔ raw labels in mapped typed tables block release without treating internal keys as copy (669.857667ms)
+✔ concatenated tables, typed callbacks and indirect accessibility labels remain in scope (659.778851ms)
+✔ dynamic user props shadow same-named constants and cyclic values do not recurse forever (907.291811ms)
+✔ English changes behind a stable alias invalidate every recorded target revision (0.917334ms)
+✔ emergency runtime fallbacks are observable and can fail a browser release harness (0.338219ms)
+✔ indirect metallic paint sources are mandatory and keep their paint context (732.821004ms)
+✔ raw copy passed through a local render helper is blocked independent of helper and file names (670.015387ms)
+✔ startup adds recovery and moves the identical SDK/init after root while preserving their order before entry (1.780347ms)
+✔ normal startup adds no visible nodes and releases its timer, observer and listener after the first UI commit (2.599395ms)
+✔ a blocked parser or empty lazy route gets one recovery panel at the exact eight-second boundary (1.176496ms)
+✔ a module resource error gives immediate manual recovery without waiting for the timeout (1.004903ms)
+✔ unrelated image, SDK and runtime error events do not create a premature recovery panel (0.789465ms)
+✔ a late successful start removes recovery without automatic reload or replacing any app nodes (0.821772ms)
+✔ only an explicit retry click reloads; Home uses the existing origin and storage is read-only (0.83371ms)
+✔ denied storage still produces a usable panel in the device language (1.155916ms)
+✔ startup recovery uses every selectable language and matches the normal interface copy (21.711045ms)
+✔ override, device list, aliases and Traditional-Chinese fallback match normal locale resolution (10.851121ms)
+✔ a UI already committed before the first timeout is never covered (0.790857ms)
+✔ successful startup retires observation permanently, including later route or game changes (0.731439ms)
+(node:393) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/hangarCatalog.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ en: every player UI key has a translation and preserves its placeholders (32.507355ms)
+✔ de: every player UI key has a translation and preserves its placeholders (26.127181ms)
+✔ es: every player UI key has a translation and preserves its placeholders (27.655135ms)
+✔ fr: every player UI key has a translation and preserves its placeholders (17.408586ms)
+✔ pt: every player UI key has a translation and preserves its placeholders (8.252988ms)
+✔ it: every player UI key has a translation and preserves its placeholders (8.103075ms)
+✔ pl: every player UI key has a translation and preserves its placeholders (8.550547ms)
+✔ tr: every player UI key has a translation and preserves its placeholders (8.307227ms)
+✔ ru: every player UI key has a translation and preserves its placeholders (8.977296ms)
+✔ hr: every player UI key has a translation and preserves its placeholders (7.815443ms)
+✔ cs: every player UI key has a translation and preserves its placeholders (7.599673ms)
+✔ sk: every player UI key has a translation and preserves its placeholders (8.667378ms)
+✔ hu: every player UI key has a translation and preserves its placeholders (8.121383ms)
+✔ ro: every player UI key has a translation and preserves its placeholders (7.564571ms)
+✔ sr: every player UI key has a translation and preserves its placeholders (7.52235ms)
+✔ uk: every player UI key has a translation and preserves its placeholders (6.727487ms)
+✔ th: every player UI key has a translation and preserves its placeholders (6.825351ms)
+✔ zh: every player UI key has a translation and preserves its placeholders (6.439682ms)
+✔ vi: every player UI key has a translation and preserves its placeholders (8.365214ms)
+✔ all supported locales remain selectable and emergency fallback is observable (1.892233ms)
+✔ English mission resume contains no German source text (1.177568ms)
+✔ interpolation handles all repeated values and a locale change preserves life count (0.802915ms)
+✔ automatic language choice and manual override resolve supported locales (0.215238ms)
+✔ the picker includes the original 17 languages plus Chinese and Vietnamese (0.097183ms)
+✔ the owner NFT gallery has complete copy for every selectable language (0.255457ms)
+✔ remaining lives use the correct singular and plural forms (18.144362ms)
+✔ player components contain no unwrapped static UI copy (0.141669ms)
+✔ every declared API display field is translated in all nineteen languages (45.38138ms)
+✔ new API display copy is inventoried while credentials, URLs and internal error codes are not (25.686992ms)
+✔ block age uses one declared key, exact placeholders and locale number formatting (27.497843ms)
+✔ unknown API copy and invalid block values are observable localization failures (0.593105ms)
+✔ every language preserves card equipment values and placeholders (7.626694ms)
+✔ English fallback does not count untranslated German admin copy as explicit translation (0.20345ms)
+✔ card wrapping keeps combining characters and joined symbols together (3.253009ms)
+✔ every supplemental collection pack passes the runtime download contract (16.069641ms)
+✔ a downloaded pack with missing boss cannot reach card rendering (0.453519ms)
+✔ a downloaded pack with missing ship cannot reach card rendering (0.349246ms)
+✔ a downloaded pack with empty story cannot reach card rendering (0.321204ms)
+✔ a downloaded pack with incorrect paragraph count cannot reach card rendering (0.329947ms)
+✔ a downloaded pack with wrong paragraph type cannot reach card rendering (0.29182ms)
+✔ a downloaded pack with mismatched locale cannot reach card rendering (0.337077ms)
+✔ a downloaded pack with stale English revision cannot reach card rendering (0.273093ms)
+✔ a downloaded pack with duplicate titles cannot reach card rendering (0.518825ms)
+✔ missing or malformed collection lore cannot silently produce English card content (1.150738ms)
+✔ the primary device language is preferred even if the browser list starts with English (19.407426ms)
+✔ original languages and Chinese/Vietnamese resolve device tags and manual choices (0.580397ms)
+✔ saved manual choice survives a new preference instance, automatic removes only the language key (0.575108ms)
+✔ denied storage and failed writes retain the choice in the current tab without throwing (0.771469ms)
+✔ selectable locales are LTR; Chinese declares the simplified script (0.344879ms)
+✔ all nineteen manual choices persist across reload and sign-in return with precedence over device changes (3.102107ms)
+✔ traditional Chinese variants never claim simplified-Chinese support (0.5693ms)
+✔ life counts follow the selected language including Slavic and Romanian plural categories (54.301563ms)
+✔ every supported locale formats larger quantities with its own number conventions (7.133165ms)
+✔ de: all 50 bosses have distinct, correctly mapped, substantial stories (2.504005ms)
+✔ en: all 50 bosses have distinct, correctly mapped, substantial stories (0.795865ms)
+✔ regional locale resolves and a missing supported lore pack reports failure without English prose (1.869719ms)
+(node:472) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/shipLivery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ en: all 50 boss cards and 60 ship cards compose complete content without localization failures (58.787771ms)
+✔ de: all 50 boss cards and 60 ship cards compose complete content without localization failures (15.509584ms)
+✔ es: all 50 boss cards and 60 ship cards compose complete content without localization failures (40.318577ms)
+✔ fr: all 50 boss cards and 60 ship cards compose complete content without localization failures (37.965758ms)
+✔ pt: all 50 boss cards and 60 ship cards compose complete content without localization failures (38.280482ms)
+✔ it: all 50 boss cards and 60 ship cards compose complete content without localization failures (38.162761ms)
+✔ pl: all 50 boss cards and 60 ship cards compose complete content without localization failures (41.616094ms)
+✔ tr: all 50 boss cards and 60 ship cards compose complete content without localization failures (36.904052ms)
+✔ ru: all 50 boss cards and 60 ship cards compose complete content without localization failures (55.518979ms)
+✔ hr: all 50 boss cards and 60 ship cards compose complete content without localization failures (76.679913ms)
+✔ cs: all 50 boss cards and 60 ship cards compose complete content without localization failures (83.432445ms)
+✔ sk: all 50 boss cards and 60 ship cards compose complete content without localization failures (80.43917ms)
+✔ hu: all 50 boss cards and 60 ship cards compose complete content without localization failures (86.82411ms)
+✔ ro: all 50 boss cards and 60 ship cards compose complete content without localization failures (56.332869ms)
+✔ sr: all 50 boss cards and 60 ship cards compose complete content without localization failures (42.615189ms)
+✔ uk: all 50 boss cards and 60 ship cards compose complete content without localization failures (46.086591ms)
+✔ th: all 50 boss cards and 60 ship cards compose complete content without localization failures (40.621307ms)
+✔ zh: all 50 boss cards and 60 ship cards compose complete content without localization failures (36.119274ms)
+✔ vi: all 50 boss cards and 60 ship cards compose complete content without localization failures (33.820954ms)
+(node:483) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/shipLivery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ account mismatch guidance has explicit translations for every supported language (1.961955ms)
+✔ checkout controls show the actual network and preserve exact quantity and total (599.254716ms)
+✔ ship upgrade checkout requires released capability, existing base hull and prior stage (13.83979ms)
+✔ paused mission purchase UI requires Mainnet release and carries matching product, model, quantity and total (130.373909ms)
+✔ all 19 languages localize mission payment memos and saved diagnostics while retaining exact order metadata (771.860954ms)
+✔ payment explanations retain recognizable protocol codes and network identity (1.049569ms)
+✔ untranslated upstream prose and arbitrary diagnostic values never become visible payment copy (0.172825ms)
+✔ en: all 20 ship stories across 3 stages render without localization fallback (12.595816ms)
+✔ de: all 20 ship stories across 3 stages render without localization fallback (6.083336ms)
+✔ es: all 20 ship stories across 3 stages render without localization fallback (3.739938ms)
+✔ fr: all 20 ship stories across 3 stages render without localization fallback (20.502912ms)
+✔ pt: all 20 ship stories across 3 stages render without localization fallback (17.122695ms)
+✔ it: all 20 ship stories across 3 stages render without localization fallback (2.268918ms)
+✔ pl: all 20 ship stories across 3 stages render without localization fallback (12.86303ms)
+✔ tr: all 20 ship stories across 3 stages render without localization fallback (3.696755ms)
+✔ ru: all 20 ship stories across 3 stages render without localization fallback (5.260563ms)
+✔ hr: all 20 ship stories across 3 stages render without localization fallback (9.025647ms)
+✔ cs: all 20 ship stories across 3 stages render without localization fallback (9.466599ms)
+✔ sk: all 20 ship stories across 3 stages render without localization fallback (14.845594ms)
+✔ hu: all 20 ship stories across 3 stages render without localization fallback (8.134594ms)
+✔ ro: all 20 ship stories across 3 stages render without localization fallback (11.407441ms)
+✔ sr: all 20 ship stories across 3 stages render without localization fallback (8.134092ms)
+✔ uk: all 20 ship stories across 3 stages render without localization fallback (10.982544ms)
+✔ th: all 20 ship stories across 3 stages render without localization fallback (3.661732ms)
+✔ zh: all 20 ship stories across 3 stages render without localization fallback (0.821442ms)
+✔ vi: all 20 ship stories across 3 stages render without localization fallback (0.673614ms)
+✔ an unavailable required ship lore file is reported and never replaced with an English story (0.470424ms)
+(node:511) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/hangarCatalog.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all 19 languages localize only the Shop memo name while preserving product ids, amounts and confirmation callbacks (689.965731ms)
+✔ direct A-to-B account switch refetches inventory and rejects the late A result (30.049719ms)
+✔ a manual refresh from the retired account cannot overwrite the next account inventory (15.151697ms)
+✔ an older same-account read cannot replace a newer confirmed inventory result (15.537855ms)
+✔ retired refresh errors and unmounted refresh results cannot change Shop state (77.29499ms)
+✔ a retired equip reply cannot start a read or claim success for the new account (7.425446ms)
+✔ a payment confirmation that retires during inventory reload cannot claim success for another account (6.878349ms)
+✔ the current account still refreshes confirmed stock and saves its selected loadout (7.91537ms)
+✔ the current account retains its confirmed purchase message after the inventory reload (7.675185ms)
+✔ an old normal-mode equip reply cannot refresh or overwrite the same owner preview (15.200699ms)
+✔ normal-mode purchase callbacks are retired by a same-owner preview context (27.751939ms)
+✔ pending account cards are hidden before the next owner can render or remember them (13.331761ms)
+✔ guest cards cannot become account cards and normal cards stay hidden in owner preview (6.20766ms)
+✔ retired reveal continuation cannot consume the next account queue (4.989623ms)
+✔ current owner and guest retain manual card continuation and presentation receipts (11.366331ms)
+✔ all 150 chapter titles and cinematic slates use the selected language and existing boss dossier titles (144.747567ms)
+✔ all nineteen languages reuse every complete cue for the canvas without changing narration timing or assets (58.507508ms)
+✔ the real cinematic renderer draws selected-language lines and never an unloaded English fallback (416.540825ms)
+✔ missing, stale, empty and English-copied chapter titles cannot load as a valid target pack (0.650319ms)
+✔ long localized canvas labels wrap inside the viewport without splitting combining marks (13.508621ms)
+ℹ tests 163
+ℹ suites 0
+ℹ pass 163
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17429.759285
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cryptoid-evolution@0.11.0 check:i18n:release
+> node --experimental-strip-types scripts/localization-inventory.mjs --check
+
+(node:570) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/hangarCatalog.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Required static copy: 1511; unlocalized UI fragments: 0
+en: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+de: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+es: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+fr: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+pt: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+it: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+pl: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+tr: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+ru: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+hr: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+cs: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+sk: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+hu: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+ro: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+sr: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+uk: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+th: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+zh: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+vi: 1511/1511 (100%) missing=0 empty=0 invalidType=0 copies=0 placeholders=0
+Additional domain copy: 1611; ready: true
+Mandatory language gate: en, de, es, fr, pt, it, pl, tr, ru, hr, cs, sk, hu, ro, sr, uk, th, zh, vi; release ready: true
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cryptoid-evolution@0.11.0 test:full-session
+> node --experimental-strip-types --test src/pages/fullSessionRecorder.test.mjs src/pages/fullSessionTransfer.test.mjs src/pages/hullPreparationDiagnostics.test.mjs src/pages/fullSessionStoreCallbacks.test.mjs
+
+✔ scope guard accepts only reviewed observations and rejects gameplay or hidden argument mutations (773.379726ms)
+✔ non-owner creation, reading and download never obtain a storage host (0.634417ms)
+✔ a whole 500-stage timeline retains its start and all intermediate phases beyond the old rolling window (252.088028ms)
+✔ a replacement document recovers the committed run without unload or recorder finish (6.47313ms)
+✔ two runs survive and StrictMode/empty loading does not overwrite them; only a third real run retires the oldest (5.092934ms)
+✔ chunk and summary are atomic; an aborted write cannot erase or invent committed evidence (2.593717ms)
+✔ sequence conflicts abort without partially adding a chunk (1.631978ms)
+✔ denied storage cannot throw into gameplay; report declares the failure (0.669839ms)
+✔ a blocked writer has bounded RAM and stops explicitly instead of silently dropping the start (15.32383ms)
+✔ duration limit closes capture explicitly without truncating prior committed data (2.82655ms)
+✔ byte and record limits retain a contiguous beginning and declare their stopping reason (7.887757ms)
+✔ legacy/Mainnet report path never opens the full-session database or marker (0.34565ms)
+✔ request observer preserves actual Axios success/error identity and excludes private request/response data (3.799296ms)
+✔ schema strips private content, raw URLs/stacks, unknown kinds and poisoned records (0.220425ms)
+✔ real rolling-probe integration streams samples/phase/work data throughout play (185.429097ms)
+✔ an abnormally closed cached database reopens for the next read and write after a long pause (3.122988ms)
+✔ storage loss during a run stops the capture without inventing its missing committed beginning (1.614412ms)
+✔ quota and denied storage have bounded failure categories without persisting raw exceptions (0.810055ms)
+✔ inactive chunk writes remain recorder failures, with no committed partial session (10.76299ms)
+✔ a synchronous request setup exception is consumed by the same operation (2.363608ms)
+✔ a summary write failure rolls back the already queued chunk (1.827927ms)
+✔ pruning callback failure preserves previously committed sessions atomically (6.128702ms)
+✔ export cursor failures reject without damaging the stored run or returning a partial Blob (4.27031ms)
+✔ read callback failures report unavailable storage and remain recoverable (1.933493ms)
+✔ successful recording still exports a complete contiguous run and closed marker (2.626816ms)
+✔ all numbered text parts reconstruct the exact complete recording, including Unicode boundaries and the last record (19.088275ms)
+✔ surrogate pairs are not split between manually copied parts (1.16618ms)
+✔ file preparation never opens the OS picker and preserves the original bytes (0.442442ms)
+✔ plain text file sharing retains the complete JSON when JSON files are unsupported (0.325951ms)
+✔ missing, denied and throwing share capabilities leave the local alternatives available (0.334164ms)
+✔ export names and oversized text are rejected before reading any data (0.26429ms)
+✔ ordinary players allocate no graphics job or breadcrumb (0.934409ms)
+✔ actual image callbacks wait for load and explicitly record skipped decode with a stable numeric job (27.732868ms)
+✔ actual raw-source readback and temporary-surface release are individually observable (13.968309ms)
+✔ load failure preserves retry/fallback behavior and cannot publish a ready image (19.872401ms)
+✔ putting back the released decode call stalls a held decode; comparison reaches readiness without calling it (35.433349ms)
+✔ scope proof rejects hidden cache mutations and side effects in a diagnostic argument (681.79871ms)
+✔ the last graphics step survives a later phase breadcrumb and is explicitly separate from committed records (11.435202ms)
+✔ graphics observations batch with existing flushes instead of creating one database transaction per image step (5.280892ms)
+✔ graphics schema admits only known steps and bounded numeric artwork identifiers, including its status marker (1.837331ms)
+✔ denied breadcrumb storage and late image notifications cannot interrupt gameplay or resurrect a finished recorder (1.718286ms)
+✔ normal recorder cleanup leaves an immediate finish observation before its asynchronous database commit (7.873968ms)
+✔ marker timing at clock zero cannot change starting versus recording state (1.309022ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1875.640183
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cryptoid-evolution@0.11.0 test:white-screen
+> node --experimental-strip-types --test src/pages/crashTail.test.mjs src/pages/whiteScreenReport.test.mjs scripts/ownerStabilityReport.test.mjs scripts/stabilityReport.test.mjs src/pages/crashRecoveryBoundary.test.mjs
+
+✔ denied owner verification renders no report and never reads local records (6.3439ms)
+✔ verified owner reads sanitized local report, and denied copy clears it (3.569697ms)
+✔ copy rechecks owner permission and copies exactly the displayed report (2.196741ms)
+✔ clipboard denial leaves a selectable report for manual copying (1.569135ms)
+✔ closing the panel cancels a pending permission check before storage access (1.076449ms)
+✔ owner report initializes new-document evidence after verification and labels the reporting build separately (1.434867ms)
+✔ the simplified White Screen panel has no obsolete timing or audio-arm controls (3.26651ms)
+✔ run build and pacing metadata are bounded and never inferred from the current document (2.591523ms)
+✔ reads previous interruption and current session without touching account or save keys (2.015123ms)
+✔ absent, denied, corrupt or oversized storage explicitly reports missing evidence (0.712512ms)
+✔ keeps at most twenty interruption records and drops unknown or malformed values (1.059663ms)
+✔ reload trace returns the final sixty-second technical window with boss and freeze evidence (2.589731ms)
+✔ v3 exports bounded transition resource counters without private payloads (0.698311ms)
+✔ v4 exports a sanitized fifteen-minute resource trend independent of the sixty-second reload trace (5.273661ms)
+✔ exports only allowed technical fields, never raw messages, stacks, user or saved progress (0.611572ms)
+✔ out-of-range timestamp cannot break export (0.238162ms)
+✔ exports current document metadata read-only even when the owner never re-enters the game after a reload (0.634396ms)
+✔ unavailable, throwing or future document metadata cannot prevent recovery of saved evidence (0.491195ms)
+✔ all first-reactor-shot checkpoints survive the sanitized local export (0.489202ms)
+✔ server owner approval is required before storage is touched (1.835888ms)
+✔ a dismissed owner view cannot read data after a pending permission check (0.173215ms)
+✔ public standalone files are absent and the export lives inside the owner branch (0.791958ms)
+✔ a replacement links the last saved game to first observed Home, with both missing intervals explicit (1.339036ms)
+✔ same document, unrelated previous boot or origin-only evidence cannot be called a correlated replacement (0.185294ms)
+✔ normal closed runs and observed navigation departures retain their distinct evidence (0.926107ms)
+✔ missing tail or a next document first seen in Admin never fabricates Home or an unrecorded crash (0.191062ms)
+✔ navigation start can precede the old pagehide; an earlier restored departure is not reused (0.210321ms)
+✔ non-owner creation never obtains a storage host and loading does not overwrite previous evidence (1.654361ms)
+✔ the last response and frame survive a fresh reader without an unload, finish or database callback (3.853475ms)
+✔ head and independent frame history retain quarter-second snapshots (22.457078ms)
+✔ graphics or request bursts cannot evict the independently retained last 128 frame snapshots (516.970783ms)
+✔ two runs survive; a third retires only the oldest generation and an older writer cannot overwrite it (2.344289ms)
+✔ storage refusal is isolated, and the independent tab copy survives origin-storage failure (1.460014ms)
+✔ read-only recovery never writes, rejects poisoned rows and labels a different-tab fallback (1.003951ms)
+✔ newer normal frames clear old boss-only fields instead of reporting stale reactor state (0.757357ms)
+✔ normal finish is explicit and later callbacks cannot resurrect the closed tail (0.883623ms)
+✔ legacy frame metadata keeps its original cadence rather than inventing quarter-second history (0.681285ms)
+✔ only fixed public error codes and a bounded platform request ID can leave the response observer (0.996751ms)
+✔ one report keeps committed history separate from the synchronous last seconds even without unload (26.695292ms)
+✔ a database failure cannot stop the independent tail and its explicit partial export (2.964905ms)
+✔ a resumed paused boss summary starts capture without pretending simulation has resumed (5.4085ms)
+✔ actual response observation preserves rejection identity and stores only fixed error codes and request ids (4.158676ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 733.280207
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cryptoid-evolution@0.11.0 test:boss-intermission
+> node --experimental-strip-types --test scripts/bossIntermission.test.mjs scripts/canvasIdleCleanup.test.mjs src/pages/bossReward.test.mjs src/pages/combatNotice.test.mjs
+
+(node:748) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/hangarCatalog.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the real completion has no countdown and permits an immediate prepared click only (126.781337ms)
+✔ level completion confirms the next checkpoint before retiring the previous level (51.451453ms)
+✔ failed save or active effect consumer keeps the actual game paused and offers retry (13.029184ms)
+✔ uncertain activation replays only its original receipt and a definitive no-charge reply cannot deadlock the boss stop (3.026836ms)
+✔ continuing a completed level changes no rewards and a repeated click is ignored (4.056916ms)
+✔ Continue holds the completion screen and fades its track while handing over to the next briefing (2.794263ms)
+✔ late preparation and continuation replies cannot resume an unmounted game (3.412846ms)
+✔ intermission cache cleanup keeps active and pending pinned resources until their consumers release them (0.43341ms)
+✔ background and Home saves cannot overwrite a pending resumed boss marker through the established checkpoint route (1.87776ms)
+✔ closing a reward card cannot resume a pending boss summary or count time hidden beneath that card (1.698917ms)
+✔ an unconfirmed reward snapshot cannot enable Continue (3.500895ms)
+✔ an existing automatic activation stays pending at completion and prepares when that activation settles (3.211248ms)
+✔ actual Canvas cleanup refuses a pending consumer, releases the idle surface and allows fresh preparation (40.018802ms)
+(node:755) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/src/lifeRules.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/eca19dfa15a0/cryptoid-testnet/backend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a defeated boss awards no life until physical pickup, exactly once (1.345716ms)
+✔ boss pickup restores one heart at every armor limit and remains reachable on all viewports (0.316477ms)
+✔ full hearts grant fifty Shards once per boss and fifty bosses never exceed the armor limit (2.819851ms)
+✔ an already collected legacy five-Shard pickup is never retroactively credited again (0.180366ms)
+✔ shop and guide explain the same 50-Shard full-heart reward in every selectable language (3.198919ms)
+✔ each of 50 bosses has strictly increasing bounded attack pressure (0.384767ms)
+✔ the phase guide only shows the hull and reactor of the selected, defeated boss (99.238515ms)
+✔ the orange heat painter remains clipped to metal (0.3323ms)
+✔ the game field omits the dark combat banner and still renders pickup and transition feedback (1.163577ms)
+✔ exact restoration covers the released controller and detects gameplay changes (96.181689ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 444.421997
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cryptoid-evolution@0.11.0 test:audio-resume
+> node --experimental-strip-types --test src/pages/completionAudioResume.test.mjs src/pages/gameAudioResume.test.mjs src/pages/story/storyAudio.test.mjs src/pages/story/storySequence.test.mjs
+
+✔ rendered interrupted graph restores its clock through the explicit Resume cycle (3.263915ms)
+✔ actual effects and music survive repeated rendered interrupted interruptions in Resume (112.965803ms)
+✔ rendered suspended graph restores its clock through the explicit Resume cycle (0.552495ms)
+✔ actual effects and music survive repeated rendered suspended interruptions in Resume (67.3681ms)
+✔ never-rendered interrupted graph still resumes directly within the click (0.624381ms)
+✔ never-rendered suspended graph still resumes directly within the click (0.240785ms)
+✔ paused mission unlocks effects and music within Resume before its delayed countdown (33.90145ms)
+✔ a pending Pi purchase keeps the mission paused (6.255569ms)
+✔ saved-account Resume unlocks audio before waiting for the account request (4.855953ms)
+✔ resuming respects disabled music and never waits for a pending audio promise (5.107855ms)
+✔ a hidden page does not unlock audio from a stale Resume callback (3.940813ms)
+✔ an effects-host rejection cannot cancel Resume or become an unhandled rejection (8.082142ms)
+✔ the actual armed menu Resume halves its steps after the original audio gesture (4.696158ms)
+✔ a genuine technical pause keeps full Resume steps even when a timed weapon is selected (5.270685ms)
+✔ losing focus only clears controls, while going into the background still pauses and saves (17.528108ms)
+✔ the briefing image starts blending in while the game is covered before the voice starts (78.046692ms)
+✔ a briefing resumes the same recording at its position after returning to the app (5.881656ms)
+✔ blocked autoplay keeps the crawl moving and a tap rejoins at its current time (5.73529ms)
+✔ a stalled start falls back and its late failure cannot silence a newer attempt (4.48778ms)
+✔ muted briefings finish without preparing or retrying audio (7.645559ms)
+✔ the crawl advances between media time samples and continues through the fade (6.628178ms)
+✔ reduced motion still gives audible tracks their full fade (9.711585ms)
+✔ admin preview starts narration on the tap without muting the media element or rewinding (35.404498ms)
+✔ admin preview keeps its crawl and offers audio retry when the media ends too early (13.027668ms)
+✔ admin preview retains the tap playback request while a recording loads (8.555461ms)
+✔ a unavailable chunk reports a localization failure without an English DOM caption (5.672608ms)
+✔ a missing scene reports a localization failure without an English DOM caption (3.374237ms)
+✔ a empty caption reports a localization failure without an English DOM caption (2.673293ms)
+✔ a missing cue reports a localization failure without an English DOM caption (4.976642ms)
+✔ a invalid caption type reports a localization failure without an English DOM caption (6.088782ms)
+✔ subtitle retry can recover translated captions without restarting the scene or audio (8.791348ms)
+✔ changing the display language updates cinematic slates without restarting narration (3.189926ms)
+✔ the campaign provides all 50 boss pairs and briefings 2 through 50 at their existing handoffs (2.976531ms)
+✖ each recording has complete timed captions in every selectable language (21.527917ms)
+✔ the campaign opening leaves a full speech pause after spam (0.42039ms)
+✔ levels 13 through 50 use recorded narration at all three story handoffs (0.512305ms)
+✔ the voice tracks give cues audible separation and a quiet ending (1.447865ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 36
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 626.897226
+
+✖ failing tests:
+
+test at src/pages/story/storySequence.test.mjs:60:1
+✖ each recording has complete timed captions in every selectable language (21.527917ms)
+  Error: ENOENT: no such file or directory, stat '/workspace/scratch/eca19dfa15a0/cryptoid-testnet/frontend/public/story/campaign-intro-phrased-v3.mp3'
+      at statSync (node:fs:1794:25)
+      at TestContext.<anonymous> (file:///workspace/scratch/eca19dfa15a0/cryptoid-testnet/frontend/src/pages/story/storySequence.test.mjs:67:15)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'stat',
+    path: '/workspace/scratch/eca19dfa15a0/cryptoid-testnet/frontend/public/story/campaign-intro-phrased-v3.mp3'
+  }

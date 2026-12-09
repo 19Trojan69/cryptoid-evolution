@@ -1,0 +1,142 @@
+{
+  "domain:arcadeWords.pause": {
+    "source": "Pause",
+    "locales": [
+      "de",
+      "fr"
+    ],
+    "reason": "The native German and French word for a pause has the same spelling as English."
+  },
+  "domain:arcadeWords.level": {
+    "source": "Level",
+    "locales": [
+      "de"
+    ],
+    "reason": "Level is the established German gaming term."
+  },
+  "domain:arcadeWords.bronze": {
+    "source": "Bronze",
+    "locales": [
+      "de",
+      "fr",
+      "pt"
+    ],
+    "reason": "Bronze is the native colour/medal material word in these languages."
+  },
+  "domain:arcadeWords.gold": {
+    "source": "Gold",
+    "locales": [
+      "de"
+    ],
+    "reason": "Gold is the native German material word."
+  },
+  "domain:arcadeWords.position": {
+    "source": "Position",
+    "locales": [
+      "de",
+      "fr"
+    ],
+    "reason": "Position is a native German and French word."
+  },
+  "domain:arcadeStickers.ranks.3": {
+    "source": "Gold",
+    "locales": [
+      "de"
+    ],
+    "reason": "Gold is the native German medal material word."
+  },
+  "domain:arcadeWords.score": {
+    "source": "Score",
+    "locales": [
+      "fr"
+    ],
+    "reason": "Score is the standard French noun for a game score."
+  },
+  "domain:arcadeWords.votes": {
+    "source": "Votes {count}",
+    "locales": [
+      "fr"
+    ],
+    "reason": "Votes is the French plural of vote; the counter label retains its placeholder."
+  },
+  "domain:arcadeWords.angle": {
+    "source": "Angle",
+    "locales": [
+      "fr"
+    ],
+    "reason": "Angle is the native French geometry word."
+  },
+  "subtitle:varneth:1": {
+    "source": "Varneth.",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "vi"
+    ],
+    "reason": "This subtitle contains only the unchanged established boss proper name."
+  },
+  "subtitle:keldrava:1": {
+    "source": "Keldrava…",
+    "locales": [
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "vi"
+    ],
+    "reason": "This subtitle contains only the unchanged established boss proper name."
+  },
+  "subtitle:veshkorn:1": {
+    "source": "Veshkorn…",
+    "locales": [
+      "es",
+      "fr",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "hr",
+      "cs",
+      "sk",
+      "hu",
+      "ro",
+      "vi"
+    ],
+    "reason": "This subtitle contains only the unchanged established boss proper name."
+  },
+  "subtitle:varneth-outro:0": {
+    "source": "Pilot.",
+    "locales": [
+      "de",
+      "tr",
+      "sk",
+      "ro"
+    ],
+    "reason": "Pilot is also the native singular form of address in these target languages."
+  },
+  "subtitle:level-five:4": {
+    "source": "Pilot.",
+    "locales": [
+      "de",
+      "tr",
+      "sk"
+    ],
+    "reason": "Pilot is also the native singular form of address in these target languages."
+  }
+}

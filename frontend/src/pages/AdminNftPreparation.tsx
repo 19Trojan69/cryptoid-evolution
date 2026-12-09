@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { axiosClient } from "../lib/axiosClient";
-import { adminText, useAdminLocale } from "../adminLocale";
+import { useAdminLocale } from "../adminLocale";
 
 type Preparation = {
   phase: "preparation";
@@ -21,7 +21,7 @@ type Preparation = {
 };
 
 export default function AdminNftPreparation() {
-  useAdminLocale();
+  const { t: adminText } = useAdminLocale();
   const [data, setData] = useState<Preparation | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -36,7 +36,7 @@ export default function AdminNftPreparation() {
     void Promise.resolve().then(() => {
       if (!controller.signal.aborted) return load(controller.signal);
     }).catch(() => {
-      if (!controller.signal.aborted) setError(adminText("Die NFT-Vorbereitung konnte nicht geladen werden."));
+      if (!controller.signal.aborted) setError("Die NFT-Vorbereitung konnte nicht geladen werden.");
     });
     return () => controller.abort();
   }, [load]);
@@ -56,7 +56,7 @@ export default function AdminNftPreparation() {
       anchor.click();
       anchor.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1_000);
-    } catch { setError(adminText("Die NFT-Vorlage konnte nicht heruntergeladen werden.")); }
+    } catch { setError("Die NFT-Vorlage konnte nicht heruntergeladen werden."); }
     finally { setBusy(false); }
   };
 
@@ -85,7 +85,7 @@ export default function AdminNftPreparation() {
       </button>
       <button className="admin-button" type="button" disabled={busy} onClick={() => {
         setError("");
-        void load().catch(() => setError(adminText("Die NFT-Vorbereitung konnte nicht geladen werden.")));
+        void load().catch(() => setError("Die NFT-Vorbereitung konnte nicht geladen werden."));
       }}>{adminText("Status aktualisieren")}</button>
     </div>
     {!data && !error && <p role="status">{adminText("Die NFT-Vorbereitung wird geladen…")}</p>}

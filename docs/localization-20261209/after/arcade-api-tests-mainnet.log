@@ -1,0 +1,31 @@
+✔ arcade locale resolution honors explicit Chinese script before region (1.72805ms)
+✔ the official Testnet Arcade serves localized public stations with a distinct rating route (22.646417ms)
+✔ Galaxy Arcade is isolated to the enabled Testnet preview and requires a verified Pi owner (3.605951ms)
+✔ a personal Galaxy test code grants only an expiring, server-signed preview session (1.534805ms)
+✔ a Galaxy play page needs a verified launch or test session and stays isolated (1.815148ms)
+✔ real Vercel entry forwards the deletion guard without blocking an active Testnet login (47.515674ms)
+✔ Testnet serves its own public catalog without the production proxy or database startup (0.558233ms)
+✔ local Testnet preview overrides a Mainnet header, preserves queries and starts once (0.452318ms)
+✔ preview opt-in cannot change the production network or archive query (1.966432ms)
+✔ default Testnet proxy does not start the local backend and keeps authentication, body and response cookies (2.360343ms)
+✔ authenticated Testnet inventory writes use the Testnet account slot (0.25013ms)
+✔ local preview retains the existing Pi-key service for payments and payment administration (1.156166ms)
+✔ local score and reset routes stay Testnet and a failed startup can recover (0.554939ms)
+✔ local Testnet ledger and CSV do not require application API keys (0.235908ms)
+✔ Testnet translation gateway validates language, reference and public-list context before fetching (0.54215ms)
+✔ Testnet translation gateway reads public Testnet posts without credentials and translates posts/replies (5.321573ms)
+✔ Testnet translation gateway excludes hidden and Mainnet posts and handles upstream failures (0.703569ms)
+✔ Mainnet and opted-in local Testnet keep the native translation handler (0.20327ms)
+✔ official Testnet keeps legacy cookie-only progress writes on the existing proxy (1.338145ms)
+✔ only the NFT gallery uses the new local Testnet route (0.52848ms)
+✔ verified-session save routes are local only on the Testnet project (0.446679ms)
+✔ mission power requests use the verified local Testnet session and never the payment proxy (0.325771ms)
+✔ enabled account deletion blocks previous tokens before proxying and keeps Mainnet outside this guard (0.866459ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 529.275069

@@ -1,0 +1,21 @@
+{
+  "network": "mainnet",
+  "command": "npm run build --prefix frontend",
+  "exitCode": 0,
+  "allRequiredBuildGatesPassed": true,
+  "viteBuilt": true,
+  "workingTreeAtBuild": "uncommitted localization changes based on ed587ca9e2722b29e0a3dd857363499b3fd078be",
+  "sourceCodeSha256": "065674ef8285a409cf992bfb50639f3c680a41c47ff7d5dd1a3b8bade16c4dfe",
+  "logSha256": "a748928fb273e0f8a9b1a9f531768440c0140f520ec361d57b8cb17ea949f0c4",
+  "testI18n": {
+    "tests": 166,
+    "pass": 166,
+    "fail": 0,
+    "skipped": 0
+  },
+  "notes": [
+    "All mandatory package build gates completed.",
+    "Existing Vite chunk-size warning is retained as a warning.",
+    "This build includes localized Canvas crawl and the typed-table inventory corrections."
+  ]
+}

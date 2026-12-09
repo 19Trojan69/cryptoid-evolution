@@ -66,7 +66,7 @@ export const russianCompletionTranslations: Record<string, string> = {
   "Pulse": "Импульс",
   "Pulse cannon": "Импульсная пушка",
   "Pulse weapon, calibre 8. Initial warning: 1.8 s. Afterwards": "Импульсное оружие, калибр 8. Первое предупреждение: 1,8 с. Затем",
-  "Purchase this upgrade to unlock its card. Elite requires Advanced.": "Купите это улучшение, чтобы открыть его карту. Для Elite требуется Advanced.",
+  "Purchase this upgrade to unlock its card. Elite requires Advanced.": "Купите это улучшение, чтобы открыть его карточку. Для элитной ступени требуется улучшенная.",
   "Read from the current game configuration. Armour means health points, not material thickness; calibre is a relative game value, not millimetres.": "Данные из текущей конфигурации игры. Броня означает очки здоровья, а не толщину материала; калибр — относительная величина, а не миллиметры.",
   "Refresh": "Обновить",
   "Return to Launchpad": "Вернуться в Launchpad",
