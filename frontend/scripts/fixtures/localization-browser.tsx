@@ -1,4 +1,21 @@
 /** Real UI components with synthetic, read-only transport. Never shipped or connected to accounts. */
+// Match main.tsx: global styles load before the lazily mounted route styles.
+import '../../src/index.css';
+import '../../src/gameViewport.css';
+import '../../src/mobileMenus.css';
+import '../../src/floatingNotices.css';
+import '../../src/quickAccessMobile.css';
+import '../../src/missionDialogMobile.css';
+import '../../src/homeTypeMobile.css';
+import '../../src/mobileDeepMenus.css';
+import '../../src/hudDepth.css';
+import '../../src/locales/typography.css';
+import '../../src/selectionControls.css';
+import '../../src/fleetMenus.css';
+import '../../src/smartphoneUi.css';
+import '../../src/pages/feedbackCompact.css';
+import '../../src/cockpitMenus.css';
+import '../../src/pages/admin.css';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
@@ -6,10 +23,10 @@ import { getLocalizationFailures, reportLocalizationFailure, resetLocalizationFa
 import { documentLanguage, supportedLocaleCodes } from '../../src/locales/config';
 import { axiosClient } from '../../src/lib/axiosClient';
 import LanguagePicker from '../../src/components/LanguagePicker';
-import LegalDocument from '../../src/components/LegalDocument';
+import TermsDialog from '../../src/components/TermsDialog';
+import LegalPage from '../../src/pages/LegalPage';
 import Shop from '../../src/pages/Shop';
 import GamePage from '../../src/pages/GamePage';
-import GameRoute from '../../src/components/GameRoute';
 import GameGuide from '../../src/pages/GameGuide';
 import BossDossier from '../../src/pages/BossDossier';
 import CollectionCardView from '../../src/pages/CollectionCardView';
@@ -32,22 +49,6 @@ import { isValidSceneSubtitles, localizedStoryCrawl } from '../../src/pages/stor
 import { storyFontFamily, storyGraphemes } from '../../src/pages/story/storyTextLayout.js';
 import { localizedStoryHeading, localizedStoryTitle, useStoryTitles } from '../../src/locales/storyTitles';
 import { bossLore } from '../../src/pages/bossLore';
-import '../../src/index.css';
-import '../../src/gameViewport.css';
-import '../../src/mobileMenus.css';
-import '../../src/floatingNotices.css';
-import '../../src/quickAccessMobile.css';
-import '../../src/missionDialogMobile.css';
-import '../../src/homeTypeMobile.css';
-import '../../src/mobileDeepMenus.css';
-import '../../src/hudDepth.css';
-import '../../src/locales/typography.css';
-import '../../src/selectionControls.css';
-import '../../src/fleetMenus.css';
-import '../../src/smartphoneUi.css';
-import '../../src/pages/feedbackCompact.css';
-import '../../src/cockpitMenus.css';
-import '../../src/pages/admin.css';
 
 const noop = () => {};
 const transport: { method: string; path: string }[] = [];
@@ -196,7 +197,7 @@ function App() {
   return <MemoryRouter>
     <output data-qa-locale={selected.locale} data-qa-view={view} hidden>{selected.locale}</output>
     {view === 'home' && <Shop/>}
-    {view === 'game' && <GameRoute><GamePage/></GameRoute>}
+    {view === 'game' && <GamePage/>}
     {view === 'guide' && <HomeSurface><GameGuide onClose={close} initialTopic="overview" backLabel="Close" onNavigate={noop}
       nftPreviewAvailable ownerTestnet={shipSaveNetwork === 'testnet'} standardModelsAvailable={20} bossWins={{ 1: 3, 50: 3 }}/></HomeSurface>}
     {view === 'dossier' && <BossDossier id={50} stars={3} onClose={close}/>}
@@ -207,9 +208,8 @@ function App() {
     {(view === 'nft-platinum' || view === 'nft-diamond') && <main className="admin-shell"><section className="admin-panel admin-nft-collection">
       <PremiumBossNftPreview card={premiumBossCard(50, view === 'nft-diamond' ? 'diamond' : 'platinum')!}/>
     </section></main>}
-    {view.startsWith('legal-') && <main className="legal-page"><article className="legal-document">
-      <LegalDocument kind={view === 'legal-privacy' ? 'privacy' : 'terms'}/>
-    </article></main>}
+    {view === 'legal-terms' && <HomeSurface><TermsDialog onClose={close} onBack={close}/></HomeSurface>}
+    {(view === 'legal-terms-page' || view === 'legal-privacy') && <LegalPage kind={view === 'legal-privacy' ? 'privacy' : 'terms'}/>}
     {view === 'settings' && <HomeSurface><div className="system-menu-overlay" role="dialog" aria-modal="true" aria-label={selected.t('System menu')}>
       <section className="system-menu-panel"><SystemSettings musicVolume={0} effectsVolume={0} changeMusicVolume={noop}
         changeEffectsVolume={noop} idPrefix="localization" initialSection="language" compactMobile/></section>
