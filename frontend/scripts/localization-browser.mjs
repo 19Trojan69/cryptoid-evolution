@@ -5,11 +5,13 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { chromium, webkit } from 'playwright';
 import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts';
-import { browserViewportProfiles, productionFontSpecs, selectBrowserProfiles } from './localization-browser-aggregate.mjs';
+import { browserViewportProfiles, productionFontSpecs, selectBrowserProfiles, selectBrowserLocales } from './localization-browser-aggregate.mjs';
 import { createOriginalFontCache, loadRegisteredProductionFonts, originalFontEvidenceErrors } from './localization-browser-fonts.mjs';
 import { nativeDialogClick } from './localization-browser-input.mjs';
 import { openProductionLanguagePicker, closeProductionLanguageSettings } from './localization-browser-language-route.mjs';
 import { inspectStandaloneViewport, requireStandaloneViewportEvidence, requireStandaloneReachability } from './localization-browser-wrapper-scope.mjs';
+import { BrowserHostTimeout, runBrowserLifecycle, withBrowserHostDeadline } from './localization-browser-lifecycle.mjs';
+import { verifyAdminReceipts, verifyAdminAudio, adminBrowserEvidenceErrors } from './localization-browser-admin.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const engine = process.env.CRYPTOID_BROWSER_ENGINE || 'chromium';
@@ -36,7 +38,7 @@ const profiles = browserViewportProfiles;
 const smoke = process.env.CRYPTOID_BROWSER_SMOKE === '1';
 const profileFilter = process.env.CRYPTOID_BROWSER_PROFILE;
 const selectedProfiles = selectBrowserProfiles(profiles, profileFilter, smoke);
-const selectedLocales = smoke ? ['en'] : supportedLocaleCodes;
+const selectedLocales = selectBrowserLocales(smoke, process.env.CRYPTOID_BROWSER_SMOKE_LOCALE);
 const reportStarted = Date.now();
 const report = { schemaVersion: 2, network, engine, sourceCommit: process.env.GITHUB_SHA || null,
   startedAt: new Date(reportStarted).toISOString(), elapsedMs: null,
@@ -58,16 +60,56 @@ const report = { schemaVersion: 2, network, engine, sourceCommit: process.env.GI
 const save = () => fs.writeFileSync(path.join(output, 'results.json'), JSON.stringify(report, null, 2) + '\n');
 save();
 for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
-  report.passed = false;
+  report.passed = report.profileMatrixPassed = report.all19LanguageMatrixPassed = false;
   report.errors.push({ infrastructure: 'Browser verification interrupted before completion', signal });
   save(); process.exit(signal === 'SIGINT' ? 130 : 143);
 });
-let server, browser, origin, url;
+let server, browser, origin, url, activeLifecycle;
 const serveOriginalFont = createOriginalFontCache(report.originalFontAssets, report.originalFontFailures, report.originalFontStylesheets);
 const nativeProbeCache = new Map();
 
+function setPhase(entry, phase) {
+  entry.phase = phase;
+  activeLifecycle.setPhase(phase);
+}
+
+async function browserScope(name, entry, run, { cleanup, diagnose } = {}) {
+  const result = await runBrowserLifecycle({
+    launch: () => ({ chromium, webkit })[engine].launch({ headless: true }),
+    onPhase: phase => {
+      if (entry) entry.phase = phase;
+      // Frequent checkpoints stay small; the complete report is saved at each
+      // completed case and immediately on failure, before diagnostics/cleanup.
+      const progress = { network, engine, scope: name, locale: entry?.locale ?? null,
+        profile: entry?.profile ?? null, phase, updatedAt: new Date().toISOString() };
+      fs.writeFileSync(path.join(output, 'progress.json.tmp'), JSON.stringify(progress) + '\n');
+      fs.renameSync(path.join(output, 'progress.json.tmp'), path.join(output, 'progress.json'));
+    },
+    onFailure: (error, evidence) => {
+      report.passed = report.profileMatrixPassed = report.all19LanguageMatrixPassed = false;
+      if (entry) {
+        entry.passed = false;
+        entry.error ??= String(error); entry.errorStack ??= error?.stack;
+        entry.failurePhase ??= evidence.phase;
+      }
+      const failure = { scope: name, locale: entry?.locale ?? null, profile: entry?.profile ?? null, ...evidence };
+      report.errors.push(failure); save();
+      console.error(JSON.stringify({ event: 'localization-browser-failure', mode: report.mode, ...failure }));
+    },
+    run: async scope => {
+      browser = scope.browser; activeLifecycle = scope;
+      scope.setPhase(name);
+      await run(scope);
+    },
+    cleanup, diagnose,
+  });
+  browser = undefined; activeLifecycle = undefined;
+  return result;
+}
+
 async function contextFor(locale, profile) {
   const context = await browser.newContext({ ...profile, locale, reducedMotion: 'reduce', deviceScaleFactor: 1 });
+  activeLifecycle.watchContext(context);
   await context.addInitScript(() => {
     localStorage.setItem('cryptoid-story-briefings', 'off');
     localStorage.setItem('cryptoid_home_music', 'off');
@@ -102,17 +144,24 @@ async function contextFor(locale, profile) {
 }
 
 async function boot(page, navigate = true) {
+  const lifecycle = activeLifecycle, previousPhase = lifecycle.phase;
   let rejectCrash;
   const crashed = new Promise((_, reject) => { rejectCrash = reject; });
   const onError = error => rejectCrash(new Error('Application render failed: ' + error.message));
   page.on('pageerror', onError);
   try {
     await Promise.race([crashed, (async () => {
-      if (navigate) await page.goto(url, { waitUntil: 'domcontentloaded' });
+      if (navigate) {
+        lifecycle.setPhase(`${previousPhase}/navigation`);
+        await page.goto(url, { waitUntil: 'domcontentloaded' });
+      }
+      lifecycle.setPhase(`${previousPhase}/application-ready`);
       await page.waitForFunction(() => Boolean(window.localizationQA), undefined, { timeout: 60000 });
       await page.locator('.cinematic-home-content').waitFor();
+      lifecycle.setPhase(`${previousPhase}/production-fonts`);
       await verifyFonts(page);
     })()]);
+    lifecycle.setPhase(previousPhase);
   } finally { page.off('pageerror', onError); }
 }
 
@@ -124,12 +173,16 @@ async function verifyFonts(page) {
 
 async function closeContext(context) {
   if (!context) return;
+  const lifecycle = activeLifecycle, previousPhase = lifecycle.phase;
+  lifecycle.setPhase(`${previousPhase}/context-close`);
   try {
     // Route fetches belong to their receiving context. Finish them before
     // closing it; otherwise disposal itself creates a false network failure.
     await serveOriginalFont.drain();
     for (const page of context.pages()) {
-      if (page.isClosed()) continue;
+      // A crashed page cannot prove font readiness; its failure was already
+      // persisted by the lifecycle observer. Never query it during teardown.
+      if (page.isClosed() || lifecycle.failed) continue;
       await page.evaluate(async () => {
         let timer;
         try {
@@ -140,7 +193,10 @@ async function closeContext(context) {
       });
     }
     await serveOriginalFont.drain();
-  } finally { await context.close(); }
+  } finally {
+    await context.close();
+    lifecycle.setPhase(previousPhase);
+  }
 }
 
 async function clickControl(page, locator, entry) {
@@ -282,7 +338,7 @@ async function verifyTermsInput(page, profile, locale, entry, capture) {
     const bounds = input.before.bounds;
     await nativePage.mouse.move((Math.max(0, bounds.left) + Math.min(profile.viewport.width, bounds.right)) / 2,
       (Math.max(0, bounds.top) + Math.min(profile.viewport.height, bounds.bottom)) / 2);
-    entry.phase = 'legal-terms/desktop-native-wheel';
+    setPhase(entry, 'legal-terms/desktop-native-wheel');
     const wheelDelta = Math.max(250, Math.round(input.before.height * .85));
     const maxSteps = Math.ceil((input.before.contentHeight - input.before.height) / wheelDelta) + 4;
     for (let step = 0; step < maxSteps; step++) {
@@ -303,11 +359,11 @@ async function verifyTermsInput(page, profile, locale, entry, capture) {
     });
     assert.equal(await nativeContent.evaluate(element => document.activeElement === element), true);
     await settledScroll(nativeContent);
-    entry.phase = 'legal-terms/desktop-keyboard-home';
+    setPhase(entry, 'legal-terms/desktop-keyboard-home');
     await nativePage.keyboard.press('Home');
     input.keyboard.push({ key: 'Home', ...await settledScroll(nativeContent, 'start') });
     input.keyboardHomeReached = true;
-    entry.phase = 'legal-terms/desktop-keyboard-end';
+    setPhase(entry, 'legal-terms/desktop-keyboard-end');
     await nativePage.keyboard.press('End');
     const keyboardEnd = await settledScroll(nativeContent, 'end');
     input.keyboard.push({ key: 'End', ...keyboardEnd });
@@ -322,14 +378,18 @@ async function verifyTermsInput(page, profile, locale, entry, capture) {
     entry.checks.push('terms-geometry-and-desktop-native-wheel-keyboard-scopes-verified');
   } catch (error) {
     input.failure = String(error);
-    input.keyboardEvents = await nativePage.evaluate(() => window.termsKeyboardEvents ?? []).catch(() => []);
-    input.failureState = await readScrollState(nativePage.locator('.terms-dialog > .legal-document-content')).catch(() => null);
-    await capture('legal-terms-desktop-input-failure', nativePage).catch(() => {});
+    activeLifecycle.fail(error);
+    await activeLifecycle.diagnose(async () => {
+      input.keyboardEvents = await nativePage.evaluate(() => window.termsKeyboardEvents ?? []).catch(() => []);
+      input.failureState = await readScrollState(nativePage.locator('.terms-dialog > .legal-document-content')).catch(() => null);
+      await capture('legal-terms-desktop-input-failure', nativePage).catch(() => {});
+    });
     throw error;
   } finally {
     input.networkSafety = nativePage.context().localizationSafety;
     nativePage.off('pageerror', onNativePageError);
-    await closeContext(extraContext); await page.bringToFront();
+    await closeContext(extraContext);
+    if (!activeLifecycle.failed) await page.bringToFront();
   }
 }
 
@@ -547,7 +607,7 @@ async function verifyStandaloneDocuments(profile, locale, entry, capture) {
   entry.standaloneWrappers = [];
   try {
     for (const name of ['mobile', 'galaxy']) {
-      entry.phase = `standalone-${name}`;
+      setPhase(entry, `standalone-${name}`);
       const viewportSamples = [];
       const observe = async () => {
         const evidence = await page.evaluate(inspectStandaloneViewport, name);
@@ -627,27 +687,25 @@ async function verifyStandaloneDocuments(profile, locale, entry, capture) {
     assert.deepEqual(context.localizationSafety, { blockedWrites: [], unexpectedApi: [] }, 'Wrapper checks must never contact application APIs');
     entry.checks.push('both-public-wrapper-pages-localized-including-titles-parameters-controls-and-manual-persistence');
   } catch (error) {
-    await capture(`${entry.phase}-failure`, page).catch(() => {});
+    activeLifecycle.fail(error);
+    await activeLifecycle.diagnose(() => capture(`${entry.phase}-failure`, page));
     throw error;
   } finally { await closeContext(context); }
 }
 
 try {
   verifyStylesheetOrder();
-  server = await createServer({ root, logLevel: 'error', server: { host: '127.0.0.1', port: 0 } });
-  await server.listen();
+  server = await withBrowserHostDeadline(() => createServer({ root, logLevel: 'error', server: { host: '127.0.0.1', port: 0 } }), 60000, 'Vite server creation');
+  await withBrowserHostDeadline(() => server.listen(), 60000, 'Vite server startup');
   origin = `http://127.0.0.1:${server.httpServer.address().port}`;
   url = `${origin}/scripts/fixtures/localization-browser.html?network=${network}`;
-  browser = await ({ chromium, webkit })[engine].launch({ headless: true });
-  await verifyAncestorClippingGuard();
+  await browserScope('negative-clipping-controls', null, verifyAncestorClippingGuard);
   for (const profile of selectedProfiles) for (const locale of selectedLocales) {
     const caseStarted = Date.now();
     const entry = { locale, profile: profile.name, startedAt: new Date(caseStarted).toISOString(), elapsedMs: null,
       timings: [], checks: [], layouts: [], screenshots: [], failures: [], pageErrors: [], passed: false };
     entry.phase = 'boot'; report.cases.push(entry); save();
-    const context = await contextFor(regions[locale], { viewport: profile.viewport, isMobile: profile.isMobile, hasTouch: profile.hasTouch });
-    const page = await context.newPage();
-    page.on('pageerror', error => entry.pageErrors.push(error.message));
+    let context, page;
     const directory = path.join(output, profile.name, locale); fs.mkdirSync(directory, { recursive: true });
     async function capture(view, target = page, standaloneEvidence = null) {
       const result = await layout(target); entry.layouts.push({ view, ...result });
@@ -663,15 +721,21 @@ try {
         entry.layouts.at(-1).standaloneScope = result.standaloneScope;
       } else assert.ok(result.visibleTextElements > 0, `${view}: no visible text to inspect`);
     }
-    try {
+    const lifecycle = await browserScope('locale', entry, async () => {
+      setPhase(entry, 'context-create');
+      context = await contextFor(regions[locale], { viewport: profile.viewport, isMobile: profile.isMobile, hasTouch: profile.hasTouch });
+      setPhase(entry, 'page-create');
+      page = await context.newPage();
+      page.on('pageerror', error => entry.pageErrors.push(error.message));
+      setPhase(entry, 'boot');
       await boot(page);
-      entry.phase = 'font-readiness';
+      setPhase(entry, 'font-readiness');
       entry.fonts = await verifyFonts(page);
       assert.equal(await page.evaluate(() => window.localizationQA.locale), locale, 'regional device locale');
       assert.equal(await page.evaluate(() => window.localizationQA.automatic), true);
       assert.equal(await page.evaluate(() => window.localizationQA.network), network);
       entry.checks.push('first-start-regional-device-language');
-      entry.phase = 'language-selection-and-persistence';
+      setPhase(entry, 'language-selection-and-persistence');
       const alternate = supportedLocaleCodes[(supportedLocaleCodes.indexOf(locale) + 1) % 19];
       await choose(page, alternate, entry);
       await page.reload(); await boot(page, false);
@@ -681,7 +745,7 @@ try {
       assert.equal(await page.evaluate(() => window.localizationQA.locale), locale);
       entry.checks.push('manual-picker-all19-persistence-and-return-events');
       entry.timings.push({ phase: 'boot-fonts-and-language-persistence', elapsedMs: Date.now() - caseStarted });
-      entry.phase = 'home';
+      setPhase(entry, 'home');
       await capture('home');
       await scanScrollAreas(page, 'home', entry, capture);
       const pickerRoute = await openLanguage(page, entry);
@@ -691,9 +755,9 @@ try {
       pickerRoute.closed = await closeProductionLanguageSettings(page);
       entry.checks.push('actual-shop-settings-route-pauses-home-during-language-selection');
 
-      for (const view of ['game', 'guide', 'galaxy', 'ship', 'card-boss', 'card-ship', 'dossier', 'nft', 'nft-platinum', 'nft-diamond', 'cloaked', 'legal-terms', 'legal-terms-page', 'legal-privacy', 'settings', 'admin-scenes', 'story-campaign', 'story-boss']) {
+      for (const view of ['game', 'guide', 'galaxy', 'ship', 'card-boss', 'card-ship', 'dossier', 'nft', 'nft-platinum', 'nft-diamond', 'cloaked', 'legal-terms', 'legal-terms-page', 'legal-privacy', 'settings', 'admin-receipts', ...(network === 'testnet' ? ['admin-checks'] : []), 'admin-scenes', 'story-campaign', 'story-boss']) {
         const viewStarted = Date.now();
-        entry.phase = view;
+        setPhase(entry, view);
         await page.evaluate(view => window.localizationQA.setView(view), view);
         await page.waitForFunction(view => window.localizationQA.view === view && document.querySelector('[data-qa-view]')?.getAttribute('data-qa-view') === view, view);
         await page.evaluate(() => window.scrollTo(0, 0));
@@ -707,7 +771,7 @@ try {
           // Slow screenshot capture can activate the existing 2.5 s stall guard.
           // Use the real paused-menu action in that state, retaining diagnostics;
           // never disable the guard or force a disabled production button.
-          entry.phase = 'game/open-weapon-drawer';
+          setPhase(entry, 'game/open-weapon-drawer');
           await page.locator('.mission-shop-access:enabled, .pause-weapon-shop-button:enabled').first().click();
           await page.locator('.weapon-selection-dialog').waitFor();
           await capture('game-weapon-dialog');
@@ -780,7 +844,9 @@ try {
           await page.locator('[data-card-ready]').waitFor();
           if (profile.name === 'portrait') {
             await page.waitForFunction(() => typeof window.localizationQA.exportCard === 'function');
+            setPhase(entry, `${view}/export-png`);
             const exported = await page.evaluate(() => window.localizationQA.exportCard());
+            setPhase(entry, view);
             assert.equal(exported.type, 'image/png'); assert.ok(exported.bytes > 5000);
             assert.ok(exported.width > 0 && exported.height > exported.width);
             entry.checks.push({ export: view, ...exported });
@@ -855,6 +921,10 @@ try {
             await scanScrollAreas(page, `settings-${section}`, entry, capture);
           }
           entry.checks.push('all-four-settings-sections');
+        } else if (view === 'admin-receipts') {
+          await verifyAdminReceipts({ page, network, entry, capture, scanScrollAreas, phase: value => setPhase(entry, value) });
+        } else if (view === 'admin-checks') {
+          await verifyAdminAudio({ page, network, profile, entry, capture, scanScrollAreas, phase: value => setPhase(entry, value) });
         } else if (view.startsWith('story-')) {
           await page.locator('[data-story-frame-ready="true"]').waitFor();
           assert.equal(await page.locator('[data-story-language]').getAttribute('data-story-language'), documentLanguage(locale));
@@ -868,10 +938,13 @@ try {
           assert.equal(await page.locator('.admin-story-scene').count(), 150);
           await page.waitForFunction(() => [...document.querySelectorAll('.admin-story-scene strong')].every(node => node.getAttribute('lang') === document.documentElement.lang && node.textContent.trim().length > 0));
         }
-        await capture(view);
-        await scanScrollAreas(page, view, entry, capture);
+        if (!['admin-receipts', 'admin-checks'].includes(view)) {
+          await capture(view);
+          await scanScrollAreas(page, view, entry, capture);
+        }
         entry.timings.push({ phase: view, elapsedMs: Date.now() - viewStarted });
       }
+      assert.deepEqual(adminBrowserEvidenceErrors(entry, { network, profile }), [], 'Complete actual AdminPage observations');
       entry.failures = await page.evaluate(() => window.localizationQA.failures());
       assert.deepEqual(entry.failures, [], `${locale}: runtime localization fallback`);
       assert.deepEqual(entry.pageErrors, [], `${locale}: browser exceptions`);
@@ -886,9 +959,9 @@ try {
       const issues = entry.layouts.flatMap(result => result.issues.map(issue => ({ view: result.view, ...issue })));
       assert.deepEqual(issues, [], `${locale}/${profile.name}: clipped visible text`);
       entry.passed = true;
-    } catch (error) {
-      entry.error = String(error); entry.failures = await page.evaluate(() => window.localizationQA?.failures() ?? []).catch(() => []);
-      entry.errorStack = error?.stack;
+    }, { diagnose: async () => {
+      if (!page) return;
+      entry.failures = await page.evaluate(() => window.localizationQA?.failures() ?? []).catch(() => []);
       entry.failureState = await page.evaluate(() => {
         const content = document.querySelector('.terms-dialog > .legal-document-content');
         const box = content?.getBoundingClientRect();
@@ -900,31 +973,40 @@ try {
             bodyClass: document.body.className, htmlClass: document.documentElement.className } : null };
       }).catch(() => null);
       await page.screenshot({ path: path.join(directory, 'failure.png') }).catch(() => {});
-      report.errors.push({ locale, profile: profile.name, phase: entry.phase, error: String(error) });
-      console.error(JSON.stringify({ event: 'localization-browser-failure', mode: report.mode, locale, profile: profile.name,
-        phase: entry.phase, error: String(error), pageErrors: entry.pageErrors }));
-    } finally { entry.networkSafety = context.localizationSafety; await closeContext(context); entry.elapsedMs = Date.now() - caseStarted; save(); }
+    }, cleanup: async () => {
+      entry.networkSafety = context?.localizationSafety ?? { blockedWrites: [], unexpectedApi: [] };
+      await closeContext(context);
+    } });
+    entry.lifecycle = lifecycle;
+    entry.passed = entry.passed && lifecycle.passed;
+    entry.elapsedMs = Date.now() - caseStarted; save();
     console.log(`${network} ${engine} ${profile.name} ${locale}: ${entry.passed ? 'PASS' : 'FAIL'}`);
   }
   // Failure injection affects only synthetic browser requests, never repository files or a live account.
-  const failedContext = await contextFor('fr-FR', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  const failedPage = await failedContext.newPage();
-  await failedContext.route('**/collection-lore/fr.json', route => route.abort('failed'));
-  await boot(failedPage); await failedPage.evaluate(() => window.localizationQA.setView('card-boss'));
-  await failedPage.getByRole('alert').waitFor();
-  assert.ok((await failedPage.evaluate(() => window.localizationQA.failures())).some(failure => failure.source === 'collection-lore/fr'));
-  assert.equal(await failedPage.locator('[data-card-ready]').count(), 0);
-  await failedContext.unroute('**/collection-lore/fr.json');
-  await clickControl(failedPage, failedPage.getByRole('alert').getByRole('button'));
-  await failedPage.locator('[data-card-ready]').waitFor();
-  report.negativeTests.push({ name: 'collection-file-unavailable-no-English-fallback-and-retry', passed: true });
-  await closeContext(failedContext);
-  const traditional = await contextFor('zh-Hant-TW', { viewport: { width: 390, height: 844 } });
-  const traditionalPage = await traditional.newPage(); await boot(traditionalPage);
-  assert.equal(await traditionalPage.evaluate(() => window.localizationQA.locale), 'en');
-  assert.equal(await traditionalPage.evaluate(() => document.documentElement.lang), 'en');
-  report.negativeTests.push({ name: 'traditional-Chinese-is-not-Simplified-support', passed: true });
-  await closeContext(traditional);
+  await browserScope('negative-collection-unavailable-and-retry', null, async scope => {
+    scope.setPhase('collection-unavailable-and-retry');
+    const failedContext = await contextFor('fr-FR', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const failedPage = await failedContext.newPage();
+    await failedContext.route('**/collection-lore/fr.json', route => route.abort('failed'));
+    await boot(failedPage); await failedPage.evaluate(() => window.localizationQA.setView('card-boss'));
+    await failedPage.getByRole('alert').waitFor();
+    assert.ok((await failedPage.evaluate(() => window.localizationQA.failures())).some(failure => failure.source === 'collection-lore/fr'));
+    assert.equal(await failedPage.locator('[data-card-ready]').count(), 0);
+    await failedContext.unroute('**/collection-lore/fr.json');
+    await clickControl(failedPage, failedPage.getByRole('alert').getByRole('button'));
+    await failedPage.locator('[data-card-ready]').waitFor();
+    report.negativeTests.push({ name: 'collection-file-unavailable-no-English-fallback-and-retry', passed: true });
+    await closeContext(failedContext);
+  });
+  await browserScope('negative-traditional-Chinese', null, async scope => {
+    scope.setPhase('traditional-Chinese-fallback');
+    const traditional = await contextFor('zh-Hant-TW', { viewport: { width: 390, height: 844 } });
+    const traditionalPage = await traditional.newPage(); await boot(traditionalPage);
+    assert.equal(await traditionalPage.evaluate(() => window.localizationQA.locale), 'en');
+    assert.equal(await traditionalPage.evaluate(() => document.documentElement.lang), 'en');
+    report.negativeTests.push({ name: 'traditional-Chinese-is-not-Simplified-support', passed: true });
+    await closeContext(traditional);
+  });
   report.productionWebFontMetricsVerified = report.cases.length === report.expectedCases
     && report.cases.every(entry => entry.fonts?.length === 4 && entry.fonts.every(font => font.loaded));
   report.originalFontEvidenceErrors = originalFontEvidenceErrors(report.originalFontAssets, report.originalFontStylesheets);
@@ -932,9 +1014,17 @@ try {
     && report.originalFontEvidenceErrors.length === 0 && report.productionWebFontMetricsVerified;
   report.profileMatrixPassed = !smoke && Boolean(profileFilter) && report.passed;
   report.all19LanguageMatrixPassed = !smoke && !profileFilter && report.passed;
-} catch (error) { report.errors.push({ infrastructure: String(error) }); console.error(JSON.stringify({ event: 'localization-browser-infrastructure-failure', mode: report.mode, error: String(error) })); }
+} catch (error) {
+  report.errors.push({ infrastructure: String(error) }); save();
+  console.error(JSON.stringify({ event: 'localization-browser-infrastructure-failure', mode: report.mode, error: String(error) }));
+  if (error instanceof BrowserHostTimeout) process.exit(1);
+}
 finally {
-  await browser?.close(); await server?.close();
+  try { await withBrowserHostDeadline(() => server?.close(), 10000, 'Vite server close'); }
+  catch (error) {
+    report.passed = report.profileMatrixPassed = report.all19LanguageMatrixPassed = false;
+    report.errors.push({ infrastructure: String(error) }); save(); process.exit(1);
+  }
   // Closing additional contexts may deliver a final asynchronous page/font
   // failure. A previously computed pass must never survive that late evidence.
   report.originalFontEvidenceErrors = originalFontEvidenceErrors(report.originalFontAssets, report.originalFontStylesheets);

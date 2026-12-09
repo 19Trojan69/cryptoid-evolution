@@ -5,6 +5,10 @@ der Überarbeitung vom 9. Dezember 2026. Es dokumentiert technische Textvollstä
 Laufzeitverhalten, ursprüngliche Veröffentlichungen und ausdrücklich auch die Grenzen
 der Abnahme. Ein erfolgreicher Build allein ist keine vollständige visuelle Abnahme.
 
+Die nach der Unterbrechung wiederhergestellten Quellen, die bisherigen Browserabbrüche
+und die ergänzte Prüfung der echten Adminansichten beschreibt
+[BROWSER_RECOVERY.md](BROWSER_RECOVERY.md).
+
 ## Verbindlicher Umfang
 
 Aktiv sind genau `en`, `de`, `es`, `fr`, `pt`, `it`, `pl`, `tr`, `ru`, `hr`, `cs`, `sk`,
