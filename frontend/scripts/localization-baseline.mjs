@@ -6,7 +6,7 @@
  * A Git object database containing the two published commits is required.
  */
 import fs from 'node:fs';
-import { gzipSync } from 'node:zlib';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -17,6 +17,7 @@ import { build } from 'esbuild';
 import ts from 'typescript';
 import { buildLocalizationInventory } from './localization-inventory.mjs';
 import { backendUiSources } from './backend-localization-sources.mjs';
+import { indexHistoricalVisibleSources } from './localization-historical-visible-sources.mjs';
 import { supportedLocaleCodes } from '../src/locales/config.ts';
 import { sourceLanguage, validateTranslationValue, identityException } from '../src/locales/validation.ts';
 
@@ -31,7 +32,7 @@ const flatten = (value, prefix = '') => Object.fromEntries(typeof value === 'str
 const links = value => [...value.matchAll(/https?:\/\/[^\s)\]}>。，；、！？：]+|[\w.+-]+@[\w.-]+\.[A-Za-z]+/gu)].map(match => match[0].replace(/[.,;]$/u, '')).sort().join('|');
 const relocatedCoreSources = new Map(['Boss-Intro', 'Boss-Outro', 'Level-Briefing', 'Spieleinleitung · Beim Start'].map(source => [source, 'frontend/src/pages/AdminStoryScenes.tsx']));
 const percent = (a, b) => b ? Number((100 * a / b).toFixed(4)) : null;
-const repoPath = file => file.startsWith('../../') ? file.slice(6) : file.startsWith('frontend/') || file.startsWith('backend/') ? file : `frontend/src/${file}`;
+const repoPath = file => path.posix.normalize(file.startsWith('frontend/') || file.startsWith('backend/') ? file : `frontend/src/${file}`);
 const textValue = node => ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) ? node.text
   : ts.isTemplateExpression(node) ? node.head.text + node.templateSpans.map((span, index) => `{value${index}}${span.literal.text}`).join('') : null;
 
@@ -47,6 +48,8 @@ export function materializePublishedTree(commit) {
     const [blob, ...parts] = line.split(' '), file = parts.join(' ');
     if (!(/^(frontend|backend)\/src\/.+\.(?:[cm]?[jt]sx?|json)$/u.test(file)
       || /^frontend\/public\/collection-lore\/[^/]+\.json$/u.test(file)
+      || /^frontend\/(?:src|public)\/.+\.(?:css|html?|svg)$/u.test(file)
+      || /^frontend\/[^/]+\.html?$/u.test(file)
       || /^(?:frontend\/index\.html|TERMS_OF_SERVICE\.md|PRIVACY_POLICY\.md|frontend\/(?:package|tsconfig(?:\.app)?)\.json)$/u.test(file))) continue;
     const bytes = execFileSync('git', ['show', `${commit}:${file}`], { cwd: projectRoot, maxBuffer: 40 * 1024 * 1024 });
     const actualBlob = createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
@@ -414,6 +417,8 @@ export async function revalidatePublishedBaseline(record, current, manifests, le
   try {
     const runtime = await loadPublishedRuntime(snapshot), index = indexHistoricalSources(snapshot), errors = [];
     const collection = collectionValues(snapshot, runtime, errors);
+    const historicalVisible = indexHistoricalVisibleSources(snapshot);
+    errors.push(...historicalVisible.errors);
     const historicalBackend = backendUiSources(snapshot.directory);
     errors.push(...historicalBackend.errors.map(error => ({ ...error, type: `historical-${error.type}` })));
     const backendTexts = new Set(historicalBackend.entries.map(entry => entry.source));
@@ -421,6 +426,20 @@ export async function revalidatePublishedBaseline(record, current, manifests, le
     const domainExceptions = readJson(path.join(projectRoot, 'frontend/src/locales/domainIdentityExceptions.json'));
     const entries = [];
     for (const entry of current.entries) {
+      const visible = historicalVisible.entries.get(entry.source);
+      if (visible) {
+        const before = {};
+        if (visible.scope === 'comparable') for (const locale of locales) {
+          const variants = visible.variants.map(variant => strictResult(locale, entry, variant.value, {
+            english: entry.source, renderedLanguage: variant.renderedLanguage, mode: variant.mode, explicit: locale === variant.renderedLanguage,
+          }));
+          const effective = variants.find(value => !value.valid) ?? variants[0];
+          before[locale] = { ...effective, catalogAvailable: locale === visible.variants[0].renderedLanguage, ...(variants.length > 1 ? { variants } : {}) };
+        }
+        entries.push({ id: `core:${entry.stableId}`, currentOrdinalId: entry.id, source: entry.source, language: entry.language, files: entry.files.map(repoPath),
+          scope: visible.scope, evidence: visible.evidence, before, after: Object.fromEntries(locales.map(locale => [locale, afterState(current, entry, locale, true)])) });
+        continue;
+      }
       const all = index.byText.get(normalize(entry.source)) ?? [];
       const expectedFiles = new Set(entry.files.map(repoPath));
       let occurrences = all.filter(item => expectedFiles.has(item.file));
@@ -472,9 +491,9 @@ export async function revalidatePublishedBaseline(record, current, manifests, le
     return {
       schemaVersion: 1, generatedAt: new Date().toISOString(), network: record.network, historicalDeployment: record,
       historicalGit: { commit: snapshot.commit, tree: snapshot.tree, extraction: 'git show <commit>:<path>, every byte verified against git ls-tree blob ID', files: snapshot.provenance },
-      methodology: { id: 'original-runtime-shared-source-v1', currentScopeIsNotHistoricalScope: true, sourceMatching: 'same stable source identity and original source presence; changed/new/unresolved sources excluded explicitly',
+      methodology: { id: 'original-runtime-shared-source-v1', currentScopeIsNotHistoricalScope: true, sourceMatching: 'same stable source identity and original source presence; reviewed public HTML/CSS aliases preserve original Git text and parameter values; changed/new/unresolved sources excluded explicitly',
         catalogSource: 'only the specified historical Git tree; esbuild adds exports for the original private explicit-value resolver without changing it',
-        validationRules: ['frontend/src/locales/validation.ts','frontend/src/locales/sourceLanguages.json','frontend/src/locales/identityExceptions.json','frontend/src/locales/domainIdentityExceptions.json'].map(file => ({ file, sha256: hash(fs.readFileSync(path.join(projectRoot, file))) })),
+        validationRules: ['frontend/src/locales/validation.ts','frontend/src/locales/sourceLanguages.json','frontend/src/locales/identityExceptions.json','frontend/src/locales/domainIdentityExceptions.json','frontend/scripts/localization-historical-visible-sources.mjs','frontend/scripts/localization-visible-assets.mjs'].map(file => ({ file, sha256: hash(fs.readFileSync(path.join(projectRoot, file))) })),
         currentTranslationsUsedForHistoricalValues: false, originalMediaPolicy: 'Existing audio recordings and established collectible artwork are separate original-media findings. Generated Canvas text is required UI copy and is checked for every locale alongside its DOM subtitles.',
       },
       currentSnapshot: { branch: git('branch','--show-current').trim(), head: git('rev-parse','HEAD').trim(), inventorySha256: hash(current), required: current.entries.length + current.domainCoverage.entries.length, releaseReady: current.releaseReady,
@@ -483,6 +502,7 @@ export async function revalidatePublishedBaseline(record, current, manifests, le
         note: 'Retained unchanged. This restricted legacy gate is not the denominator of the comparable current-scope revalidation.' },
       supportedLanguages: locales, historicalLanguagePicker: Object.keys(runtime.languages), scopes,
       historicalCanvasRoute: domainRows.canvasRoute,
+      historicalVisibleAssets: { mapping: 'frontend/scripts/localization-historical-visible-sources.mjs', provedAliases: [...historicalVisible.entries.values()].filter(row => row.scope === 'comparable').length, currentMatchedAliases: entries.filter(row => row.evidence?.method === 'verified-original-public-visible-source').length, originalGermanMobilePagePreserved: true, normalizedParametersKeepOriginalValues: true },
       failureBreakdown: Object.fromEntries(locales.map(locale => {
         const failed = entries.filter(entry => entry.scope === 'comparable' && !entry.before[locale].valid);
         const counts = fn => Object.fromEntries(Object.entries(Object.groupBy(failed, fn)).map(([key, rows]) => [key, rows.length]));
@@ -496,7 +516,7 @@ export async function revalidatePublishedBaseline(record, current, manifests, le
           basis: 'Observed English database stories combined with the original raw-English card renderer; observation is not a historical deployment claim.' }])),
         after: summarize(entries, 'after', entry => entry.scope === 'external-snapshot') },
       coverageConstraints: [
-        'Comparable percentages use only unchanged, proved historical sources; the complete current contract has a separate denominator.',
+        'Comparable percentages use proved historical source identities, including explicitly reviewed normalization of pre-existing public markup; the complete current contract has a separate denominator.',
         'A catalog entry alone does not prove localized rendering. The historical Admin wrapper and raw API/NFT/legal paths are evaluated separately.',
         'Absent-historical-source, changed-source and unresolved-render-path rows have no passed historical result.',
         'The two terms documents belong to different networks. Paragraphs exclusive to the other network are excluded from this historical denominator.',
@@ -547,13 +567,19 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const deployment = readJson(deploymentFile), current = buildLocalizationInventory();
   const manifests = { legal: readJson(path.join(projectRoot, 'frontend/src/locales/legal/sources.json')), nft: readJson(path.join(projectRoot, 'frontend/src/locales/nft/sources.json')),
     titles: readJson(path.join(projectRoot, 'frontend/src/locales/storyTitles/sources.json')), database: readJson(path.join(projectRoot, 'docs/localization-20261209/before/nft-database-stories.json')) };
-  const reports = [];
+  const reports = [], compressedRecords = [];
   for (const record of deployment.records) {
     const legacy = readJson(path.join(projectRoot, `docs/localization-20261209/before/${record.network}-inventory.json`));
     const report = await revalidatePublishedBaseline(record, current, manifests, legacy);
     const file = path.join(projectRoot, `docs/localization-20261209/before/revalidated-${record.network}.json.gz`);
-    fs.writeFileSync(file, gzipSync(Buffer.from(JSON.stringify(report, null, 2) + '\n'), { level: 9 })); reports.push(report);
+    const bytes = Buffer.from(JSON.stringify(report, null, 2) + '\n'), compressed = gzipSync(bytes, { level: 9 });
+    if (!gunzipSync(compressed).equals(bytes)) throw Error('Lossless baseline compression verification failed.');
+    fs.writeFileSync(file, compressed); reports.push(report);
+    compressedRecords.push({ network: record.network, file: path.relative(projectRoot, file), encoding: 'gzip; complete UTF-8 JSON', uncompressedBytes: bytes.length, compressedBytes: compressed.length,
+      uncompressedSha256: hash(bytes), compressedSha256: hash(compressed), roundTripByteIdentical: true });
     console.log(JSON.stringify({ network: record.network, file: path.relative(projectRoot, file), scopes: Object.fromEntries(Object.entries(report.scopes).map(([key, value]) => [key, value.count])), errors: report.errors }));
   }
   fs.writeFileSync(path.join(projectRoot, 'docs/localization-20261209/before/vergleichbare-baselines.md'), markdownReport(reports));
+  fs.writeFileSync(path.join(projectRoot, 'docs/localization-20261209/before/compressed-baselines.json'), JSON.stringify({ reason: 'Lossless transport of full evidence; no source or result removed', records: compressedRecords }, null, 2) + '\n');
+  if (reports.some(report => report.errors.length)) process.exitCode = 1;
 }

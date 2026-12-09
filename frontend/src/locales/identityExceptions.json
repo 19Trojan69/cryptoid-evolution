@@ -1004,5 +1004,32 @@
       "it"
     ],
     "reason": "Polish Konto is identical to the German original; Italian Account is an established computing loanword."
+  },
+  "{width} × {height} · Tablet": {
+    "value": "{width} × {height} · Tablet",
+    "locales": [
+      "de",
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "hr",
+      "cs",
+      "sk"
+    ],
+    "reason": "Tablet is the ordinary device noun in these specific languages. This exact viewport label consists only of that noun, unchanged dimensions and a separator; it does not exempt any sentence or locale."
+  },
+  "{width} px · tablet": {
+    "value": "{width} px · tablet",
+    "locales": [
+      "pt",
+      "it",
+      "pl",
+      "tr",
+      "hr",
+      "cs",
+      "sk"
+    ],
+    "reason": "tablet is the ordinary device noun in these specific languages. This exact viewport label contains only that noun, the width placeholder, the CSS pixel unit and a separator."
   }
 }

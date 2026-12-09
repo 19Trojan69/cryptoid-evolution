@@ -1,4 +1,4 @@
-// Exactly three localized presentation fragments. Every other controller byte stays pinned.
+// Exactly four localized presentation fragments. Every other controller byte stays pinned.
 export const localizationPresentationChanges = [
   {
     "before": "title={`${t(\"CORE WARDEN\")} · ${t(\"Sector\")} boss`}",
@@ -11,6 +11,10 @@ export const localizationPresentationChanges = [
   {
     "before": "${t(\"Tap to choose a weapon and pause. Resume follows a 3–2–1 countdown.\")}${shipStage > 1 ? ` ${t(\"Projectile hits left\")}: ${game.projectileGuard}` : \"\"}",
     "after": "${t(\"Tap to choose a weapon and pause. Resume follows a 3–2–1 countdown.\")}"
+  },
+  {
+    "before": "${cryptoidMotionClass(asteroid)}`} title=",
+    "after": "${cryptoidMotionClass(asteroid)}`} data-phase-label={asteroid.cloaked ? t(\"PHASED\") : undefined} title="
   }
 ];
 

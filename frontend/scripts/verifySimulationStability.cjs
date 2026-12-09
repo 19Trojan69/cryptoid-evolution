@@ -234,6 +234,12 @@ const presentation =
     hidden: false,
     visibilityState: "visible",
     documentElement: { dataset: {}, style: { setProperty() {} } },
+    // This scheduler-only VM has no document-head metadata. Keep this selector
+    // explicit so another DOM dependency cannot silently pass without a host.
+    querySelectorAll(selector) {
+      assert.equal(selector, "meta[data-i18n-content]", "Unexpected selector in simulation document");
+      return [];
+    },
     addEventListener: events.addEventListener,
     removeEventListener: events.removeEventListener,
   };

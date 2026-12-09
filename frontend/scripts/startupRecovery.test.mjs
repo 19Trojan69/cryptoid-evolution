@@ -55,12 +55,35 @@ function host({ stored = null, devices = ['en-US'], denied = false, readyInitial
   };
 }
 
+// Only the two reviewed presentation additions may differ from the pinned HTML.
+// SDK/init, root, entry point and every other byte still use the historical comparison.
+function restoreLocalizedPresentation(current, expected) {
+  const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;');
+  const noScriptSource = 'You need to enable JavaScript to run this app.';
+  const noScript = [
+    '    <noscript>',
+    '      <ul style="margin: 1rem; padding: 1rem 2rem; color: #eaf3fa; background: #071827; font: 16px/1.5 system-ui, sans-serif;">',
+    ...Object.keys(supportedLanguages).map(locale => `        <li data-i18n-static="${noScriptSource}" lang="${locale === 'zh' ? 'zh-Hans' : locale}">${escapeHtml(translate(locale, noScriptSource))}</li>`),
+    '      </ul>',
+    '    </noscript>',
+  ].join('\n');
+  const originalNoScript = `    <noscript>${noScriptSource}</noscript>`;
+  assert.equal(expected.split(originalNoScript).length, 2, 'pinned noscript source occurs exactly once');
+  assert.equal(current.split(noScript).length, 2, 'all 19 exact translated noscript entries occur once');
+  const meta = /    <meta name="description" content="([^"]+)" \/>/.exec(expected);
+  assert.ok(meta, 'the expected network description is pinned');
+  const markedMeta = meta[0].replace(' />', ` data-i18n-content="${meta[1]}" />`);
+  assert.equal(current.split(markedMeta).length, 2, 'only the matching network description marker is allowed');
+  return current.replace(noScript, originalNoScript).replace(markedMeta, meta[0]);
+}
+
 test('startup adds recovery and moves the identical SDK/init after root while preserving their order before entry', () => {
   const blob = createHash('sha1').update(`blob ${Buffer.byteLength(before)}\0${before}`).digest('hex');
   assert.equal(blob, 'c9f7cc2058c56c35f1a4d470f0451c8371c97b09');
   const sdk = /    <!-- Pi Network SDK -->[\s\S]*?    <\/script>\n\n/.exec(before)?.[0];
   assert.ok(sdk); assert.ok(html.includes(sdk));
-  assert.equal(html.replace(marker, '').replace(sdk, ''), before.replace(sdk, ''));
+  const expected = before.replace(sdk, '');
+  assert.equal(restoreLocalizedPresentation(html.replace(marker, '').replace(sdk, ''), expected), expected);
   assert.ok(html.indexOf('id="cryptoid-startup-recovery"') < html.indexOf('https://sdk.minepi.com/pi-sdk.js'));
   assert.ok(html.indexOf('<div id="root">') < html.indexOf('https://sdk.minepi.com/pi-sdk.js'));
   assert.ok(html.indexOf('Pi.init(') < html.indexOf('src="/src/main.tsx"'));

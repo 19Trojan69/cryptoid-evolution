@@ -35,7 +35,9 @@ const profiles = [
 const smoke = process.env.CRYPTOID_BROWSER_SMOKE === '1';
 const selectedProfiles = smoke ? profiles.slice(0, 1) : profiles;
 const selectedLocales = smoke ? ['en'] : supportedLocaleCodes;
+const reportStarted = Date.now();
 const report = { schemaVersion: 2, network, engine, sourceCommit: process.env.GITHUB_SHA || null,
+  startedAt: new Date(reportStarted).toISOString(), elapsedMs: null,
   mode: smoke ? 'smoke' : 'full-matrix', expectedCases: selectedProfiles.length * selectedLocales.length,
   all19LanguageMatrixPassed: false,
   fixtureOnly: true, productionPayments: false, productionDatabaseWrites: false,
@@ -43,6 +45,8 @@ const report = { schemaVersion: 2, network, engine, sourceCommit: process.env.GI
   permittedExternalFontHosts: ['fonts.googleapis.com', 'fonts.gstatic.com'], productionWebFontMetricsVerified: false,
   cinematicFrames: { scenes: ['campaign', 'drazevorn'], selection: 'longest-localized-cue-midpoint', actualRenderer: true, audioPlayed: false },
   nftPackTextsChecked: 354, nftStandaloneVisualSamples: 14, premiumNftLayouts: ['platinum', 'diamond'],
+  standaloneWrapperPages: { paths: ['/mobile-layout-check.html', '/galaxy-layout-check.html'],
+    embeddedFrames: 'synthetic empty documents; wrapper language, controls and layout only; no claim about embedded game coverage' },
   profiles: selectedProfiles, languages: [...selectedLocales], supportedLanguages: [...supportedLocaleCodes],
   cases: [], negativeTests: [], errors: [], passed: false };
 const save = () => fs.writeFileSync(path.join(output, 'results.json'), JSON.stringify(report, null, 2) + '\n');
@@ -142,11 +146,31 @@ async function settle(page) {
 async function layout(page) {
   await settle(page);
   return page.evaluate(() => {
+    const exclusions = { decorativeBinary: new Set(), screenReaderOnly: new Set() };
+    const clippedAccessibleLabel = element => {
+      for (let node = element; node; node = node.parentElement) {
+        const style = getComputedStyle(node), box = node.getBoundingClientRect();
+        // A one-pixel accessibility label with a zero-area clip has no painted
+        // glyphs. A class name or aria-hidden alone is never sufficient.
+        if (['absolute', 'fixed'].includes(style.position) && box.width <= 1 && box.height <= 1
+          && ['hidden', 'clip'].includes(style.overflow) && /^inset\(50%(?:\s+50%){0,3}\)$/.test(style.clipPath)) {
+          exclusions.screenReaderOnly.add(node); return true;
+        }
+      }
+      return false;
+    };
+    const decorativeBinary = element => {
+      if (/^[01]{16,}$/.test(element.textContent.trim()) && element.closest('[aria-hidden="true"]')) {
+        exclusions.decorativeBinary.add(element); return true;
+      }
+      return false;
+    };
     const displayed = element => {
       const box = element.getBoundingClientRect(), style = getComputedStyle(element);
       if (box.width <= 0 || box.height <= 0 || box.bottom <= 0 || box.top >= innerHeight
         || box.right <= 0 || box.left >= innerWidth || style.visibility === 'hidden' || style.display === 'none'
-        || element.checkVisibility && !element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false;
+        || element.checkVisibility && !element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
+        || clippedAccessibleLabel(element) || decorativeBinary(element)) return false;
       for (let parent = element.parentElement; parent; parent = parent.parentElement) {
         const bounds = parent.getBoundingClientRect(), clipping = getComputedStyle(parent);
         if (/(hidden|clip|auto|scroll)/.test(clipping.overflowY) && (box.bottom <= bounds.top || box.top >= bounds.bottom)) return false;
@@ -164,7 +188,8 @@ async function layout(page) {
       const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = walker.nextNode())) {
-        if (!node.textContent.trim() || getComputedStyle(node.parentElement).visibility === 'hidden') continue;
+        if (!node.textContent.trim() || getComputedStyle(node.parentElement).visibility === 'hidden'
+          || clippedAccessibleLabel(node.parentElement) || decorativeBinary(node.parentElement)) continue;
         const range = document.createRange(); range.selectNodeContents(node);
         for (const rect of range.getClientRects()) {
           if (!rect.width || !rect.height) continue;
@@ -219,6 +244,7 @@ async function layout(page) {
       issues.push({ type: 'document-horizontal-overflow', width: innerWidth, documentWidth: document.documentElement.scrollWidth });
     return { width: innerWidth, documentWidth: document.documentElement.scrollWidth, issues, visibleTextElements,
       language: document.documentElement.lang, fontFamily: getComputedStyle(root).fontFamily,
+      nonPaintedOrDecorativeNodes: { screenReaderOnly: exclusions.screenReaderOnly.size, decorativeBinary: exclusions.decorativeBinary.size },
       replacementCharacter: root.textContent.includes('\uFFFD') };
   });
 }
@@ -264,6 +290,9 @@ async function verifyAncestorClippingGuard() {
       + '<div style="height:40px;width:180px;overflow:hidden;margin-top:20px"><p id="clip-positive" style="margin:0">Fully visible</p></div>'
       + '<div style="height:40px;width:180px;overflow:hidden;margin-top:20px"><div style="height:40px;overflow:auto"><p id="scroll-positive" style="margin:0">Scroll first<br>Scroll second<br>Scroll third<br>Scroll last</p></div></div>'
       + '<div style="height:40px;width:120px;overflow:hidden;margin-top:20px"><div style="height:40px;overflow:auto"><p id="horizontal-scroll-positive" style="margin:0;white-space:nowrap">A long line reachable by horizontal native scrolling</p></div></div>'
+      + '<div aria-hidden="true" style="height:30px;width:180px;overflow:hidden;margin-top:20px"><p id="aria-hidden-negative" style="margin:0">Still visible<br>Still clipped<br>Must fail</p></div>'
+      + '<div aria-hidden="true" style="height:25px;width:80px;overflow:hidden;margin-top:20px"><span id="binary-positive">01010111010101110101011101010111</span></div>'
+      + '<p id="accessible-price-positive">Visible price <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Accessible currency label</span></p>'
       + '</body></html>');
     const measured = await layout(page);
     const clips = measured.issues.filter(issue => issue.type === 'text-clipped-by-ancestor');
@@ -271,7 +300,92 @@ async function verifyAncestorClippingGuard() {
       'A paragraph clipped only by its ancestor must fail the layout guard');
     assert.ok(!clips.some(issue => ['clip-positive', 'scroll-positive', 'horizontal-scroll-positive'].includes(issue.elementId)),
       'Visible text and text fully reachable through native scrolling must pass');
+    assert.ok(clips.some(issue => issue.elementId === 'aria-hidden-negative'),
+      'aria-hidden removes accessibility exposure, not painted text: genuine clipping must still fail');
+    assert.ok(!measured.issues.some(issue => ['binary-positive', 'accessible-price-positive'].includes(issue.elementId)),
+      'Pure binary decoration and genuinely zero-area accessibility labels have no clipped user-facing glyphs');
+    assert.ok(measured.nonPaintedOrDecorativeNodes.screenReaderOnly > 0 && measured.nonPaintedOrDecorativeNodes.decorativeBinary > 0);
     report.negativeTests.push({ name: 'ancestor-clipping-detected-with-visible-and-native-scroll-positive-controls', passed: true });
+    report.negativeTests.push({ name: 'aria-hidden-prose-still-fails-with-binary-and-zero-area-label-positive-controls', passed: true });
+  } finally { await context.close(); }
+}
+
+async function verifyStandaloneDocuments(profile, locale, entry, capture) {
+  const context = await contextFor(regions[locale], { viewport: profile.viewport, isMobile: profile.isMobile, hasTouch: profile.hasTouch });
+  // The real wrappers are tested, while iframe navigations are replaced with an
+  // explicit empty read-only document. Actual game UI has its separate fixture.
+  await context.route('**/*', route => route.request().isNavigationRequest() && route.request().frame().parentFrame()
+    ? route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><html><head><title>Isolated verification frame</title></head><body></body></html>' })
+    : route.fallback());
+  const page = await context.newPage();
+  page.on('pageerror', error => entry.pageErrors.push(error.message));
+  entry.standaloneWrappers = [];
+  try {
+    for (const name of ['mobile', 'galaxy']) {
+      entry.phase = `standalone-${name}`;
+      await page.goto(`${origin}/${name}-layout-check.html`, { waitUntil: 'domcontentloaded' });
+      const ready = expected => page.waitForFunction(code => document.documentElement.dataset.layoutLocaleReady === code,
+        expected, { timeout: 15000 });
+      const inspect = expected => page.evaluate(async expected => {
+        const { translate, getLocalizationFailures } = await import('/src/i18n.ts');
+        const texts = [...document.querySelectorAll('[data-i18n]')].map(element => {
+          const source = element.dataset.i18n;
+          const params = JSON.parse(element.dataset.i18nParams || '{}');
+          return { source, params, actual: element.textContent, expected: translate(expected, source, params) };
+        });
+        const titles = [...document.querySelectorAll('[data-i18n-title]')].map(element => ({
+          source: element.dataset.i18nTitle, actual: element.title, expected: translate(expected, element.dataset.i18nTitle),
+        }));
+        return { locale: document.documentElement.dataset.layoutLocaleReady, language: document.documentElement.lang,
+          texts, titles, failures: getLocalizationFailures(), preference: localStorage.getItem('cryptoid_language') };
+      }, expected);
+      const verify = result => {
+        assert.equal(result.language, documentLanguage(result.locale));
+        assert.ok(result.texts.length > 0 && result.titles.length === 1, `${name}: actual localized wrapper nodes and iframe title required`);
+        assert.deepEqual([...result.texts, ...result.titles].filter(item => item.actual !== item.expected), [], `${name}: untranslated wrapper text or title`);
+        assert.deepEqual(result.failures, [], `${name}: runtime fallback`);
+      };
+      await ready(locale);
+      const initial = await inspect(locale); verify(initial);
+      const alternate = supportedLocaleCodes[(supportedLocaleCodes.indexOf(locale) + 1) % supportedLocaleCodes.length];
+      const select = code => page.evaluate(async code => {
+        const { languagePreferences } = await import('/src/locales/preferences.ts');
+        languagePreferences.write(code);
+        window.dispatchEvent(new Event('cryptoid-language'));
+      }, code);
+      await select(alternate); await ready(alternate);
+      verify(await inspect(alternate));
+      await page.reload({ waitUntil: 'domcontentloaded' }); await ready(alternate);
+      const persisted = await inspect(alternate); verify(persisted);
+      assert.equal(persisted.preference, alternate, 'Wrapper manual preference must survive reload despite device language');
+      await select(locale); await ready(locale); verify(await inspect(locale));
+      if (name === 'mobile') {
+        await page.locator('#size').selectOption('320,568');
+        const status = await page.evaluate(async () => {
+          const { translate } = await import('/src/i18n.ts');
+          const locale = document.documentElement.dataset.layoutLocaleReady;
+          const frame = document.querySelector('#game');
+          return { text: document.querySelector('#result').textContent,
+            expected: translate(locale, 'View changed. Measure the layout again if needed.'),
+            width: frame.style.width, height: frame.style.height };
+        });
+        assert.equal(status.text, status.expected); assert.equal(status.width, '320px'); assert.equal(status.height, '568px');
+        await page.locator('#size').selectOption('390,844');
+      } else {
+        await page.locator('#viewport').selectOption('375');
+        assert.equal(await page.locator('#galaxy-check').evaluate(node => node.style.width), '375px');
+        await page.locator('#viewport').selectOption('320');
+      }
+      await capture(`standalone-${name}`, page);
+      await scanScrollAreas(page, `standalone-${name}`, entry, name => capture(name, page));
+      entry.standaloneWrappers.push({ page: `${name}-layout-check.html`, embeddedFramesSynthetic: true,
+        localizedTexts: initial.texts.length, localizedTitles: initial.titles.length, manualPreferenceAndReload: true, controls: true });
+    }
+    assert.deepEqual(context.localizationSafety, { blockedWrites: [], unexpectedApi: [] }, 'Wrapper checks must never contact application APIs');
+    entry.checks.push('both-public-wrapper-pages-localized-including-titles-parameters-controls-and-manual-persistence');
+  } catch (error) {
+    await capture(`${entry.phase}-failure`, page).catch(() => {});
+    throw error;
   } finally { await context.close(); }
 }
 
@@ -284,19 +398,21 @@ try {
   browser = await ({ chromium, webkit })[engine].launch({ headless: true });
   await verifyAncestorClippingGuard();
   for (const profile of selectedProfiles) for (const locale of selectedLocales) {
-    const entry = { locale, profile: profile.name, checks: [], layouts: [], screenshots: [], failures: [], pageErrors: [], passed: false };
+    const caseStarted = Date.now();
+    const entry = { locale, profile: profile.name, startedAt: new Date(caseStarted).toISOString(), elapsedMs: null,
+      timings: [], checks: [], layouts: [], screenshots: [], failures: [], pageErrors: [], passed: false };
     entry.phase = 'boot'; report.cases.push(entry); save();
     const context = await contextFor(regions[locale], { viewport: profile.viewport, isMobile: profile.isMobile, hasTouch: profile.hasTouch });
     const page = await context.newPage();
     page.on('pageerror', error => entry.pageErrors.push(error.message));
     const directory = path.join(output, profile.name, locale); fs.mkdirSync(directory, { recursive: true });
-    async function capture(view) {
-      const result = await layout(page); entry.layouts.push({ view, ...result });
+    async function capture(view, target = page) {
+      const result = await layout(target); entry.layouts.push({ view, ...result });
       assert.equal(result.language, documentLanguage(locale));
       assert.equal(result.replacementCharacter, false, `${view}: replacement character`);
       assert.ok(result.visibleTextElements > 0, `${view}: no visible text to inspect`);
       const filename = `${view}.png`;
-      await page.screenshot({ path: path.join(directory, filename), animations: 'disabled' });
+      await target.screenshot({ path: path.join(directory, filename), animations: 'disabled' });
       entry.screenshots.push(`${profile.name}/${locale}/${filename}`);
     }
     try {
@@ -316,6 +432,7 @@ try {
       await page.evaluate(() => { window.dispatchEvent(new Event('languagechange')); window.dispatchEvent(new Event('pageshow')); window.dispatchEvent(new Event('focus')); });
       assert.equal(await page.evaluate(() => window.localizationQA.locale), locale);
       entry.checks.push('manual-picker-all19-persistence-and-return-events');
+      entry.timings.push({ phase: 'boot-fonts-and-language-persistence', elapsedMs: Date.now() - caseStarted });
       entry.phase = 'home';
       await capture('home');
       await scanScrollAreas(page, 'home', entry, capture);
@@ -325,6 +442,7 @@ try {
       await page.locator(`.language-picker-options > button[lang="${documentLanguage(locale)}"]`).click();
 
       for (const view of ['game', 'guide', 'ship', 'card-boss', 'card-ship', 'dossier', 'nft', 'nft-platinum', 'nft-diamond', 'legal-terms', 'legal-terms-page', 'legal-privacy', 'settings', 'admin-scenes', 'story-campaign', 'story-boss']) {
+        const viewStarted = Date.now();
         entry.phase = view;
         await page.evaluate(view => window.localizationQA.setView(view), view);
         await page.waitForFunction(view => window.localizationQA.view === view && document.querySelector('[data-qa-view]')?.getAttribute('data-qa-view') === view, view);
@@ -333,7 +451,14 @@ try {
           await page.locator('.game-shell').waitFor();
           await page.waitForFunction(() => document.querySelector('.mission-shop-access')?.disabled === false, undefined, { timeout: 60000 });
           await capture('game-hud');
-          await page.locator('.mission-shop-access').click();
+          entry.gameDiagnostics = await page.evaluate(() => window.localizationQA.gameDiagnostics());
+          assert.ok(entry.gameDiagnostics.every(item => ['performance', 'loop-stall'].includes(item.reason)),
+            `Actual guest mission reported an application error: ${JSON.stringify(entry.gameDiagnostics)}`);
+          // Slow screenshot capture can activate the existing 2.5 s stall guard.
+          // Use the real paused-menu action in that state, retaining diagnostics;
+          // never disable the guard or force a disabled production button.
+          entry.phase = 'game/open-weapon-drawer';
+          await page.locator('.mission-shop-access:enabled, .pause-weapon-shop-button:enabled').first().click();
           await page.locator('.weapon-selection-dialog').waitFor();
           await capture('game-weapon-dialog');
           const drawer = page.locator('.mission-shop-scroll');
@@ -392,21 +517,45 @@ try {
           entry.checks.push(`${key}-all-paragraphs`);
           if (view === 'legal-terms') {
             const legalContent = page.locator('.terms-dialog > .legal-document-content');
-            const height = await legalContent.evaluate(node => node.scrollHeight);
-            await legalContent.hover(); await page.mouse.wheel(0, height + 200);
-            await page.waitForFunction(() => {
-              const content = document.querySelector('.terms-dialog > .legal-document-content');
-              return content.scrollTop + content.clientHeight >= content.scrollHeight - 3;
+            await settle(page);
+            const state = () => legalContent.evaluate(node => {
+              const box = node.getBoundingClientRect(), last = node.lastElementChild.getBoundingClientRect();
+              return { top: node.scrollTop, height: node.clientHeight, contentHeight: node.scrollHeight,
+                overflow: getComputedStyle(node).overflowY, focused: document.activeElement === node,
+                bounds: { left: box.left, right: box.right, top: box.top, bottom: box.bottom },
+                last: { top: last.top, bottom: last.bottom }, viewportHeight: innerHeight };
             });
+            entry.termsScroll = { before: await state(), wheel: [], keyboard: [] };
+            assert.ok(['auto', 'scroll'].includes(entry.termsScroll.before.overflow), 'Terms content must expose native scrolling');
+            const bounds = entry.termsScroll.before.bounds;
+            await page.mouse.move((Math.max(0, bounds.left) + Math.min(profile.viewport.width, bounds.right)) / 2,
+              (Math.max(0, bounds.top) + Math.min(profile.viewport.height, bounds.bottom)) / 2);
+            entry.phase = 'legal-terms/wheel';
+            for (let step = 0; step < 40; step++) {
+              const before = await state();
+              if (before.top + before.height >= before.contentHeight - 3) break;
+              // Exercise native wheel inputs at a visible content point and
+              // retain each position instead of assuming a large delta is final.
+              await page.mouse.wheel(0, Math.max(250, Math.round(before.height * .85)));
+              await page.waitForFunction(previous => document.querySelector('.terms-dialog > .legal-document-content').scrollTop > previous + 1,
+                before.top, { timeout: 5000 });
+              entry.termsScroll.wheel.push(await state());
+            }
+            const wheelEnd = await state();
+            assert.ok(wheelEnd.top + wheelEnd.height >= wheelEnd.contentHeight - 3, `Terms wheel did not reach the end: ${JSON.stringify(wheelEnd)}`);
+            entry.phase = 'legal-terms/keyboard-home';
             await legalContent.focus(); await page.keyboard.press('Control+Home');
-            await page.waitForFunction(() => document.querySelector('.terms-dialog > .legal-document-content').scrollTop <= 3);
+            await page.waitForFunction(() => document.querySelector('.terms-dialog > .legal-document-content').scrollTop <= 3, undefined, { timeout: 5000 });
+            entry.termsScroll.keyboard.push({ key: 'Control+Home', ...await state() });
+            entry.phase = 'legal-terms/keyboard-end';
             await page.keyboard.press('Control+End');
             await page.waitForFunction(() => {
               const content = document.querySelector('.terms-dialog > .legal-document-content');
               const last = content.lastElementChild.getBoundingClientRect(), bounds = content.getBoundingClientRect();
               return content.scrollTop + content.clientHeight >= content.scrollHeight - 3
                 && last.bottom <= Math.min(bounds.bottom, innerHeight) + 3 && last.bottom > Math.max(bounds.top, 0);
-            });
+            }, undefined, { timeout: 5000 });
+            entry.termsScroll.keyboard.push({ key: 'Control+End', ...await state() });
             await capture('legal-terms-last-paragraph');
             entry.checks.push('actual-terms-dialog-last-paragraph-reached-by-wheel-and-keyboard');
             await page.keyboard.press('Control+Home');
@@ -447,6 +596,7 @@ try {
         }
         await capture(view);
         await scanScrollAreas(page, view, entry, capture);
+        entry.timings.push({ phase: view, elapsedMs: Date.now() - viewStarted });
       }
       entry.failures = await page.evaluate(() => window.localizationQA.failures());
       assert.deepEqual(entry.failures, [], `${locale}: runtime localization fallback`);
@@ -455,16 +605,31 @@ try {
       assert.ok(entry.transport.every(request => request.method === 'GET'));
       entry.networkSafety = context.localizationSafety;
       assert.deepEqual(entry.networkSafety, { blockedWrites: [], unexpectedApi: [] }, 'No write attempts or real API requests');
+      const wrappersStarted = Date.now();
+      await verifyStandaloneDocuments(profile, locale, entry, capture);
+      entry.timings.push({ phase: 'both-standalone-wrappers', elapsedMs: Date.now() - wrappersStarted });
+      assert.deepEqual(entry.pageErrors, [], `${locale}: browser exceptions including standalone wrappers`);
       const issues = entry.layouts.flatMap(result => result.issues.map(issue => ({ view: result.view, ...issue })));
       assert.deepEqual(issues, [], `${locale}/${profile.name}: clipped visible text`);
       entry.passed = true;
     } catch (error) {
       entry.error = String(error); entry.failures = await page.evaluate(() => window.localizationQA?.failures() ?? []).catch(() => []);
+      entry.errorStack = error?.stack;
+      entry.failureState = await page.evaluate(() => {
+        const content = document.querySelector('.terms-dialog > .legal-document-content');
+        const box = content?.getBoundingClientRect();
+        return { gameDiagnostics: window.localizationQA?.gameDiagnostics() ?? [],
+          terms: content ? { top: content.scrollTop, height: content.clientHeight, contentHeight: content.scrollHeight,
+            overflow: getComputedStyle(content).overflowY, focused: document.activeElement === content,
+            bounds: { top: box.top, bottom: box.bottom, left: box.left, right: box.right },
+            activeElement: document.activeElement?.tagName, viewportHeight: innerHeight,
+            bodyClass: document.body.className, htmlClass: document.documentElement.className } : null };
+      }).catch(() => null);
       await page.screenshot({ path: path.join(directory, 'failure.png') }).catch(() => {});
       report.errors.push({ locale, profile: profile.name, phase: entry.phase, error: String(error) });
       console.error(JSON.stringify({ event: 'localization-browser-failure', mode: report.mode, locale, profile: profile.name,
         phase: entry.phase, error: String(error), pageErrors: entry.pageErrors }));
-    } finally { entry.networkSafety = context.localizationSafety; await context.close(); save(); }
+    } finally { entry.networkSafety = context.localizationSafety; await context.close(); entry.elapsedMs = Date.now() - caseStarted; save(); }
     console.log(`${network} ${engine} ${profile.name} ${locale}: ${entry.passed ? 'PASS' : 'FAIL'}`);
   }
   // Failure injection affects only synthetic browser requests, never repository files or a live account.
@@ -491,6 +656,6 @@ try {
   report.passed = report.errors.length === 0 && report.productionWebFontMetricsVerified;
   report.all19LanguageMatrixPassed = !smoke && report.passed;
 } catch (error) { report.errors.push({ infrastructure: String(error) }); console.error(JSON.stringify({ event: 'localization-browser-infrastructure-failure', mode: report.mode, error: String(error) })); }
-finally { await browser?.close(); await server?.close(); save(); }
+finally { await browser?.close(); await server?.close(); report.elapsedMs = Date.now() - reportStarted; save(); }
 console.log(JSON.stringify({ network, engine, mode: report.mode, passed: report.passed, all19LanguageMatrixPassed: report.all19LanguageMatrixPassed, cases: report.cases.length, expectedCases: report.expectedCases, failures: report.errors.length }));
 if (!report.passed) process.exitCode = 1;
