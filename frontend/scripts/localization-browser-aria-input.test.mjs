@@ -90,6 +90,34 @@ test('the existing 1px hover effect is preserved, then measured stable before po
   requireAriaSettingsClickEvidence(evidence);
 }));
 
+test('a hover transition already active when Settings opens finishes before the first stability observation', async () => withDom(async ({ page, button, actions }) => {
+  let release, began;
+  const finishing = new Promise(resolve => { release = resolve; });
+  const waiting = new Promise(resolve => { began = resolve; });
+  const animation = { transitionProperty: 'transform', playState: 'running',
+    effect: { getComputedTiming: () => ({ endTime: 160 }) },
+    get finished() { began(); return finishing; },
+    finish() { assert.fail('Initial hover must finish naturally'); },
+    cancel() { assert.fail('Initial hover must not be cancelled'); },
+  };
+  button.getAnimations = () => [animation];
+  const steps = [];
+  const pending = nativeAriaSettingsClick(page, { onStep: name => steps.push(name) });
+  await waiting;
+  assert.equal(steps.includes('measure'), false);
+  assert.deepEqual(actions, []);
+  button.bounds = box(30, 59, 180, 48);
+  animation.playState = 'finished'; release();
+  const evidence = await pending;
+  assert.equal(evidence.prepared.target.top, 59);
+  assert.equal(evidence.settled.target.top, 59);
+  assert.deepEqual(evidence.initialTransitions, {
+    observed: [{ property: 'transform', playState: 'running', endTime: 160 }], completed: 1, unfinished: 0,
+  });
+  assert.deepEqual(actions, [['move', 120, 83], ['mouse-click', 120, 83]]);
+  requireAriaSettingsClickEvidence(evidence);
+}));
+
 test('an in-progress finite hover transition must finish before either stable post-hover observation or click', async () => withDom(async ({ page, button, actions }) => {
   let release, began;
   const finishing = new Promise(resolve => { release = resolve; });

@@ -95,6 +95,15 @@ erreichen. Alle drei Sprachwechselwege jedes Falls tragen diesen Nachweis;
 der Gesamtprüfer validiert ihn erneut. Die getrennten Prüfregeln für native
 `dialog`-Elemente bleiben unverändert.
 
+Die folgende vollständige Runde erkannte außerdem einen um genau einen Pixel
+versetzten ersten Messvergleich: Kroatisch in Mainnet/WebKit-Querformat und
+Tschechisch in Testnet/Chromium-Querformat. Nur die Schaltfläche bewegte sich;
+Dokument, Panel, Fokus und alle anderen Vorfahren blieben unverändert. Der
+vorhandene Hover-Effekt konnte schon beim Öffnen der Einstellungen unter dem
+bestehenden Mauszeiger beginnen. Deshalb wartet der Prüfer diesen tatsächlichen
+endlichen Übergang auch vor der ersten Geometrieaufnahme ab. Die strengen
+Stabilitätsbedingungen werden nicht gelockert.
+
 ## Präzisierter Scrollbefund
 
 Im anschließenden [Testnet-Lauf 48316665904](https://github.com/19Trojan69/cryptoid-evolution/actions/runs/48316665904)
@@ -144,6 +153,46 @@ erlauben deshalb nun einen notwendigen Umbruch innerhalb eines zu langen Wortes
 (`overflow-wrap: anywhere`) und besitzen keine erzwungene Mindestbreite des Inhalts.
 Die CSS-Regel ist auf die direkten Audioschaltflächen des Testnet-Adminbereichs
 beschränkt. Ein erneuter vollständiger Browsernachweis muss diese Korrektur prüfen.
+
+## Nachfolgender Befund bei verzögert dargestellten Galaxieregionen
+
+Der nächste [Mainnet-Lauf 48326124075](https://github.com/19Trojan69/cryptoid-evolution/actions/runs/48326124075)
+erfasste weitere Zeitüberschreitungen: Spanisch im Chromium-Querformat blieb an
+Position 63 bei `scrollTop=15120`, Tschechisch im Hochformat an Position 46 bei
+`scrollTop=26220`. Die jeweiligen Scroll-Rücklesewerte waren bereits korrekt;
+offen war die anschließende Layoutmessung. Im
+[Testnet-Lauf 48326128603](https://github.com/19Trojan69/cryptoid-evolution/actions/runs/48326128603)
+blieb Polnisch im Hochformat an Position 18 bei `scrollTop=9234` innerhalb des
+vorgeschalteten Beruhigungsschritts offen. Diese Unterschiede werden beibehalten.
+Die bisherigen Berichte enthalten keine Startzeit jedes einzelnen Messaufrufs;
+aus ihnen allein lässt sich eine lange Einzelmessung nicht sicher von kumulierter
+Verlangsamung unterscheiden.
+
+Die Sichtbarkeitsprüfung las bisher zuerst die Geometrie aller Kandidaten und
+prüfte erst danach deren Sichtbarkeit. Das kann bei den vorhandenen
+`content-visibility: auto`-Regionen unnötige Darstellung erzwingen.
+[Chromiums Dokumentation](https://web.dev/articles/content-visibility) beschreibt
+diese Einschränkung; die
+[CSSOM-Schnittstelle](https://drafts.csswg.org/cssom-view/#dom-element-checkvisibility)
+bietet dafür die Prüfung `contentVisibilityAuto`. Die genaue native Ursache der
+beobachteten Zeitüberschreitungen ist dadurch noch nicht bewiesen.
+
+Die native Sichtbarkeitsabfrage erfolgt nun vor jeder Kandidatengeometrie und
+wird an jeder Scrollposition erneut ausgeführt. Die bisherige Prüfung von
+Text-Ranges, Vorfahren-Clips und sämtlichen Scrollintervallen bleibt erhalten.
+Ein zusätzlicher sechster Browser-Kontrollfall weist zunächst native
+Darstellungsauslassung ohne Abmessungszugriffe auf die ausgelassenen Inhalte nach.
+Nach einem echten Mausrad-Scroll müssen dieselben Texte gemessen werden:
+ein unbeschnittener Kontrolltext bleibt fehlerfrei, abgeschnittene Texte und
+gemalter Text unter `display: contents` müssen korrekt erkannt werden.
+Der Gesamtprüfer kontrolliert die Sichtbarkeitswerte, Eingabeereignisse,
+Scrollpositionen, Zugriffszähler und konkreten Glyphenbegrenzungen erneut.
+
+Jede Scanmessung protokolliert außerdem Beginn, Ende und Dauer der ursprünglichen
+Schritte Schriftbereitschaft, endliche Übergänge, zwei Animationsframes und
+eigentliche DOM-Messung. Ein noch offener Aufruf darf keine abgeschlossene
+Messung melden. Die Grenzen je Sprachfall und der Umfang der 114 Pflichtfälle
+bleiben unverändert.
 
 ## Abnahmegrenze
 
