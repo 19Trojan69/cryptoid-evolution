@@ -165,9 +165,10 @@ function requireAriaParkingEvidence(parking) {
   }
   assert.equal(parking.after.hovered, false, 'Native pointer parking must clear target hover before measuring stability');
   const events = parking.receipt?.events;
+  // Native movement can include intermediate positions; its last event must reach the measured destination.
   assert.ok(Array.isArray(events) && events.length > 0 && events.every(event => event.type === 'pointermove'
-    && event.trusted === true && event.insideTarget === false && position(event)
-    && Math.abs(event.x - parking.point.x) <= 0.5 && Math.abs(event.y - parking.point.y) <= 0.5),
+    && event.trusted === true && event.insideTarget === false && position(event))
+    && Math.abs(events.at(-1).x - parking.point.x) <= 0.5 && Math.abs(events.at(-1).y - parking.point.y) <= 0.5,
   'Trusted native pointer movement must reach the measured parking point outside the target');
   assert.deepEqual(parking.receipt.documentAfterMove, parking.before.document, 'Pointer parking must preserve document position');
 }
