@@ -32,6 +32,8 @@ jobs:
         run: npm run check:i18n:release --prefix frontend
       - name: Exercise positive controls and required negative mutations
         run: npm run test:i18n --prefix frontend
+      - name: Verify exact browser matrix aggregation
+        run: node --experimental-strip-types --test frontend/scripts/localization-browser-aggregate.test.mjs
       - name: Preserve the existing backend, game, authentication and build regression gates
         env:
           VITE_CRYPTOID_DIAGNOSTICS: '0'
@@ -53,10 +55,12 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
+        profile: [portrait, landscape, desktop]
     env:
       CRYPTOID_BROWSER_ENGINE: ${{ matrix.engine }}
-      CRYPTOID_BROWSER_NETWORK: ${{ contains(github.head_ref || github.ref_name, 'testnet') && 'testnet' || 'mainnet' }}
-      CRYPTOID_BROWSER_OUTPUT: ${{ github.workspace }}/localization-results/browser/${{ matrix.engine }}/full
+      CRYPTOID_BROWSER_PROFILE: ${{ matrix.profile }}
+      CRYPTOID_BROWSER_NETWORK: mainnet
+      CRYPTOID_BROWSER_OUTPUT: ${{ github.workspace }}/localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -73,25 +77,63 @@ jobs:
           sudo apt-get install -y fonts-noto-core fonts-noto-cjk
       - name: Prepare the unchanged ship artwork
         run: npm run prepare:hulls --prefix frontend
-      - name: Smoke test the real browser harness (English portrait only, not a full language check)
+      - name: Smoke test the real browser harness (English in selected viewport, not a full language check)
         timeout-minutes: 5
         env:
           CRYPTOID_BROWSER_SMOKE: '1'
-          CRYPTOID_BROWSER_OUTPUT: ${{ github.workspace }}/localization-results/browser/${{ matrix.engine }}/smoke
+          CRYPTOID_BROWSER_OUTPUT: ${{ github.workspace }}/localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/smoke
         run: npm run test:browser:i18n --prefix frontend
       - name: Upload immediate smoke evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: localization-browser-smoke-${{ matrix.engine }}
-          path: localization-results/browser/${{ matrix.engine }}/smoke
+          name: localization-browser-smoke-${{ matrix.engine }}-${{ matrix.profile }}
+          path: localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/smoke
           retention-days: 30
-      - name: Test all 19 languages on portrait, landscape and desktop viewports
+      - name: Test all 19 languages in this selected viewport
         timeout-minutes: 35
         run: npm run test:browser:i18n --prefix frontend
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: localization-browser-${{ matrix.engine }}
-          path: localization-results/browser
+          name: localization-browser-${{ matrix.engine }}-${{ matrix.profile }}
+          path: localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full
+          retention-days: 30
+      - name: Upload compact profile result for exact aggregation
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: localization-browser-profile-result-${{ matrix.engine }}-${{ matrix.profile }}
+          path: localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/results.json
+          if-no-files-found: error
+          retention-days: 30
+
+  browser-matrix-complete:
+    if: always()
+    needs: [localization, browser-localization]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CRYPTOID_BROWSER_NETWORK: mainnet
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: localization-browser-profile-result-*
+          path: localization-results/profile-reports
+          merge-multiple: false
+      - name: Require exactly all 19 languages in all three viewports and both engines
+        if: always()
+        run: node --experimental-strip-types frontend/scripts/localization-browser-aggregate.mjs localization-results/profile-reports localization-results/browser-aggregate.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: localization-browser-complete-matrix
+          path: localization-results/browser-aggregate.json
+          if-no-files-found: error
           retention-days: 30

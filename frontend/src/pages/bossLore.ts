@@ -124,4 +124,4 @@ export function bossLore(id: number, locale: string, pack?: CollectionLore): Bos
   }
   return {title:translate(language,dossier.title),story:dossier.story.map(text=>translate(language,text))};
 }
-export const bossDossierLabel = (locale: string) => locale.toLowerCase().startsWith('de') ? 'Feindakte öffnen ↗' : translate(normalizeLocale(locale)??'en','Open dossier ↗');
+export const bossDossierLabel = (locale: string) => translate(normalizeLocale(locale)??'en','Open dossier ↗');

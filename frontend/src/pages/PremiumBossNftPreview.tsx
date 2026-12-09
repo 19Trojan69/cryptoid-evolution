@@ -18,7 +18,8 @@ type Preview = { wins: number; eligible: boolean } & (
 );
 
 function BossSilhouette({ card }: { card: Card }) {
-  const name = bossName(card.bossId);
+  const { locale } = useLocale();
+  const name = bossName(card.bossId, locale);
   const boss = bossManifest[card.bossId - 1];
   const ship = playerSkins.find(skin => skin.id === card.shipId);
   if (!boss || !ship) return null;
@@ -75,7 +76,7 @@ export default function PremiumBossNftPreview({ card }: { card: Card }) {
     </dl>
     <figure className="admin-nft-art premium-battle-preview">
       {preview.design === 'illustration'
-        ? <img src={preview.artwork} alt={`${bossName(bossId)} · ${nft.text(card.name) ?? t('NFTs')}`} width={1086} height={1448} decoding="async" />
+        ? <img src={preview.artwork} alt={`${bossName(bossId, locale)} · ${nft.text(card.name) ?? t('NFTs')}`} width={1086} height={1448} decoding="async" />
         : <BossSilhouette card={card} />}
       <figcaption>
         <strong><NftLocalizedText source={card.battle} /></strong> · {ship?.name} {t(edition === 'diamond' ? 'Elite' : 'Advanced')}

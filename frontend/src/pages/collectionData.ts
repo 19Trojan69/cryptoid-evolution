@@ -42,7 +42,7 @@ export function bossCard(id: number, locale: string, pack?: CollectionLore): Col
    else groups.set(text, { count: 1, text });
  }
  return {
-   key: `boss-${id}`, bossId: id, name: bossName(id), subtitle: lore.title, serial: `B-${String(id).padStart(2,'0')}/50`,
+   key: `boss-${id}`, bossId: id, name: bossName(id, language), subtitle: lore.title, serial: `B-${String(id).padStart(2,'0')}/50`,
    tier: Math.ceil(id / 10), category: say('FEINDLICH · BOSS','HOSTILE · BOSS'), image: config.image,
    background: collectionBackground(`boss-${id}`), story: lore.story,
    stats: [[say('Boss-Stufe','Boss stage'),`${id}/50`],[t('Reactor health'),`${formatHealth(difficulty.bossHealth)} ${say('LP','HP')}`],[say('Geschütze','Turrets'),String(guns.length)]],

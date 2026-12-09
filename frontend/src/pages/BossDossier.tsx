@@ -12,10 +12,9 @@ import { bossDifficulty } from './bossDifficulty';
 import { CollectionLoreStatus, useCollectionLore } from './useCollectionLore';
 import './bossDossier.css';
 
-const weaponLabels: Record<BossWeaponKind, [string, string]> = {
-  laser: ['Laser', 'Laser'], pulse: ['Impulskanone', 'Pulse cannon'],
-  plasma: ['Plasmakanone', 'Plasma cannon'], heavy: ['Schwere Kanone', 'Heavy cannon'],
-  siege: ['Belagerungskanone', 'Siege cannon'], rocket: ['Raketenwerfer', 'Rocket launcher'],
+const weaponLabels: Record<BossWeaponKind, string> = {
+  laser: 'Laser', pulse: 'Pulse cannon', plasma: 'Plasma cannon',
+  heavy: 'Heavy cannon', siege: 'Siege cannon', rocket: 'Rocket launcher',
 };
 
 export default function BossDossier({ id, stars, onClose }: { id: number; stars: number; onClose: () => void }) {
@@ -48,7 +47,7 @@ export default function BossDossier({ id, stars, onClose }: { id: number; stars:
     <div className="boss-dossier-shell">
       <header className="boss-dossier-header">
         <div><p className="boss-dossier-eyebrow">{say('FEINDAKTE · ENTSCHLÜSSELT', 'ENEMY DOSSIER · DECRYPTED')}</p>
-          <h2 id="boss-dossier-title">#{String(id).padStart(2, '0')} · {bossName(id)}</h2>
+          <h2 id="boss-dossier-title">#{String(id).padStart(2, '0')} · {bossName(id, locale)}</h2>
           {loreReady && lore && <p>{lore.title}</p>}</div>
         <span className="boss-dossier-hostile">{say('FEINDLICH', 'HOSTILE')}</span>
       </header>
@@ -74,8 +73,8 @@ export default function BossDossier({ id, stars, onClose }: { id: number; stars:
             const left = gun.sourceX / config.sourceWidth;
             const position = left < .4 ? say('Links', 'Left') : left > .6 ? say('Rechts', 'Right') : say('Mitte', 'Centre');
             const full = gun.interval * (2500 - difficulty.progress * 420) / 2500 * pressure.cadenceScale;
-            return <li key={gun.key}><h5><span className="boss-dossier-swatch" style={{ backgroundColor: gun.shotColor }} />{index + 1}. {de ? gun.name : t(weaponLabels[gun.kind][1])} · {position}</h5>
-              <p>{de ? weaponLabels[gun.kind][0] : t(weaponLabels[gun.kind][1])} · {say('Kaliber', 'Calibre')} {gun.caliber} · {say('Läufe', 'barrels')}: {gun.barrels.length} · {say('Salvenreihen', 'volley rows')}: {gun.rows}</p>
+            return <li key={gun.key}><h5><span className="boss-dossier-swatch" style={{ backgroundColor: gun.shotColor }} />{index + 1}. {t(gun.name)} · {position}</h5>
+              <p>{t(weaponLabels[gun.kind])} · {say('Kaliber', 'Calibre')} {gun.caliber} · {say('Läufe', 'barrels')}: {gun.barrels.length} · {say('Salvenreihen', 'volley rows')}: {gun.rows}</p>
               <p>{say('Panzerung', 'Armour')}: {formatHealth(turretHealth(id, gun))} {say('LP', 'HP')} · {say('Salvenpause', 'Volley delay')}: {format(full)} s</p>
             </li>;
           })}</ol>

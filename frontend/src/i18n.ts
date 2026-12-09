@@ -3,6 +3,7 @@ import editorialCorrections from './locales/editorialCorrections.json' with { ty
 import backendMessages from './locales/backendMessages.json' with { type: 'json' };
 import storyLabels from './locales/storyLabels.json' with { type: 'json' };
 import standaloneUi from './locales/standaloneUi.json' with { type: 'json' };
+import dataDisplay from './locales/dataDisplay.json' with { type: 'json' };
 import { purchaseEnvironmentTranslations } from "./locales/purchaseEnvironment.ts";
 import { authEnvironmentTranslations } from "./locales/authEnvironment.ts";
 import { mainnetPreviewTranslations } from "./locales/mainnetPreview.ts";
@@ -54,6 +55,7 @@ for (const [locale, entries] of Object.entries(editorialCorrections)) Object.ass
 for (const [locale, entries] of Object.entries(backendMessages)) Object.assign(localeCatalog[locale] ??= {}, entries);
 for (const [locale, entries] of Object.entries(storyLabels)) Object.assign(localeCatalog[locale] ??= {}, entries);
 for (const [locale, entries] of Object.entries(standaloneUi)) Object.assign(localeCatalog[locale] ??= {}, entries);
+for (const [locale, entries] of Object.entries(dataDisplay)) Object.assign(localeCatalog[locale] ??= {}, entries);
 
 import { languageLabels, supportedLanguages, resolveLocale, documentLanguage, localeDirection, complexScript, type Locale } from './locales/config.ts';
 import { languagePreferences, deviceLanguages, LANGUAGE_STORAGE_KEY } from './locales/preferences.ts';

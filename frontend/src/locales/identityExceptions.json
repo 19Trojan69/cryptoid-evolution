@@ -1031,5 +1031,37 @@
       "sk"
     ],
     "reason": "tablet is the ordinary device noun in these specific languages. This exact viewport label contains only that noun, the width placeholder, the CSS pixel unit and a separator."
+  },
+  "Rose": {
+    "value": "Rose",
+    "locales": [
+      "fr"
+    ],
+    "reason": "Standard French native colour word. This is a real French translation, not an English fallback."
+  },
+  "Violet": {
+    "value": "Violet",
+    "locales": [
+      "fr",
+      "ro"
+    ],
+    "reason": "Standard French native colour word. This is a real French translation, not an English fallback. Violet ist das reguläre rumänische Farbadjektiv; identische Schreibweise ist kein englischer Ersatztext."
+  },
+  "Indigo": {
+    "value": "Indigo",
+    "locales": [
+      "hr",
+      "ro"
+    ],
+    "reason": "Indigo ist die reguläre kroatische Farbbezeichnung; identische Schreibweise ist kein englischer Ersatztext. Indigo ist die reguläre rumänische Farbbezeichnung; identische Schreibweise ist kein englischer Ersatztext."
+  },
+  "Magenta": {
+    "value": "Magenta",
+    "locales": [
+      "pl",
+      "hr",
+      "ro"
+    ],
+    "reason": "Magenta ist die reguläre polnische Bezeichnung dieses Farbtons; identische Schreibweise ist kein englischer Ersatztext. Magenta ist die reguläre kroatische Farbbezeichnung; identische Schreibweise ist kein englischer Ersatztext. Magenta ist die reguläre rumänische Farbbezeichnung; identische Schreibweise ist kein englischer Ersatztext."
   }
 }

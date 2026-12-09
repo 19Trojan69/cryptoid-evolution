@@ -77,7 +77,7 @@ export default function GalaxyStickerAlbum({ owner, stations, stationCount, canP
     onCancel={event => { event.preventDefault(); dismiss(); }} onClick={event => { if (event.target === event.currentTarget) dismiss(); }}>
     <div className="galaxy-dialog-content">
       <header><span>{t('Galaxy map')}</span><button ref={close} className="galaxy-dialog-close" type="button" onClick={onClose} aria-label={t('Close')}>×</button></header>
-      <h2 id="galaxy-sticker-title">{preview ? copy.preview : arcadeStickerAlbumName}</h2>
+      <h2 id="galaxy-sticker-title">{preview ? copy.preview : t(arcadeStickerAlbumName)}</h2>
       {preview && previewSticker && <>
         <button ref={previewBack} type="button" className="galaxy-retro-nft-back" onClick={backToAlbum}>
           <span aria-hidden="true">←</span> {copy.backToAlbum}
@@ -93,7 +93,7 @@ export default function GalaxyStickerAlbum({ owner, stations, stationCount, canP
             {stickers.length === 0 && <p>{labels.empty}</p>}
             {station && <>
               <label className="galaxy-sticker-picker">
-                <span>{retroMiniGameName}</span>
+                <span>{t(retroMiniGameName)}</span>
                 <select value={station.level} onChange={event => {
                   setChosen(Number(event.currentTarget.value));
                   setPreviewRank(undefined);

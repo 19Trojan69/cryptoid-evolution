@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { bossName } from './bossNames';
 import { drawBossPortrait, loadBossArtwork } from './bossArtwork';
@@ -9,6 +10,7 @@ export default memo(function BossPortrait({ id, silhouette }: { id: number; silh
 });
 
 function BossPortraitCanvas({ id, silhouette }: { id: number; silhouette: boolean }) {
+  const { locale } = useLocale();
   const root = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null);
   const [visible, setVisible] = useState(false), [ready, setReady] = useState(false);
   useEffect(() => {
@@ -35,7 +37,7 @@ function BossPortraitCanvas({ id, silhouette }: { id: number; silhouette: boolea
     }, () => { /* No old model or hull-only fallback may expose incorrect artwork. */ });
     return () => { current = false; };
   }, [id, silhouette, visible]);
-  return <div ref={root} className="boss-portrait" role="img" aria-label={bossName(id)} aria-busy={!ready}
+  return <div ref={root} className="boss-portrait" role="img" aria-label={bossName(id, locale)} aria-busy={!ready}
     data-boss-id={id} data-silhouette={silhouette} data-ready={ready}>
     <canvas ref={canvas} className="boss-portrait-composite" aria-hidden="true" style={{ visibility: ready ? 'visible' : 'hidden' }} />
   </div>;

@@ -33,8 +33,7 @@ export const sharedHullNote = (de: boolean) => de
 export function playerShipStory(id: string, stage: ShipStage, locale: boolean | string, pack?: CollectionLore): string[] {
  const resolved=typeof locale==='boolean'?(locale?'de':'en'):normalizeLocale(locale)??'en', de=resolved==='de';
  const item = shipStories[id]; if (!item) return [];
- const language = de ? 0 : 1;
- const purpose = stage === 2 ? item.advanced[language] : item.elite[language];
+ const purpose = stage === 2 ? item.advanced[1] : item.elite[1];
  const upgrade = translate(resolved, stage === 2 ? "Advanced: permanent twin fire with 15% more total damage than Standard and a 10% larger pickup radius for normal power-ups." : "Elite: permanent twin fire with 30% more total damage than Standard and a 20% larger pickup radius for normal power-ups. Requires Advanced.");
  const localized = isValidCollectionLore(resolved, pack) ? pack.ships[id] : undefined;
  if (localized) {
@@ -50,5 +49,5 @@ export function playerShipStory(id: string, stage: ShipStage, locale: boolean | 
      : [translate(resolved, item.en), translate(resolved, shipCaptureLore[id][1])];
  }
  // The upgrade paragraph is already localized above; translate each source only once.
- return [de ? purpose : translate(resolved, purpose), upgrade, translate(resolved, sharedHullNote(false))];
+ return [de ? (stage === 2 ? item.advanced[0] : item.elite[0]) : translate(resolved, purpose), upgrade, translate(resolved, sharedHullNote(false))];
 }

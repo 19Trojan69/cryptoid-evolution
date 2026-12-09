@@ -7,7 +7,13 @@ import { buildLocalizationInventory } from './localization-inventory.mjs';
 import { checkTranslationRevisions, assertRevisionUpdate, translationRevisionState } from './localization-revisions.mjs';
 import { supportedLocaleCodes } from '../src/locales/config.ts';
 import { inspectTranslation, translate, getLocalizationFailures, resetLocalizationFailures, setLocalizationFailureHandler } from '../src/i18n.ts';
-import { validateTranslationValue } from '../src/locales/validation.ts';
+import { sourceLanguage, validateTranslationValue } from '../src/locales/validation.ts';
+import { galaxyRegions } from '../src/pages/galaxyModel.ts';
+import { bossWeapons } from '../src/pages/bossWeapons.ts';
+import { bossName } from '../src/pages/bossNames.ts';
+import { localizedSectorName } from '../src/locales/sectorDisplay.ts';
+import { sectorName } from '../src/pages/sectorManager.ts';
+import domainAdapterContract from './localization-domain-adapters.json' with { type: 'json' };
 
 const mutateValue = (locale, source, value) => (candidate, key, authoredLanguage) => candidate === locale && key === source
   ? validateTranslationValue({ locale, source, value, english: source, authoredLanguage })
@@ -109,6 +115,135 @@ test('type wrappers cannot hide an unlocalized JSX value', () => {
     assert.ok(report.unwrapped.some(entry => entry.source === 'Wrapped raw UI fixture.'));
     assert.equal(report.releaseReady, false);
   } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('imported tuple data reaches raw JSX through aliases, runtime indexing and destructuring', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cryptoid-i18n-imported-tuples-'));
+  try {
+    fs.writeFileSync(path.join(directory, 'AuthoredData.ts'), `export const regions = [
+      ['Imported first region fixture.', '#112233'], ['Imported second region fixture.', '#445566'],
+    ] as const;`);
+    fs.writeFileSync(path.join(directory, 'Barrel.ts'), "export { regions as landscapeRows } from './AuthoredData';");
+    fs.writeFileSync(path.join(directory, 'UnrelatedMap.tsx'), `import { landscapeRows as imported } from './Barrel';
+      const aliases = imported;
+      export default function Panel({ index, playerLabel }) {
+        const [caption, color] = aliases[index];
+        return <section style={{ color }}><h2>{caption}</h2><p>{playerLabel}</p></section>;
+      }`);
+    const report = buildLocalizationInventory({ additionalSourceDirectories: [directory] });
+    for (const text of ['Imported first region fixture.', 'Imported second region fixture.']) {
+      const raw = report.unwrapped.find(item => item.source === text);
+      assert.ok(raw?.file.endsWith('UnrelatedMap.tsx'), text);
+      assert.ok(raw?.sourceFile.endsWith('AuthoredData.ts'), text);
+      assert.equal(raw.sourceLine, 2);
+      assert.ok(report.entries.find(item => item.source === text)?.files.some(file => file.endsWith('AuthoredData.ts')));
+    }
+    assert.equal(report.entries.some(item => ['#112233', '#445566', 'playerLabel'].includes(item.source)), false);
+    assert.equal(report.releaseReady, false);
+  } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('namespace/default imports and object fields retain copy without exposing IDs or unrelated user props', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cryptoid-i18n-imported-fields-'));
+  try {
+    fs.writeFileSync(path.join(directory, 'Fields.ts'), `const data = Object.freeze([
+      { id: 'internal-only-route', caption: 'Imported object fixture.', color: '#abcdef' },
+    ]); export default data; export const unrelated = 'Never displayed fixture.';`);
+    fs.writeFileSync(path.join(directory, 'Forward.ts'), "export { default as records } from './Fields';");
+    fs.writeFileSync(path.join(directory, 'TranslatedPanel.tsx'), `import direct from './Fields'; import * as forwarded from './Forward';
+      const { t: label } = useLocale();
+      const caption = 'Outer shadowed internal fixture.';
+      export default function Panel({ caption: userCaption, selected }) {
+        const { caption: copy, id } = forwarded.records[selected];
+        return <div><p data-id={id}>{label(copy)}</p>{direct.map(({ caption }) => <p>{label(caption)}</p>)}<p>{userCaption}</p></div>;
+      }
+      export function User({ caption }) { return <p title={caption}>{caption}</p>; }`);
+    const report = buildLocalizationInventory({ additionalSourceDirectories: [directory] });
+    assert.ok(issue(report, 'th', 'Imported object fixture.', 'missing'));
+    assert.equal(report.unwrapped.some(item => item.source === 'Imported object fixture.'), false);
+    for (const text of ['internal-only-route', '#abcdef', 'Never displayed fixture.', 'Outer shadowed internal fixture.'])
+      assert.equal(report.entries.some(item => item.source === text), false, text);
+    assert.equal(report.releaseReady, false);
+  } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('static discriminant filters and constant interpolations preserve actual displayed source values', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cryptoid-i18n-imported-filter-'));
+  try {
+    fs.writeFileSync(path.join(directory, 'Offers.ts'), `export const duration = 45000;
+      export const offers = [{kind:'power', copy:\`Imported duration fixture: \${duration / 1000} seconds.\`},
+      {kind:'hidden',copy:'Filtered-out internal fixture.'}];`);
+    fs.writeFileSync(path.join(directory, 'OfferPanel.tsx'), `import { offers } from './Offers';
+      const shown = offers.filter(({ kind }) => kind === 'power');
+      export default () => shown.map(item => <p>{t(item.copy)}</p>);`);
+    const report = buildLocalizationInventory({ additionalSourceDirectories: [directory] });
+    assert.ok(report.entries.some(item => item.source === 'Imported duration fixture: 45 seconds.'));
+    assert.equal(report.entries.some(item => item.source === 'Filtered-out internal fixture.'), false);
+    assert.equal(report.entries.some(item => item.source.includes('Imported duration fixture: {')), false);
+  } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('an absent imported copy file blocks the inventory rather than silently dropping its visible values', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cryptoid-i18n-imported-missing-'));
+  try {
+    fs.writeFileSync(path.join(directory, 'MissingPanel.tsx'), "import { missing } from './MissingCopy'; export default () => <h2>{missing}</h2>;");
+    const report = buildLocalizationInventory({ additionalSourceDirectories: [directory] });
+    assert.ok(report.registryErrors.some(error => error.type === 'visible-import-parse' && error.message.includes('./MissingCopy')));
+    assert.equal(report.releaseReady, false);
+  } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('documented source-field identities cannot exempt an unrelated equal word', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cryptoid-i18n-name-field-'));
+  try {
+    fs.writeFileSync(path.join(directory, 'UnrelatedDescriptor.tsx'), "const explanation = 'Vector'; export default () => <p>{explanation}</p>;");
+    const report = buildLocalizationInventory({ additionalSourceDirectories: [directory] });
+    assert.ok(report.unwrapped.some(item => item.source === 'Vector' && item.file.endsWith('UnrelatedDescriptor.tsx')));
+    assert.equal(report.releaseReady, false);
+  } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('all ten actual map regions have complete native display translations in all nineteen languages', () => {
+  resetLocalizationFailures();
+  try {
+    assert.equal(galaxyRegions.length, 10);
+    for (const locale of supportedLocaleCodes) for (const [name] of galaxyRegions) {
+      assert.equal(inspectTranslation(locale, name).valid, true, `${locale}/${name}`);
+      const translated = translate(locale, name);
+      assert.ok(translated.trim());
+      if (locale !== 'en') assert.notEqual(translated, name, `${locale}/${name}`);
+    }
+    assert.deepEqual(getLocalizationFailures(), []);
+    const source = fs.readFileSync(new URL('../src/pages/GalaxySector.tsx', import.meta.url), 'utf8');
+    assert.ok(source.includes('{t(name)}</h2>'));
+    assert.equal(source.includes('{name}</h2>'), false);
+  } finally { resetLocalizationFailures(); }
+});
+
+test('all mounted weapon names retain their full German source meaning as translated display keys', () => {
+  const names = [...new Set(bossWeapons.flat().map(gun => gun.name))];
+  assert.equal(names.length, 115);
+  assert.equal(bossWeapons.flat().length, 392);
+  resetLocalizationFailures();
+  try {
+    for (const locale of supportedLocaleCodes) for (const guns of bossWeapons) for (const gun of guns) {
+      assert.equal(sourceLanguage(gun.name), 'de', gun.name);
+      assert.equal(inspectTranslation(locale, gun.name).valid, true, `${locale}/${gun.name}`);
+      assert.ok(translate(locale, gun.name).trim());
+      if (locale !== 'de') assert.notEqual(translate(locale, gun.name), gun.name, `${locale}/${gun.name}`);
+    }
+    assert.deepEqual(getLocalizationFailures(), []);
+    const source = fs.readFileSync(new URL('../src/pages/BossDossier.tsx', import.meta.url), 'utf8');
+    assert.ok(source.includes('{t(gun.name)}'));
+    assert.equal(source.includes('de ? gun.name'), false);
+  } finally { resetLocalizationFailures(); }
+});
+
+test('verified inline locale tables retain domain provenance and do not create new English-only sources', () => {
+  const report = buildLocalizationInventory();
+  assert.deepEqual(report.localizedDataSources.map(entry => entry.id).sort(), ['startup:0', 'startup:1', 'startup:2', 'startup:3']);
+  assert.ok(report.localizedDataSources.every(entry => entry.file === 'frontend/index.html'));
+  assert.equal(report.unwrapped.some(entry => report.localizedDataSources.some(source => source.source === entry.source)), false);
 });
 
 test('raw labels in mapped typed tables block release without treating internal keys as copy', () => {
@@ -319,4 +454,97 @@ test('changed reviewed media blocks the integrated release gate without inflatin
   assert.ok(report.registryErrors.some(error => error.type === 'original-media-file-changed'));
   assert.equal(report.releaseReady, false);
   assert.equal(report.combinedCoverage.en.required, report.entries.length + report.domainCoverage.entries.length);
+});
+
+test('called local and imported return paths resolve original copy while unused helpers stay internal', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cryptoid-i18n-function-returns-'));
+  try {
+    fs.writeFileSync(path.join(directory, 'Copy.ts'), `
+      export function named() { return 'Imported named return fixture.'; }
+      export const arrow = () => 'Imported arrow return fixture.';
+      export function wrapped() { return 'Imported translated return fixture.'; }
+      export default function defaultCopy() { return 'Default exported return fixture.'; }
+      export function unused() { return 'Unused internal return fixture.'; }
+      export function select(id, { caption }) { return caption; }
+      export function conditional(enabled) {
+        if (enabled) return 'Selected return fixture.';
+        return 'Excluded return fixture.';
+      }
+    `);
+    fs.writeFileSync(path.join(directory, 'Barrel.ts'), "export { named as renamed, arrow, wrapped, select, conditional } from './Copy';");
+    fs.writeFileSync(path.join(directory, 'Calls.tsx'), `import defaultCopy from './Copy';
+      import { renamed, arrow, wrapped, select, conditional } from './Barrel';
+      const local = () => 'Local raw return fixture.';
+      const caption = 'Unrelated shadowed return fixture.';
+      function User({ caption }) { return <p>{select('internal-route-id', { caption })}</p>; }
+      export default () => <div>{renamed()}{arrow()}{local()}{defaultCopy()}{t(wrapped())}
+        {select('internal-data-id', { caption: 'Selected parameter return fixture.', color: '#112233' })}
+        {conditional(true)}</div>;
+    `);
+    const report = buildLocalizationInventory({ additionalSourceDirectories: [directory] });
+    const raw = ['Imported named return fixture.', 'Imported arrow return fixture.', 'Default exported return fixture.',
+      'Local raw return fixture.', 'Selected parameter return fixture.', 'Selected return fixture.'];
+    for (const source of raw) {
+      assert.ok(report.entries.some(entry => entry.source === source), source);
+      assert.ok(report.unwrapped.some(entry => entry.source === source), source);
+    }
+    assert.ok(report.entries.some(entry => entry.source === 'Imported translated return fixture.'));
+    assert.equal(report.unwrapped.some(entry => entry.source === 'Imported translated return fixture.'), false);
+    for (const source of ['Unused internal return fixture.', 'Unrelated shadowed return fixture.', 'Excluded return fixture.', 'internal-route-id', 'internal-data-id', '#112233'])
+      assert.equal(report.entries.some(entry => entry.source === source), false, source);
+    assert.ok(report.unwrapped.find(entry => entry.source === 'Imported named return fixture.').sourceFile.endsWith('/Copy.ts'));
+    assert.equal(report.releaseReady, false);
+  } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('conditional table branches exclude replaced status values through indexed and mapped data', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cryptoid-i18n-conditional-data-'));
+  try {
+    fs.writeFileSync(path.join(directory, 'Conditional.tsx'), `
+      const states = { open: 'Visible open fixture.', done: 'Excluded replaced state fixture.' };
+      export default ({ current }) => <div>
+        {current === 'done' ? t('Done replacement fixture.') : t(states[current])}
+        {Object.entries(states).map(([key, label]) => <p>{key === 'done' ? t('Done replacement fixture.') : t(label)}</p>)}
+      </div>;
+    `);
+    const report = buildLocalizationInventory({ additionalSourceDirectories: [directory] });
+    assert.ok(report.entries.some(entry => entry.source === 'Visible open fixture.'));
+    assert.ok(report.entries.some(entry => entry.source === 'Done replacement fixture.'));
+    assert.equal(report.entries.some(entry => entry.source === 'Excluded replaced state fixture.'), false);
+    assert.equal(report.entries.some(entry => entry.source === 'Fixed / implemented'), false);
+  } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('domain adapters bind exact functions and reviewed source hashes rather than matching a helper name', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cryptoid-i18n-domain-adapter-'));
+  try {
+    fs.writeFileSync(path.join(directory, 'Unregistered.tsx'), `
+      function formatLives() { return 'Unregistered domain helper fixture.'; }
+      export default () => <p>{formatLives()}</p>;
+    `);
+    const report = buildLocalizationInventory({ additionalSourceDirectories: [directory] });
+    assert.ok(report.unwrapped.some(entry => entry.source === 'Unregistered domain helper fixture.'));
+    assert.ok(report.localizedFunctionSources.some(entry => entry.declaration === 'formatLives' && entry.domainIds.length === 7));
+    const changed = buildLocalizationInventory({ domainAdapterContracts: domainAdapterContract.adapters.map(adapter => ({
+      ...adapter, sourceHash: adapter.declaration === 'formatLives' ? 'unreviewed-function-body-or-return' : adapter.sourceHash,
+    })) });
+    assert.ok(changed.registryErrors.some(error => error.type === 'domain-adapter-source-changed' && error.declaration === 'formatLives'));
+    assert.equal(changed.releaseReady, false);
+  } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('localized sector titles preserve every canonical pass suffix and proper boss callsign in all 19 languages', () => {
+  resetLocalizationFailures();
+  try {
+    for (const locale of supportedLocaleCodes) {
+      for (const level of [1, 11, 21, 31, 41, 51, 61, 120, 121, 500, 1201]) {
+        const source = sectorName(level), suffix = / \d+$/.exec(source)?.[0] ?? '';
+        const title = suffix ? source.slice(0, -suffix.length) : source;
+        assert.equal(localizedSectorName(locale, level), translate(locale, title) + suffix, `${locale}/${level}`);
+      }
+      for (const id of [1, 14, 50]) assert.equal(bossName(id, locale), bossName(id, 'en'));
+      assert.equal(bossName(999, locale), `${translate(locale, 'Boss')} 999`);
+    }
+    assert.deepEqual(getLocalizationFailures(), []);
+  } finally { resetLocalizationFailures(); }
 });

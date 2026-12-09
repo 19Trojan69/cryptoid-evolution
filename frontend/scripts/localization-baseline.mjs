@@ -18,6 +18,7 @@ import ts from 'typescript';
 import { buildLocalizationInventory } from './localization-inventory.mjs';
 import { backendUiSources } from './backend-localization-sources.mjs';
 import { indexHistoricalVisibleSources } from './localization-historical-visible-sources.mjs';
+import { indexHistoricalDataSources, historicalDataVariants } from './localization-historical-data-sources.mjs';
 import { supportedLocaleCodes } from '../src/locales/config.ts';
 import { sourceLanguage, validateTranslationValue, identityException } from '../src/locales/validation.ts';
 
@@ -408,7 +409,8 @@ function summarize(entries, phase, predicate) {
       empty: failed.filter(row => row.reason === 'empty').length, invalidTypes: failed.filter(row => row.reason === 'invalid-type' || row.reason === 'invalidTypes').length,
       invalidPlaceholders: failed.filter(row => row.reason === 'invalid-placeholders' || row.reason === 'invalidPlaceholders').length,
       foreignOrFallback: failed.filter(row => ['foreign-render-path','foreign-canvas-render-path','implicit-fallback','untranslated-copy','untranslatedCopies'].includes(row.reason)).length,
-      staleContent: failed.filter(row => row.reason === 'stale-content').length, issues: reasons }];
+      staleContent: failed.filter(row => row.reason === 'stale-content').length,
+      incompleteMountedNames: failed.filter(row => row.reason === 'incomplete-mounted-weapon-name').length, issues: reasons }];
   }));
 }
 
@@ -419,6 +421,8 @@ export async function revalidatePublishedBaseline(record, current, manifests, le
     const collection = collectionValues(snapshot, runtime, errors);
     const historicalVisible = indexHistoricalVisibleSources(snapshot);
     errors.push(...historicalVisible.errors);
+    const historicalData = indexHistoricalDataSources(snapshot);
+    errors.push(...historicalData.errors);
     const historicalBackend = backendUiSources(snapshot.directory);
     errors.push(...historicalBackend.errors.map(error => ({ ...error, type: `historical-${error.type}` })));
     const backendTexts = new Set(historicalBackend.entries.map(entry => entry.source));
@@ -426,6 +430,25 @@ export async function revalidatePublishedBaseline(record, current, manifests, le
     const domainExceptions = readJson(path.join(projectRoot, 'frontend/src/locales/domainIdentityExceptions.json'));
     const entries = [];
     for (const entry of current.entries) {
+      const data = historicalData.entries.get(entry.source);
+      if (data) {
+        const before = {};
+        for (const locale of locales) {
+          const variants = historicalDataVariants(entry.source, data, locale, runtime).map(({ value, ...options }) => ({
+            ...strictResult(locale, entry, value, { english: runtime.translate('en', entry.source), ...options }),
+            ...(options.catalogSource ? { catalogSource: options.catalogSource, kind: options.kind } : {}),
+            ...(options.historicalIdentity ? { historicalIdentity: options.historicalIdentity } : {}),
+          }));
+          const effective = variants.find(value => !value.valid) ?? variants[0];
+          const nativeCandidate = runtime.__baselineLocalizedValue(locale, entry.source) ?? (locale === entry.language ? entry.source : undefined);
+          const catalogAvailable = validateTranslationValue({ locale, source: entry.source, value: nativeCandidate,
+            english: runtime.translate('en', entry.source), authoredLanguage: entry.language }).valid;
+          before[locale] = { ...effective, catalogAvailable, ...(variants.length > 1 ? { variants } : {}) };
+        }
+        entries.push({ id: `core:${entry.stableId}`, currentOrdinalId: entry.id, source: entry.source, language: entry.language, files: entry.files.map(repoPath),
+          scope: data.scope, evidence: data.evidence, before, after: Object.fromEntries(locales.map(locale => [locale, afterState(current, entry, locale, true)])) });
+        continue;
+      }
       const visible = historicalVisible.entries.get(entry.source);
       if (visible) {
         const before = {};
@@ -493,7 +516,7 @@ export async function revalidatePublishedBaseline(record, current, manifests, le
       historicalGit: { commit: snapshot.commit, tree: snapshot.tree, extraction: 'git show <commit>:<path>, every byte verified against git ls-tree blob ID', files: snapshot.provenance },
       methodology: { id: 'original-runtime-shared-source-v1', currentScopeIsNotHistoricalScope: true, sourceMatching: 'same stable source identity and original source presence; reviewed public HTML/CSS aliases preserve original Git text and parameter values; changed/new/unresolved sources excluded explicitly',
         catalogSource: 'only the specified historical Git tree; esbuild adds exports for the original private explicit-value resolver without changing it',
-        validationRules: ['frontend/src/locales/validation.ts','frontend/src/locales/sourceLanguages.json','frontend/src/locales/identityExceptions.json','frontend/src/locales/domainIdentityExceptions.json','frontend/scripts/localization-historical-visible-sources.mjs','frontend/scripts/localization-visible-assets.mjs'].map(file => ({ file, sha256: hash(fs.readFileSync(path.join(projectRoot, file))) })),
+        validationRules: ['frontend/src/locales/validation.ts','frontend/src/locales/sourceLanguages.json','frontend/src/locales/identityExceptions.json','frontend/src/locales/domainIdentityExceptions.json','frontend/scripts/localization-historical-visible-sources.mjs','frontend/scripts/localization-historical-data-sources.mjs','frontend/scripts/localization-visible-assets.mjs'].map(file => ({ file, sha256: hash(fs.readFileSync(path.join(projectRoot, file))) })),
         currentTranslationsUsedForHistoricalValues: false, originalMediaPolicy: 'Existing audio recordings and established collectible artwork are separate original-media findings. Generated Canvas text is required UI copy and is checked for every locale alongside its DOM subtitles.',
       },
       currentSnapshot: { branch: git('branch','--show-current').trim(), head: git('rev-parse','HEAD').trim(), inventorySha256: hash(current), required: current.entries.length + current.domainCoverage.entries.length, releaseReady: current.releaseReady,
@@ -502,6 +525,10 @@ export async function revalidatePublishedBaseline(record, current, manifests, le
         note: 'Retained unchanged. This restricted legacy gate is not the denominator of the comparable current-scope revalidation.' },
       supportedLanguages: locales, historicalLanguagePicker: Object.keys(runtime.languages), scopes,
       historicalCanvasRoute: domainRows.canvasRoute,
+      historicalDataDisplays: { mapping: 'frontend/scripts/localization-historical-data-sources.mjs', provedSources: historicalData.entries.size,
+        matchedSources: entries.filter(row => historicalData.entries.has(row.source) && row.id.startsWith('core:')).length,
+        mountedWeaponNames: 115, mountedWeaponInstances: 392, nativeFullNameLanguage: 'de',
+        nonNativeNameReason: 'incomplete-mounted-weapon-name', classNormalizationDoesNotCreateNewUi: true, files: historicalData.checkedFiles },
       historicalVisibleAssets: { mapping: 'frontend/scripts/localization-historical-visible-sources.mjs', provedAliases: [...historicalVisible.entries.values()].filter(row => row.scope === 'comparable').length, currentMatchedAliases: entries.filter(row => row.evidence?.method === 'verified-original-public-visible-source').length, originalGermanMobilePagePreserved: true, normalizedParametersKeepOriginalValues: true },
       failureBreakdown: Object.fromEntries(locales.map(locale => {
         const failed = entries.filter(entry => entry.scope === 'comparable' && !entry.before[locale].valid);
@@ -518,6 +545,7 @@ export async function revalidatePublishedBaseline(record, current, manifests, le
       coverageConstraints: [
         'Comparable percentages use proved historical source identities, including explicitly reviewed normalization of pre-existing public markup; the complete current contract has a separate denominator.',
         'A catalog entry alone does not prove localized rendering. The historical Admin wrapper and raw API/NFT/legal paths are evaluated separately.',
+        'The 115 mounted weapon names were complete in German only; other locales rendered the old generic weapon kind. Those actual old values are retained and classified as incomplete names, separately from foreign-language fallbacks. Lowercase light/medium/heavy/elite tooltip values are the historical identity of the current title-case keys.',
         'Absent-historical-source, changed-source and unresolved-render-path rows have no passed historical result.',
         'The two terms documents belong to different networks. Paragraphs exclusive to the other network are excluded from this historical denominator.',
         'Database contents are a read-only observation dated in the snapshot; they cannot prove the contents at a historical commit.',
@@ -539,6 +567,7 @@ function markdownReport(reports) {
     '- Die ursprüngliche Markdown-Komponente zeigte Nutzungsbedingungen auf Deutsch. Die Datenschutzerklärung erschien auf Deutsch beziehungsweise für alle anderen Sprachen auf Englisch. Zwei unvollständige deutsche Absätze sind als veralteter Inhalt gekennzeichnet.',
     '- NFT-Geschichten aus dem Backend und Kapiteltitel wurden als englische Originale ausgegeben. Fehlende neue JSON-Manifeste werden deshalb nicht als erfundene historische Katalogfehler gezählt.',
     '- Alle 789 gesprochenen Cue-Texte werden genau einmal gezählt, aber auf beiden damaligen Textpfaden geprüft: übersetzter DOM-Untertitel und englische Canvas-Laufschrift. Für die 18 nicht englischen Sprachen war der Canvas-Pfad unübersetzt. Das wird als fremdsprachiger Ausgabepfad ausgewiesen; die vorhandenen Untertitel werden nicht als fehlende Katalogwerte bezeichnet. Nur bestehende Sprecheraufnahmen und eingebettete Originalgrafik bleiben gesonderte Medien.',
+    '- Die 115 montierten Waffennamen erschienen vollständig nur auf Deutsch. Andere Sprachen zeigten stattdessen den übersetzten generischen Waffentyp; dessen tatsächlicher damaliger Wert bleibt erhalten, wird aber als unvollständiger Anzeigename ausgewiesen. Die früher kleingeschriebenen Klassen light/medium/heavy/elite sind keine neu hinzugekommenen UI-Texte. Importierte Regionen-, Retro-, Editions- und Lackierungstitel werden anhand ihrer damaligen rohen Ausgabepfade belegt.',
     '- Collection-Lore wird aus den damaligen öffentlichen Sprachpaketen und den damaligen Boss-/Schiffsfunktionen zusammengesetzt; Inline-Ausnahmen der ursprünglichen fünf Sprachen werden mitgeprüft.', '',
   ];
   for (const report of reports) {
