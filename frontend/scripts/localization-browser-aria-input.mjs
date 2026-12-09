@@ -27,7 +27,7 @@ export function inspectAriaSettingsTarget({ arm = false } = {}) {
   }
   const target = rect(element), point = { x: (target.left + target.right) / 2, y: (target.top + target.bottom) / 2 };
   const hit = document.elementFromPoint(point.x, point.y);
-  const state = { selector, connected: element.isConnected, ariaModal: Boolean(overlay && panel && overlay.contains(panel)),
+  const state = { selector, connected: element.isConnected, hovered: element.matches(':hover'), ariaModal: Boolean(overlay && panel && overlay.contains(panel)),
     nativeModal: Boolean(element.closest('dialog:modal')), target, point,
     viewport: { width: innerWidth, height: innerHeight }, document: { x: scrollX, y: scrollY },
     panel: panel ? { ...identity(panel), bounds: rect(panel), x: panel.scrollLeft, y: panel.scrollTop,
@@ -51,6 +51,24 @@ export function collectAriaPointerReceipt() {
   for (const type of ['pointerdown', 'mousedown', 'click']) capture.element.removeEventListener(type, capture.listener, { capture: true });
   delete window.localizationAriaPointerCapture;
   return { events: capture.events, documentAfterClick: { x: scrollX, y: scrollY } };
+}
+
+export function armAriaParkingReceipt() {
+  const element = document.querySelector('#home-settings-language .language-change');
+  if (!element?.isConnected) throw Error('ARIA parking target is missing or disconnected');
+  if (window.localizationAriaParkingCapture) throw Error('ARIA parking capture already active');
+  const events = [], listener = event => events.push({ type: event.type, trusted: event.isTrusted,
+    x: event.clientX, y: event.clientY, insideTarget: event.target === element || element.contains(event.target) });
+  document.addEventListener('pointermove', listener, { capture: true });
+  window.localizationAriaParkingCapture = { events, listener };
+}
+
+export function collectAriaParkingReceipt() {
+  const capture = window.localizationAriaParkingCapture;
+  if (!capture) throw Error('ARIA parking capture missing');
+  document.removeEventListener('pointermove', capture.listener, { capture: true });
+  delete window.localizationAriaParkingCapture;
+  return { events: capture.events, documentAfterMove: { x: scrollX, y: scrollY } };
 }
 
 /** Runs in the page; let the real finite hover transitions finish naturally. */
@@ -121,6 +139,7 @@ export function requireAriaSettingsTarget(state) {
 
 function requireFixedAriaScroll(previous, current) {
   requireAriaSettingsTarget(previous); requireAriaSettingsTarget(current);
+  assert.deepEqual(current.viewport, previous.viewport, 'ARIA pointer preparation must preserve the viewport');
   assert.deepEqual(current.document, previous.document, 'ARIA pointer preparation must preserve document position');
   assert.equal(current.panel.x, previous.panel.x, 'ARIA settings panel must stop scrolling before input');
   assert.equal(current.panel.y, previous.panel.y, 'ARIA settings panel must stop scrolling before input');
@@ -132,9 +151,34 @@ export function requireStableAriaSettingsTarget(previous, current) {
     'ARIA pointer target moved between observations');
 }
 
+const outsideTarget = (point, state) => position(point) && point.x > 0 && point.x < state.viewport.width
+  && point.y > 0 && point.y < state.viewport.height
+  && (point.x < state.target.left || point.x > state.target.right || point.y < state.target.top || point.y > state.target.bottom);
+
+function requireAriaParkingEvidence(parking) {
+  assert.equal(parking?.method, 'native-pointer-move', 'Native pointer parking evidence is required');
+  requireFixedAriaScroll(parking.before, parking.after);
+  assert.deepEqual(parking.after.viewport, parking.before.viewport, 'Parking must preserve the actual viewport');
+  for (const state of [parking.before, parking.after]) {
+    assert.equal(state.activeElement?.id, 'home-settings-language', 'Parking must preserve production section focus');
+    assert.ok(outsideTarget(parking.point, state), 'Parking point must be inside the viewport and outside the actual target');
+  }
+  assert.equal(parking.after.hovered, false, 'Native pointer parking must clear target hover before measuring stability');
+  const events = parking.receipt?.events;
+  assert.ok(Array.isArray(events) && events.length > 0 && events.every(event => event.type === 'pointermove'
+    && event.trusted === true && event.insideTarget === false && position(event)
+    && Math.abs(event.x - parking.point.x) <= 0.5 && Math.abs(event.y - parking.point.y) <= 0.5),
+  'Trusted native pointer movement must reach the measured parking point outside the target');
+  assert.deepEqual(parking.receipt.documentAfterMove, parking.before.document, 'Pointer parking must preserve document position');
+}
+
 export function requireAriaSettingsClickEvidence(evidence) {
   assert.equal(evidence?.method, 'native-pointer');
   assert.equal(evidence.implicitScroll, false);
+  requireAriaParkingEvidence(evidence.parking);
+  requireStableAriaSettingsTarget(evidence.parking.after, evidence.prepared);
+  assert.equal(evidence.prepared.hovered, false, 'Initial stability measurements require the parked native pointer');
+  assert.equal(evidence.settled.hovered, false, 'The target must stay unhovered while the pointer is parked');
   assert.equal(evidence.prepared?.activeElement?.id, 'home-settings-language', 'Production section scroll/focus completion is required');
   // The original CSS intentionally raises this button 1px on hover. Preserve
   // that effect, then require its own stable observations before pointer down.
@@ -154,19 +198,55 @@ export function requireAriaSettingsClickEvidence(evidence) {
 /** No DOM click, force option, implicit scroll, or relaxation of native-dialog checks. */
 export async function nativeAriaSettingsClick(page, { onStep = () => {}, evidence = {} } = {}) {
   Object.assign(evidence, { method: 'native-pointer', implicitScroll: false });
-  // Opening Settings can put this button beneath the existing pointer, starting
-  // its real 1px hover transition before the helper explicitly moves the mouse.
+  // A new Settings button can appear beneath the old pointer. With reduced
+  // motion its deferred :hover update has no Animation to await. First validate
+  // the real control, then move the native pointer outside it before observing.
+  evidence.parking = { method: 'native-pointer-move' };
+  onStep('park-measure');
+  evidence.parking.before = await page.evaluate(inspectAriaSettingsTarget);
+  requireAriaSettingsTarget(evidence.parking.before);
+  assert.equal(evidence.parking.before.activeElement?.id, 'home-settings-language', 'Production language section must receive focus before pointer preparation');
+  const { width, height } = evidence.parking.before.viewport;
+  evidence.parking.point = [{ x: 1, y: 1 }, { x: width - 1, y: 1 }, { x: 1, y: height - 1 }, { x: width - 1, y: height - 1 }]
+    .find(point => outsideTarget(point, evidence.parking.before));
+  assert.ok(evidence.parking.point, 'No inspected viewport corner lies outside the actual target');
+  onStep('park-arm', evidence.parking.before);
+  await page.evaluate(armAriaParkingReceipt);
+  let parkingError;
+  try {
+    onStep('park-native-move', evidence.parking.before);
+    await page.mouse.move(evidence.parking.point.x, evidence.parking.point.y);
+  } catch (error) { parkingError = error; }
+  try {
+    onStep('park-native-receipt', evidence.parking.before);
+  } catch (error) { parkingError ??= error; }
+  try {
+    evidence.parking.receipt = await page.evaluate(collectAriaParkingReceipt);
+  } catch (error) {
+    if (!parkingError) throw error;
+    evidence.parking.receiptError = String(error);
+  }
+  if (parkingError) throw parkingError;
+  onStep('park-settle', evidence.parking.before);
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   onStep('finish-initial-transitions');
   evidence.initialTransitions = await page.evaluate(waitForAriaSettingsTransitions);
+  onStep('park-settle-transitions', evidence.parking.before);
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  onStep('park-measure-settled', evidence.parking.before);
+  evidence.parking.after = await page.evaluate(inspectAriaSettingsTarget);
+  requireAriaParkingEvidence(evidence.parking);
   onStep('measure');
   evidence.prepared = await page.evaluate(inspectAriaSettingsTarget);
-  requireAriaSettingsTarget(evidence.prepared);
+  requireStableAriaSettingsTarget(evidence.parking.after, evidence.prepared);
+  assert.equal(evidence.prepared.hovered, false, 'Initial stability measurements require the parked native pointer');
   assert.equal(evidence.prepared.activeElement?.id, 'home-settings-language', 'Production language section must receive focus before pointer preparation');
   onStep('settle', evidence.prepared);
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   onStep('measure-settled', evidence.prepared);
   evidence.settled = await page.evaluate(inspectAriaSettingsTarget);
   requireStableAriaSettingsTarget(evidence.prepared, evidence.settled);
+  assert.equal(evidence.settled.hovered, false, 'The target must stay unhovered while the pointer is parked');
   onStep('hover', evidence.settled);
   await page.mouse.move(evidence.settled.point.x, evidence.settled.point.y);
   onStep('finish-hover-transitions', evidence.settled);
@@ -189,6 +269,8 @@ export async function nativeAriaSettingsClick(page, { onStep = () => {}, evidenc
   } catch (error) { inputError = error; }
   try {
     onStep('native-receipt', evidence.armed);
+  } catch (error) { inputError ??= error; }
+  try {
     evidence.receipt = await page.evaluate(collectAriaPointerReceipt);
   } catch (error) {
     if (!inputError) throw error;

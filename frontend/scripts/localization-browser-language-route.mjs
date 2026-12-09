@@ -49,7 +49,8 @@ export function requireProductionLanguageRoute(route, { viewport } = {}) {
   assert.equal(route.phase, 'complete');
   assert.ok(Array.isArray(route.steps), 'Actual route subphases must be recorded');
   let previous = -1;
-  for (const name of ['quick-access-click', 'settings-language-click', 'language-section-focus', 'pointer/native-click', 'pointer/verified', 'picker-open', 'complete']) {
+  for (const name of ['quick-access-click', 'settings-language-click', 'language-section-focus', 'pointer/park-native-move',
+    'pointer/park-measure-settled', 'pointer/native-click', 'pointer/verified', 'picker-open', 'complete']) {
     const index = route.steps?.indexOf(name) ?? -1;
     assert.ok(index > previous, `Production language route step missing or reordered: ${name}`);
     previous = index;

@@ -15,6 +15,7 @@ import { verifyAdminReceipts, verifyAdminAudio, adminBrowserEvidenceErrors } fro
 import { scanMarkedScrollArea } from './localization-browser-scroll.mjs';
 import { measureBrowserLayout } from './localization-browser-layout.mjs';
 import { verifyContentVisibilityControl } from './localization-browser-content-visibility.mjs';
+import { createChromiumStallDiagnostic } from './localization-browser-stall-diagnostic.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const engine = process.env.CRYPTOID_BROWSER_ENGINE || 'chromium';
@@ -67,7 +68,7 @@ for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
   report.errors.push({ infrastructure: 'Browser verification interrupted before completion', signal });
   save(); process.exit(signal === 'SIGINT' ? 130 : 143);
 });
-let server, browser, origin, url, activeLifecycle;
+let server, browser, origin, url, activeLifecycle, activeScanDiagnostic;
 const serveOriginalFont = createOriginalFontCache(report.originalFontAssets, report.originalFontFailures, report.originalFontStylesheets);
 const nativeProbeCache = new Map();
 
@@ -80,6 +81,7 @@ async function browserScope(name, entry, run, { cleanup, diagnose } = {}) {
   const result = await runBrowserLifecycle({
     launch: () => ({ chromium, webkit })[engine].launch({ headless: true }),
     onPhase: phase => {
+      activeScanDiagnostic?.setPhase(phase);
       if (entry) entry.phase = phase;
       // Frequent checkpoints stay small; the complete report is saved at each
       // completed case and immediately on failure, before diagnostics/cleanup.
@@ -91,6 +93,7 @@ async function browserScope(name, entry, run, { cleanup, diagnose } = {}) {
       fs.renameSync(path.join(output, 'progress.json.tmp'), path.join(output, 'progress.json'));
     },
     onFailure: (error, evidence) => {
+      activeScanDiagnostic?.noteFailure(error);
       report.passed = report.profileMatrixPassed = report.all19LanguageMatrixPassed = false;
       if (entry) {
         entry.passed = false;
@@ -427,46 +430,69 @@ async function layout(page, options) {
 
 /** Visit every scroll interval, including paragraphs below the first screen and nested drawers. */
 async function scanScrollAreas(page, view, entry, capture, { observe } = {}) {
-  setPhase(entry, `${view}/scroll-discovery`);
-  const areas = await page.evaluate(() => {
-    document.querySelectorAll('[data-localization-scroll]').forEach(node => node.removeAttribute('data-localization-scroll'));
-    const dialogs = [...document.querySelectorAll('dialog[open], [role="dialog"][aria-modal="true"]')].filter(node => node.getBoundingClientRect().width > 0);
-    const root = dialogs.at(-1) || document.body;
-    const nodes = [...new Set([root === document.body ? document.scrollingElement : root, ...root.querySelectorAll('*')])].filter(Boolean);
-    return nodes.flatMap((node, index) => {
-      const style = getComputedStyle(node), box = node.getBoundingClientRect();
-      if (!box.width || !box.height || style.display === 'none' || style.visibility === 'hidden') return [];
-      if (node.scrollHeight <= node.clientHeight + 3 || node !== document.scrollingElement && !/(auto|scroll)/.test(style.overflowY)) return [];
-      const id = `scroll-${index}`; node.setAttribute('data-localization-scroll', id);
-      return [{ id, elementId: node.id, tag: node.tagName, className: String(node.className),
-        document: node === document.scrollingElement, height: node.clientHeight }];
-    });
-  });
-  for (const area of areas) {
-    const evidence = { view, ...area };
-    (entry.scrollScans ??= []).push(evidence);
-    await scanMarkedScrollArea({ page, area, evidence,
-      onStep: step => {
-        entry.activeScrollScan = { view, ...area, ...step };
-        setPhase(entry, `${view}/${area.id}/${step.index ?? 'area'}/${step.operation}${step.top === null ? '' : `@${step.top}`}`);
-      },
-      inspect: async (index, top) => {
-        const sample = evidence.samples[index];
-        const measured = await layout(page, { evidence: sample, onPhase: (phase, timing) => {
-          entry.activeScrollScan = { view, ...area, operation: 'layout', index, top, layoutPhase: phase,
-            layoutStartedAt: timing.layoutStartedAt, layoutCompletedAt: timing.layoutCompletedAt,
-            layoutElapsedMs: timing.layoutElapsedMs, layoutPhases: timing.layoutPhases };
-          setPhase(entry, `${view}/${area.id}/${index}/layout-${phase}@${top}`);
-        } });
-        entry.layouts.push({ view: `${view}/${area.id}/${index}`, ...measured });
-      },
-      captureBottom: () => capture(`${view}-${area.id}-bottom`), observe,
-    });
+  let diagnostic, scanFailed = false;
+  if (view === 'galaxy' && engine === 'chromium') {
+    entry.galaxyScanDiagnostic = {};
+    diagnostic = createChromiumStallDiagnostic({ browser,
+      directory: path.join(output, entry.profile, entry.locale, 'galaxy-stall-diagnostic'),
+      evidence: entry.galaxyScanDiagnostic });
+    activeScanDiagnostic = diagnostic;
+    await diagnostic.start();
   }
-  entry.activeScrollScan = null;
-  setPhase(entry, `${view}/document-scroll-reset`);
-  await page.evaluate(() => { if (!document.querySelector('dialog:modal')) window.scrollTo(0, 0); });
-  setPhase(entry, view);
+  try {
+    setPhase(entry, `${view}/scroll-discovery`);
+    const areas = await page.evaluate(() => {
+      document.querySelectorAll('[data-localization-scroll]').forEach(node => node.removeAttribute('data-localization-scroll'));
+      const dialogs = [...document.querySelectorAll('dialog[open], [role="dialog"][aria-modal="true"]')].filter(node => node.getBoundingClientRect().width > 0);
+      const root = dialogs.at(-1) || document.body;
+      const nodes = [...new Set([root === document.body ? document.scrollingElement : root, ...root.querySelectorAll('*')])].filter(Boolean);
+      return nodes.flatMap((node, index) => {
+        const style = getComputedStyle(node), box = node.getBoundingClientRect();
+        if (!box.width || !box.height || style.display === 'none' || style.visibility === 'hidden') return [];
+        if (node.scrollHeight <= node.clientHeight + 3 || node !== document.scrollingElement && !/(auto|scroll)/.test(style.overflowY)) return [];
+        const id = `scroll-${index}`; node.setAttribute('data-localization-scroll', id);
+        return [{ id, elementId: node.id, tag: node.tagName, className: String(node.className),
+          document: node === document.scrollingElement, height: node.clientHeight }];
+      });
+    });
+    for (const area of areas) {
+      const evidence = { view, ...area };
+      (entry.scrollScans ??= []).push(evidence);
+      await scanMarkedScrollArea({ page, area, evidence,
+        onStep: step => {
+          entry.activeScrollScan = { view, ...area, ...step };
+          setPhase(entry, `${view}/${area.id}/${step.index ?? 'area'}/${step.operation}${step.top === null ? '' : `@${step.top}`}`);
+        },
+        inspect: async (index, top) => {
+          const sample = evidence.samples[index];
+          const measured = await layout(page, { evidence: sample, onPhase: (phase, timing) => {
+            entry.activeScrollScan = { view, ...area, operation: 'layout', index, top, layoutPhase: phase,
+              layoutStartedAt: timing.layoutStartedAt, layoutCompletedAt: timing.layoutCompletedAt,
+              layoutElapsedMs: timing.layoutElapsedMs, layoutPhases: timing.layoutPhases };
+            setPhase(entry, `${view}/${area.id}/${index}/layout-${phase}@${top}`);
+          } });
+          entry.layouts.push({ view: `${view}/${area.id}/${index}`, ...measured });
+        },
+        captureBottom: () => capture(`${view}-${area.id}-bottom`), observe,
+      });
+    }
+    entry.activeScrollScan = null;
+    setPhase(entry, `${view}/document-scroll-reset`);
+    await page.evaluate(() => { if (!document.querySelector('dialog:modal')) window.scrollTo(0, 0); });
+    setPhase(entry, view);
+  } catch (error) {
+    scanFailed = true;
+    diagnostic?.noteFailure(error);
+    throw error;
+  } finally {
+    if (diagnostic) {
+      // Deliver an existing scan error immediately to the lifecycle reporter.
+      // Its diagnostic capture remains independently bounded in the background.
+      if (scanFailed) void diagnostic.finish();
+      else await diagnostic.finish();
+      if (activeScanDiagnostic === diagnostic) activeScanDiagnostic = undefined;
+    }
+  }
 }
 
 async function verifyAncestorClippingGuard() {
