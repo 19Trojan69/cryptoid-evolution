@@ -16,8 +16,13 @@ fs.mkdirSync(output, { recursive: true });
 const legalSources = JSON.parse(fs.readFileSync(path.join(root, 'src/locales/legal/sources.json'), 'utf8'));
 const fixture = fs.readFileSync(path.join(root, 'scripts/fixtures/localization-browser.tsx'), 'utf8');
 const main = fs.readFileSync(path.join(root, 'src/main.tsx'), 'utf8');
-for (const [, css] of main.matchAll(/import\s+['"]\.\/(.+\.css)['"]/g))
-  assert.ok(fixture.includes(`../../src/${css}`), `Fixture must use the real app stylesheet ${css}`);
+const appStylesheets = [...main.matchAll(/import\s+['"]\.\/(.+\.css)['"]/g)].map(match => match[1]);
+const fixtureStylesheets = [...fixture.matchAll(/import\s+['"]\.\.\/\.\.\/src\/(.+\.css)['"]/g)];
+assert.deepEqual(fixtureStylesheets.map(match => match[1]).filter(name => name !== 'pages/admin.css'), appStylesheets,
+  'Fixture must preserve the real global stylesheet order');
+const firstRouteImport = [...fixture.matchAll(/^import[^\n]+from ['"]\.\.\/\.\.\/src\/(?:pages|components)\//gm)][0]?.index;
+assert.ok(firstRouteImport > fixtureStylesheets.at(-1).index,
+  'Global CSS must load before route/component CSS, as in the production lazy routes');
 
 const regions = { en: 'en-GB', de: 'de-AT', es: 'es-ES', fr: 'fr-CA', pt: 'pt-BR', it: 'it-IT', pl: 'pl-PL', tr: 'tr-TR', ru: 'ru-RU', hr: 'hr-HR', cs: 'cs-CZ', sk: 'sk-SK', hu: 'hu-HU', ro: 'ro-RO', sr: 'sr-Cyrl-RS', uk: 'uk-UA', th: 'th-TH', zh: 'zh-Hans-CN', vi: 'vi-VN' };
 const profiles = [
@@ -134,12 +139,52 @@ async function layout(page) {
     const dialogs = [...document.querySelectorAll('dialog[open], [role="dialog"][aria-modal="true"]')].filter(displayed);
     const root = dialogs.at(-1) || document.body;
     const issues = [];
+    // A child may report visible overflow while a fixed-height ancestor cuts off its glyphs.
+    // Native scroll ranges count only when they can reveal both ends of the clipped text.
+    const ancestorClips = (element, text) => {
+      const found = [], emitted = new Set();
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.textContent.trim() || getComputedStyle(node.parentElement).visibility === 'hidden') continue;
+        const range = document.createRange(); range.selectNodeContents(node);
+        for (const rect of range.getClientRects()) {
+          if (!rect.width || !rect.height) continue;
+          const movement = { x: { min: 0, max: 0 }, y: { min: 0, max: 0 } };
+          for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+            const style = getComputedStyle(parent), box = parent.getBoundingClientRect();
+            for (const [axis, overflow, start, end, scroll, maximum] of [
+              ['x', style.overflowX, box.left + parent.clientLeft, box.left + parent.clientLeft + parent.clientWidth,
+                parent.scrollLeft, parent.scrollWidth - parent.clientWidth],
+              ['y', style.overflowY, box.top + parent.clientTop, box.top + parent.clientTop + parent.clientHeight,
+                parent.scrollTop, parent.scrollHeight - parent.clientHeight],
+            ]) {
+              if (/(auto|scroll)/.test(overflow) && maximum > 3) {
+                movement[axis].min -= scroll; movement[axis].max += maximum - scroll;
+              }
+              if (!['hidden', 'clip'].includes(overflow) || (axis === 'x' ? parent.clientWidth : parent.clientHeight) <= 0) continue;
+              const first = axis === 'x' ? rect.left : rect.top, last = axis === 'x' ? rect.right : rect.bottom;
+              if (first >= start - 3 && last <= end + 3) continue;
+              if (first - movement[axis].min >= start - 3 && last - movement[axis].max <= end + 3) continue;
+              const key = axis + ':' + parent.tagName + ':' + parent.id + ':' + parent.className;
+              if (emitted.has(key)) continue;
+              emitted.add(key);
+              found.push({ type: 'text-clipped-by-ancestor', axis, tag: element.tagName, elementId: element.id,
+                text, ancestor: parent.tagName, ancestorId: parent.id, ancestorClass: String(parent.className),
+                textStart: first, textEnd: last, clipStart: start, clipEnd: end });
+            }
+          }
+        }
+      }
+      return found;
+    };
     let visibleTextElements = 0;
     for (const element of root.querySelectorAll('button,h1,h2,h3,h4,h5,h6,p,li,dt,dd,figcaption,label,summary,strong,small,b,span,a')) {
       if (!displayed(element) || !element.textContent.trim()) continue;
       visibleTextElements++;
       const style = getComputedStyle(element), box = element.getBoundingClientRect();
       const text = element.textContent.trim().slice(0, 160);
+      issues.push(...ancestorClips(element, text));
       if (element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 3
         && ['hidden', 'clip'].includes(style.overflowX))
         issues.push({ type: 'clipped-horizontal', tag: element.tagName, text, width: box.width, scrollWidth: element.scrollWidth });
@@ -192,8 +237,29 @@ async function scanScrollAreas(page, view, entry, capture) {
   await page.evaluate(() => window.scrollTo(0, 0));
 }
 
+async function verifyAncestorClippingGuard() {
+  const context = await contextFor('en-GB', { viewport: { width: 500, height: 600 } });
+  const page = await context.newPage();
+  try {
+    await page.setContent('<!doctype html><html lang="en"><body style="margin:20px;font:16px/20px sans-serif">'
+      + '<div style="height:30px;width:180px;overflow:hidden"><p id="clip-negative" style="margin:0">Clipped first<br>Clipped second<br>Clipped last</p></div>'
+      + '<div style="height:40px;width:180px;overflow:hidden;margin-top:20px"><p id="clip-positive" style="margin:0">Fully visible</p></div>'
+      + '<div style="height:40px;width:180px;overflow:hidden;margin-top:20px"><div style="height:40px;overflow:auto"><p id="scroll-positive" style="margin:0">Scroll first<br>Scroll second<br>Scroll third<br>Scroll last</p></div></div>'
+      + '<div style="height:40px;width:120px;overflow:hidden;margin-top:20px"><div style="height:40px;overflow:auto"><p id="horizontal-scroll-positive" style="margin:0;white-space:nowrap">A long line reachable by horizontal native scrolling</p></div></div>'
+      + '</body></html>');
+    const measured = await layout(page);
+    const clips = measured.issues.filter(issue => issue.type === 'text-clipped-by-ancestor');
+    assert.ok(clips.some(issue => issue.elementId === 'clip-negative' && issue.axis === 'y'),
+      'A paragraph clipped only by its ancestor must fail the layout guard');
+    assert.ok(!clips.some(issue => ['clip-positive', 'scroll-positive', 'horizontal-scroll-positive'].includes(issue.elementId)),
+      'Visible text and text fully reachable through native scrolling must pass');
+    report.negativeTests.push({ name: 'ancestor-clipping-detected-with-visible-and-native-scroll-positive-controls', passed: true });
+  } finally { await context.close(); }
+}
+
 try {
   browser = await ({ chromium, webkit })[engine].launch({ headless: true });
+  await verifyAncestorClippingGuard();
   for (const profile of profiles) for (const locale of supportedLocaleCodes) {
     const entry = { locale, profile: profile.name, checks: [], layouts: [], screenshots: [], failures: [], pageErrors: [], passed: false };
     report.cases.push(entry);
@@ -226,12 +292,13 @@ try {
       assert.equal(await page.evaluate(() => window.localizationQA.locale), locale);
       entry.checks.push('manual-picker-all19-persistence-and-return-events');
       await capture('home');
+      await scanScrollAreas(page, 'home', entry, capture);
       await page.evaluate(() => window.localizationQA.openLanguage());
       await page.locator('.language-picker[open]').waitFor(); await capture('language-picker');
       await scanScrollAreas(page, 'language-picker', entry, capture);
       await page.locator(`.language-picker-options > button[lang="${documentLanguage(locale)}"]`).click();
 
-      for (const view of ['game', 'guide', 'ship', 'card-boss', 'card-ship', 'dossier', 'nft', 'nft-platinum', 'nft-diamond', 'legal-terms', 'legal-privacy', 'settings', 'admin-scenes', 'story-campaign', 'story-boss']) {
+      for (const view of ['game', 'guide', 'ship', 'card-boss', 'card-ship', 'dossier', 'nft', 'nft-platinum', 'nft-diamond', 'legal-terms', 'legal-terms-page', 'legal-privacy', 'settings', 'admin-scenes', 'story-campaign', 'story-boss']) {
         await page.evaluate(view => window.localizationQA.setView(view), view);
         await page.waitForFunction(view => window.localizationQA.view === view && document.querySelector('[data-qa-view]')?.getAttribute('data-qa-view') === view, view);
         await page.evaluate(() => window.scrollTo(0, 0));
@@ -281,6 +348,14 @@ try {
           await page.locator('.premium-battle-preview').waitFor();
           await page.waitForFunction(() => document.querySelectorAll('.premium-battle-preview [role="status"]').length === 0);
           assert.equal(await page.locator('.premium-battle-preview [role="alert"]').count(), 0);
+          const images = await page.locator('.premium-battle-preview img').evaluateAll(async images => {
+            await Promise.all(images.map(image => image.decode()));
+            return images.map(image => ({ source: new URL(image.currentSrc).pathname,
+              width: image.naturalWidth, height: image.naturalHeight, complete: image.complete }));
+          });
+          assert.ok(images.length > 0 && images.every(image => image.complete && image.width > 0 && image.height > 0),
+            `${view}: premium artwork must be decoded before layout measurement`);
+          entry.checks.push({ view, decodedArtwork: images });
           entry.checks.push(`${view}-real-component-synthetic-read-only-response`);
         } else if (view.startsWith('legal-')) {
           await page.locator('.legal-document-content').waitFor();
@@ -288,6 +363,27 @@ try {
           assert.equal(await page.locator('.legal-document-content > *').count(), legalSources.documents[key].length);
           assert.equal(await page.locator('.legal-document-content').getAttribute('lang'), documentLanguage(locale));
           entry.checks.push(`${key}-all-paragraphs`);
+          if (view === 'legal-terms') {
+            const legalContent = page.locator('.terms-dialog > .legal-document-content');
+            const height = await legalContent.evaluate(node => node.scrollHeight);
+            await legalContent.hover(); await page.mouse.wheel(0, height + 200);
+            await page.waitForFunction(() => {
+              const content = document.querySelector('.terms-dialog > .legal-document-content');
+              return content.scrollTop + content.clientHeight >= content.scrollHeight - 3;
+            });
+            await legalContent.focus(); await page.keyboard.press('Control+Home');
+            await page.waitForFunction(() => document.querySelector('.terms-dialog > .legal-document-content').scrollTop <= 3);
+            await page.keyboard.press('Control+End');
+            await page.waitForFunction(() => {
+              const content = document.querySelector('.terms-dialog > .legal-document-content');
+              const last = content.lastElementChild.getBoundingClientRect(), bounds = content.getBoundingClientRect();
+              return content.scrollTop + content.clientHeight >= content.scrollHeight - 3
+                && last.bottom <= Math.min(bounds.bottom, innerHeight) + 3 && last.bottom > Math.max(bounds.top, 0);
+            });
+            await capture('legal-terms-last-paragraph');
+            entry.checks.push('actual-terms-dialog-last-paragraph-reached-by-wheel-and-keyboard');
+            await page.keyboard.press('Control+Home');
+          }
         } else if (view === 'ship') {
           await page.locator('.ship-one-screen').waitFor();
           for (const stage of [1, 2, 3]) {

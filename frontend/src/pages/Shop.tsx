@@ -775,7 +775,7 @@ const Shop = () => {
               <h4>{t(offer.name)}</h4><p>{t(offer.description)}</p>
               {prerequisite && <p><strong>{t("Requires Reinforced Hull")}</strong></p>}
               <span className="offer-purchase-price">{!purchasable && `${t("Planned price")}: `}{piPrice(offer.pricePi, purchasable && shipSaveNetwork === "testnet")}</span>
-              {prerequisite && <span className="offer-purchase-price">{t("Total with Reinforced Hull")}: {piPrice(Math.round((prerequisite.pricePi + offer.pricePi) * 100) / 100, shipSaveNetwork === "testnet")}</span>}
+              {prerequisite && <span className="offer-purchase-price">{t("Total with Reinforced Hull")}: {piPrice(Math.round((prerequisite.pricePi + offer.pricePi) * 100) / 100, purchasable && shipSaveNetwork === "testnet")}</span>}
               <span className={!owned && !purchasable ? "mainnet-ready-badge" : undefined}>{owned || purchasable ? t("Permanent · every mission") : t("MAINNET READY")}</span>
               <strong>{owned ? t("OWNED") : purchasable ? t("NOT OWNED") : t("Locked")}</strong>
               {purchasable && !owned && <TestPiPurchase network={shipSaveNetwork} price={offer.pricePi} disabled={adminMode || isLoading || !catalogReady || Boolean(prerequisite && !inventory?.ownedArmor.includes(prerequisite.id))} reason={prerequisite && !inventory?.ownedArmor.includes(prerequisite.id) ? "Requires Reinforced Hull" : undefined} pending={isLoading && activeProductId === offer.id} status={activeProductId === offer.id ? paymentStatus : undefined} diagnostic={activeProductId === offer.id ? paymentDiagnostic : undefined} onBuy={() => buyPiOffer(offer)} />}

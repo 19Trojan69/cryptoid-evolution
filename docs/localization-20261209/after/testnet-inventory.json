@@ -18969,6 +18969,7 @@
       "language": "en",
       "files": [
         "locales/uiKeys.json",
+        "components/LegalDocument.tsx",
         "components/QuickAccessMenu.tsx",
         "pages/LegalPage.tsx"
       ],
@@ -18976,6 +18977,10 @@
         {
           "file": "locales/uiKeys.json",
           "line": null
+        },
+        {
+          "file": "components/LegalDocument.tsx",
+          "line": 26
         },
         {
           "file": "components/QuickAccessMenu.tsx",
@@ -23426,6 +23431,7 @@
       "language": "en",
       "files": [
         "locales/uiKeys.json",
+        "components/LegalDocument.tsx",
         "components/QuickAccessMenu.tsx",
         "components/TermsDialog.tsx",
         "pages/CinematicHome.tsx",
@@ -23435,6 +23441,10 @@
         {
           "file": "locales/uiKeys.json",
           "line": null
+        },
+        {
+          "file": "components/LegalDocument.tsx",
+          "line": 26
         },
         {
           "file": "components/QuickAccessMenu.tsx",
