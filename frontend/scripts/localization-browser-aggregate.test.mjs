@@ -13,9 +13,34 @@ import {
 import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts';
 import { requireStandaloneReachability } from './localization-browser-wrapper-scope.mjs';
 import { adminAudioSources, adminReceiptFieldSources, adminBrowserEvidenceErrors } from './localization-browser-admin.mjs';
+import { contentVisibilityControlName, requireContentVisibilityEvidence } from './localization-browser-content-visibility.mjs';
 
 const expected = { network: 'testnet', sourceCommit: 'a'.repeat(40) };
 const clone = value => structuredClone(value);
+function contentVisibilityControl() {
+  const ids = ['cv-clipped', 'cv-positive', 'cv-contents-child'];
+  const sample = visible => ({ nativeVisible: Object.fromEntries(ids.map(id => [id, visible])),
+    css: { contentVisibility: 'auto', contain: 'layout paint style' }, displayContents: 'contents',
+    viewport: { width: 500, height: 1000 }, scroll: { x: 0, y: visible ? 4020 : 0 },
+    bounds: { left: 0, right: 320, top: visible ? 0 : 4020, bottom: visible ? 240 : 4260, width: 320, height: 240 },
+    reads: { elementRects: visible ? 9 : 0, rangeRects: visible ? 3 : 0,
+      elementById: Object.fromEntries(ids.map(id => [id, visible ? 1 : 0])),
+      rangeById: Object.fromEntries(ids.map(id => [id, visible ? 1 : 0])) },
+    layout: { visibleTextElements: visible ? 3 : 1, issues: visible ? [
+      { type: 'text-clipped-by-ancestor', elementId: 'cv-clipped', ancestorId: 'cv-clipped-box', axis: 'y', textStart: 25, textEnd: 45, clipStart: 0, clipEnd: 20 },
+      { type: 'text-clipped-by-ancestor', elementId: 'cv-contents-child', ancestorId: 'cv-contents-box', axis: 'y', textStart: 25, textEnd: 45, clipStart: 0, clipEnd: 20 },
+    ] : [] },
+  });
+  return { name: contentVisibilityControlName, passed: true, evidence: { fixture: 'content-visibility-auto-glyphs-v1',
+    before: sample(false), after: sample(true), scroll: { method: 'native-wheel', deltaY: 4020, events: [{ trusted: true, deltaY: 4020 }] } } };
+}
+test('content visibility accepts canonical paint-containing CSS serialization', () => {
+  for (const contain of ['content', 'strict', 'layout paint style']) {
+    const evidence = contentVisibilityControl().evidence;
+    evidence.before.css.contain = evidence.after.css.contain = contain;
+    assert.doesNotThrow(() => requireContentVisibilityEvidence(evidence));
+  }
+});
 function languageRoute(profile) {
   const bounds = (left, top, width, height) => ({ left, top, right: left + width, bottom: top + height, width, height });
   const frame = bounds(0, 0, profile.viewport.width, profile.viewport.height), target = bounds(20, 30, 180, 48);
@@ -121,7 +146,8 @@ function reports() {
       'glyph-clipping-detected-with-empty-pseudo-decoration-positive-control',
       'collection-file-unavailable-no-English-fallback-and-retry',
       'traditional-Chinese-is-not-Simplified-support',
-    ].map(name => ({ name, passed: true })),
+      contentVisibilityControlName,
+    ].map(name => name === contentVisibilityControlName ? contentVisibilityControl() : ({ name, passed: true })),
     cases: supportedLocaleCodes.map(locale => ({
       locale, profile: profile.name, passed: true, failures: [], pageErrors: [],
       ...adminEvidence(locale, profile),
@@ -276,6 +302,22 @@ for (const [name, mutate] of [
   ['language click changed document position', r => { r[0].cases[0].languageRoutes[0].pointer.receipt.documentAfterClick.y = 10; }],
   ['language pointer proof uses another viewport', r => { r[0].cases[0].languageRoutes[0].pointer.armed.viewport.width++; }],
   ['language pointer moves before the click', r => { const s = r[0].cases[0].languageRoutes[0].pointer.armed; s.target.left += 2; s.target.right += 2; s.point.x += 2; }],
+  ['sixth native content-visibility control missing', r => { r[0].negativeTests.pop(); }],
+  ['content-visibility name and flag without measurements', r => { delete r[0].negativeTests.at(-1).evidence; }],
+  ['skipped auto content was forced into element geometry', r => { r[0].negativeTests.at(-1).evidence.before.reads.elementRects = 1; }],
+  ['skipped auto content was forced into glyph geometry', r => { r[0].negativeTests.at(-1).evidence.before.reads.rangeRects = 1; }],
+  ['content-visibility CSS was disabled', r => { r[0].negativeTests.at(-1).evidence.before.css.contentVisibility = 'visible'; }],
+  ['paint containment was removed', r => { r[0].negativeTests.at(-1).evidence.before.css.contain = 'layout style'; }],
+  ['auto fixture never actually skipped by browser', r => { r[0].negativeTests.at(-1).evidence.before.nativeVisible['cv-positive'] = true; }],
+  ['revealed clipped glyphs were ignored', r => { r[0].negativeTests.at(-1).evidence.after.layout.issues.shift(); }],
+  ['painted display contents clipping was ignored', r => { r[0].negativeTests.at(-1).evidence.after.layout.issues.pop(); }],
+  ['painted display contents was replaced', r => { r[0].negativeTests.at(-1).evidence.after.displayContents = 'block'; }],
+  ['clean positive control was never measured', r => { r[0].negativeTests.at(-1).evidence.after.reads.rangeById['cv-positive'] = 0; }],
+  ['content visibility scroll has no trusted input', r => { r[0].negativeTests.at(-1).evidence.scroll.events[0].trusted = false; }],
+  ['content visibility scroll did not move the page', r => { r[0].negativeTests.at(-1).evidence.after.scroll.y = 0; }],
+  ['revealed fixtures stayed outside viewport', r => { r[0].negativeTests.at(-1).evidence.after.bounds.top = 2000; }],
+  ['fabricated clipped glyph issue has no overflowing range', r => { r[0].negativeTests.at(-1).evidence.after.layout.issues[0].textEnd = 19; r[0].negativeTests.at(-1).evidence.after.layout.issues[0].textStart = 0; }],
+  ['geometry totals contradict per-fixture reads', r => { r[0].negativeTests.at(-1).evidence.after.reads.rangeRects = 0; }],
   ['missing real glyph versus empty-decoration control', r => { r[0].negativeTests = r[0].negativeTests.filter(control => control.name !== 'glyph-clipping-detected-with-empty-pseudo-decoration-positive-control'); }],
   ['case error despite pass flag', r => { r[0].cases[0].error = 'stopped'; }],
   ['blocked write attempt', r => { r[0].cases[0].networkSafety.blockedWrites.push({ method: 'POST' }); }],

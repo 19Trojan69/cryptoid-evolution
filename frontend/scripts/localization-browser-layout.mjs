@@ -1,0 +1,164 @@
+/** Runs synchronously in the browser; all measurements remain in CSS pixels. */
+export function measureLayoutDom() {
+  const exclusions = { decorativeBinary: new Set(), screenReaderOnly: new Set() };
+  const clippedAccessibleLabel = element => {
+    for (let node = element; node; node = node.parentElement) {
+      const style = getComputedStyle(node), box = node.getBoundingClientRect();
+      // A one-pixel accessibility label with a zero-area clip has no painted
+      // glyphs. A class name or aria-hidden alone is never sufficient.
+      if (['absolute', 'fixed'].includes(style.position) && box.width <= 1 && box.height <= 1
+        && ['hidden', 'clip'].includes(style.overflow) && /^inset\(50%(?:\s+50%){0,3}\)$/.test(style.clipPath)) {
+        exclusions.screenReaderOnly.add(node); return true;
+      }
+    }
+    return false;
+  };
+  const decorativeBinary = element => {
+    if (/^[01]{16,}$/.test(element.textContent.trim()) && element.closest('[aria-hidden="true"]')) {
+      exclusions.decorativeBinary.add(element); return true;
+    }
+    return false;
+  };
+  const visibilityPreflight = { tested: 0, rejected: 0, geometryCandidates: 0 };
+  const displayed = element => {
+    // Query native paint eligibility before a geometry API can force layout of
+    // content-visibility:auto descendants that the browser currently skips.
+    // Re-evaluate on every measurement so scrolling content into view includes it.
+    if (element.checkVisibility) {
+      visibilityPreflight.tested++;
+      if (!element.checkVisibility({ contentVisibilityAuto: true, checkOpacity: true, checkVisibilityCSS: true })) {
+        visibilityPreflight.rejected++; return false;
+      }
+    }
+    visibilityPreflight.geometryCandidates++;
+    const box = element.getBoundingClientRect(), style = getComputedStyle(element);
+    if (box.width <= 0 || box.height <= 0 || box.bottom <= 0 || box.top >= innerHeight
+      || box.right <= 0 || box.left >= innerWidth || style.visibility === 'hidden' || style.display === 'none'
+      || clippedAccessibleLabel(element) || decorativeBinary(element)) return false;
+    for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+      const bounds = parent.getBoundingClientRect(), clipping = getComputedStyle(parent);
+      if (/(hidden|clip|auto|scroll)/.test(clipping.overflowY) && (box.bottom <= bounds.top || box.top >= bounds.bottom)) return false;
+      if (/(hidden|clip|auto|scroll)/.test(clipping.overflowX) && (box.right <= bounds.left || box.left >= bounds.right)) return false;
+    }
+    return true;
+  };
+  const dialogs = [...document.querySelectorAll('dialog[open], [role="dialog"][aria-modal="true"]')].filter(displayed);
+  const root = dialogs.at(-1) || document.body;
+  const issues = [], scrollBoxMeasurements = [];
+  // A child may report visible overflow while a fixed-height ancestor cuts off its glyphs.
+  // Native scroll ranges count only when they can reveal both ends of the clipped text.
+  const ancestorClips = (element, text) => {
+    const found = [], emitted = new Set();
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.textContent.trim() || getComputedStyle(node.parentElement).visibility === 'hidden'
+        || clippedAccessibleLabel(node.parentElement) || decorativeBinary(node.parentElement)) continue;
+      const range = document.createRange(); range.selectNodeContents(node);
+      for (const rect of range.getClientRects()) {
+        if (!rect.width || !rect.height) continue;
+        const movement = { x: { min: 0, max: 0 }, y: { min: 0, max: 0 } };
+        for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+          const style = getComputedStyle(parent), box = parent.getBoundingClientRect();
+          for (const [axis, overflow, start, end, scroll, maximum] of [
+            ['x', style.overflowX, box.left + parent.clientLeft, box.left + parent.clientLeft + parent.clientWidth,
+              parent.scrollLeft, parent.scrollWidth - parent.clientWidth],
+            ['y', style.overflowY, box.top + parent.clientTop, box.top + parent.clientTop + parent.clientHeight,
+              parent.scrollTop, parent.scrollHeight - parent.clientHeight],
+          ]) {
+            if (/(auto|scroll)/.test(overflow) && maximum > 3) {
+              movement[axis].min -= scroll; movement[axis].max += maximum - scroll;
+            }
+            if (!['hidden', 'clip'].includes(overflow) || (axis === 'x' ? parent.clientWidth : parent.clientHeight) <= 0) continue;
+            const first = axis === 'x' ? rect.left : rect.top, last = axis === 'x' ? rect.right : rect.bottom;
+            if (first >= start - 3 && last <= end + 3) continue;
+            if (first - movement[axis].min >= start - 3 && last - movement[axis].max <= end + 3) continue;
+            const key = axis + ':' + parent.tagName + ':' + parent.id + ':' + parent.className;
+            if (emitted.has(key)) continue;
+            emitted.add(key);
+            found.push({ type: 'text-clipped-by-ancestor', axis, tag: element.tagName, elementId: element.id,
+              text, ancestor: parent.tagName, ancestorId: parent.id, ancestorClass: String(parent.className),
+              textStart: first, textEnd: last, clipStart: start, clipEnd: end });
+          }
+        }
+      }
+    }
+    return found;
+  };
+  let visibleTextElements = 0;
+  for (const element of root.querySelectorAll('button,h1,h2,h3,h4,h5,h6,p,li,dt,dd,figcaption,label,summary,strong,small,b,span,a')) {
+    if (!displayed(element) || !element.textContent.trim()) continue;
+    visibleTextElements++;
+    const style = getComputedStyle(element), box = element.getBoundingClientRect();
+    const text = element.textContent.trim().slice(0, 160);
+    issues.push(...ancestorClips(element, text));
+    // Empty pseudo-element effects can enlarge scrollHeight even while all
+    // text glyphs are inside their clip. Record box overflow, but decide DOM
+    // text clipping only from the actual Range/ancestor geometry above.
+    if (element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 3
+      && ['hidden', 'clip'].includes(style.overflowX)
+      || element.clientHeight > 0 && element.scrollHeight > element.clientHeight + 3
+      && ['hidden', 'clip'].includes(style.overflowY)) {
+      scrollBoxMeasurements.push({ tag: element.tagName, elementId: element.id, text,
+        width: element.clientWidth, height: element.clientHeight, scrollWidth: element.scrollWidth, scrollHeight: element.scrollHeight,
+        beforeContent: getComputedStyle(element, '::before').content, afterContent: getComputedStyle(element, '::after').content });
+    }
+    let horizontalScroller = false;
+    for (let parent = element.parentElement; parent && parent !== document.body; parent = parent.parentElement)
+      if (/(auto|scroll)/.test(getComputedStyle(parent).overflowX) && parent.scrollWidth > parent.clientWidth + 3) horizontalScroller = true;
+    if (!horizontalScroller && (box.left < -3 || box.right > innerWidth + 3))
+      issues.push({ type: 'text-outside-viewport', tag: element.tagName, text, left: box.left, right: box.right });
+  }
+  if (document.documentElement.scrollWidth > innerWidth + 3)
+    issues.push({ type: 'document-horizontal-overflow', width: innerWidth, documentWidth: document.documentElement.scrollWidth });
+  return { width: innerWidth, documentWidth: document.documentElement.scrollWidth, issues, scrollBoxMeasurements, visibleTextElements,
+    visibilityPreflight,
+    language: document.documentElement.lang, fontFamily: getComputedStyle(root).fontFamily,
+    nonPaintedOrDecorativeNodes: { screenReaderOnly: exclusions.screenReaderOnly.size, decorativeBinary: exclusions.decorativeBinary.size },
+    replacementCharacter: root.textContent.includes('\uFFFD') };
+}
+
+/** Separate existing settlement steps so a blocked call has an exact host phase. */
+export async function measureBrowserLayout(page, { evidence = {}, onPhase = () => {} } = {}) {
+  const started = Date.now();
+  evidence.layoutStartedAt = new Date(started).toISOString();
+  evidence.layoutPhases = [];
+  const step = async (phase, run) => {
+    const start = Date.now();
+    const record = { phase, startedAt: new Date(start).toISOString() };
+    evidence.layoutPhases.push(record);
+    onPhase(phase, evidence);
+    try {
+      const value = await run();
+      record.completedAt = new Date().toISOString();
+      record.elapsedMs = Date.now() - start;
+      return value;
+    } catch (error) {
+      record.failedAt = new Date().toISOString();
+      record.elapsedMs = Date.now() - start;
+      record.error = String(error);
+      throw error;
+    }
+  };
+  try {
+    await step('settle-fonts', () => page.evaluate(async () => { await document.fonts.ready; }));
+    await step('settle-finite-transitions', () => page.evaluate(() => {
+      for (const animation of document.getAnimations()) {
+        if (animation.playState === 'running' && Number.isFinite(animation.effect?.getComputedTiming().endTime)) {
+          try { animation.finish(); } catch { /* Keep the original non-finishable lifecycle. */ }
+        }
+      }
+    }));
+    await step('settle-animation-frames', () => page.evaluate(() => new Promise(resolve =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)))));
+    const measured = await step('measurement', () => page.evaluate(measureLayoutDom));
+    evidence.layoutCompletedAt = new Date().toISOString();
+    evidence.layoutElapsedMs = Date.now() - started;
+    onPhase('complete', evidence);
+    return measured;
+  } catch (error) {
+    evidence.layoutFailedAt = new Date().toISOString();
+    evidence.layoutElapsedMs = Date.now() - started;
+    throw error;
+  }
+}

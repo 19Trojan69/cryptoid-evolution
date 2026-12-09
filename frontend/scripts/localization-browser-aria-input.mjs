@@ -154,6 +154,10 @@ export function requireAriaSettingsClickEvidence(evidence) {
 /** No DOM click, force option, implicit scroll, or relaxation of native-dialog checks. */
 export async function nativeAriaSettingsClick(page, { onStep = () => {}, evidence = {} } = {}) {
   Object.assign(evidence, { method: 'native-pointer', implicitScroll: false });
+  // Opening Settings can put this button beneath the existing pointer, starting
+  // its real 1px hover transition before the helper explicitly moves the mouse.
+  onStep('finish-initial-transitions');
+  evidence.initialTransitions = await page.evaluate(waitForAriaSettingsTransitions);
   onStep('measure');
   evidence.prepared = await page.evaluate(inspectAriaSettingsTarget);
   requireAriaSettingsTarget(evidence.prepared);
