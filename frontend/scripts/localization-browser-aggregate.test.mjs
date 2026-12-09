@@ -7,11 +7,12 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
-  aggregateBrowserReports, selectBrowserProfiles, browserEngines, browserProfiles,
+  aggregateBrowserReports, selectBrowserProfiles, selectBrowserLocales, browserEngines, browserProfiles,
   browserViewportProfiles, productionFontSpecs,
 } from './localization-browser-aggregate.mjs';
 import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts';
 import { requireStandaloneReachability } from './localization-browser-wrapper-scope.mjs';
+import { adminAudioSources, adminReceiptFieldSources, adminBrowserEvidenceErrors } from './localization-browser-admin.mjs';
 
 const expected = { network: 'testnet', sourceCommit: 'a'.repeat(40) };
 const clone = value => structuredClone(value);
@@ -57,6 +58,33 @@ function fontEvidence() {
     { url: cssUrl, kind: 'stylesheet', method: 'GET', status: 200, bytes: source.bytes, sha256, requestVariantSha256,
       attempts: [{ attempt: 1, passed: true }], transport: transport('text/css'), sourceCssBindings: [] }] };
 }
+function adminEvidence(locale, profile, network = 'testnet') {
+  const networks = network === 'testnet' ? ['mainnet', 'testnet', 'unknown'] : ['mainnet', 'unknown'];
+  const targets = [['mainnet', 'confirmed'], ['mainnet', 'pending'],
+    ...(network === 'testnet' ? [['testnet', 'confirmed']] : []), ['unknown', 'cancelled']];
+  return {
+    adminReceipts: { actualComponent: true, syntheticOnly: true, visibleNetworks: networks,
+      lists: networks.map(network => ({ network, rows: ['confirmed', 'pending', 'cancelled'].map(status => ({
+        status, text: `synthetic ${locale}: ${status}`, expected: `synthetic ${locale}: ${status}`,
+      })) })),
+      receipts: targets.map(([key, status]) => ({ id: `qa-${key}-${status}`, network: key, status, missingFields: status === 'pending',
+        fields: adminReceiptFieldSources(network).map(source => ({ source,
+          expectedLabel: `synthetic ${locale}: ${source}`, actualLabel: `synthetic ${locale}: ${source}`,
+          expectedValue: `synthetic ${key}: ${status}`, actualValue: `synthetic ${key}: ${status}`,
+        })),
+      })),
+    },
+    ...(network === 'testnet' ? { adminAudio: { actualComponent: true, syntheticOnly: true, audioPlayed: false,
+      blockedAudioActivations: 0,
+      samples: (profile.name === 'portrait' ? [profile.viewport.width, 320] : [profile.viewport.width]).map(width => ({ width,
+        buttons: adminAudioSources.map(source => ({ source, expected: `synthetic ${locale}: ${source}`, actual: `synthetic ${locale}: ${source}`,
+          fits: true, bounds: { left: 0, right: 150, top: 0, bottom: 44, width: 150, height: 44 },
+          glyphs: [{ left: 5, right: 145, top: 10, bottom: 34 }],
+        })),
+      })),
+    } } : {}),
+  };
+}
 function reports() {
   return browserEngines.flatMap(engine => browserViewportProfiles.map(profile => ({
     ...expected, schemaVersion: 2, engine, profileFilter: profile.name, profiles: [clone(profile)], mode: 'profile-matrix',
@@ -73,6 +101,7 @@ function reports() {
     ].map(name => ({ name, passed: true })),
     cases: supportedLocaleCodes.map(locale => ({
       locale, profile: profile.name, passed: true, failures: [], pageErrors: [],
+      ...adminEvidence(locale, profile),
       networkSafety: { blockedWrites: [], unexpectedApi: [] }, transport: [{ method: 'GET' }],
       fonts: productionFontSpecs.map(font => ({ font, loaded: true, registered: true, faceCount: 1 })), layouts: [{ issues: [] }],
       checks: ['first-start-regional-device-language', 'manual-picker-all19-persistence-and-return-events',
@@ -80,6 +109,8 @@ function reports() {
         'actual-guest-hud-and-paused-weapon-drawer', 'all-three-ship-stages-and-expanded-details',
         'all-354-nft-texts-loaded-and-14-visual-examples', 'terms-geometry-and-desktop-native-wheel-keyboard-scopes-verified',
         'actual-cloaked-pseudo-label-localized', 'all-four-settings-sections',
+        'actual-admin-receipts-all-visible-networks-and-fallback-values',
+        'actual-admin-audio-labels-and-button-glyph-bounds-without-playback',
         'actual-guest-galaxy-map-all10-region-titles-and-read-only-station-dialogs',
         'both-public-wrapper-pages-localized-including-titles-parameters-controls-and-manual-persistence'],
       languageRoutes: Array.from({ length: 3 }, () => ({ route: 'quick-access/settings/language', actualProductionControls: true,
@@ -124,6 +155,27 @@ test('shared profiles and fonts retain exact production measurement identities',
   assert.deepEqual(productionFontSpecs, ['400 16px "DM Mono"', '600 16px "Oxanium"', '600 16px "Rajdhani"', '400 16px "Space Grotesk"']);
   assert.ok(Object.isFrozen(browserViewportProfiles)); assert.ok(Object.isFrozen(browserViewportProfiles[0].viewport));
 });
+
+test('Mainnet receipt scope retains its two networks and excludes the unavailable audio checks view', () => {
+  const profile = browserViewportProfiles[0], entry = adminEvidence('de', profile, 'mainnet');
+  assert.equal(adminReceiptFieldSources('mainnet').length, 31);
+  assert.equal(adminReceiptFieldSources('testnet').length, 25);
+  assert.equal(adminAudioSources.length, 17);
+  assert.deepEqual(adminBrowserEvidenceErrors(entry, { network: 'mainnet', profile }), []);
+  entry.adminAudio = adminEvidence('de', profile).adminAudio;
+  assert.ok(adminBrowserEvidenceErrors(entry, { network: 'mainnet', profile }).length > 0);
+});
+
+test('targeted smoke languages never filter a full nineteen-language matrix', () => {
+  assert.deepEqual(selectBrowserLocales(false), supportedLocaleCodes);
+  assert.deepEqual(selectBrowserLocales(true), ['en']);
+  for (const locale of supportedLocaleCodes) {
+    assert.deepEqual(selectBrowserLocales(true, locale), [locale]);
+    assert.throws(() => selectBrowserLocales(false, locale), /requires smoke mode/);
+  }
+  for (const value of ['', 'fr,de', 'de-AT', 'zh-Hant', 'FR', ' fr'])
+    assert.throws(() => selectBrowserLocales(true, value), /supported language/);
+});
 test('profile selection is exact; smoke and full mode keep their declared scope', () => {
   assert.deepEqual(selectBrowserProfiles(browserViewportProfiles, undefined, false), browserViewportProfiles);
   assert.deepEqual(selectBrowserProfiles(browserViewportProfiles, undefined, true), [browserViewportProfiles[0]]);
@@ -157,6 +209,23 @@ for (const [name, mutate] of [
   ['report lacks explicit error list', r => { delete r[0].errors; }],
   ['unknown report schema', r => { r[0].schemaVersion = 99; }],
   ['runtime language fallback', r => { r[0].cases[0].failures.push({ source: 'missing' }); }],
+  ['missing actual receipt observations', r => { delete r[0].cases[0].adminReceipts; }],
+  ['receipt scope lacks an exposed network', r => { r[0].cases[0].adminReceipts.visibleNetworks.pop(); }],
+  ['receipt list lacks a status', r => { r[0].cases[0].adminReceipts.lists[0].rows.pop(); }],
+  ['untranslated receipt status', r => { r[0].cases[0].adminReceipts.lists[0].rows[0].text = 'raw source'; }],
+  ['missing receipt fallback scenario', r => { r[0].cases[0].adminReceipts.receipts.splice(1, 1); }],
+  ['wrong receipt identity', r => { r[0].cases[0].adminReceipts.receipts[0].status = 'pending'; }],
+  ['missing receipt field', r => { r[0].cases[0].adminReceipts.receipts[0].fields.pop(); }],
+  ['untranslated receipt field label', r => { r[0].cases[0].adminReceipts.receipts[0].fields[0].actualLabel = 'Produkt'; }],
+  ['raw missing-field fallback value', r => { r[0].cases[0].adminReceipts.receipts[1].fields[0].actualValue = 'Not recorded'; }],
+  ['missing actual audio view', r => { delete r[0].cases[0].adminAudio; }],
+  ['audio playback attempted', r => { r[0].cases[0].adminAudio.blockedAudioActivations = 1; }],
+  ['audio playback claimed', r => { r[0].cases[0].adminAudio.audioPlayed = true; }],
+  ['audio narrow viewport omitted', r => { r[0].cases[0].adminAudio.samples.pop(); }],
+  ['audio label omitted', r => { r[0].cases[0].adminAudio.samples[0].buttons.pop(); }],
+  ['audio label untranslated', r => { r[0].cases[0].adminAudio.samples[0].buttons[0].actual = 'raw source'; }],
+  ['audio glyph outside its button despite pass flag', r => { r[0].cases[0].adminAudio.samples[0].buttons[0].glyphs[0].right = 300; }],
+  ['audio button too short to reach', r => { r[0].cases[0].adminAudio.samples[0].buttons[0].bounds.height = 20; }],
   ['browser exception', r => { r[0].cases[0].pageErrors.push('render failure'); }],
   ['missing original stylesheet bytes', r => { delete r[0].originalFontStylesheets; }],
   ['missing explicit font evidence verdict', r => { delete r[0].originalFontEvidenceErrors; }],

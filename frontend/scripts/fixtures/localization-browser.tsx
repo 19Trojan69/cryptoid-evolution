@@ -18,7 +18,7 @@ import '../../src/cockpitMenus.css';
 import '../../src/pages/admin.css';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createMemoryRouter, RouterProvider } from 'react-router-dom';
+import { createMemoryRouter, RouterProvider, useSearchParams } from 'react-router-dom';
 import { getLocalizationFailures, reportLocalizationFailure, resetLocalizationFailures, useLocale } from '../../src/i18n';
 import { documentLanguage, supportedLocaleCodes } from '../../src/locales/config';
 import { axiosClient } from '../../src/lib/axiosClient';
@@ -38,7 +38,7 @@ import { bossCard, shipCard } from '../../src/pages/collectionData';
 import { useCollectionLore, CollectionLoreStatus } from '../../src/pages/useCollectionLore';
 import { exportCollectionCard } from '../../src/pages/collectionExport';
 import ShipSelectionPanel from '../../src/pages/ShipSelectionPanel';
-import { playerSkins, shipSaveNetwork } from '../../src/pages/shipFleet';
+import { ADMIN_MODE_KEY, playerSkins, shipSaveNetwork } from '../../src/pages/shipFleet';
 import { hangarCatalog } from '../../../backend/src/hangarCatalog';
 import NftLocalizedText, { useNftCopy } from '../../src/pages/NftLocalizedText';
 import nftSources from '../../src/locales/nft/sources.json';
@@ -46,6 +46,10 @@ import PremiumBossNftPreview from '../../src/pages/PremiumBossNftPreview';
 import { premiumBossCard } from '../../../backend/src/premiumBossNft';
 import SystemSettings from '../../src/pages/SystemSettings';
 import AdminStoryScenes from '../../src/pages/AdminStoryScenes';
+import AdminPage from '../../src/pages/AdminPage';
+import adminPageSource from '../../src/pages/AdminPage.tsx?raw';
+import { adminText } from '../../src/adminLocale';
+import { updateOwnerLifecycleAccess } from '../../src/lib/ownerLifecycle';
 import { createCinematic } from '../../src/pages/story/cinematic.js';
 import { storyScenes, type StoryScene } from '../../src/pages/story/storyScenes';
 import { loadStorySubtitles, storyCues } from '../../src/pages/story/storyCaptions';
@@ -56,12 +60,118 @@ import { bossLore } from '../../src/pages/bossLore';
 
 const noop = () => {};
 const transport: { method: string; path: string }[] = [];
+
+type AdminFixtureNetwork = 'mainnet' | 'testnet' | 'unknown';
+type AdminFixtureStatus = 'confirmed' | 'pending' | 'cancelled';
+const adminFixtureState = { active: false, section: null as 'payments' | 'checks' | null, blockedAudioActivations: 0 };
+const adminFixtureNetworks: AdminFixtureNetwork[] = ['mainnet', 'testnet', 'unknown'];
+const adminFixtureStatuses: AdminFixtureStatus[] = ['confirmed', 'pending', 'cancelled'];
+const adminAudioTable = adminPageSource.match(/const audioTests = \[([\s\S]*?)\] as const;/)?.[1];
+if (!adminAudioTable) throw Error('Actual AdminPage audio source table is unavailable');
+const adminAudioSources = [...adminAudioTable.matchAll(/\[\s*"([^"]+)"\s*,\s*"[^"]+"\s*\]/g)].map(match => match[1]);
+const receiptStart = adminPageSource.indexOf('["Produkt", selectedPayment.productName]');
+const receiptEnd = adminPageSource.indexOf('].map(([label, value])', receiptStart);
+if (receiptStart < 0 || receiptEnd < receiptStart) throw Error('Actual AdminPage receipt source table is unavailable');
+const adminReceiptSources = [...adminPageSource.slice(receiptStart, receiptEnd).matchAll(/\[\s*"([^"]+)"\s*,/g)].map(match => match[1]);
+
+function syntheticAdminPayment(networkKey: AdminFixtureNetwork, status: AdminFixtureStatus) {
+  const missing = status === 'pending', testPayment = networkKey === 'testnet';
+  const priced = !missing && !testPayment;
+  const createdAt = missing ? null : '2026-12-09T12:30:00.000Z';
+  const receivedAt = missing ? null : '2026-12-09T12:31:00.000Z';
+  return {
+    id: 'qa-' + networkKey + '-' + status,
+    username: missing ? null : 'LOCALIZATION_QA', quantity: missing ? null : 2,
+    network: networkKey === 'mainnet' ? 'Pi Network' : testPayment ? 'Pi Testnet' : 'unknown',
+    status, productId: 'qa-grey-scout', productName: 'GREY SCOUT', userUid: 'qa-owner-0001',
+    amountPi: missing ? null : 1.25, createdAt, approvedAt: createdAt, completedAt: receivedAt, receivedAt,
+    receiptSource: missing ? null : 'QA-FIXTURE', txid: missing ? null : '1'.repeat(64),
+    fromAddress: missing ? null : 'G' + 'A'.repeat(55), toAddress: missing ? null : 'G' + 'B'.repeat(55),
+    memo: missing ? '' : 'QA-RECEIPT-0001', valuation: null,
+    purchasePrice: { availability: testPayment ? 'test_payment' : priced ? 'available' : 'unavailable',
+      purchaseAt: createdAt, usdPerPi: priced ? 0.8 : null, eurPerPi: priced ? 0.75 : null,
+      usdAmount: priced ? 1 : null, eurAmount: priced ? 0.9375 : null,
+      source: priced ? 'QA-QUOTE' : null, quotedAt: priced ? createdAt : null, eurMethod: priced ? 'provider_quote' : null },
+    receiptPrice: { availability: priced ? 'available' : 'unavailable', receivedAt,
+      usdPerPi: priced ? 0.82 : null, eurPerPi: priced ? 0.76 : null,
+      usdAmount: priced ? 1.025 : null, eurAmount: priced ? 0.95 : null,
+      source: priced ? 'QA-RECEIPT-QUOTE' : null, quotedAt: priced ? receivedAt : null },
+  };
+}
+const adminReceiptCases = adminFixtureNetworks.flatMap(networkKey => adminFixtureStatuses.map(status => ({
+  networkKey, status, missingFields: status === 'pending', payment: syntheticAdminPayment(networkKey, status),
+})));
+
+function adminLedger(params: Record<string, unknown> | undefined) {
+  const network = String(params?.network ?? 'mainnet'), status = String(params?.status ?? 'all');
+  const payments = adminReceiptCases.filter(item => item.networkKey === network && (status === 'all' || item.status === status)).map(item => item.payment);
+  return { payments, total: payments.length, page: 1, pageSize: 25,
+    summary: adminFixtureNetworks.map(network => ({ _id: network, total: 3, confirmed: 1, confirmedPi: 1.25, missingAmounts: 1 })) };
+}
+
+/** Expected values are data assertions; AdminPage alone supplies every rendered receipt row. */
+function expectedReceiptFields(payment: ReturnType<typeof syntheticAdminPayment>, locale: ReturnType<typeof useLocale>['locale']) {
+  const t = (source: string) => adminText(source, {}, locale);
+  const number = (value: number | null) => value === null ? t('Nicht dokumentiert') : value.toLocaleString(locale, { maximumFractionDigits: 7 });
+  const date = (value: string | null) => value === null ? t('Nicht dokumentiert')
+    : new Date(value).toLocaleString(locale, { timeZone: 'Europe/Vienna', timeZoneName: 'shortOffset' });
+  const absent = (value: string | null, source: string) => value || t(source);
+  const values: Record<string, string> = {
+    'Produkt': payment.productName, 'Product ID': payment.productId, 'Quantity': number(payment.quantity),
+    'Username': absent(payment.username, 'Not recorded'), 'Purchase time': date(payment.purchasePrice.purchaseAt),
+    'Pi-Kurs am Wallet-Eingang (EUR)': number(payment.receiptPrice.eurPerPi),
+    'Eingangsgegenwert (EUR)': number(payment.receiptPrice.eurAmount),
+    'Pi-Kurs am Wallet-Eingang (USD)': number(payment.receiptPrice.usdPerPi),
+    'Eingangsgegenwert (USD)': number(payment.receiptPrice.usdAmount),
+    'Kursquelle am Wallet-Eingang': absent(payment.receiptPrice.source, 'Not available'),
+    'Kurszeit am Wallet-Eingang': date(payment.receiptPrice.quotedAt),
+    'Historical Pi price (USD)': number(payment.purchasePrice.usdPerPi),
+    'Historical Pi price (EUR)': number(payment.purchasePrice.eurPerPi),
+    'Purchase value (USD)': number(payment.purchasePrice.usdAmount),
+    'Purchase value (EUR)': number(payment.purchasePrice.eurAmount),
+    'Price source': absent(payment.purchasePrice.source, 'Not available'),
+    'Price timestamp': date(payment.purchasePrice.quotedAt),
+    'Historical price': t(payment.purchasePrice.availability === 'test_payment' ? 'Test payment: no monetary value'
+      : payment.purchasePrice.availability === 'available' ? 'Available' : 'Not available'),
+    'EUR method': t(payment.purchasePrice.eurMethod === 'provider_quote' ? 'Direct EUR quote from provider' : 'Not available'),
+    'Status': t({ confirmed: 'Bestätigt', pending: 'Offen', cancelled: 'Storniert' }[payment.status]),
+    'Netzwerk': t(payment.network === 'Pi Network' ? 'Mainnet' : payment.network === 'Pi Testnet' ? 'Testnet' : 'Ungeklärt'),
+    'Betrag': number(payment.amountPi) + (payment.amountPi === null ? '' : payment.network === 'Pi Testnet' ? ' Test-Pi' : ' Pi'),
+    'Wallet-Eingang': date(payment.receivedAt), 'Zahlung angelegt': date(payment.createdAt), 'App-Abschluss': date(payment.completedAt),
+    'Pi-Zahlungs-ID': payment.id, 'Blockchain-TXID': absent(payment.txid, 'Not recorded'),
+    'Sender-Wallet': absent(payment.fromAddress, 'Not recorded'), 'Empfänger-Wallet': absent(payment.toAddress, 'Not recorded'),
+    'Pi-Konto-ID': payment.userUid, 'Beschreibung': payment.memo || '—',
+  };
+  return adminReceiptSources.map(source => {
+    if (!Object.hasOwn(values, source)) throw Error('Receipt expectation missing for ' + source);
+    return { source, label: t(source), value: values[source] };
+  });
+}
+
+function adminFixtureEvidence(locale: ReturnType<typeof useLocale>['locale']) {
+  return {
+    active: adminFixtureState.active, section: adminFixtureState.section, syntheticOnly: true as const,
+    visibleNetworks: shipSaveNetwork === 'mainnet' ? ['mainnet', 'unknown'] : adminFixtureNetworks,
+    audioPlayback: 'blocked-before-handler' as const, blockedAudioActivations: adminFixtureState.blockedAudioActivations,
+    audioLabels: adminAudioSources.map(source => ({ source, text: adminText(source, {}, locale) })),
+    receipts: adminReceiptCases.map(item => ({ id: item.payment.id, ...item, fields: expectedReceiptFields(item.payment, locale) })),
+  };
+}
+
 axiosClient.defaults.adapter = async config => {
   const method = String(config.method ?? 'get').toUpperCase();
   const path = config.url ?? '';
   transport.push({ method, path });
   if (method !== 'GET') throw new Error('Writes forbidden in localization fixture');
-  const data = path === '/user/me' ? { user: null, canAdmin: false, adminMode: false }
+  if (path.startsWith('/admin/') && adminFixtureState.active && !['/admin/status', '/admin/payments'].includes(path))
+    throw new Error('Unexpected admin read in localization fixture: ' + path);
+  const data = path === '/user/me' ? adminFixtureState.active
+    ? { user: { uid: 'qa-owner-0001', username: 'LOCALIZATION_QA', roles: [] }, canAdmin: true, adminMode: false }
+    : { user: null, canAdmin: false, adminMode: false }
+    : path === '/admin/status' && adminFixtureState.active ? { canAdmin: true, username: 'LOCALIZATION_QA',
+      services: { database: true, mainnetPayments: true, testnetPayments: false },
+      game: { sections: 500, levels: 50, bosses: 50, ships: 20, stages: 3 } }
+    : path === '/admin/payments' && adminFixtureState.active ? adminLedger(config.params)
     : path === '/galaxy-minigames' ? { owner: null, levels: Array.from({ length: 40 }, (_, index) => (index + 1) * 5), stations: [],
       labels: { ...arcadePanelLabels(arcadeLocale(String(config.params?.lang ?? 'en'))), stickers: arcadeStickerLabels(arcadeLocale(String(config.params?.lang ?? 'en'))) } }
     : path.includes('catalog') ? { offers: hangarCatalog, mainnetReleased: false }
@@ -70,6 +180,40 @@ axiosClient.defaults.adapter = async config => {
     : {};
   return { data, status: 200, statusText: 'OK', headers: {}, config };
 };
+
+
+/** Exercise the real route and auth hook using only this fixture's in-memory GET transport. */
+function AdminSurface({ section }: { section: 'payments' | 'checks' }) {
+  const [params, setParams] = useSearchParams();
+  const [prepared, setPrepared] = useState(false);
+  useEffect(() => {
+    const previousSession = localStorage.getItem('cryptoid_pi_session');
+    const previousMode = sessionStorage.getItem(ADMIN_MODE_KEY);
+    adminFixtureState.active = true; adminFixtureState.section = section; adminFixtureState.blockedAudioActivations = 0;
+    localStorage.setItem('cryptoid_pi_session', 'localization-fixture-only');
+    setPrepared(true);
+    return () => {
+      adminFixtureState.active = false; adminFixtureState.section = null;
+      if (previousSession === null) localStorage.removeItem('cryptoid_pi_session');
+      else localStorage.setItem('cryptoid_pi_session', previousSession);
+      if (previousMode === null) sessionStorage.removeItem(ADMIN_MODE_KEY);
+      else sessionStorage.setItem(ADMIN_MODE_KEY, previousMode);
+      updateOwnerLifecycleAccess(false);
+    };
+  }, [section]);
+  useEffect(() => {
+    if (params.get('view') !== section) setParams({ view: section }, { replace: true });
+  }, [params, section, setParams]);
+  return <div data-qa-admin-view={section} data-qa-admin-session={prepared ? 'synthetic' : 'pending'}
+    onClickCapture={event => {
+      if (event.target instanceof Element && event.target.closest('.admin-sound-grid > button')) {
+        event.preventDefault(); event.stopPropagation(); adminFixtureState.blockedAudioActivations++;
+      }
+    }}
+    onSubmitCapture={event => { event.preventDefault(); event.stopPropagation(); }}>
+    {prepared && params.get('view') === section && <AdminPage/>}
+  </div>;
+}
 
 function Card({ boss }: { boss: boolean }) {
   const { locale } = useLocale();
@@ -212,6 +356,7 @@ function App() {
     view, setView, choose: selected.choose,
     failures: getLocalizationFailures, resetFailures: resetLocalizationFailures,
     transport: () => transport, supported: supportedLocaleCodes, network: shipSaveNetwork,
+    adminFixtureEvidence: () => adminFixtureEvidence(selected.locale),
     gameDiagnostics: () => JSON.parse(localStorage.getItem(GAME_DIAGNOSTICS_KEY) ?? '[]'),
   };
   const close = () => setView('home');
@@ -237,6 +382,8 @@ function App() {
       <section className="system-menu-panel"><SystemSettings musicVolume={0} effectsVolume={0} changeMusicVolume={noop}
         changeEffectsVolume={noop} idPrefix="localization" initialSection="language" compactMobile/></section>
     </div></HomeSurface>}
+    {view === 'admin-receipts' && <AdminSurface section="payments"/>}
+    {view === 'admin-checks' && shipSaveNetwork === 'testnet' && <AdminSurface section="checks"/>}
     {view === 'admin-scenes' && <main className="admin-shell"><AdminStoryScenes onStartPreview={noop}/></main>}
     {view === 'story-campaign' && <StoryFrame scene="campaign"/>}
     {view === 'story-boss' && <StoryFrame scene="drazevorn"/>}
@@ -251,6 +398,7 @@ declare global {
     locale: string; automatic: boolean; view: string; setView(view: string): void;
     choose: ReturnType<typeof useLocale>['choose']; failures: typeof getLocalizationFailures;
     resetFailures: typeof resetLocalizationFailures; transport(): typeof transport; supported: readonly string[]; network: string;
+    adminFixtureEvidence(): ReturnType<typeof adminFixtureEvidence>;
     gameDiagnostics(): { reason: string; errorName: string; frameMs?: number }[];
     exportCard?: () => Promise<{ bytes: number; width: number; height: number; type: string }>;
   }; }

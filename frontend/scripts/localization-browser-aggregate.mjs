@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts';
 import { requireStandaloneViewportEvidence, requireStandaloneReachability } from './localization-browser-wrapper-scope.mjs';
 import { originalFontEvidenceErrors } from './localization-browser-fonts.mjs';
+import { adminBrowserEvidenceErrors } from './localization-browser-admin.mjs';
 
 export const browserEngines = Object.freeze(['chromium', 'webkit']);
 export const browserViewportProfiles = Object.freeze([
@@ -33,6 +34,7 @@ const requiredChecks = Object.freeze([
   'terms-geometry-and-desktop-native-wheel-keyboard-scopes-verified',
   'actual-cloaked-pseudo-label-localized',
   'all-four-settings-sections',
+  'actual-admin-receipts-all-visible-networks-and-fallback-values',
   'both-public-wrapper-pages-localized-including-titles-parameters-controls-and-manual-persistence',
 ]);
 // Reviewed map-only source names. A new or changed region requires its own
@@ -83,6 +85,12 @@ const nativeKeyEventsVerified = events => Array.isArray(events) && events.length
   && events.every((event, index) => record(event) && event.key === ['Home', 'End'][index]
     && event.code === event.key && event.ctrlKey === false && event.defaultPrevented === false);
 /** Individual viewport jobs never imply a complete release matrix. */
+export function selectBrowserLocales(smoke, requested) {
+  if (requested !== undefined && (!smoke || !supportedLocaleCodes.includes(requested)))
+    throw new Error('CRYPTOID_BROWSER_SMOKE_LOCALE requires smoke mode and one supported language');
+  return smoke ? [requested ?? 'en'] : [...supportedLocaleCodes];
+}
+
 export function selectBrowserProfiles(profiles, requested, smoke) {
   if (requested !== undefined && !browserProfiles.includes(requested)) {
     throw new Error('CRYPTOID_BROWSER_PROFILE must be portrait, landscape or desktop');
@@ -142,6 +150,10 @@ export function aggregateBrowserReports(reports, options = {}) {
       scoped(Array.isArray(entry.layouts) && entry.layouts.length > 0
         && entry.layouts.every(layout => record(layout) && empty(layout.issues)), `${entry.locale}: layout errors or missing measurements`);
       scoped(Array.isArray(entry.checks) && requiredChecks.every(name => entry.checks.includes(name)), `${entry.locale}: required surface checks missing`);
+      for (const error of adminBrowserEvidenceErrors(entry, { network, profile: expectedProfile }))
+        scoped(false, `${entry.locale}: ${error}`);
+      if (network === 'testnet') scoped(entry.checks?.includes('actual-admin-audio-labels-and-button-glyph-bounds-without-playback'),
+        `${entry.locale}: actual audio checks view was not verified`);
       scoped(Array.isArray(entry.languageRoutes) && entry.languageRoutes.length === 3
         && entry.languageRoutes.every(route => record(route) && route.route === 'quick-access/settings/language'
           && route.actualProductionControls === true && route.quickAccessPaused === true

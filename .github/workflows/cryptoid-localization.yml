@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   localization:
     runs-on: ubuntu-24.04
@@ -111,6 +115,7 @@ jobs:
             localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/story-campaign.png
             localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/ship-stage-3.png
             localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/game-weapon-dialog.png
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/admin-receipts-*.png
             localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/galaxy-narrow-320.png
             localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/legal-terms-geometry-last-paragraph.png
             localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/standalone-mobile-initial.png
