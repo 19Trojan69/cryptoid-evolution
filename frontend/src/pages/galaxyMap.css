@@ -345,3 +345,10 @@
   }
   .galaxy-toolbar h1 { line-height: 1.2; }
 }
+
+/* Use the free space below each mini-game node for long translated stage labels. */
+.galaxy-mini small {
+  width: max-content;
+  max-width: min(128px, calc(44vw - 28px));
+  hyphens: auto;
+}

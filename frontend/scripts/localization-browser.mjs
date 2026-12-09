@@ -6,7 +6,9 @@ import { createServer } from 'vite';
 import { chromium, webkit } from 'playwright';
 import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts';
 import { browserViewportProfiles, productionFontSpecs, selectBrowserProfiles } from './localization-browser-aggregate.mjs';
-import { createOriginalFontCache, originalFontUrl } from './localization-browser-fonts.mjs';
+import { createOriginalFontCache, loadRegisteredProductionFonts, originalFontUrl } from './localization-browser-fonts.mjs';
+import { nativeDialogClick } from './localization-browser-input.mjs';
+import { openProductionLanguagePicker, closeProductionLanguageSettings } from './localization-browser-language-route.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const engine = process.env.CRYPTOID_BROWSER_ENGINE || 'chromium';
@@ -104,33 +106,63 @@ async function boot(page, navigate = true) {
       if (navigate) await page.goto(url, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => Boolean(window.localizationQA), undefined, { timeout: 60000 });
       await page.locator('.cinematic-home-content').waitFor();
-      await page.evaluate(() => document.fonts.ready);
+      await verifyFonts(page);
     })()]);
   } finally { page.off('pageerror', onError); }
 }
 
 async function verifyFonts(page) {
-  const fonts = await page.evaluate(async requested => {
-    return Promise.all(requested.map(async font => {
-      try {
-        const faces = await document.fonts.load(font, 'Cryptoid Evolution');
-        return { font, loaded: faces.length > 0 && faces.every(face => face.status === 'loaded') };
-      } catch (error) { return { font, loaded: false, error: String(error) }; }
-    }));
-  }, productionFontSpecs);
+  const fonts = await page.evaluate(loadRegisteredProductionFonts, { requested: productionFontSpecs });
   assert.ok(fonts.every(font => font.loaded), `Production webfonts unavailable: ${JSON.stringify(fonts)}`);
   return fonts;
 }
 
-async function choose(page, locale) {
-  await page.evaluate(() => window.localizationQA.openLanguage());
+async function closeContext(context) {
+  if (!context) return;
+  try {
+    // Route fetches belong to their receiving context. Finish them before
+    // closing it; otherwise disposal itself creates a false network failure.
+    await serveOriginalFont.drain();
+    for (const page of context.pages()) {
+      if (page.isClosed()) continue;
+      await page.evaluate(async () => {
+        let timer;
+        try {
+          await Promise.race([document.fonts.ready, new Promise((_, reject) => {
+            timer = setTimeout(() => reject(Error('FontFaceSet did not settle before context close')), 35000);
+          })]);
+        } finally { clearTimeout(timer); }
+      });
+    }
+    await serveOriginalFont.drain();
+  } finally { await context.close(); }
+}
+
+async function clickControl(page, locator, entry) {
+  if (await locator.evaluate(element => Boolean(element.closest('dialog[open]')))) {
+    const evidence = await nativeDialogClick(page, locator);
+    if (entry) (entry.nativeDialogInteractions ??= []).push(evidence);
+    return evidence;
+  }
+  await locator.click();
+}
+
+async function openLanguage(page, entry) {
+  const route = await openProductionLanguagePicker(page);
+  if (entry) (entry.languageRoutes ??= []).push(route);
+  return route;
+}
+
+async function choose(page, locale, entry) {
+  const route = await openLanguage(page, entry);
   await page.locator('.language-picker[open]').waitFor();
   const options = page.locator('.language-picker-options > button[lang]');
   assert.equal(await options.count(), 19, 'All and only the active 19 languages must be selectable');
-  await page.locator(`.language-picker-options > button[lang="${documentLanguage(locale)}"]`).click();
+  await clickControl(page, page.locator(`.language-picker-options > button[lang="${documentLanguage(locale)}"]`), entry);
   await page.waitForFunction(({ code, tag }) => document.documentElement.lang === tag && window.localizationQA.locale === code, { code: locale, tag: documentLanguage(locale) });
   await page.locator('.language-picker[open]').waitFor({ state: 'detached' });
   assert.equal(await page.evaluate(() => localStorage.getItem('cryptoid_language')), locale);
+  route.closed = await closeProductionLanguageSettings(page);
 }
 
 const readScrollState = node => node.evaluate(element => {
@@ -172,7 +204,7 @@ async function nativeInputProbe(profile) {
   const context = await contextFor('en-GB', { viewport: profile.viewport, isMobile: profile.isMobile, hasTouch: profile.hasTouch });
   const page = await context.newPage();
   const result = { profile, wheelSupportedByPlaywright: !(engine === 'webkit' && profile.isMobile),
-    ctrlHome: false, ctrlEnd: false, observations: [], keyboardEvents: [] };
+    keys: { home: 'Home', end: 'End' }, home: false, end: false, observations: [], keyboardEvents: [] };
   try {
     await page.setContent('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><div id="native-scroll-control" tabindex="0" style="height:160px;width:240px;overflow:auto"><div style="height:4000px">0</div></div>');
     await page.bringToFront();
@@ -184,13 +216,13 @@ async function nativeInputProbe(profile) {
         key: event.key, code: event.code, ctrlKey: event.ctrlKey, defaultPrevented: event.defaultPrevented })));
     });
     await settledScroll(control);
-    for (const [key, target, field] of [['Control+Home', 'start', 'ctrlHome'], ['Control+End', 'end', 'ctrlEnd']]) {
+    for (const [key, target, field] of [['Home', 'start', 'home'], ['End', 'end', 'end']]) {
       await page.keyboard.press(key);
       try { result.observations.push({ key, ...await settledScroll(control, target, 2000) }); result[field] = true; }
       catch (error) { result.observations.push({ key, error: String(error), ...await readScrollState(control) }); }
     }
     result.keyboardEvents = await page.evaluate(() => window.nativeInputEvents);
-  } finally { await context.close(); }
+  } finally { await closeContext(context); }
   nativeProbeCache.set(key, result); report.nativeInputProbes.push(result); save();
   return result;
 }
@@ -210,9 +242,9 @@ async function verifyTermsInput(page, profile, locale, entry, capture) {
   entry.nativeInputCapability = await nativeInputProbe(profile);
   const desktopProfile = { ...profile, isMobile: false, hasTouch: false };
   const probe = await nativeInputProbe(desktopProfile);
-  assert.ok(probe.ctrlHome && probe.ctrlEnd, `Desktop input control failed independently of the app: ${JSON.stringify(probe)}`);
+  assert.ok(probe.home && probe.end, `Desktop input control failed independently of the app: ${JSON.stringify(probe)}`);
   let extraContext, nativePage = page;
-  const input = { profile: desktopProfile, wheel: [], keyboard: [], wheelReachedEnd: false,
+  const input = { profile: desktopProfile, keys: { home: 'Home', end: 'End' }, nativeControl: probe, wheel: [], keyboard: [], wheelReachedEnd: false,
     keyboardHomeReached: false, keyboardEndReached: false, lastParagraphVisible: false,
     localizationFailures: [], pageErrors: [], networkSafety: { blockedWrites: [], unexpectedApi: [] } };
   entry.termsScroll.nativeDesktopInput = input;
@@ -267,13 +299,13 @@ async function verifyTermsInput(page, profile, locale, entry, capture) {
     assert.equal(await nativeContent.evaluate(element => document.activeElement === element), true);
     await settledScroll(nativeContent);
     entry.phase = 'legal-terms/desktop-keyboard-home';
-    await nativePage.keyboard.press('Control+Home');
-    input.keyboard.push({ key: 'Control+Home', ...await settledScroll(nativeContent, 'start') });
+    await nativePage.keyboard.press('Home');
+    input.keyboard.push({ key: 'Home', ...await settledScroll(nativeContent, 'start') });
     input.keyboardHomeReached = true;
     entry.phase = 'legal-terms/desktop-keyboard-end';
-    await nativePage.keyboard.press('Control+End');
+    await nativePage.keyboard.press('End');
     const keyboardEnd = await settledScroll(nativeContent, 'end');
-    input.keyboard.push({ key: 'Control+End', ...keyboardEnd });
+    input.keyboard.push({ key: 'End', ...keyboardEnd });
     input.keyboardEvents = await nativePage.evaluate(() => window.termsKeyboardEvents);
     assert.ok(lastParagraphVisible(keyboardEnd)); input.keyboardEndReached = true; input.lastParagraphVisible = true;
     await capture('legal-terms-desktop-native-last-paragraph', nativePage);
@@ -281,7 +313,7 @@ async function verifyTermsInput(page, profile, locale, entry, capture) {
     input.networkSafety = nativePage.context().localizationSafety;
     assert.deepEqual(input.localizationFailures, []); assert.deepEqual(input.pageErrors, []);
     assert.deepEqual(input.networkSafety, { blockedWrites: [], unexpectedApi: [] });
-    await nativePage.keyboard.press('Control+Home'); await settledScroll(nativeContent, 'start');
+    await nativePage.keyboard.press('Home'); await settledScroll(nativeContent, 'start');
     entry.checks.push('terms-geometry-and-desktop-native-wheel-keyboard-scopes-verified');
   } catch (error) {
     input.failure = String(error);
@@ -292,7 +324,7 @@ async function verifyTermsInput(page, profile, locale, entry, capture) {
   } finally {
     input.networkSafety = nativePage.context().localizationSafety;
     nativePage.off('pageerror', onNativePageError);
-    await extraContext?.close(); await page.bringToFront();
+    await closeContext(extraContext); await page.bringToFront();
   }
 }
 
@@ -346,7 +378,7 @@ async function layout(page) {
     };
     const dialogs = [...document.querySelectorAll('dialog[open], [role="dialog"][aria-modal="true"]')].filter(displayed);
     const root = dialogs.at(-1) || document.body;
-    const issues = [];
+    const issues = [], scrollBoxMeasurements = [];
     // A child may report visible overflow while a fixed-height ancestor cuts off its glyphs.
     // Native scroll ranges count only when they can reveal both ends of the clipped text.
     const ancestorClips = (element, text) => {
@@ -394,12 +426,17 @@ async function layout(page) {
       const style = getComputedStyle(element), box = element.getBoundingClientRect();
       const text = element.textContent.trim().slice(0, 160);
       issues.push(...ancestorClips(element, text));
+      // Empty pseudo-element effects can enlarge scrollHeight even while all
+      // text glyphs are inside their clip. Record box overflow, but decide DOM
+      // text clipping only from the actual Range/ancestor geometry above.
       if (element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 3
-        && ['hidden', 'clip'].includes(style.overflowX))
-        issues.push({ type: 'clipped-horizontal', tag: element.tagName, text, width: box.width, scrollWidth: element.scrollWidth });
-      if (element.clientHeight > 0 && element.scrollHeight > element.clientHeight + 3
-        && ['hidden', 'clip'].includes(style.overflowY))
-        issues.push({ type: 'clipped-vertical', tag: element.tagName, text, height: box.height, scrollHeight: element.scrollHeight });
+        && ['hidden', 'clip'].includes(style.overflowX)
+        || element.clientHeight > 0 && element.scrollHeight > element.clientHeight + 3
+        && ['hidden', 'clip'].includes(style.overflowY)) {
+        scrollBoxMeasurements.push({ tag: element.tagName, elementId: element.id, text,
+          width: element.clientWidth, height: element.clientHeight, scrollWidth: element.scrollWidth, scrollHeight: element.scrollHeight,
+          beforeContent: getComputedStyle(element, '::before').content, afterContent: getComputedStyle(element, '::after').content });
+      }
       let horizontalScroller = false;
       for (let parent = element.parentElement; parent && parent !== document.body; parent = parent.parentElement)
         if (/(auto|scroll)/.test(getComputedStyle(parent).overflowX) && parent.scrollWidth > parent.clientWidth + 3) horizontalScroller = true;
@@ -408,7 +445,7 @@ async function layout(page) {
     }
     if (document.documentElement.scrollWidth > innerWidth + 3)
       issues.push({ type: 'document-horizontal-overflow', width: innerWidth, documentWidth: document.documentElement.scrollWidth });
-    return { width: innerWidth, documentWidth: document.documentElement.scrollWidth, issues, visibleTextElements,
+    return { width: innerWidth, documentWidth: document.documentElement.scrollWidth, issues, scrollBoxMeasurements, visibleTextElements,
       language: document.documentElement.lang, fontFamily: getComputedStyle(root).fontFamily,
       nonPaintedOrDecorativeNodes: { screenReaderOnly: exclusions.screenReaderOnly.size, decorativeBinary: exclusions.decorativeBinary.size },
       replacementCharacter: root.textContent.includes('\uFFFD') };
@@ -432,7 +469,8 @@ async function scanScrollAreas(page, view, entry, capture) {
   });
   for (const area of areas) {
     const target = page.locator(`[data-localization-scroll="${area.id}"]`);
-    if (!area.document) await target.scrollIntoViewIfNeeded();
+    if (!area.document && !await target.evaluate(node => Boolean(node.closest('dialog[open]'))))
+      await target.scrollIntoViewIfNeeded();
     const maximum = await target.evaluate(node => node.scrollHeight - node.clientHeight);
     const positions = [];
     for (let top = 0; top < maximum; top += Math.max(100, Math.floor(area.height * .8))) positions.push(top);
@@ -444,14 +482,17 @@ async function scanScrollAreas(page, view, entry, capture) {
     await capture(`${view}-${area.id}-bottom`);
     await target.evaluate(node => { node.scrollTop = 0; });
   }
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => { if (!document.querySelector('dialog:modal')) window.scrollTo(0, 0); });
 }
 
 async function verifyAncestorClippingGuard() {
-  const context = await contextFor('en-GB', { viewport: { width: 500, height: 600 } });
+  const context = await contextFor('en-GB', { viewport: { width: 500, height: 1000 } });
   const page = await context.newPage();
   try {
-    await page.setContent('<!doctype html><html lang="en"><body style="margin:20px;font:16px/20px sans-serif">'
+    await page.setContent('<!doctype html><html lang="en"><head><style>'
+      + '.glyph-decoration-control{position:relative;display:block;overflow:hidden;width:90px;height:48px;margin-top:20px;padding:0;border:0;font:12px/16px sans-serif}'
+      + '.glyph-decoration-control::before{content:"";position:absolute;left:0;top:-20px;width:60px;height:120px;opacity:0;pointer-events:none}'
+      + '</style></head><body style="margin:20px;font:16px/20px sans-serif">'
       + '<div style="height:30px;width:180px;overflow:hidden"><p id="clip-negative" style="margin:0">Clipped first<br>Clipped second<br>Clipped last</p></div>'
       + '<div style="height:40px;width:180px;overflow:hidden;margin-top:20px"><p id="clip-positive" style="margin:0">Fully visible</p></div>'
       + '<div style="height:40px;width:180px;overflow:hidden;margin-top:20px"><div style="height:40px;overflow:auto"><p id="scroll-positive" style="margin:0">Scroll first<br>Scroll second<br>Scroll third<br>Scroll last</p></div></div>'
@@ -459,6 +500,9 @@ async function verifyAncestorClippingGuard() {
       + '<div aria-hidden="true" style="height:30px;width:180px;overflow:hidden;margin-top:20px"><p id="aria-hidden-negative" style="margin:0">Still visible<br>Still clipped<br>Must fail</p></div>'
       + '<div aria-hidden="true" style="height:25px;width:80px;overflow:hidden;margin-top:20px"><span id="binary-positive">01010111010101110101011101010111</span></div>'
       + '<p id="accessible-price-positive">Visible price <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Accessible currency label</span></p>'
+      + '<button id="decoration-overflow-positive" class="glyph-decoration-control">NFTs</button>'
+      + '<button id="glyph-vertical-negative" class="glyph-decoration-control">Required first<br>Required second<br>Required third<br>Required last</button>'
+      + '<button id="glyph-horizontal-negative" class="glyph-decoration-control" style="white-space:nowrap">Required text wider than the control</button>'
       + '</body></html>');
     const measured = await layout(page);
     const clips = measured.issues.filter(issue => issue.type === 'text-clipped-by-ancestor');
@@ -471,9 +515,18 @@ async function verifyAncestorClippingGuard() {
     assert.ok(!measured.issues.some(issue => ['binary-positive', 'accessible-price-positive'].includes(issue.elementId)),
       'Pure binary decoration and genuinely zero-area accessibility labels have no clipped user-facing glyphs');
     assert.ok(measured.nonPaintedOrDecorativeNodes.screenReaderOnly > 0 && measured.nonPaintedOrDecorativeNodes.decorativeBinary > 0);
+    const decoration = measured.scrollBoxMeasurements.find(item => item.elementId === 'decoration-overflow-positive');
+    assert.ok(decoration && decoration.scrollHeight > decoration.height + 3,
+      'The positive empty decoration must actually enlarge the scroll box');
+    assert.ok(!measured.issues.some(issue => issue.elementId === 'decoration-overflow-positive'),
+      'Fully visible glyphs must pass even when empty decoration enlarges their scroll box');
+    for (const [id, axis] of [['glyph-vertical-negative', 'y'], ['glyph-horizontal-negative', 'x']])
+      assert.ok(clips.some(issue => issue.elementId === id && issue.axis === axis),
+        'Real clipped glyphs must still fail with the identical empty decoration present');
     report.negativeTests.push({ name: 'ancestor-clipping-detected-with-visible-and-native-scroll-positive-controls', passed: true });
     report.negativeTests.push({ name: 'aria-hidden-prose-still-fails-with-binary-and-zero-area-label-positive-controls', passed: true });
-  } finally { await context.close(); }
+    report.negativeTests.push({ name: 'glyph-clipping-detected-with-empty-pseudo-decoration-positive-control', passed: true });
+  } finally { await closeContext(context); }
 }
 
 async function verifyStandaloneDocuments(profile, locale, entry, capture) {
@@ -560,7 +613,7 @@ async function verifyStandaloneDocuments(profile, locale, entry, capture) {
   } catch (error) {
     await capture(`${entry.phase}-failure`, page).catch(() => {});
     throw error;
-  } finally { await context.close(); }
+  } finally { await closeContext(context); }
 }
 
 try {
@@ -599,10 +652,10 @@ try {
       entry.checks.push('first-start-regional-device-language');
       entry.phase = 'language-selection-and-persistence';
       const alternate = supportedLocaleCodes[(supportedLocaleCodes.indexOf(locale) + 1) % 19];
-      await choose(page, alternate);
+      await choose(page, alternate, entry);
       await page.reload(); await boot(page, false);
       assert.equal(await page.evaluate(() => window.localizationQA.locale), alternate, 'manual language wins after restart');
-      await choose(page, locale);
+      await choose(page, locale, entry);
       await page.evaluate(() => { window.dispatchEvent(new Event('languagechange')); window.dispatchEvent(new Event('pageshow')); window.dispatchEvent(new Event('focus')); });
       assert.equal(await page.evaluate(() => window.localizationQA.locale), locale);
       entry.checks.push('manual-picker-all19-persistence-and-return-events');
@@ -610,10 +663,12 @@ try {
       entry.phase = 'home';
       await capture('home');
       await scanScrollAreas(page, 'home', entry, capture);
-      await page.evaluate(() => window.localizationQA.openLanguage());
+      const pickerRoute = await openLanguage(page, entry);
       await page.locator('.language-picker[open]').waitFor(); await capture('language-picker');
       await scanScrollAreas(page, 'language-picker', entry, capture);
-      await page.locator(`.language-picker-options > button[lang="${documentLanguage(locale)}"]`).click();
+      await clickControl(page, page.locator(`.language-picker-options > button[lang="${documentLanguage(locale)}"]`), entry);
+      pickerRoute.closed = await closeProductionLanguageSettings(page);
+      entry.checks.push('actual-shop-settings-route-pauses-home-during-language-selection');
 
       for (const view of ['game', 'guide', 'galaxy', 'ship', 'card-boss', 'card-ship', 'dossier', 'nft', 'nft-platinum', 'nft-diamond', 'cloaked', 'legal-terms', 'legal-terms-page', 'legal-privacy', 'settings', 'admin-scenes', 'story-campaign', 'story-boss']) {
         const viewStarted = Date.now();
@@ -678,7 +733,7 @@ try {
             await page.locator('.galaxy-dialog[open]').waitFor();
             await capture(`galaxy-${kind}-info`); await scanScrollAreas(page, `galaxy-${kind}-info`, entry, capture);
             entry.galaxy.stationDialogs.push(kind);
-            await page.locator('.galaxy-dialog-close').click(); await page.locator('.galaxy-dialog[open]').waitFor({ state: 'detached' });
+            await clickControl(page, page.locator('.galaxy-dialog-close'), entry); await page.locator('.galaxy-dialog[open]').waitFor({ state: 'detached' });
           }
           if (profile.name === 'portrait') {
             await page.setViewportSize({ width: 320, height: profile.viewport.height }); await settle(page);
@@ -761,7 +816,7 @@ try {
         } else if (view === 'ship') {
           await page.locator('.ship-one-screen').waitFor();
           for (const stage of [1, 2, 3]) {
-            await page.locator('.ship-version-tabs button').nth(stage - 1).click();
+            await clickControl(page, page.locator('.ship-version-tabs button').nth(stage - 1), entry);
             await page.locator(`.ship-one-screen[data-stage="${stage}"]`).waitFor();
             await page.locator('.ship-configuration-details').evaluate(node => { node.open = true; });
             await capture(`ship-stage-${stage}`);
@@ -771,8 +826,8 @@ try {
         } else if (view === 'settings') {
           for (const section of ['language', 'controls', 'audio', 'display']) {
             if (section !== 'language') {
-              await page.locator('.mobile-settings-back').click();
-              await page.locator(`[aria-controls="localization-settings-${section}"]`).click();
+              await clickControl(page, page.locator('.mobile-settings-back'), entry);
+              await clickControl(page, page.locator(`[aria-controls="localization-settings-${section}"]`), entry);
             }
             await page.locator(`#localization-settings-${section}`).waitFor();
             await capture(`settings-${section}`);
@@ -827,7 +882,7 @@ try {
       report.errors.push({ locale, profile: profile.name, phase: entry.phase, error: String(error) });
       console.error(JSON.stringify({ event: 'localization-browser-failure', mode: report.mode, locale, profile: profile.name,
         phase: entry.phase, error: String(error), pageErrors: entry.pageErrors }));
-    } finally { entry.networkSafety = context.localizationSafety; await context.close(); entry.elapsedMs = Date.now() - caseStarted; save(); }
+    } finally { entry.networkSafety = context.localizationSafety; await closeContext(context); entry.elapsedMs = Date.now() - caseStarted; save(); }
     console.log(`${network} ${engine} ${profile.name} ${locale}: ${entry.passed ? 'PASS' : 'FAIL'}`);
   }
   // Failure injection affects only synthetic browser requests, never repository files or a live account.
@@ -839,16 +894,16 @@ try {
   assert.ok((await failedPage.evaluate(() => window.localizationQA.failures())).some(failure => failure.source === 'collection-lore/fr'));
   assert.equal(await failedPage.locator('[data-card-ready]').count(), 0);
   await failedContext.unroute('**/collection-lore/fr.json');
-  await failedPage.getByRole('alert').getByRole('button').click();
+  await clickControl(failedPage, failedPage.getByRole('alert').getByRole('button'));
   await failedPage.locator('[data-card-ready]').waitFor();
   report.negativeTests.push({ name: 'collection-file-unavailable-no-English-fallback-and-retry', passed: true });
-  await failedContext.close();
+  await closeContext(failedContext);
   const traditional = await contextFor('zh-Hant-TW', { viewport: { width: 390, height: 844 } });
   const traditionalPage = await traditional.newPage(); await boot(traditionalPage);
   assert.equal(await traditionalPage.evaluate(() => window.localizationQA.locale), 'en');
   assert.equal(await traditionalPage.evaluate(() => document.documentElement.lang), 'en');
   report.negativeTests.push({ name: 'traditional-Chinese-is-not-Simplified-support', passed: true });
-  await traditional.close();
+  await closeContext(traditional);
   report.productionWebFontMetricsVerified = report.cases.length === report.expectedCases
     && report.cases.every(entry => entry.fonts?.length === 4 && entry.fonts.every(font => font.loaded));
   report.passed = report.errors.length === 0 && report.originalFontFailures.length === 0 && report.productionWebFontMetricsVerified;

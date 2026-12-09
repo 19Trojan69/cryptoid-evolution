@@ -22,7 +22,6 @@ import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { getLocalizationFailures, reportLocalizationFailure, resetLocalizationFailures, useLocale } from '../../src/i18n';
 import { documentLanguage, supportedLocaleCodes } from '../../src/locales/config';
 import { axiosClient } from '../../src/lib/axiosClient';
-import LanguagePicker from '../../src/components/LanguagePicker';
 import TermsDialog from '../../src/components/TermsDialog';
 import LegalPage from '../../src/pages/LegalPage';
 import Shop from '../../src/pages/Shop';
@@ -208,10 +207,9 @@ function StoryFrame({ scene }: { scene: StoryScene }) {
 function App() {
   const selected = useLocale();
   const [view, setView] = useState('home');
-  const [picker, setPicker] = useState(false);
   window.localizationQA = {
     ...window.localizationQA, locale: selected.locale, automatic: selected.automatic,
-    view, setView, openLanguage: () => setPicker(true), choose: selected.choose,
+    view, setView, choose: selected.choose,
     failures: getLocalizationFailures, resetFailures: resetLocalizationFailures,
     transport: () => transport, supported: supportedLocaleCodes, network: shipSaveNetwork,
     gameDiagnostics: () => JSON.parse(localStorage.getItem(GAME_DIAGNOSTICS_KEY) ?? '[]'),
@@ -242,7 +240,6 @@ function App() {
     {view === 'admin-scenes' && <main className="admin-shell"><AdminStoryScenes onStartPreview={noop}/></main>}
     {view === 'story-campaign' && <StoryFrame scene="campaign"/>}
     {view === 'story-boss' && <StoryFrame scene="drazevorn"/>}
-    {picker && <LanguagePicker onClose={() => setPicker(false)}/>}
   </>;
 }
 
@@ -251,7 +248,7 @@ createRoot(document.getElementById('root')!).render(<RouterProvider router={rout
 
 declare global {
   interface Window { localizationQA: {
-    locale: string; automatic: boolean; view: string; setView(view: string): void; openLanguage(): void;
+    locale: string; automatic: boolean; view: string; setView(view: string): void;
     choose: ReturnType<typeof useLocale>['choose']; failures: typeof getLocalizationFailures;
     resetFailures: typeof resetLocalizationFailures; transport(): typeof transport; supported: readonly string[]; network: string;
     gameDiagnostics(): { reason: string; errorName: string; frameMs?: number }[];

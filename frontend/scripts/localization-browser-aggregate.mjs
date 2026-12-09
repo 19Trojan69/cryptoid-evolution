@@ -16,12 +16,14 @@ export const productionFontSpecs = Object.freeze([
 const negativeControls = Object.freeze([
   'ancestor-clipping-detected-with-visible-and-native-scroll-positive-controls',
   'aria-hidden-prose-still-fails-with-binary-and-zero-area-label-positive-controls',
+  'glyph-clipping-detected-with-empty-pseudo-decoration-positive-control',
   'collection-file-unavailable-no-English-fallback-and-retry',
   'traditional-Chinese-is-not-Simplified-support',
 ]);
 const requiredChecks = Object.freeze([
   'first-start-regional-device-language',
   'manual-picker-all19-persistence-and-return-events',
+  'actual-shop-settings-route-pauses-home-during-language-selection',
   'actual-guest-hud-and-paused-weapon-drawer',
   'actual-guest-galaxy-map-all10-region-titles-and-read-only-station-dialogs',
   'all-three-ship-stages-and-expanded-details',
@@ -50,6 +52,20 @@ const profileMatches = (actual, expected) => record(actual) && record(expected)
 const fontsVerified = fonts => Array.isArray(fonts)
   && fonts.every(font => record(font) && font.loaded === true)
   && exactSet(fonts.map(font => font.font), productionFontSpecs);
+const nativeKeysVerified = keys => record(keys) && exactSet(Object.keys(keys), ['home', 'end'])
+  && keys.home === 'Home' && keys.end === 'End';
+// Bind the native-input claim to the observed keys and scroll positions. A
+// boolean pass flag cannot substitute for the actual Home/End evidence.
+const nativeKeyStatesVerified = states => Array.isArray(states) && states.length === 2
+  && states.every((state, index) => record(state) && state.key === ['Home', 'End'][index]
+    && !state.error && state.focused === true && ['auto', 'scroll'].includes(state.overflow)
+    && Number.isFinite(state.top) && Number.isFinite(state.height) && Number.isFinite(state.contentHeight)
+    && state.height > 0 && state.contentHeight > state.height && state.top >= 0
+    && state.top <= state.contentHeight - state.height + 3
+    && (index === 0 ? state.top <= 3 : state.top + state.height >= state.contentHeight - 3));
+const nativeKeyEventsVerified = events => Array.isArray(events) && events.length === 2
+  && events.every((event, index) => record(event) && event.key === ['Home', 'End'][index]
+    && event.code === event.key && event.ctrlKey === false && event.defaultPrevented === false);
 const originalFontAssetVerified = asset => {
   if (!record(asset)) return false;
   try {
@@ -126,6 +142,13 @@ export function aggregateBrowserReports(reports, options = {}) {
       scoped(Array.isArray(entry.layouts) && entry.layouts.length > 0
         && entry.layouts.every(layout => record(layout) && empty(layout.issues)), `${entry.locale}: layout errors or missing measurements`);
       scoped(Array.isArray(entry.checks) && requiredChecks.every(name => entry.checks.includes(name)), `${entry.locale}: required surface checks missing`);
+      scoped(Array.isArray(entry.languageRoutes) && entry.languageRoutes.length === 3
+        && entry.languageRoutes.every(route => record(route) && route.route === 'quick-access/settings/language'
+          && route.actualProductionControls === true && route.quickAccessPaused === true
+          && route.systemMenuPaused === true && route.pickerPaused === true
+          && route.closed?.actualCloseControl === true && route.closed.systemMenuClosed === true
+          && route.closed.homePaused === false),
+      `${entry.locale}: actual settings route and home pause lifecycle were not verified`);
       const galaxy = entry.galaxy;
       scoped(record(galaxy) && galaxy.actualComponent === true && galaxy.guest === true
         && galaxy.levelButtons === 500 && galaxy.launchesAttempted === 0
@@ -151,6 +174,15 @@ export function aggregateBrowserReports(reports, options = {}) {
         && native.lastParagraphVisible === true && empty(native.localizationFailures) && empty(native.pageErrors)
         && empty(native.networkSafety?.blockedWrites) && empty(native.networkSafety?.unexpectedApi),
       `${entry.locale}: separate native desktop-input Terms evidence is incomplete or unsafe`);
+      const nativeControl = native?.nativeControl;
+      scoped(nativeKeysVerified(native?.keys) && nativeKeyStatesVerified(native?.keyboard)
+        && nativeKeyEventsVerified(native?.keyboardEvents),
+      `${entry.locale}: native Terms Home/End keys, events or observed endpoints are missing or invalid`);
+      scoped(record(nativeControl) && expectedProfile
+        && profileMatches(nativeControl.profile, { ...expectedProfile, isMobile: false, hasTouch: false })
+        && nativeKeysVerified(nativeControl.keys) && nativeControl.home === true && nativeControl.end === true
+        && nativeKeyStatesVerified(nativeControl.observations) && nativeKeyEventsVerified(nativeControl.keyboardEvents),
+      `${entry.locale}: independent native Home/End control is incomplete or invalid`);
       scoped(entry.phaseLabel?.localized === true && entry.phaseLabel.usesActualProductionCss === true
         && entry.phaseLabel.language === documentLanguage(entry.locale), `${entry.locale}: actual cloaked pseudo-label check is missing`);
       scoped(Array.isArray(entry.standaloneWrappers)
