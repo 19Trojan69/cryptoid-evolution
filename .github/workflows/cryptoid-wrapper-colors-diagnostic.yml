@@ -1,0 +1,41 @@
+name: Original wrapper native select paint diagnostic
+on:
+  push:
+    branches:
+      - codex/localization-wrapper-colors-diagnostic-20261209
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-select-paint:
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - run: npm install --include=optional --ignore-scripts --no-audit --no-fund
+        working-directory: frontend
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+        working-directory: frontend
+      - name: Compare original native paint and scoped color scheme
+        run: node scripts/localization-wrapper-colors-probe.mjs
+        working-directory: frontend
+        env:
+          CRYPTOID_DIAGNOSTIC_ENGINE: ${{ matrix.engine }}
+          CRYPTOID_WRAPPER_COLORS_OUTPUT: ${{ github.workspace }}/localization-results/wrapper-colors/${{ matrix.engine }}
+      - name: Preserve original screenshots and observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: localization-wrapper-colors-${{ matrix.engine }}
+          path: localization-results/wrapper-colors/${{ matrix.engine }}
+          if-no-files-found: error
+
