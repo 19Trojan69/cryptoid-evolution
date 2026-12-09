@@ -13,6 +13,14 @@ import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts
 
 const expected = { network: 'testnet', sourceCommit: 'a'.repeat(40) };
 const clone = value => structuredClone(value);
+const nativeKeys = () => ({ home: 'Home', end: 'End' });
+const nativeStates = () => ['Home', 'End'].map((key, index) => ({
+  key, top: index === 0 ? 0 : 3840, height: 160, contentHeight: 4000,
+  overflow: 'auto', focused: true,
+}));
+const nativeEvents = () => ['Home', 'End'].map(key => ({
+  key, code: key, ctrlKey: false, defaultPrevented: false,
+}));
 const regionSources = ['Genesis Sector', 'Violet Expanse', 'Inferno Belt', 'Frozen Frontier', 'Emerald Rift',
   'Golden Dominion', 'Void Abyss', 'Quantum Storm', 'Crimson Dominion', 'Final Singularity'];
 function reports() {
@@ -26,6 +34,7 @@ function reports() {
     negativeTests: [
       'ancestor-clipping-detected-with-visible-and-native-scroll-positive-controls',
       'aria-hidden-prose-still-fails-with-binary-and-zero-area-label-positive-controls',
+      'glyph-clipping-detected-with-empty-pseudo-decoration-positive-control',
       'collection-file-unavailable-no-English-fallback-and-retry',
       'traditional-Chinese-is-not-Simplified-support',
     ].map(name => ({ name, passed: true })),
@@ -34,11 +43,15 @@ function reports() {
       networkSafety: { blockedWrites: [], unexpectedApi: [] }, transport: [{ method: 'GET' }],
       fonts: productionFontSpecs.map(font => ({ font, loaded: true })), layouts: [{ issues: [] }],
       checks: ['first-start-regional-device-language', 'manual-picker-all19-persistence-and-return-events',
+        'actual-shop-settings-route-pauses-home-during-language-selection',
         'actual-guest-hud-and-paused-weapon-drawer', 'all-three-ship-stages-and-expanded-details',
         'all-354-nft-texts-loaded-and-14-visual-examples', 'terms-geometry-and-desktop-native-wheel-keyboard-scopes-verified',
         'actual-cloaked-pseudo-label-localized', 'all-four-settings-sections',
         'actual-guest-galaxy-map-all10-region-titles-and-read-only-station-dialogs',
         'both-public-wrapper-pages-localized-including-titles-parameters-controls-and-manual-persistence'],
+      languageRoutes: Array.from({ length: 3 }, () => ({ route: 'quick-access/settings/language', actualProductionControls: true,
+        quickAccessPaused: true, systemMenuPaused: true, pickerPaused: true,
+        closed: { actualCloseControl: true, systemMenuClosed: true, homePaused: false } })),
       galaxy: { actualComponent: true, guest: true,
         regionTitles: regionSources.map(source => ({ source, expected: `synthetic ${locale}: ${source}`, actual: `synthetic ${locale}: ${source}` })),
         levelButtons: 500, stationDialogs: ['stage', 'mini', 'boss', 'trade'], launchesAttempted: 0,
@@ -48,6 +61,9 @@ function reports() {
         geometry: { lastParagraphVisible: true, method: 'native-dom-scroll-position', userGestureVerified: false },
         nativeDesktopInput: {
           profile: { ...clone(profile), isMobile: false, hasTouch: false },
+          keys: nativeKeys(), keyboard: nativeStates(), keyboardEvents: nativeEvents(),
+          nativeControl: { profile: { ...clone(profile), isMobile: false, hasTouch: false },
+            keys: nativeKeys(), home: true, end: true, observations: nativeStates(), keyboardEvents: nativeEvents() },
           wheelReachedEnd: true, keyboardHomeReached: true, keyboardEndReached: true, lastParagraphVisible: true,
           localizationFailures: [], pageErrors: [], networkSafety: { blockedWrites: [], unexpectedApi: [] },
         },
@@ -108,6 +124,10 @@ for (const [name, mutate] of [
   ['unknown report schema', r => { r[0].schemaVersion = 99; }],
   ['runtime language fallback', r => { r[0].cases[0].failures.push({ source: 'missing' }); }],
   ['browser exception', r => { r[0].cases[0].pageErrors.push('render failure'); }],
+  ['external picker bypasses actual Shop route', r => { r[0].cases[0].languageRoutes[0].route = 'external-fixture-picker'; }],
+  ['home not paused under actual language picker', r => { r[0].cases[0].languageRoutes[0].pickerPaused = false; }],
+  ['actual settings close was not observed', r => { delete r[0].cases[0].languageRoutes[0].closed; }],
+  ['missing real glyph versus empty-decoration control', r => { r[0].negativeTests = r[0].negativeTests.filter(control => control.name !== 'glyph-clipping-detected-with-empty-pseudo-decoration-positive-control'); }],
   ['case error despite pass flag', r => { r[0].cases[0].error = 'stopped'; }],
   ['blocked write attempt', r => { r[0].cases[0].networkSafety.blockedWrites.push({ method: 'POST' }); }],
   ['unsafe synthetic transport', r => { r[0].cases[0].transport.push({ method: 'POST' }); }],
@@ -138,6 +158,30 @@ for (const [name, mutate] of [
   ['native Terms evidence still uses mobile input', r => { r[0].cases[0].termsScroll.nativeDesktopInput.profile.isMobile = true; }],
   ['native Terms evidence uses another viewport', r => { r[0].cases[0].termsScroll.nativeDesktopInput.profile.viewport.width = 1365; }],
   ['native Terms keyboard did not reach end', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keyboardEndReached = false; }],
+  ['native Terms missing fixed key map', r => { delete r[0].cases[0].termsScroll.nativeDesktopInput.keys; }],
+  ['native Terms unsupported Ctrl key combination', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keys.home = 'Control+Home'; }],
+  ['native Terms ambiguous additional key binding', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keys.alternate = 'PageUp'; }],
+  ['native Terms boolean pseudo-pass without positions', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keyboard = []; }],
+  ['native Terms only one observed key', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keyboard.pop(); }],
+  ['native Terms duplicate Home instead of End', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keyboard[1].key = 'Home'; }],
+  ['native Terms extra key observation', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keyboard.push(nativeStates()[0]); }],
+  ['native Terms unachieved Home position despite flag', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keyboard[0].top = 1000; }],
+  ['native Terms unachieved End position despite flag', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keyboard[1].top = 1000; }],
+  ['native Terms no real scroll range', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keyboard[1].contentHeight = 160; }],
+  ['native Terms zero viewport height', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keyboard[0].height = 0; }],
+  ['native Terms nonfinite scroll position', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keyboard[0].top = NaN; }],
+  ['native Terms scroll position beyond range', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keyboard[1].top = 5000; }],
+  ['native Terms keyboard target was not focused', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keyboard[0].focused = false; }],
+  ['native Terms prevented native key event', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keyboardEvents[0].defaultPrevented = true; }],
+  ['native Terms Ctrl modifier contradicts key map', r => { r[0].cases[0].termsScroll.nativeDesktopInput.keyboardEvents[0].ctrlKey = true; }],
+  ['native Terms missing actual key events', r => { delete r[0].cases[0].termsScroll.nativeDesktopInput.keyboardEvents; }],
+  ['native Terms missing independent control', r => { delete r[0].cases[0].termsScroll.nativeDesktopInput.nativeControl; }],
+  ['native control uses mobile input', r => { r[0].cases[0].termsScroll.nativeDesktopInput.nativeControl.profile.hasTouch = true; }],
+  ['native control unsupported Ctrl key map', r => { r[0].cases[0].termsScroll.nativeDesktopInput.nativeControl.keys.end = 'Control+End'; }],
+  ['native control retains old ctrlEnd pseudo-pass', r => { const c = r[0].cases[0].termsScroll.nativeDesktopInput.nativeControl; c.ctrlEnd = true; delete c.end; }],
+  ['native control boolean pseudo-pass without measurements', r => { r[0].cases[0].termsScroll.nativeDesktopInput.nativeControl.observations = []; }],
+  ['native control End did not reach boundary', r => { r[0].cases[0].termsScroll.nativeDesktopInput.nativeControl.observations[1].top = 1000; }],
+  ['native control swallowed key event', r => { r[0].cases[0].termsScroll.nativeDesktopInput.nativeControl.keyboardEvents[1].defaultPrevented = true; }],
   ['native Terms localization fallback', r => { r[0].cases[0].termsScroll.nativeDesktopInput.localizationFailures.push({ source: 'missing' }); }],
   ['native Terms missing network safety', r => { delete r[0].cases[0].termsScroll.nativeDesktopInput.networkSafety; }],
   ['PHASED fixture does not use production CSS', r => { r[0].cases[0].phaseLabel.usesActualProductionCss = false; }],
