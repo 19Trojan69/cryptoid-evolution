@@ -90,6 +90,55 @@ test('native ARIA input requires trusted events and preserves every document/pan
   assert.equal(window.localizationAriaParkingCapture, undefined);
 }));
 
+test('WebKit ro parking receipt accepts the trusted intermediate move before the final parking point', async () => withDom(async ({ page, document, body, actions }) => {
+  const move = page.mouse.move;
+  page.mouse.move = async (x, y) => {
+    if (window.localizationAriaParkingCapture) document.listeners.get('pointermove')?.({
+      type: 'pointermove', isTrusted: true, clientX: 211, clientY: 194, target: body,
+    });
+    await move(x, y);
+  };
+  const evidence = await nativeAriaSettingsClick(page);
+  assert.deepEqual(evidence.parking.receipt.events, [
+    { type: 'pointermove', trusted: true, x: 211, y: 194, insideTarget: false },
+    { type: 'pointermove', trusted: true, x: 1, y: 1, insideTarget: false },
+  ]);
+  requireAriaSettingsClickEvidence(evidence);
+  assert.deepEqual(actions, [['move', 1, 1], ['move', 120, 84], ['mouse-click', 120, 84]]);
+  assert.equal(document.listeners.size, 0);
+}));
+
+for (const [name, change] of [
+  ['untrusted intermediate move', event => ({ ...event, isTrusted: false })],
+  ['non-pointer intermediate event', event => ({ ...event, type: 'mousemove' })],
+  ['non-finite intermediate coordinate', event => ({ ...event, clientX: NaN })],
+  ['intermediate move inside the target', (event, fixture) => ({ ...event, target: fixture.button })],
+]) test(`parking rejects ${name} even when the final move reaches the parking point`, async () => withDom(async fixture => {
+  const { page, document, body, actions } = fixture, move = page.mouse.move;
+  page.mouse.move = async (x, y) => {
+    document.listeners.get('pointermove')?.(change({
+      type: 'pointermove', isTrusted: true, clientX: 211, clientY: 194, target: body,
+    }, fixture));
+    await move(x, y);
+  };
+  await assert.rejects(nativeAriaSettingsClick(page), /Trusted native pointer movement/);
+  assert.deepEqual(actions, [['move', 1, 1]]);
+  assert.equal(document.listeners.size, 0);
+}));
+
+test('a parking-point event followed by another position cannot authorize hover or click', async () => withDom(async ({ page, document, body, actions }) => {
+  const move = page.mouse.move;
+  page.mouse.move = async (x, y) => {
+    await move(x, y);
+    document.listeners.get('pointermove')?.({
+      type: 'pointermove', isTrusted: true, clientX: 211, clientY: 194, target: body,
+    });
+  };
+  await assert.rejects(nativeAriaSettingsClick(page), /Trusted native pointer movement/);
+  assert.deepEqual(actions, [['move', 1, 1]]);
+  assert.equal(document.listeners.size, 0);
+}));
+
 test('the existing 1px hover effect is preserved, then measured stable before pointer down', async () => withDom(async ({ page, button }) => {
   const move = page.mouse.move;
   page.mouse.move = async (...args) => { await move(...args); if (button.hovered) button.bounds = box(30, 59, 180, 48); };

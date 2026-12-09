@@ -292,6 +292,88 @@ Fehler während des Abschlusses und die sofortige Weitergabe eines ursprünglich
 Scanfehlers. Diagnose- und Routenberichte bleiben ausdrücklich von der
 vollständigen 114-Fälle-Abnahme ausgeschlossen.
 
+## Nachweis des nativen Chromium-Wartens und gezielte Browserkorrektur
+
+Die Kandidaten `3eb00aac` (Mainnet) und `788a2654` (Testnet) bestanden die
+statischen Prüfungen; beide vollständigen Browserläufe endeten jedoch mit Fehlern.
+Das offizielle Mainnet-Aggregat enthält 95 erfolgreiche, einen fehlgeschlagenen
+und 18 nach dem Timeout nicht ausgeführte Fälle. Auf Testnet sind es 97 erfolgreiche,
+zwei fehlgeschlagene und 15 nicht ausgeführte Fälle. Die
+Mainnet-Ringspur zeigte ein offenes natives `ScrollLayer` auf dem tatsächlichen
+Galaxiecontainer. Der französische Testnet-Fall blieb ebenfalls im
+Scroll-/Rückleseaufruf offen, enthielt jedoch keinen offenen ScrollLayer-Scope.
+Diese beiden Befunde bleiben getrennt dokumentiert.
+
+Eine anschließend isolierte Diagnose verwendete den unveränderten
+Mainnet-Produktbaum von `3eb00aac`, Chromium 151.0.7922.34 und die ursprünglichen
+Layout-/Scrollfunktionen. Sie ergänzte ausschließlich die Diagnosekategorien
+`cc` und `disabled-by-default-cc.debug`, einmalige begrenzte native Threadstacks
+beim ersten Stillstand und höchstens fünf vollständige Galaxiescans innerhalb
+der unveränderten 180-Sekunden-Fallgrenze. Der vierte Scan blieb bei Position 29
+(`scrollTop=16530`) während der Animationsframe-Synchronisierung stehen. Der
+ursprüngliche Timeout wurde nach 180001 Millisekunden als Fehler erhalten.
+
+Die aufgezeichnete Folge ist konkreter als ein bloß ausstehender Playwright-Aufruf:
+Frame 2687 erreicht `ProxyImpl::ReadyToCommit`; ein Pending-Tree bleibt nicht
+aktivierbar; trotzdem wird Frame 2688 gesendet. Dessen
+`ProxyMain::BeginMainFrame` und `LayerTreeHost::WaitForCommitCompletion` bleiben
+offen. GDB zeigt den Rendererhauptthread in `pthread_cond_wait`. Der native
+Trace meldet Datenverlust; die vollständigen Chromium-Aufrufstapel sind nicht
+symbolisiert. Der Schedulerzustand wird deshalb nur aus den erhaltenen
+Ereignissen und der versionsgenauen Implementierung abgeleitet, nicht als
+vollständig aufgezeichneter Speicherzustand ausgegeben.
+
+Dieser Ablauf trifft die Kombination des
+[Chromium-Fixes 60cb3619](https://github.com/chromium/chromium/commit/60cb36196b907fd102823a366306e738abd92783).
+Der Schutz verhindert einen zusätzlichen Mainframe hinter einem durch einen
+Pending-Tree blockierten Commit. Er fehlt in Chromium 151 und ist in
+[Chromium 159.0.8154.6](https://github.com/chromium/chromium/blob/159.0.8154.6/cc/scheduler/scheduler_state_machine.cc)
+standardmäßig aktiv. Die genaue letzte Ursache der ausbleibenden Tree-Aktivierung
+ist damit nicht vollständig bewiesen.
+
+Der kontrollierte Vergleich änderte am Diagnoseprogramm ausschließlich den
+Playwright-Import von 1.62.1 auf 1.65.2. Produktquellen, Native-Input-Prüfer,
+Scrollpositionen, Layoutbedingungen und Zeitgrenzen blieben identisch. Mit dem
+tatsächlich gestarteten Chromium 159.0.8154.6 bestanden alle fünf Galaxiescans
+mit jeweils 87 vollständig gemessenen Positionen, die übrigen ursprünglichen
+Seiten und alle sechs Negativkontrollen. Der Diagnoseprozess dauerte 79,327
+Sekunden; keine Pending- oder Fehleraufnahme war erforderlich.
+
+Deshalb ist Playwright jetzt exakt auf **1.65.2** festgelegt. Der
+[offizielle Browserkatalog dieses Tags](https://github.com/microsoft/playwright/blob/v1.65.2/packages/playwright-core/browsers.json)
+enthält Chromium/Headless Shell 159.0.8154.6 und WebKit 27.2. Es werden keine
+Browser-Flags, Produkt-CSS, Scrollpositionen oder Fehlergrenzen abgeschwächt.
+Die Bibliotheksänderung benötigt weiterhin die vollständige neue Matrix auf
+beiden Netzen; der Diagnosevergleich bleibt ausdrücklich von deren Zählung
+ausgeschlossen. Die alten roten Läufe werden nicht neu bewertet.
+
+## Gültige Zwischenpunkte beim nativen Parken des Mauszeigers
+
+Der vollständige Testnet-Lauf
+[48348584816](https://github.com/19Trojan69/cryptoid-evolution/actions/runs/48348584816)
+enthielt außerdem einen rumänischen WebKit-Querformatfall mit zwei
+vertrauenswürdigen Bewegungsereignissen: `(211,194)` gefolgt vom gemessenen
+Parkpunkt `(1,1)`. Beide lagen außerhalb des Zielknopfs; Hover, Fokus, Dokument-
+und Panelposition blieben korrekt. Die bisherige Auswertung verlangte irrtümlich,
+dass bereits jeder Zwischenpunkt dem Endpunkt entspricht.
+
+Jetzt muss das letzte Ereignis den Parkpunkt innerhalb der unveränderten
+0,5-Pixel-Toleranz erreichen. Die Sequenz bleibt nichtleer; jedes Ereignis muss
+ein vertrauenswürdiges `pointermove` mit endlichen Koordinaten außerhalb des
+Targets sein. Alle folgenden Hover-, Geometrie-, Fokus-, Scroll- und
+Klickbedingungen bleiben unverändert. Eine Regression mit der echten
+Ereignisfolge scheitert vor der Korrektur und besteht danach; fünf zusätzliche
+Negativvarianten sichern die unveränderten Grenzen ab. Die gezielten Input- und
+Aggregatprüfungen bestehen auf beiden Netzen mit jeweils 230 Fällen.
+
+Die anschließende native Routenprüfung des Testnet-Commits `08a45c4b` besteht
+für Rumänisch in WebKit 26.5 mit allen drei ursprünglichen Sprachwechselwegen,
+Originalschriften, Präferenzspeicherung und Scroll-/Fokusnachweisen. Der Prozess
+dauert 22,737 Sekunden, der Fall 22,555 Sekunden. In diesem Einzelversuch enthält
+jeder Parkbeleg genau ein Ereignis am Endpunkt; die tatsächliche Zweiersequenz
+des früheren Fehlers wird durch die Regression geprüft. Dieser Diagnosebericht
+bleibt von der vollständigen Matrix mit dem neu gepinnten WebKit 27.2 ausgeschlossen.
+
 ## Abnahmegrenze
 
 Erst sechs vollständige Berichte desselben Quellcommits ergeben pro Netz
