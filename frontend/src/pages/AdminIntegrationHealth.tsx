@@ -34,7 +34,9 @@ function IntegrationHealthCheck({ check, stale = false }: { check: IntegrationCh
   </div>;
 }
 
-export default function AdminIntegrationHealth() {
+type SignInProps = { onSignIn?: () => Promise<void>; signingIn?: boolean };
+
+export default function AdminIntegrationHealth({ onSignIn, signingIn = false }: SignInProps) {
   const { t: adminText, locale } = useAdminLocale();
   const [report, setReport] = useState<IntegrationReport | null>(null);
   const [busy, setBusy] = useState(false), [error, setError] = useState("");
@@ -42,6 +44,13 @@ export default function AdminIntegrationHealth() {
   const [mode, setMode] = useState<IntegrationPollingMode>("live");
   const refresh = useRef<(() => void) | null>(null);
   useEffect(() => {
+    // Retire the previous account's requests before the SDK can replace it.
+    // On native return the effect starts a fresh check. OAuth remounts /admin.
+    if (signingIn) {
+      setReport(null);
+      setBusy(false);
+      return;
+    }
     const polling = startIntegrationPolling({
       host: browserIntegrationPollingHost(),
       request: async signal => (await axiosClient.get<IntegrationReport>("/admin/integration-health", { signal })).data,
@@ -58,17 +67,17 @@ export default function AdminIntegrationHealth() {
     });
     refresh.current = polling.refresh;
     return () => { refresh.current = null; polling.stop(); };
-  }, []);
+  }, [signingIn]);
   const sdk = typeof window === "undefined" ? undefined : (window as unknown as { Pi?: { authenticate?: unknown; createPayment?: unknown } }).Pi;
   return <section className="admin-panel" aria-labelledby="pi-integration-title">
     <div className="admin-section-head">
       <h2 id="pi-integration-title">{adminText("Pi-Anbindung & NFT-Status")}</h2>
-      <button className="admin-button" type="button" disabled={busy || mode === "offline" || mode === "hidden"} onClick={() => refresh.current?.()}>{adminText("Status aktualisieren")}</button>
+      <button className="admin-button" type="button" disabled={signingIn || busy || mode === "offline" || mode === "hidden"} onClick={() => refresh.current?.()}>{adminText("Status aktualisieren")}</button>
     </div>
     <p>{adminText("Aktuelle Leseabfragen ohne Zahlung, Mint, Reservierung oder gespeicherte Prüfhistorie.")}</p>
     <p>{adminText("Pi-SDK in diesem Browser:")} <strong>{adminText(typeof sdk?.authenticate === "function" && typeof sdk?.createPayment === "function" ? "Funktionen vorhanden" : "Nicht verfügbar")}</strong></p>
     <p className={`admin-health-live ${mode === "live" && !error && !stale ? "live" : ""}`} role="status">
-      {adminText(mode === "offline" ? "Live-Prüfung pausiert · Keine Internetverbindung"
+      {adminText(signingIn ? "Pi-Zugriff wird geprüft …" : mode === "offline" ? "Live-Prüfung pausiert · Keine Internetverbindung"
         : mode === "hidden" ? "Live-Prüfung pausiert · Seite im Hintergrund"
         : mode === "blocked" ? "Live-Prüfung angehalten · Pi-Anmeldung prüfen"
         : error ? "Erneuter Abruf automatisch in 15 Sekunden"
@@ -80,6 +89,10 @@ export default function AdminIntegrationHealth() {
       <p>{adminText("Stand:")} {new Date(report.checkedAt).toLocaleString(locale, { timeZone: "Europe/Vienna", timeZoneName: "shortOffset" })}</p>
       {stale && <p className="admin-health-stale">{adminText("Letzte Messung · Werte werden erst nach erfolgreicher Prüfung wieder als aktuell angezeigt.")}</p>}
       <dl className="admin-health-checks">{report.checks.map(check => <IntegrationHealthCheck key={check.id} check={check} stale={stale} />)}</dl>
+      {report.offerPiSignIn === true && onSignIn && !signingIn && !stale && mode === "live" &&
+        report.checks.some(check => check.id === "piAuth" && check.status === "unknown") &&
+        <button className="admin-button admin-primary" type="button" disabled={busy}
+          onClick={() => { void onSignIn(); }}>{adminText("Mit Pi anmelden")}</button>}
       <p className="admin-health-legend">
         <span className="good">{adminText("Grün: bis 500 ms")}</span>
         <span className="fair">{adminText("Gelb: bis 1.000 ms")}</span>

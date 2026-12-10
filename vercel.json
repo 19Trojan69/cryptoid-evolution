@@ -67,6 +67,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/mainnet-pi-session-recheck-20261210": false,
       "codex/mainnet-signin-return-guide-20261207": false,
       "codex/ascending-catalog-order-20261119": false,
       "codex/testnet-equipment-order-20261119": false,

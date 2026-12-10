@@ -5,6 +5,51 @@ import { createRequire } from "node:module";
 import clients from "../build/services/platformAPIClient.js";
 const axios = createRequire(import.meta.url)("axios");
 
+test("Pi session check distinguishes a rejected token from a denial, a transport error and a mismatched owner", async t => {
+  const secret = "never-return-this-owner-token";
+  const get = t.mock.method(clients.default, "get");
+  t.mock.method(axios, "get", async () => ({ data: {} }));
+  const inspect = async (status, { running = false, adminMode = false, token = secret } = {}) => {
+    const session = Object.freeze({
+      currentUser: Object.freeze({ uid: "owner", accessToken: token }),
+      scoreRun: running ? Object.freeze({ id: "existing-run" }) : null,
+      adminMode,
+    });
+    const before = get.mock.callCount();
+    get.mock.mockImplementation(async () => {
+      if (typeof status === "string") return { data: { uid: status } };
+      throw Object.assign(Error(secret), { isAxiosError: true, config: { headers: { Authorization: secret } },
+        response: status ? { status, data: secret } : undefined });
+    });
+    const report = await health.inspectPiIntegration({ get: () => undefined, session, app: { locals: {
+      databaseClient: { db: () => ({ command: async () => ({ ok: 1 }) }) },
+      adminCollection: { findOne: async () => null }, orderCollection: { findOne: async () => null }, userCollection: {},
+    } } });
+    assert.equal(get.mock.callCount() - before, token ? 1 : 0);
+    if (token) {
+      const [url, config] = get.mock.calls.at(-1).arguments;
+      assert.equal(url, "/v2/me");
+      assert.equal(config.headers.Authorization, "Bearer " + token);
+      assert.equal(config.maxRedirects, 0);
+    }
+    assert.equal(JSON.stringify(report).includes(secret), false);
+    assert.equal(report.nfts.purchasable, false);
+    const auth = report.checks.find(check => check.id === "piAuth");
+    return [auth.status, report.offerPiSignIn, auth.detail];
+  };
+  const again = "Bitte mit deinem Pi-Konto erneut anmelden.";
+  assert.deepEqual(await inspect(401), ["unknown", true, again]);
+  assert.deepEqual(await inspect(401, { token: "" }), ["unknown", true, again]);
+  assert.deepEqual(await inspect(401, { running: true }), ["unknown", false, again]);
+  assert.deepEqual(await inspect(401, { adminMode: true }), ["unknown", false, again]);
+  for (const [status, detail] of [[403, /Zugriff abgewiesen/], [503, /Erneut abrufen/], [0, /Erneut abrufen/], ["other", /stimmt nicht/]]) {
+    const [result, offer, message] = await inspect(status);
+    assert.deepEqual([result, offer], ["error", false]);
+    assert.match(message, detail);
+  }
+  assert.deepEqual((await inspect("owner")).slice(0, 2), ["ok", false]);
+});
+
 test("integration failures expose neither provider responses nor credentials", async () => {
   const secret = "private-api-key-and-pi-token";
   const result = await health.integrationCheck("pi", "Pi", async () => {

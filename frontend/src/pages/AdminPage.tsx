@@ -800,7 +800,7 @@ export default function AdminPage() {
               </section>
               {shipSaveNetwork === "mainnet" && <AdminMainnetCommerce key={`${auth.user?.uid ?? ""}:${auth.adminMode}`} accountId={auth.user?.uid} canAdmin={auth.canAdmin} adminMode={auth.adminMode} onRequireAuth={auth.requireAuth} />}
               {shipSaveNetwork === "mainnet" && <AdminMainnetRelease />}
-              {shipSaveNetwork === "mainnet" && <AdminIntegrationHealth />}
+              {shipSaveNetwork === "mainnet" && <AdminIntegrationHealth signingIn={auth.isLoading} onSignIn={!busy && !auth.adminMode ? auth.signIn : undefined} />}
             </>
           )}
           {(view === "ships" || view === "levels") && (
@@ -1203,7 +1203,7 @@ export default function AdminPage() {
           )}
           {(view === "checks" || view === "operations") && (
             <>
-              {view === "operations" && <AdminIntegrationHealth />}
+              {view === "operations" && <AdminIntegrationHealth signingIn={auth.isLoading} onSignIn={shipSaveNetwork === "mainnet" && !busy && !auth.adminMode ? auth.signIn : undefined} />}
               <section className="admin-panel">
                 <div className="admin-section-head">
                   <h2>{t("Zugriff & Verbindung")}</h2>

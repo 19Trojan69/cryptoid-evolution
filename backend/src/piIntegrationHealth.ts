@@ -24,6 +24,12 @@ export async function integrationCheck(id: string, label: string, probe: () => P
   } catch (error) {
     // Never expose Axios errors: their request configuration contains credentials.
     const status = axios.isAxiosError(error) ? error.response?.status : undefined;
+    // /v2/me validates this user's bearer. A 401 cannot establish service
+    // availability or token expiry. A 403 remains an explicit access denial.
+    if (id === "piAuth" && status === 401) {
+      return { id, label, status: "unknown", responseMs: Date.now() - start,
+        detail: "Bitte mit deinem Pi-Konto erneut anmelden." };
+    }
     return { id, label, status: "error", responseMs: Date.now() - start,
       detail: status === 401 || status === 403 ? "Der Dienst hat den Zugriff abgewiesen. Anmeldung oder Konfiguration prüfen."
         : "Der Dienst konnte bei dieser Abfrage nicht bestätigt werden. Erneut abrufen." };
@@ -80,6 +86,10 @@ export async function inspectPiIntegration(req: Request) {
   try { release = await readMainnetRelease(req, readiness); } catch { /* Unavailable remains unknown. */ }
   return {
     checkedAt: new Date().toISOString(), checks,
+    // Signing in can reset transient game state. Polling must never sign in,
+    // and must not suggest a shortcut while a run or test mode is active.
+    offerPiSignIn: !req.session.scoreRun && !req.session.adminMode
+      && checks.some(check => check.id === "piAuth" && check.status === "unknown"),
     nfts: {
       purchasable: Boolean(release?.enabled),
       ownerReleased: release?.released ?? null,

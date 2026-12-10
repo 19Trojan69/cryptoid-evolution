@@ -248,6 +248,51 @@ test('actual cards render readable ratings, truthful capped meter values and neu
   }
 });
 
+test('only a current, server-approved session prompt offers explicit sign-in and rechecks after returning', async () => {
+  const clock = clockHost(), requests = [];
+  let attempts = 0;
+  const onSignIn = async () => { attempts++; };
+  const h = componentHost('src/pages/AdminIntegrationHealth.tsx', 'AdminIntegrationHealth', { onSignIn }, {
+    adminText, useAdminLocale: () => ({ t: adminText, locale: "de" }), browserIntegrationPollingHost: () => clock.host,
+    startIntegrationPolling, window: {}, isAxiosError: () => false,
+    axiosClient: { get(path, { signal }) {
+      assert.equal(path, '/admin/integration-health');
+      return new Promise(resolve => requests.push({ signal, resolve }));
+    } },
+  });
+  const retry = () => h.nodes().find(n => n.type === 'button' && n.props.children.includes('Mit Pi anmelden'));
+  const respond = async (status, offerPiSignIn, id = 'piAuth') => {
+    requests.at(-1).resolve({ data: { ...report(23), offerPiSignIn, checks: [{ ...check(70, status), id }] } });
+    await h.flush();
+  };
+  for (const record of [['unknown', false], ['unknown', undefined], ['error', true], ['unknown', true, 'piPayments']]) {
+    await respond(...record);
+    assert.equal(retry(), undefined);
+    clock.advance(INTEGRATION_REFRESH_MS);
+  }
+  await respond('unknown', true);
+  assert.equal(attempts, 0);
+  assert.equal(retry().props.disabled, false);
+  h.update({ onSignIn: undefined });
+  assert.equal(retry(), undefined);
+  h.update({ onSignIn });
+  clock.visibility(false); await h.flush();
+  assert.equal(retry(), undefined);
+  clock.visibility(true); await respond('unknown', true);
+  retry().props.onClick();
+  assert.equal(attempts, 1);
+  h.update({ signingIn: true });
+  assert.equal(retry(), undefined);
+  assert.equal(clock.timers.size, 0);
+  const before = requests.length;
+  h.update({ signingIn: false });
+  assert.equal(requests.length, before + 1);
+  await respond('ok', false);
+  assert.equal(retry(), undefined);
+  assert.equal(attempts, 1);
+  h.unmount();
+});
+
 test('actual panel keeps the last result during refresh, marks failures stale and clears it after access denial', async () => {
   const clock = clockHost(), requests = [];
   const h = componentHost('src/pages/AdminIntegrationHealth.tsx', 'AdminIntegrationHealth', {}, {
