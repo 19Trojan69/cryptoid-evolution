@@ -8,6 +8,7 @@ export type IntegrationCheck = {
 
 export type IntegrationReport = {
   checkedAt: string;
+  offerPiSignIn?: boolean;
   checks: IntegrationCheck[];
   nfts: {
     purchasable: boolean;
