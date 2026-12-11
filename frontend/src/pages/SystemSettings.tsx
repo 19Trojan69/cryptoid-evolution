@@ -8,13 +8,14 @@ import { VIBRATION_KEY, readVibrationEnabled, supportsVibration, gameHaptics } f
 import { requestGameFullscreen } from "./gameFullscreen";
 import MusicVolumeSlider from "./MusicVolumeSlider";
 import { MOTION_STORAGE_KEY, applySavedDisplaySettings, readReducedEffects, type SettingsSection } from './displaySettings';
-import { storyBriefingsEnabled, setStoryBriefingsEnabled } from "./story/storyPreferences";
+import { storyBriefingsEnabled, setStoryBriefingsEnabled, storySubtitlesEnabled, setStorySubtitlesEnabled } from "./story/storyPreferences";
 import { storyCopy } from "./story/storyCopy";
 type Props = { musicVolume: number; effectsVolume: number; changeMusicVolume: (value: number) => void; changeEffectsVolume: (value: number) => void; onChange?: () => void; idPrefix: string; initialSection?: SettingsSection; compactMobile?: boolean };
 export default function SystemSettings({ musicVolume, effectsVolume, changeMusicVolume, changeEffectsVolume, onChange, idPrefix, initialSection, compactMobile = false }: Props) {
   const { locale, automatic, t } = useLocale();
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
   const [briefings, setBriefings] = useState(storyBriefingsEnabled);
+  const [subtitles, setSubtitles] = useState(storySubtitlesEnabled);
   const [reducedEffects, setReducedEffects] = useState(readReducedEffects);
   const [fullscreenStatus, setFullscreenStatus] = useState("");
   useEffect(() => {
@@ -93,6 +94,9 @@ export default function SystemSettings({ musicVolume, effectsVolume, changeMusic
             <button className="system-setting" type="button" aria-pressed={briefings} onClick={() => {
               setStoryBriefingsEnabled(!briefings); setBriefings(!briefings);
             }}><span aria-hidden="true">▤</span><b>{storyCopy(locale)[1]}</b></button>
+            <button className="system-setting" type="button" aria-pressed={subtitles} onClick={() => {
+              setStorySubtitlesEnabled(!subtitles); setSubtitles(!subtitles);
+            }}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="1.5" y="4" width="21" height="16" rx="2" /><path d="M10 9.4a3.5 3.5 0 1 0 0 5.2M19 9.4a3.5 3.5 0 1 0 0 5.2" /></svg><b>{storyCopy(locale)[3]}</b></button>
             <button className="system-setting" type="button" aria-pressed={reducedEffects} onClick={() => { const reduced = !reducedEffects; localStorage.setItem(MOTION_STORAGE_KEY, reduced ? "1" : "0"); applySavedDisplaySettings(); setReducedEffects(readReducedEffects()); if (reduced) gameHaptics.stop(); onChange?.(); }}><span aria-hidden="true">◌</span><b>{t(reducedEffects ? 'Reduced effects' : 'Standard effects')}</b></button>
           </div>
   </div>;
