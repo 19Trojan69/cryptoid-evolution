@@ -50,7 +50,7 @@ export function readBrowserProcessSamples(parentPid = process.pid) {
   return { supported: true, processes };
 }
 
-/** Describe retained evidence, without treating missing stacks as caller proof. */
+/** Describe retained evidence, without treating a native event as caller/cause proof. */
 export function summarizeBrowserTrace(buffer) {
   const decoded = gunzipSync(buffer, { maxOutputLength: 32 * 1024 * 1024 });
   const data = JSON.parse(decoded.toString('utf8'));
@@ -60,9 +60,71 @@ export function summarizeBrowserTrace(buffer) {
   const hasStack = event => [event.args?.data?.stackTrace, event.args?.beginData?.stackTrace,
     event.args?.stackTrace].some(stack => Array.isArray(stack) && stack.length > 0);
   const layoutEventsWithStack = layouts.filter(hasStack).length;
+  const threads = new Map(), processNames = new Map();
+  for (const event of events) {
+    if (event.ph === 'M' && event.name === 'process_name') processNames.set(event.pid, event.args?.name ?? null);
+    if (!['B', 'E', 'X'].includes(event.ph) || !Number.isFinite(event.pid)
+      || !Number.isFinite(event.tid) || !Number.isFinite(event.ts)) continue;
+    const key = JSON.stringify([event.pid, event.tid]);
+    if (!threads.has(key)) threads.set(key, []);
+    threads.get(key).push(event);
+  }
+  const openScrolls = [];
+  let completedScrolls = 0, unmatchedEnds = 0, mismatchedEnds = 0, nativeNodeIdentified = false;
+  for (const thread of threads.values()) {
+    // X records are complete at ts + dur, not at their start. Stable ordering
+    // preserves equal-timestamp nested B/E records on the same thread.
+    const completionTime = event => event.ts + (event.ph === 'X' && Number.isFinite(event.dur) && event.dur >= 0 ? event.dur : 0);
+    thread.sort((a, b) => completionTime(a) - completionTime(b) || Number(b.ph === 'X') - Number(a.ph === 'X'));
+    const stack = [], completedByNode = new Map();
+    let matchingReliable = true;
+    const scroll = event => {
+      const data = event.args?.data ?? event.args?.beginData ?? {};
+      const nodeId = Number.isFinite(data.nodeId) ? data.nodeId : null;
+      const nodeName = typeof data.nodeName === 'string' ? data.nodeName : null;
+      // A name alone can describe many nodes; never merge their histories.
+      const key = nodeId === null ? null : JSON.stringify([data.frame ?? null, nodeId]);
+      if (nodeId !== null && nodeName) nativeNodeIdentified = true;
+      return { key, pid: event.pid, tid: event.tid, ts: event.ts,
+        processName: processNames.get(event.pid) ?? null, frame: data.frame ?? null, nodeId, nodeName,
+        previousCompletedCount: key === null ? null : (completedByNode.get(key) ?? 0),
+        recordedStack: hasStack(event) };
+    };
+    const complete = record => {
+      completedScrolls++;
+      if (record.key !== null) completedByNode.set(record.key, (completedByNode.get(record.key) ?? 0) + 1);
+    };
+    for (const event of thread) {
+      if (event.ph === 'X') {
+        if (event.name === 'ScrollLayer' && Number.isFinite(event.dur) && event.dur >= 0) complete(scroll(event));
+      } else if (event.ph === 'B') {
+        stack.push({ name: event.name, scroll: event.name === 'ScrollLayer' ? scroll(event) : null });
+      } else if (!stack.length) {
+        // A continuously recorded trace can start inside a native scope.
+        unmatchedEnds++; matchingReliable = false;
+      } else if (event.name && event.name !== stack.at(-1).name) {
+        // Do not close a different nested scope merely because an E has a name.
+        mismatchedEnds++; matchingReliable = false;
+      } else {
+        const record = stack.pop().scroll;
+        if (record) complete(record);
+      }
+    }
+    for (const record of stack) if (record.scroll) {
+      const { key, ...observation } = record.scroll;
+      openScrolls.push({ ...observation, matchingReliable });
+    }
+  }
+  openScrolls.sort((a, b) => a.ts - b.ts);
   return { decodedBytes: decoded.length, events: events.length, layoutEvents: layouts.length,
     layoutEventsWithStack, allLayoutEventsHaveStacks: layouts.length > 0 && layoutEventsWithStack === layouts.length,
-    exactNativeDomNodeProven: false, v8SamplingEnabled: false };
+    // Identifies the recorded native scroll target, not the JS caller, lock
+    // owner or the reason an operation remained open when tracing stopped.
+    exactNativeDomNodeProven: nativeNodeIdentified, v8SamplingEnabled: false,
+    nativeScroll: { completedOperations: completedScrolls, openOperationCount: openScrolls.length,
+      openAtTraceEnd: openScrolls.slice(-64), openOperationsTruncated: openScrolls.length > 64,
+      unmatchedEnds, mismatchedEnds, observationScope: 'retained-trace-only',
+      callerProven: false, blockingCauseProven: false } };
 }
 
 /**

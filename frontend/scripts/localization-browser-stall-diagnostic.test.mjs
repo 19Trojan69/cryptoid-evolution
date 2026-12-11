@@ -134,6 +134,103 @@ test('trace summaries report absent stacks and reject malformed trace data', () 
   assert.throws(() => summarizeBrowserTrace(Buffer.from('invalid gzip')));
 });
 
+const traceSummary = events => summarizeBrowserTrace(gzipSync(JSON.stringify({ traceEvents: events })));
+const nativeScroll = (ph, ts, { pid = 1, tid = 10, nodeId = 66, ...rest } = {}) => ({
+  name: 'ScrollLayer', ph, ts, pid, tid,
+  args: { data: { frame: 'actual-frame', nodeId, nodeName: "DIV class='galaxy-scroll'" } }, ...rest,
+});
+
+test('native scroll summaries match nested B/E scopes per thread and retain exact open targets', () => {
+  const summary = traceSummary([
+    { name: 'process_name', ph: 'M', pid: 1, args: { name: 'Renderer' } },
+    nativeScroll('X', 0, { dur: 2 }),
+    { name: 'FunctionCall', ph: 'B', ts: 3, pid: 1, tid: 10 },
+    nativeScroll('B', 4),
+    { name: 'Layout', ph: 'B', ts: 5, pid: 1, tid: 10 },
+    { name: 'Layout', ph: 'E', ts: 6, pid: 1, tid: 10 },
+    { ph: 'E', ts: 7, pid: 1, tid: 10 },
+    { name: 'FunctionCall', ph: 'E', ts: 8, pid: 1, tid: 10 },
+    nativeScroll('B', 10),
+    { name: 'Layout', ph: 'B', ts: 11, pid: 1, tid: 10 },
+    { ph: 'E', ts: 12, pid: 1, tid: 10 },
+    // These ends and histories belong to different threads/processes, even
+    // though their node IDs and the interleaved JSON timestamps are identical.
+    nativeScroll('X', 1, { tid: 20, dur: 1 }),
+    { ph: 'E', ts: 9, pid: 1, tid: 20 },
+    nativeScroll('B', 15, { tid: 20 }),
+    nativeScroll('X', 1, { pid: 2, dur: 1 }),
+    nativeScroll('B', 20, { pid: 2 }),
+  ]);
+  assert.equal(summary.nativeScroll.completedOperations, 4);
+  assert.equal(summary.nativeScroll.openOperationCount, 3);
+  assert.deepEqual(summary.nativeScroll.openAtTraceEnd.map(record => ({
+    pid: record.pid, tid: record.tid, ts: record.ts, nodeId: record.nodeId,
+    previousCompletedCount: record.previousCompletedCount, matchingReliable: record.matchingReliable,
+  })), [
+    { pid: 1, tid: 10, ts: 10, nodeId: 66, previousCompletedCount: 2, matchingReliable: true },
+    { pid: 1, tid: 20, ts: 15, nodeId: 66, previousCompletedCount: 1, matchingReliable: false },
+    { pid: 2, tid: 10, ts: 20, nodeId: 66, previousCompletedCount: 1, matchingReliable: true },
+  ]);
+  const open = summary.nativeScroll.openAtTraceEnd[0];
+  assert.equal(open.nodeName, "DIV class='galaxy-scroll'");
+  assert.equal(open.frame, 'actual-frame'); assert.equal(open.processName, 'Renderer');
+  assert.equal(open.recordedStack, false); assert.equal(summary.exactNativeDomNodeProven, true);
+  assert.equal(summary.nativeScroll.unmatchedEnds, 1);
+  assert.equal(summary.nativeScroll.observationScope, 'retained-trace-only');
+  assert.equal(summary.nativeScroll.callerProven, false);
+  assert.equal(summary.nativeScroll.blockingCauseProven, false);
+  assert.equal(summary.v8SamplingEnabled, false);
+});
+
+test('previous native completions exclude X events that had not finished when an open scope began', () => {
+  const summary = traceSummary([
+    nativeScroll('X', 1, { dur: 20 }),
+    nativeScroll('B', 10),
+    nativeScroll('B', 30),
+  ]);
+  assert.equal(summary.nativeScroll.completedOperations, 1);
+  assert.deepEqual(summary.nativeScroll.openAtTraceEnd.map(record => record.previousCompletedCount), [0, 1]);
+});
+
+test('native node histories do not conflate sectors, frames or unidentified targets', () => {
+  const otherFrame = nativeScroll('X', 1, { dur: 1 });
+  otherFrame.args.data.frame = 'other-frame';
+  const summary = traceSummary([
+    otherFrame, nativeScroll('X', 3, { nodeId: 67, dur: 1 }), nativeScroll('B', 5),
+    nativeScroll('B', 6, { nodeId: null }),
+  ]);
+  assert.deepEqual(summary.nativeScroll.openAtTraceEnd.map(record => record.previousCompletedCount), [0, null]);
+  const unidentified = traceSummary([nativeScroll('B', 1, { nodeId: null })]);
+  assert.equal(unidentified.exactNativeDomNodeProven, false);
+  assert.equal(unidentified.nativeScroll.openAtTraceEnd[0].nodeId, null);
+});
+
+test('malformed named ends do not silently close a different nested scope or prove the blocking cause', () => {
+  const summary = traceSummary([
+    nativeScroll('B', 1),
+    { name: 'Layout', ph: 'B', ts: 2, pid: 1, tid: 10 },
+    { name: 'ScrollLayer', ph: 'E', ts: 3, pid: 1, tid: 10 },
+  ]);
+  assert.equal(summary.nativeScroll.completedOperations, 0);
+  assert.equal(summary.nativeScroll.mismatchedEnds, 1);
+  assert.equal(summary.nativeScroll.openAtTraceEnd[0].matchingReliable, false);
+  assert.equal(summary.nativeScroll.blockingCauseProven, false);
+  const completed = traceSummary([nativeScroll('B', 1), { ph: 'E', ts: 2, pid: 1, tid: 10 }]);
+  assert.equal(completed.nativeScroll.completedOperations, 1);
+  assert.deepEqual(completed.nativeScroll.openAtTraceEnd, []);
+  const incompleteX = traceSummary([nativeScroll('X', 1), nativeScroll('X', 2, { dur: -1 })]);
+  assert.equal(incompleteX.nativeScroll.completedOperations, 0);
+  assert.equal(incompleteX.exactNativeDomNodeProven, false);
+});
+
+test('open native scroll output is bounded without hiding the total or claiming omitted scopes', () => {
+  const summary = traceSummary(Array.from({ length: 70 }, (_, index) => nativeScroll('B', index, { tid: index })));
+  assert.equal(summary.nativeScroll.openOperationCount, 70);
+  assert.equal(summary.nativeScroll.openAtTraceEnd.length, 64);
+  assert.equal(summary.nativeScroll.openOperationsTruncated, true);
+  assert.equal(summary.nativeScroll.openAtTraceEnd[0].ts, 6);
+});
+
 test('later pending phases never relabel the already captured trace', () => fixture(async f => {
   await f.diagnostic.start(); f.diagnostic.setPhase('first-slow-native-call');
   await delay(25);

@@ -67,6 +67,8 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/chromium-galaxy-scroll-20261211": false,
+      "codex/chromium-galaxy-scroll-testnet-20261211": false,
       "codex/ascending-catalog-order-20261119": false,
       "codex/testnet-equipment-order-20261119": false,
       "codex/campaign-score-levels-01-12-20261118": false,
