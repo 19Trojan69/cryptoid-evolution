@@ -39,15 +39,17 @@ function contentVisibilityControl() {
 function galaxyClippingControl() {
   const bounds = (left, top, width, height) => ({ left, top, right: left + width, bottom: top + height, width, height });
   const surface = top => ({ fixtureView: 'galaxy', runtimeView: 'galaxy', language: 'sk', sectors: 10,
+    nativeVisibilitySupported: true,
+    sectorOrder: [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
     levelButtons: 500, progressStatus: 'ready', stylesheetSources: ['/src/pages/galaxyMap.css'],
     viewport: { width: 390, height: 844 }, scroll: { className: 'galaxy-scroll', top, height: 713,
       contentHeight: 49493, bounds: bounds(0, 80, 390, 713) } });
-  const controls = [{ position: 'middle', index: 4 }, { position: 'final', index: 9 }].map(({ position, index }) => {
+  const controls = [{ position: 'middle', index: 4 }, { position: 'final', index: 0 }].map(({ position, index }) => {
     const id = `galaxy-region-${index}`, text = `Synthetic translated sector ${index + 1}`;
-    const before = { ...surface(index * 4894),
+    const before = { ...surface((9 - index) * 4894),
       heading: { id, tag: 'H2', text, nativeVisible: true, styleAttribute: null, bounds: bounds(16, 100, 300, 24),
         glyphBounds: [bounds(16, 100, 200, 24)], css: { height: '24px', overflowY: 'visible', fontFamily: 'Oxanium', fontSize: '18px' } },
-      sector: { region: index + 1, visible: 'true', contentVisibility: 'auto', contain: 'layout paint style',
+      sector: { region: index + 1, domIndex: 9 - index, visible: 'true', contentVisibility: 'auto', contain: 'layout paint style',
         intrinsicSize: 'auto 4894px', height: '4894px' },
       layout: { visibleTextElements: 7, replacementCharacter: false, issues: [] },
     };
@@ -311,6 +313,8 @@ for (const [name, mutate] of [
   ['missing actual Galaxy clipping control', r => { r[0].negativeTests = r[0].negativeTests.filter(c => c.name !== galaxyClippingControlName); }],
   ['Galaxy control claims success without actual evidence', r => { delete r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence; }],
   ['Galaxy final position never visited', r => { r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence.controls.pop(); }],
+  ['Galaxy final target is an early DOM sector', r => { r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence.controls[1].before.sector.domIndex = 0; }],
+  ['Galaxy clipping control assumes ascending sectors', r => { r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence.initial.sectorOrder.reverse(); }],
   ['Galaxy clipped heading was not detected', r => { r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence.controls[0].negative.layout.issues = []; }],
   ['Galaxy source CSS substituted for clipping control', r => { r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence.initial.stylesheetSources = ['/replacement.css']; }],
   ['Galaxy clipping control lacks restored style', r => { r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence.controls[1].restored.heading.css.height = '1px'; }],

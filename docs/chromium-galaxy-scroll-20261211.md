@@ -38,7 +38,8 @@ full original 19-language order, including a trace-without-stack variant.
 - Every completed scan must include all recomputed original intervals,
   actual offset/dimension/identity observations, each layout check, bottom
   capture and zero reset. Aggregate reports reject missing or partial scans.
-- An actual Galaxy negative control clips original headings in sectors 5/10,
+- An actual Galaxy negative control clips original headings in the middle and
+  final spatial sectors (sector 5 and sector 1 in the reversed rendered order),
   requires the unchanged layout detector to report real glyph clipping, and
   restores the exact style and scroll position. Positive observations must
   remain clean before and after each temporary mutation.
@@ -61,3 +62,26 @@ sign-in check, documented separately from simulated Pi responses. Its original
 behavior remain mandatory. Preserve the actual current Mainnet READY deployment
 as rollback and verify the exact final SHA/aliases after any later authorized
 publication. Testnet must not receive the Mainnet-only Admin patch.
+
+## Full-order controls and correction of the new test
+
+At investigation source `34e03ca0d09dbe0261b960a2cde4e28a26df8f61`, the full
+order reproduced native stalls in several languages: portrait English with
+tracing off at 41040; portrait French without stack tracing at 41040; landscape
+German in the separate setter at 41040. Further failures occurred at other
+offsets and once during animation-frame settlement. Neither removing tracing
+nor splitting the setter/readback is therefore an established fix.
+
+The new clipping control initially assumed ascending sector order. Production
+actually renders 10 down to 1, so its spatial final target is sector 1, not 10.
+The control now records and validates actual DOM order while retaining its
+strict final-depth requirement. Failed control evidence is checkpointed before
+native visibility waits. Browser checkVisibility capability is recorded, but
+absence of that API is not the observed WebKit issue: archived successful
+WebKit reports demonstrate the API is present and used.
+
+The next controlled comparison adds native wheel scrolling at exactly the same
+planned positions and retains every offset/readback/layout/bottom/reset check.
+Bounded optional renderer stack observations and the exact pinned browser build
+are retained solely for investigation. No native fix is claimed until actual
+comparison and complete release gates support it.
