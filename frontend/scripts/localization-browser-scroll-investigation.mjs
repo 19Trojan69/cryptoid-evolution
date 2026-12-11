@@ -5,13 +5,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 
 // This executable is an investigation wrapper, never a release-matrix gate.
 // Each CI job owns its checkout. The original harness and its 180 s per-scope
 // watchdog run unchanged apart from the one explicitly selected experiment.
 const frontend = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repository = path.resolve(frontend, '..');
-export const investigationModes = Object.freeze(['baseline', 'trace-off', 'trace-no-stack', 'split-scroll']);
+export const investigationModes = Object.freeze(['baseline', 'trace-off', 'trace-no-stack', 'split-scroll', 'native-wheel']);
 export const investigationProfiles = Object.freeze(['portrait', 'landscape']);
 export const investigationSequences = Object.freeze(['sk-only', 'all19']);
 const targets = Object.freeze({
@@ -22,6 +23,60 @@ const targets = Object.freeze({
 const traceBranch = "if (view === 'galaxy' && engine === 'chromium') {";
 const traceStackCategory = "  'devtools.timeline', 'disabled-by-default-devtools.timeline.stack',";
 const originalScroll = '    const actual = requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id, top }), { id: area.id, top });';
+const scanSignature = 'export async function scanMarkedScrollArea({ page, area, evidence, onStep, inspect, captureBottom, observe }) {';
+const originalReset = '  evidence.reset = requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id, top: 0 }), { id: area.id, top: 0 });';
+const nativeWheelScroll = `    const actual = evidence.view === 'galaxy' && area.className === 'galaxy-scroll'
+      ? await scrollMarkedGalaxyWithWheel({ page, area, top, evidence, onPhase: operation => step(operation, index, top) })
+      : requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id, top }), { id: area.id, top });`;
+const nativeWheelReset = `  evidence.reset = evidence.view === 'galaxy' && area.className === 'galaxy-scroll'
+    ? await scrollMarkedGalaxyWithWheel({ page, area, top: 0, evidence, reset: true, onPhase: operation => step(operation, null, 0) })
+    : requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id, top: 0 }), { id: area.id, top: 0 });`;
+const nativeWheelHelper = `// Temporary diagnostic method: the production scroll code is restored afterwards.
+async function scrollMarkedGalaxyWithWheel({ page, area, top, evidence, reset = false, onPhase }) {
+  onPhase('native-wheel-read-before');
+  const before = requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id }), { id: area.id });
+  assert.ok(Number.isFinite(top) && top >= 0 && top <= before.scrollHeight - before.clientHeight + 1,
+    'Native wheel target must remain inside the actual scroll range');
+  assert.equal(before.className, 'galaxy-scroll');
+  assert.equal(before.document, false);
+  evidence.nativeWheel ??= { method: 'Playwright native mouse wheel', touchGestureVerified: false, samples: [] };
+  const sample = { requestedTop: top, initialTop: before.scrollTop, deltaY: top - before.scrollTop,
+    reset, inputDispatched: false, actualTop: null, readbackChecked: false };
+  evidence.nativeWheel.samples.push(sample);
+  onPhase('native-wheel-hit-target');
+  sample.hitPoint = await page.evaluate(({ id }) => {
+    const node = document.querySelector('[data-localization-scroll="' + id + '"]');
+    if (!node || !node.isConnected || node.className !== 'galaxy-scroll') throw Error('Native wheel target is missing or changed');
+    const box = node.getBoundingClientRect();
+    const left = Math.max(0, box.left + node.clientLeft), top = Math.max(0, box.top + node.clientTop);
+    const right = Math.min(innerWidth, box.left + node.clientLeft + node.clientWidth);
+    const bottom = Math.min(innerHeight, box.top + node.clientTop + node.clientHeight);
+    if (right - left <= 2 || bottom - top <= 2) throw Error('Native wheel target is not in the viewport');
+    const x = left + Math.min(12, (right - left) / 2), y = (top + bottom) / 2;
+    const hit = document.elementFromPoint(x, y);
+    if (!hit || hit !== node && !node.contains(hit)) throw Error('Native wheel target is obscured');
+    return { x, y, unobscured: true, hitWithinTarget: true, targetConnected: node.isConnected };
+  }, { id: area.id });
+  onPhase('native-wheel-move-pointer');
+  await page.mouse.move(sample.hitPoint.x, sample.hitPoint.y);
+  onPhase('native-wheel-input');
+  await page.mouse.wheel(0, sample.deltaY);
+  sample.inputDispatched = true;
+  onPhase('native-wheel-wait-scroll');
+  await page.waitForFunction(({ id, top }) => {
+    const node = document.querySelector('[data-localization-scroll="' + id + '"]');
+    if (!node || !node.isConnected || node.className !== 'galaxy-scroll') throw Error('Native wheel target disconnected or changed');
+    if (!Number.isFinite(node.scrollTop)) throw Error('Native wheel scroll offset is not finite');
+    return Math.abs(node.scrollTop - top) <= 1;
+  }, { id: area.id, top }, { timeout: 5000 });
+  onPhase('native-wheel-readback');
+  const actual = requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id }), { id: area.id, top });
+  assert.equal(actual.className, 'galaxy-scroll');
+  assert.equal(actual.document, false);
+  sample.actualTop = actual.scrollTop; sample.readbackChecked = true;
+  return actual;
+}
+`;
 const splitScroll = `    step('set-scroll-write', index, top);
     await page.evaluate(({ id, top }) => {
       if (typeof id !== 'string' || !/^scroll-\\d+$/.test(id)) throw Error('Invalid marked scroll target');
@@ -47,6 +102,8 @@ export function investigationSources(originals, mode) {
   // Validate every mode against both known anchors, including the control.
   replaceOnce(originals.harness, traceBranch, traceBranch, 'Chromium diagnostic branch');
   replaceOnce(originals.scroll, originalScroll, originalScroll, 'Direct scroll/readback');
+  replaceOnce(originals.scroll, scanSignature, scanSignature, 'Scroll scan function');
+  replaceOnce(originals.scroll, originalReset, originalReset, 'Scroll reset');
   replaceOnce(originals.diagnostic, traceStackCategory, traceStackCategory, 'Trace stack category');
   if (mode === 'trace-off') return { ...originals, harness: replaceOnce(originals.harness, traceBranch,
     "if (view === 'galaxy' && engine === 'chromium' && false /* investigation: trace-off */) {", 'Chromium diagnostic branch') };
@@ -54,6 +111,12 @@ export function investigationSources(originals, mode) {
     traceStackCategory, "  'devtools.timeline',", 'Trace stack category') };
   if (mode === 'split-scroll') return { ...originals,
     scroll: replaceOnce(originals.scroll, originalScroll, splitScroll, 'Direct scroll/readback') };
+  if (mode === 'native-wheel') {
+    let scroll = replaceOnce(originals.scroll, scanSignature, nativeWheelHelper + '\n' + scanSignature, 'Scroll scan function');
+    scroll = replaceOnce(scroll, originalScroll, nativeWheelScroll, 'Direct scroll/readback');
+    scroll = replaceOnce(scroll, originalReset, nativeWheelReset, 'Scroll reset');
+    return { ...originals, scroll };
+  }
   return { ...originals };
 }
 
@@ -192,12 +255,72 @@ async function runChild(environment, { timeoutMs, nativeStack, directory, checkp
   return result;
 }
 
-function selfTest() {
+async function verifyNativeWheelModel(source) {
+  const scan = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
+  const fixture = ({ height, contentHeight, width, clampAt = Infinity, obscured = false }) => {
+    let offset = 0;
+    const wheels = [], inspections = [];
+    const node = { id: '', tagName: 'DIV', className: 'galaxy-scroll', isConnected: true,
+      clientHeight: height, scrollHeight: contentHeight, clientWidth: width, scrollWidth: width,
+      clientLeft: 0, clientTop: 0, getAttribute: () => 'scroll-13', closest: () => null,
+      get scrollTop() { return offset; },
+      set scrollTop(_value) { assert.fail('Galaxy native-wheel investigation must never invoke the DOM setter'); },
+      getBoundingClientRect: () => ({ left: 0, top: 0, right: width, bottom: height, width, height }),
+      contains: hit => hit === node };
+    const document = { scrollingElement: {}, querySelector: () => node, elementFromPoint: () => obscured ? null : node };
+    const evaluate = (fn, arg) => vm.runInNewContext('(' + fn.toString() + ')', {
+      document, innerWidth: width, innerHeight: height,
+    })(arg);
+    const page = {
+      evaluate: async (fn, arg) => evaluate(fn, arg),
+      locator: () => ({ scrollIntoViewIfNeeded: async () => {} }),
+      mouse: { move: async () => {}, wheel: async (_x, delta) => {
+        wheels.push(delta); offset = Math.min(contentHeight - height, clampAt, Math.max(0, offset + delta));
+      } },
+      waitForFunction: async (fn, arg, options) => {
+        assert.equal(options.timeout, 5000);
+        assert.ok(evaluate(fn, arg), 'Native wheel target not reached');
+      },
+    };
+    const area = { id: 'scroll-13', className: 'galaxy-scroll', height };
+    const evidence = { view: 'galaxy', ...area };
+    return { page, area, evidence, wheels, inspections, offset: () => offset };
+  };
+  for (const dimensions of [{ height: 713, contentHeight: 49493, width: 390 }, { height: 300, contentHeight: 49397, width: 844 }]) {
+    const f = fixture(dimensions);
+    const expected = scan.scrollScanPositions(dimensions.height, dimensions.contentHeight - dimensions.height);
+    let captured = false;
+    await scan.scanMarkedScrollArea({ page: f.page, area: f.area, evidence: f.evidence, onStep: () => {},
+      inspect: async (index, top) => { assert.equal(f.offset(), top); f.inspections.push({ index, top }); },
+      captureBottom: async () => { assert.equal(f.offset(), expected.at(-1)); captured = true; },
+    });
+    assert.deepEqual(f.inspections.map(item => item.top), expected);
+    assert.equal(f.evidence.samples.length, expected.length);
+    assert.equal(f.evidence.nativeWheel.samples.length, expected.length + 1);
+    assert.ok(f.evidence.nativeWheel.samples.every(item => item.inputDispatched && item.readbackChecked));
+    assert.equal(f.evidence.nativeWheel.touchGestureVerified, false);
+    assert.equal(f.wheels.length, expected.length + 1);
+    assert.equal(f.evidence.nativeWheel.samples.at(-1).reset, true);
+    assert.equal(f.offset(), 0); assert.equal(captured, true);
+    scan.requireCompletedScrollScan(f.evidence);
+  }
+  for (const options of [{ clampAt: 100 }, { obscured: true }]) {
+    const f = fixture({ height: 300, contentHeight: 1000, width: 844, ...options });
+    await assert.rejects(scan.scanMarkedScrollArea({ page: f.page, area: f.area, evidence: f.evidence,
+      onStep: () => {}, inspect: async () => {}, captureBottom: async () => assert.fail('Failed native input cannot claim a bottom capture'),
+    }), /Native wheel target not reached|Native wheel target is obscured/);
+    assert.equal(f.evidence.completed, false);
+    assert.equal(f.evidence.bottomCaptured, false);
+    assert.equal(f.wheels.length, options.obscured ? 0 : 2, 'No fallback or retry is allowed');
+  }
+}
+
+async function selfTest() {
   const originals = Object.fromEntries(Object.entries(targets).map(([key, relative]) => [key, fs.readFileSync(path.join(repository, relative), 'utf8')]));
   for (const mode of investigationModes) {
     const changed = investigationSources(originals, mode);
     assert.equal(changed.harness === originals.harness, mode !== 'trace-off');
-    assert.equal(changed.scroll === originals.scroll, mode !== 'split-scroll');
+    assert.equal(changed.scroll === originals.scroll, !['split-scroll', 'native-wheel'].includes(mode));
     assert.equal(changed.diagnostic === originals.diagnostic, mode !== 'trace-no-stack');
     if (mode === 'trace-off') assert.equal(changed.harness.replace(
       "if (view === 'galaxy' && engine === 'chromium' && false /* investigation: trace-off */) {", traceBranch), originals.harness);
@@ -208,6 +331,16 @@ function selfTest() {
       assert.ok(changed.scroll.includes('step(\'set-scroll-readback\', index, top)'));
       // Parse the entire generated module without executing its imports.
       execFileSync(process.execPath, ['--check', '--input-type=module'], { input: changed.scroll });
+    }
+    if (mode === 'native-wheel') {
+      const restored = changed.scroll.replace(nativeWheelHelper + '\n' + scanSignature, scanSignature)
+        .replace(nativeWheelScroll, originalScroll).replace(nativeWheelReset, originalReset);
+      assert.equal(restored, originals.scroll);
+      assert.ok(changed.scroll.includes("evidence.view === 'galaxy' && area.className === 'galaxy-scroll'"));
+      assert.ok(changed.scroll.includes('await page.mouse.wheel(0, sample.deltaY)'));
+      assert.ok(changed.scroll.includes('{ timeout: 5000 }'));
+      execFileSync(process.execPath, ['--check', '--input-type=module'], { input: changed.scroll });
+      await verifyNativeWheelModel(changed.scroll);
     }
   }
   assert.throws(() => investigationSources(originals, 'skip-checks'), /Unknown/);
@@ -220,7 +353,7 @@ export async function main() {
   const mode = process.env.CRYPTOID_SCROLL_INVESTIGATION_MODE;
   const profile = process.env.CRYPTOID_BROWSER_PROFILE;
   const sequence = process.env.CRYPTOID_SCROLL_INVESTIGATION_SEQUENCE || 'sk-only';
-  assert.ok(investigationModes.includes(mode), 'Set CRYPTOID_SCROLL_INVESTIGATION_MODE to baseline, trace-off, trace-no-stack or split-scroll');
+  assert.ok(investigationModes.includes(mode), 'Set CRYPTOID_SCROLL_INVESTIGATION_MODE to baseline, trace-off, trace-no-stack, split-scroll or native-wheel');
   assert.ok(investigationProfiles.includes(profile), 'The investigation requires portrait or landscape');
   assert.ok(investigationSequences.includes(sequence), 'The investigation sequence must be sk-only or all19');
   assert.ok([undefined, '0', '1'].includes(process.env.CRYPTOID_SCROLL_NATIVE_STACK), 'Native-stack observation must be 0 or 1');
@@ -248,6 +381,8 @@ export async function main() {
   const evidence = { schemaVersion: 1, investigationOnly: true, releaseMatrixEvidence: false,
     fixtureOnly: true, productionPayments: false, productionDatabaseWrites: false,
     mode, profile, sequence, locale: sequence === 'sk-only' ? 'sk' : null,
+    galaxyScrollMethod: mode === 'native-wheel' ? 'Playwright native mouse wheel with exact original position readback' : 'Original DOM scrollTop',
+    touchGestureVerified: false,
     expectedCases: sequence === 'sk-only' ? 1 : 19,
     network: 'mainnet', engine: 'chromium', sourceCommit: git('rev-parse', 'HEAD').toString().trim(),
     githubSha: process.env.GITHUB_SHA || null, githubRunId: process.env.GITHUB_RUN_ID || null,
@@ -311,6 +446,6 @@ export async function main() {
 }
 
 if (path.resolve(process.argv[1] || '') === fileURLToPath(import.meta.url)) {
-  if (process.argv.includes('--self-test')) selfTest();
+  if (process.argv.includes('--self-test')) await selfTest();
   else await main();
 }

@@ -36,14 +36,14 @@ jobs:
       fail-fast: false
       matrix:
         profile: [portrait, landscape]
-        mode: [baseline, trace-off, trace-no-stack, split-scroll]
+        mode: [baseline, split-scroll, native-wheel]
     env:
       CRYPTOID_BROWSER_ENGINE: chromium
       CRYPTOID_BROWSER_NETWORK: mainnet
       CRYPTOID_BROWSER_PROFILE: ${{ matrix.profile }}
       CRYPTOID_SCROLL_INVESTIGATION_MODE: ${{ matrix.mode }}
       CRYPTOID_SCROLL_INVESTIGATION_SEQUENCE: ${{ github.event_name == 'workflow_dispatch' && inputs.sequence || 'all19' }}
-      CRYPTOID_SCROLL_NATIVE_STACK: ${{ github.event_name == 'workflow_dispatch' && inputs.native_stack && '1' || '0' }}
+      CRYPTOID_SCROLL_NATIVE_STACK: ${{ (matrix.mode == 'baseline' || matrix.mode == 'split-scroll' || (github.event_name == 'workflow_dispatch' && inputs.native_stack)) && '1' || '0' }}
       CRYPTOID_SCROLL_INVESTIGATION_OUTPUT: ${{ github.workspace }}/localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803

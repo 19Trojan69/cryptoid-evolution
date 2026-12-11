@@ -17,7 +17,7 @@ import { scanMarkedScrollArea } from './localization-browser-scroll.mjs';
 import { measureBrowserLayout } from './localization-browser-layout.mjs';
 import { verifyContentVisibilityControl } from './localization-browser-content-visibility.mjs';
 import { createChromiumStallDiagnostic } from './localization-browser-stall-diagnostic.mjs';
-import { verifyGalaxyClippingControl } from './localization-browser-galaxy-controls.mjs';
+import { verifyGalaxyClippingControl, galaxyClippingControlName } from './localization-browser-galaxy-controls.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const engine = process.env.CRYPTOID_BROWSER_ENGINE || 'chromium';
@@ -669,8 +669,17 @@ try {
       await page.evaluate(() => window.localizationQA.setView('galaxy'));
       await page.waitForFunction(() => window.localizationQA.view === 'galaxy'
         && document.querySelector('[data-qa-view]')?.getAttribute('data-qa-view') === 'galaxy');
-      report.negativeTests.push(await verifyGalaxyClippingControl({ page,
-        measure: () => layout(page), onPhase: phase => scope.setPhase(phase) }));
+      report.galaxyClippingEvidence = {};
+      try {
+        report.negativeTests.push(await verifyGalaxyClippingControl({ page,
+          evidence: report.galaxyClippingEvidence,
+          measure: () => layout(page), onPhase: phase => { scope.setPhase(phase); save(); } }));
+      } catch (error) {
+        report.negativeTests.push({ name: galaxyClippingControlName, passed: false,
+          evidence: report.galaxyClippingEvidence, error: String(error) });
+        save();
+        throw error;
+      }
       assert.deepEqual(await page.evaluate(() => window.localizationQA.failures()), []);
       assert.deepEqual(context.localizationSafety, { blockedWrites: [], unexpectedApi: [] });
     } finally { await closeContext(context); }
