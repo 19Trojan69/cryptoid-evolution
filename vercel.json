@@ -67,6 +67,8 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/story-subtitles-mainnet-20261211": false,
+      "codex/story-subtitles-testnet-20261211": false,
       "codex/ascending-catalog-order-20261119": false,
       "codex/testnet-equipment-order-20261119": false,
       "codex/campaign-score-levels-01-12-20261118": false,
