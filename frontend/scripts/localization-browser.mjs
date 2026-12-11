@@ -17,6 +17,7 @@ import { scanMarkedScrollArea } from './localization-browser-scroll.mjs';
 import { measureBrowserLayout } from './localization-browser-layout.mjs';
 import { verifyContentVisibilityControl } from './localization-browser-content-visibility.mjs';
 import { createChromiumStallDiagnostic } from './localization-browser-stall-diagnostic.mjs';
+import { verifyGalaxyClippingControl } from './localization-browser-galaxy-controls.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const engine = process.env.CRYPTOID_BROWSER_ENGINE || 'chromium';
@@ -657,6 +658,21 @@ try {
       report.negativeTests.push(await verifyContentVisibilityControl({ page, measure: () => layout(page, {
         onPhase: phase => activeLifecycle.setPhase(`content-visibility/${phase}`),
       }) }));
+    } finally { await closeContext(context); }
+  });
+  await browserScope('negative-actual-galaxy-clipping', null, async scope => {
+    const profile = selectedProfiles[0];
+    const context = await contextFor('en-GB', { viewport: profile.viewport, isMobile: profile.isMobile, hasTouch: profile.hasTouch });
+    try {
+      const page = await context.newPage();
+      await boot(page);
+      await page.evaluate(() => window.localizationQA.setView('galaxy'));
+      await page.waitForFunction(() => window.localizationQA.view === 'galaxy'
+        && document.querySelector('[data-qa-view]')?.getAttribute('data-qa-view') === 'galaxy');
+      report.negativeTests.push(await verifyGalaxyClippingControl({ page,
+        measure: () => layout(page), onPhase: phase => scope.setPhase(phase) }));
+      assert.deepEqual(await page.evaluate(() => window.localizationQA.failures()), []);
+      assert.deepEqual(context.localizationSafety, { blockedWrites: [], unexpectedApi: [] });
     } finally { await closeContext(context); }
   });
   for (const profile of selectedProfiles) for (const locale of selectedLocales) {

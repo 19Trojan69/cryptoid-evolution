@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { execFileSync, spawn } from 'node:child_process';
+import { execFile, execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -11,14 +11,16 @@ import { fileURLToPath } from 'node:url';
 // watchdog run unchanged apart from the one explicitly selected experiment.
 const frontend = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repository = path.resolve(frontend, '..');
-export const investigationModes = Object.freeze(['baseline', 'trace-off', 'split-scroll']);
+export const investigationModes = Object.freeze(['baseline', 'trace-off', 'trace-no-stack', 'split-scroll']);
 export const investigationProfiles = Object.freeze(['portrait', 'landscape']);
-const childTimeoutMs = 360000;
+export const investigationSequences = Object.freeze(['sk-only', 'all19']);
 const targets = Object.freeze({
   harness: 'frontend/scripts/localization-browser.mjs',
   scroll: 'frontend/scripts/localization-browser-scroll.mjs',
+  diagnostic: 'frontend/scripts/localization-browser-stall-diagnostic.mjs',
 });
 const traceBranch = "if (view === 'galaxy' && engine === 'chromium') {";
+const traceStackCategory = "  'devtools.timeline', 'disabled-by-default-devtools.timeline.stack',";
 const originalScroll = '    const actual = requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id, top }), { id: area.id, top });';
 const splitScroll = `    step('set-scroll-write', index, top);
     await page.evaluate(({ id, top }) => {
@@ -41,14 +43,16 @@ function replaceOnce(source, expected, replacement, label) {
 
 export function investigationSources(originals, mode) {
   assert.ok(investigationModes.includes(mode), 'Unknown scroll investigation mode');
-  assert.ok(typeof originals.harness === 'string' && typeof originals.scroll === 'string', 'Two original UTF-8 sources are required');
+  assert.ok(Object.keys(targets).every(key => typeof originals[key] === 'string'), 'Three original UTF-8 sources are required');
   // Validate every mode against both known anchors, including the control.
   replaceOnce(originals.harness, traceBranch, traceBranch, 'Chromium diagnostic branch');
   replaceOnce(originals.scroll, originalScroll, originalScroll, 'Direct scroll/readback');
-  if (mode === 'trace-off') return { harness: replaceOnce(originals.harness, traceBranch,
-    "if (view === 'galaxy' && engine === 'chromium' && false /* investigation: trace-off */) {", 'Chromium diagnostic branch'),
-  scroll: originals.scroll };
-  if (mode === 'split-scroll') return { harness: originals.harness,
+  replaceOnce(originals.diagnostic, traceStackCategory, traceStackCategory, 'Trace stack category');
+  if (mode === 'trace-off') return { ...originals, harness: replaceOnce(originals.harness, traceBranch,
+    "if (view === 'galaxy' && engine === 'chromium' && false /* investigation: trace-off */) {", 'Chromium diagnostic branch') };
+  if (mode === 'trace-no-stack') return { ...originals, diagnostic: replaceOnce(originals.diagnostic,
+    traceStackCategory, "  'devtools.timeline',", 'Trace stack category') };
+  if (mode === 'split-scroll') return { ...originals,
     scroll: replaceOnce(originals.scroll, originalScroll, splitScroll, 'Direct scroll/readback') };
   return { ...originals };
 }
@@ -57,11 +61,90 @@ function git(...args) {
   return execFileSync('git', args, { cwd: repository, maxBuffer: 8 * 1024 * 1024 });
 }
 
-async function runChild(environment) {
+// Inspect only process identity/ancestry. Never persist command lines or env.
+function ownedRenderers(parentPid) {
+  if (!Number.isInteger(parentPid) || parentPid <= 1 || !fs.existsSync('/proc')) return [];
+  const rows = new Map();
+  for (const name of fs.readdirSync('/proc')) {
+    if (!/^\d+$/.test(name)) continue;
+    try {
+      const raw = fs.readFileSync(`/proc/${name}/stat`, 'utf8');
+      const fields = raw.slice(raw.lastIndexOf(')') + 2).split(' ');
+      rows.set(Number(name), { pid: Number(name), parent: Number(fields[1]), state: fields[0] });
+    } catch { /* A process may exit between directory and stat reads. */ }
+  }
+  const descendant = initial => {
+    const seen = new Set(); let row = initial;
+    while (row && !seen.has(row.pid)) {
+      if (row.parent === parentPid) return true;
+      seen.add(row.pid); row = rows.get(row.parent);
+    }
+    return false;
+  };
+  return [...rows.values()].filter(row => {
+    if (!descendant(row)) return false;
+    try {
+      const argv = fs.readFileSync(`/proc/${row.pid}/cmdline`, 'utf8').split('\0');
+      return /chrome|chromium|headless/i.test(path.basename(argv[0] || '')) && argv.includes('--type=renderer');
+    } catch { return false; }
+  });
+}
+
+async function captureNativeStacks({ childPid, directory, progress, evidence, checkpoint }) {
+  evidence.attempted = true;
+  evidence.startedAt = new Date().toISOString();
+  evidence.progress = { locale: progress.locale, profile: progress.profile,
+    phase: progress.phase, updatedAt: progress.updatedAt, scrollScan: progress.scrollScan ?? null };
+  evidence.mayPerturbRenderer = true;
+  fs.mkdirSync(directory, { recursive: true });
+  const save = () => {
+    try { fs.writeFileSync(path.join(directory, 'observation.json'), JSON.stringify(evidence, null, 2) + '\n'); }
+    catch (error) { evidence.errors.push(String(error)); }
+    try { checkpoint(); }
+    catch (error) { evidence.errors.push(String(error)); }
+  };
+  try {
+    const candidates = ownedRenderers(childPid);
+    evidence.candidates = candidates;
+    // One batch per job; an unexpected multi-renderer case is recorded rather
+    // than attaching to an unbounded number of processes.
+    if (candidates.length !== 1) {
+      evidence.skipped = 'Exactly one owned Chromium renderer is required';
+      return;
+    }
+    const candidate = candidates[0];
+    // Revalidate identity immediately before attaching; PID/ancestry alone is
+    // insufficient if a renderer exited between the observation and this step.
+    if (!ownedRenderers(childPid).some(row => row.pid === candidate.pid)) {
+      evidence.skipped = 'Owned renderer exited before stack capture';
+      return;
+    }
+    const record = { pid: candidate.pid, parent: candidate.parent, startedAt: new Date().toISOString(),
+      exitCode: null, signal: null, error: null, output: `renderer-${candidate.pid}.txt` };
+    evidence.capture = record; save();
+    await new Promise(resolve => {
+      execFile('sudo', ['-n', 'timeout', '--signal=KILL', '8s', 'gdb', '-nx', '-batch',
+        '-iex', 'set auto-load off', '-ex', 'set pagination off', '-ex', 'set print frame-arguments none',
+        '-ex', 'thread apply all bt 12', '-p', String(candidate.pid)],
+      { timeout: 10000, killSignal: 'SIGKILL', maxBuffer: 2 * 1024 * 1024 }, (error, stdout, stderr) => {
+        record.exitCode = error ? Number.isInteger(error.code) ? error.code : null : 0;
+        record.signal = error?.signal ?? null;
+        record.error = error ? String(error) : null;
+        record.completedAt = new Date().toISOString();
+        try { fs.writeFileSync(path.join(directory, record.output), stdout + '\n' + stderr); }
+        catch (writeError) { evidence.errors.push(String(writeError)); }
+        resolve();
+      });
+    });
+  } catch (error) { evidence.errors.push(String(error)); }
+  finally { evidence.completedAt = new Date().toISOString(); save(); }
+}
+
+async function runChild(environment, { timeoutMs, nativeStack, directory, checkpoint }) {
   const started = Date.now();
   const result = { startedAt: new Date(started).toISOString(), elapsedMs: null, exitCode: null,
     signal: null, spawnError: null, timedOut: false, interruptedBy: null, terminationErrors: [] };
-  let child, watchdog, forceKill;
+  let child, watchdog, forceKill, stackObserver, stackTask;
   const killGroup = signal => {
     if (!child || !Number.isInteger(child.pid) || child.pid <= 1) return;
     try { process.kill(-child.pid, signal); }
@@ -78,16 +161,31 @@ async function runChild(environment) {
     child = spawn(process.execPath, ['--experimental-strip-types', path.join(frontend, 'scripts/localization-browser.mjs')], {
       cwd: frontend, env: environment, stdio: 'inherit', detached: true,
     });
-    watchdog = setTimeout(() => { result.timedOut = true; terminate(); }, childTimeoutMs);
+    watchdog = setTimeout(() => { result.timedOut = true; terminate(); }, timeoutMs);
+    if (nativeStack.enabled) stackObserver = setInterval(() => {
+      if (stackTask) return;
+      try {
+        const progress = JSON.parse(fs.readFileSync(path.join(environment.CRYPTOID_BROWSER_OUTPUT, 'progress.json'), 'utf8'));
+        const age = Date.now() - Date.parse(progress.updatedAt);
+        if (!/\/set-scroll(?:-write|-readback)?@/.test(progress.phase || '') || !Number.isFinite(age) || age < 5000) return;
+        stackTask = captureNativeStacks({ childPid: child.pid, directory, progress,
+          evidence: nativeStack, checkpoint });
+      } catch (error) {
+        // A not-yet-written progress file is normal during startup. Observation
+        // failures cannot alter the underlying browser verdict.
+        if (error.code !== 'ENOENT' && nativeStack.errors.length < 12) nativeStack.errors.push(String(error));
+      }
+    }, 1000);
     await new Promise(resolve => {
       child.once('error', error => { result.spawnError = String(error); });
       child.once('close', (code, signal) => { result.exitCode = code; result.signal = signal; resolve(); });
     });
   } finally {
-    clearTimeout(watchdog); clearTimeout(forceKill);
+    clearTimeout(watchdog); clearTimeout(forceKill); clearInterval(stackObserver);
     // The child owns the Vite server and all browsers. Do not leave descendants
     // running if the harness exits before it can execute its own teardown.
     killGroup('SIGKILL');
+    if (stackTask) await stackTask.catch(error => nativeStack.errors.push(String(error)));
     process.off('SIGINT', onInt); process.off('SIGTERM', onTerm);
     result.elapsedMs = Date.now() - started;
   }
@@ -100,8 +198,11 @@ function selfTest() {
     const changed = investigationSources(originals, mode);
     assert.equal(changed.harness === originals.harness, mode !== 'trace-off');
     assert.equal(changed.scroll === originals.scroll, mode !== 'split-scroll');
+    assert.equal(changed.diagnostic === originals.diagnostic, mode !== 'trace-no-stack');
     if (mode === 'trace-off') assert.equal(changed.harness.replace(
       "if (view === 'galaxy' && engine === 'chromium' && false /* investigation: trace-off */) {", traceBranch), originals.harness);
+    if (mode === 'trace-no-stack') assert.equal(changed.diagnostic.replace(
+      "  'devtools.timeline',", traceStackCategory), originals.diagnostic);
     if (mode === 'split-scroll') {
       assert.equal(changed.scroll.replace(splitScroll, originalScroll), originals.scroll);
       assert.ok(changed.scroll.includes('step(\'set-scroll-readback\', index, top)'));
@@ -118,8 +219,12 @@ function selfTest() {
 export async function main() {
   const mode = process.env.CRYPTOID_SCROLL_INVESTIGATION_MODE;
   const profile = process.env.CRYPTOID_BROWSER_PROFILE;
-  assert.ok(investigationModes.includes(mode), 'Set CRYPTOID_SCROLL_INVESTIGATION_MODE to baseline, trace-off or split-scroll');
+  const sequence = process.env.CRYPTOID_SCROLL_INVESTIGATION_SEQUENCE || 'sk-only';
+  assert.ok(investigationModes.includes(mode), 'Set CRYPTOID_SCROLL_INVESTIGATION_MODE to baseline, trace-off, trace-no-stack or split-scroll');
   assert.ok(investigationProfiles.includes(profile), 'The investigation requires portrait or landscape');
+  assert.ok(investigationSequences.includes(sequence), 'The investigation sequence must be sk-only or all19');
+  assert.ok([undefined, '0', '1'].includes(process.env.CRYPTOID_SCROLL_NATIVE_STACK), 'Native-stack observation must be 0 or 1');
+  const childTimeoutMs = sequence === 'all19' ? 2700000 : 360000;
   const output = path.resolve(process.env.CRYPTOID_SCROLL_INVESTIGATION_OUTPUT
     || path.join(repository, 'localization-results/scroll-investigation', profile, mode));
   const childOutput = path.join(output, 'browser');
@@ -142,11 +247,17 @@ export async function main() {
   catch (error) { browserVersionError = String(error); }
   const evidence = { schemaVersion: 1, investigationOnly: true, releaseMatrixEvidence: false,
     fixtureOnly: true, productionPayments: false, productionDatabaseWrites: false,
-    mode, profile, locale: 'sk', network: 'mainnet', engine: 'chromium', sourceCommit: git('rev-parse', 'HEAD').toString().trim(),
+    mode, profile, sequence, locale: sequence === 'sk-only' ? 'sk' : null,
+    expectedCases: sequence === 'sk-only' ? 1 : 19,
+    network: 'mainnet', engine: 'chromium', sourceCommit: git('rev-parse', 'HEAD').toString().trim(),
     githubSha: process.env.GITHUB_SHA || null, githubRunId: process.env.GITHUB_RUN_ID || null,
     startedAt: new Date().toISOString(), nodeVersion: process.version, playwrightVersion, browserVersion, browserVersionError,
     childTimeoutMs, originalScopeTimeoutMs: 180000,
-    lifecycleSha256: sha256(lifecycle), sources: {}, child: null, restoration: {}, errors: [], passed: false };
+    lifecycleSha256: sha256(lifecycle), sources: {}, child: null, restoration: {}, errors: [], passed: false,
+    nativeStack: { enabled: process.env.CRYPTOID_SCROLL_NATIVE_STACK === '1', diagnosticOnly: true,
+      changesVerdict: false, thresholdMs: 5000, maxCaptureMs: 10000, noCoreDump: true,
+      commandLinesSaved: false, environmentSaved: false, frameArgumentsSaved: false,
+      attempted: false, mayPerturbRenderer: false, errors: [] } };
   const save = () => fs.writeFileSync(path.join(output, 'experiment.json'), JSON.stringify(evidence, null, 2) + '\n');
   for (const [key, relative] of Object.entries(targets)) {
     const originalDirectory = path.join(output, 'originals'), experimentDirectory = path.join(output, 'experiment-sources');
@@ -159,9 +270,17 @@ export async function main() {
   save();
   try {
     for (const [key, relative] of Object.entries(targets)) if (experiment[key] !== sources[key]) fs.writeFileSync(path.join(repository, relative), experiment[key]);
-    evidence.child = await runChild({ ...process.env,
+    const childEnvironment = { ...process.env,
       CRYPTOID_BROWSER_ENGINE: 'chromium', CRYPTOID_BROWSER_NETWORK: 'mainnet', CRYPTOID_BROWSER_PROFILE: profile,
-      CRYPTOID_BROWSER_SMOKE: '1', CRYPTOID_BROWSER_SMOKE_LOCALE: 'sk', CRYPTOID_BROWSER_OUTPUT: childOutput,
+      CRYPTOID_BROWSER_OUTPUT: childOutput,
+    };
+    if (sequence === 'sk-only') {
+      childEnvironment.CRYPTOID_BROWSER_SMOKE = '1'; childEnvironment.CRYPTOID_BROWSER_SMOKE_LOCALE = 'sk';
+    } else {
+      delete childEnvironment.CRYPTOID_BROWSER_SMOKE; delete childEnvironment.CRYPTOID_BROWSER_SMOKE_LOCALE;
+    }
+    evidence.child = await runChild(childEnvironment, { timeoutMs: childTimeoutMs,
+      nativeStack: evidence.nativeStack, directory: path.join(output, 'native-stack'), checkpoint: save,
     });
     evidence.passed = evidence.child.exitCode === 0 && !evidence.child.signal && !evidence.child.spawnError
       && !evidence.child.timedOut && !evidence.child.interruptedBy;
@@ -186,7 +305,7 @@ export async function main() {
   // Retain a real harness failure as a failed CI job. No retry/continue-on-error
   // or diagnostic verdict can convert it into release evidence.
   process.exitCode = evidence.passed ? 0 : evidence.child?.exitCode || 1;
-  console.log(JSON.stringify({ investigationOnly: true, mode, profile, child: evidence.child,
+  console.log(JSON.stringify({ investigationOnly: true, mode, profile, sequence, child: evidence.child,
     restoration: evidence.restoration, errors: evidence.errors, passed: evidence.passed }));
   return evidence;
 }

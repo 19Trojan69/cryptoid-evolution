@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { readMarkedScroll, requireScrollReadback, scrollScanPositions, scanMarkedScrollArea } from './localization-browser-scroll.mjs';
+import { readMarkedScroll, requireScrollReadback, scrollScanPositions, scanMarkedScrollArea, requireCompletedScrollScan } from './localization-browser-scroll.mjs';
 
 function fixture(options = {}) {
   const calls = [], marker = 'scroll-186';
@@ -125,3 +125,61 @@ for (const options of [{ document: true }, { dialog: true }])
     assert.equal(evidence.completed, true);
     assert.equal(f.calls.some(call => call.operation === 'native-scroll-into-view'), false);
   });
+
+async function completedScan() {
+  const f = fixture(), evidence = {};
+  await scanMarkedScrollArea({ page: f.page, area: f.area, evidence,
+    onStep() {}, inspect: async () => {}, captureBottom: async () => {} });
+  return evidence;
+}
+
+test('complete scan evidence independently binds all planned readbacks, layouts, bottom capture and reset', async () => {
+  const evidence = await completedScan();
+  assert.equal(requireCompletedScrollScan(evidence), evidence);
+  const rounded = structuredClone(evidence);
+  rounded.samples[1].actualTop = rounded.samples[1].readback.scrollTop = rounded.samples[1].requestedTop - .25;
+  assert.doesNotThrow(() => requireCompletedScrollScan(rounded));
+});
+
+for (const [name, mutate] of [
+  ['missing measurement', e => { delete e.measured; }],
+  ['changed target', e => { e.measured.className = 'different-scroll'; }],
+  ['different recorded target identity', e => { e.id = 'scroll-9'; }],
+  ['missing planned interval', e => { e.positions.splice(1, 1); }],
+  ['duplicated interval', e => { e.positions[1] = e.positions[0]; }],
+  ['different interval', e => { e.positions[1]++; }],
+  ['missing endpoint', e => { e.positions.pop(); e.samples.pop(); }],
+  ['missing actual sample', e => { e.samples.splice(1, 1); }],
+  ['duplicated actual sample', e => { e.samples[1] = e.samples[0]; }],
+  ['missing actual readback', e => { delete e.samples[1].readback; }],
+  ['silently clamped actual offset', e => { e.samples[1].actualTop = e.samples[1].readback.scrollTop = 0; }],
+  ['missing layout inspection', e => { e.samples[1].layoutChecked = false; }],
+  ['missing bottom capture', e => { delete e.bottomCaptured; }],
+  ['missing reset', e => { delete e.reset; }],
+  ['incorrect reset', e => { e.reset.scrollTop = 200; }],
+  ['incomplete scan', e => { e.completed = false; }],
+  ['shrunk endpoint', e => { e.maximum--; }],
+  ['changed dimensions', e => { e.samples[1].scrollHeight = e.samples[1].readback.scrollHeight = 900; }],
+  ['changed height before reset', e => { e.reset.clientHeight--; }],
+]) test(`completed flags cannot hide ${name}`, async () => {
+  const evidence = await completedScan(); mutate(evidence);
+  assert.throws(() => requireCompletedScrollScan(evidence));
+});
+
+test('a failed bottom capture never claims its endpoint or reset completed', async () => {
+  const f = fixture(), evidence = {};
+  await assert.rejects(scanMarkedScrollArea({ page: f.page, area: f.area, evidence,
+    onStep() {}, inspect: async () => {}, captureBottom: async () => { throw Error('capture failed'); },
+  }), /capture failed/);
+  assert.equal(evidence.bottomCaptured, false); assert.equal(evidence.completed, false);
+  assert.equal(evidence.reset, undefined);
+});
+
+test('a failed reset cannot turn complete observations and a bottom image into scan completion', async () => {
+  const f = fixture(), evidence = {};
+  await assert.rejects(scanMarkedScrollArea({ page: f.page, area: f.area, evidence,
+    onStep(step) { if (step.operation === 'reset-scroll') f.node.isConnected = false; },
+    inspect: async () => {}, captureBottom: async () => {},
+  }), /missing or disconnected/);
+  assert.equal(evidence.bottomCaptured, true); assert.equal(evidence.completed, false);
+});

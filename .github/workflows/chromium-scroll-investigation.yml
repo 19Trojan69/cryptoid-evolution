@@ -8,6 +8,18 @@ on:
     branches:
       - codex/chromium-galaxy-scroll-20261211
   workflow_dispatch:
+    inputs:
+      sequence:
+        description: Diagnostic language order (never release-matrix evidence)
+        type: choice
+        options: [all19, sk-only]
+        default: all19
+        required: true
+      native_stack:
+        description: Attach one bounded native stack probe after a scroll stall (may perturb timing)
+        type: boolean
+        default: false
+        required: true
 
 permissions:
   contents: read
@@ -19,17 +31,19 @@ concurrency:
 jobs:
   scroll-investigation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
         profile: [portrait, landscape]
-        mode: [baseline, trace-off, split-scroll]
+        mode: [baseline, trace-off, trace-no-stack, split-scroll]
     env:
       CRYPTOID_BROWSER_ENGINE: chromium
       CRYPTOID_BROWSER_NETWORK: mainnet
       CRYPTOID_BROWSER_PROFILE: ${{ matrix.profile }}
       CRYPTOID_SCROLL_INVESTIGATION_MODE: ${{ matrix.mode }}
+      CRYPTOID_SCROLL_INVESTIGATION_SEQUENCE: ${{ github.event_name == 'workflow_dispatch' && inputs.sequence || 'all19' }}
+      CRYPTOID_SCROLL_NATIVE_STACK: ${{ github.event_name == 'workflow_dispatch' && inputs.native_stack && '1' || '0' }}
       CRYPTOID_SCROLL_INVESTIGATION_OUTPUT: ${{ github.workspace }}/localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -45,16 +59,19 @@ jobs:
           npx playwright install --with-deps "${CRYPTOID_BROWSER_ENGINE}"
           sudo apt-get update
           sudo apt-get install -y fonts-noto-core fonts-noto-cjk
+      - name: Install the optional bounded native stack probe
+        if: env.CRYPTOID_SCROLL_NATIVE_STACK == '1'
+        run: sudo apt-get install -y gdb
       - name: Prepare the unchanged ship artwork
         run: npm run prepare:hulls --prefix frontend
       - name: Validate reversible diagnostic transformations
         run: node frontend/scripts/localization-browser-scroll-investigation.mjs --self-test
-      - name: Run the original Slovak smoke harness with this one controlled experiment
-        timeout-minutes: 8
+      - name: Run the original harness with the selected language sequence and one controlled experiment
+        timeout-minutes: 47
         run: node frontend/scripts/localization-browser-scroll-investigation.mjs
       - name: Verify source restoration even after a failed experiment
         if: always()
-        run: git diff --exit-code -- frontend/scripts/localization-browser.mjs frontend/scripts/localization-browser-scroll.mjs frontend/scripts/localization-browser-lifecycle.mjs
+        run: git diff --exit-code -- frontend/scripts/localization-browser.mjs frontend/scripts/localization-browser-scroll.mjs frontend/scripts/localization-browser-stall-diagnostic.mjs frontend/scripts/localization-browser-lifecycle.mjs
       - name: Upload compact diagnostic evidence (not release-matrix results)
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -64,8 +81,9 @@ jobs:
             localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}/experiment.json
             localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}/originals
             localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}/experiment-sources
+            localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}/native-stack
             localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}/browser/results.json
             localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}/browser/progress.json
-            localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}/browser/${{ matrix.profile }}/sk/galaxy-stall-diagnostic
+            localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}/browser/${{ matrix.profile }}/*/galaxy-stall-diagnostic
           if-no-files-found: error
           retention-days: 30
