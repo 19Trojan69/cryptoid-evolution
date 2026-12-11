@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { createServer } from 'vite';
 import { chromium, webkit } from 'playwright';
 import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts';
@@ -45,6 +46,9 @@ const selectedProfiles = selectBrowserProfiles(profiles, profileFilter, smoke);
 const selectedLocales = selectBrowserLocales(smoke, process.env.CRYPTOID_BROWSER_SMOKE_LOCALE);
 const reportStarted = Date.now();
 const report = { schemaVersion: 2, network, engine, sourceCommit: process.env.GITHUB_SHA || null,
+  environment: { node: process.version, platform: process.platform, arch: process.arch,
+    playwright: createRequire(import.meta.url)('playwright/package.json').version,
+    launch: { headless: true }, browserVersions: [] },
   startedAt: new Date(reportStarted).toISOString(), elapsedMs: null,
   mode: smoke ? 'smoke' : profileFilter ? 'profile-matrix' : 'full-matrix',
   profileFilter: profileFilter || null, profileMatrixPassed: false, expectedCases: selectedProfiles.length * selectedLocales.length,
@@ -106,6 +110,8 @@ async function browserScope(name, entry, run, { cleanup, diagnose } = {}) {
     },
     run: async scope => {
       browser = scope.browser; activeLifecycle = scope;
+      const version = browser.version();
+      if (!report.environment.browserVersions.includes(version)) report.environment.browserVersions.push(version);
       scope.setPhase(name);
       await run(scope);
     },

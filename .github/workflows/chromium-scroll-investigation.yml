@@ -1,0 +1,71 @@
+name: Chromium Galaxy scroll investigation (diagnostic only)
+
+on:
+  pull_request:
+    branches:
+      - codex/mainnet-pi-session-recheck-20261210
+  push:
+    branches:
+      - codex/chromium-galaxy-scroll-20261211
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  scroll-investigation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [portrait, landscape]
+        mode: [baseline, trace-off, split-scroll]
+    env:
+      CRYPTOID_BROWSER_ENGINE: chromium
+      CRYPTOID_BROWSER_NETWORK: mainnet
+      CRYPTOID_BROWSER_PROFILE: ${{ matrix.profile }}
+      CRYPTOID_SCROLL_INVESTIGATION_MODE: ${{ matrix.mode }}
+      CRYPTOID_SCROLL_INVESTIGATION_OUTPUT: ${{ github.workspace }}/localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Install declared dependencies and the original Chromium engine
+        run: |
+          npm install --prefix frontend --include=optional --ignore-scripts --no-audit --no-fund
+          cd frontend
+          npx playwright install --with-deps "${CRYPTOID_BROWSER_ENGINE}"
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core fonts-noto-cjk
+      - name: Prepare the unchanged ship artwork
+        run: npm run prepare:hulls --prefix frontend
+      - name: Validate reversible diagnostic transformations
+        run: node frontend/scripts/localization-browser-scroll-investigation.mjs --self-test
+      - name: Run the original Slovak smoke harness with this one controlled experiment
+        timeout-minutes: 8
+        run: node frontend/scripts/localization-browser-scroll-investigation.mjs
+      - name: Verify source restoration even after a failed experiment
+        if: always()
+        run: git diff --exit-code -- frontend/scripts/localization-browser.mjs frontend/scripts/localization-browser-scroll.mjs frontend/scripts/localization-browser-lifecycle.mjs
+      - name: Upload compact diagnostic evidence (not release-matrix results)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: chromium-scroll-investigation-${{ matrix.profile }}-${{ matrix.mode }}
+          path: |
+            localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}/experiment.json
+            localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}/originals
+            localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}/experiment-sources
+            localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}/browser/results.json
+            localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}/browser/progress.json
+            localization-results/scroll-investigation/${{ matrix.profile }}/${{ matrix.mode }}/browser/${{ matrix.profile }}/sk/galaxy-stall-diagnostic
+          if-no-files-found: error
+          retention-days: 30

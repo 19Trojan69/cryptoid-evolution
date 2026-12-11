@@ -293,6 +293,120 @@ test('only a current, server-approved session prompt offers explicit sign-in and
   h.unmount();
 });
 
+function sessionHealthPanel() {
+  const clock = clockHost(), requests = [];
+  let attempts = 0;
+  const h = componentHost('src/pages/AdminIntegrationHealth.tsx', 'AdminIntegrationHealth', {
+    onSignIn: async () => { attempts++; },
+  }, {
+    adminText, useAdminLocale: () => ({ t: adminText, locale: 'de' }),
+    browserIntegrationPollingHost: () => clock.host, startIntegrationPolling, window: {},
+    isAxiosError: error => error?.isAxiosError === true,
+    axiosClient: { get(path, { signal }) {
+      assert.equal(path, '/admin/integration-health');
+      return new Promise((resolve, reject) => requests.push({ signal, resolve, reject }));
+    } },
+  });
+  return { h, clock, requests, get attempts() { return attempts; },
+    retry: () => h.nodes().find(n => n.type === 'button' && n.props.children.includes('Mit Pi anmelden')),
+    cards: () => h.nodes().filter(n => typeof n.type === 'function' && n.type.name === 'IntegrationHealthCheck'),
+    busy: () => h.nodes().some(n => n.props.role === 'status' && n.props.children.includes('Verbindungen werden abgefragt …')),
+    errors: () => h.nodes().filter(n => n.props.role === 'alert'),
+    respond: async (request, status, offerPiSignIn, detail) => {
+      request.resolve({ data: { ...report(status === 'ok' ? 52 : 23), offerPiSignIn,
+        checks: [{ ...check(70, status), id: 'piAuth', detail }] } });
+      await h.flush();
+    },
+  };
+}
+
+test('sign-in retires pending health reads even when obsolete results settle during or after authentication', async t => {
+  for (const outcome of ['resolve', 'reject']) for (const timing of ['during sign-in', 'after current result']) {
+    await t.test(`${outcome} ${timing}`, async st => {
+      const p = sessionHealthPanel();
+      st.after(() => p.h.unmount());
+      await p.respond(p.requests[0], 'unknown', true, 'previous offer');
+      assert.ok(p.retry());
+      p.clock.advance(INTEGRATION_REFRESH_MS); await p.h.flush();
+      const obsolete = p.requests[1];
+      assert.equal(p.busy(), true);
+      assert.equal(p.retry().props.disabled, true);
+
+      p.h.update({ signingIn: true });
+      assert.equal(obsolete.signal.aborted, true);
+      assert.equal(p.retry(), undefined);
+      assert.equal(p.cards().length, 0);
+      assert.equal(p.busy(), false);
+      assert.equal(p.clock.timers.size, 0);
+      const settleObsolete = async () => {
+        if (outcome === 'resolve') await p.respond(obsolete, 'unknown', true, 'obsolete offer');
+        else { obsolete.reject({ isAxiosError: true, response: { status: 403 } }); await p.h.flush(); }
+      };
+      if (timing === 'during sign-in') {
+        await settleObsolete();
+        assert.equal(p.retry(), undefined);
+        assert.equal(p.cards().length, 0);
+        assert.equal(p.busy(), false);
+        assert.equal(p.errors().length, 0);
+        assert.equal(p.clock.timers.size, 0);
+        p.clock.advance(INTEGRATION_REFRESH_MS);
+        assert.equal(p.requests.length, 2);
+      }
+
+      p.h.update({ signingIn: false });
+      assert.equal(p.requests.length, 3);
+      assert.equal(p.busy(), true);
+      await p.respond(p.requests[2], 'ok', false, 'current confirmed account');
+      assert.equal(p.cards()[0].props.check.detail, 'current confirmed account');
+      assert.equal(p.cards()[0].props.stale, false);
+      const currentView = JSON.stringify(p.h.nodes());
+      const currentTimers = [...p.clock.timers.entries()];
+      if (timing === 'after current result') await settleObsolete();
+      assert.equal(JSON.stringify(p.h.nodes()), currentView);
+      assert.deepEqual([...p.clock.timers.entries()], currentTimers);
+      assert.equal(p.retry(), undefined);
+      assert.equal(p.errors().length, 0);
+      assert.equal(p.busy(), false);
+      assert.equal(p.clock.timers.size, 1);
+      assert.equal(p.attempts, 0, 'health reads and lifecycle changes never initiate sign-in');
+    });
+  }
+});
+
+test('offline and failed refreshes retire a previous sign-in offer until a fresh server-approved result', async t => {
+  const p = sessionHealthPanel();
+  t.after(() => p.h.unmount());
+  await p.respond(p.requests[0], 'unknown', true, 'initial offer');
+  assert.ok(p.retry());
+  p.clock.connectivity(false); await p.h.flush();
+  assert.equal(p.retry(), undefined);
+  assert.equal(p.cards()[0].props.stale, true);
+  assert.equal(p.clock.timers.size, 0);
+  p.clock.advance(2 * INTEGRATION_REFRESH_MS);
+  assert.equal(p.requests.length, 1);
+
+  p.clock.connectivity(true); await p.h.flush();
+  assert.equal(p.requests.length, 2);
+  assert.equal(p.retry(), undefined, 'reconnection alone cannot restore the old offer');
+  await p.respond(p.requests[1], 'unknown', true, 'fresh offer');
+  assert.equal(p.retry().props.disabled, false);
+  p.clock.advance(INTEGRATION_REFRESH_MS); await p.h.flush();
+  assert.equal(p.retry().props.disabled, true);
+  p.requests[2].reject(Error('temporary transport failure')); await p.h.flush();
+  assert.equal(p.retry(), undefined);
+  assert.equal(p.cards()[0].props.stale, true);
+  assert.equal(p.errors().length, 1);
+  assert.equal(p.clock.timers.size, 1);
+
+  p.clock.advance(INTEGRATION_REFRESH_MS); await p.h.flush();
+  assert.equal(p.retry(), undefined);
+  await p.respond(p.requests[3], 'unknown', true, 'latest approved offer');
+  assert.equal(p.retry().props.disabled, false);
+  assert.equal(p.cards()[0].props.stale, false);
+  assert.equal(p.errors().length, 0);
+  assert.equal(p.attempts, 0);
+});
+
 test('actual panel keeps the last result during refresh, marks failures stale and clears it after access denial', async () => {
   const clock = clockHost(), requests = [];
   const h = componentHost('src/pages/AdminIntegrationHealth.tsx', 'AdminIntegrationHealth', {}, {
