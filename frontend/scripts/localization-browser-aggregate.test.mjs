@@ -14,6 +14,8 @@ import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts
 import { requireStandaloneReachability } from './localization-browser-wrapper-scope.mjs';
 import { adminAudioSources, adminReceiptFieldSources, adminBrowserEvidenceErrors } from './localization-browser-admin.mjs';
 import { contentVisibilityControlName, requireContentVisibilityEvidence } from './localization-browser-content-visibility.mjs';
+import { scrollScanPositions } from './localization-browser-scroll.mjs';
+import { galaxyClippingControlName } from './localization-browser-galaxy-controls.mjs';
 
 const expected = { network: 'testnet', sourceCommit: 'a'.repeat(40) };
 const clone = value => structuredClone(value);
@@ -33,6 +35,34 @@ function contentVisibilityControl() {
   });
   return { name: contentVisibilityControlName, passed: true, evidence: { fixture: 'content-visibility-auto-glyphs-v1',
     before: sample(false), after: sample(true), scroll: { method: 'native-wheel', deltaY: 4020, events: [{ trusted: true, deltaY: 4020 }] } } };
+}
+function galaxyClippingControl() {
+  const bounds = (left, top, width, height) => ({ left, top, right: left + width, bottom: top + height, width, height });
+  const surface = top => ({ fixtureView: 'galaxy', runtimeView: 'galaxy', language: 'sk', sectors: 10,
+    nativeVisibilitySupported: true,
+    sectorOrder: [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+    levelButtons: 500, progressStatus: 'ready', stylesheetSources: ['/src/pages/galaxyMap.css'],
+    viewport: { width: 390, height: 844 }, scroll: { className: 'galaxy-scroll', top, height: 713,
+      contentHeight: 49493, bounds: bounds(0, 80, 390, 713) } });
+  const controls = [{ position: 'middle', index: 4 }, { position: 'final', index: 0 }].map(({ position, index }) => {
+    const id = `galaxy-region-${index}`, text = `Synthetic translated sector ${index + 1}`;
+    const before = { ...surface((9 - index) * 4894),
+      heading: { id, tag: 'H2', text, nativeVisible: true, styleAttribute: null, bounds: bounds(16, 100, 300, 24),
+        glyphBounds: [bounds(16, 100, 200, 24)], css: { height: '24px', overflowY: 'visible', fontFamily: 'Oxanium', fontSize: '18px' } },
+      sector: { region: index + 1, domIndex: 9 - index, visible: 'true', contentVisibility: 'auto', contain: 'layout paint style',
+        intrinsicSize: 'auto 4894px', height: '4894px' },
+      layout: { visibleTextElements: 7, replacementCharacter: false, issues: [] },
+    };
+    const negative = clone(before);
+    negative.heading.styleAttribute = 'height: 1px; overflow: hidden;';
+    negative.heading.bounds = bounds(16, 100, 300, 1);
+    negative.heading.css.height = '1px'; negative.heading.css.overflowY = 'hidden';
+    negative.layout.issues.push({ type: 'text-clipped-by-ancestor', elementId: id, ancestorId: id, axis: 'y', text,
+      textStart: 100, textEnd: 124, clipStart: 100, clipEnd: 101 });
+    return { position, targetId: id, before, negative, restored: clone(before) };
+  });
+  return { name: galaxyClippingControlName, passed: true,
+    evidence: { kind: 'actual-galaxy-clipping-v1', initial: surface(0), reset: surface(0), controls } };
 }
 test('content visibility accepts canonical paint-containing CSS serialization', () => {
   for (const contain of ['content', 'strict', 'layout paint style']) {
@@ -136,6 +166,31 @@ function adminEvidence(locale, profile, network = 'testnet') {
     } } : {}),
   };
 }
+function galaxyScrollEvidence(locale, profile, engine) {
+  const height = profile.name === 'portrait' ? 713 : profile.name === 'landscape' ? 300 : 810;
+  const scrollHeight = profile.name === 'portrait' ? 49493 : 49397;
+  const id = 'scroll-13', view = 'galaxy';
+  const observed = top => ({ id, elementId: '', tag: 'DIV', className: 'galaxy-scroll', document: false,
+    insideDialog: false, connected: true, scrollTop: top, clientHeight: height, scrollHeight,
+    clientWidth: profile.viewport.width, scrollWidth: profile.viewport.width });
+  const maximum = scrollHeight - height, positions = scrollScanPositions(height, maximum);
+  const samples = positions.map((top, index) => ({ index, requestedTop: top, actualTop: top,
+    readback: observed(top), clientHeight: height, scrollHeight,
+    clientWidth: profile.viewport.width, scrollWidth: profile.viewport.width, layoutChecked: true }));
+  return { scrollScans: [{ view, id, height, initial: observed(0), measured: observed(0), maximum,
+    positions, samples, bottomCaptured: true, reset: observed(0), completed: true,
+    ...(engine === 'chromium' ? { nativeWheel: { method: 'Playwright native mouse wheel', touchGestureVerified: false,
+      samples: [...positions, 0].map((top, index, planned) => ({ requestedTop: top,
+        initialTop: index === 0 ? 0 : planned[index - 1], deltaY: top - (index === 0 ? 0 : planned[index - 1]),
+        reset: index === planned.length - 1, inputDispatched: true, actualTop: top, readbackChecked: true,
+        hitPoint: { x: 12, y: height / 2, unobscured: true, hitWithinTarget: true, targetConnected: true },
+      })) } } : {}),
+  }],
+    layouts: [{ issues: [] }, ...samples.map(sample => ({ view: `${view}/${id}/${sample.index}`, issues: [] })),
+      { view: `${view}-${id}-bottom`, issues: [] }],
+    screenshots: [`${profile.name}/${locale}/${view}-${id}-bottom.png`],
+  };
+}
 function reports() {
   return browserEngines.flatMap(engine => browserViewportProfiles.map(profile => ({
     ...expected, schemaVersion: 2, engine, profileFilter: profile.name, profiles: [clone(profile)], mode: 'profile-matrix',
@@ -149,13 +204,16 @@ function reports() {
       'glyph-clipping-detected-with-empty-pseudo-decoration-positive-control',
       'collection-file-unavailable-no-English-fallback-and-retry',
       'traditional-Chinese-is-not-Simplified-support',
+      galaxyClippingControlName,
       contentVisibilityControlName,
-    ].map(name => name === contentVisibilityControlName ? contentVisibilityControl() : ({ name, passed: true })),
+    ].map(name => name === contentVisibilityControlName ? contentVisibilityControl()
+      : name === galaxyClippingControlName ? galaxyClippingControl() : ({ name, passed: true })),
     cases: supportedLocaleCodes.map(locale => ({
       locale, profile: profile.name, passed: true, failures: [], pageErrors: [],
       ...adminEvidence(locale, profile),
       networkSafety: { blockedWrites: [], unexpectedApi: [] }, transport: [{ method: 'GET' }],
-      fonts: productionFontSpecs.map(font => ({ font, loaded: true, registered: true, faceCount: 1 })), layouts: [{ issues: [] }],
+      fonts: productionFontSpecs.map(font => ({ font, loaded: true, registered: true, faceCount: 1 })),
+      ...galaxyScrollEvidence(locale, profile, engine),
       checks: ['first-start-regional-device-language', 'manual-picker-all19-persistence-and-return-events',
         'actual-shop-settings-route-pauses-home-during-language-selection',
         'actual-guest-hud-and-paused-weapon-drawer', 'all-three-ship-stages-and-expanded-details',
@@ -169,7 +227,11 @@ function reports() {
       galaxy: { actualComponent: true, guest: true,
         regionTitles: regionSources.map(source => ({ source, expected: `synthetic ${locale}: ${source}`, actual: `synthetic ${locale}: ${source}` })),
         levelButtons: 500, stationDialogs: ['stage', 'mini', 'boss', 'trade'], launchesAttempted: 0,
-        ...(profile.name === 'portrait' ? { narrow320: { width: 320, titleWidth: 288, documentWidth: 320, splitWords: [] } } : {}),
+        ...(profile.name === 'portrait' ? { narrow320: { width: 320, titleWidth: 288, documentWidth: 320, splitWords: [],
+          contextScope: 'separate-actual-galaxy-viewport', levelButtons: 500,
+          fonts: productionFontSpecs.map(font => ({ font, loaded: true, registered: true, faceCount: 1 })),
+          pageErrors: [], localizationFailures: [], networkSafety: { blockedWrites: [], unexpectedApi: [] },
+        } } : {}),
       },
       termsScroll: {
         geometry: { lastParagraphVisible: true, method: 'native-dom-scroll-position', userGestureVerified: false },
@@ -259,6 +321,37 @@ for (const [name, mutate] of [
   ['report lacks explicit error list', r => { delete r[0].errors; }],
   ['unknown report schema', r => { r[0].schemaVersion = 99; }],
   ['runtime language fallback', r => { r[0].cases[0].failures.push({ source: 'missing' }); }],
+  ['missing actual Galaxy clipping control', r => { r[0].negativeTests = r[0].negativeTests.filter(c => c.name !== galaxyClippingControlName); }],
+  ['Chromium Galaxy lacks native input receipts', r => { delete r[0].cases[0].scrollScans[0].nativeWheel; }],
+  ['Chromium Galaxy retries a native input', r => { r[0].cases[0].scrollScans[0].nativeWheel.samples.push(r[0].cases[0].scrollScans[0].nativeWheel.samples.at(-1)); }],
+  ['Chromium Galaxy input lacks an unobscured hit', r => { r[0].cases[0].scrollScans[0].nativeWheel.samples[0].hitPoint.unobscured = false; }],
+  ['Chromium Galaxy input falsely claims touch verification', r => { r[0].cases[0].scrollScans[0].nativeWheel.touchGestureVerified = true; }],
+  ['Galaxy control claims success without actual evidence', r => { delete r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence; }],
+  ['Galaxy final position never visited', r => { r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence.controls.pop(); }],
+  ['Galaxy final target is an early DOM sector', r => { r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence.controls[1].before.sector.domIndex = 0; }],
+  ['Galaxy clipping control assumes ascending sectors', r => { r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence.initial.sectorOrder.reverse(); }],
+  ['Galaxy clipped heading was not detected', r => { r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence.controls[0].negative.layout.issues = []; }],
+  ['Galaxy source CSS substituted for clipping control', r => { r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence.initial.stylesheetSources = ['/replacement.css']; }],
+  ['Galaxy clipping control lacks restored style', r => { r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence.controls[1].restored.heading.css.height = '1px'; }],
+  ['Galaxy clipping control did not restore scroll', r => { r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence.reset.scroll.top = 100; }],
+  ['missing scroll observations', r => { delete r[0].cases[0].scrollScans; }],
+  ['missing actual Galaxy scroll', r => { r[0].cases[0].scrollScans = []; }],
+  ['duplicate Galaxy scroll scope', r => { r[0].cases[0].scrollScans.push(clone(r[0].cases[0].scrollScans[0])); }],
+  ['wrong actual Galaxy target', r => { r[0].cases[0].scrollScans[0].measured.className = 'substitute-map'; }],
+  ['unfinished scroll despite case pass', r => { r[0].cases[0].scrollScans[0].completed = false; }],
+  ['missing planned scroll interval', r => { r[0].cases[0].scrollScans[0].positions.splice(30, 1); }],
+  ['missing last scroll sample', r => { r[0].cases[0].scrollScans[0].samples.pop(); }],
+  ['missing scroll readback', r => { delete r[0].cases[0].scrollScans[0].samples[30].readback; }],
+  ['clamped scroll readback', r => { r[0].cases[0].scrollScans[0].samples[30].readback.scrollTop = 0; }],
+  ['missing scroll layout claim', r => { r[0].cases[0].scrollScans[0].samples[30].layoutChecked = false; }],
+  ['missing actual scroll layout', r => { r[0].cases[0].layouts.splice(31, 1); }],
+  ['duplicate actual scroll layout', r => { r[0].cases[0].layouts.push(clone(r[0].cases[0].layouts[31])); }],
+  ['missing bottom capture receipt', r => { delete r[0].cases[0].scrollScans[0].bottomCaptured; }],
+  ['missing bottom screenshot', r => { r[0].cases[0].screenshots = []; }],
+  ['missing bottom layout', r => { r[0].cases[0].layouts.pop(); }],
+  ['missing scroll reset', r => { delete r[0].cases[0].scrollScans[0].reset; }],
+  ['incorrect scroll reset', r => { r[0].cases[0].scrollScans[0].reset.scrollTop = 500; }],
+
   ['missing actual receipt observations', r => { delete r[0].cases[0].adminReceipts; }],
   ['receipt scope lacks an exposed network', r => { r[0].cases[0].adminReceipts.visibleNetworks.pop(); }],
   ['receipt list lacks a status', r => { r[0].cases[0].adminReceipts.lists[0].rows.pop(); }],
@@ -406,6 +499,10 @@ for (const [name, mutate] of [
   ['narrow Galaxy title column', r => { r[0].cases[0].galaxy.narrow320.titleWidth = 100; }],
   ['Galaxy title split across letters', r => { r[0].cases[0].galaxy.narrow320.splitWords = ['Galaxy']; }],
   ['320px Galaxy horizontal overflow', r => { r[0].cases[0].galaxy.narrow320.documentWidth = 360; }],
+  ['320px probe lacks real separate Galaxy context', r => { delete r[0].cases[0].galaxy.narrow320.contextScope; }],
+  ['320px probe lacks original fonts', r => { r[0].cases[0].galaxy.narrow320.fonts = []; }],
+  ['320px probe attempted an API write', r => { r[0].cases[0].galaxy.narrow320.networkSafety.blockedWrites = [{ method: 'POST' }]; }],
+  ['320px probe has a native page error', r => { r[0].cases[0].galaxy.narrow320.pageErrors = ['failed']; }],
   ['null report', r => { r[0] = null; }],
   ['null case', r => { r[0].cases[0] = null; }],
   ['malformed negative-control list', r => { r[0].negativeTests = {}; }],
