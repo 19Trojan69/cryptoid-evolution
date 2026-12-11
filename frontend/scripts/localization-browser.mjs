@@ -18,6 +18,7 @@ import { measureBrowserLayout } from './localization-browser-layout.mjs';
 import { verifyContentVisibilityControl } from './localization-browser-content-visibility.mjs';
 import { createChromiumStallDiagnostic } from './localization-browser-stall-diagnostic.mjs';
 import { verifyGalaxyClippingControl, galaxyClippingControlName } from './localization-browser-galaxy-controls.mjs';
+import { scrollMarkedGalaxyWithWheel, requireNativeWheelEvidence } from './localization-browser-native-scroll.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const engine = process.env.CRYPTOID_BROWSER_ENGINE || 'chromium';
@@ -465,7 +466,9 @@ async function scanScrollAreas(page, view, entry, capture, { observe } = {}) {
     for (const area of areas) {
       const evidence = { view, ...area };
       (entry.scrollScans ??= []).push(evidence);
+      const moveScroll = engine === 'chromium' && view === 'galaxy' && area.className === 'galaxy-scroll' ? scrollMarkedGalaxyWithWheel : undefined;
       await scanMarkedScrollArea({ page, area, evidence,
+        moveScroll,
         onStep: step => {
           entry.activeScrollScan = { view, ...area, ...step };
           setPhase(entry, `${view}/${area.id}/${step.index ?? 'area'}/${step.operation}${step.top === null ? '' : `@${step.top}`}`);
@@ -482,6 +485,10 @@ async function scanScrollAreas(page, view, entry, capture, { observe } = {}) {
         },
         captureBottom: () => capture(`${view}-${area.id}-bottom`), observe,
       });
+      if (moveScroll) {
+        try { requireNativeWheelEvidence(evidence); }
+        catch (error) { evidence.completed = false; throw error; }
+      }
     }
     entry.activeScrollScan = null;
     setPhase(entry, `${view}/document-scroll-reset`);
@@ -805,8 +812,21 @@ try {
             await clickControl(page, page.locator('.galaxy-dialog-close'), entry); await page.locator('.galaxy-dialog[open]').waitFor({ state: 'detached' });
           }
           if (profile.name === 'portrait') {
-            await page.setViewportSize({ width: 320, height: profile.viewport.height }); await settle(page);
-            entry.galaxy.narrow320 = await page.locator('.galaxy-toolbar h1').evaluate(element => {
+            // Home intentionally preserves fullscreen. Check the additional
+            // 320px viewport in its own real context instead of resizing that
+            // active fullscreen window through Browser.setWindowBounds.
+            const narrowContext = await contextFor(regions[locale], {
+              viewport: { width: 320, height: profile.viewport.height }, isMobile: profile.isMobile, hasTouch: profile.hasTouch });
+            const narrowErrors = [];
+            try {
+              setPhase(entry, 'galaxy-narrow-320/boot');
+              const narrowPage = await narrowContext.newPage();
+              narrowPage.on('pageerror', error => narrowErrors.push(error.message));
+              await boot(narrowPage);
+              await narrowPage.evaluate(() => window.localizationQA.setView('galaxy'));
+              await narrowPage.locator('.galaxy-page[data-progress-status="ready"]').waitFor();
+              await settle(narrowPage);
+              entry.galaxy.narrow320 = await narrowPage.locator('.galaxy-toolbar h1').evaluate(element => {
               const box = element.getBoundingClientRect();
               const node = element.firstChild, text = element.textContent;
               const words = [...new Intl.Segmenter(document.documentElement.lang, { granularity: 'word' }).segment(text)]
@@ -816,12 +836,26 @@ try {
                 });
               return { width: innerWidth, titleWidth: box.width, documentWidth: document.documentElement.scrollWidth,
                 title: text, words, splitWords: words.filter(word => word.lines.length > 1) };
-            });
-            assert.ok(entry.galaxy.narrow320.titleWidth >= 280, '320px Galaxy header must provide full title width');
-            assert.ok(entry.galaxy.narrow320.documentWidth <= 323, '320px Galaxy page must not overflow horizontally');
-            assert.deepEqual(entry.galaxy.narrow320.splitWords, [], 'Galaxy title words must not break into isolated letters');
-            await capture('galaxy-narrow-320');
-            await page.setViewportSize(profile.viewport); await settle(page);
+              });
+              Object.assign(entry.galaxy.narrow320, { contextScope: 'separate-actual-galaxy-viewport',
+                fonts: await verifyFonts(narrowPage), levelButtons: await narrowPage.locator('.galaxy-level').count(),
+                pageErrors: narrowErrors, networkSafety: narrowContext.localizationSafety,
+                localizationFailures: await narrowPage.evaluate(() => window.localizationQA.failures()) });
+              assert.ok(entry.galaxy.narrow320.titleWidth >= 280, '320px Galaxy header must provide full title width');
+              assert.ok(entry.galaxy.narrow320.documentWidth <= 323, '320px Galaxy page must not overflow horizontally');
+              assert.equal(entry.galaxy.narrow320.levelButtons, 500);
+              assert.deepEqual(entry.galaxy.narrow320.splitWords, [], 'Galaxy title words must not break into isolated letters');
+              assert.deepEqual(narrowErrors, []);
+              assert.deepEqual(entry.galaxy.narrow320.localizationFailures, []);
+              assert.deepEqual(narrowContext.localizationSafety, { blockedWrites: [], unexpectedApi: [] });
+              await capture('galaxy-narrow-320', narrowPage);
+            } finally {
+              await closeContext(narrowContext);
+              entry.pageErrors.push(...narrowErrors);
+              if (!activeLifecycle.failed) await page.bringToFront();
+            }
+            assert.deepEqual(page.viewportSize(), profile.viewport, 'The original profile viewport must remain unchanged');
+            await settle(page);
           }
           entry.checks.push('actual-guest-galaxy-map-all10-region-titles-and-read-only-station-dialogs');
         } else if (view.startsWith('card-')) {

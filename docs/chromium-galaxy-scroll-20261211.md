@@ -54,7 +54,8 @@ No public deployment, wallet action or real account mutation is performed.
 
 ## Publication prerequisites
 
-The native Chromium cause/fix is open until controlled evidence establishes it.
+The recorded Chromium failure is in the automated synchronous scroll/frame
+path. Its exact internal C++ lock or scheduling defect is not established.
 All required build, backend, localization and six-profile browser gates must
 pass on the final candidate. PR #216 additionally needs a real owner Pi Browser
 sign-in check, documented separately from simulated Pi responses. Its original
@@ -85,3 +86,35 @@ planned positions and retains every offset/readback/layout/bottom/reset check.
 Bounded optional renderer stack observations and the exact pinned browser build
 are retained solely for investigation. No native fix is claimed until actual
 comparison and complete release gates support it.
+
+## Selected correction and final acceptance
+
+At the same source tree in run `48765212213`, the portrait baseline failed in
+Slovak at offset 9690 after eleven passed cases, while native-wheel portrait
+and landscape each passed all nineteen cases and all seven negative controls.
+Artifacts `16513339611` and `16514930015` preserve the actual native-input and
+readback observations. The new strict native-evidence guard validates all
+38 completed cases from those original artifacts, not just their success flags.
+
+The selected harness correction uses actual mouse-wheel browser input only for
+the Chromium Galaxy container. It still reaches every original 80-percent
+interval and exact endpoint, checks the actual offset, layout and bottom image,
+and resets to zero. Each planned position/reset needs exactly one unobscured
+native input receipt and matching independent scan readback. No retry, direct
+setter fallback, touch claim or timeout extension is introduced. Other scroll
+areas and WebKit keep their existing method. Product code and assets stay intact.
+
+A separate local test-host issue was also observed in both baseline and native
+experiments: Browser.setWindowBounds sometimes rejects resizing the intentional
+fullscreen Home window. The additional 320px title check now runs the real
+Galaxy in a separate 320px browser context with original fonts, complete map,
+page/localization error checks and API safety audit. The original page's profile
+and fullscreen behavior are preserved, and it returns to foreground afterward.
+
+The unchanged mandatory workflow must still pass exactly 114 cases on each
+separate Mainnet/Testnet candidate. Six additional independent CI jobs run the
+actual Slovak harness three times in each Chromium orientation on the final
+Mainnet head. No temporary experiment transformations or retries satisfy these
+stability jobs. Historical baseline comparisons are manual diagnostic runs,
+and cannot satisfy the release matrix. Final source-bound receipts are the
+completed Actions results for the current preparation heads.

@@ -166,7 +166,7 @@ function adminEvidence(locale, profile, network = 'testnet') {
     } } : {}),
   };
 }
-function galaxyScrollEvidence(locale, profile) {
+function galaxyScrollEvidence(locale, profile, engine) {
   const height = profile.name === 'portrait' ? 713 : profile.name === 'landscape' ? 300 : 810;
   const scrollHeight = profile.name === 'portrait' ? 49493 : 49397;
   const id = 'scroll-13', view = 'galaxy';
@@ -178,7 +178,14 @@ function galaxyScrollEvidence(locale, profile) {
     readback: observed(top), clientHeight: height, scrollHeight,
     clientWidth: profile.viewport.width, scrollWidth: profile.viewport.width, layoutChecked: true }));
   return { scrollScans: [{ view, id, height, initial: observed(0), measured: observed(0), maximum,
-    positions, samples, bottomCaptured: true, reset: observed(0), completed: true }],
+    positions, samples, bottomCaptured: true, reset: observed(0), completed: true,
+    ...(engine === 'chromium' ? { nativeWheel: { method: 'Playwright native mouse wheel', touchGestureVerified: false,
+      samples: [...positions, 0].map((top, index, planned) => ({ requestedTop: top,
+        initialTop: index === 0 ? 0 : planned[index - 1], deltaY: top - (index === 0 ? 0 : planned[index - 1]),
+        reset: index === planned.length - 1, inputDispatched: true, actualTop: top, readbackChecked: true,
+        hitPoint: { x: 12, y: height / 2, unobscured: true, hitWithinTarget: true, targetConnected: true },
+      })) } } : {}),
+  }],
     layouts: [{ issues: [] }, ...samples.map(sample => ({ view: `${view}/${id}/${sample.index}`, issues: [] })),
       { view: `${view}-${id}-bottom`, issues: [] }],
     screenshots: [`${profile.name}/${locale}/${view}-${id}-bottom.png`],
@@ -206,7 +213,7 @@ function reports() {
       ...adminEvidence(locale, profile),
       networkSafety: { blockedWrites: [], unexpectedApi: [] }, transport: [{ method: 'GET' }],
       fonts: productionFontSpecs.map(font => ({ font, loaded: true, registered: true, faceCount: 1 })),
-      ...galaxyScrollEvidence(locale, profile),
+      ...galaxyScrollEvidence(locale, profile, engine),
       checks: ['first-start-regional-device-language', 'manual-picker-all19-persistence-and-return-events',
         'actual-shop-settings-route-pauses-home-during-language-selection',
         'actual-guest-hud-and-paused-weapon-drawer', 'all-three-ship-stages-and-expanded-details',
@@ -220,7 +227,11 @@ function reports() {
       galaxy: { actualComponent: true, guest: true,
         regionTitles: regionSources.map(source => ({ source, expected: `synthetic ${locale}: ${source}`, actual: `synthetic ${locale}: ${source}` })),
         levelButtons: 500, stationDialogs: ['stage', 'mini', 'boss', 'trade'], launchesAttempted: 0,
-        ...(profile.name === 'portrait' ? { narrow320: { width: 320, titleWidth: 288, documentWidth: 320, splitWords: [] } } : {}),
+        ...(profile.name === 'portrait' ? { narrow320: { width: 320, titleWidth: 288, documentWidth: 320, splitWords: [],
+          contextScope: 'separate-actual-galaxy-viewport', levelButtons: 500,
+          fonts: productionFontSpecs.map(font => ({ font, loaded: true, registered: true, faceCount: 1 })),
+          pageErrors: [], localizationFailures: [], networkSafety: { blockedWrites: [], unexpectedApi: [] },
+        } } : {}),
       },
       termsScroll: {
         geometry: { lastParagraphVisible: true, method: 'native-dom-scroll-position', userGestureVerified: false },
@@ -311,6 +322,10 @@ for (const [name, mutate] of [
   ['unknown report schema', r => { r[0].schemaVersion = 99; }],
   ['runtime language fallback', r => { r[0].cases[0].failures.push({ source: 'missing' }); }],
   ['missing actual Galaxy clipping control', r => { r[0].negativeTests = r[0].negativeTests.filter(c => c.name !== galaxyClippingControlName); }],
+  ['Chromium Galaxy lacks native input receipts', r => { delete r[0].cases[0].scrollScans[0].nativeWheel; }],
+  ['Chromium Galaxy retries a native input', r => { r[0].cases[0].scrollScans[0].nativeWheel.samples.push(r[0].cases[0].scrollScans[0].nativeWheel.samples.at(-1)); }],
+  ['Chromium Galaxy input lacks an unobscured hit', r => { r[0].cases[0].scrollScans[0].nativeWheel.samples[0].hitPoint.unobscured = false; }],
+  ['Chromium Galaxy input falsely claims touch verification', r => { r[0].cases[0].scrollScans[0].nativeWheel.touchGestureVerified = true; }],
   ['Galaxy control claims success without actual evidence', r => { delete r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence; }],
   ['Galaxy final position never visited', r => { r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence.controls.pop(); }],
   ['Galaxy final target is an early DOM sector', r => { r[0].negativeTests.find(c => c.name === galaxyClippingControlName).evidence.controls[1].before.sector.domIndex = 0; }],
@@ -484,6 +499,10 @@ for (const [name, mutate] of [
   ['narrow Galaxy title column', r => { r[0].cases[0].galaxy.narrow320.titleWidth = 100; }],
   ['Galaxy title split across letters', r => { r[0].cases[0].galaxy.narrow320.splitWords = ['Galaxy']; }],
   ['320px Galaxy horizontal overflow', r => { r[0].cases[0].galaxy.narrow320.documentWidth = 360; }],
+  ['320px probe lacks real separate Galaxy context', r => { delete r[0].cases[0].galaxy.narrow320.contextScope; }],
+  ['320px probe lacks original fonts', r => { r[0].cases[0].galaxy.narrow320.fonts = []; }],
+  ['320px probe attempted an API write', r => { r[0].cases[0].galaxy.narrow320.networkSafety.blockedWrites = [{ method: 'POST' }]; }],
+  ['320px probe has a native page error', r => { r[0].cases[0].galaxy.narrow320.pageErrors = ['failed']; }],
   ['null report', r => { r[0] = null; }],
   ['null case', r => { r[0].cases[0] = null; }],
   ['malformed negative-control list', r => { r[0].negativeTests = {}; }],

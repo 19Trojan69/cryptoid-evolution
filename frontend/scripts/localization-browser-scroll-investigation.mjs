@@ -23,60 +23,10 @@ const targets = Object.freeze({
 const traceBranch = "if (view === 'galaxy' && engine === 'chromium') {";
 const traceStackCategory = "  'devtools.timeline', 'disabled-by-default-devtools.timeline.stack',";
 const originalScroll = '    const actual = requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id, top }), { id: area.id, top });';
-const scanSignature = 'export async function scanMarkedScrollArea({ page, area, evidence, onStep, inspect, captureBottom, observe }) {';
-const originalReset = '  evidence.reset = requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id, top: 0 }), { id: area.id, top: 0 });';
-const nativeWheelScroll = `    const actual = evidence.view === 'galaxy' && area.className === 'galaxy-scroll'
-      ? await scrollMarkedGalaxyWithWheel({ page, area, top, evidence, onPhase: operation => step(operation, index, top) })
-      : requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id, top }), { id: area.id, top });`;
-const nativeWheelReset = `  evidence.reset = evidence.view === 'galaxy' && area.className === 'galaxy-scroll'
-    ? await scrollMarkedGalaxyWithWheel({ page, area, top: 0, evidence, reset: true, onPhase: operation => step(operation, null, 0) })
-    : requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id, top: 0 }), { id: area.id, top: 0 });`;
-const nativeWheelHelper = `// Temporary diagnostic method: the production scroll code is restored afterwards.
-async function scrollMarkedGalaxyWithWheel({ page, area, top, evidence, reset = false, onPhase }) {
-  onPhase('native-wheel-read-before');
-  const before = requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id }), { id: area.id });
-  assert.ok(Number.isFinite(top) && top >= 0 && top <= before.scrollHeight - before.clientHeight + 1,
-    'Native wheel target must remain inside the actual scroll range');
-  assert.equal(before.className, 'galaxy-scroll');
-  assert.equal(before.document, false);
-  evidence.nativeWheel ??= { method: 'Playwright native mouse wheel', touchGestureVerified: false, samples: [] };
-  const sample = { requestedTop: top, initialTop: before.scrollTop, deltaY: top - before.scrollTop,
-    reset, inputDispatched: false, actualTop: null, readbackChecked: false };
-  evidence.nativeWheel.samples.push(sample);
-  onPhase('native-wheel-hit-target');
-  sample.hitPoint = await page.evaluate(({ id }) => {
-    const node = document.querySelector('[data-localization-scroll="' + id + '"]');
-    if (!node || !node.isConnected || node.className !== 'galaxy-scroll') throw Error('Native wheel target is missing or changed');
-    const box = node.getBoundingClientRect();
-    const left = Math.max(0, box.left + node.clientLeft), top = Math.max(0, box.top + node.clientTop);
-    const right = Math.min(innerWidth, box.left + node.clientLeft + node.clientWidth);
-    const bottom = Math.min(innerHeight, box.top + node.clientTop + node.clientHeight);
-    if (right - left <= 2 || bottom - top <= 2) throw Error('Native wheel target is not in the viewport');
-    const x = left + Math.min(12, (right - left) / 2), y = (top + bottom) / 2;
-    const hit = document.elementFromPoint(x, y);
-    if (!hit || hit !== node && !node.contains(hit)) throw Error('Native wheel target is obscured');
-    return { x, y, unobscured: true, hitWithinTarget: true, targetConnected: node.isConnected };
-  }, { id: area.id });
-  onPhase('native-wheel-move-pointer');
-  await page.mouse.move(sample.hitPoint.x, sample.hitPoint.y);
-  onPhase('native-wheel-input');
-  await page.mouse.wheel(0, sample.deltaY);
-  sample.inputDispatched = true;
-  onPhase('native-wheel-wait-scroll');
-  await page.waitForFunction(({ id, top }) => {
-    const node = document.querySelector('[data-localization-scroll="' + id + '"]');
-    if (!node || !node.isConnected || node.className !== 'galaxy-scroll') throw Error('Native wheel target disconnected or changed');
-    if (!Number.isFinite(node.scrollTop)) throw Error('Native wheel scroll offset is not finite');
-    return Math.abs(node.scrollTop - top) <= 1;
-  }, { id: area.id, top }, { timeout: 5000 });
-  onPhase('native-wheel-readback');
-  const actual = requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id }), { id: area.id, top });
-  assert.equal(actual.className, 'galaxy-scroll');
-  assert.equal(actual.document, false);
-  sample.actualTop = actual.scrollTop; sample.readbackChecked = true;
-  return actual;
-}
-`;
+const scanSignature = 'export async function scanMarkedScrollArea({ page, area, evidence, onStep, inspect, captureBottom, observe, moveScroll }) {';
+const originalReset = '  evidence.reset = await move(0, true);';
+const nativeFeature = "      const moveScroll = engine === 'chromium' && view === 'galaxy' && area.className === 'galaxy-scroll' ? scrollMarkedGalaxyWithWheel : undefined;";
+const legacyFeature = '      const moveScroll = undefined; // investigation: historical synchronous DOM setter';
 const splitScroll = `    step('set-scroll-write', index, top);
     await page.evaluate(({ id, top }) => {
       if (typeof id !== 'string' || !/^scroll-\\d+$/.test(id)) throw Error('Invalid marked scroll target');
@@ -99,25 +49,23 @@ function replaceOnce(source, expected, replacement, label) {
 export function investigationSources(originals, mode) {
   assert.ok(investigationModes.includes(mode), 'Unknown scroll investigation mode');
   assert.ok(Object.keys(targets).every(key => typeof originals[key] === 'string'), 'Three original UTF-8 sources are required');
-  // Validate every mode against both known anchors, including the control.
   replaceOnce(originals.harness, traceBranch, traceBranch, 'Chromium diagnostic branch');
-  replaceOnce(originals.scroll, originalScroll, originalScroll, 'Direct scroll/readback');
+  replaceOnce(originals.harness, nativeFeature, nativeFeature, 'Corrected Galaxy native method');
+  replaceOnce(originals.scroll, originalScroll, originalScroll, 'Direct scroll/readback fallback');
   replaceOnce(originals.scroll, scanSignature, scanSignature, 'Scroll scan function');
   replaceOnce(originals.scroll, originalReset, originalReset, 'Scroll reset');
   replaceOnce(originals.diagnostic, traceStackCategory, traceStackCategory, 'Trace stack category');
-  if (mode === 'trace-off') return { ...originals, harness: replaceOnce(originals.harness, traceBranch,
+  // The corrected source itself is the native-input experiment. Every other
+  // diagnostic mode explicitly restores the historical DOM-setter path first.
+  if (mode === 'native-wheel') return { ...originals };
+  const legacy = { ...originals, harness: replaceOnce(originals.harness, nativeFeature, legacyFeature, 'Corrected Galaxy native method') };
+  if (mode === 'trace-off') return { ...legacy, harness: replaceOnce(legacy.harness, traceBranch,
     "if (view === 'galaxy' && engine === 'chromium' && false /* investigation: trace-off */) {", 'Chromium diagnostic branch') };
-  if (mode === 'trace-no-stack') return { ...originals, diagnostic: replaceOnce(originals.diagnostic,
+  if (mode === 'trace-no-stack') return { ...legacy, diagnostic: replaceOnce(originals.diagnostic,
     traceStackCategory, "  'devtools.timeline',", 'Trace stack category') };
-  if (mode === 'split-scroll') return { ...originals,
-    scroll: replaceOnce(originals.scroll, originalScroll, splitScroll, 'Direct scroll/readback') };
-  if (mode === 'native-wheel') {
-    let scroll = replaceOnce(originals.scroll, scanSignature, nativeWheelHelper + '\n' + scanSignature, 'Scroll scan function');
-    scroll = replaceOnce(scroll, originalScroll, nativeWheelScroll, 'Direct scroll/readback');
-    scroll = replaceOnce(scroll, originalReset, nativeWheelReset, 'Scroll reset');
-    return { ...originals, scroll };
-  }
-  return { ...originals };
+  if (mode === 'split-scroll') return { ...legacy,
+    scroll: replaceOnce(originals.scroll, originalScroll, splitScroll, 'Direct scroll/readback fallback') };
+  return legacy;
 }
 
 function git(...args) {
@@ -125,17 +73,28 @@ function git(...args) {
 }
 
 // Inspect only process identity/ancestry. Never persist command lines or env.
-function ownedRenderers(parentPid) {
-  if (!Number.isInteger(parentPid) || parentPid <= 1 || !fs.existsSync('/proc')) return [];
+export function ownedRenderers(parentPid) {
+  const discovery = { childPid: parentPid, supported: fs.existsSync('/proc'), entriesVisited: 0,
+    statRows: 0, ownedProcesses: 0, commandLinesRead: 0, commNamesRead: 0,
+    rendererRoleMatches: 0, chromiumNameMatches: 0, entryLimitReached: false,
+    readErrorCodes: {}, candidates: [] };
+  if (!Number.isInteger(parentPid) || parentPid <= 1 || !discovery.supported) return discovery;
+  const noteError = error => {
+    const code = typeof error?.code === 'string' ? error.code : 'UNKNOWN';
+    if (Object.hasOwn(discovery.readErrorCodes, code) || Object.keys(discovery.readErrorCodes).length < 16)
+      discovery.readErrorCodes[code] = (discovery.readErrorCodes[code] ?? 0) + 1;
+  };
   const rows = new Map();
   for (const name of fs.readdirSync('/proc')) {
     if (!/^\d+$/.test(name)) continue;
+    if (++discovery.entriesVisited > 4096) { discovery.entryLimitReached = true; break; }
     try {
       const raw = fs.readFileSync(`/proc/${name}/stat`, 'utf8');
       const fields = raw.slice(raw.lastIndexOf(')') + 2).split(' ');
       rows.set(Number(name), { pid: Number(name), parent: Number(fields[1]), state: fields[0] });
-    } catch { /* A process may exit between directory and stat reads. */ }
+    } catch (error) { noteError(error); }
   }
+  discovery.statRows = rows.size;
   const descendant = initial => {
     const seen = new Set(); let row = initial;
     while (row && !seen.has(row.pid)) {
@@ -144,17 +103,28 @@ function ownedRenderers(parentPid) {
     }
     return false;
   };
-  return [...rows.values()].filter(row => {
-    if (!descendant(row)) return false;
-    try {
-      const argv = fs.readFileSync(`/proc/${row.pid}/cmdline`, 'utf8').split('\0');
-      return /chrome|chromium|headless/i.test(path.basename(argv[0] || '')) && argv.includes('--type=renderer');
-    } catch { return false; }
-  });
+  for (const row of rows.values()) {
+    if (!descendant(row)) continue;
+    discovery.ownedProcesses++;
+    let raw = '', comm = '';
+    try { raw = fs.readFileSync(`/proc/${row.pid}/cmdline`, 'utf8'); discovery.commandLinesRead++; }
+    catch (error) { noteError(error); }
+    try { comm = fs.readFileSync(`/proc/${row.pid}/comm`, 'utf8').trim(); discovery.commNamesRead++; }
+    catch (error) { noteError(error); }
+    const argv = raw.split('\0');
+    const joined = raw.replaceAll('\0', ' ');
+    const renderer = argv.includes('--type=renderer') || /(?:^|\s)--type(?:=|\s+)renderer(?:\s|$)/.test(joined);
+    const chromium = /chrome|chromium|headless/i.test(comm + ' ' + path.basename(argv[0] || ''));
+    if (renderer) discovery.rendererRoleMatches++;
+    if (chromium) discovery.chromiumNameMatches++;
+    if (renderer && chromium) discovery.candidates.push({ ...row, comm: comm.slice(0, 64), rendererRole: true });
+  }
+  return discovery;
 }
 
-async function captureNativeStacks({ childPid, directory, progress, evidence, checkpoint }) {
+async function captureNativeStacks({ childPid, directory, diagnosticFile, progress, evidence, checkpoint }) {
   evidence.attempted = true;
+  evidence.childPid = childPid;
   evidence.startedAt = new Date().toISOString();
   evidence.progress = { locale: progress.locale, profile: progress.profile,
     phase: progress.phase, updatedAt: progress.updatedAt, scrollScan: progress.scrollScan ?? null };
@@ -167,38 +137,50 @@ async function captureNativeStacks({ childPid, directory, progress, evidence, ch
     catch (error) { evidence.errors.push(String(error)); }
   };
   try {
-    const candidates = ownedRenderers(childPid);
+    const discovery = ownedRenderers(childPid);
+    evidence.discovery = discovery;
+    let candidates = discovery.candidates;
     evidence.candidates = candidates;
-    // One batch per job; an unexpected multi-renderer case is recorded rather
-    // than attaching to an unbounded number of processes.
-    if (candidates.length !== 1) {
-      evidence.skipped = 'Exactly one owned Chromium renderer is required';
+    let preferredPid = null;
+    try {
+      if (diagnosticFile && fs.statSync(diagnosticFile).size <= 2 * 1024 * 1024) {
+        const diagnostic = JSON.parse(fs.readFileSync(diagnosticFile, 'utf8'));
+        const recorded = diagnostic.trace?.summary?.nativeScroll?.openAtTraceEnd;
+        const match = Array.isArray(recorded) && recorded.findLast(item => item.processName === 'Renderer'
+          && typeof item.nodeName === 'string' && item.nodeName.includes('galaxy-scroll') && Number.isInteger(item.pid));
+        if (match) preferredPid = match.pid;
+      }
+    } catch (error) { evidence.tracePidReadErrorCode = error.code ?? 'UNKNOWN'; }
+    evidence.recordedNativeTracePid = preferredPid;
+    if (candidates.some(item => item.pid === preferredPid)) candidates = candidates.filter(item => item.pid === preferredPid);
+    if (!candidates.length || candidates.length > 2) {
+      evidence.skipped = 'One or two owned Chromium renderers, or an observed native trace PID, are required';
       return;
     }
-    const candidate = candidates[0];
-    // Revalidate identity immediately before attaching; PID/ancestry alone is
-    // insufficient if a renderer exited between the observation and this step.
-    if (!ownedRenderers(childPid).some(row => row.pid === candidate.pid)) {
-      evidence.skipped = 'Owned renderer exited before stack capture';
-      return;
-    }
-    const record = { pid: candidate.pid, parent: candidate.parent, startedAt: new Date().toISOString(),
-      exitCode: null, signal: null, error: null, output: `renderer-${candidate.pid}.txt` };
-    evidence.capture = record; save();
-    await new Promise(resolve => {
-      execFile('sudo', ['-n', 'timeout', '--signal=KILL', '8s', 'gdb', '-nx', '-batch',
-        '-iex', 'set auto-load off', '-ex', 'set pagination off', '-ex', 'set print frame-arguments none',
-        '-ex', 'thread apply all bt 12', '-p', String(candidate.pid)],
-      { timeout: 10000, killSignal: 'SIGKILL', maxBuffer: 2 * 1024 * 1024 }, (error, stdout, stderr) => {
-        record.exitCode = error ? Number.isInteger(error.code) ? error.code : null : 0;
-        record.signal = error?.signal ?? null;
-        record.error = error ? String(error) : null;
-        record.completedAt = new Date().toISOString();
-        try { fs.writeFileSync(path.join(directory, record.output), stdout + '\n' + stderr); }
-        catch (writeError) { evidence.errors.push(String(writeError)); }
-        resolve();
+    evidence.captures = [];
+    for (const candidate of candidates) {
+      const revalidation = ownedRenderers(childPid);
+      const current = revalidation.candidates.find(row => row.pid === candidate.pid);
+      if (!current) { evidence.errors.push(`Owned renderer ${candidate.pid} exited before stack capture`); continue; }
+      const record = { pid: current.pid, parent: current.parent, comm: current.comm,
+        revalidatedAt: new Date().toISOString(), startedAt: new Date().toISOString(),
+        exitCode: null, signal: null, error: null, output: `renderer-${current.pid}.txt` };
+      evidence.captures.push(record); save();
+      await new Promise(resolve => {
+        execFile('sudo', ['-n', 'timeout', '--signal=KILL', '8s', 'gdb', '-nx', '-batch',
+          '-iex', 'set auto-load off', '-ex', 'set pagination off', '-ex', 'set print frame-arguments none',
+          '-ex', 'thread apply all bt 12', '-p', String(current.pid)],
+        { timeout: 10000, killSignal: 'SIGKILL', maxBuffer: 2 * 1024 * 1024 }, (error, stdout, stderr) => {
+          record.exitCode = error ? Number.isInteger(error.code) ? error.code : null : 0;
+          record.signal = error?.signal ?? null;
+          record.error = error ? String(error) : null;
+          record.completedAt = new Date().toISOString();
+          try { fs.writeFileSync(path.join(directory, record.output), stdout + '\n' + stderr); }
+          catch (writeError) { evidence.errors.push(String(writeError)); }
+          resolve();
+        });
       });
-    });
+    }
   } catch (error) { evidence.errors.push(String(error)); }
   finally { evidence.completedAt = new Date().toISOString(); save(); }
 }
@@ -231,8 +213,10 @@ async function runChild(environment, { timeoutMs, nativeStack, directory, checkp
         const progress = JSON.parse(fs.readFileSync(path.join(environment.CRYPTOID_BROWSER_OUTPUT, 'progress.json'), 'utf8'));
         const age = Date.now() - Date.parse(progress.updatedAt);
         if (!/\/set-scroll(?:-write|-readback)?@/.test(progress.phase || '') || !Number.isFinite(age) || age < 5000) return;
+        const diagnosticFile = investigationProfiles.includes(progress.profile) && /^[a-z]{2}$/.test(progress.locale || '')
+          ? path.join(environment.CRYPTOID_BROWSER_OUTPUT, progress.profile, progress.locale, 'galaxy-stall-diagnostic/diagnostic.json') : null;
         stackTask = captureNativeStacks({ childPid: child.pid, directory, progress,
-          evidence: nativeStack, checkpoint });
+          diagnosticFile, evidence: nativeStack, checkpoint });
       } catch (error) {
         // A not-yet-written progress file is normal during startup. Observation
         // failures cannot alter the underlying browser verdict.
@@ -255,8 +239,9 @@ async function runChild(environment, { timeoutMs, nativeStack, directory, checkp
   return result;
 }
 
-async function verifyNativeWheelModel(source) {
-  const scan = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
+async function verifyNativeWheelModel() {
+  const scan = await import('./localization-browser-scroll.mjs');
+  const { scrollMarkedGalaxyWithWheel } = await import('./localization-browser-native-scroll.mjs');
   const fixture = ({ height, contentHeight, width, clampAt = Infinity, obscured = false }) => {
     let offset = 0;
     const wheels = [], inspections = [];
@@ -290,7 +275,7 @@ async function verifyNativeWheelModel(source) {
     const f = fixture(dimensions);
     const expected = scan.scrollScanPositions(dimensions.height, dimensions.contentHeight - dimensions.height);
     let captured = false;
-    await scan.scanMarkedScrollArea({ page: f.page, area: f.area, evidence: f.evidence, onStep: () => {},
+    await scan.scanMarkedScrollArea({ page: f.page, area: f.area, evidence: f.evidence, moveScroll: scrollMarkedGalaxyWithWheel, onStep: () => {},
       inspect: async (index, top) => { assert.equal(f.offset(), top); f.inspections.push({ index, top }); },
       captureBottom: async () => { assert.equal(f.offset(), expected.at(-1)); captured = true; },
     });
@@ -306,7 +291,7 @@ async function verifyNativeWheelModel(source) {
   }
   for (const options of [{ clampAt: 100 }, { obscured: true }]) {
     const f = fixture({ height: 300, contentHeight: 1000, width: 844, ...options });
-    await assert.rejects(scan.scanMarkedScrollArea({ page: f.page, area: f.area, evidence: f.evidence,
+    await assert.rejects(scan.scanMarkedScrollArea({ page: f.page, area: f.area, evidence: f.evidence, moveScroll: scrollMarkedGalaxyWithWheel,
       onStep: () => {}, inspect: async () => {}, captureBottom: async () => assert.fail('Failed native input cannot claim a bottom capture'),
     }), /Native wheel target not reached|Native wheel target is obscured/);
     assert.equal(f.evidence.completed, false);
@@ -319,34 +304,27 @@ async function selfTest() {
   const originals = Object.fromEntries(Object.entries(targets).map(([key, relative]) => [key, fs.readFileSync(path.join(repository, relative), 'utf8')]));
   for (const mode of investigationModes) {
     const changed = investigationSources(originals, mode);
-    assert.equal(changed.harness === originals.harness, mode !== 'trace-off');
-    assert.equal(changed.scroll === originals.scroll, !['split-scroll', 'native-wheel'].includes(mode));
+    assert.equal(changed.harness === originals.harness, mode === 'native-wheel');
+    assert.equal(changed.scroll === originals.scroll, mode !== 'split-scroll');
     assert.equal(changed.diagnostic === originals.diagnostic, mode !== 'trace-no-stack');
-    if (mode === 'trace-off') assert.equal(changed.harness.replace(
-      "if (view === 'galaxy' && engine === 'chromium' && false /* investigation: trace-off */) {", traceBranch), originals.harness);
-    if (mode === 'trace-no-stack') assert.equal(changed.diagnostic.replace(
-      "  'devtools.timeline',", traceStackCategory), originals.diagnostic);
+    const restored = { ...changed };
+    if (mode === 'trace-off') restored.harness = restored.harness.replace(
+      "if (view === 'galaxy' && engine === 'chromium' && false /* investigation: trace-off */) {", traceBranch);
+    if (mode !== 'native-wheel') restored.harness = restored.harness.replace(legacyFeature, nativeFeature);
+    if (mode === 'trace-no-stack') restored.diagnostic = restored.diagnostic.replace("  'devtools.timeline',", traceStackCategory);
     if (mode === 'split-scroll') {
-      assert.equal(changed.scroll.replace(splitScroll, originalScroll), originals.scroll);
+      restored.scroll = restored.scroll.replace(splitScroll, originalScroll);
       assert.ok(changed.scroll.includes('step(\'set-scroll-readback\', index, top)'));
-      // Parse the entire generated module without executing its imports.
-      execFileSync(process.execPath, ['--check', '--input-type=module'], { input: changed.scroll });
     }
-    if (mode === 'native-wheel') {
-      const restored = changed.scroll.replace(nativeWheelHelper + '\n' + scanSignature, scanSignature)
-        .replace(nativeWheelScroll, originalScroll).replace(nativeWheelReset, originalReset);
-      assert.equal(restored, originals.scroll);
-      assert.ok(changed.scroll.includes("evidence.view === 'galaxy' && area.className === 'galaxy-scroll'"));
-      assert.ok(changed.scroll.includes('await page.mouse.wheel(0, sample.deltaY)'));
-      assert.ok(changed.scroll.includes('{ timeout: 5000 }'));
-      execFileSync(process.execPath, ['--check', '--input-type=module'], { input: changed.scroll });
-      await verifyNativeWheelModel(changed.scroll);
-    }
+    assert.deepEqual(restored, originals, mode + ': every changed byte must be exactly reversible');
+    for (const source of Object.values(changed)) execFileSync(process.execPath, ['--check', '--input-type=module'], { input: source });
   }
+  await verifyNativeWheelModel();
   assert.throws(() => investigationSources(originals, 'skip-checks'), /Unknown/);
   assert.throws(() => investigationSources({ ...originals, scroll: '' }, 'baseline'), /exactly one/);
   assert.throws(() => investigationSources({ ...originals, harness: originals.harness + traceBranch }, 'trace-off'), /exactly one/);
-  console.log('Scroll investigation transformations and exact reversibility pass; no browser or release matrix was run.');
+  assert.throws(() => investigationSources({ ...originals, harness: originals.harness + nativeFeature }, 'baseline'), /exactly one/);
+  console.log('Diagnostic transformations, exact reversal and original native-scroll model coverage pass; no browser or release matrix was run.');
 }
 
 export async function main() {
@@ -372,6 +350,9 @@ export async function main() {
   const experiment = investigationSources(sources, mode);
   const lifecycle = fs.readFileSync(path.join(frontend, 'scripts/localization-browser-lifecycle.mjs'));
   assert.ok(lifecycle.toString('utf8').includes('timeoutMs = 180000,'), 'Original 180 s host watchdog is required');
+  const nativeModulePath = 'frontend/scripts/localization-browser-native-scroll.mjs';
+  const nativeModule = fs.readFileSync(path.join(repository, nativeModulePath));
+  assert.ok(git('show', `HEAD:${nativeModulePath}`).equals(nativeModule), 'Native scroll module differs from HEAD before investigation');
   const require = createRequire(import.meta.url);
   const playwright = require('playwright');
   const playwrightVersion = JSON.parse(fs.readFileSync(require.resolve('playwright/package.json'), 'utf8')).version;
@@ -388,9 +369,10 @@ export async function main() {
     githubSha: process.env.GITHUB_SHA || null, githubRunId: process.env.GITHUB_RUN_ID || null,
     startedAt: new Date().toISOString(), nodeVersion: process.version, playwrightVersion, browserVersion, browserVersionError,
     childTimeoutMs, originalScopeTimeoutMs: 180000,
-    lifecycleSha256: sha256(lifecycle), sources: {}, child: null, restoration: {}, errors: [], passed: false,
+    lifecycleSha256: sha256(lifecycle), nativeScrollModule: { path: nativeModulePath, sha256: sha256(nativeModule), changed: false },
+    sources: {}, child: null, restoration: {}, errors: [], passed: false,
     nativeStack: { enabled: process.env.CRYPTOID_SCROLL_NATIVE_STACK === '1', diagnosticOnly: true,
-      changesVerdict: false, thresholdMs: 5000, maxCaptureMs: 10000, noCoreDump: true,
+      changesVerdict: false, thresholdMs: 5000, maxCaptureMs: 10000, maxCaptures: 2, maxBatchMs: 20000, noCoreDump: true,
       commandLinesSaved: false, environmentSaved: false, frameArgumentsSaved: false,
       attempted: false, mayPerturbRenderer: false, errors: [] } };
   const save = () => fs.writeFileSync(path.join(output, 'experiment.json'), JSON.stringify(evidence, null, 2) + '\n');
@@ -434,6 +416,8 @@ export async function main() {
     }
     if (!fs.readFileSync(path.join(frontend, 'scripts/localization-browser-lifecycle.mjs')).equals(lifecycle))
       evidence.errors.push('The lifecycle source changed during investigation');
+    if (!fs.readFileSync(path.join(repository, nativeModulePath)).equals(nativeModule))
+      evidence.errors.push('The unmodified native scroll module changed during investigation');
     if (evidence.errors.length) evidence.passed = false;
     evidence.completedAt = new Date().toISOString(); save();
   }

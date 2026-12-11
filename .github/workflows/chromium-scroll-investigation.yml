@@ -29,14 +29,65 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  chromium-scroll-stability:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [portrait, landscape]
+        repeat: [1, 2, 3]
+    env:
+      CRYPTOID_BROWSER_ENGINE: chromium
+      CRYPTOID_BROWSER_NETWORK: mainnet
+      CRYPTOID_BROWSER_PROFILE: ${{ matrix.profile }}
+      CRYPTOID_BROWSER_SMOKE: '1'
+      CRYPTOID_BROWSER_SMOKE_LOCALE: sk
+      CRYPTOID_BROWSER_OUTPUT: ${{ github.workspace }}/localization-results/scroll-stability/${{ matrix.profile }}/repeat-${{ matrix.repeat }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Install declared dependencies and the original Chromium engine
+        run: |
+          npm install --prefix frontend --include=optional --ignore-scripts --no-audit --no-fund
+          cd frontend
+          npx playwright install --with-deps "${CRYPTOID_BROWSER_ENGINE}"
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core fonts-noto-cjk
+      - name: Prepare the unchanged ship artwork
+        run: npm run prepare:hulls --prefix frontend
+      - name: Repeat the actual Slovak harness with no temporary source transformations
+        timeout-minutes: 8
+        run: npm run test:browser:i18n --prefix frontend
+      - name: Require unchanged browser harness sources after execution
+        if: always()
+        run: git diff --exit-code -- frontend/scripts
+      - name: Upload this repetition's observed scroll coverage and failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: chromium-scroll-stability-${{ matrix.profile }}-repeat-${{ matrix.repeat }}
+          path: |
+            localization-results/scroll-stability/${{ matrix.profile }}/repeat-${{ matrix.repeat }}/results.json
+            localization-results/scroll-stability/${{ matrix.profile }}/repeat-${{ matrix.repeat }}/progress.json
+            localization-results/scroll-stability/${{ matrix.profile }}/repeat-${{ matrix.repeat }}/${{ matrix.profile }}/sk/galaxy-stall-diagnostic
+          if-no-files-found: error
+          retention-days: 30
+
   scroll-investigation:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
         profile: [portrait, landscape]
-        mode: [baseline, split-scroll, native-wheel]
+        mode: [baseline, trace-off, trace-no-stack, split-scroll, native-wheel]
     env:
       CRYPTOID_BROWSER_ENGINE: chromium
       CRYPTOID_BROWSER_NETWORK: mainnet

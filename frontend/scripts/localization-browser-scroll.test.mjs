@@ -116,6 +116,39 @@ test('a clamped intermediate step fails before claiming its layout or subsequent
   assert.deepEqual(phases.at(-1), { operation: 'set-scroll', index: 1, top: 200 });
 });
 
+test('a native method receives every unchanged interval and reset without falling back to a DOM write', async () => {
+  const f = fixture(), evidence = {}, inputs = [], inspected = [];
+  const evaluate = f.page.evaluate.bind(f.page);
+  f.page.evaluate = async (fn, arg) => {
+    assert.equal(arg.top, undefined, 'A supplied native method must own every scroll write');
+    return evaluate(fn, arg);
+  };
+  await scanMarkedScrollArea({ page: f.page, area: f.area, evidence,
+    onStep() {}, inspect: async index => inspected.push(index), captureBottom: async () => {},
+    moveScroll: async ({ top, reset, onPhase }) => {
+      inputs.push({ top, reset }); onPhase('native-test-input');
+      f.node.scrollTop = top;
+      return evaluate(readMarkedScroll, { id: f.area.id });
+    },
+  });
+  assert.deepEqual(inputs, [...evidence.positions.map(top => ({ top, reset: false })), { top: 0, reset: true }]);
+  assert.equal(inspected.length, evidence.positions.length);
+  assert.equal(evidence.completed, true); assert.equal(evidence.bottomCaptured, true);
+});
+
+test('a failing native method cannot retry through the DOM or claim later coverage', async () => {
+  const f = fixture(), evidence = {}, failure = Error('native input failed');
+  let attempts = 0;
+  await assert.rejects(scanMarkedScrollArea({ page: f.page, area: f.area, evidence,
+    onStep() {}, inspect: async () => {}, captureBottom: async () => assert.fail('No bottom capture after failure'),
+    moveScroll: async () => { attempts++; throw failure; },
+  }), error => error === failure);
+  assert.equal(attempts, 1);
+  assert.equal(f.calls.some(call => call.operation === 'write'), false);
+  assert.equal(evidence.completed, false); assert.equal(evidence.bottomCaptured, false);
+  assert.deepEqual(evidence.samples, []);
+});
+
 for (const options of [{ document: true }, { dialog: true }])
   test(`the existing ${options.document ? 'document' : 'native-dialog'} scroll scope avoids an implicit scroll-into-view`, async () => {
     const f = fixture(options), evidence = {};
