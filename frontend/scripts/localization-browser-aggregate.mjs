@@ -8,6 +8,7 @@ import { adminBrowserEvidenceErrors } from './localization-browser-admin.mjs';
 import { requireProductionLanguageRoute } from './localization-browser-language-route.mjs';
 import { contentVisibilityControlName, requireContentVisibilityEvidence } from './localization-browser-content-visibility.mjs';
 import { requireCompletedScrollScan } from './localization-browser-scroll.mjs';
+import { requireNativeWheelEvidence } from './localization-browser-native-scroll.mjs';
 import { galaxyClippingControlName, requireGalaxyClippingEvidence } from './localization-browser-galaxy-controls.mjs';
 
 export const browserEngines = Object.freeze(['chromium', 'webkit']);
@@ -175,6 +176,10 @@ export function aggregateBrowserReports(reports, options = {}) {
       const galaxyScans = Array.isArray(scrollScans) ? scrollScans.filter(scan => record(scan) && scan.view === 'galaxy'
         && typeof scan.measured?.className === 'string' && scan.measured.className.split(/\s+/).includes('galaxy-scroll')) : [];
       scoped(galaxyScans.length === 1, `${entry.locale}: exactly one actual Galaxy scroll container must be completely inspected`);
+      if (report.engine === 'chromium') for (const scan of galaxyScans) {
+        try { requireNativeWheelEvidence(scan); }
+        catch (error) { scoped(false, `${entry.locale}: native Galaxy input evidence is incomplete: ${error.message}`); }
+      }
       for (const scan of Array.isArray(scrollScans) ? scrollScans : []) {
         try {
           requireCompletedScrollScan(scan);
@@ -205,6 +210,9 @@ export function aggregateBrowserReports(reports, options = {}) {
         const narrow = galaxy?.narrow320;
         scoped(record(narrow) && narrow.width === 320 && Number.isFinite(narrow.titleWidth) && narrow.titleWidth >= 280
           && Number.isFinite(narrow.documentWidth) && narrow.documentWidth >= 320 && narrow.documentWidth <= 323
+          && narrow.contextScope === 'separate-actual-galaxy-viewport' && narrow.levelButtons === 500
+          && fontsVerified(narrow.fonts) && empty(narrow.pageErrors) && empty(narrow.localizationFailures)
+          && empty(narrow.networkSafety?.blockedWrites) && empty(narrow.networkSafety?.unexpectedApi)
           && empty(narrow.splitWords), `${entry.locale}: 320px Galaxy title width or intact word layout was not verified`);
       }
       const geometry = entry.termsScroll?.geometry;

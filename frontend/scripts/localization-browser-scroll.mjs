@@ -84,8 +84,15 @@ export function requireCompletedScrollScan(evidence) {
 }
 
 /** Inspect every existing viewport interval, retaining native scroll-into-view. */
-export async function scanMarkedScrollArea({ page, area, evidence, onStep, inspect, captureBottom, observe }) {
+export async function scanMarkedScrollArea({ page, area, evidence, onStep, inspect, captureBottom, observe, moveScroll }) {
+  assert.ok(moveScroll === undefined || typeof moveScroll === 'function', 'Invalid native scroll method');
   const step = (operation, index = null, top = null) => onStep({ operation, index, top });
+  const move = async (top, reset = false, index = null) => {
+    if (moveScroll) return requireScrollReadback(await moveScroll({ page, area, top, evidence, reset,
+      onPhase: operation => step(operation, index, top) }), { id: area.id, top });
+    const actual = requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id, top }), { id: area.id, top });
+    return actual;
+  };
   step('read-area');
   const initial = requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id }), area);
   Object.assign(evidence, { id: area.id, height: area.height, initial, samples: [], bottomCaptured: false, completed: false });
@@ -100,7 +107,7 @@ export async function scanMarkedScrollArea({ page, area, evidence, onStep, inspe
   Object.assign(evidence, { measured, maximum, positions });
   for (const [index, top] of positions.entries()) {
     step('set-scroll', index, top);
-    const actual = requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id, top }), { id: area.id, top });
+    const actual = await move(top, false, index);
     const sample = { index, requestedTop: top, actualTop: actual.scrollTop, readback: actual,
       clientHeight: actual.clientHeight, scrollHeight: actual.scrollHeight,
       clientWidth: actual.clientWidth, scrollWidth: actual.scrollWidth, layoutChecked: false };
@@ -114,7 +121,7 @@ export async function scanMarkedScrollArea({ page, area, evidence, onStep, inspe
   await captureBottom();
   evidence.bottomCaptured = true;
   step('reset-scroll', null, 0);
-  evidence.reset = requireScrollReadback(await page.evaluate(readMarkedScroll, { id: area.id, top: 0 }), { id: area.id, top: 0 });
+  evidence.reset = await move(0, true);
   evidence.completed = true;
   try { requireCompletedScrollScan(evidence); }
   catch (error) { evidence.completed = false; throw error; }
