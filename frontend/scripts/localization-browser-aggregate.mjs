@@ -7,6 +7,9 @@ import { originalFontEvidenceErrors } from './localization-browser-fonts.mjs';
 import { adminBrowserEvidenceErrors } from './localization-browser-admin.mjs';
 import { requireProductionLanguageRoute } from './localization-browser-language-route.mjs';
 import { contentVisibilityControlName, requireContentVisibilityEvidence } from './localization-browser-content-visibility.mjs';
+import { requireCompletedScrollScan } from './localization-browser-scroll.mjs';
+import { requireNativeWheelEvidence } from './localization-browser-native-scroll.mjs';
+import { galaxyClippingControlName, requireGalaxyClippingEvidence } from './localization-browser-galaxy-controls.mjs';
 
 export const browserEngines = Object.freeze(['chromium', 'webkit']);
 export const browserViewportProfiles = Object.freeze([
@@ -24,6 +27,7 @@ const negativeControls = Object.freeze([
   'glyph-clipping-detected-with-empty-pseudo-decoration-positive-control',
   'collection-file-unavailable-no-English-fallback-and-retry',
   'traditional-Chinese-is-not-Simplified-support',
+  galaxyClippingControlName,
   contentVisibilityControlName,
 ]);
 const requiredChecks = Object.freeze([
@@ -142,6 +146,8 @@ export function aggregateBrowserReports(reports, options = {}) {
       && negativeControls.every(name => report.negativeTests.some(item => item.name === name)), 'Required browser negative controls did not pass');
     try { requireContentVisibilityEvidence(report.negativeTests?.find(item => item?.name === contentVisibilityControlName)?.evidence); }
     catch (error) { scoped(false, `Native content-visibility glyph coverage is missing or invalid: ${error.message}`); }
+    try { requireGalaxyClippingEvidence(report.negativeTests?.find(item => item?.name === galaxyClippingControlName)?.evidence); }
+    catch (error) { scoped(false, `Actual Galaxy clipping controls are missing or invalid: ${error.message}`); }
     const localLanguages = [];
     for (const entry of Array.isArray(report.cases) ? report.cases : []) {
       if (!record(entry)) { scoped(false, 'Missing or malformed case'); continue; }
@@ -164,6 +170,33 @@ export function aggregateBrowserReports(reports, options = {}) {
           try { requireProductionLanguageRoute(route, { viewport: expectedProfile?.viewport }); return true; } catch { return false; }
         }),
       `${entry.locale}: actual settings route, native pointer evidence and home pause lifecycle were not verified`);
+      const scrollScans = entry.scrollScans;
+      scoped(Array.isArray(scrollScans) && scrollScans.length > 0 && scrollScans.every(record),
+        `${entry.locale}: actual scroll coverage is missing`);
+      const galaxyScans = Array.isArray(scrollScans) ? scrollScans.filter(scan => record(scan) && scan.view === 'galaxy'
+        && typeof scan.measured?.className === 'string' && scan.measured.className.split(/\s+/).includes('galaxy-scroll')) : [];
+      scoped(galaxyScans.length === 1, `${entry.locale}: exactly one actual Galaxy scroll container must be completely inspected`);
+      if (report.engine === 'chromium') for (const scan of galaxyScans) {
+        try { requireNativeWheelEvidence(scan); }
+        catch (error) { scoped(false, `${entry.locale}: native Galaxy input evidence is incomplete: ${error.message}`); }
+      }
+      for (const scan of Array.isArray(scrollScans) ? scrollScans : []) {
+        try {
+          requireCompletedScrollScan(scan);
+          const id = scan.measured.id;
+          if (typeof scan.view !== 'string' || !scan.view) throw Error('Scroll view identity is missing');
+          for (const sample of scan.samples) {
+            const name = `${scan.view}/${id}/${sample.index}`;
+            const measurements = entry.layouts?.filter(layout => layout.view === name);
+            if (measurements?.length !== 1 || !empty(measurements[0].issues))
+              throw Error(`${name}: actual layout measurement is missing, duplicated or failed`);
+          }
+          const capture = `${scan.view}-${id}-bottom`;
+          if (!entry.screenshots?.includes(`${entry.profile}/${entry.locale}/${capture}.png`)
+            || !entry.layouts?.some(layout => layout.view === capture && empty(layout.issues)))
+            throw Error(`${capture}: completed bottom screenshot/layout evidence is missing`);
+        } catch (error) { scoped(false, `${entry.locale}: incomplete scroll coverage: ${error.message}`); }
+      }
       const galaxy = entry.galaxy;
       scoped(record(galaxy) && galaxy.actualComponent === true && galaxy.guest === true
         && galaxy.levelButtons === 500 && galaxy.launchesAttempted === 0
@@ -177,6 +210,9 @@ export function aggregateBrowserReports(reports, options = {}) {
         const narrow = galaxy?.narrow320;
         scoped(record(narrow) && narrow.width === 320 && Number.isFinite(narrow.titleWidth) && narrow.titleWidth >= 280
           && Number.isFinite(narrow.documentWidth) && narrow.documentWidth >= 320 && narrow.documentWidth <= 323
+          && narrow.contextScope === 'separate-actual-galaxy-viewport' && narrow.levelButtons === 500
+          && fontsVerified(narrow.fonts) && empty(narrow.pageErrors) && empty(narrow.localizationFailures)
+          && empty(narrow.networkSafety?.blockedWrites) && empty(narrow.networkSafety?.unexpectedApi)
           && empty(narrow.splitWords), `${entry.locale}: 320px Galaxy title width or intact word layout was not verified`);
       }
       const geometry = entry.termsScroll?.geometry;
