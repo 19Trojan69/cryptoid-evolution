@@ -1,0 +1,34 @@
+name: Capture actual Block 01 Web Audio output
+on:
+  push:
+    branches: [codex/slate-block01-output-control-20261212]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rendered-output-control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with: {node-version: '24'}
+      - run: npm install --prefix frontend --include=optional --ignore-scripts --no-audit --no-fund
+      - name: Install WebKit, codec tooling, and isolated analysis dependencies
+        run: |
+          cd frontend
+          npx playwright install --with-deps webkit
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python3 -m venv "$RUNNER_TEMP/slate-output-venv"
+          "$RUNNER_TEMP/slate-output-venv/bin/python" -m pip install numpy
+          echo "$RUNNER_TEMP/slate-output-venv/bin" >> "$GITHUB_PATH"
+      - name: Capture immediate and preloaded actual gain output without changing the audible route
+        run: node verification/slate-startup-20261212/output-tap.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: slate-block01-rendered-output-pcm
+          path: verification/slate-startup-20261212/output-results.json
+          if-no-files-found: error
+          retention-days: 30

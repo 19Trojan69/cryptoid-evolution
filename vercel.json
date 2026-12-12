@@ -191,7 +191,8 @@
       "codex/localization-all19-mainnet-20261209": false,
       "codex/localization-all19-testnet-20261209": false,
       "codex/slate-block01-testnet-20261212": false,
-      "codex/slate-block01-startup-control-20261212": false
+      "codex/slate-block01-startup-control-20261212": false,
+      "codex/slate-block01-output-control-20261212": false
     }
   }
 }
