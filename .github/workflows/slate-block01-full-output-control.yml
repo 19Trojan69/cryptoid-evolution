@@ -1,0 +1,36 @@
+name: Verify complete rendered Block 01 audio tails
+on:
+  push:
+    branches: [codex/slate-block01-full-output-control-20261212]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-rendered-output:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with: {node-version: '24'}
+      - run: npm install --prefix frontend --include=optional --ignore-scripts --no-audit --no-fund
+      - name: Install real browser, codec tooling, and isolated PCM analysis
+        run: |
+          cd frontend
+          npx playwright install --with-deps webkit
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python3 -m venv "$RUNNER_TEMP/slate-full-output-venv"
+          "$RUNNER_TEMP/slate-full-output-venv/bin/python" -m pip install numpy scipy
+          echo "$RUNNER_TEMP/slate-full-output-venv/bin" >> "$GITHUB_PATH"
+      - name: Require complete prefix, normal pace, continuity and full tail of both recordings
+        env:
+          CRYPTOID_FULL_OUTPUT: '1'
+        run: node verification/slate-startup-20261212/output-tap.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: slate-block01-full-rendered-output
+          path: verification/slate-startup-20261212/output-results.json
+          if-no-files-found: error
+          retention-days: 30

@@ -1,6 +1,8 @@
 import { MusicPlayer } from '/src/pages/musicPlayback';
 const source = new URL(location.href).searchParams.get('source')!;
 const method = new URL(location.href).searchParams.get('method')!;
+const targetSamples = Number(new URL(location.href).searchParams.get('samples') ?? 80000);
+if (!Number.isInteger(targetSamples) || targetSamples < 80000 || targetSamples > 960000) throw Error('Invalid capture sample count');
 let player: MusicPlayer;
 const probe = { source, method, started: 0, done: false, error: '', chunks: [] as Record<string, unknown>[],
   events: [] as Record<string, unknown>[], capturedSamples: 0, outputRate: 16000, sampleRate: 0 };
@@ -47,7 +49,7 @@ async function setup() {
           if (phase >= context.sampleRate) {
             phase -= context.sampleRate; samples.push(Math.max(-32768, Math.min(32767, Math.round(sum / averaged * 32767))));
             sum = 0; averaged = 0; probe.capturedSamples++;
-            if (probe.capturedSamples === 80000) {
+            if (probe.capturedSamples === targetSamples) {
               flush(event.playbackTime, true); clearInterval(timer); observe('capture-end');
               player.pause(); probe.done = true; tap.disconnect(); break;
             }
