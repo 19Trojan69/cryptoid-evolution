@@ -11,13 +11,14 @@ const definition = { title: 'Korvessa', audio: 'korvessa-intro.mp3', timing: { d
 const cues = [{ text: 'Pilot', start: .2, end: 10 }];
 const source = '/story/' + definition.audio;
 
-function setup({ preview, withAudio = true, startAudio, artwork = false, reducedMotion = false, locale = 'de', subtitleLoader = async language => ({ korvessa: [language === 'th' ? 'นักบิน' : language === 'fr' ? 'Pilote' : 'Pilotin'] }) } = {}) {
+function setup({ preview, withAudio = true, startAudio, artwork = false, reducedMotion = false, locale = 'de', subtitlesEnabled = false, subtitleLoader = async language => ({ korvessa: [language === 'th' ? 'นักบิน' : language === 'fr' ? 'Pilote' : 'Pilotin'] }) } = {}) {
   let time = 1000;
   let activeLocale = locale;
   const presentations = [];
   let frameId = 0;
   const frames = new Map();
   const starts = [];
+  const pauses = [];
   const unlocks = [];
   const preparations = [];
   const covers = [];
@@ -43,7 +44,7 @@ function setup({ preview, withAudio = true, startAudio, artwork = false, reduced
       this.playing = true;
       return Promise.resolve(true);
     },
-    pause() { this.playing = false; },
+    pause() { pauses.push(time); this.playing = false; },
   };
   const elements = { section: { focus() {} }, canvas };
   const host = componentHost('src/pages/story/StoryBriefing.tsx', 'StoryBriefing', {
@@ -69,7 +70,9 @@ function setup({ preview, withAudio = true, startAudio, artwork = false, reduced
     localizedStoryTitle: () => undefined, localizedStoryHeading: () => `${activeLocale} heading`,
     useCollectionLore: () => ({ pending: false, failed: false }), bossLore: () => undefined,
     loadStorySubtitles: subtitleLoader, isValidSceneSubtitles, localizedStoryCrawl, storyFontFamily, documentLanguage,
-    reportLocalizationFailure: (language, key, reason) => localizationFailures.push({ language, key, reason }), storyCopy: () => ['Überspringen', 'Story-Vorspänne', 'Ton abspielen'],
+    reportLocalizationFailure: (language, key, reason) => localizationFailures.push({ language, key, reason }), storyCopy: () => ['Überspringen', 'Story-Vorspänne', 'Ton abspielen', 'Untertitel'],
+    storySubtitlesEnabled: () => subtitlesEnabled,
+    setStorySubtitlesEnabled: enabled => { subtitlesEnabled = enabled; },
     storyScenes: { korvessa: definition }, storyFadeMs,
     performance: { now: () => time }, window, document, sessionStorage: new Map(),
     Image: class { async decode() { if (!artwork) throw new Error('Artwork unavailable in audio fixture'); } },
@@ -86,7 +89,7 @@ function setup({ preview, withAudio = true, startAudio, artwork = false, reduced
   });
   const find = name => host.nodes().find(node => node.props.className === name)?.props;
   return {
-    ...host, player, audio, starts, unlocks, preparations, covers, transitions, drawings, localizationFailures, presentations,
+    ...host, player, audio, starts, pauses, unlocks, preparations, covers, transitions, drawings, localizationFailures, presentations,
     changeLocale(value) { activeLocale = value; host.update({}); },
     tick(ms) {
       time += ms;
@@ -95,9 +98,12 @@ function setup({ preview, withAudio = true, startAudio, artwork = false, reduced
       callbacks.forEach(callback => callback(time));
       host.render();
     },
+    elapseWithoutFrame(ms) { time += ms; },
     phase: () => find('story-briefing')['data-phase'],
     overlapping: () => find('story-briefing')['data-overlap'],
     retry: () => find('story-briefing-audio'),
+    subtitleToggle: () => find('story-briefing-subtitles'),
+    savedSubtitles: () => subtitlesEnabled,
     skip: () => find('story-briefing-skip').onClick(),
     hide() {
       document.hidden = true;
@@ -206,6 +212,167 @@ test('muted briefings finish without preparing or retrying audio', () => {
   story.tick(storyFadeMs.gameIn);
   assert.deepEqual(story.transitions, ['reveal', 'finish']);
   story.unmount();
+});
+
+for (const preview of [undefined, {}]) {
+  for (const duration of [12.6, NaN]) {
+    test(`${preview ? 'preview' : 'game'} narration keeps its complete tail beyond the authored timeline with ${Number.isFinite(duration) ? 'loaded' : 'unavailable'} duration`, async () => {
+      const story = setup({ preview, artwork: true });
+      try {
+        if (!preview) story.tick(storyFadeMs.gameOut);
+        await story.flush();
+        story.audio.duration = duration;
+        story.audio.currentTime = 9.9;
+        story.tick(9900);
+        story.audio.currentTime = 10.3;
+        story.tick(400);
+        assert.equal(story.phase(), 'briefing');
+        assert.equal(story.player.volume, 60, 'The original narration must not fade at the old timeline boundary');
+        story.audio.currentTime = 12.6;
+        story.tick(2300);
+        assert.equal(story.phase(), 'briefing');
+        assert.equal(story.player.volume, 60);
+        assert.deepEqual(story.transitions, []);
+        story.audio.ended = true;
+        story.audio.dispatchEvent(new Event('ended'));
+        story.render();
+        assert.equal(story.phase(), 'leaving');
+        story.tick(storyFadeMs.briefingOut / 2);
+        assert.ok(story.player.volume > 0 && story.player.volume < 60);
+        story.tick(storyFadeMs.briefingOut / 2);
+        story.tick(storyFadeMs.gameIn);
+        assert.deepEqual(story.transitions, ['reveal', 'finish']);
+      } finally { story.unmount(); }
+    });
+  }
+}
+
+test('narration starts and resumes at original speed on the same recording', async () => {
+  const rates = [];
+  const story = setup({ startAudio(player) {
+    rates.push([player.audio.playbackRate, player.audio.defaultPlaybackRate]);
+    player.playing = true;
+    return Promise.resolve(true);
+  } });
+  try {
+    story.audio.playbackRate = story.audio.defaultPlaybackRate = 1.75;
+    story.tick(storyFadeMs.gameOut);
+    await story.flush();
+    story.audio.currentTime = 1.25;
+    story.tick(1250);
+    story.hide();
+    story.tick(20_000);
+    story.audio.playbackRate = story.audio.defaultPlaybackRate = 1.4;
+    story.show();
+    await story.flush();
+    assert.deepEqual(rates, [[1, 1], [1, 1]]);
+    assert.deepEqual(story.starts, [0, 1.25]);
+    assert.deepEqual(story.preparations, [source]);
+  } finally { story.unmount(); }
+});
+
+test('waiting for a complete recording retains the stalled-audio escape and natural end transition', async () => {
+  const stalled = setup();
+  try {
+    stalled.tick(storyFadeMs.gameOut);
+    await stalled.flush();
+    stalled.audio.currentTime = 10.3;
+    stalled.tick(10_300);
+    assert.equal(stalled.phase(), 'briefing');
+    stalled.tick(3200);
+    assert.ok(stalled.retry());
+    stalled.tick(16);
+    assert.equal(stalled.phase(), 'leaving');
+  } finally { stalled.unmount(); }
+  const ended = setup();
+  try {
+    ended.tick(storyFadeMs.gameOut);
+    await ended.flush();
+    ended.audio.duration = 8;
+    ended.audio.currentTime = 8;
+    ended.tick(8000);
+    ended.audio.ended = true;
+    ended.audio.dispatchEvent(new Event('ended'));
+    ended.render();
+    assert.equal(ended.phase(), 'leaving', 'A real ending does not wait for a guessed longer duration');
+  } finally { ended.unmount(); }
+});
+
+for (const preview of [undefined, {}]) {
+  test(`${preview ? 'preview' : 'game'} drains the known recording at normal pace after an early producer end`, async () => {
+    const story = setup({ preview, artwork: true });
+    try {
+      if (!preview) story.tick(storyFadeMs.gameOut);
+      await story.flush();
+      story.audio.duration = 10;
+      story.audio.currentTime = 10;
+      story.tick(9000);
+      story.audio.ended = true; story.player.playing = false;
+      const pauses = story.pauses.length;
+      story.audio.dispatchEvent(new Event('ended')); story.render();
+      story.tick(999);
+      assert.equal(story.phase(), 'briefing');
+      assert.equal(story.player.volume, 60);
+      assert.equal(story.pauses.length, pauses);
+      story.tick(1);
+      assert.equal(story.phase(), 'leaving');
+      story.tick(storyFadeMs.briefingOut);
+      story.tick(storyFadeMs.gameIn);
+      assert.deepEqual(story.transitions, ['reveal', 'finish']);
+    } finally { story.unmount(); }
+  });
+}
+
+for (const finalPosition of [8, NaN, 0]) {
+  test(`game producer end with unknown duration and final position ${String(finalPosition)} always retires the scene`, async () => {
+    const story = setup({ artwork: true });
+    try {
+      story.tick(storyFadeMs.gameOut); await story.flush();
+      story.audio.duration = NaN; story.audio.currentTime = 8; story.tick(8000);
+      story.audio.currentTime = finalPosition; story.audio.ended = true; story.player.playing = false;
+      story.audio.dispatchEvent(new Event('ended')); story.render();
+      if (Number.isFinite(finalPosition) && finalPosition > 0) assert.equal(story.phase(), 'leaving');
+      else { story.tick(2000); assert.equal(story.phase(), 'leaving'); }
+      story.tick(storyFadeMs.briefingOut); story.tick(storyFadeMs.gameIn);
+      assert.deepEqual(story.transitions, ['reveal', 'finish']);
+    } finally { story.unmount(); }
+  });
+}
+
+for (const preview of [undefined, {}]) {
+  test(`${preview ? 'preview' : 'game'} healthy native progress starts the normal clock while the play promise is pending`, async () => {
+    const story = setup({ preview, artwork: true, startAudio(player) {
+      player.playing = true; return new Promise(() => {});
+    } });
+    try {
+      if (!preview) story.tick(storyFadeMs.gameOut);
+      await story.flush(); story.audio.duration = 10;
+      for (let second = 1; second <= 10; second++) {
+        story.audio.currentTime = second; story.tick(1000);
+        assert.ok(story.drawings.at(-1) >= second - .064, `Healthy output stalled at ${story.drawings.at(-1)}s`);
+        assert.equal(story.retry(), undefined);
+      }
+      story.audio.ended = true; story.player.playing = false;
+      story.audio.dispatchEvent(new Event('ended')); story.render();
+      assert.equal(story.phase(), 'leaving');
+      story.tick(storyFadeMs.briefingOut); story.tick(storyFadeMs.gameIn);
+      assert.deepEqual(story.transitions, ['reveal', 'finish']);
+    } finally { story.unmount(); }
+  });
+}
+
+test('late play fulfillment does not reset an already progressing native clock', async () => {
+  let fulfill;
+  const story = setup({ artwork: true, startAudio(player) {
+    player.playing = true; return new Promise(resolve => { fulfill = resolve; });
+  } });
+  try {
+    story.tick(storyFadeMs.gameOut); await story.flush();
+    story.audio.currentTime = 1; story.tick(1000);
+    story.elapseWithoutFrame(500); fulfill(true); await story.flush();
+    story.audio.currentTime = 2; story.tick(500);
+    assert.ok(story.drawings.at(-1) >= 1.936, `Late fulfillment discarded elapsed playback: ${story.drawings.at(-1)}`);
+  } finally { story.unmount(); }
 });
 
 test('the crawl advances between media time samples and continues through the fade', async () => {
@@ -417,3 +584,139 @@ test('changing the display language updates cinematic slates without restarting 
     assert.equal(host.preparations.length, preparations);
   } finally { host.unmount(); }
 });
+
+for (const locale of ['de', 'en']) {
+  test(`${locale} subtitles are optional without restarting the crawl or narration`, async () => {
+    const host = setup({ preview: {}, artwork: true, locale });
+    try {
+      await host.flush();
+      host.audio.currentTime = .4;
+      host.tick(400);
+      const expected = locale === 'en' ? 'Pilot' : 'Pilotin';
+      const starts = host.starts.length, preparations = host.preparations.length;
+      const presentation = host.presentations[0]();
+      assert.equal(host.subtitleToggle()['aria-pressed'], false);
+      assert.equal(host.nodes().some(node => node.props.className === 'story-briefing-subtitle'), false);
+      assert.equal(host.nodes().find(node => node.props.className === 'story-briefing-transcript')?.props.children[0], expected);
+      host.subtitleToggle().onClick();
+      host.render();
+      assert.equal(host.subtitleToggle()['aria-pressed'], true);
+      assert.equal(host.savedSubtitles(), true);
+      assert.equal(host.nodes().find(node => node.props.className === 'story-briefing-subtitle')?.props.children[0], expected);
+      host.subtitleToggle().onClick();
+      host.render();
+      assert.equal(host.savedSubtitles(), false);
+      assert.equal(host.nodes().some(node => node.props.className === 'story-briefing-subtitle'), false);
+      assert.deepEqual(host.presentations[0](), presentation);
+      assert.equal(host.presentations.length, 1);
+      assert.equal(host.starts.length, starts);
+      assert.equal(host.preparations.length, preparations);
+      assert.equal(host.audio.currentTime, .4);
+    } finally { host.unmount(); }
+  });
+}
+
+test('a saved subtitle choice is respected on entry', async () => {
+  const host = setup({ preview: {}, artwork: true, subtitlesEnabled: true });
+  try {
+    await host.flush();
+    host.audio.currentTime = .4;
+    host.tick(400);
+    assert.equal(host.subtitleToggle()['aria-pressed'], true);
+    assert.equal(host.nodes().find(node => node.props.className === 'story-briefing-subtitle')?.props.children[0], 'Pilotin');
+  } finally { host.unmount(); }
+});
+
+test('the readable fallback remains visible with subtitles off when artwork fails or the canvas is lost', async () => {
+  for (const artwork of [false, true]) {
+    const host = setup({ preview: {}, withAudio: false, artwork });
+    try {
+      await host.flush();
+      host.tick(400);
+      if (artwork) {
+        const canvas = host.nodes().find(node => node.type === 'canvas').props.ref.current;
+        canvas.dispatchEvent(new Event('contextlost'));
+        host.render();
+      }
+      assert.equal(host.subtitleToggle()['aria-pressed'], false);
+      assert.equal(host.nodes().find(node => node.props.className === 'story-briefing-caption')?.props.children[0], 'Pilotin');
+      assert.equal(host.nodes().some(node => node.props.className === 'story-briefing-subtitle'), false);
+    } finally { host.unmount(); }
+  }
+});
+
+
+// Defensive controls for a browser's source/decoder clock running ahead of
+// normal playback. Monotonic time below always advances at real 1x elapsed
+// intervals; only the reported source clock carries the read-ahead defect.
+// These component controls do not establish the pace of captured output PCM.
+for (const preview of [undefined, {}]) {
+  const mode = preview ? 'preview' : 'game';
+  test(`${mode} cold playback does not advance the crawl by a decoder read-ahead second`, async () => {
+    const story = setup({ preview, artwork: true });
+    try {
+      if (!preview) story.tick(storyFadeMs.gameOut);
+      await story.flush();
+      story.audio.duration = 10;
+      story.audio.currentTime = 1.032;
+      story.tick(50);
+      assert.equal(story.audio.playbackRate, 1);
+      assert.equal(story.audio.defaultPlaybackRate, 1);
+      assert.equal(story.phase(), 'briefing');
+      assert.ok(story.drawings.at(-1) <= .114,
+        `Only 50 ms has elapsed; the crawl jumped to ${story.drawings.at(-1)} seconds`);
+      assert.deepEqual(story.transitions, []);
+    } finally { story.unmount(); }
+  });
+
+  test(`${mode} resumed playback rejects decoder read-ahead without counting hidden time`, async () => {
+    const story = setup({ preview, artwork: true });
+    try {
+      if (!preview) story.tick(storyFadeMs.gameOut);
+      await story.flush();
+      story.audio.duration = 10;
+      story.audio.currentTime = 1;
+      story.tick(1000);
+      const before = story.drawings.at(-1);
+      story.hide();
+      story.tick(25_000);
+      story.show();
+      await story.flush();
+      assert.deepEqual(story.starts, [0, 1]);
+      story.audio.currentTime = 2.032;
+      story.tick(50);
+      assert.equal(story.audio.playbackRate, 1);
+      assert.equal(story.phase(), 'briefing');
+      assert.ok(story.drawings.at(-1) - before <= .114,
+        `Only 50 ms of resumed play has elapsed; the crawl advanced ${story.drawings.at(-1) - before} seconds`);
+      assert.deepEqual(story.preparations, [source]);
+      assert.deepEqual(story.transitions, []);
+    } finally { story.unmount(); }
+  });
+
+  test(`${mode} a read-ahead ended event cannot fade or pause a known-duration recording before normal time passes`, async () => {
+    const story = setup({ preview, artwork: true });
+    try {
+      if (!preview) story.tick(storyFadeMs.gameOut);
+      await story.flush();
+      story.audio.duration = 10;
+      story.audio.currentTime = .4;
+      story.tick(400);
+      assert.equal(story.player.volume, 60);
+      const pausesBeforeEnd = story.pauses.length;
+      story.audio.currentTime = 10;
+      story.audio.ended = true;
+      story.player.playing = false;
+      story.audio.dispatchEvent(new Event('ended'));
+      story.render();
+      story.tick(50);
+      assert.equal(story.phase(), 'briefing',
+        'A decoder end after only 450 ms must not start the scene fade');
+      assert.equal(story.pauses.length, pausesBeforeEnd,
+        'Pausing the shared player here can discard audio still queued for output');
+      assert.equal(story.player.volume, 60,
+        'A decoder end must not fade the remaining normal-speed output');
+      assert.deepEqual(story.transitions, []);
+    } finally { story.unmount(); }
+  });
+}

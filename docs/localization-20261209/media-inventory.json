@@ -13,91 +13,190 @@
     },
     {
       "scene": "varneth",
-      "path": "frontend/public/story/robot/level-01-intro.mp3",
+      "path": "frontend/public/story/suno-block01-20261212/level-01-intro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "28bf142ec55ac68fe9bbf689a71160dd897ee981",
+      "gitBlob": "9545659b6f87178d62b2c192199c0b51951b7aa1",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-12",
+        "sourceSha256": "bbc427b8988c83c977d0fa67a2d0a495e4efa330c895bd2287d871f48d92fa35",
+        "manifest": "docs/slate-block01-20261212/media-manifest.json",
+        "verification": "docs/slate-block01-20261212/media-verification.json",
+        "method": "Contiguous source PCM interval, measured sample boundaries, squared outer music fades, exact pre-encode PCM hash, exact decoded sample count, and decoded MP3 SNR >= 35 dB; ordered runtime text compared with original embedded lyrics metadata. Separate machine transcription/alignment evidence is in alignment.json.",
+        "listeningClaim": false,
+        "releaseApprovalImplied": false
+      }
     },
     {
       "scene": "varneth-outro",
-      "path": "frontend/public/story/robot/level-01-outro.mp3",
+      "path": "frontend/public/story/suno-block01-20261212/level-01-outro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "2e093618f1873da3088bb848d0c90c93efa0f828",
+      "gitBlob": "5731edc4f8cecaa59d34f4333da535a7de3f671a",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-12",
+        "sourceSha256": "bbc427b8988c83c977d0fa67a2d0a495e4efa330c895bd2287d871f48d92fa35",
+        "manifest": "docs/slate-block01-20261212/media-manifest.json",
+        "verification": "docs/slate-block01-20261212/media-verification.json",
+        "method": "Contiguous source PCM interval, measured sample boundaries, squared outer music fades, exact pre-encode PCM hash, exact decoded sample count, and decoded MP3 SNR >= 35 dB; ordered runtime text compared with original embedded lyrics metadata. Separate machine transcription/alignment evidence is in alignment.json.",
+        "listeningClaim": false,
+        "releaseApprovalImplied": false
+      }
     },
     {
       "scene": "level-two",
-      "path": "frontend/public/story/robot/level-02-briefing.mp3",
+      "path": "frontend/public/story/suno-block01-20261212/level-02-briefing.mp3",
       "originalLanguage": "en",
-      "gitBlob": "073c2087f2d8d331408e6a914cbc53fc3568b5d0",
+      "gitBlob": "859760cb1acd0c0554ae71c1794d42a96cd443fd",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-12",
+        "sourceSha256": "bbc427b8988c83c977d0fa67a2d0a495e4efa330c895bd2287d871f48d92fa35",
+        "manifest": "docs/slate-block01-20261212/media-manifest.json",
+        "verification": "docs/slate-block01-20261212/media-verification.json",
+        "method": "Contiguous source PCM interval, measured sample boundaries, squared outer music fades, exact pre-encode PCM hash, exact decoded sample count, and decoded MP3 SNR >= 35 dB; ordered runtime text compared with original embedded lyrics metadata. Separate machine transcription/alignment evidence is in alignment.json.",
+        "listeningClaim": false,
+        "releaseApprovalImplied": false
+      }
     },
     {
       "scene": "korvessa",
-      "path": "frontend/public/story/robot/level-02-intro.mp3",
+      "path": "frontend/public/story/suno-block01-20261212/level-02-intro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "433489fda15595153ed198d6ee442297aa106cde",
+      "gitBlob": "1bdb1eb68e9fba9eea6ef62a55ba6985e534fed2",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-12",
+        "sourceSha256": "bbc427b8988c83c977d0fa67a2d0a495e4efa330c895bd2287d871f48d92fa35",
+        "manifest": "docs/slate-block01-20261212/media-manifest.json",
+        "verification": "docs/slate-block01-20261212/media-verification.json",
+        "method": "Contiguous source PCM interval, measured sample boundaries, squared outer music fades, exact pre-encode PCM hash, exact decoded sample count, and decoded MP3 SNR >= 35 dB; ordered runtime text compared with original embedded lyrics metadata. Separate machine transcription/alignment evidence is in alignment.json.",
+        "listeningClaim": false,
+        "releaseApprovalImplied": false
+      }
     },
     {
       "scene": "korvessa-outro",
-      "path": "frontend/public/story/robot/level-02-outro.mp3",
+      "path": "frontend/public/story/suno-block01-20261212/level-02-outro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "20df5612aea2927814b4b8e23b066e707344368e",
+      "gitBlob": "1cbb708ebec716a6befae51df85e2a2f8aaa00a6",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-12",
+        "sourceSha256": "bbc427b8988c83c977d0fa67a2d0a495e4efa330c895bd2287d871f48d92fa35",
+        "manifest": "docs/slate-block01-20261212/media-manifest.json",
+        "verification": "docs/slate-block01-20261212/media-verification.json",
+        "method": "Contiguous source PCM interval, measured sample boundaries, squared outer music fades, exact pre-encode PCM hash, exact decoded sample count, and decoded MP3 SNR >= 35 dB; ordered runtime text compared with original embedded lyrics metadata. Separate machine transcription/alignment evidence is in alignment.json.",
+        "listeningClaim": false,
+        "releaseApprovalImplied": false
+      }
     },
     {
       "scene": "level-three",
-      "path": "frontend/public/story/robot/level-03-briefing.mp3",
+      "path": "frontend/public/story/suno-block01-20261212/level-03-briefing.mp3",
       "originalLanguage": "en",
-      "gitBlob": "e8fff2dc739cf63f139d5b0ea2f669fa5f5d5417",
+      "gitBlob": "1a993b8645aa2e945f269be1e0001156ec22eacc",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-12",
+        "sourceSha256": "bbc427b8988c83c977d0fa67a2d0a495e4efa330c895bd2287d871f48d92fa35",
+        "manifest": "docs/slate-block01-20261212/media-manifest.json",
+        "verification": "docs/slate-block01-20261212/media-verification.json",
+        "method": "Contiguous source PCM interval, measured sample boundaries, squared outer music fades, exact pre-encode PCM hash, exact decoded sample count, and decoded MP3 SNR >= 35 dB; ordered runtime text compared with original embedded lyrics metadata. Separate machine transcription/alignment evidence is in alignment.json.",
+        "listeningClaim": false,
+        "releaseApprovalImplied": false
+      }
     },
     {
       "scene": "drelvorn",
-      "path": "frontend/public/story/robot/level-03-intro.mp3",
+      "path": "frontend/public/story/suno-block01-20261212/level-03-intro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "6796444a33bf8e96cb2a08b6c0fb0809ed92d542",
+      "gitBlob": "c201105d53eb4ebd563814d3284a5be5bf769a0a",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-12",
+        "sourceSha256": "bbc427b8988c83c977d0fa67a2d0a495e4efa330c895bd2287d871f48d92fa35",
+        "manifest": "docs/slate-block01-20261212/media-manifest.json",
+        "verification": "docs/slate-block01-20261212/media-verification.json",
+        "method": "Contiguous source PCM interval, measured sample boundaries, squared outer music fades, exact pre-encode PCM hash, exact decoded sample count, and decoded MP3 SNR >= 35 dB; ordered runtime text compared with original embedded lyrics metadata. Separate machine transcription/alignment evidence is in alignment.json.",
+        "listeningClaim": false,
+        "releaseApprovalImplied": false
+      }
     },
     {
       "scene": "drelvorn-outro",
-      "path": "frontend/public/story/robot/level-03-outro.mp3",
+      "path": "frontend/public/story/suno-block01-20261212/level-03-outro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "f5b41baa623d781babd68471e4abe7a1bc76a38c",
+      "gitBlob": "35b548b7e26d13817cdfe445ddec50ec4a9524c1",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-12",
+        "sourceSha256": "bbc427b8988c83c977d0fa67a2d0a495e4efa330c895bd2287d871f48d92fa35",
+        "manifest": "docs/slate-block01-20261212/media-manifest.json",
+        "verification": "docs/slate-block01-20261212/media-verification.json",
+        "method": "Contiguous source PCM interval, measured sample boundaries, squared outer music fades, exact pre-encode PCM hash, exact decoded sample count, and decoded MP3 SNR >= 35 dB; ordered runtime text compared with original embedded lyrics metadata. Separate machine transcription/alignment evidence is in alignment.json.",
+        "listeningClaim": false,
+        "releaseApprovalImplied": false
+      }
     },
     {
       "scene": "level-four",
-      "path": "frontend/public/story/robot/level-04-briefing.mp3",
+      "path": "frontend/public/story/suno-block01-20261212/level-04-briefing.mp3",
       "originalLanguage": "en",
-      "gitBlob": "1d1344fd42f84fb8f65bf76e79eb2f2040417158",
+      "gitBlob": "ed72bb64caf63a9c46ea303c41c9431d096d6c02",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-12",
+        "sourceSha256": "bbc427b8988c83c977d0fa67a2d0a495e4efa330c895bd2287d871f48d92fa35",
+        "manifest": "docs/slate-block01-20261212/media-manifest.json",
+        "verification": "docs/slate-block01-20261212/media-verification.json",
+        "method": "Contiguous source PCM interval, measured sample boundaries, squared outer music fades, exact pre-encode PCM hash, exact decoded sample count, and decoded MP3 SNR >= 35 dB; ordered runtime text compared with original embedded lyrics metadata. Separate machine transcription/alignment evidence is in alignment.json.",
+        "listeningClaim": false,
+        "releaseApprovalImplied": false
+      }
     },
     {
       "scene": "talvrek",
-      "path": "frontend/public/story/robot/level-04-intro.mp3",
+      "path": "frontend/public/story/suno-block01-20261212/level-04-intro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "7ab2586a81923d26053b5f1cdff6bfd3586323d6",
+      "gitBlob": "b29daf3a438902177e35e04a3ace1f9f453209ca",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-12",
+        "sourceSha256": "bbc427b8988c83c977d0fa67a2d0a495e4efa330c895bd2287d871f48d92fa35",
+        "manifest": "docs/slate-block01-20261212/media-manifest.json",
+        "verification": "docs/slate-block01-20261212/media-verification.json",
+        "method": "Contiguous source PCM interval, measured sample boundaries, squared outer music fades, exact pre-encode PCM hash, exact decoded sample count, and decoded MP3 SNR >= 35 dB; ordered runtime text compared with original embedded lyrics metadata. Separate machine transcription/alignment evidence is in alignment.json.",
+        "listeningClaim": false,
+        "releaseApprovalImplied": false
+      }
     },
     {
       "scene": "talvrek-outro",
-      "path": "frontend/public/story/robot/level-04-outro.mp3",
+      "path": "frontend/public/story/suno-block01-20261212/level-04-outro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "630b73d840121a86b877e4c144e198f3c786e6d8",
+      "gitBlob": "9d007737074962bc3a04a80f4f823e5bba79281b",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-12",
+        "sourceSha256": "bbc427b8988c83c977d0fa67a2d0a495e4efa330c895bd2287d871f48d92fa35",
+        "manifest": "docs/slate-block01-20261212/media-manifest.json",
+        "verification": "docs/slate-block01-20261212/media-verification.json",
+        "method": "Contiguous source PCM interval, measured sample boundaries, squared outer music fades, exact pre-encode PCM hash, exact decoded sample count, and decoded MP3 SNR >= 35 dB; ordered runtime text compared with original embedded lyrics metadata. Separate machine transcription/alignment evidence is in alignment.json.",
+        "listeningClaim": false,
+        "releaseApprovalImplied": false
+      }
     },
     {
       "scene": "level-five",
@@ -1793,5 +1892,15 @@
       "change": "Replaced unused English aria-label with role=presentation, aria-hidden=true and focusable=false. The SVG is used only as a decorative CSS background. Shapes, colors and rendering unchanged."
     }
   ],
-  "rasterReview": "after/media-raster-review.json"
+  "rasterReview": "after/media-raster-review.json",
+  "block01Replacement": {
+    "date": "2026-12-12",
+    "sceneCount": 11,
+    "sourceSha256": "bbc427b8988c83c977d0fa67a2d0a495e4efa330c895bd2287d871f48d92fa35",
+    "mediaVerificationPassed": true,
+    "minimumMeasuredSnrDb": 40.352164,
+    "scope": "Only the first 11 active narration references and bytes were replaced. Existing campaign opening, later narration and raster review remain unchanged.",
+    "limitations": "Machine transcription and source-sample verification are not a human listening review. The owner supplied and confirmed the full canonical script on 2026-12-12, including “That convoy” and “One station still hasn’t answered”. These byte bindings alone do not authorize publication; actual browser playback acceptance remains pending.",
+    "releaseReady": false
+  }
 }

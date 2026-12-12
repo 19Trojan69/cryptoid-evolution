@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   aggregateBrowserReports, selectBrowserProfiles, selectBrowserLocales, browserEngines, browserProfiles,
-  browserViewportProfiles, productionFontSpecs,
+  browserViewportProfiles, productionFontSpecs, browserLaunchOptions, browserDistributions,
 } from './localization-browser-aggregate.mjs';
 import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts';
 import { requireStandaloneReachability } from './localization-browser-wrapper-scope.mjs';
@@ -138,7 +138,7 @@ function adminEvidence(locale, profile, network = 'testnet') {
 }
 function reports() {
   return browserEngines.flatMap(engine => browserViewportProfiles.map(profile => ({
-    ...expected, schemaVersion: 2, engine, profileFilter: profile.name, profiles: [clone(profile)], mode: 'profile-matrix',
+    ...expected, schemaVersion: 2, engine, browserDistribution: browserDistributions[engine], profileFilter: profile.name, profiles: [clone(profile)], mode: 'profile-matrix',
     passed: true, profileMatrixPassed: true, all19LanguageMatrixPassed: false, errors: [], expectedCases: 19,
     languages: [...supportedLocaleCodes], supportedLanguages: [...supportedLocaleCodes],
     productionWebFontMetricsVerified: true, fixtureOnly: true, productionPayments: false, productionDatabaseWrites: false,
@@ -204,6 +204,22 @@ test('shared profiles and fonts retain exact production measurement identities',
   ]);
   assert.deepEqual(productionFontSpecs, ['400 16px "DM Mono"', '600 16px "Oxanium"', '600 16px "Rajdhani"', '400 16px "Space Grotesk"']);
   assert.ok(Object.isFrozen(browserViewportProfiles)); assert.ok(Object.isFrozen(browserViewportProfiles[0].viewport));
+});
+
+test('Chromium uses the full pinned browser in its official new headless mode; WebKit is unchanged', () => {
+  assert.deepEqual(browserLaunchOptions('chromium'), { headless: true, channel: 'chromium' });
+  assert.deepEqual(browserLaunchOptions('webkit'), { headless: true });
+  assert.throws(() => browserLaunchOptions('chrome'), /Unknown browser engine/);
+});
+
+test('complete matrix rejects missing, legacy-shell or mismatched browser distribution evidence', () => {
+  for (const [index, distribution] of [[0, undefined], [0, 'chromium-headless-shell'], [0, 'webkit'], [3, 'chromium-new-headless']]) {
+    const changed = reports();
+    changed[index].browserDistribution = distribution;
+    const result = aggregateBrowserReports(changed, expected);
+    assert.equal(result.passed, false);
+    assert.ok(result.errors.some(error => error.includes('Browser distribution')));
+  }
 });
 
 test('Mainnet receipt scope retains its two networks and excludes the unavailable audio checks view', () => {

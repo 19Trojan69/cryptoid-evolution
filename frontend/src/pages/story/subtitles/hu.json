@@ -33,8 +33,8 @@
     "…valaki ott választ fog hallani."
   ],
   "level-two": [
-    "Varneth meghalt.",
-    "A Genesis relék megint vészhívásokat szállítanak.",
+    "Varneth harcképtelenné vált.",
+    "Genesis átjátszói ismét segélyhívásokat továbbítanak.",
     "Egy utánpótlás-konvoj épp most módosította útvonalát egy határállomás parancsára.",
     "Az állomás állítja, hogy sosem küldött ilyen parancsot.",
     "A konvoj még mindig odakint van.",
@@ -43,26 +43,26 @@
   ],
   "korvessa": [
     "Pilóta, bemértük a jelet. Korvessától érkezik.",
-    "Egyszer volt diplomáciai kirendelése.",
-    "A határnál minden állomás ismerte a rádióazonosítóját.",
+    "Egykor diplomáciai üzeneteket szállított.",
+    "A határ minden állomása ismerte a hívójelét.",
     "Most minden csatornán más hívójelet használ.",
-    "A konvoj követte őt egy csapdába.",
+    "Az a konvoj követte őt, egyenesen a csapdába.",
     "A hajója pont előttünk van.",
-    "Fegyverek szabadon, Pilóta.",
-    "Nyisson egy utat hazafelé."
+    "Szabad tűz, pilóta.",
+    "Nyiss utat hazafelé."
   ],
   "korvessa-outro": [
     "Pilóta, Korvessa átjátszója leállt.",
     "Az élen haladó teherhajó felkapcsolta a rakodófényeit.",
     "A legénysége átjárót jelöl ki a roncsok között.",
-    "Egyszerre egy hajón hívom a konvojt.",
+    "Egyenként hívom be a konvoj hajóit.",
     "Már kettő válaszolt.",
     "Tartsd szabadon az útvonalat a többieknek, pilóta.",
     "Hallani akarom, ahogy az utolsó legénység is bejelentkezik."
   ],
   "level-three": [
-    "Pilóta, Korvessa halott.",
-    "Minden konvoj kijutott.",
+    "Pilóta, Korvessa harcképtelenné vált.",
+    "A konvoj összes legénysége kijutott.",
     "Az utolsó teherhajó elhozta a rajtaütés felvételét.",
     "Amíg Korvessával harcoltunk, egy második hajó átsiklott a törmeléken, és Genesis felé vette az irányt.",
     "A legénység családjai ott várnak az óvóhelyeken.",
@@ -74,27 +74,27 @@
     "A hajó, amelyet követtél, Drelvorn, a Pecsétlopó.",
     "Az őrzője a felkelés idején ellopta a flottaparancsnokok pecsétjeit.",
     "Genesis most kapott egy kiürítési parancsot az egyik ellopott pecséttel.",
-    "A menedékajtók kinyílnak.",
-    "A konvoj legénységi családjai még mindig bent vannak.",
+    "Az óvóhelyek ajtói kinyílnak.",
+    "A konvoj legénységeinek családjai még mindig odabent vannak.",
     "Figyelmeztetem őket.",
-    "- A Drelvorn reaktorba."
+    "Találd el Drelvorn reaktorát."
   ],
   "drelvorn-outro": [
     "Genesis, vonják vissza a kiürítést.",
     "Drelvorn adója elhallgatott.",
     "Az óvóhelyek őrei biztosították az ajtókat.",
-    "A konvoj legénységének családtagjai odabent vannak. Mindenki biztonságban van.",
+    "A konvoj legénységeinek családjai odabent vannak. Senki sem hiányzik.",
     "A lopott pecsétet érvénytelenítették.",
     "Egy gyarmati nyilvántartás miatt a hamis parancs minden ellenőrzésen átment.",
     "Ugyanaz a nyilvántartás üresnek jelzi az óvóhelyeket.",
     "Előkeresem az eredeti bejegyzéseket."
   ],
   "level-four": [
-    "A konvoj legénysége beszélt a családjukkal.",
-    "A Genezis kitart.",
-    "Valaki már Drelvorn parancsa előtt kitörölte a családokat az óvóhelyi névsorból.",
-    "A szállítási bizonylatokon még ott vannak az eredeti bejegyzések.",
-    "Rakd őket az új kasszához.",
+    "A konvoj legénységei beszéltek a családjaikkal.",
+    "Genesis kitart.",
+    "Valaki még Drelvorn parancsának kiküldése előtt kihúzta a családtagok nevét az óvóhelyi névsorokból.",
+    "A legénységek szállítási bizonylatain még ott vannak az eredeti bejegyzések.",
+    "Tedd őket az új nyilvántartás mellé.",
     "Láthatod, hol változott meg.",
     "Kövesd az első meghamisított másolat nyomát, pilóta."
   ],

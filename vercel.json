@@ -67,6 +67,8 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/story-subtitles-mainnet-20261211": false,
+      "codex/story-subtitles-testnet-20261211": false,
       "codex/ascending-catalog-order-20261119": false,
       "codex/testnet-equipment-order-20261119": false,
       "codex/campaign-score-levels-01-12-20261118": false,
@@ -187,7 +189,8 @@
       "codex/security-readiness-mainnet-20261125": false,
       "codex/security-readiness-testnet-20261125": false,
       "codex/localization-all19-mainnet-20261209": false,
-      "codex/localization-all19-testnet-20261209": false
+      "codex/localization-all19-testnet-20261209": false,
+      "codex/slate-block01-testnet-20261212": false
     }
   }
 }

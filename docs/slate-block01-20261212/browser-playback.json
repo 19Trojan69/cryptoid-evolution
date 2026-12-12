@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-12T11:47:50.331Z",
+  "requiredCases": 22,
+  "mode": "real-component-real-MusicPlayer-natural-media-end",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "sourceHashes": {
+    "src/pages/story/StoryBriefing.tsx": "06f753fda21554b02574921b15a0943a5b404d2183ca8baeaf081004bd8f2542",
+    "src/pages/story/robotCampaign.json": "0313f1b7ee6ca06cf2ff0cbaa054f4487692cec3b54bece4c5dada471c1c63d0",
+    "src/pages/story/storyCaptions.ts": "508f5443de43f2389510cb3f56e9a1d0266f2d1c4130fbeec11025d5cab17064",
+    "src/pages/story/storyFades.ts": "675616f816fe765dc1cbfcb1e7ce3d4da51ae4be6ee1591e052f4d60d1cf94c4",
+    "src/pages/story/subtitles/cs.json": "7a40eae880d7878315cd3234dd595687c04b712b918e13d84cb3588776460800",
+    "src/pages/story/subtitles/de.json": "6f20551f29a43cf0467b7fc51adaa65c6dab976676a240a34bf2043a1ca11fb2",
+    "src/pages/story/subtitles/es.json": "15e43769763b45d37053865034d88fb54e2a86749e6aa67862026b993d248307",
+    "src/pages/story/subtitles/fr.json": "f4a93e90419026f9f43180e9ac3c1578afebe571c2f878a3ae38c7241a37439a",
+    "src/pages/story/subtitles/hr.json": "d7f107a89a4e281d90c42a52051f29493a7471db080bfe6ee2440c204d5eaa3e",
+    "src/pages/story/subtitles/hu.json": "b18f9dfd7fa1ff320247d5eb6e009000210446baf53c68d9ef2add04d8da069a",
+    "src/pages/story/subtitles/it.json": "6e7cae0b7189df7cd166cfe43865f2c648650c73f3f3db095107a87b223da7d4",
+    "src/pages/story/subtitles/pl.json": "e4ee48fe66a1d2a3a5e4375c13d840733de6498b08a58ae7f73e63bafa43170a",
+    "src/pages/story/subtitles/pt.json": "e316390ad1252dae611379615316a6d0d0cbd9330602b320f6e943f3164c53b5",
+    "src/pages/story/subtitles/ro.json": "6394223b79bea5c4ebea591d56a0d3ae210ddd6894038695e864c46102887a99",
+    "src/pages/story/subtitles/ru.json": "34a483d80b1f4923d0fe7e98f9475dd0c626a0fe99c13b7019c172e9e973e0fd",
+    "src/pages/story/subtitles/sk.json": "df4d985e76ea92c7004caa0c6910330e439f229762f2e86a02d1f59ddac315e5",
+    "src/pages/story/subtitles/sr.json": "c8f0b9beb50671b1c712f448094663484ced4b20391f102d9dad4207b8b7847b",
+    "src/pages/story/subtitles/th.json": "effd2dc387a8f0f5ffbc253e25269ed65a0cceb12dd14fb63ca391e6f16d4039",
+    "src/pages/story/subtitles/tr.json": "e14a2bfe2dafa46109cdf96ac10cafebc51f489aac9e7132ecccd71e97e7c313",
+    "src/pages/story/subtitles/uk.json": "9bd235a4c54c696a917594f495611b53e9c905c939db13fcf5ca83684f8d8ddc",
+    "src/pages/story/subtitles/vi.json": "3bdec8b5473d8163d8476ab32d5a968605abfa475e392ca836a3084f01ceb733",
+    "src/pages/story/subtitles/zh.json": "2729a4aed60184d7d82947ffa0356002e26fe7335c5511874c46320654c90ef8"
+  },
+  "mediaHashes": {
+    "public/story/suno-block01-20261212/level-01-intro.mp3": "e966a787132a33d198de1b8ec310aa03c205966d322a4975c40ef27b72c7e45b",
+    "public/story/suno-block01-20261212/level-01-outro.mp3": "cfd054ba69cbfeb2300033cd4f930e1b50d006243c6bab7fdad2b194d7d5d322",
+    "public/story/suno-block01-20261212/level-02-briefing.mp3": "74035a183e90698f33cbfc459c4e4d62f78cddd06530280ca5d240014b2cb6c7",
+    "public/story/suno-block01-20261212/level-02-intro.mp3": "2826999c78a54d49d425ef80270d5bf7ab80ce0a953be4b89a795648a4d2a5ae",
+    "public/story/suno-block01-20261212/level-02-outro.mp3": "7e2fb124899504f8de7cef433dc13ad78d0f793abd594d8d2cd730e82d35dd6c",
+    "public/story/suno-block01-20261212/level-03-briefing.mp3": "76aa2be7e35ce0b1a4b016d94f87df9681a86d3f9f9f0db887c088c1df388826",
+    "public/story/suno-block01-20261212/level-03-intro.mp3": "25efbca9273fd0e6ebe02ef4c219d0f60cabbece6d1c204b754cc4a560b75309",
+    "public/story/suno-block01-20261212/level-03-outro.mp3": "ce8c9d7ff6784dcdc885903b51a919c711f03c37bcd2f02468e083203d51e0c4",
+    "public/story/suno-block01-20261212/level-04-briefing.mp3": "5841281a89016b9a6bc5b7888689d2610c9a2697c301746e607868c7696d8648",
+    "public/story/suno-block01-20261212/level-04-intro.mp3": "d103eff9690eb519dd6f8f83fd8fa99afa54afebe6bd4f1e32ec688332e99d22",
+    "public/story/suno-block01-20261212/level-04-outro.mp3": "2b3504af244a43e87a16443fcc308c1da49a81328faa1a842202c7f14f772d1f"
+  },
+  "fixtureTransformed": true,
+  "cases": [],
+  "blockers": [
+    {
+      "engine": "chromium",
+      "reason": "Required browser executable is absent",
+      "path": "/home/agent/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
+    },
+    {
+      "engine": "webkit",
+      "reason": "Required browser executable is absent",
+      "path": "/home/agent/.cache/ms-playwright/webkit-2388/pw_run.sh"
+    }
+  ],
+  "passed": false
+}
