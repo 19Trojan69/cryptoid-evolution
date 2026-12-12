@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { chromium, webkit } from 'playwright';
 import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts';
-import { browserViewportProfiles, productionFontSpecs, selectBrowserProfiles, selectBrowserLocales } from './localization-browser-aggregate.mjs';
+import { browserViewportProfiles, productionFontSpecs, selectBrowserProfiles, selectBrowserLocales,
+  browserLaunchOptions, browserDistributions } from './localization-browser-aggregate.mjs';
 import { createOriginalFontCache, loadRegisteredProductionFonts, originalFontEvidenceErrors } from './localization-browser-fonts.mjs';
 import { nativeDialogClick } from './localization-browser-input.mjs';
 import { openProductionLanguagePicker, closeProductionLanguageSettings } from './localization-browser-language-route.mjs';
@@ -44,7 +45,7 @@ const profileFilter = process.env.CRYPTOID_BROWSER_PROFILE;
 const selectedProfiles = selectBrowserProfiles(profiles, profileFilter, smoke);
 const selectedLocales = selectBrowserLocales(smoke, process.env.CRYPTOID_BROWSER_SMOKE_LOCALE);
 const reportStarted = Date.now();
-const report = { schemaVersion: 2, network, engine, sourceCommit: process.env.GITHUB_SHA || null,
+const report = { schemaVersion: 2, network, engine, browserDistribution: browserDistributions[engine], sourceCommit: process.env.GITHUB_SHA || null,
   startedAt: new Date(reportStarted).toISOString(), elapsedMs: null,
   mode: smoke ? 'smoke' : profileFilter ? 'profile-matrix' : 'full-matrix',
   profileFilter: profileFilter || null, profileMatrixPassed: false, expectedCases: selectedProfiles.length * selectedLocales.length,
@@ -79,7 +80,7 @@ function setPhase(entry, phase) {
 
 async function browserScope(name, entry, run, { cleanup, diagnose } = {}) {
   const result = await runBrowserLifecycle({
-    launch: () => ({ chromium, webkit })[engine].launch({ headless: true }),
+    launch: () => ({ chromium, webkit })[engine].launch(browserLaunchOptions(engine)),
     onPhase: phase => {
       activeScanDiagnostic?.setPhase(phase);
       if (entry) entry.phase = phase;
@@ -716,7 +717,7 @@ try {
         await page.evaluate(() => window.scrollTo(0, 0));
         if (view === 'game') {
           await page.locator('.game-shell').waitFor();
-          await page.waitForFunction(() => document.querySelector('.mission-shop-access')?.disabled === false, undefined, { timeout: 60000 });
+          await page.waitForFunction(() => Boolean(document.querySelector('.mission-shop-access:enabled, .pause-weapon-shop-button:enabled')), undefined, { timeout: 60000 });
           await capture('game-hud');
           entry.gameDiagnostics = await page.evaluate(() => window.localizationQA.gameDiagnostics());
           assert.ok(entry.gameDiagnostics.every(item => ['performance', 'loop-stall'].includes(item.reason)),

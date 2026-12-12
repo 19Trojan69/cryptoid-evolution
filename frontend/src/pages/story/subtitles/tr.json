@@ -33,36 +33,36 @@
     "…orada birileri yanıt duyacak."
   ],
   "level-two": [
-    "Varneth aşağı.",
-    "Genesis röleleri yine sıkıntı çağrılarını taşıyor.",
+    "Varneth etkisiz hale getirildi.",
+    "Genesis aktarıcıları yeniden yardım çağrılarını iletiyor.",
     "Bir ikmal konvoyu az önce bir sınır istasyonunun emriyle rotasını değiştirdi.",
     "İstasyon o emri hiç göndermediğine yemin ediyor.",
     "Konvoy hala orada.",
-    "Pilot, son iletimini takip edin.",
-    "Mürettebatı evlerine götürelim."
+    "Pilot, onun son iletimini takip et.",
+    "O mürettebatları evlerine getirelim."
   ],
   "korvessa": [
     "Pilot, sinyali takip ettik. Kaynağı Korvessa.",
-    "Bir zamanlar diplomatik sevkler taşıdı.",
-    "Sınırdaki her istasyon radyo tanımlayıcısını biliyordu.",
-    "Şimdi her kanalda farklı bir kod kullanıyor.",
-    "Bu konvoy onu doğrudan bir ambush içine takip etti.",
-    "Gemisi daha önce öldü.",
-    "Silahlar ücretsiz, Pilot.",
-    "Bir yol evi açın."
+    "Bir zamanlar diplomatik mesajlar taşırdı.",
+    "Sınırdaki her istasyon onun çağrı işaretini biliyordu.",
+    "Şimdi her kanalda farklı bir çağrı işareti kullanıyor.",
+    "O konvoy onu takip ederek doğrudan pusuya düştü.",
+    "Gemisi tam karşımızda.",
+    "Ateş serbest, pilot.",
+    "Eve dönüş yolunu aç."
   ],
   "korvessa-outro": [
     "Pilot, Korvessa’nın aktarıcısı devre dışı.",
     "Öndeki yük gemisi kargo ışıklarını yaktı.",
     "Mürettebatı enkazın arasından bir geçit işaretliyor.",
-    "Bir seferde bir gemide konvoyu çağırıyorum.",
+    "Konvoydaki gemileri birer birer içeri çağırıyorum.",
     "İkisi zaten cevap verdi.",
     "Kalanlar için rotayı açık tut, pilot.",
     "Son mürettebatın da haber verdiğini duymak istiyorum."
   ],
   "level-three": [
-    "Pilot, Korvessa aşağı.",
-    "Her konvoy ekibi bunu yaptı.",
+    "Pilot, Korvessa etkisiz hale getirildi.",
+    "Konvoydaki bütün mürettebatlar kurtuldu.",
     "Son yük gemisi pusunun kaydını getirdi.",
     "Korvessa’yla savaşırken ikinci bir gemi enkazın arasından sıyrılıp Genesis’e yöneldi.",
     "Aileleri oradaki sığınaklarda bekliyor.",
@@ -74,16 +74,16 @@
     "Takip ettiğin gemi, Mühür Hırsızı Drelvorn.",
     "Muhafızı, ayaklanma sırasında filo komutanlarının mühürlerini çaldı.",
     "Genesis az önce o mühürlerden biriyle imzalanmış bir tahliye emri aldı.",
-    "Barınma kapıları açılıyor.",
-    "Konvoy mürettebatları hala içeride.",
+    "Sığınakların kapıları açılıyor.",
+    "Konvoy mürettebatlarının aileleri hâlâ içeride.",
     "Onları uyaracağım.",
-    "Hit Drelvorn'un reaktörü."
+    "Drelvorn’un reaktörünü vur."
   ],
   "drelvorn-outro": [
     "Genesis, tahliyeyi iptal edin.",
     "Drelvorn’un vericisi devre dışı.",
     "Sığınak görevlileri kapıları güvene aldı.",
-    "Konvoy mürettebatının aileleri içeride. Hepsi güvende.",
+    "Konvoy mürettebatlarının aileleri içeride. Kimse eksik değil.",
     "Çalıntı mühür iptal edildi.",
     "Bir koloni kaydı sayesinde sahte emir tüm kontrollerden geçti.",
     "Aynı kayıtta sığınaklar boş görünüyor.",
@@ -91,11 +91,11 @@
   ],
   "level-four": [
     "Konvoy mürettebatları aileleriyle konuştu.",
-    "Genesis tutuyor.",
-    "Drelvorn’un emrinden önce biri aileleri sığınak listelerinden silmiş.",
-    "Teslimat makbuzlarında özgün kayıtlar hâlâ duruyor.",
-    "Onları yeni kayıt dışında tut.",
-    "Nerede değiştiğini görebilirsiniz.",
+    "Genesis direniyor.",
+    "Drelvorn’un emri gönderilmeden önce biri ailelerin isimlerini sığınak listelerinden silmiş.",
+    "Mürettebatların teslimat makbuzlarında özgün kayıtlar hâlâ duruyor.",
+    "Onları yeni kayıt defterinin yanına koy.",
+    "Nerede değiştiğini görebilirsin.",
     "Değiştirilen ilk kopyanın izini sür, pilot."
   ],
   "talvrek": [
@@ -109,7 +109,7 @@
   ],
   "talvrek-outro": [
     "Talvrek’in vericisi sustu.",
-    "İki koloni özgün makbuzları doğrulayıp sığınak listelerini geri yükledi.",
+    "İki koloni özgün makbuzları doğrulayıp sığınaklardakilerin isim listelerini geri yükledi.",
     "İlk ilaç gemisine yanaşma izni verildi.",
     "Bir istasyon hâlâ yanıt vermedi.",
     "Zeraveth adlı bir onarım platformu yaklaşma yolunu kesiyor.",
