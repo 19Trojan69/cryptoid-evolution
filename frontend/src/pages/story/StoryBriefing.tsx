@@ -239,7 +239,11 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
         else if (now - lastAdvanceAt >= (preview && playPending ? 8000 : 3200)) { continueSilently(); return; }
         setAudioLevel(volumeRef.current * Math.min(1, Math.max(0, ms - fadeInAt) / 240));
       }
-      if (ms >= story.duration * 1000) { exit(); return; }
+      // Authored text timing must never cut off a healthy recording or its tail.
+      // The media's ended event owns the audible finish; blocked/stalled audio
+      // still uses the existing silent timeline and recovery path.
+      const narrationRunning = followsAudio && player?.currentSource === source && !player.audio.ended;
+      if (ms >= story.duration * 1000 && !narrationRunning) { exit(); return; }
       const seconds = ms / 1000;
       const cue = cues.findIndex(line => seconds >= line.start && seconds < line.end);
       if (cue !== lastCue) { lastCue = cue; setCueIndex(cue); }
@@ -318,6 +322,8 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       };
       try {
         if (player.audio.error) player.audio.load();
+        player.audio.defaultPlaybackRate = 1;
+        player.audio.playbackRate = 1;
         if (silentMs > 0) player.audio.currentTime = silentMs / 1000;
         if (fromGesture) void player.unlock(true);
         const playback = previewPlayback ?? player.play();

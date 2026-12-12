@@ -1,0 +1,16 @@
+{
+  "frontendTestsPassed": 1166,
+  "frontendTestsFailed": 0,
+  "frontendTestGroups": 25,
+  "typeScript": "passed",
+  "vite": "passed",
+  "all19LanguageGate": "passed",
+  "changedCaptionCues": 341,
+  "sourceTextHashesUnchanged": true,
+  "targetRevisionChanges": 341,
+  "mainnetPublished": false,
+  "testnetPublished": false,
+  "releaseBlockedBy": "actual 22-case browser verification pending",
+  "realBrowserPlayback": "pending remote CI; local browsers unavailable",
+  "ownerConfirmedScript": true
+}

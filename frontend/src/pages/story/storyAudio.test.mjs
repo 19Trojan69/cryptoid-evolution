@@ -212,6 +212,89 @@ test('muted briefings finish without preparing or retrying audio', () => {
   story.unmount();
 });
 
+for (const preview of [undefined, {}]) {
+  for (const duration of [12.6, NaN]) {
+    test(`${preview ? 'preview' : 'game'} narration keeps its complete tail beyond the authored timeline with ${Number.isFinite(duration) ? 'loaded' : 'unavailable'} duration`, async () => {
+      const story = setup({ preview, artwork: true });
+      try {
+        if (!preview) story.tick(storyFadeMs.gameOut);
+        await story.flush();
+        story.audio.duration = duration;
+        story.audio.currentTime = 9.9;
+        story.tick(9900);
+        story.audio.currentTime = 10.3;
+        story.tick(400);
+        assert.equal(story.phase(), 'briefing');
+        assert.equal(story.player.volume, 60, 'The original narration must not fade at the old timeline boundary');
+        story.audio.currentTime = 12.6;
+        story.tick(2300);
+        assert.equal(story.phase(), 'briefing');
+        assert.equal(story.player.volume, 60);
+        assert.deepEqual(story.transitions, []);
+        story.audio.ended = true;
+        story.audio.dispatchEvent(new Event('ended'));
+        story.render();
+        assert.equal(story.phase(), 'leaving');
+        story.tick(storyFadeMs.briefingOut / 2);
+        assert.ok(story.player.volume > 0 && story.player.volume < 60);
+        story.tick(storyFadeMs.briefingOut / 2);
+        story.tick(storyFadeMs.gameIn);
+        assert.deepEqual(story.transitions, ['reveal', 'finish']);
+      } finally { story.unmount(); }
+    });
+  }
+}
+
+test('narration starts and resumes at original speed on the same recording', async () => {
+  const rates = [];
+  const story = setup({ startAudio(player) {
+    rates.push([player.audio.playbackRate, player.audio.defaultPlaybackRate]);
+    player.playing = true;
+    return Promise.resolve(true);
+  } });
+  try {
+    story.audio.playbackRate = story.audio.defaultPlaybackRate = 1.75;
+    story.tick(storyFadeMs.gameOut);
+    await story.flush();
+    story.audio.currentTime = 1.25;
+    story.tick(1250);
+    story.hide();
+    story.tick(20_000);
+    story.audio.playbackRate = story.audio.defaultPlaybackRate = 1.4;
+    story.show();
+    await story.flush();
+    assert.deepEqual(rates, [[1, 1], [1, 1]]);
+    assert.deepEqual(story.starts, [0, 1.25]);
+    assert.deepEqual(story.preparations, [source]);
+  } finally { story.unmount(); }
+});
+
+test('waiting for a complete recording retains the stalled-audio escape and natural end transition', async () => {
+  const stalled = setup();
+  try {
+    stalled.tick(storyFadeMs.gameOut);
+    await stalled.flush();
+    stalled.audio.currentTime = 10.3;
+    stalled.tick(10_300);
+    assert.equal(stalled.phase(), 'briefing');
+    stalled.tick(3200);
+    assert.ok(stalled.retry());
+    stalled.tick(16);
+    assert.equal(stalled.phase(), 'leaving');
+  } finally { stalled.unmount(); }
+  const ended = setup();
+  try {
+    ended.tick(storyFadeMs.gameOut);
+    await ended.flush();
+    ended.audio.currentTime = 8;
+    ended.tick(8000);
+    ended.audio.ended = true;
+    ended.audio.dispatchEvent(new Event('ended'));
+    ended.render();
+    assert.equal(ended.phase(), 'leaving', 'A real ending does not wait for a guessed longer duration');
+  } finally { ended.unmount(); }
+});
+
 test('the crawl advances between media time samples and continues through the fade', async () => {
   const story = setup({ artwork: true });
   await story.flush();

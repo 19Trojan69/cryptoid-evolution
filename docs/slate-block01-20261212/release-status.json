@@ -1,0 +1,14 @@
+{
+  "releaseReady": false,
+  "published": false,
+  "blockedBy": [
+    "actual 22-case browser verification pending"
+  ],
+  "network": "testnet",
+  "baseCommit": "ce510be79a711f82f27c9f1a7cfc82b1abce420c",
+  "ownerConfirmedScript": true,
+  "canonicalPhrases": [
+    "That convoy",
+    "One station still hasn’t answered."
+  ]
+}
