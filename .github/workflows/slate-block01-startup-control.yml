@@ -1,0 +1,31 @@
+name: Diagnose Block 01 WebKit startup clocks
+on:
+  push:
+    branches: [codex/slate-block01-startup-control-20261212]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  startup-clock-control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with: {node-version: '24'}
+      - run: npm install --prefix frontend --include=optional --ignore-scripts --no-audit --no-fund
+      - name: Install the real WebKit engine and codec tooling
+        run: |
+          cd frontend
+          npx playwright install --with-deps webkit
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Collect 32 startup controls without changing product playback
+        run: node verification/slate-startup-20261212/run.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: slate-block01-webkit-startup-controls
+          path: verification/slate-startup-20261212/results.json
+          if-no-files-found: error
+          retention-days: 30
