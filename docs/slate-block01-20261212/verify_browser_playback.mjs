@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
+import { browserLaunchOptions, browserDistributions } from '../../frontend/scripts/localization-browser-aggregate.mjs';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(directory, '../..');
@@ -71,7 +72,7 @@ try {
       continue;
     }
     let browser;
-    try { browser = await type.launch({ headless: true, ...(executable ? { executablePath: executable } : {}) }); }
+    try { browser = await type.launch({ ...browserLaunchOptions(engine), ...(executable ? { executablePath: executable } : {}) }); }
     catch (error) { result.blockers.push({ engine, reason: 'Browser launch failed', message: error.message }); continue; }
     try {
       let next = 0;
@@ -80,7 +81,7 @@ try {
       await Promise.all(Array.from({ length: engine === 'webkit' ? 1 : 3 }, async () => {
         while (next < scenes.length) {
           const scene = scenes[next++], locale = scene === scenes[10] ? 'th' : 'de';
-          const entry = { engine, browserVersion: browser.version(), scene, locale, passed: false };
+          const entry = { engine, browserDistribution: executable ? 'explicit-executable-override' : browserDistributions[engine], browserVersion: browser.version(), scene, locale, passed: false };
           result.cases.push(entry);
           const context = await browser.newContext({ viewport: result.viewport, locale, deviceScaleFactor: 1 });
           const page = await context.newPage();
