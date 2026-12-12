@@ -716,7 +716,7 @@ try {
         await page.evaluate(() => window.scrollTo(0, 0));
         if (view === 'game') {
           await page.locator('.game-shell').waitFor();
-          await page.waitForFunction(() => document.querySelector('.mission-shop-access')?.disabled === false, undefined, { timeout: 60000 });
+          await page.waitForFunction(() => Boolean(document.querySelector('.mission-shop-access:enabled, .pause-weapon-shop-button:enabled')), undefined, { timeout: 60000 });
           await capture('game-hud');
           entry.gameDiagnostics = await page.evaluate(() => window.localizationQA.gameDiagnostics());
           assert.ok(entry.gameDiagnostics.every(item => ['performance', 'loop-stall'].includes(item.reason)),

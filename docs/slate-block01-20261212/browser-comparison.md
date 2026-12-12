@@ -50,3 +50,11 @@ The separate [full-output run 48975419184](https://github.com/19Trojan69/cryptoi
 Both independent full-reference comparisons passed prefix preservation, normal playback rate, continuity and the complete tail: 58/58 reliable Drelvorn windows and 70/70 Talvrek-outro windows, median local rate 1, `fullNarrationVerified=true`, and no failures. There were no media/page errors, seeks or rate changes. This is complete output proof for those two unchanged recordings through actual MusicPlayer, separate from the required 22 actual StoryBriefing cases.
 
 Original artifact `16616594739` has ZIP SHA-256 `66f28b08feea289e0bec8e45b54fd7c617e8ba4b09a20f7546ceee576a43abd7` and extracted JSON SHA-256 `862a89b2919b01a090aefc45ca65db859581a3f69001e79f87ceb06d68e329cc`. The first two failed raw-EOS runs remain failures in this record; complete output evidence explains the corrected acoustic interpretation rather than replacing them with an undocumented retry.
+
+## Final complete-scene acceptance
+
+The corrected full-scene [run 48976150434](https://github.com/19Trojan69/cryptoid-evolution/actions/runs/48976150434), source `632a3bbd202c848cb9bba859bf541d4d68c258f0`, passed all 22 distinct required cases: eleven Chromium and eleven WebKit. All 22 recorded source hashes and all eleven MP3 hashes exactly match that source. Every native producer EOS preceded observed DOM fade-start, return and finish. Playback rates stayed 1; there were no seeks or media errors.
+
+The exact unchanged 250 ms lower-bound check passed at the observed start of the fade in every case. In fact, all fades began after the nominal recording duration: 43.2–163.6 ms later in Chromium and 269–1769 ms later in WebKit. Raw WebKit EOS offsets of −782 to +869 ms remain diagnostic data in the original report. No callback after a fade substitutes for the observed fade boundary.
+
+Original artifact `16618031907` is retained as `browser-final-artifact.zip`, ZIP SHA-256 `c5b3dfcbd9e97c3a5cf7d80bcbba5d64603b8c543c3aec9efbb9533193fad5d7`, extracted JSON SHA-256 `24821ef900aeda9d61804a4dd8489eb2d932e76e3a6503158a8536ae8f62bcbd`. `browser-final-verification.json` and `browser-final-provenance.json` retain the independent acceptance summary. Historical failures above remain recorded. This audio acceptance is separate from the mandatory localization matrix and publication status.

@@ -2,13 +2,21 @@
   "releaseReady": false,
   "published": false,
   "blockedBy": [
-    "actual 22-case browser verification pending"
+    "mandatory localization browser matrix: readiness inconsistency repair and full rerun pending"
   ],
   "network": "testnet",
   "baseCommit": "ce510be79a711f82f27c9f1a7cfc82b1abce420c",
   "ownerConfirmedScript": true,
   "canonicalPhrases": [
     "That convoy",
-    "One station still hasn’t answered."
-  ]
+    "One station still hasn\u2019t answered."
+  ],
+  "snapshot": "after complete-scene acceptance; before mandatory localization rerun and publication",
+  "completeScenePlayback": {
+    "passed": true,
+    "cases": 22,
+    "sourceCommit": "632a3bbd202c848cb9bba859bf541d4d68c258f0",
+    "workflowRunId": 48976150434,
+    "provenance": "browser-final-provenance.json"
+  }
 }
