@@ -19,6 +19,13 @@ const observe = (type: string) => {
     rate: audio?.playbackRate, ended: audio?.ended, paused: audio?.paused,
     error: audio?.error?.code ?? null });
 };
+let observedFade = false;
+const transitionObserver = new MutationObserver(() => {
+  if (!observedFade && document.querySelector('.story-briefing')?.getAttribute('data-phase') === 'leaving') {
+    observedFade = true; observe('fade-start');
+  }
+});
+transitionObserver.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-phase'] });
 function Fixture() {
   const [preview, setPreview] = useState<{ playback: Promise<boolean> }>();
   const prepare = useCallback((source: string) => active?.currentSource === source ? active : null, []);

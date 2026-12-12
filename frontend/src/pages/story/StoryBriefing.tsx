@@ -155,17 +155,37 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     let previewPlayback = preview?.playback;
     let followsAudio = false, playPending = false, playGeneration = 0, suspended = false;
     let lastAudioMs = 0, lastAdvanceAt = silentStart, fadeInAt = 0;
+    let audioPositionMs = 0, audioPositionAt = silentStart, audioClockStarted = false;
     let audioLevel = 0, exitVolume = 0;
 
+    const mediaDurationMs = () => {
+      const duration = player?.audio.duration;
+      return typeof duration === 'number' && Number.isFinite(duration) && duration > 0 ? duration * 1000 : undefined;
+    };
+    const completionDurationMs = () => {
+      const duration = mediaDurationMs();
+      if (duration !== undefined) return duration;
+      const finalPosition = player?.audio.currentTime;
+      return player?.audio.ended && typeof finalPosition === 'number' && Number.isFinite(finalPosition) && finalPosition > 0
+        ? finalPosition * 1000 : story.duration * 1000;
+    };
     const position = (now: number) => {
       if (suspended) return silentMs;
       const elapsed = silentMs + Math.max(0, now - silentStart);
       if (!followsAudio || !player) return elapsed;
       const mediaMs = player.audio.currentTime * 1000;
-      // A freshly started preview has no user seek. Ignore a clock that jumps
-      // ahead of the time the scene has actually had to play.
-      if (preview && (!Number.isFinite(mediaMs) || mediaMs > elapsed + 1000)) return lastAudioMs;
-      return Math.max(silentMs, mediaMs);
+      // Some hosts leave play() pending after native playback has begun.
+      // Real source progress (or producer EOS) must not wait on that promise.
+      if (!audioClockStarted && ((player.playing && Number.isFinite(mediaMs) && mediaMs > silentMs) || player.audio.ended)) audioClockStarted = true;
+      const delta = audioClockStarted ? Math.max(0, now - audioPositionAt) : 0;
+      audioPositionAt = now;
+      // Web Audio can report decoded buffers about a second ahead of rendered
+      // output. Source time is an upper bound, never permission to speed up.
+      // Preserve the existing small allowance between coarse media samples;
+      // the independent active-time ceiling still forbids any catch-up speed.
+      const upper = player.audio.ended ? completionDurationMs() : mediaMs + 56;
+      if (Number.isFinite(upper)) audioPositionMs = Math.max(audioPositionMs, Math.min(audioPositionMs + delta, upper));
+      return audioPositionMs;
     };
     const setAudioLevel = (level: number) => {
       if (player?.currentSource !== source || Math.abs(audioLevel - level) < .25) return;
@@ -235,27 +255,22 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       }
       const ms = position(now);
       if (followsAudio) {
-        if (player?.playing && ms !== lastAudioMs) { lastAudioMs = ms; lastAdvanceAt = now; }
-        else if (now - lastAdvanceAt >= (preview && playPending ? 8000 : 3200)) { continueSilently(); return; }
+        const reportedMs = (player?.audio.currentTime ?? NaN) * 1000;
+        if (player?.playing && Number.isFinite(reportedMs) && reportedMs !== lastAudioMs) { lastAudioMs = reportedMs; lastAdvanceAt = now; }
+        else if (!player?.audio.ended && now - lastAdvanceAt >= (preview && playPending ? 8000 : 3200)) { continueSilently(); return; }
         setAudioLevel(volumeRef.current * Math.min(1, Math.max(0, ms - fadeInAt) / 240));
       }
-      // Authored text timing must never cut off a healthy recording or its tail.
-      // The media's ended event owns the audible finish; blocked/stalled audio
-      // still uses the existing silent timeline and recovery path.
+      // Producer EOS can precede the queued output tail. Keep its full normal-
+      // speed duration before starting the scene fade or retiring the player.
       const narrationRunning = followsAudio && player?.currentSource === source && !player.audio.ended;
-      if (ms >= story.duration * 1000 && !narrationRunning) { exit(); return; }
+      const durationMs = followsAudio ? completionDurationMs() : story.duration * 1000;
+      if (ms >= durationMs && !narrationRunning) { exit(); return; }
       const seconds = ms / 1000;
       const cue = cues.findIndex(line => seconds >= line.start && seconds < line.end);
       if (cue !== lastCue) { lastCue = cue; setCueIndex(cue); }
-      if (followsAudio && player?.playing) {
-        // The media clock may update less often than the frames. Keep the
-        // crawl moving between samples and correct its pace within one cue.
-        const delta = Math.max(0, now - lastVisualAt);
-        const projected = visualMs + delta;
-        const limit = delta * .18;
-        const correction = Math.max(-limit, Math.min(limit, (ms - projected) * .18));
-        visualMs = Math.max(visualMs, Math.min(ms + 56, Math.max(ms - 64, projected + correction)));
-      } else visualMs = Math.max(visualMs, ms);
+      // Keep text monotonic at at most one source second per active second;
+      // neither decoder read-ahead nor recovery may create a catch-up burst.
+      visualMs = Math.max(visualMs, Math.min(ms, visualMs + Math.max(0, now - lastVisualAt)));
       lastVisualAt = now;
       paint(visualMs);
       schedule();
@@ -307,6 +322,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       silentMs = position(now);
       silentStart = lastAdvanceAt = now;
       fadeInAt = lastAudioMs = silentMs;
+      audioPositionMs = silentMs; audioPositionAt = now; audioClockStarted = false;
       followsAudio = true;
       playPending = true;
       const generation = ++playGeneration;
@@ -315,7 +331,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
         if (generation !== playGeneration || disposed || transition.phase !== 'briefing') return;
         playPending = false;
         if (ok) {
-          if (preview) lastAdvanceAt = performance.now();
+          if (!audioClockStarted) { audioClockStarted = true; audioPositionAt = lastAdvanceAt = performance.now(); }
           setOfferAudioRetry(false);
         }
         else continueSilently();
@@ -351,8 +367,10 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     };
     const ended = () => {
       if (!followsAudio || player?.currentSource !== source || !player.audio.ended || transition.phase !== 'briefing') return;
-      if (preview && position(performance.now()) < story.duration * 1000 - 250) continueSilently();
-      else exit();
+      const now = performance.now(), ms = position(now), duration = mediaDurationMs();
+      if (duration === undefined && preview && ms < story.duration * 1000 - 250) continueSilently();
+      else if (ms >= completionDurationMs()) exit();
+      else schedule();
     };
     const audioError = () => { if (player?.currentSource === source && player.audio.error) continueSilently(); };
     const resizeObserver = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(resize);

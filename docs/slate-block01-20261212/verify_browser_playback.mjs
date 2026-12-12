@@ -110,6 +110,7 @@ try {
               { timeout: Math.ceil(campaign[scene].timing.duration * 1000) + 20000 });
             const probe = await page.evaluate(() => window.slatePlaybackProbe);
             const ended = probe.events.find(event => event.type === 'ended');
+            const fade = probe.events.find(event => event.type === 'fade-start');
             const finish = probe.events.find(event => event.type === 'finish');
             const returning = probe.events.find(event => event.type === 'return');
             // Preserve raw observations before checking them: a failed case
@@ -121,11 +122,17 @@ try {
             entry.authoredDuration = campaign[scene].timing.duration;
             entry.elapsedToEndMs = ended ? ended.at - probe.started : null;
             entry.elapsedWallToEndMs = ended ? ended.wallAt - probe.startedWall : null;
-            assert.ok(ended && finish && returning, 'Actual media end and both transition callbacks are mandatory');
-            assert.ok(ended.at <= returning.at && returning.at <= finish.at, 'No finish may precede the actual recording end');
-            assert.ok(ended.mediaTime >= ended.duration - 0.05, 'All media samples must reach the natural ending');
-            assert.ok(ended.at - probe.started >= (ended.duration - 0.25) * 1000,
-              `Playback cannot be accelerated: ${ended.at - probe.started} ms observed, ${ended.duration * 1000} ms media, exact 250 ms bound`);
+            entry.elapsedToFadeMs = fade ? fade.at - probe.started : null;
+            entry.fadeStart = fade;
+            assert.ok(ended && fade && finish && returning, 'Producer end, actual DOM fade start and both transition callbacks are mandatory');
+            assert.ok(ended.at <= fade.at && fade.at <= returning.at && returning.at <= finish.at,
+              'The queued recording must be retained through fade start before return and finish');
+            assert.ok(ended.mediaTime >= ended.duration - 0.05, 'The producer must report its complete declared source duration');
+            // Independent rendered-PCM controls establish that Web Audio's EOS
+            // may lead audible output. Keep that raw event for diagnosis; apply
+            // the original exact bound to the observed beginning of the fade.
+            assert.ok(fade.at - probe.started >= (ended.duration - 0.25) * 1000,
+              `The recording cannot fade early: ${fade.at - probe.started} ms observed, ${ended.duration * 1000} ms media, exact 250 ms bound`);
             assert.ok(probe.events.every(event => event.rate === 1), 'Every observed media rate must be exactly 1');
             assert.ok(probe.events.every(event => event.type !== 'seeked'), 'No seek may skip speech');
             assert.ok(probe.events.every(event => !event.error), 'Media playback errors are not accepted');
@@ -140,7 +147,7 @@ try {
               catch { /* Page failures still retain their original error above. */ }
             }
             console.log(JSON.stringify({ engine, scene, passed: entry.passed, failure: entry.failure,
-              mediaDuration: entry.mediaDuration, elapsedToEndMs: entry.elapsedToEndMs }));
+              mediaDuration: entry.mediaDuration, elapsedToEndMs: entry.elapsedToEndMs, elapsedToFadeMs: entry.elapsedToFadeMs }));
             await context.close();
           }
         }

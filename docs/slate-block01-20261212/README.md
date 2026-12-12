@@ -10,7 +10,7 @@ The source MP3 remains the user's original attachment, identified by its SHA-256
 python docs/slate-block01-20261212/verify_media.py --source '/absolute/path/to/Block 01 - Level 1-4 - Slates 001-011.mp3' --report /tmp/block01-check.json
 ```
 
-`media-verification.json` records actual decoded output lengths, complete source coverage, reconstruction hashes and bounded MP3 codec error. Exact PCM equality applies to the documented transform before encoding; final MP3 is lossy. The complete audio remains at original speed. The runtime additionally waits for healthy narration's actual ended event, rather than fading it at an outdated text duration. Manual Skip and blocked/stalled playback recovery remain covered by tests.
+`media-verification.json` records actual decoded output lengths, complete source coverage, reconstruction hashes and bounded MP3 codec error. Exact PCM equality applies to the documented transform before encoding; final MP3 is lossy. The complete audio remains at original speed. The runtime bounds scene position to normal active elapsed time and retains the full known duration after a producer end, rather than treating decoder read-ahead or an early producer EOS as rendered completion. Manual Skip and blocked/stalled playback recovery remain covered by tests.
 
 ## Spoken-text evidence and owner-confirmed script
 
@@ -30,5 +30,11 @@ The ASR JSON files preserve machine evidence separately from metadata equality. 
 - Actual media verification: eleven clips pass; all 14,112,000 original stereo sample frames retained exactly once. Minimum measured SNR 40.35 dB. Minimum speech lead 0.69 s and tail 1.8 s. Fades stay outside aligned speech.
 - Original media gate: 360/360 files verified; no exclusions or gate weakening.
 - Runtime regressions cover longer healthy recordings, known/unknown duration, normal playback speed, resume, natural end and stalled recovery.
-- Final production frontend build after 341 scoped subtitle corrections: 1,166 tests passed, zero failed, TypeScript, Vite and all 19 language gates passed. Source text hashes are unchanged; exactly 341 reviewed target hashes changed.
+- Final production frontend build after 341 scoped subtitle corrections: 1,180 tests passed, zero failed, TypeScript, Vite and all 19 language gates passed. Source text hashes are unchanged; exactly 341 reviewed target hashes changed.
 - Local browser playback was blocked because both required Playwright engines are absent and the official download failed. The reproducible 22-case browser verifier is delivered with a dedicated CI workflow; actual CI results are required before browser acceptance. A Linux browser check is not physical iPhone/Pi Browser or human audio-quality acceptance.
+
+## Rendered output and clock correction
+
+The two historical browser failures remain recorded in `browser-comparison.md`; their raw-producer-EOS wall check was not a valid acoustic-completion measurement. Separate actual gain-output PCM captures verify normal source progression. Two complete recordings (Drelvorn and Talvrek outro) additionally pass all 58 and 70 reliable reference windows, including the complete ending. The exact original output artifacts and SHA-256 provenance are in this directory. The corrected 22-case scene gate retains its exact 250 ms lower-bound tolerance on the observed **start** of the fade; all rates, seeks, errors, producer EOS and clocks remain recorded.
+
+The runtime correction uses existing frames/effects and no output tap in the application. It has 61 passing audio/resume tests, 23 passing intermission tests, ESLint and TypeScript, plus 14 independent review controls for unknown metadata, early EOS, pending play promises and late fulfillment. The final full frontend build passed 1,180 tests, all 19 language gates, TypeScript and Vite. The final 22-case browser run of the corrected source remains pending.
