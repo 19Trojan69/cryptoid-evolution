@@ -75,7 +75,9 @@ try {
     catch (error) { result.blockers.push({ engine, reason: 'Browser launch failed', message: error.message }); continue; }
     try {
       let next = 0;
-      await Promise.all(Array.from({ length: 3 }, async () => {
+      // One WebKit context isolates each real media clock from other concurrent
+      // audio graphs. Chromium retains three. Every original case and bound stays.
+      await Promise.all(Array.from({ length: engine === 'webkit' ? 1 : 3 }, async () => {
         while (next < scenes.length) {
           const scene = scenes[next++], locale = scene === scenes[10] ? 'th' : 'de';
           const entry = { engine, browserVersion: browser.version(), scene, locale, passed: false };
@@ -110,23 +112,37 @@ try {
             const ended = probe.events.find(event => event.type === 'ended');
             const finish = probe.events.find(event => event.type === 'finish');
             const returning = probe.events.find(event => event.type === 'return');
+            // Preserve raw observations before checking them: a failed case
+            // must remain independently auditable rather than losing its clock.
+            entry.events = probe.events;
+            entry.started = probe.started;
+            entry.startedWall = probe.startedWall;
+            entry.mediaDuration = ended?.duration;
+            entry.authoredDuration = campaign[scene].timing.duration;
+            entry.elapsedToEndMs = ended ? ended.at - probe.started : null;
+            entry.elapsedWallToEndMs = ended ? ended.wallAt - probe.startedWall : null;
             assert.ok(ended && finish && returning, 'Actual media end and both transition callbacks are mandatory');
             assert.ok(ended.at <= returning.at && returning.at <= finish.at, 'No finish may precede the actual recording end');
             assert.ok(ended.mediaTime >= ended.duration - 0.05, 'All media samples must reach the natural ending');
-            assert.ok(ended.at - probe.started >= (ended.duration - 0.25) * 1000, 'Playback cannot be accelerated');
+            assert.ok(ended.at - probe.started >= (ended.duration - 0.25) * 1000,
+              `Playback cannot be accelerated: ${ended.at - probe.started} ms observed, ${ended.duration * 1000} ms media, exact 250 ms bound`);
             assert.ok(probe.events.every(event => event.rate === 1), 'Every observed media rate must be exactly 1');
             assert.ok(probe.events.every(event => event.type !== 'seeked'), 'No seek may skip speech');
             assert.ok(probe.events.every(event => !event.error), 'Media playback errors are not accepted');
             const positions = probe.events.filter(event => event.type === 'timeupdate').map(event => event.mediaTime);
             assert.ok(positions.length > 10 && positions.every((value, index) => !index || value >= positions[index - 1]));
             assert.deepEqual(errors, []); assert.deepEqual(violations, []);
-            entry.mediaDuration = ended.duration;
-            entry.authoredDuration = campaign[scene].timing.duration;
-            entry.elapsedToEndMs = ended.at - probe.started;
-            entry.events = probe.events;
             entry.passed = true;
           } catch (error) { entry.failure = error.message; entry.errors = errors; entry.networkViolations = violations; }
-          finally { await context.close(); }
+          finally {
+            if (!entry.events) {
+              try { entry.incompleteProbe = await page.evaluate(() => window.slatePlaybackProbe); }
+              catch { /* Page failures still retain their original error above. */ }
+            }
+            console.log(JSON.stringify({ engine, scene, passed: entry.passed, failure: entry.failure,
+              mediaDuration: entry.mediaDuration, elapsedToEndMs: entry.elapsedToEndMs }));
+            await context.close();
+          }
         }
       }));
     } finally { await browser.close(); }

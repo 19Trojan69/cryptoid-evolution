@@ -8,12 +8,13 @@ import '/src/locales/typography.css';
 
 const scene = new URL(location.href).searchParams.get('scene') as StoryScene;
 if (!storyScenes[scene]) throw Error('Unknown requested story scene');
-const probe = { scene, events: [] as Record<string, unknown>[], done: false, started: 0 };
+const probe = { scene, events: [] as Record<string, unknown>[], done: false, started: 0, startedWall: 0 };
 Object.assign(window, { slatePlaybackProbe: probe });
 let active: MusicPlayer | null = null;
 const observe = (type: string) => {
   const audio = active?.audio;
-  probe.events.push({ type, at: performance.now(), mediaTime: audio?.currentTime,
+  probe.events.push({ type, at: performance.now(), wallAt: Date.now(), mediaTime: audio?.currentTime,
+    audioClockMs: active?.audioAuditSnapshot.musicClockMs,
     duration: Number.isFinite(audio?.duration) ? audio?.duration : null,
     rate: audio?.playbackRate, ended: audio?.ended, paused: audio?.paused,
     error: audio?.error?.code ?? null });
@@ -29,6 +30,7 @@ function Fixture() {
       active.audio.addEventListener(event, () => observe(event));
     }
     probe.started = performance.now();
+    probe.startedWall = Date.now();
     observe('start');
     // This is the real AdminStoryScenes launch path: a genuine click starts
     // the media request before the actual StoryBriefing component mounts.
