@@ -165,9 +165,21 @@ function requireAriaParkingEvidence(parking) {
   }
   assert.equal(parking.after.hovered, false, 'Native pointer parking must clear target hover before measuring stability');
   const events = parking.receipt?.events;
-  // Native movement can include intermediate positions; its last event must reach the measured destination.
+  // WebKit can first report the old hovered position when a newly opened
+  // control lies under the pointer. Allow only that initial, geometrically
+  // verified exit; after the first outside event, re-entry is forbidden.
+  // Every event must still be trusted and the last must reach the destination.
+  let exited = false;
+  const validParkingMove = event => {
+    if (event.type !== 'pointermove' || event.trusted !== true || !position(event)) return false;
+    if (event.insideTarget === false) { exited = true; return true; }
+    const bounds = parking.before.target;
+    return event.insideTarget === true && !exited && parking.before.hovered === true
+      && event.x >= bounds.left && event.x <= bounds.right
+      && event.y >= bounds.top && event.y <= bounds.bottom;
+  };
   assert.ok(Array.isArray(events) && events.length > 0 && events.every(event => event.type === 'pointermove'
-    && event.trusted === true && event.insideTarget === false && position(event))
+    && validParkingMove(event)) && exited && events.at(-1).insideTarget === false
     && Math.abs(events.at(-1).x - parking.point.x) <= 0.5 && Math.abs(events.at(-1).y - parking.point.y) <= 0.5,
   'Trusted native pointer movement must reach the measured parking point outside the target');
   assert.deepEqual(parking.receipt.documentAfterMove, parking.before.document, 'Pointer parking must preserve document position');
