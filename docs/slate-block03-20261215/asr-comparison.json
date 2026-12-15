@@ -1,0 +1,966 @@
+{
+  "small.en": [
+    {
+      "op": "replace",
+      "expected": "canceled",
+      "observed": "cancelled",
+      "start": 49.62,
+      "end": 50.0,
+      "expectedIndices": [
+        103,
+        104
+      ],
+      "observedIndices": [
+        103,
+        104
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "berths",
+      "observed": "births",
+      "start": 68.6,
+      "end": 68.96,
+      "expectedIndices": [
+        149,
+        150
+      ],
+      "observedIndices": [
+        149,
+        150
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "A",
+      "observed": "The",
+      "start": 71.1,
+      "end": 71.24,
+      "expectedIndices": [
+        152,
+        153
+      ],
+      "observedIndices": [
+        152,
+        153
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "callsign",
+      "observed": "callsing",
+      "start": 73.34,
+      "end": 73.88,
+      "expectedIndices": [
+        158,
+        159
+      ],
+      "observedIndices": [
+        158,
+        159
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Many-Faced.",
+      "observed": "many -faced.",
+      "start": 81.24,
+      "end": 81.74,
+      "expectedIndices": [
+        174,
+        175
+      ],
+      "observedIndices": [
+        174,
+        176
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "cores",
+      "observed": "corps",
+      "start": 82.86,
+      "end": 83.2,
+      "expectedIndices": [
+        177,
+        178
+      ],
+      "observedIndices": [
+        178,
+        179
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "and",
+      "observed": "in",
+      "start": 88.08,
+      "end": 88.4,
+      "expectedIndices": [
+        189,
+        190
+      ],
+      "observedIndices": [
+        190,
+        191
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "cores’",
+      "observed": "course",
+      "start": 95.34,
+      "end": 95.62,
+      "expectedIndices": [
+        206,
+        207
+      ],
+      "observedIndices": [
+        207,
+        208
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "route",
+      "observed": "root",
+      "start": 107.54,
+      "end": 107.7,
+      "expectedIndices": [
+        232,
+        233
+      ],
+      "observedIndices": [
+        233,
+        234
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "check-ins.",
+      "observed": "check -ins.",
+      "start": 112.4,
+      "end": 112.98,
+      "expectedIndices": [
+        245,
+        246
+      ],
+      "observedIndices": [
+        246,
+        248
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Azhrel,",
+      "observed": "Azrael.",
+      "start": 129.57999999999998,
+      "end": 130.14,
+      "expectedIndices": [
+        285,
+        286
+      ],
+      "observedIndices": [
+        287,
+        288
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Route",
+      "observed": "root",
+      "start": 131.24,
+      "end": 131.4,
+      "expectedIndices": [
+        287,
+        288
+      ],
+      "observedIndices": [
+        289,
+        290
+      ]
+    },
+    {
+      "op": "insert",
+      "expected": "",
+      "observed": "As",
+      "start": 141.5,
+      "end": 142.06,
+      "expectedIndices": [
+        311,
+        311
+      ],
+      "observedIndices": [
+        313,
+        314
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Azhrel",
+      "observed": "Azrael",
+      "start": 147.36,
+      "end": 147.82,
+      "expectedIndices": [
+        325,
+        326
+      ],
+      "observedIndices": [
+        328,
+        329
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "cross-checked",
+      "observed": "cross -checked",
+      "start": 154.9,
+      "end": 155.6,
+      "expectedIndices": [
+        342,
+        343
+      ],
+      "observedIndices": [
+        345,
+        347
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "salvage",
+      "observed": "salvaged",
+      "start": 171.56,
+      "end": 172.02,
+      "expectedIndices": [
+        387,
+        388
+      ],
+      "observedIndices": [
+        391,
+        392
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Dornavik,",
+      "observed": "Dornovik.",
+      "start": 185.16,
+      "end": 185.54,
+      "expectedIndices": [
+        423,
+        424
+      ],
+      "observedIndices": [
+        427,
+        428
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "crews",
+      "observed": "crew's",
+      "start": 195.32,
+      "end": 195.7,
+      "expectedIndices": [
+        446,
+        447
+      ],
+      "observedIndices": [
+        450,
+        451
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Dornavik",
+      "observed": "Dornovik",
+      "start": 200.94,
+      "end": 201.42,
+      "expectedIndices": [
+        458,
+        459
+      ],
+      "observedIndices": [
+        462,
+        463
+      ]
+    },
+    {
+      "op": "delete",
+      "expected": "a",
+      "observed": "",
+      "start": 223.1,
+      "end": 223.1,
+      "expectedIndices": [
+        510,
+        511
+      ],
+      "observedIndices": [
+        514,
+        514
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "closed",
+      "observed": "close",
+      "start": 223.26,
+      "end": 223.66,
+      "expectedIndices": [
+        512,
+        513
+      ],
+      "observedIndices": [
+        515,
+        516
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "sent",
+      "observed": "send",
+      "start": 228.3,
+      "end": 228.46,
+      "expectedIndices": [
+        523,
+        524
+      ],
+      "observedIndices": [
+        526,
+        527
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Velkrath,",
+      "observed": "Velcrath,",
+      "start": 237.46,
+      "end": 237.92,
+      "expectedIndices": [
+        550,
+        551
+      ],
+      "observedIndices": [
+        553,
+        554
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "in",
+      "observed": "and",
+      "start": 247.2,
+      "end": 247.4,
+      "expectedIndices": [
+        571,
+        572
+      ],
+      "observedIndices": [
+        574,
+        575
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "her",
+      "observed": "a",
+      "start": 270.28,
+      "end": 270.44,
+      "expectedIndices": [
+        625,
+        626
+      ],
+      "observedIndices": [
+        628,
+        629
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "clock’s reading.",
+      "observed": "clock, sweetie.",
+      "start": 270.88,
+      "end": 271.84,
+      "expectedIndices": [
+        627,
+        629
+      ],
+      "observedIndices": [
+        630,
+        632
+      ]
+    }
+  ],
+  "base.en": [
+    {
+      "op": "insert",
+      "expected": "",
+      "observed": "from the ship.",
+      "start": 29.68,
+      "end": 29.98,
+      "expectedIndices": [
+        59,
+        59
+      ],
+      "observedIndices": [
+        59,
+        62
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "and",
+      "observed": "in",
+      "start": 30.52,
+      "end": 30.72,
+      "expectedIndices": [
+        61,
+        62
+      ],
+      "observedIndices": [
+        64,
+        65
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "thirty",
+      "observed": "30",
+      "start": 58.98,
+      "end": 59.32,
+      "expectedIndices": [
+        128,
+        129
+      ],
+      "observedIndices": [
+        131,
+        132
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "thirty berths",
+      "observed": "30 births",
+      "start": 68.14,
+      "end": 68.84,
+      "expectedIndices": [
+        148,
+        150
+      ],
+      "observedIndices": [
+        151,
+        153
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "A",
+      "observed": "The",
+      "start": 69.5,
+      "end": 70.5,
+      "expectedIndices": [
+        152,
+        153
+      ],
+      "observedIndices": [
+        155,
+        156
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "callsign",
+      "observed": "calls",
+      "start": 73.1,
+      "end": 73.58,
+      "expectedIndices": [
+        158,
+        159
+      ],
+      "observedIndices": [
+        161,
+        162
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "There’s",
+      "observed": "Their",
+      "start": 79.38,
+      "end": 79.64,
+      "expectedIndices": [
+        171,
+        172
+      ],
+      "observedIndices": [
+        174,
+        175
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Many-Faced.",
+      "observed": "many faced.",
+      "start": 81.18,
+      "end": 81.68,
+      "expectedIndices": [
+        174,
+        175
+      ],
+      "observedIndices": [
+        177,
+        179
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "cores",
+      "observed": "corps",
+      "start": 82.78,
+      "end": 83.1,
+      "expectedIndices": [
+        177,
+        178
+      ],
+      "observedIndices": [
+        181,
+        182
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "crews",
+      "observed": "crew's",
+      "start": 86.5,
+      "end": 87.12,
+      "expectedIndices": [
+        185,
+        186
+      ],
+      "observedIndices": [
+        189,
+        190
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "and",
+      "observed": "in",
+      "start": 88.02,
+      "end": 88.34,
+      "expectedIndices": [
+        189,
+        190
+      ],
+      "observedIndices": [
+        193,
+        194
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "cores’",
+      "observed": "corps",
+      "start": 95.2,
+      "end": 95.42,
+      "expectedIndices": [
+        206,
+        207
+      ],
+      "observedIndices": [
+        210,
+        211
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "thirty",
+      "observed": "30",
+      "start": 98.84,
+      "end": 99.08,
+      "expectedIndices": [
+        209,
+        210
+      ],
+      "observedIndices": [
+        213,
+        214
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "callsign.",
+      "observed": "cosine.",
+      "start": 104.22,
+      "end": 104.76,
+      "expectedIndices": [
+        224,
+        225
+      ],
+      "observedIndices": [
+        228,
+        229
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "route",
+      "observed": "root",
+      "start": 107.48,
+      "end": 107.64,
+      "expectedIndices": [
+        232,
+        233
+      ],
+      "observedIndices": [
+        236,
+        237
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "check-ins.",
+      "observed": "check -ins.",
+      "start": 112.36,
+      "end": 112.84,
+      "expectedIndices": [
+        245,
+        246
+      ],
+      "observedIndices": [
+        249,
+        251
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Azhrel,",
+      "observed": "Azeroth.",
+      "start": 129.64,
+      "end": 130.16,
+      "expectedIndices": [
+        285,
+        286
+      ],
+      "observedIndices": [
+        290,
+        291
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "entries",
+      "observed": "entry",
+      "start": 136.86,
+      "end": 137.14,
+      "expectedIndices": [
+        301,
+        302
+      ],
+      "observedIndices": [
+        306,
+        307
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "The",
+      "observed": "As a",
+      "start": 141.96,
+      "end": 142.1,
+      "expectedIndices": [
+        311,
+        312
+      ],
+      "observedIndices": [
+        316,
+        318
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Azhrel",
+      "observed": "Azeroth",
+      "start": 147.22,
+      "end": 147.74,
+      "expectedIndices": [
+        325,
+        326
+      ],
+      "observedIndices": [
+        331,
+        332
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "cross-checked",
+      "observed": "cross check",
+      "start": 154.9,
+      "end": 155.58,
+      "expectedIndices": [
+        342,
+        343
+      ],
+      "observedIndices": [
+        348,
+        350
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Dornavik,",
+      "observed": "Donavic,",
+      "start": 185.14,
+      "end": 185.46,
+      "expectedIndices": [
+        423,
+        424
+      ],
+      "observedIndices": [
+        430,
+        431
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "inside",
+      "observed": "and side",
+      "start": 190.56,
+      "end": 191.1,
+      "expectedIndices": [
+        434,
+        435
+      ],
+      "observedIndices": [
+        441,
+        443
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "wrecks.",
+      "observed": "rigs.",
+      "start": 191.38,
+      "end": 191.7,
+      "expectedIndices": [
+        436,
+        437
+      ],
+      "observedIndices": [
+        444,
+        445
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "crews",
+      "observed": "crew's",
+      "start": 195.24,
+      "end": 195.64,
+      "expectedIndices": [
+        446,
+        447
+      ],
+      "observedIndices": [
+        454,
+        455
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Dornavik",
+      "observed": "Donavic",
+      "start": 200.82,
+      "end": 201.46,
+      "expectedIndices": [
+        458,
+        459
+      ],
+      "observedIndices": [
+        466,
+        467
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "recovered",
+      "observed": "recover",
+      "start": 204.06,
+      "end": 204.3,
+      "expectedIndices": [
+        462,
+        463
+      ],
+      "observedIndices": [
+        470,
+        471
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "reached",
+      "observed": "reach",
+      "start": 210.42,
+      "end": 210.78,
+      "expectedIndices": [
+        479,
+        480
+      ],
+      "observedIndices": [
+        487,
+        488
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "at a",
+      "observed": "and",
+      "start": 222.76,
+      "end": 222.98,
+      "expectedIndices": [
+        509,
+        511
+      ],
+      "observedIndices": [
+        517,
+        518
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "closed",
+      "observed": "close",
+      "start": 223.24,
+      "end": 223.54,
+      "expectedIndices": [
+        512,
+        513
+      ],
+      "observedIndices": [
+        519,
+        520
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "sent",
+      "observed": "send",
+      "start": 228.24,
+      "end": 228.4,
+      "expectedIndices": [
+        523,
+        524
+      ],
+      "observedIndices": [
+        530,
+        531
+      ]
+    },
+    {
+      "op": "delete",
+      "expected": "it.",
+      "observed": "",
+      "start": 236.87999999999997,
+      "end": 235.18,
+      "expectedIndices": [
+        548,
+        549
+      ],
+      "observedIndices": [
+        555,
+        555
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Velkrath,",
+      "observed": "Velkraath,",
+      "start": 237.39999999999998,
+      "end": 237.92,
+      "expectedIndices": [
+        550,
+        551
+      ],
+      "observedIndices": [
+        556,
+        557
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Withholder.",
+      "observed": "with all it.",
+      "start": 239.0,
+      "end": 239.54,
+      "expectedIndices": [
+        553,
+        554
+      ],
+      "observedIndices": [
+        559,
+        562
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "outer",
+      "observed": "other",
+      "start": 243.74,
+      "end": 243.84,
+      "expectedIndices": [
+        564,
+        565
+      ],
+      "observedIndices": [
+        572,
+        573
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "in date order.",
+      "observed": "a data wire.",
+      "start": 247.0,
+      "end": 247.78,
+      "expectedIndices": [
+        571,
+        574
+      ],
+      "observedIndices": [
+        579,
+        582
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "bulletin.",
+      "observed": "bullet.",
+      "start": 256.8,
+      "end": 257.08,
+      "expectedIndices": [
+        595,
+        596
+      ],
+      "observedIndices": [
+        603,
+        604
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "her mechanical clock’s",
+      "observed": "through the chemical clocks",
+      "start": 270.2,
+      "end": 271.38,
+      "expectedIndices": [
+        625,
+        628
+      ],
+      "observedIndices": [
+        633,
+        637
+      ]
+    }
+  ]
+}
