@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 import { measureLayoutDom, measureBrowserLayout, readLayoutVisibility, observeNativeLayoutFrame,
-  settleNativeLayoutFrames } from './localization-browser-layout.mjs';
+  settleNativeLayoutFrames, nativeLayoutCallbackBudget } from './localization-browser-layout.mjs';
 import { BrowserHostTimeout, withBrowserHostDeadline } from './localization-browser-lifecycle.mjs';
 
 const visible = () => ({ visibilityState: 'visible', hidden: false, hasFocus: true });
@@ -112,7 +112,9 @@ test('font, finite-transition, frame, and measurement phases retain independent 
     'foreground', readLayoutVisibility, observeNativeLayoutFrame]);
   assert.deepEqual(evidence.foreground, [visible(), visible()]);
   assert.deepEqual(evidence.nativeFrames, [receipt(16), receipt(32)]);
-  assert.deepEqual(expected.nativeFrameSettlement, { foreground: evidence.foreground, frames: evidence.nativeFrames });
+  assert.deepEqual(expected.nativeFrameSettlement, { foreground: evidence.foreground, frames: evidence.nativeFrames,
+    sameTimestampCallbacks: [], attempts: evidence.nativeFrameAttempts, callbackBudget: 32 });
+  assert.deepEqual(evidence.nativeFrameAttempts.map(attempt => attempt.disposition), ['qualified', 'qualified']);
   assert.ok(Number.isFinite(Date.parse(evidence.layoutStartedAt)));
   assert.ok(Number.isFinite(Date.parse(evidence.layoutCompletedAt)));
   assert.ok(evidence.layoutElapsedMs >= 0);
@@ -183,11 +185,13 @@ test('two native receipts are host-separated and both precede DOM measurement', 
   const pending = measureBrowserLayout(page, { evidence });
   await host.requested();
   assert.equal(page.calls.includes(measureLayoutDom), false);
-  assert.equal(evidence.foreground.length, 1);
+  assert.equal(evidence.nativeFrameAttempts.length, 1);
+  assert.deepEqual(evidence.nativeFrameAttempts[0].foreground, visible());
   host.deliver(16);
   await host.requested();
   assert.equal(page.calls.includes(measureLayoutDom), false);
-  assert.equal(evidence.foreground.length, 2);
+  assert.equal(evidence.nativeFrameAttempts.length, 2);
+  assert.equal(evidence.foreground.length, 1);
   assert.equal(evidence.nativeFrames.length, 1);
   host.deliver(32);
   await pending;
@@ -195,6 +199,82 @@ test('two native receipts are host-separated and both precede DOM measurement', 
   assert.equal(page.calls.filter(call => call === measureLayoutDom).length, 1);
   assert.equal(evidence.nativeFrames.length, 2);
 });
+
+test('real callbacks 100, 100, 116 qualify exactly two increasing frames and retain the ignored receipt', async () => {
+  const host = frameHost(), page = readyPage(), originalEvaluate = page.evaluate, evidence = {};
+  page.evaluate = async fn => fn === observeNativeLayoutFrame ? host.observe() : originalEvaluate.call(page, fn);
+  const pending = measureBrowserLayout(page, { evidence });
+  for (const timestamp of [100, 100]) {
+    await host.requested(); host.deliver(timestamp);
+  }
+  await host.requested();
+  assert.equal(page.calls.includes(measureLayoutDom), false);
+  assert.equal(evidence.nativeFrames.length, 1);
+  assert.equal(evidence.foreground.length, 1);
+  assert.equal(evidence.sameTimestampCallbacks.length, 1);
+  host.deliver(116);
+  const measured = await pending, settled = measured.nativeFrameSettlement;
+  assert.deepEqual(settled.frames.map(frame => frame.timestamp), [100, 116]);
+  assert.equal(settled.foreground.length, 2);
+  assert.deepEqual(settled.sameTimestampCallbacks.map(item => [item.index, item.frame.timestamp]), [[2, 100]]);
+  assert.deepEqual(settled.attempts.map(attempt => attempt.disposition), ['qualified', 'same-timestamp', 'qualified']);
+  assert.equal(settled.attempts.length, 3);
+  assert.equal(page.calls.filter(call => call === 'foreground').length, 3);
+  assert.equal(page.calls.filter(call => call === measureLayoutDom).length, 1);
+});
+
+test('identical real callback clocks exhaust the fixed budget without claiming DOM measurement', async () => {
+  assert.equal(nativeLayoutCallbackBudget, 32);
+  const host = frameHost(), page = readyPage(), originalEvaluate = page.evaluate, evidence = {};
+  page.evaluate = async fn => fn === observeNativeLayoutFrame ? host.observe() : originalEvaluate.call(page, fn);
+  const pending = measureBrowserLayout(page, { evidence });
+  const rejected = assert.rejects(pending, /native callback budget exhausted/);
+  for (let index = 0; index < nativeLayoutCallbackBudget; index++) {
+    await host.requested(); host.deliver(100);
+  }
+  await rejected;
+  assert.equal(evidence.nativeFrameAttempts.length, 32);
+  assert.equal(evidence.sameTimestampCallbacks.length, 31);
+  assert.equal(evidence.nativeFrames.length, 1);
+  assert.equal(evidence.foreground.length, 1);
+  assert.equal(page.calls.includes(measureLayoutDom), false);
+  assert.equal(evidence.layoutCompletedAt, undefined);
+  assert.ok(evidence.layoutFailedAt);
+});
+
+test('a missing callback after an equal-clock receipt still reaches the unchanged host deadline', async () => {
+  const page = readyPage(), originalEvaluate = page.evaluate, evidence = {};
+  let count = 0;
+  page.evaluate = async fn => {
+    if (fn === observeNativeLayoutFrame) return ++count <= 2 ? receipt(100) : new Promise(() => {});
+    return originalEvaluate.call(page, fn);
+  };
+  await assert.rejects(withBrowserHostDeadline(() => measureBrowserLayout(page, { evidence }), 25,
+    'Controlled missing callback after duplicate'), BrowserHostTimeout);
+  assert.equal(evidence.nativeFrames.length, 1);
+  assert.equal(evidence.sameTimestampCallbacks.length, 1);
+  assert.equal(evidence.nativeFrameAttempts.length, 3);
+  assert.equal(evidence.nativeFrameAttempts[2].disposition, 'pending');
+  assert.equal(evidence.layoutPhases.at(-1).phase, 'settle-animation-frame-3');
+  assert.equal(page.calls.includes(measureLayoutDom), false);
+});
+
+for (const invalid of [{ timestamp: 99 }, { timestamp: NaN }, { timeOrigin: 2000 },
+  { timeOrigin: NaN }, { hidden: true }, { before: { ...visible(), hidden: true } }]) {
+  test(`duplicate-clock qualification never bypasses invalid native evidence: ${JSON.stringify(invalid)}`, async () => {
+    const page = readyPage(), originalEvaluate = page.evaluate, evidence = {};
+    let count = 0;
+    page.evaluate = async fn => {
+      if (fn === observeNativeLayoutFrame) return ++count === 1 ? receipt(100) : { ...receipt(100), ...invalid };
+      return originalEvaluate.call(page, fn);
+    };
+    await assert.rejects(measureBrowserLayout(page, { evidence }), /Layout/);
+    assert.equal(evidence.nativeFrames.length, 1);
+    assert.equal(evidence.sameTimestampCallbacks.length, 0);
+    assert.equal(evidence.nativeFrameAttempts.length, 2);
+    assert.equal(page.calls.includes(measureLayoutDom), false);
+  });
+}
 
 test('a failed foreground activation cannot fall through to frames or DOM measurement', async () => {
   const page = readyPage(), evidence = {};
@@ -214,7 +294,8 @@ for (const invalid of [{ visibilityState: 'hidden', hidden: true }, { visibility
     await assert.rejects(measureBrowserLayout(page, { evidence }), /observed document visibility/);
     assert.equal(page.calls.includes(observeNativeLayoutFrame), false);
     assert.equal(page.calls.includes(measureLayoutDom), false);
-    assert.deepEqual(evidence.foreground, [{ ...visible(), ...invalid }]);
+    assert.deepEqual(evidence.foreground, []);
+    assert.deepEqual(evidence.nativeFrameAttempts[0].foreground, { ...visible(), ...invalid });
   });
 }
 
@@ -246,7 +327,8 @@ test('visibility lost at native callback delivery fails before DOM measurement',
   await host.requested(); host.state.hidden = true; host.state.visibilityState = 'hidden'; host.deliver(16);
   await rejected;
   assert.equal(page.calls.includes(measureLayoutDom), false);
-  assert.equal(evidence.nativeFrames[0].hidden, true);
+  assert.equal(evidence.nativeFrames.length, 0);
+  assert.equal(evidence.nativeFrameAttempts[0].frame.hidden, true);
 });
 
 for (const missing of [1, 2]) test(`a missing native callback ${missing} remains subject to the existing host deadline`, async () => {
@@ -265,7 +347,7 @@ for (const missing of [1, 2]) test(`a missing native callback ${missing} remains
   assert.equal(evidence.layoutPhases.at(-1).completedAt, undefined);
 });
 
-for (const invalid of [{ timestamp: NaN }, { timestamp: 16 }, { timestamp: 8 }, { timeOrigin: NaN },
+for (const invalid of [{ timestamp: NaN }, { timestamp: 8 }, { timeOrigin: NaN },
   { timeOrigin: 2000 }, { before: { ...visible(), hidden: true } }, { hidden: true }]) {
   test(`invalid second native receipt cannot establish layout readiness: ${JSON.stringify(invalid)}`, async () => {
     const page = readyPage(), originalEvaluate = page.evaluate, evidence = {};
@@ -276,7 +358,8 @@ for (const invalid of [{ timestamp: NaN }, { timestamp: 16 }, { timestamp: 8 }, 
     };
     await assert.rejects(measureBrowserLayout(page, { evidence }), /Layout/);
     assert.equal(page.calls.includes(measureLayoutDom), false);
-    assert.equal(evidence.nativeFrames.length, 2);
+    assert.equal(evidence.nativeFrames.length, 1);
+    assert.equal(evidence.nativeFrameAttempts.length, 2);
     assert.equal(evidence.layoutCompletedAt, undefined);
   });
 }

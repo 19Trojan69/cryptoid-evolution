@@ -56,9 +56,11 @@ two-engine matrix remain required. Original matrix attempts stopped inside
 Chromium's native animation-frame wait, at different Galaxy scroll positions and
 languages, including an explicitly visible foreground frame request. Their original
 reports and native traces are retained separately.
-The layout verifier now explicitly foregrounds a visible page before each of two
-sequential native frame requests. Both callbacks and strictly increasing native
-timestamps remain required before the original DOM measurements. No timer can
+The layout verifier now explicitly foregrounds a visible page before each native
+frame request. Two qualifying callbacks with strictly increasing native timestamps
+remain required before the original DOM measurements. Equal-clock deliveries are
+retained separately and never count as another frame; a finite 32-callback budget
+fails if a later native clock cannot be observed. No timer can
 stand in for a frame; all font, glyph, scroll, negative-control and host-deadline
 gates remain in force. This is a targeted verification change, not a claim that
 the native browser's scheduling cause has been established. Standard Galaxy
