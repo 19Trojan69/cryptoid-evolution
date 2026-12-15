@@ -62,5 +62,11 @@ stand in for a frame; all font, glyph, scroll, negative-control and host-deadlin
 gates remain in force. This is a targeted verification change, not a claim that
 the native browser's scheduling cause has been established. Common product and
 audio corrections remain for the final agreed round.
+
+An intermediate runner also failed before browser tests because its unrelated
+Microsoft Ubuntu 24.04 package feed returned HTTP 403 during dependency setup.
+CI preparation disables only that unused feed on the ephemeral runner, preserving
+Ubuntu sources, pinned browsers, fonts and fatal installation errors. The complete
+browser and media checks still have to pass on the final reviewed source.
 Technical checks do not constitute personal listening approval or physical
 iPhone/Pi Browser acceptance. Publication is recorded separately.
