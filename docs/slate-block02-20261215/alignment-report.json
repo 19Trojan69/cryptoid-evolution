@@ -6,10 +6,10 @@
     {
       "previous": "level-five",
       "next": "zeraveth",
-      "speechEnd": 21.42,
+      "speechEnd": 21.38,
       "speechStart": 23.8,
-      "gap": 2.38,
-      "midpoint": 22.61
+      "gap": 2.42,
+      "midpoint": 22.59
     },
     {
       "previous": "zeraveth",
@@ -111,9 +111,9 @@
       "previous": "neravoss",
       "next": "neravoss-outro",
       "speechEnd": 289.54,
-      "speechStart": 290.92,
-      "gap": 1.38,
-      "midpoint": 290.23
+      "speechStart": 291.32,
+      "gap": 1.78,
+      "midpoint": 290.43
     }
   ],
   "interGroupGaps": [
@@ -1132,7 +1132,7 @@
       "nextStart": 221.34
     }
   ],
-  "method": "Independent Whisper small.en anchors, independent base.en where small.en words collapsed, focused independent small.en for Pilot and final 23 words. No transcript prompt. Canonical expected tokens preserved exactly. Raw canonical DTW diagnostic rejected for speech-edge timing because it consumes silence/punctuation.",
+  "method": "Independent Whisper small.en anchors, independent base.en where small.en words collapsed, focused independent small.en for Pilot and final 23 words. No transcript prompt. Canonical expected tokens preserved exactly. Raw canonical DTW diagnostic rejected for speech-edge timing because it consumes silence/punctuation. All reported speech bounds, scene gaps, midpoints and group gaps are regenerated from the accepted alignment.json word times; the separate conservative ASR guard estimates are not used for these report values.",
   "limitations": [
     "ASR timestamps are estimates, not sample-exact human acoustic annotation.",
     "No human/model auditory acceptance claimed.",
