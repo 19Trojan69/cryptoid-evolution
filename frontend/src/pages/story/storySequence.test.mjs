@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { statSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { buildSync } from 'esbuild';
@@ -102,15 +102,50 @@ test('levels 13 through 50 use recorded narration at all three story handoffs', 
   }
 });
 
-test('the voice tracks give cues audible separation and a quiet ending', () => {
-  for (const [scene, { timing }] of Object.entries(storyScenes)) {
+test('the voice tracks retain their recorded cue timing and a quiet ending', () => {
+  const importedScenes = ['level-five', 'zeraveth', 'zeraveth-outro', 'level-six', 'orvask',
+    'orvask-outro', 'level-seven', 'keldrava', 'keldrava-outro', 'level-eight', 'veshkorn',
+    'veshkorn-outro', 'level-nine', 'neravoss', 'neravoss-outro'];
+  const evidenceRoot = new URL('../../../../docs/slate-block02-20261215/', import.meta.url);
+  const manifest = JSON.parse(readFileSync(new URL('media-manifest.json', evidenceRoot), 'utf8'));
+  const alignment = JSON.parse(readFileSync(new URL('alignment.json', evidenceRoot), 'utf8'));
+  assert.equal(manifest.sampleRate, 48000);
+  assert.deepEqual(manifest.clips.map(clip => clip.scene), importedScenes);
+  assert.deepEqual(alignment.map(item => item.scene), importedScenes);
+  const imported = new Map(manifest.clips.map((clip, index) => [clip.scene, { clip, aligned: alignment[index] }]));
+  for (const [scene, { audio, timing }] of Object.entries(storyScenes)) {
     if (scene === 'campaign') continue;
     const groups = timing.groups;
     assert.ok(groups[0].words[0].start >= .5, scene + ' has no lead-in');
     assert.ok(timing.duration - groups.at(-1).words.at(-1).end >= 1.6, scene + ' has no ending tail');
+    const recording = imported.get(scene);
+    if (recording) {
+      const { clip, aligned } = recording;
+      const expectedPath = `suno-block02-20261215/level-${String(aligned.level).padStart(2, '0')}-${aligned.kind}.mp3`;
+      assert.equal(audio, expectedPath, scene + ' must use its reviewed Block 02 recording');
+      assert.equal(clip.path, 'frontend/public/story/' + expectedPath);
+      assert.equal(groups.flatMap(group => group.words).length, aligned.words.length);
+    }
+    let wordOffset = 0;
     for (const [index, group] of groups.slice(0, -1).entries()) {
       const next = groups[index + 1];
-      assert.ok(next.words[0].start - group.words.at(-1).end >= .5, scene + ' needs an audible pause');
+      wordOffset += group.words.length;
+      if (recording) {
+        // ASR word boundaries estimate the recorded delivery. Adjacent estimates
+        // at ellipsis fragments do not measure sample-exact silence; keep their
+        // source-sample positions instead of inventing a half-second pause.
+        const { clip, aligned } = recording;
+        const previousWord = group.words.at(-1), nextWord = next.words[0];
+        const previousSource = aligned.words[wordOffset - 1], nextSource = aligned.words[wordOffset];
+        const relativeSample = seconds => Math.round(seconds * 48000) - clip.sourceStartSample + clip.leadPadSamples;
+        assert.equal(previousWord.text, previousSource.expected);
+        assert.equal(nextWord.text, nextSource.expected);
+        assert.equal(Math.round(previousWord.end * 48000), relativeSample(previousSource.end));
+        assert.equal(Math.round(nextWord.start * 48000), relativeSample(nextSource.start));
+        assert.ok(nextWord.start >= previousWord.end, scene + ' has overlapping recorded groups');
+      } else {
+        assert.ok(next.words[0].start - group.words.at(-1).end >= .5, scene + ' needs an audible pause');
+      }
     }
   }
 });

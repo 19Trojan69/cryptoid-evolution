@@ -200,123 +200,243 @@
     },
     {
       "scene": "level-five",
-      "path": "frontend/public/story/robot/level-05-briefing.mp3",
+      "path": "frontend/public/story/suno-block02-20261215/level-05-briefing.mp3",
       "originalLanguage": "en",
-      "gitBlob": "3a4e5b1512265d46fb033bc87ef24f9e36d77fce",
+      "gitBlob": "d24cdfdf8e09c5bb8ddc8af85cfcd3baf074618c",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-15",
+        "sourceSha256": "f8873f01604cafbe3c548dfe623586f61a760ea1decd7a6da8c18032f02b0959",
+        "manifest": "docs/slate-block02-20261215/media-manifest.json",
+        "verification": "docs/slate-block02-20261215/media-verification.json",
+        "method": "original-speed stereo intervals, speech-safe squared outer fades, documented music-only overlap and optional zero tail padding",
+        "machineTranscriptionIsNotListeningAcceptance": true
+      }
     },
     {
       "scene": "zeraveth",
-      "path": "frontend/public/story/robot/level-05-intro.mp3",
+      "path": "frontend/public/story/suno-block02-20261215/level-05-intro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "0484e4c58a9540eb69512a65927942d77d9e04c4",
+      "gitBlob": "7a06ffbc65519248ec5c072a6d1cc8cb3700501f",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-15",
+        "sourceSha256": "f8873f01604cafbe3c548dfe623586f61a760ea1decd7a6da8c18032f02b0959",
+        "manifest": "docs/slate-block02-20261215/media-manifest.json",
+        "verification": "docs/slate-block02-20261215/media-verification.json",
+        "method": "original-speed stereo intervals, speech-safe squared outer fades, documented music-only overlap and optional zero tail padding",
+        "machineTranscriptionIsNotListeningAcceptance": true
+      }
     },
     {
       "scene": "zeraveth-outro",
-      "path": "frontend/public/story/robot/level-05-outro.mp3",
+      "path": "frontend/public/story/suno-block02-20261215/level-05-outro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "fb8f3fec33eb14345b01130d7ce05419c0765da0",
+      "gitBlob": "d5f529016f91c9bd1082fed2b6b3355e47510fce",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-15",
+        "sourceSha256": "f8873f01604cafbe3c548dfe623586f61a760ea1decd7a6da8c18032f02b0959",
+        "manifest": "docs/slate-block02-20261215/media-manifest.json",
+        "verification": "docs/slate-block02-20261215/media-verification.json",
+        "method": "original-speed stereo intervals, speech-safe squared outer fades, documented music-only overlap and optional zero tail padding",
+        "machineTranscriptionIsNotListeningAcceptance": true
+      }
     },
     {
       "scene": "level-six",
-      "path": "frontend/public/story/robot/level-06-briefing.mp3",
+      "path": "frontend/public/story/suno-block02-20261215/level-06-briefing.mp3",
       "originalLanguage": "en",
-      "gitBlob": "4431e0bbda4cc0d52ab4ae02be4c23b862cbef70",
+      "gitBlob": "4e0b678725ed392327c09475aac73afccc6d8196",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-15",
+        "sourceSha256": "f8873f01604cafbe3c548dfe623586f61a760ea1decd7a6da8c18032f02b0959",
+        "manifest": "docs/slate-block02-20261215/media-manifest.json",
+        "verification": "docs/slate-block02-20261215/media-verification.json",
+        "method": "original-speed stereo intervals, speech-safe squared outer fades, documented music-only overlap and optional zero tail padding",
+        "machineTranscriptionIsNotListeningAcceptance": true
+      }
     },
     {
       "scene": "orvask",
-      "path": "frontend/public/story/robot/level-06-intro.mp3",
+      "path": "frontend/public/story/suno-block02-20261215/level-06-intro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "7d70e88e2f771bbaa7aa4e9328c34e7a2ba0c8a3",
+      "gitBlob": "97e6a26ab00f99ddd837dc57410cbee8396f795b",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-15",
+        "sourceSha256": "f8873f01604cafbe3c548dfe623586f61a760ea1decd7a6da8c18032f02b0959",
+        "manifest": "docs/slate-block02-20261215/media-manifest.json",
+        "verification": "docs/slate-block02-20261215/media-verification.json",
+        "method": "original-speed stereo intervals, speech-safe squared outer fades, documented music-only overlap and optional zero tail padding",
+        "machineTranscriptionIsNotListeningAcceptance": true
+      }
     },
     {
       "scene": "orvask-outro",
-      "path": "frontend/public/story/robot/level-06-outro.mp3",
+      "path": "frontend/public/story/suno-block02-20261215/level-06-outro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "91cd8434269e46555ee2f552780f4c1cd9887f00",
+      "gitBlob": "6f78805e175dee967cd7f0cd8824a5f47059b23f",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-15",
+        "sourceSha256": "f8873f01604cafbe3c548dfe623586f61a760ea1decd7a6da8c18032f02b0959",
+        "manifest": "docs/slate-block02-20261215/media-manifest.json",
+        "verification": "docs/slate-block02-20261215/media-verification.json",
+        "method": "original-speed stereo intervals, speech-safe squared outer fades, documented music-only overlap and optional zero tail padding",
+        "machineTranscriptionIsNotListeningAcceptance": true
+      }
     },
     {
       "scene": "level-seven",
-      "path": "frontend/public/story/robot/level-07-briefing.mp3",
+      "path": "frontend/public/story/suno-block02-20261215/level-07-briefing.mp3",
       "originalLanguage": "en",
-      "gitBlob": "cec68ee183db8e08ee5c92e2bbc850e7616fb42d",
+      "gitBlob": "93af989a513ae5fd7422ea34df6d6329ce7113b6",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-15",
+        "sourceSha256": "f8873f01604cafbe3c548dfe623586f61a760ea1decd7a6da8c18032f02b0959",
+        "manifest": "docs/slate-block02-20261215/media-manifest.json",
+        "verification": "docs/slate-block02-20261215/media-verification.json",
+        "method": "original-speed stereo intervals, speech-safe squared outer fades, documented music-only overlap and optional zero tail padding",
+        "machineTranscriptionIsNotListeningAcceptance": true
+      }
     },
     {
       "scene": "keldrava",
-      "path": "frontend/public/story/robot/level-07-intro.mp3",
+      "path": "frontend/public/story/suno-block02-20261215/level-07-intro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "e6f3598ff6af2a08032be620a7004889198d3832",
+      "gitBlob": "c1cc7abb82cbc27d90865efddad76b82c58b184f",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-15",
+        "sourceSha256": "f8873f01604cafbe3c548dfe623586f61a760ea1decd7a6da8c18032f02b0959",
+        "manifest": "docs/slate-block02-20261215/media-manifest.json",
+        "verification": "docs/slate-block02-20261215/media-verification.json",
+        "method": "original-speed stereo intervals, speech-safe squared outer fades, documented music-only overlap and optional zero tail padding",
+        "machineTranscriptionIsNotListeningAcceptance": true
+      }
     },
     {
       "scene": "keldrava-outro",
-      "path": "frontend/public/story/robot/level-07-outro.mp3",
+      "path": "frontend/public/story/suno-block02-20261215/level-07-outro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "b9419d88ea81a4090d43177cb68cb58307a140a0",
+      "gitBlob": "4a936c458a5a1454b3c676fed2fea9872aae82f8",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-15",
+        "sourceSha256": "f8873f01604cafbe3c548dfe623586f61a760ea1decd7a6da8c18032f02b0959",
+        "manifest": "docs/slate-block02-20261215/media-manifest.json",
+        "verification": "docs/slate-block02-20261215/media-verification.json",
+        "method": "original-speed stereo intervals, speech-safe squared outer fades, documented music-only overlap and optional zero tail padding",
+        "machineTranscriptionIsNotListeningAcceptance": true
+      }
     },
     {
       "scene": "level-eight",
-      "path": "frontend/public/story/robot/level-08-briefing.mp3",
+      "path": "frontend/public/story/suno-block02-20261215/level-08-briefing.mp3",
       "originalLanguage": "en",
-      "gitBlob": "8c91af32aab684fba276928c8b2146fb7564544d",
+      "gitBlob": "1e0c26d0dc167e66c243ca3887d8b5f04a8c0eaf",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-15",
+        "sourceSha256": "f8873f01604cafbe3c548dfe623586f61a760ea1decd7a6da8c18032f02b0959",
+        "manifest": "docs/slate-block02-20261215/media-manifest.json",
+        "verification": "docs/slate-block02-20261215/media-verification.json",
+        "method": "original-speed stereo intervals, speech-safe squared outer fades, documented music-only overlap and optional zero tail padding",
+        "machineTranscriptionIsNotListeningAcceptance": true
+      }
     },
     {
       "scene": "veshkorn",
-      "path": "frontend/public/story/robot/level-08-intro.mp3",
+      "path": "frontend/public/story/suno-block02-20261215/level-08-intro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "6b31f2fe2d11da8bd8b915f09b7289c787e62824",
+      "gitBlob": "3980fa746ed6eb1dfb870da9c2c879752a2f250d",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-15",
+        "sourceSha256": "f8873f01604cafbe3c548dfe623586f61a760ea1decd7a6da8c18032f02b0959",
+        "manifest": "docs/slate-block02-20261215/media-manifest.json",
+        "verification": "docs/slate-block02-20261215/media-verification.json",
+        "method": "original-speed stereo intervals, speech-safe squared outer fades, documented music-only overlap and optional zero tail padding",
+        "machineTranscriptionIsNotListeningAcceptance": true
+      }
     },
     {
       "scene": "veshkorn-outro",
-      "path": "frontend/public/story/robot/level-08-outro.mp3",
+      "path": "frontend/public/story/suno-block02-20261215/level-08-outro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "6ef2d635a7d0d716cd8ac1c0d509fe6c59ad4a82",
+      "gitBlob": "b1372a2f2ddd2a9cd831c8966c2c16a94c62627b",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-15",
+        "sourceSha256": "f8873f01604cafbe3c548dfe623586f61a760ea1decd7a6da8c18032f02b0959",
+        "manifest": "docs/slate-block02-20261215/media-manifest.json",
+        "verification": "docs/slate-block02-20261215/media-verification.json",
+        "method": "original-speed stereo intervals, speech-safe squared outer fades, documented music-only overlap and optional zero tail padding",
+        "machineTranscriptionIsNotListeningAcceptance": true
+      }
     },
     {
       "scene": "level-nine",
-      "path": "frontend/public/story/robot/level-09-briefing.mp3",
+      "path": "frontend/public/story/suno-block02-20261215/level-09-briefing.mp3",
       "originalLanguage": "en",
-      "gitBlob": "d39385e392cadd459602483183753f3158b9fd02",
+      "gitBlob": "7b4c33e4d92498edfb682e2b04737d3623e6ed1b",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-15",
+        "sourceSha256": "f8873f01604cafbe3c548dfe623586f61a760ea1decd7a6da8c18032f02b0959",
+        "manifest": "docs/slate-block02-20261215/media-manifest.json",
+        "verification": "docs/slate-block02-20261215/media-verification.json",
+        "method": "original-speed stereo intervals, speech-safe squared outer fades, documented music-only overlap and optional zero tail padding",
+        "machineTranscriptionIsNotListeningAcceptance": true
+      }
     },
     {
       "scene": "neravoss",
-      "path": "frontend/public/story/robot/level-09-intro.mp3",
+      "path": "frontend/public/story/suno-block02-20261215/level-09-intro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "09fcbc0b9f8362be3856c386c141b43d2c31fe95",
+      "gitBlob": "7e7deb3618df71080bfe8f3cf94e4c633505c124",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-15",
+        "sourceSha256": "f8873f01604cafbe3c548dfe623586f61a760ea1decd7a6da8c18032f02b0959",
+        "manifest": "docs/slate-block02-20261215/media-manifest.json",
+        "verification": "docs/slate-block02-20261215/media-verification.json",
+        "method": "original-speed stereo intervals, speech-safe squared outer fades, documented music-only overlap and optional zero tail padding",
+        "machineTranscriptionIsNotListeningAcceptance": true
+      }
     },
     {
       "scene": "neravoss-outro",
-      "path": "frontend/public/story/robot/level-09-outro.mp3",
+      "path": "frontend/public/story/suno-block02-20261215/level-09-outro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "041c55db1fe1a8697cf606530dcca5c43cba8f59",
+      "gitBlob": "f1c9624c58387597c364f284995a2c13a65aa60c",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-15",
+        "sourceSha256": "f8873f01604cafbe3c548dfe623586f61a760ea1decd7a6da8c18032f02b0959",
+        "manifest": "docs/slate-block02-20261215/media-manifest.json",
+        "verification": "docs/slate-block02-20261215/media-verification.json",
+        "method": "original-speed stereo intervals, speech-safe squared outer fades, documented music-only overlap and optional zero tail padding",
+        "machineTranscriptionIsNotListeningAcceptance": true
+      }
     },
     {
       "scene": "level-10",
@@ -1902,5 +2022,16 @@
     "scope": "Only the first 11 active narration references and bytes were replaced. Existing campaign opening, later narration and raster review remain unchanged.",
     "limitations": "Machine transcription and source-sample verification are not a human listening review. The owner supplied and confirmed the full canonical script on 2026-12-12, including “That convoy” and “One station still hasn’t answered”. These byte bindings alone do not authorize publication; actual browser playback acceptance remains pending.",
     "releaseReady": false
+  },
+  "block02Replacement": {
+    "date": "2026-12-15",
+    "sceneCount": 15,
+    "sourceSha256": "f8873f01604cafbe3c548dfe623586f61a760ea1decd7a6da8c18032f02b0959",
+    "mediaVerificationPassed": true,
+    "minimumMeasuredSnrDb": 42.142599,
+    "scope": "Only active narration for Slates 012–026 / Level 5–9 is replaced. Original campaign opening, Block 01, later narration, raster artwork and all 19 text packs remain unchanged.",
+    "musicOnlyOverlapSamples": 24960,
+    "verification": "docs/slate-block02-20261215/media-verification.json",
+    "limitations": "Independent ASR establishes machine timing evidence, not a human listening review. Browser acceptance and publication are recorded separately."
   }
 }
