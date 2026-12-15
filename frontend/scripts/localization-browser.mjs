@@ -436,6 +436,7 @@ async function scanScrollAreas(page, view, entry, capture, { observe } = {}) {
     entry.galaxyScanDiagnostic = {};
     diagnostic = createChromiumStallDiagnostic({ browser,
       directory: path.join(output, entry.profile, entry.locale, 'galaxy-stall-diagnostic'),
+      traceRequested: process.env.CRYPTOID_BROWSER_GALAXY_TRACE === '1',
       evidence: entry.galaxyScanDiagnostic });
     activeScanDiagnostic = diagnostic;
     await diagnostic.start();

@@ -52,16 +52,22 @@ All fifteen complete recordings must pass real StoryBriefing/MusicPlayer playbac
 in Chromium and WebKit (30 cases). Keep rate 1, no seeks, no media errors, and the
 existing 250 ms lower bound on transition-fade start after the full duration.
 Blocks 01/02 playback and the strict nineteen-language, three-viewport,
-two-engine matrix remain required. Two complete matrix attempts stopped inside
-Chromium's nested native animation-frame wait, at different Galaxy scroll positions
-and languages. Their original reports and a native trace are retained separately.
+two-engine matrix remain required. Original matrix attempts stopped inside
+Chromium's native animation-frame wait, at different Galaxy scroll positions and
+languages, including an explicitly visible foreground frame request. Their original
+reports and native traces are retained separately.
 The layout verifier now explicitly foregrounds a visible page before each of two
 sequential native frame requests. Both callbacks and strictly increasing native
 timestamps remain required before the original DOM measurements. No timer can
 stand in for a frame; all font, glyph, scroll, negative-control and host-deadline
 gates remain in force. This is a targeted verification change, not a claim that
-the native browser's scheduling cause has been established. Common product and
-audio corrections remain for the final agreed round.
+the native browser's scheduling cause has been established. Standard Galaxy
+diagnostics retain host phases, process samples, pending calls and failure records.
+Heavy native CDP stack tracing is now explicit opt-in through
+`CRYPTOID_BROWSER_GALAXY_TRACE=1`, keeping nonessential instrumentation out of the
+standard acceptance run. This is a controlled comparison, not proof that tracing
+caused the earlier stalls. Common product and audio corrections remain for the
+final agreed round.
 
 An intermediate runner also failed before browser tests because its unrelated
 Microsoft Ubuntu 24.04 package feed returned HTTP 403 during dependency setup.

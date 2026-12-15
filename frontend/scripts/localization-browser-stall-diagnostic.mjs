@@ -69,13 +69,19 @@ export function summarizeBrowserTrace(buffer) {
  * Read-only observation of the existing Galaxy scan. A slow phase is a diagnostic
  * hint, never a new test verdict. The independent 180 s lifecycle remains owner
  * of failure and termination; this observer never retries or queries a stuck DOM.
+ * Native CDP tracing is explicit opt-in; standard observation remains host-only.
  */
 export function createChromiumStallDiagnostic({ browser, directory, evidence = {},
+  traceRequested = false,
   stallMs = 5000, commandMs = 1000, flushMs = 3000, sampleMs = 1000,
   maxTraceBytes = 16 * 1024 * 1024, sampleProcesses = readBrowserProcessSamples } = {}) {
+  if (typeof traceRequested !== 'boolean') throw Error('Native Chromium tracing requires an explicit boolean request');
   Object.assign(evidence, { kind: 'chromium-galaxy-scan-diagnostic-v1', diagnosticOnly: true,
+    mode: traceRequested ? 'host-with-native-trace-requested' : 'host-only',
     changesVerdict: false, phase: null, phases: [], processSamples: [], errors: [],
-    trace: { categories: [...galaxyTraceCategories], bufferKiB: 8192, started: false,
+    trace: { requested: traceRequested, enabled: false,
+      categories: traceRequested ? [...galaxyTraceCategories] : [], bufferKiB: traceRequested ? 8192 : 0, started: false,
+      disabledReason: traceRequested ? null : 'Native CDP tracing is opt-in; host observations remain active',
       saved: false, discarded: false, compressedBytes: 0, summary: null } });
   let client, startTask, captureTask, finishTask, stallTimer, heartbeat, stopped = false, finished = false;
   let keepTrace = false, logBytes = 0, tracingCompleteListener;
@@ -103,6 +109,9 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
       if (evidence.processSamples.length > 64) evidence.processSamples.shift();
       log(observation);
     } catch (error) { errorRecord('process-sample', error); }
+  };
+  const startHeartbeat = () => {
+    if (!stopped) { heartbeat = setInterval(() => { sample('heartbeat'); save(); }, sampleMs); heartbeat.unref(); }
   };
   const capture = reason => {
     if (captureTask) return captureTask;
@@ -163,6 +172,11 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
       if (stopped) return Promise.resolve();
       if (startTask) return startTask;
       evidence.startedAt = new Date().toISOString(); save(); sample('start');
+      if (!traceRequested) {
+        startHeartbeat();
+        startTask = Promise.resolve();
+        return startTask;
+      }
       let expired = false;
       startTask = bounded(async () => {
         client = await browser.newBrowserCDPSession();
@@ -178,12 +192,13 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
           await bounded(() => client.detach(), commandMs, 'Late trace session detach');
           return;
         }
+        evidence.trace.enabled = true;
         evidence.trace.started = true;
       }, commandMs, 'Chromium trace start').catch(error => {
         expired = true; errorRecord('trace-start', error);
       }).finally(() => {
         save();
-        if (!stopped) { heartbeat = setInterval(() => { sample('heartbeat'); save(); }, sampleMs); heartbeat.unref(); }
+        startHeartbeat();
       });
       return startTask;
     },
