@@ -52,7 +52,15 @@ All fifteen complete recordings must pass real StoryBriefing/MusicPlayer playbac
 in Chromium and WebKit (30 cases). Keep rate 1, no seeks, no media errors, and the
 existing 250 ms lower bound on transition-fade start after the full duration.
 Blocks 01/02 playback and the strict nineteen-language, three-viewport,
-two-engine matrix remain required. No app or browser-harness correction is folded
-into this import; common corrections remain for the final agreed round.
+two-engine matrix remain required. Two complete matrix attempts stopped inside
+Chromium's nested native animation-frame wait, at different Galaxy scroll positions
+and languages. Their original reports and a native trace are retained separately.
+The layout verifier now explicitly foregrounds a visible page before each of two
+sequential native frame requests. Both callbacks and strictly increasing native
+timestamps remain required before the original DOM measurements. No timer can
+stand in for a frame; all font, glyph, scroll, negative-control and host-deadline
+gates remain in force. This is a targeted verification change, not a claim that
+the native browser's scheduling cause has been established. Common product and
+audio corrections remain for the final agreed round.
 Technical checks do not constitute personal listening approval or physical
 iPhone/Pi Browser acceptance. Publication is recorded separately.
