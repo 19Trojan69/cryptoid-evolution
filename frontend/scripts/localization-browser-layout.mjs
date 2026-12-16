@@ -118,6 +118,77 @@ export function measureLayoutDom() {
     replacementCharacter: root.textContent.includes('\uFFFD') };
 }
 
+/** Read actual document state without changing focus, styles, or scroll. */
+export function readLayoutVisibility() {
+  return { visibilityState: document.visibilityState, hidden: document.hidden, hasFocus: document.hasFocus() };
+}
+
+/** One real callback per host evaluation; never replace a missing frame with a timer. */
+export function observeNativeLayoutFrame() {
+  const visibility = () => ({ visibilityState: document.visibilityState, hidden: document.hidden, hasFocus: document.hasFocus() });
+  const before = visibility();
+  if (before.visibilityState !== 'visible' || before.hidden !== false)
+    throw Error('Layout animation frame requires a visible document');
+  return new Promise((resolve, reject) => {
+    requestAnimationFrame(timestamp => {
+      try {
+        resolve({ before, timestamp, timeOrigin: performance.timeOrigin, ...visibility() });
+      } catch (error) { reject(error); }
+    });
+  });
+}
+
+const requireVisibleLayoutState = state => {
+  if (state?.visibilityState !== 'visible' || state?.hidden !== false || typeof state?.hasFocus !== 'boolean')
+    throw Error('Layout measurement requires observed document visibility and focus state');
+};
+
+export const nativeLayoutCallbackBudget = 32;
+
+/** Qualify two increasing native clocks; equal-clock callbacks never count as the second frame. */
+export async function settleNativeLayoutFrames(page, { evidence = {}, step = (_phase, run) => run() } = {}) {
+  evidence.foreground = [];
+  evidence.nativeFrames = [];
+  evidence.sameTimestampCallbacks = [];
+  evidence.nativeFrameAttempts = [];
+  while (evidence.nativeFrames.length < 2 && evidence.nativeFrameAttempts.length < nativeLayoutCallbackBudget) {
+    const attempt = { index: evidence.nativeFrameAttempts.length + 1, disposition: 'pending' };
+    evidence.nativeFrameAttempts.push(attempt);
+    await step(`settle-foreground-${attempt.index}`, async () => {
+      await page.bringToFront();
+      const observed = await page.evaluate(readLayoutVisibility);
+      attempt.foreground = observed;
+      requireVisibleLayoutState(observed);
+    });
+    await step(`settle-animation-frame-${attempt.index}`, async () => {
+      const frame = await page.evaluate(observeNativeLayoutFrame);
+      attempt.frame = frame;
+      requireVisibleLayoutState(frame?.before);
+      requireVisibleLayoutState(frame);
+      if (!Number.isFinite(frame.timestamp)) throw Error('Layout frame timestamp must be finite');
+      if (!Number.isFinite(frame.timeOrigin)) throw Error('Layout document time origin must be finite');
+      const first = evidence.nativeFrames[0];
+      if (first && frame.timeOrigin !== first.timeOrigin)
+        throw Error('Layout animation frames must belong to the same document');
+      if (first && frame.timestamp < first.timestamp)
+        throw Error('Layout animation frame timestamps must not decrease');
+      if (first && frame.timestamp === first.timestamp) {
+        attempt.disposition = 'same-timestamp';
+        evidence.sameTimestampCallbacks.push({ index: attempt.index, foreground: attempt.foreground, frame });
+        return;
+      }
+      attempt.disposition = 'qualified';
+      evidence.foreground.push(attempt.foreground);
+      evidence.nativeFrames.push(frame);
+    });
+  }
+  if (evidence.nativeFrames.length !== 2)
+    throw Error('Layout native callback budget exhausted before two increasing frame timestamps');
+  return { foreground: evidence.foreground, frames: evidence.nativeFrames,
+    sameTimestampCallbacks: evidence.sameTimestampCallbacks, attempts: evidence.nativeFrameAttempts,
+    callbackBudget: nativeLayoutCallbackBudget };
+}
+
 /** Separate existing settlement steps so a blocked call has an exact host phase. */
 export async function measureBrowserLayout(page, { evidence = {}, onPhase = () => {} } = {}) {
   const started = Date.now();
@@ -149,9 +220,12 @@ export async function measureBrowserLayout(page, { evidence = {}, onPhase = () =
         }
       }
     }));
-    await step('settle-animation-frames', () => page.evaluate(() => new Promise(resolve =>
-      requestAnimationFrame(() => requestAnimationFrame(resolve)))));
+    // Host-separated requests avoid nesting the successor inside a callback.
+    // Two increasing native frames remain mandatory, with a visible foreground
+    // precondition before each. The existing host deadline still owns failure.
+    const settlement = await settleNativeLayoutFrames(page, { evidence, step });
     const measured = await step('measurement', () => page.evaluate(measureLayoutDom));
+    measured.nativeFrameSettlement = settlement;
     evidence.layoutCompletedAt = new Date().toISOString();
     evidence.layoutElapsedMs = Date.now() - started;
     onPhase('complete', evidence);

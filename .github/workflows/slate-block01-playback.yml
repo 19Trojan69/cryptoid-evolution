@@ -10,6 +10,7 @@ on:
       - 'frontend/src/pages/musicPlayback.ts'
       - 'frontend/src/locales/storyTitles/**'
       - 'frontend/package.json'
+      - 'frontend/scripts/prepare-browser-apt*'
       - 'frontend/yarn.lock'
   workflow_dispatch:
 
@@ -39,7 +40,10 @@ jobs:
           npm ci --prefix backend --include=optional --ignore-scripts --no-audit --no-fund
       - name: Install both pinned Playwright engines and required system libraries
         working-directory: frontend
-        run: npx playwright install --with-deps chromium webkit
+        run: |
+          node --test scripts/prepare-browser-apt.test.mjs
+          sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT "$(command -v node)" scripts/prepare-browser-apt.mjs --sources-directory /etc/apt/sources.list.d
+          npx playwright install --with-deps chromium webkit
       - name: Require all 11 full recordings in Chromium and WebKit
         run: node docs/slate-block01-20261212/verify_browser_playback.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

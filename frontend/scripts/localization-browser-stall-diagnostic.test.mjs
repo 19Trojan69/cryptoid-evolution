@@ -24,19 +24,76 @@ async function fixture(run, options = {}) {
     return {};
   };
   client.detach = async () => { commands.push({ name: 'detach' }); };
-  const browser = { newBrowserCDPSession: options.newSession ?? (async () => client) };
+  let sessionRequests = 0;
+  const browser = { newBrowserCDPSession: async () => {
+    sessionRequests++;
+    return options.newSession ? options.newSession() : client;
+  } };
   const evidence = {};
   const diagnostic = createChromiumStallDiagnostic({ browser, directory, evidence,
     stallMs: 10000, commandMs: 30, flushMs: 70, sampleMs: 10000,
     sampleProcesses: () => ({ supported: true, processes: [{ pid: 10, residentBytes: 1000 }] }), ...options.config });
-  try { await run({ diagnostic, evidence, client, commands, directory, bytes }); }
+  try { await run({ diagnostic, evidence, client, commands, directory, bytes, sessions: () => sessionRequests }); }
   finally { await diagnostic.finish(); fs.rmSync(directory, { recursive: true, force: true }); }
 }
 
-test('ordinary completion closes and discards the trace without changing any test verdict', () => fixture(async f => {
+const tracedFixture = (run, options = {}) => fixture(run, { ...options,
+  config: { ...options.config, traceRequested: true } });
+
+test('the default observer records host phases and processes without creating a CDP session', () => fixture(async f => {
+  await f.diagnostic.start(); f.diagnostic.setPhase('galaxy/layout-measurement@0');
+  await f.diagnostic.finish();
+  assert.equal(f.sessions(), 0); assert.deepEqual(f.commands, []);
+  assert.equal(f.evidence.mode, 'host-only');
+  assert.equal(f.evidence.trace.requested, false); assert.equal(f.evidence.trace.enabled, false);
+  assert.equal(f.evidence.trace.started, false); assert.equal(f.evidence.trace.saved, false);
+  assert.deepEqual(f.evidence.trace.categories, []); assert.equal(f.evidence.trace.bufferKiB, 0);
+  assert.equal(f.evidence.changesVerdict, false);
+  assert.equal(f.evidence.phases[0].phase, 'galaxy/layout-measurement@0');
+  assert.ok(f.evidence.processSamples.some(sample => sample.label === 'start'));
+  assert.ok(f.evidence.processSamples.some(sample => sample.label === 'finish'));
+  assert.ok(f.evidence.finishedAt);
+  assert.equal(fs.existsSync(path.join(f.directory, 'chromium-trace.json.gz')), false);
+  assert.deepEqual(f.evidence.errors, []);
+}, { newSession: () => { throw Error('Default mode must never request CDP'); } }));
+
+test('default pending and failed phases retain host checkpoints and the original failure without CDP', () => fixture(async f => {
+  await f.diagnostic.start(); f.diagnostic.setPhase('galaxy/actual-frame-pending');
+  await delay(30);
+  assert.equal(f.evidence.pending.phase, 'galaxy/actual-frame-pending');
+  assert.equal(f.evidence.failure, undefined, 'A diagnostic stall hint is not an acceptance failure');
+  f.diagnostic.noteFailure(Error('original 180-second host deadline'));
+  f.diagnostic.setPhase('browser-close'); await f.diagnostic.finish();
+  const saved = JSON.parse(fs.readFileSync(path.join(f.directory, 'diagnostic.json')));
+  assert.match(saved.failure.error, /original 180-second host deadline/);
+  assert.equal(saved.failure.phase, 'galaxy/actual-frame-pending');
+  assert.equal(saved.phase, 'galaxy/actual-frame-pending');
+  assert.ok(saved.processSamples.some(sample => sample.label === 'heartbeat'));
+  assert.ok(saved.processSamples.some(sample => sample.label === 'phase-pending'));
+  assert.ok(saved.processSamples.some(sample => sample.label === 'scope-failure'));
+  assert.ok(fs.readFileSync(path.join(f.directory, 'host-observations.jsonl'), 'utf8').includes('actual-frame-pending'));
+  assert.equal(saved.trace.enabled, false); assert.equal(f.sessions(), 0); assert.deepEqual(f.commands, []);
+}, { config: { stallMs: 10, sampleMs: 5 } }));
+
+test('default host-only process sampling failures do not replace the actual case failure', () => fixture(async f => {
+  await f.diagnostic.start(); f.diagnostic.setPhase('original-host-phase');
+  f.diagnostic.noteFailure(Error('case remains failed')); await f.diagnostic.finish();
+  assert.equal(f.sessions(), 0); assert.deepEqual(f.commands, []);
+  assert.ok(f.evidence.errors.some(error => error.stage === 'process-sample'));
+  assert.match(f.evidence.failure.error, /case remains failed/);
+}, { config: { sampleProcesses: () => { throw Error('proc unavailable'); } } }));
+
+test('non-boolean native tracing requests are rejected before starting observation', () => {
+  for (const traceRequested of ['1', 1, null])
+    assert.throws(() => createChromiumStallDiagnostic({ traceRequested }), /explicit boolean/);
+});
+
+test('ordinary completion closes and discards the trace without changing any test verdict', () => tracedFixture(async f => {
   await f.diagnostic.start(); f.diagnostic.setPhase('galaxy/layout-measurement@0');
   await f.diagnostic.finish();
   assert.equal(f.evidence.changesVerdict, false);
+  assert.equal(f.evidence.mode, 'host-with-native-trace-requested');
+  assert.equal(f.evidence.trace.requested, true); assert.equal(f.evidence.trace.enabled, true);
   assert.equal(f.evidence.trace.discarded, true); assert.equal(f.evidence.trace.saved, false);
   assert.equal(f.commands.filter(item => item.name === 'IO.read').length, 0);
   assert.equal(fs.existsSync(path.join(f.directory, 'chromium-trace.json.gz')), false);
@@ -44,7 +101,7 @@ test('ordinary completion closes and discards the trace without changing any tes
   assert.deepEqual(f.evidence.errors, []);
 }));
 
-test('a pending phase saves host evidence before requesting an independent trace flush', () => fixture(async f => {
+test('a pending phase saves host evidence before requesting an independent trace flush', () => tracedFixture(async f => {
   const send = f.client.send;
   f.client.send = async (name, args) => {
     if (name === 'Tracing.end') {
@@ -65,7 +122,7 @@ test('a pending phase saves host evidence before requesting an independent trace
   assert.equal(f.client.listenerCount('Tracing.tracingComplete'), 0);
 }, { config: { stallMs: 10 } }));
 
-test('a scope failure preserves its original phase during browser teardown', () => fixture(async f => {
+test('a scope failure preserves its original phase during browser teardown', () => tracedFixture(async f => {
   await f.diagnostic.start(); f.diagnostic.setPhase('galaxy/layout-measurement@11970');
   f.diagnostic.noteFailure(Error('original scope deadline'));
   f.diagnostic.setPhase('browser-close');
@@ -75,7 +132,7 @@ test('a scope failure preserves its original phase during browser teardown', () 
   assert.equal(f.evidence.trace.saved, true);
 }));
 
-test('phase changes replace the pending timer and finished observers cannot rearm it', () => fixture(async f => {
+test('phase changes replace the pending timer and finished observers cannot rearm it', () => tracedFixture(async f => {
   await f.diagnostic.start(); f.diagnostic.setPhase('first');
   await delay(15); f.diagnostic.setPhase('second');
   await delay(15); await f.diagnostic.finish();
@@ -84,7 +141,7 @@ test('phase changes replace the pending timer and finished observers cannot rear
   assert.equal(f.commands.filter(item => item.name === 'Tracing.end').length, 1);
 }, { config: { stallMs: 40 } }));
 
-for (const command of ['Tracing.end', 'IO.read']) test(`a blocked ${command} cannot prevent bounded observer cleanup`, () => fixture(async f => {
+for (const command of ['Tracing.end', 'IO.read']) test(`a blocked ${command} cannot prevent bounded observer cleanup`, () => tracedFixture(async f => {
   const began = Date.now(); await f.diagnostic.start(); f.diagnostic.setPhase('blocked-native-call');
   f.diagnostic.noteFailure(Error('preserved original error')); await f.diagnostic.finish();
   assert.ok(Date.now() - began < 1500, 'Observer must finish independently of the blocked command');
@@ -98,21 +155,21 @@ for (const command of ['Tracing.end', 'IO.read']) test(`a blocked ${command} can
   return {};
 } }));
 
-test('absent tracingComplete remains bounded and is not mislabeled as a captured trace', () => fixture(async f => {
+test('absent tracingComplete remains bounded and is not mislabeled as a captured trace', () => tracedFixture(async f => {
   await f.diagnostic.start(); f.diagnostic.noteFailure(Error('case failure')); await f.diagnostic.finish();
   assert.equal(f.evidence.trace.saved, false);
   assert.ok(f.evidence.errors.some(error => error.stage === 'trace-flush'));
   assert.equal(f.client.listenerCount('Tracing.tracingComplete'), 0);
 }, { send: async () => ({}) }));
 
-test('unbounded trace bytes cannot exceed the configured storage limit', () => fixture(async f => {
+test('unbounded trace bytes cannot exceed the configured storage limit', () => tracedFixture(async f => {
   await f.diagnostic.start(); f.diagnostic.noteFailure(Error('case failure')); await f.diagnostic.finish();
   assert.equal(f.evidence.trace.saved, false);
   assert.ok(f.evidence.errors.some(error => /bounded byte limit/.test(error.error)));
   assert.equal(fs.existsSync(path.join(f.directory, 'chromium-trace.json.gz')), false);
 }, { config: { maxTraceBytes: 1 } }));
 
-test('a blocked trace start preserves host observations and returns within its own bound', () => fixture(async f => {
+test('a blocked trace start preserves host observations and returns within its own bound', () => tracedFixture(async f => {
   const began = Date.now(); await f.diagnostic.start(); f.diagnostic.setPhase('unaltered-case');
   await f.diagnostic.finish();
   assert.ok(Date.now() - began < 1500);
@@ -120,7 +177,7 @@ test('a blocked trace start preserves host observations and returns within its o
   assert.equal(f.evidence.phase, 'unaltered-case'); assert.equal(f.evidence.trace.started, false);
 }, { send: async name => name === 'Tracing.start' ? never() : {} }));
 
-test('an unavailable process sampler is recorded without replacing the case error', () => fixture(async f => {
+test('an unavailable process sampler is recorded without replacing the case error', () => tracedFixture(async f => {
   await f.diagnostic.start(); f.diagnostic.noteFailure(Error('case stays failed')); await f.diagnostic.finish();
   assert.ok(f.evidence.errors.some(error => error.stage === 'process-sample'));
   assert.match(f.evidence.failure.error, /case stays failed/);
@@ -134,7 +191,7 @@ test('trace summaries report absent stacks and reject malformed trace data', () 
   assert.throws(() => summarizeBrowserTrace(Buffer.from('invalid gzip')));
 });
 
-test('later pending phases never relabel the already captured trace', () => fixture(async f => {
+test('later pending phases never relabel the already captured trace', () => tracedFixture(async f => {
   await f.diagnostic.start(); f.diagnostic.setPhase('first-slow-native-call');
   await delay(25);
   f.diagnostic.setPhase('later-slow-native-call'); await delay(25);
@@ -146,7 +203,7 @@ test('later pending phases never relabel the already captured trace', () => fixt
   assert.equal(f.commands.filter(item => item.name === 'Tracing.end').length, 1);
 }, { config: { stallMs: 10 } }));
 
-test('a failure during diagnostic finish remains recorded even if discarding has begun', () => fixture(async f => {
+test('a failure during diagnostic finish remains recorded even if discarding has begun', () => tracedFixture(async f => {
   const send = f.client.send;
   f.client.send = async (name, args) => {
     if (name === 'IO.close') f.diagnostic.noteFailure(Error('scope failed during diagnostic finish'));
@@ -184,4 +241,29 @@ test('the actual scan function propagates its original error without awaiting di
     ]), error => error === original);
   } finally { clearTimeout(timer); }
   assert.deepEqual(recorded, [original]); assert.equal(finished, true);
+});
+
+test('the real scan caller enables heavy tracing only for the exact explicit environment flag', async () => {
+  const source = fs.readFileSync(new URL('./localization-browser.mjs', import.meta.url), 'utf8');
+  const start = source.indexOf('async function scanScrollAreas(');
+  const end = source.indexOf('\nasync function verifyAncestorClippingGuard()', start);
+  const build = new Function('createChromiumStallDiagnostic', 'path', 'process', `
+    const engine = 'chromium', browser = {}, output = '/synthetic-diagnostic-output';
+    let activeScanDiagnostic;
+    const setPhase = () => {};
+    ${source.slice(start, end)}
+    return scanScrollAreas;
+  `);
+  for (const value of [undefined, '', '0', 'true', '1']) {
+    let requested;
+    const original = Error('actual scan remains failed');
+    const create = options => {
+      requested = options.traceRequested;
+      return { start: async () => {}, noteFailure() {}, finish: async () => {} };
+    };
+    const scan = build(create, path, { env: { CRYPTOID_BROWSER_GALAXY_TRACE: value } });
+    await assert.rejects(scan({ evaluate: async () => { throw original; } }, 'galaxy',
+      { profile: 'portrait', locale: 'en' }, () => {}), error => error === original);
+    assert.equal(requested, value === '1');
+  }
 });

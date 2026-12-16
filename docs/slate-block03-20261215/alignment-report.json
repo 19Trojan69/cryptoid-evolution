@@ -1,0 +1,818 @@
+{
+  "wordCount": 629,
+  "sceneCount": 15,
+  "groupCount": 71,
+  "interSceneGaps": [
+    {
+      "previous": "level-10",
+      "next": "thalverik",
+      "speechEnd": 19.74,
+      "speechStart": 21.72,
+      "gap": 1.98,
+      "midpoint": 20.73
+    },
+    {
+      "previous": "thalverik",
+      "next": "thalverik-outro",
+      "speechEnd": 42.12,
+      "speechStart": 43.96,
+      "gap": 1.84,
+      "midpoint": 43.04
+    },
+    {
+      "previous": "thalverik-outro",
+      "next": "level-11",
+      "speechEnd": 59.88,
+      "speechStart": 61.64,
+      "gap": 1.76,
+      "midpoint": 60.76
+    },
+    {
+      "previous": "level-11",
+      "next": "skorveth",
+      "speechEnd": 77.32,
+      "speechStart": 79.5,
+      "gap": 2.18,
+      "midpoint": 78.41
+    },
+    {
+      "previous": "skorveth",
+      "next": "skorveth-outro",
+      "speechEnd": 96.26,
+      "speechStart": 98.28,
+      "gap": 2.02,
+      "midpoint": 97.27
+    },
+    {
+      "previous": "skorveth-outro",
+      "next": "level-12",
+      "speechEnd": 112.98,
+      "speechStart": 114.74,
+      "gap": 1.76,
+      "midpoint": 113.86
+    },
+    {
+      "previous": "level-12",
+      "next": "azhrel",
+      "speechEnd": 127.98,
+      "speechStart": 129.58,
+      "gap": 1.6,
+      "midpoint": 128.78
+    },
+    {
+      "previous": "azhrel",
+      "next": "azhrel-outro",
+      "speechEnd": 148.82,
+      "speechStart": 150.88,
+      "gap": 2.06,
+      "midpoint": 149.85
+    },
+    {
+      "previous": "azhrel-outro",
+      "next": "level-13",
+      "speechEnd": 166.18,
+      "speechStart": 167.36,
+      "gap": 1.18,
+      "midpoint": 166.77
+    },
+    {
+      "previous": "level-13",
+      "next": "dornavik",
+      "speechEnd": 181.76,
+      "speechStart": 183.52,
+      "gap": 1.76,
+      "midpoint": 182.64
+    },
+    {
+      "previous": "dornavik",
+      "next": "dornavik-outro",
+      "speechEnd": 202.06,
+      "speechStart": 203.82,
+      "gap": 1.76,
+      "midpoint": 202.94
+    },
+    {
+      "previous": "dornavik-outro",
+      "next": "level-14",
+      "speechEnd": 219.54,
+      "speechStart": 220.88,
+      "gap": 1.34,
+      "midpoint": 220.21
+    },
+    {
+      "previous": "level-14",
+      "next": "velkrath",
+      "speechEnd": 235.76,
+      "speechStart": 236.96,
+      "gap": 1.2,
+      "midpoint": 236.36
+    },
+    {
+      "previous": "velkrath",
+      "next": "velkrath-outro",
+      "speechEnd": 253.64,
+      "speechStart": 255.28,
+      "gap": 1.64,
+      "midpoint": 254.46
+    }
+  ],
+  "interGroupGaps": [
+    {
+      "slate": 27,
+      "scene": "level-10",
+      "fromGroup": 0,
+      "toGroup": 1,
+      "gap": 0.86,
+      "previousWord": "passage.",
+      "nextWord": "A",
+      "previousEnd": 4.28,
+      "nextStart": 5.14
+    },
+    {
+      "slate": 27,
+      "scene": "level-10",
+      "fromGroup": 1,
+      "toGroup": 2,
+      "gap": 1.5,
+      "previousWord": "lights.",
+      "nextWord": "The",
+      "previousEnd": 10.52,
+      "nextStart": 12.02
+    },
+    {
+      "slate": 27,
+      "scene": "level-10",
+      "fromGroup": 2,
+      "toGroup": 3,
+      "gap": 1.42,
+      "previousWord": "charges.",
+      "nextWord": "Fly",
+      "previousEnd": 14.9,
+      "nextStart": 16.32
+    },
+    {
+      "slate": 27,
+      "scene": "level-10",
+      "fromGroup": 3,
+      "toGroup": 4,
+      "gap": 1.16,
+      "previousWord": "gate.",
+      "nextWord": "We’ll",
+      "previousEnd": 17.04,
+      "nextStart": 18.2
+    },
+    {
+      "slate": 28,
+      "scene": "thalverik",
+      "fromGroup": 0,
+      "toGroup": 1,
+      "gap": 1.36,
+      "previousWord": "Tyrant.",
+      "nextWord": "He",
+      "previousEnd": 23.98,
+      "nextStart": 25.34
+    },
+    {
+      "slate": 28,
+      "scene": "thalverik",
+      "fromGroup": 1,
+      "toGroup": 2,
+      "gap": 1.3,
+      "previousWord": "passage.",
+      "nextWord": "Today",
+      "previousEnd": 27.62,
+      "nextStart": 28.92
+    },
+    {
+      "slate": 28,
+      "scene": "thalverik",
+      "fromGroup": 2,
+      "toGroup": 3,
+      "gap": 1.3,
+      "previousWord": "help.",
+      "nextWord": "He’s",
+      "previousEnd": 32.68,
+      "nextStart": 33.98
+    },
+    {
+      "slate": 28,
+      "scene": "thalverik",
+      "fromGroup": 3,
+      "toGroup": 4,
+      "gap": 1.36,
+      "previousWord": "channel.",
+      "nextWord": "The",
+      "previousEnd": 35.74,
+      "nextStart": 37.1
+    },
+    {
+      "slate": 28,
+      "scene": "thalverik",
+      "fromGroup": 4,
+      "toGroup": 5,
+      "gap": 0.8,
+      "previousWord": "breaks.",
+      "nextWord": "Aim",
+      "previousEnd": 39.66,
+      "nextStart": 40.46
+    },
+    {
+      "slate": 29,
+      "scene": "thalverik-outro",
+      "fromGroup": 0,
+      "toGroup": 1,
+      "gap": 1.08,
+      "previousWord": "through.",
+      "nextWord": "The",
+      "previousEnd": 45.42,
+      "nextStart": 46.5
+    },
+    {
+      "slate": 29,
+      "scene": "thalverik-outro",
+      "fromGroup": 1,
+      "toGroup": 2,
+      "gap": 1.06,
+      "previousWord": "charges.",
+      "nextWord": "We",
+      "previousEnd": 50.62,
+      "nextStart": 51.68
+    },
+    {
+      "slate": 29,
+      "scene": "thalverik-outro",
+      "fromGroup": 2,
+      "toGroup": 3,
+      "gap": 0.86,
+      "previousWord": "payment.",
+      "nextWord": "It",
+      "previousEnd": 54.68,
+      "nextStart": 55.54
+    },
+    {
+      "slate": 30,
+      "scene": "level-11",
+      "fromGroup": 0,
+      "toGroup": 1,
+      "gap": 0.78,
+      "previousWord": "call.",
+      "nextWord": "The",
+      "previousEnd": 64.24,
+      "nextStart": 65.02
+    },
+    {
+      "slate": 30,
+      "scene": "level-11",
+      "fromGroup": 1,
+      "toGroup": 2,
+      "gap": 1.38,
+      "previousWord": "occupied.",
+      "nextWord": "A",
+      "previousEnd": 69.72,
+      "nextStart": 71.1
+    },
+    {
+      "slate": 30,
+      "scene": "level-11",
+      "fromGroup": 2,
+      "toGroup": 3,
+      "gap": 0.84,
+      "previousWord": "vote.",
+      "nextWord": "She",
+      "previousEnd": 74.42,
+      "nextStart": 75.26
+    },
+    {
+      "slate": 31,
+      "scene": "skorveth",
+      "fromGroup": 0,
+      "toGroup": 1,
+      "gap": 0.66,
+      "previousWord": "Many-Faced.",
+      "nextWord": "His",
+      "previousEnd": 81.74,
+      "nextStart": 82.4
+    },
+    {
+      "slate": 31,
+      "scene": "skorveth",
+      "fromGroup": 1,
+      "toGroup": 2,
+      "gap": 1.2,
+      "previousWord": "fly.",
+      "nextWord": "Now",
+      "previousEnd": 84.58,
+      "nextStart": 85.78
+    },
+    {
+      "slate": 31,
+      "scene": "skorveth",
+      "fromGroup": 2,
+      "toGroup": 3,
+      "gap": 1.06,
+      "previousWord": "another.",
+      "nextWord": "Their",
+      "previousEnd": 89.48,
+      "nextStart": 90.54
+    },
+    {
+      "slate": 31,
+      "scene": "skorveth",
+      "fromGroup": 3,
+      "toGroup": 4,
+      "gap": 1.0,
+      "previousWord": "detour.",
+      "nextWord": "Shut",
+      "previousEnd": 93.66,
+      "nextStart": 94.66
+    },
+    {
+      "slate": 32,
+      "scene": "skorveth-outro",
+      "fromGroup": 0,
+      "toGroup": 1,
+      "gap": 1.02,
+      "previousWord": "together.",
+      "nextWord": "The",
+      "previousEnd": 101.08,
+      "nextStart": 102.1
+    },
+    {
+      "slate": 32,
+      "scene": "skorveth-outro",
+      "fromGroup": 1,
+      "toGroup": 2,
+      "gap": 0.78,
+      "previousWord": "callsign.",
+      "nextWord": "One",
+      "previousEnd": 104.88,
+      "nextStart": 105.66
+    },
+    {
+      "slate": 32,
+      "scene": "skorveth-outro",
+      "fromGroup": 2,
+      "toGroup": 3,
+      "gap": 0.86,
+      "previousWord": "books.",
+      "nextWord": "A",
+      "previousEnd": 108.08,
+      "nextStart": 108.94
+    },
+    {
+      "slate": 32,
+      "scene": "skorveth-outro",
+      "fromGroup": 3,
+      "toGroup": 4,
+      "gap": 0.78,
+      "previousWord": "light.",
+      "nextWord": "It",
+      "previousEnd": 110.8,
+      "nextStart": 111.58
+    },
+    {
+      "slate": 33,
+      "scene": "level-12",
+      "fromGroup": 0,
+      "toGroup": 1,
+      "gap": 0.88,
+      "previousWord": "transmitting.",
+      "nextWord": "Our",
+      "previousEnd": 116.82,
+      "nextStart": 117.7
+    },
+    {
+      "slate": 33,
+      "scene": "level-12",
+      "fromGroup": 1,
+      "toGroup": 2,
+      "gap": 1.08,
+      "previousWord": "nebula.",
+      "nextWord": "The",
+      "previousEnd": 120.16,
+      "nextStart": 121.24
+    },
+    {
+      "slate": 33,
+      "scene": "level-12",
+      "fromGroup": 2,
+      "toGroup": 3,
+      "gap": 0.72,
+      "previousWord": "away.",
+      "nextWord": "We’ll",
+      "previousEnd": 123.74,
+      "nextStart": 124.46
+    },
+    {
+      "slate": 34,
+      "scene": "azhrel",
+      "fromGroup": 0,
+      "toGroup": 1,
+      "gap": 0.56,
+      "previousWord": "Poisoner.",
+      "nextWord": "That",
+      "previousEnd": 132.38,
+      "nextStart": 132.94
+    },
+    {
+      "slate": 34,
+      "scene": "azhrel",
+      "fromGroup": 1,
+      "toGroup": 2,
+      "gap": 1.16,
+      "previousWord": "rim.",
+      "nextWord": "Its",
+      "previousEnd": 135.42,
+      "nextStart": 136.58
+    },
+    {
+      "slate": 34,
+      "scene": "azhrel",
+      "fromGroup": 2,
+      "toGroup": 3,
+      "gap": 1.62,
+      "previousWord": "controls.",
+      "nextWord": "The",
+      "previousEnd": 140.44,
+      "nextStart": 142.06
+    },
+    {
+      "slate": 34,
+      "scene": "azhrel",
+      "fromGroup": 3,
+      "toGroup": 4,
+      "gap": 0.74,
+      "previousWord": "space.",
+      "nextWord": "We",
+      "previousEnd": 144.34,
+      "nextStart": 145.08
+    },
+    {
+      "slate": 34,
+      "scene": "azhrel",
+      "fromGroup": 4,
+      "toGroup": 5,
+      "gap": 0.8,
+      "previousWord": "charts.",
+      "nextWord": "Clear",
+      "previousEnd": 146.38,
+      "nextStart": 147.18
+    },
+    {
+      "slate": 35,
+      "scene": "azhrel-outro",
+      "fromGroup": 0,
+      "toGroup": 1,
+      "gap": 1.1,
+      "previousWord": "again.",
+      "nextWord": "The",
+      "previousEnd": 153.38,
+      "nextStart": 154.48
+    },
+    {
+      "slate": 35,
+      "scene": "azhrel-outro",
+      "fromGroup": 1,
+      "toGroup": 2,
+      "gap": 1.1,
+      "previousWord": "service.",
+      "nextWord": "There’s",
+      "previousEnd": 158.62,
+      "nextStart": 159.72
+    },
+    {
+      "slate": 35,
+      "scene": "azhrel-outro",
+      "fromGroup": 2,
+      "toGroup": 3,
+      "gap": 0.86,
+      "previousWord": "ship.",
+      "nextWord": "Someone",
+      "previousEnd": 161.7,
+      "nextStart": 162.56
+    },
+    {
+      "slate": 36,
+      "scene": "level-13",
+      "fromGroup": 0,
+      "toGroup": 1,
+      "gap": 1.02,
+      "previousWord": "log.",
+      "nextWord": "It",
+      "previousEnd": 169.82,
+      "nextStart": 170.84
+    },
+    {
+      "slate": 36,
+      "scene": "level-13",
+      "fromGroup": 1,
+      "toGroup": 2,
+      "gap": 1.32,
+      "previousWord": "route.",
+      "nextWord": "We",
+      "previousEnd": 174.64,
+      "nextStart": 175.96
+    },
+    {
+      "slate": 36,
+      "scene": "level-13",
+      "fromGroup": 2,
+      "toGroup": 3,
+      "gap": 0.7,
+      "previousWord": "arrived.",
+      "nextWord": "We",
+      "previousEnd": 178.14,
+      "nextStart": 178.84
+    },
+    {
+      "slate": 37,
+      "scene": "dornavik",
+      "fromGroup": 0,
+      "toGroup": 1,
+      "gap": 0.72,
+      "previousWord": "confirmed.",
+      "nextWord": "Dornavik,",
+      "previousEnd": 184.44,
+      "nextStart": 185.16
+    },
+    {
+      "slate": 37,
+      "scene": "dornavik",
+      "fromGroup": 1,
+      "toGroup": 2,
+      "gap": 0.74,
+      "previousWord": "Arsonist.",
+      "nextWord": "Its",
+      "previousEnd": 187.26,
+      "nextStart": 188.0
+    },
+    {
+      "slate": 37,
+      "scene": "dornavik",
+      "fromGroup": 2,
+      "toGroup": 3,
+      "gap": 1.32,
+      "previousWord": "wrecks.",
+      "nextWord": "Now",
+      "previousEnd": 191.94,
+      "nextStart": 193.26
+    },
+    {
+      "slate": 37,
+      "scene": "dornavik",
+      "fromGroup": 3,
+      "toGroup": 4,
+      "gap": 0.68,
+      "previousWord": "copies.",
+      "nextWord": "That",
+      "previousEnd": 196.54,
+      "nextStart": 197.22
+    },
+    {
+      "slate": 37,
+      "scene": "dornavik",
+      "fromGroup": 4,
+      "toGroup": 5,
+      "gap": 1.1,
+      "previousWord": "recorder.",
+      "nextWord": "Stop",
+      "previousEnd": 199.62,
+      "nextStart": 200.72
+    },
+    {
+      "slate": 38,
+      "scene": "dornavik-outro",
+      "fromGroup": 0,
+      "toGroup": 1,
+      "gap": 0.92,
+      "previousWord": "drive.",
+      "nextWord": "The",
+      "previousEnd": 204.98,
+      "nextStart": 205.9
+    },
+    {
+      "slate": 38,
+      "scene": "dornavik-outro",
+      "fromGroup": 1,
+      "toGroup": 2,
+      "gap": 1.04,
+      "previousWord": "log.",
+      "nextWord": "Their",
+      "previousEnd": 208.84,
+      "nextStart": 209.88
+    },
+    {
+      "slate": 38,
+      "scene": "dornavik-outro",
+      "fromGroup": 2,
+      "toGroup": 3,
+      "gap": 1.14,
+      "previousWord": "morning.",
+      "nextWord": "One",
+      "previousEnd": 212.34,
+      "nextStart": 213.48
+    },
+    {
+      "slate": 38,
+      "scene": "dornavik-outro",
+      "fromGroup": 3,
+      "toGroup": 4,
+      "gap": 0.96,
+      "previousWord": "week.",
+      "nextWord": "An",
+      "previousEnd": 216.02,
+      "nextStart": 216.98
+    },
+    {
+      "slate": 39,
+      "scene": "level-14",
+      "fromGroup": 0,
+      "toGroup": 1,
+      "gap": 1.0,
+      "previousWord": "repairs.",
+      "nextWord": "Its",
+      "previousEnd": 224.4,
+      "nextStart": 225.4
+    },
+    {
+      "slate": 39,
+      "scene": "level-14",
+      "fromGroup": 1,
+      "toGroup": 2,
+      "gap": 1.0,
+      "previousWord": "old.",
+      "nextWord": "We",
+      "previousEnd": 227.08,
+      "nextStart": 228.08
+    },
+    {
+      "slate": 39,
+      "scene": "level-14",
+      "fromGroup": 2,
+      "toGroup": 3,
+      "gap": 1.1,
+      "previousWord": "turning.",
+      "nextWord": "The",
+      "previousEnd": 230.84,
+      "nextStart": 231.94
+    },
+    {
+      "slate": 40,
+      "scene": "velkrath",
+      "fromGroup": 0,
+      "toGroup": 1,
+      "gap": 0.92,
+      "previousWord": "Withholder.",
+      "nextWord": "His",
+      "previousEnd": 239.64,
+      "nextStart": 240.56
+    },
+    {
+      "slate": 40,
+      "scene": "velkrath",
+      "fromGroup": 1,
+      "toGroup": 2,
+      "gap": 1.44,
+      "previousWord": "stations.",
+      "nextWord": "The",
+      "previousEnd": 244.42,
+      "nextStart": 245.86
+    },
+    {
+      "slate": 40,
+      "scene": "velkrath",
+      "fromGroup": 2,
+      "toGroup": 3,
+      "gap": 1.1,
+      "previousWord": "order.",
+      "nextWord": "He",
+      "previousEnd": 247.78,
+      "nextStart": 248.88
+    },
+    {
+      "slate": 40,
+      "scene": "velkrath",
+      "fromGroup": 3,
+      "toGroup": 4,
+      "gap": 0.78,
+      "previousWord": "trouble.",
+      "nextWord": "Open",
+      "previousEnd": 251.38,
+      "nextStart": 252.16
+    },
+    {
+      "slate": 41,
+      "scene": "velkrath-outro",
+      "fromGroup": 0,
+      "toGroup": 1,
+      "gap": 1.1,
+      "previousWord": "bulletin.",
+      "nextWord": "Two",
+      "previousEnd": 257.24,
+      "nextStart": 258.34
+    },
+    {
+      "slate": 41,
+      "scene": "velkrath-outro",
+      "fromGroup": 1,
+      "toGroup": 2,
+      "gap": 1.18,
+      "previousWord": "deadline.",
+      "nextWord": "Both",
+      "previousEnd": 262.16,
+      "nextStart": 263.34
+    },
+    {
+      "slate": 41,
+      "scene": "velkrath-outro",
+      "fromGroup": 2,
+      "toGroup": 3,
+      "gap": 1.14,
+      "previousWord": "ship.",
+      "nextWord": "The",
+      "previousEnd": 265.94,
+      "nextStart": 267.08
+    }
+  ],
+  "interGroupGapsBelowHalfSecond": [],
+  "method": "Independent Whisper small.en word anchors; bounded canonical acoustic DTW estimate for one weak internal article. All supplied canonical tokens preserved. Group structure preserved. All speech bounds, gaps and midpoints derived from accepted anchor word times. No audio changes or fabricated pauses.",
+  "mediumFocusedChecks": [
+    {
+      "sourceStart": 68.8,
+      "sourceEnd": 77.5,
+      "recognized": "are occupied. The trainee recognized her old simulator call singing the vote. She gave us the address of the training ship."
+    },
+    {
+      "sourceStart": 218.2,
+      "sourceEnd": 225,
+      "recognized": "still holding all its updates. The outpost is trying to dock a freighter and port close for repairs."
+    },
+    {
+      "sourceStart": 266.4,
+      "sourceEnd": 273,
+      "recognized": "The traffic controller is sending us a mechanical clock, sweetie."
+    },
+    {
+      "sourceStart": 244.3,
+      "sourceEnd": 248.5,
+      "recognized": "The updates are still inside and they are."
+    },
+    {
+      "sourceStart": 84,
+      "sourceEnd": 90.1,
+      "recognized": "to fly. Now the simulated crews count as residents and vouch for one another."
+    }
+  ],
+  "uncertainties": [
+    {
+      "slate": 30,
+      "timeRange": [
+        69.5,
+        72
+      ],
+      "canonical": "A trainee",
+      "recognition": "The trainee",
+      "status": "wording ambiguity; canonical supplied text retained",
+      "review": "Check initial article in hearing review."
+    },
+    {
+      "slate": 39,
+      "timeRange": [
+        222.8,
+        223.3
+      ],
+      "canonical": "at a port",
+      "recognition": "at port / and port",
+      "status": "internal article is an acoustic estimate only",
+      "review": "Check whether second article is audible; do not infer source edit from cue estimate."
+    },
+    {
+      "slate": 41,
+      "timeRange": [
+        267,
+        272
+      ],
+      "canonical": "her mechanical clock’s reading",
+      "recognition": "a mechanical clock, sweetie / through the chemical clocks reading",
+      "status": "phonetic recognition ambiguity; canonical supplied text retained",
+      "review": "Check complete last phrase in hearing review."
+    },
+    {
+      "slate": 40,
+      "timeRange": [
+        245.5,
+        247.8
+      ],
+      "canonical": "in date order",
+      "recognition": "and date order / a data wire",
+      "status": "phonetic recognition ambiguity; canonical supplied text retained",
+      "review": "Check phrase in hearing review."
+    }
+  ],
+  "limitations": [
+    "ASR/DTW timestamps are machine estimates, not sample-exact human annotation.",
+    "No human or model listening acceptance is claimed.",
+    "Proper names, homophones, spelling and short grammar differ in recognition; supplied canonical text is retained.",
+    "One internal article is not independently recognized and its timing is explicitly estimated."
+  ]
+}

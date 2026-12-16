@@ -14,7 +14,7 @@ import { inspectStandaloneViewport, requireStandaloneViewportEvidence, requireSt
 import { BrowserHostTimeout, runBrowserLifecycle, withBrowserHostDeadline } from './localization-browser-lifecycle.mjs';
 import { verifyAdminReceipts, verifyAdminAudio, adminBrowserEvidenceErrors } from './localization-browser-admin.mjs';
 import { scanMarkedScrollArea } from './localization-browser-scroll.mjs';
-import { measureBrowserLayout } from './localization-browser-layout.mjs';
+import { measureBrowserLayout, settleNativeLayoutFrames } from './localization-browser-layout.mjs';
 import { verifyContentVisibilityControl } from './localization-browser-content-visibility.mjs';
 import { createChromiumStallDiagnostic } from './localization-browser-stall-diagnostic.mjs';
 
@@ -421,8 +421,8 @@ async function settle(page) {
         try { animation.finish(); } catch { /* Non-finishable effects retain their normal lifecycle. */ }
       }
     }
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   });
+  return settleNativeLayoutFrames(page);
 }
 
 async function layout(page, options) {
@@ -436,6 +436,7 @@ async function scanScrollAreas(page, view, entry, capture, { observe } = {}) {
     entry.galaxyScanDiagnostic = {};
     diagnostic = createChromiumStallDiagnostic({ browser,
       directory: path.join(output, entry.profile, entry.locale, 'galaxy-stall-diagnostic'),
+      traceRequested: process.env.CRYPTOID_BROWSER_GALAXY_TRACE === '1',
       evidence: entry.galaxyScanDiagnostic });
     activeScanDiagnostic = diagnostic;
     await diagnostic.start();
