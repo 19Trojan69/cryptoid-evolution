@@ -1,0 +1,213 @@
+{
+  "status": "human-hearing-approval-open",
+  "allCanonicalTextPreserved": true,
+  "originalSourcePreserved": true,
+  "timesAreApproximateOriginalSourceSeconds": true,
+  "automaticRecognitionIsNotListeningApproval": true,
+  "previousBlock03HearingFindingsRemainOpen": [
+    {
+      "slate": 30,
+      "originalSeconds": [
+        69.5,
+        72.0
+      ],
+      "canonical": "A trainee"
+    },
+    {
+      "slate": 39,
+      "originalSeconds": [
+        222.8,
+        223.3
+      ],
+      "canonical": "at a port"
+    },
+    {
+      "slate": 40,
+      "originalSeconds": [
+        245.5,
+        247.8
+      ],
+      "canonical": "in date order"
+    },
+    {
+      "slate": 41,
+      "originalSeconds": [
+        267,
+        272
+      ],
+      "canonical": "her mechanical clock’s reading"
+    }
+  ],
+  "block04": [
+    {
+      "slate": 45,
+      "originalSeconds": [
+        71.7,
+        73.7
+      ],
+      "canonical": "Both received the same demand.",
+      "automaticEvidence": "Full small/base recognize receive; focused small recognizes received.",
+      "priority": "priority",
+      "status": "review-with-user"
+    },
+    {
+      "slate": 46,
+      "originalSeconds": [
+        79.4,
+        81.7
+      ],
+      "canonical": "Rhazvorn, the Key Gaoler.",
+      "automaticEvidence": "Fictional name and title: goer/golem/killer in automatic recognition; supplied script unchanged.",
+      "priority": "priority",
+      "status": "review-with-user"
+    },
+    {
+      "slate": 48,
+      "originalSeconds": [
+        122.3,
+        123.4
+      ],
+      "canonical": "a full stockroom.",
+      "automaticEvidence": "Base recognizes stock room (orthographic compound); small recognizes stock roll.",
+      "priority": "priority",
+      "status": "review-with-user"
+    },
+    {
+      "slate": 50,
+      "originalSeconds": [
+        158.2,
+        159.5
+      ],
+      "canonical": "Two supply centers used the same photograph",
+      "automaticEvidence": "Both full recognizers and focused small render use instead of used.",
+      "priority": "priority",
+      "status": "review-with-user"
+    },
+    {
+      "slate": 51,
+      "originalSeconds": [
+        179.4,
+        180.6
+      ],
+      "canonical": "issued the conflicting pages.",
+      "automaticEvidence": "Full base recognizes issued; full and focused small render eschewed.",
+      "priority": "priority",
+      "status": "review-with-user"
+    },
+    {
+      "slate": 56,
+      "originalSeconds": [
+        280.7,
+        285.9
+      ],
+      "canonical": "The tug’s original time stamp is still in his logbook.",
+      "automaticEvidence": "Small recognizes Tuck’s, base tug’s; both recognize timestamp as a compound. Seven constrained acoustic timestamps are separately marked.",
+      "priority": "priority",
+      "status": "review-with-user"
+    },
+    {
+      "slate": 43,
+      "originalSeconds": [
+        31.4,
+        32.3
+      ],
+      "canonical": "his station time.",
+      "automaticEvidence": "Base recognizes a station time; small retains his.",
+      "priority": "model-disagreement",
+      "status": "review-with-user"
+    },
+    {
+      "slate": 45,
+      "originalSeconds": [
+        62.3,
+        63.2
+      ],
+      "canonical": "The clinic’s staff",
+      "automaticEvidence": "Base clinic staff; small clinic’s staff.",
+      "priority": "model-disagreement",
+      "status": "review-with-user"
+    },
+    {
+      "slate": 48,
+      "originalSeconds": [
+        124.4,
+        125.7
+      ],
+      "canonical": "The crew has counted two medicine crates.",
+      "automaticEvidence": "Base is counting; full and focused small has counted.",
+      "priority": "model-disagreement",
+      "status": "review-with-user"
+    },
+    {
+      "slate": 50,
+      "originalSeconds": [
+        154.3,
+        155.6
+      ],
+      "canonical": "The depot has sent medicine",
+      "automaticEvidence": "Base is sent; small has sent.",
+      "priority": "model-disagreement",
+      "status": "review-with-user"
+    },
+    {
+      "slate": 54,
+      "originalSeconds": [
+        235.3,
+        236.2
+      ],
+      "canonical": "This sender will open",
+      "automaticEvidence": "Base The sender; small This sender.",
+      "priority": "model-disagreement",
+      "status": "review-with-user"
+    },
+    {
+      "slate": 55,
+      "originalSeconds": [
+        247.2,
+        248.1
+      ],
+      "canonical": "the False Rescuer.",
+      "automaticEvidence": "Base false rescue; small False Rescuer.",
+      "priority": "model-disagreement",
+      "status": "review-with-user"
+    },
+    {
+      "slate": 55,
+      "originalSeconds": [
+        253.3,
+        254.4
+      ],
+      "canonical": "Its docking bay has tracking gear",
+      "automaticEvidence": "Base is tracking gear; small has tracking gear.",
+      "priority": "model-disagreement",
+      "status": "review-with-user"
+    }
+  ],
+  "fictionalNamePronunciationsAlsoNeedListening": {
+    "43": [
+      26.1,
+      26.9,
+      41.7,
+      42.5
+    ],
+    "46": [
+      79.4,
+      80.3,
+      93.4,
+      94.2
+    ],
+    "52": [
+      189.3,
+      190.0,
+      205.5,
+      206.1
+    ],
+    "55": [
+      245.6,
+      246.5,
+      262.9,
+      263.8
+    ]
+  },
+  "note": "All marked differences remain hearing candidates, not confirmed recording defects. No source speech or canonical text was synthesized, deleted or corrected to match ASR."
+}
