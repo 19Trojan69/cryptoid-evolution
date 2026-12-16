@@ -89,9 +89,14 @@ test('the campaign opening leaves a full speech pause after spam', () => {
 });
 
 test('levels 13 through 50 use reviewed recordings at all three story handoffs', () => {
-  const block03Scenes = new Map([
-    [13, { briefing: 'level-13', intro: 'dornavik', outro: 'dornavik-outro' }],
-    [14, { briefing: 'level-14', intro: 'velkrath', outro: 'velkrath-outro' }],
+  const replacements = new Map([
+    [13, { block: '03', date: '20261215', briefing: 'level-13', intro: 'dornavik', outro: 'dornavik-outro' }],
+    [14, { block: '03', date: '20261215', briefing: 'level-14', intro: 'velkrath', outro: 'velkrath-outro' }],
+    [15, { block: '04', date: '20261216', briefing: 'level-15', intro: 'irdavoss', outro: 'irdavoss-outro' }],
+    [16, { block: '04', date: '20261216', briefing: 'level-16', intro: 'rhazvorn', outro: 'rhazvorn-outro' }],
+    [17, { block: '04', date: '20261216', briefing: 'level-17', intro: 'kelvash', outro: 'kelvash-outro' }],
+    [18, { block: '04', date: '20261216', briefing: 'level-18', intro: 'othravel', outro: 'othravel-outro' }],
+    [19, { block: '04', date: '20261216', briefing: 'level-19', intro: 'zarnvek', outro: 'zarnvek-outro' }],
   ]);
   for (let level = 13; level <= 50; level++) {
     const bossSector = level * 10;
@@ -101,10 +106,10 @@ test('levels 13 through 50 use reviewed recordings at all three story handoffs',
       outro: bossOutroAtSector(bossSector),
     };
     for (const [kind, scene] of Object.entries(handoffs)) {
-      const replacement = block03Scenes.get(level);
+      const replacement = replacements.get(level);
       if (replacement) {
         assert.equal(scene, replacement[kind]);
-        assert.equal(storyScenes[scene].audio, `suno-block03-20261215/level-${level}-${kind}.mp3`);
+        assert.equal(storyScenes[scene].audio, `suno-block${replacement.block}-${replacement.date}/level-${level}-${kind}.mp3`);
       } else {
         assert.equal(storyScenes[scene].audio, `recorded/level-${level}-${kind}.mp3`);
       }
@@ -114,16 +119,19 @@ test('levels 13 through 50 use reviewed recordings at all three story handoffs',
 
 test('the voice tracks retain their recorded cue timing and a quiet ending', () => {
   const importedBlocks = [
-    { block: '02', scenes: ['level-five', 'zeraveth', 'zeraveth-outro', 'level-six', 'orvask',
+    { block: '02', date: '20261215', scenes: ['level-five', 'zeraveth', 'zeraveth-outro', 'level-six', 'orvask',
       'orvask-outro', 'level-seven', 'keldrava', 'keldrava-outro', 'level-eight', 'veshkorn',
       'veshkorn-outro', 'level-nine', 'neravoss', 'neravoss-outro'] },
-    { block: '03', scenes: ['level-10', 'thalverik', 'thalverik-outro', 'level-11', 'skorveth',
+    { block: '03', date: '20261215', scenes: ['level-10', 'thalverik', 'thalverik-outro', 'level-11', 'skorveth',
       'skorveth-outro', 'level-12', 'azhrel', 'azhrel-outro', 'level-13', 'dornavik',
       'dornavik-outro', 'level-14', 'velkrath', 'velkrath-outro'] },
+    { block: '04', date: '20261216', scenes: ['level-15', 'irdavoss', 'irdavoss-outro', 'level-16', 'rhazvorn',
+      'rhazvorn-outro', 'level-17', 'kelvash', 'kelvash-outro', 'level-18', 'othravel',
+      'othravel-outro', 'level-19', 'zarnvek', 'zarnvek-outro'] },
   ];
   const imported = new Map();
-  for (const { block, scenes } of importedBlocks) {
-    const evidenceRoot = new URL(`../../../../docs/slate-block${block}-20261215/`, import.meta.url);
+  for (const { block, date, scenes } of importedBlocks) {
+    const evidenceRoot = new URL(`../../../../docs/slate-block${block}-${date}/`, import.meta.url);
     const manifest = JSON.parse(readFileSync(new URL('media-manifest.json', evidenceRoot), 'utf8'));
     const alignment = JSON.parse(readFileSync(new URL('alignment.json', evidenceRoot), 'utf8'));
     assert.equal(manifest.sampleRate, 48000);
@@ -131,7 +139,7 @@ test('the voice tracks retain their recorded cue timing and a quiet ending', () 
     assert.deepEqual(alignment.map(item => item.scene), scenes);
     for (const [index, clip] of manifest.clips.entries()) {
       assert.ok(!imported.has(clip.scene), clip.scene + ' has duplicate recording evidence');
-      imported.set(clip.scene, { clip, aligned: alignment[index], block });
+      imported.set(clip.scene, { clip, aligned: alignment[index], block, date });
     }
   }
   for (const [scene, { audio, timing }] of Object.entries(storyScenes)) {
@@ -141,8 +149,8 @@ test('the voice tracks retain their recorded cue timing and a quiet ending', () 
     assert.ok(timing.duration - groups.at(-1).words.at(-1).end >= 1.6, scene + ' has no ending tail');
     const recording = imported.get(scene);
     if (recording) {
-      const { clip, aligned, block } = recording;
-      const expectedPath = `suno-block${block}-20261215/level-${String(aligned.level).padStart(2, '0')}-${aligned.kind}.mp3`;
+      const { clip, aligned, block, date } = recording;
+      const expectedPath = `suno-block${block}-${date}/level-${String(aligned.level).padStart(2, '0')}-${aligned.kind}.mp3`;
       assert.equal(audio, expectedPath, scene + ' must use its reviewed Block ' + block + ' recording');
       assert.equal(clip.path, 'frontend/public/story/' + expectedPath);
       assert.equal(groups.flatMap(group => group.words).length, aligned.words.length);
@@ -152,9 +160,9 @@ test('the voice tracks retain their recorded cue timing and a quiet ending', () 
       const next = groups[index + 1];
       wordOffset += group.words.length;
       if (recording) {
-        // ASR word boundaries estimate the recorded delivery. Block 02's adjacent
-        // ellipsis estimates do not measure sample-exact silence. Preserve those
-        // source positions; Block 03 also retains the original half-second gate.
+        // ASR word boundaries estimate the recorded delivery. Shorter adjacent
+        // estimates do not measure sample-exact silence. Preserve source positions;
+        // Block 03 retains its separately reviewed original half-second gate.
         const { clip, aligned } = recording;
         const previousWord = group.words.at(-1), nextWord = next.words[0];
         const previousSource = aligned.words[wordOffset - 1], nextSource = aligned.words[wordOffset];

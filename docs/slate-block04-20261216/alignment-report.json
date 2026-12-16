@@ -1,0 +1,678 @@
+{
+  "sceneCount": 15,
+  "wordCount": 630,
+  "groupCount": 69,
+  "interSceneGaps": [
+    {
+      "previous": "level-15",
+      "next": "irdavoss",
+      "speechEnd": 22.0,
+      "speechStart": 24.34,
+      "gap": 2.34,
+      "midpoint": 23.17
+    },
+    {
+      "previous": "irdavoss",
+      "next": "irdavoss-outro",
+      "speechEnd": 44.38,
+      "speechStart": 46.06,
+      "gap": 1.68,
+      "midpoint": 45.22
+    },
+    {
+      "previous": "irdavoss-outro",
+      "next": "level-16",
+      "speechEnd": 60.18,
+      "speechStart": 62.4,
+      "gap": 2.22,
+      "midpoint": 61.29
+    },
+    {
+      "previous": "level-16",
+      "next": "rhazvorn",
+      "speechEnd": 76.66,
+      "speechStart": 78.34,
+      "gap": 1.68,
+      "midpoint": 77.5
+    },
+    {
+      "previous": "rhazvorn",
+      "next": "rhazvorn-outro",
+      "speechEnd": 96.88,
+      "speechStart": 99.36,
+      "gap": 2.48,
+      "midpoint": 98.12
+    },
+    {
+      "previous": "rhazvorn-outro",
+      "next": "level-17",
+      "speechEnd": 114.76,
+      "speechStart": 115.96,
+      "gap": 1.2,
+      "midpoint": 115.36
+    },
+    {
+      "previous": "level-17",
+      "next": "kelvash",
+      "speechEnd": 130.52,
+      "speechStart": 132.6,
+      "gap": 2.08,
+      "midpoint": 131.56
+    },
+    {
+      "previous": "kelvash",
+      "next": "kelvash-outro",
+      "speechEnd": 152.8,
+      "speechStart": 154.3,
+      "gap": 1.5,
+      "midpoint": 153.55
+    },
+    {
+      "previous": "kelvash-outro",
+      "next": "level-18",
+      "speechEnd": 168.92,
+      "speechStart": 170.72,
+      "gap": 1.8,
+      "midpoint": 169.82
+    },
+    {
+      "previous": "level-18",
+      "next": "othravel",
+      "speechEnd": 187.24,
+      "speechStart": 189.0,
+      "gap": 1.76,
+      "midpoint": 188.12
+    },
+    {
+      "previous": "othravel",
+      "next": "othravel-outro",
+      "speechEnd": 206.68,
+      "speechStart": 208.72,
+      "gap": 2.04,
+      "midpoint": 207.7
+    },
+    {
+      "previous": "othravel-outro",
+      "next": "level-19",
+      "speechEnd": 225.28,
+      "speechStart": 227.11999999999998,
+      "gap": 1.84,
+      "midpoint": 226.2
+    },
+    {
+      "previous": "level-19",
+      "next": "zarnvek",
+      "speechEnd": 243.16,
+      "speechStart": 244.4,
+      "gap": 1.24,
+      "midpoint": 243.78
+    },
+    {
+      "previous": "zarnvek",
+      "next": "zarnvek-outro",
+      "speechEnd": 264.6,
+      "speechStart": 266.72,
+      "gap": 2.12,
+      "midpoint": 265.66
+    }
+  ],
+  "groupTimingChoices": [
+    {
+      "slate": 42,
+      "scene": "level-15",
+      "groupIndex": 0,
+      "chosenTimingModel": "small.en",
+      "smallScore": 30.001,
+      "baseScore": 30
+    },
+    {
+      "slate": 42,
+      "scene": "level-15",
+      "groupIndex": 1,
+      "chosenTimingModel": "small.en",
+      "smallScore": 18.001,
+      "baseScore": 18
+    },
+    {
+      "slate": 42,
+      "scene": "level-15",
+      "groupIndex": 2,
+      "chosenTimingModel": "small.en",
+      "smallScore": 57.001,
+      "baseScore": 57
+    },
+    {
+      "slate": 42,
+      "scene": "level-15",
+      "groupIndex": 3,
+      "chosenTimingModel": "small.en",
+      "smallScore": 27.001,
+      "baseScore": 27
+    },
+    {
+      "slate": 43,
+      "scene": "irdavoss",
+      "groupIndex": 0,
+      "chosenTimingModel": "small.en",
+      "smallScore": 6.001,
+      "baseScore": 6
+    },
+    {
+      "slate": 43,
+      "scene": "irdavoss",
+      "groupIndex": 1,
+      "chosenTimingModel": "small.en",
+      "smallScore": 9.001,
+      "baseScore": 9
+    },
+    {
+      "slate": 43,
+      "scene": "irdavoss",
+      "groupIndex": 2,
+      "chosenTimingModel": "small.en",
+      "smallScore": 30.001,
+      "baseScore": 27
+    },
+    {
+      "slate": 43,
+      "scene": "irdavoss",
+      "groupIndex": 3,
+      "chosenTimingModel": "small.en",
+      "smallScore": 33.001,
+      "baseScore": 33
+    },
+    {
+      "slate": 43,
+      "scene": "irdavoss",
+      "groupIndex": 4,
+      "chosenTimingModel": "small.en",
+      "smallScore": 21.001,
+      "baseScore": 21
+    },
+    {
+      "slate": 43,
+      "scene": "irdavoss",
+      "groupIndex": 5,
+      "chosenTimingModel": "small.en",
+      "smallScore": 21.001,
+      "baseScore": 21
+    },
+    {
+      "slate": 44,
+      "scene": "irdavoss-outro",
+      "groupIndex": 0,
+      "chosenTimingModel": "small.en",
+      "smallScore": 27.001,
+      "baseScore": 27
+    },
+    {
+      "slate": 44,
+      "scene": "irdavoss-outro",
+      "groupIndex": 1,
+      "chosenTimingModel": "small.en",
+      "smallScore": 36.001,
+      "baseScore": 36
+    },
+    {
+      "slate": 44,
+      "scene": "irdavoss-outro",
+      "groupIndex": 2,
+      "chosenTimingModel": "small.en",
+      "smallScore": 18.001,
+      "baseScore": 18
+    },
+    {
+      "slate": 44,
+      "scene": "irdavoss-outro",
+      "groupIndex": 3,
+      "chosenTimingModel": "small.en",
+      "smallScore": 30.001,
+      "baseScore": 30
+    },
+    {
+      "slate": 45,
+      "scene": "level-16",
+      "groupIndex": 0,
+      "chosenTimingModel": "small.en",
+      "smallScore": 39.001,
+      "baseScore": 36
+    },
+    {
+      "slate": 45,
+      "scene": "level-16",
+      "groupIndex": 1,
+      "chosenTimingModel": "small.en",
+      "smallScore": 36.001,
+      "baseScore": 36
+    },
+    {
+      "slate": 45,
+      "scene": "level-16",
+      "groupIndex": 2,
+      "chosenTimingModel": "small.en",
+      "smallScore": 12.001,
+      "baseScore": 12
+    },
+    {
+      "slate": 45,
+      "scene": "level-16",
+      "groupIndex": 3,
+      "chosenTimingModel": "small.en",
+      "smallScore": 24.001,
+      "baseScore": 24
+    },
+    {
+      "slate": 46,
+      "scene": "rhazvorn",
+      "groupIndex": 0,
+      "chosenTimingModel": "small.en",
+      "smallScore": 18.001,
+      "baseScore": 18
+    },
+    {
+      "slate": 46,
+      "scene": "rhazvorn",
+      "groupIndex": 1,
+      "chosenTimingModel": "small.en",
+      "smallScore": 18.001,
+      "baseScore": 18
+    },
+    {
+      "slate": 46,
+      "scene": "rhazvorn",
+      "groupIndex": 2,
+      "chosenTimingModel": "small.en",
+      "smallScore": 33.001,
+      "baseScore": 33
+    },
+    {
+      "slate": 46,
+      "scene": "rhazvorn",
+      "groupIndex": 3,
+      "chosenTimingModel": "small.en",
+      "smallScore": 30.001,
+      "baseScore": 30
+    },
+    {
+      "slate": 46,
+      "scene": "rhazvorn",
+      "groupIndex": 4,
+      "chosenTimingModel": "small.en",
+      "smallScore": 24.001,
+      "baseScore": 24
+    },
+    {
+      "slate": 47,
+      "scene": "rhazvorn-outro",
+      "groupIndex": 0,
+      "chosenTimingModel": "small.en",
+      "smallScore": 15.001,
+      "baseScore": 15
+    },
+    {
+      "slate": 47,
+      "scene": "rhazvorn-outro",
+      "groupIndex": 1,
+      "chosenTimingModel": "small.en",
+      "smallScore": 33.001,
+      "baseScore": 33
+    },
+    {
+      "slate": 47,
+      "scene": "rhazvorn-outro",
+      "groupIndex": 2,
+      "chosenTimingModel": "small.en",
+      "smallScore": 51.001,
+      "baseScore": 51
+    },
+    {
+      "slate": 47,
+      "scene": "rhazvorn-outro",
+      "groupIndex": 3,
+      "chosenTimingModel": "small.en",
+      "smallScore": 30.001,
+      "baseScore": 30
+    },
+    {
+      "slate": 48,
+      "scene": "level-17",
+      "groupIndex": 0,
+      "chosenTimingModel": "base.en",
+      "smallScore": -1000,
+      "baseScore": 33
+    },
+    {
+      "slate": 48,
+      "scene": "level-17",
+      "groupIndex": 1,
+      "chosenTimingModel": "base.en",
+      "smallScore": 36.001,
+      "baseScore": 38
+    },
+    {
+      "slate": 48,
+      "scene": "level-17",
+      "groupIndex": 2,
+      "chosenTimingModel": "small.en",
+      "smallScore": 21.001,
+      "baseScore": 15
+    },
+    {
+      "slate": 48,
+      "scene": "level-17",
+      "groupIndex": 3,
+      "chosenTimingModel": "small.en",
+      "smallScore": 33.001,
+      "baseScore": 33
+    },
+    {
+      "slate": 49,
+      "scene": "kelvash",
+      "groupIndex": 0,
+      "chosenTimingModel": "small.en",
+      "smallScore": 6.001,
+      "baseScore": 6
+    },
+    {
+      "slate": 49,
+      "scene": "kelvash",
+      "groupIndex": 1,
+      "chosenTimingModel": "small.en",
+      "smallScore": 12.001,
+      "baseScore": 12
+    },
+    {
+      "slate": 49,
+      "scene": "kelvash",
+      "groupIndex": 2,
+      "chosenTimingModel": "small.en",
+      "smallScore": 24.001,
+      "baseScore": 24
+    },
+    {
+      "slate": 49,
+      "scene": "kelvash",
+      "groupIndex": 3,
+      "chosenTimingModel": "small.en",
+      "smallScore": 48.001,
+      "baseScore": -1000
+    },
+    {
+      "slate": 49,
+      "scene": "kelvash",
+      "groupIndex": 4,
+      "chosenTimingModel": "small.en",
+      "smallScore": 18.001,
+      "baseScore": 18
+    },
+    {
+      "slate": 49,
+      "scene": "kelvash",
+      "groupIndex": 5,
+      "chosenTimingModel": "small.en",
+      "smallScore": 12.001,
+      "baseScore": 12
+    },
+    {
+      "slate": 50,
+      "scene": "kelvash-outro",
+      "groupIndex": 0,
+      "chosenTimingModel": "small.en",
+      "smallScore": 27.001,
+      "baseScore": 24
+    },
+    {
+      "slate": 50,
+      "scene": "kelvash-outro",
+      "groupIndex": 1,
+      "chosenTimingModel": "small.en",
+      "smallScore": 30.001,
+      "baseScore": 30
+    },
+    {
+      "slate": 50,
+      "scene": "kelvash-outro",
+      "groupIndex": 2,
+      "chosenTimingModel": "small.en",
+      "smallScore": 15.001,
+      "baseScore": 15
+    },
+    {
+      "slate": 50,
+      "scene": "kelvash-outro",
+      "groupIndex": 3,
+      "chosenTimingModel": "small.en",
+      "smallScore": 39.001,
+      "baseScore": 39
+    },
+    {
+      "slate": 51,
+      "scene": "level-18",
+      "groupIndex": 0,
+      "chosenTimingModel": "small.en",
+      "smallScore": 39.001,
+      "baseScore": 39
+    },
+    {
+      "slate": 51,
+      "scene": "level-18",
+      "groupIndex": 1,
+      "chosenTimingModel": "small.en",
+      "smallScore": 21.001,
+      "baseScore": 21
+    },
+    {
+      "slate": 51,
+      "scene": "level-18",
+      "groupIndex": 2,
+      "chosenTimingModel": "base.en",
+      "smallScore": 21.001,
+      "baseScore": 24
+    },
+    {
+      "slate": 51,
+      "scene": "level-18",
+      "groupIndex": 3,
+      "chosenTimingModel": "small.en",
+      "smallScore": 24.001,
+      "baseScore": 24
+    },
+    {
+      "slate": 51,
+      "scene": "level-18",
+      "groupIndex": 4,
+      "chosenTimingModel": "small.en",
+      "smallScore": 12.001,
+      "baseScore": 12
+    },
+    {
+      "slate": 52,
+      "scene": "othravel",
+      "groupIndex": 0,
+      "chosenTimingModel": "base.en",
+      "smallScore": 12.001,
+      "baseScore": 15
+    },
+    {
+      "slate": 52,
+      "scene": "othravel",
+      "groupIndex": 1,
+      "chosenTimingModel": "small.en",
+      "smallScore": 33.001,
+      "baseScore": 33
+    },
+    {
+      "slate": 52,
+      "scene": "othravel",
+      "groupIndex": 2,
+      "chosenTimingModel": "small.en",
+      "smallScore": 48.001,
+      "baseScore": 48
+    },
+    {
+      "slate": 52,
+      "scene": "othravel",
+      "groupIndex": 3,
+      "chosenTimingModel": "small.en",
+      "smallScore": 24.001,
+      "baseScore": 24
+    },
+    {
+      "slate": 52,
+      "scene": "othravel",
+      "groupIndex": 4,
+      "chosenTimingModel": "base.en",
+      "smallScore": 15.001,
+      "baseScore": 18
+    },
+    {
+      "slate": 53,
+      "scene": "othravel-outro",
+      "groupIndex": 0,
+      "chosenTimingModel": "small.en",
+      "smallScore": 30.001,
+      "baseScore": 30
+    },
+    {
+      "slate": 53,
+      "scene": "othravel-outro",
+      "groupIndex": 1,
+      "chosenTimingModel": "small.en",
+      "smallScore": 24.001,
+      "baseScore": 24
+    },
+    {
+      "slate": 53,
+      "scene": "othravel-outro",
+      "groupIndex": 2,
+      "chosenTimingModel": "small.en",
+      "smallScore": 24.001,
+      "baseScore": 24
+    },
+    {
+      "slate": 53,
+      "scene": "othravel-outro",
+      "groupIndex": 3,
+      "chosenTimingModel": "small.en",
+      "smallScore": 33.001,
+      "baseScore": 33
+    },
+    {
+      "slate": 53,
+      "scene": "othravel-outro",
+      "groupIndex": 4,
+      "chosenTimingModel": "small.en",
+      "smallScore": 15.001,
+      "baseScore": 15
+    },
+    {
+      "slate": 54,
+      "scene": "level-19",
+      "groupIndex": 0,
+      "chosenTimingModel": "small.en",
+      "smallScore": 27.001,
+      "baseScore": 27
+    },
+    {
+      "slate": 54,
+      "scene": "level-19",
+      "groupIndex": 1,
+      "chosenTimingModel": "small.en",
+      "smallScore": 39.001,
+      "baseScore": 39
+    },
+    {
+      "slate": 54,
+      "scene": "level-19",
+      "groupIndex": 2,
+      "chosenTimingModel": "small.en",
+      "smallScore": 36.001,
+      "baseScore": 33
+    },
+    {
+      "slate": 54,
+      "scene": "level-19",
+      "groupIndex": 3,
+      "chosenTimingModel": "small.en",
+      "smallScore": 33.001,
+      "baseScore": 33
+    },
+    {
+      "slate": 55,
+      "scene": "zarnvek",
+      "groupIndex": 0,
+      "chosenTimingModel": "small.en",
+      "smallScore": 21.001,
+      "baseScore": 18
+    },
+    {
+      "slate": 55,
+      "scene": "zarnvek",
+      "groupIndex": 1,
+      "chosenTimingModel": "small.en",
+      "smallScore": 27.001,
+      "baseScore": 27
+    },
+    {
+      "slate": 55,
+      "scene": "zarnvek",
+      "groupIndex": 2,
+      "chosenTimingModel": "small.en",
+      "smallScore": 54.001,
+      "baseScore": 51
+    },
+    {
+      "slate": 55,
+      "scene": "zarnvek",
+      "groupIndex": 3,
+      "chosenTimingModel": "small.en",
+      "smallScore": 15.001,
+      "baseScore": 15
+    },
+    {
+      "slate": 55,
+      "scene": "zarnvek",
+      "groupIndex": 4,
+      "chosenTimingModel": "small.en",
+      "smallScore": 12.001,
+      "baseScore": 12
+    },
+    {
+      "slate": 56,
+      "scene": "zarnvek-outro",
+      "groupIndex": 0,
+      "chosenTimingModel": "small.en",
+      "smallScore": 30.001,
+      "baseScore": 30
+    },
+    {
+      "slate": 56,
+      "scene": "zarnvek-outro",
+      "groupIndex": 1,
+      "chosenTimingModel": "small.en",
+      "smallScore": 39.001,
+      "baseScore": 39
+    },
+    {
+      "slate": 56,
+      "scene": "zarnvek-outro",
+      "groupIndex": 2,
+      "chosenTimingModel": "small.en",
+      "smallScore": 33.001,
+      "baseScore": 33
+    },
+    {
+      "slate": 56,
+      "scene": "zarnvek-outro",
+      "groupIndex": 3,
+      "chosenTimingModel": "base.en+marked-supplied-token-DTW",
+      "smallScore": 18.001,
+      "baseScore": 21
+    }
+  ],
+  "allWordDurationsPositive": true,
+  "monotonicWithinScenes": true,
+  "machineTimestampsNotSampleExactSilenceMeasurements": true,
+  "suppliedTokenTimingNotIndependentRecognition": true,
+  "suppliedTokenWordCount": 7
+}
