@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 import { measureLayoutDom, measureBrowserLayout, readLayoutVisibility, observeNativeLayoutFrame,
-  settleNativeLayoutFrames, nativeLayoutCallbackBudget } from './localization-browser-layout.mjs';
+  settleNativeLayoutFrames, nativeLayoutCallbackBudget, captureLayoutDocument, settleLayoutFonts, finishFiniteLayoutTransitions } from './localization-browser-layout.mjs';
 import { BrowserHostTimeout, withBrowserHostDeadline } from './localization-browser-lifecycle.mjs';
 
 const visible = () => ({ visibilityState: 'visible', hidden: false, hasFocus: true });
-const receipt = timestamp => ({ before: visible(), timestamp, timeOrigin: 1000, ...visible() });
-const settlementPhases = ['settle-fonts', 'settle-finite-transitions', 'settle-foreground-1',
+const receipt = timestamp => ({ before: { ...visible(), sameDocument: true, timeOrigin: 1000 }, timestamp, timeOrigin: 1000, sameDocument: true, ...visible() });
+const fixtureHandle = () => ({ async dispose() {} });
+const settlementPhases = ['settle-document', 'settle-fonts', 'settle-finite-transitions', 'settle-foreground-1',
   'settle-animation-frame-1', 'settle-foreground-2', 'settle-animation-frame-2', 'measurement', 'complete'];
 
 function readyPage(measured = { issues: [], visibleTextElements: 3 }) {
@@ -17,11 +18,14 @@ function readyPage(measured = { issues: [], visibleTextElements: 3 }) {
   return {
     calls,
     async bringToFront() { calls.push('foreground'); },
+    async evaluateHandle() { return fixtureHandle(); },
     async evaluate(fn) {
       calls.push(fn);
+      if (fn === settleLayoutFonts || fn === finishFiniteLayoutTransitions) return { before: true, after: true };
       if (fn === readLayoutVisibility) return visible();
       if (fn === observeNativeLayoutFrame) return receipt(++frame * 16);
-      return fn === measureLayoutDom ? measured : undefined;
+      if (fn === measureLayoutDom) { measured.documentIdentity = { sameDocumentBefore: true, sameDocumentAfter: true }; return measured; }
+      return undefined;
     },
   };
 }
@@ -40,7 +44,7 @@ function frameHost() {
   });
   return {
     state, clock,
-    observe: async () => observe(),
+    document, observe: async (held = { document }) => observe(held),
     pending: () => callbacks.length,
     requested: () => callbacks.length ? Promise.resolve() : new Promise(resolve => waiters.push(resolve)),
     deliver(timestamp) { assert.ok(callbacks.length, 'A callback must be requested first'); callbacks.shift()(timestamp); },
@@ -50,7 +54,7 @@ function frameHost() {
 function isolatedCandidate(candidate, calls) {
   const body = { textContent: 'Fixture text', querySelectorAll: () => [candidate] };
   const document = { body, documentElement: { scrollWidth: 844, lang: 'en' }, querySelectorAll: () => [] };
-  const result = vm.runInNewContext(`(${measureLayoutDom.toString()})()`, {
+  const result = vm.runInNewContext(`(${measureLayoutDom.toString()})({ document })`, {
     document, innerWidth: 844, innerHeight: 390,
     getComputedStyle(node) {
       if (node === body) return { fontFamily: 'fixture-font' };
@@ -113,7 +117,7 @@ test('font, finite-transition, frame, and measurement phases retain independent 
   assert.deepEqual(evidence.foreground, [visible(), visible()]);
   assert.deepEqual(evidence.nativeFrames, [receipt(16), receipt(32)]);
   assert.deepEqual(expected.nativeFrameSettlement, { foreground: evidence.foreground, frames: evidence.nativeFrames,
-    sameTimestampCallbacks: [], attempts: evidence.nativeFrameAttempts, callbackBudget: 32 });
+    sameTimestampCallbacks: [], attempts: evidence.nativeFrameAttempts, callbackBudget: 32, documentIdentity: evidence.documentIdentity });
   assert.deepEqual(evidence.nativeFrameAttempts.map(attempt => attempt.disposition), ['qualified', 'qualified']);
   assert.ok(Number.isFinite(Date.parse(evidence.layoutStartedAt)));
   assert.ok(Number.isFinite(Date.parse(evidence.layoutCompletedAt)));
@@ -131,25 +135,25 @@ test('an unresolved finite-transition call exposes its phase before failure and 
   let release, announce, call = 0;
   const pending = new Promise((_, reject) => { release = reject; });
   const reached = new Promise(resolve => { announce = resolve; });
-  const run = measureBrowserLayout({ evaluate: async () => {
+  const run = measureBrowserLayout({ async evaluateHandle() { return fixtureHandle(); }, evaluate: async () => {
     call++;
-    return call === 2 ? pending : undefined;
+    return call === 2 ? pending : { before: true, after: true };
   } }, { evidence, onPhase: phase => {
     phases.push(phase);
     if (phase === 'settle-finite-transitions') announce();
   } });
   await reached;
-  assert.equal(evidence.layoutPhases.length, 2);
+  assert.equal(evidence.layoutPhases.length, 3);
   assert.ok(evidence.layoutPhases[0].completedAt);
-  assert.equal(evidence.layoutPhases[1].completedAt, undefined);
+  assert.equal(evidence.layoutPhases[2].completedAt, undefined);
   assert.equal(evidence.layoutCompletedAt, undefined);
   release(Error('renderer call closed'));
   await assert.rejects(run, /renderer call closed/);
   assert.equal(call, 2);
-  assert.deepEqual(phases, ['settle-fonts', 'settle-finite-transitions']);
+  assert.deepEqual(phases, ['settle-document', 'settle-fonts', 'settle-finite-transitions']);
   assert.equal(evidence.layoutCompletedAt, undefined);
   assert.ok(evidence.layoutFailedAt);
-  assert.ok(evidence.layoutPhases[1].failedAt);
+  assert.ok(evidence.layoutPhases[2].failedAt);
 });
 
 test('the exact DOM measurement failure retains all prior settlement timings', async () => {
@@ -259,7 +263,7 @@ test('a missing callback after an equal-clock receipt still reaches the unchange
   assert.equal(page.calls.includes(measureLayoutDom), false);
 });
 
-for (const invalid of [{ timestamp: 99 }, { timestamp: NaN }, { timeOrigin: 2000 },
+for (const invalid of [{ timestamp: 99 }, { timestamp: NaN }, { sameDocument: false, timeOrigin: 2000 },
   { timeOrigin: NaN }, { hidden: true }, { before: { ...visible(), hidden: true } }]) {
   test(`duplicate-clock qualification never bypasses invalid native evidence: ${JSON.stringify(invalid)}`, async () => {
     const page = readyPage(), originalEvaluate = page.evaluate, evidence = {};
@@ -352,7 +356,7 @@ for (const missing of [1, 2]) test(`a missing native callback ${missing} remains
 });
 
 for (const invalid of [{ timestamp: NaN }, { timestamp: 8 }, { timeOrigin: NaN },
-  { timeOrigin: 2000 }, { before: { ...visible(), hidden: true } }, { hidden: true }]) {
+  { sameDocument: false, timeOrigin: 2000 }, { before: { ...visible(), hidden: true } }, { hidden: true }]) {
   test(`invalid second native receipt cannot establish layout readiness: ${JSON.stringify(invalid)}`, async () => {
     const page = readyPage(), originalEvaluate = page.evaluate, evidence = {};
     let frame = 0;
@@ -372,8 +376,9 @@ test('ordinary settlement and measured layout share the same strict frame-pair h
   const source = readFileSync(new URL('./localization-browser.mjs', import.meta.url), 'utf8');
   assert.match(source, /import \{ measureBrowserLayout, settleNativeLayoutFrames \} from '\.\/localization-browser-layout\.mjs'/);
   const ordinary = source.slice(source.indexOf('async function settle(page)'), source.indexOf('async function layout(page'));
-  assert.match(ordinary, /await document\.fonts\.ready/);
-  assert.match(ordinary, /animation\.finish\(\)/);
+  assert.doesNotMatch(ordinary, /document\.fonts|animation\.finish/);
+  assert.match(settleLayoutFonts.toString(), /await document\.fonts\.ready/);
+  assert.match(finishFiniteLayoutTransitions.toString(), /animation\.finish\(\)/);
   assert.match(ordinary, /return settleNativeLayoutFrames\(page\)/);
   assert.doesNotMatch(ordinary, /requestAnimationFrame|waitForTimeout|\.screenshot\s*\(/);
   assert.equal(typeof settleNativeLayoutFrames, 'function');
@@ -385,7 +390,9 @@ test('an already foreground page still waits for two genuine callback deliveries
   let reads = 0, activations = 0;
   const page = {
     async bringToFront() { activations++; assert.fail('An observed foreground page must not be reactivated'); },
+    async evaluateHandle() { return fixtureHandle(); },
     async evaluate(fn) {
+      if (fn === settleLayoutFonts || fn === finishFiniteLayoutTransitions) return { before: true, after: true };
       if (fn === readLayoutVisibility) { reads++; return visible(); }
       assert.equal(fn, observeNativeLayoutFrame); return host.observe();
     },
@@ -408,7 +415,9 @@ for (const initial of [{ visibilityState: 'hidden', hidden: true, hasFocus: fals
     const evidence = {}, calls = []; let state = initial, frame = 0;
     const page = {
       async bringToFront() { calls.push('activate'); state = visible(); },
-      async evaluate(fn) {
+      async evaluateHandle() { return fixtureHandle(); },
+    async evaluate(fn) {
+      if (fn === settleLayoutFonts || fn === finishFiniteLayoutTransitions) return { before: true, after: true };
         if (fn === readLayoutVisibility) { calls.push('visibility'); return { ...state }; }
         assert.equal(fn, observeNativeLayoutFrame); calls.push('frame'); return receipt(++frame * 16);
       },
@@ -430,7 +439,9 @@ for (const failedRead of [1, 2]) test(`visibility read failure ${failedRead} can
   const evidence = {}; let reads = 0, activations = 0, frames = 0;
   const page = {
     async bringToFront() { activations++; },
+    async evaluateHandle() { return fixtureHandle(); },
     async evaluate(fn) {
+      if (fn === settleLayoutFonts || fn === finishFiniteLayoutTransitions) return { before: true, after: true };
       if (fn === readLayoutVisibility) {
         if (++reads === failedRead) throw Error('visibility read failed');
         return { ...visible(), hasFocus: false };
@@ -445,7 +456,7 @@ for (const failedRead of [1, 2]) test(`visibility read failure ${failedRead} can
 });
 
 
-// Failure-evidence controls preserve all original tests above byte-for-byte.
+// Failure-evidence controls retain original failure semantics with actual Document identity.
 import * as failureEvidenceFs from 'node:fs';
 import failureEvidenceVm from 'node:vm';
 import { measureBrowserLayout as failureEvidenceMeasureBrowserLayout, measureLayoutDom as failureEvidenceMeasureLayoutDom,
@@ -454,11 +465,13 @@ import { measureBrowserLayout as failureEvidenceMeasureBrowserLayout, measureLay
 
 // Controlled host values only: these tests do not execute a native browser.
 const failureEvidenceVisible = () => ({ visibilityState: 'visible', hidden: false, hasFocus: true });
-const failureEvidenceReceipt = (timestamp, timeOrigin = 1000) => ({ before: failureEvidenceVisible(), timestamp, timeOrigin, ...failureEvidenceVisible() });
+const failureEvidenceReceipt = (timestamp, timeOrigin = 1000, sameDocument = true) => ({ before: { ...failureEvidenceVisible(), timeOrigin, sameDocument: true }, timestamp, timeOrigin, sameDocument, ...failureEvidenceVisible() });
 function failureEvidencePageFor(frames, { failMeasurement, beforeSecond } = {}) {
   let index = 0;
   const page = { measured: false, activations: 0, async bringToFront() { page.activations++; },
+    async evaluateHandle() { return fixtureHandle(); },
     async evaluate(fn) {
+      if (fn === settleLayoutFonts || fn === finishFiniteLayoutTransitions) return { before: true, after: true };
       if (fn === failureEvidenceReadLayoutVisibility) return failureEvidenceVisible();
       if (fn === failureEvidenceObserveNativeLayoutFrame) {
         if (index === 1) beforeSecond?.();
@@ -467,7 +480,7 @@ function failureEvidencePageFor(frames, { failMeasurement, beforeSecond } = {}) 
       if (fn === failureEvidenceMeasureLayoutDom) {
         page.measured = true;
         if (failMeasurement) throw failMeasurement;
-        return { issues: [], visibleTextElements: 3 };
+        return { issues: [], visibleTextElements: 3, documentIdentity: { sameDocumentBefore: true, sameDocumentAfter: true } };
       }
     } };
   return page;
@@ -479,11 +492,11 @@ async function failureEvidenceRejected(run) {
   return error;
 }
 
-test('layout failure evidence: omitted evidence retains both exact raw origins while same-document guard still rejects before DOM measurement', async () => {
+test('layout failure evidence: omitted evidence retains both exact raw origins while actual Document identity still rejects before DOM measurement', async () => {
   const first = 1797495673141.4, second = 1797495673141.5;
-  const page = failureEvidencePageFor([failureEvidenceReceipt(100, first), failureEvidenceReceipt(116, second)]);
+  const page = failureEvidencePageFor([failureEvidenceReceipt(100, first), failureEvidenceReceipt(116, second, false)]);
   const error = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(page));
-  assert.equal(error.message, 'Layout animation frames must belong to the same document');
+  assert.equal(error.message, 'Layout animation frames must belong to the same retained document');
   assert.equal(page.measured, false); assert.equal(page.activations, 0);
   const saved = failureEvidenceRead(error);
   assert.equal(saved, error.layoutEvidence);
@@ -500,7 +513,7 @@ test('layout failure evidence: omitted evidence retains both exact raw origins w
 });
 
 test('layout failure evidence: failure metadata is a snapshot rather than a live alias to the caller evidence', async () => {
-  const evidence = {}, frames = [failureEvidenceReceipt(100), failureEvidenceReceipt(116, 2000)];
+  const evidence = {}, frames = [failureEvidenceReceipt(100), failureEvidenceReceipt(116, 2000, false)];
   const error = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(failureEvidencePageFor(frames), { evidence }));
   const saved = failureEvidenceRead(error);
   frames[1].timeOrigin = 9000; evidence.nativeFrameAttempts[0].disposition = 'mutated'; evidence.layoutPhases.length = 0;
@@ -546,13 +559,13 @@ test('layout failure evidence: an Error attachment trap cannot introduce a cycle
 
 test('layout failure evidence: snapshot capture failure cannot replace the unchanged same-document error', async () => {
   const evidence = {};
-  const page = failureEvidencePageFor([failureEvidenceReceipt(16), failureEvidenceReceipt(32, 2000)], { beforeSecond() {
+  const page = failureEvidencePageFor([failureEvidenceReceipt(16), failureEvidenceReceipt(32, 2000, false)], { beforeSecond() {
     evidence.nativeFrameAttempts = new Proxy(evidence.nativeFrameAttempts, {
       getOwnPropertyDescriptor() { throw new Error('metadata capture failed'); },
     });
   } });
   const error = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(page, { evidence }));
-  assert.equal(error.message, 'Layout animation frames must belong to the same document');
+  assert.equal(error.message, 'Layout animation frames must belong to the same retained document');
   assert.equal(failureEvidenceRead(error), undefined); assert.equal(page.measured, false);
 });
 
@@ -568,11 +581,11 @@ test('layout failure evidence: unprintable original object and primitive throws 
 
 test('layout failure evidence: snapshot never invokes unrelated getters/toJSON and cannot retain cycles', async () => {
   let called = 0;
-  const second = failureEvidenceReceipt(32, 2000); second.self = second; second.before = second;
+  const second = failureEvidenceReceipt(32, 2000, false); second.self = second; second.before = second;
   Object.defineProperty(second, 'toJSON', { get() { called++; throw new Error('must not execute'); } });
   const error = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(failureEvidencePageFor([failureEvidenceReceipt(16), second])));
   const saved = failureEvidenceRead(error);
-  assert.equal(error.message, 'Layout animation frames must belong to the same document');
+  assert.equal(error.message, 'Layout animation frames must belong to the same retained document');
   assert.equal(called, 0); assert.doesNotThrow(() => JSON.stringify(saved));
   assert.equal(saved.nativeFrameAttempts[1].frame.timeOrigin, 2000);
   assert.equal(saved.nativeFrameAttempts[1].frame.self, undefined);
@@ -593,7 +606,7 @@ test('layout failure evidence: diagnostic strings/arrays and final UTF-8 evidenc
   const error = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(page, { evidence }));
   assert.equal(error, original);
   const saved = failureEvidenceRead(error);
-  assert.equal(saved.truncated, true); assert.equal(saved.layoutPhases.length, 67); assert.equal(saved.nativeFrameAttempts.length, 32);
+  assert.equal(saved.truncated, true); assert.equal(saved.layoutPhases.length, 68); assert.equal(saved.nativeFrameAttempts.length, 32);
   assert.ok(saved.layoutPhases.every(p => (!p.phase || p.phase.length <= 256) && (!p.error || p.error.length <= 256)));
   assert.ok(new TextEncoder().encode(JSON.stringify(saved)).byteLength <= failureEvidenceByteLimit);
 });
@@ -601,7 +614,7 @@ test('layout failure evidence: diagnostic strings/arrays and final UTF-8 evidenc
 for (const [invalid, message] of [
   [{ timestamp: 99 }, /timestamps must not decrease/],
   [{ timestamp: NaN }, /timestamp must be finite/],
-  [{ timeOrigin: 2000 }, /same document/],
+  [{ sameDocument: false, timeOrigin: 2000 }, /same retained document/],
   [{ timeOrigin: NaN }, /time origin must be finite/],
   [{ hidden: true }, /observed document visibility/],
   [{ before: { ...failureEvidenceVisible(), hidden: true } }, /observed document visibility/],
@@ -630,7 +643,7 @@ function failureEvidenceActualOnFailure(entry, report, saved) {
 }
 
 test('layout failure evidence: actual harness onFailure saves bounded raw pair on the failure and entry before later diagnostic errors', async () => {
-  const first = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(failureEvidencePageFor([failureEvidenceReceipt(16), failureEvidenceReceipt(32, 2000)])));
+  const first = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(failureEvidencePageFor([failureEvidenceReceipt(16), failureEvidenceReceipt(32, 2000, false)])));
   const entry = { locale: 'zh', profile: 'portrait' }, report = { mode: 'full', errors: [], passed: true }, saved = [];
   const fail = failureEvidenceActualOnFailure(entry, report, saved);
   fail(first, { kind: 'case-error', phase: 'legal-terms/desktop-keyboard-end', error: String(first) });
@@ -638,7 +651,7 @@ test('layout failure evidence: actual harness onFailure saves bounded raw pair o
   assert.deepEqual(report.errors[0].layoutEvidence.nativeFrameAttempts.map(a => a.frame.timeOrigin), [1000, 2000]);
   assert.equal(entry.layoutFailureEvidence, failureEvidenceRead(first));
   assert.deepEqual(saved[0].errors[0].layoutEvidence.nativeFrameAttempts.map(a => a.frame.timeOrigin), [1000, 2000]);
-  const second = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(failureEvidencePageFor([failureEvidenceReceipt(16), failureEvidenceReceipt(32, 3000)])));
+  const second = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(failureEvidencePageFor([failureEvidenceReceipt(16), failureEvidenceReceipt(32, 3000, false)])));
   fail(second, { kind: 'diagnostic-error', phase: 'diagnostic-capture', error: String(second) });
   assert.equal(entry.layoutFailureEvidence, failureEvidenceRead(first));
   assert.equal(report.errors[1].layoutEvidence.nativeFrameAttempts[1].frame.timeOrigin, 3000);

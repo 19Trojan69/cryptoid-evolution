@@ -225,3 +225,67 @@ pass in an isolated Node fixture. They do not recover the previous missing pair,
 identify a native cause, establish browser/physical-device acceptance or override
 the failed full matrix. New candidate checks remain mandatory before any release;
 all earlier failed artifacts and open hearing findings remain preserved.
+
+## Retain the actual Document during layout verification
+
+Mandatory run `50017242587`, from verifier parent `40a3014` and CI source
+`91c09116150f782f1b1816185dd8c7f48fd3ae3d`, retained a different WebKit failure:
+Czech landscape Admin layout callbacks had native clocks `50894` and `50910`,
+with raw origins `1797499597675` and `1797499597676`. Both receipts were visible,
+focused and needed no activation. The old verifier rejected the one-millisecond
+origin difference. Its receipts contain no actual Document reference, so they
+cannot establish whether navigation happened. The earlier Chinese raw pair is
+still unavailable. Neither failure is relabeled as a proved browser defect.
+
+The numeric origin was an unreliable identity proxy. Official Playwright 1.65.2
+declares WebKit 27.2/revision 2388 and pins upstream
+[`5b391e6d3b14d549908dad2c6695999291313f30`](https://github.com/microsoft/playwright/blob/v1.65.2/browser_patches/webkit/UPSTREAM_CONFIG.sh).
+That source's
+[`Performance::timeOrigin()`](https://github.com/WebKit/WebKit/blob/5b391e6d3b14d549908dad2c6695999291313f30/Source/WebCore/page/Performance.cpp#L164)
+recomputes a wall-clock approximation on every getter. Its
+[`GenericTimeMixin::approximate()`](https://github.com/WebKit/WebKit/blob/5b391e6d3b14d549908dad2c6695999291313f30/Source/WTF/wtf/GenericTimeMixin.h#L115)
+samples both current clocks. Official [WebKit bug 258572](https://bugs.webkit.org/show_bug.cgi?id=258572)
+records same-page origin drift and identifies that recomputation. This supports
+repairing the proxy, without proving the cause of either failed case.
+[HR-Time sections 4 and 7.2](https://www.w3.org/TR/2026/WD-hr-time-3-20261106/)
+define a stored time origin and initialized monotonic epoch; this repair does
+not claim that changing origins are intended specification behavior. The pinned
+source already includes the rounded return type from the separate
+[May 2026 precision-conversion fix](https://github.com/WebKit/WebKit/commit/086636ae5104545f47d901c6dc6ee634ca547a3b).
+
+The verifier now retains one plain `JSHandle` wrapper containing the actual
+Document before fonts settle. Every evaluation uses the current page context
+and the original wrapper. Font readiness, finite transitions, every native
+callback attempt and final DOM measurement check actual object equality.
+Both the pre-request and delivered-callback identity observations must be
+exactly true, including ignored equal-clock attempts. Navigation, disposed or
+wrong-context handles and a different actual Document fail closed; there is no
+reacquisition. A plain wrapper avoids automatic DOM-node handle adoption.
+Official [Playwright handle documentation](https://github.com/microsoft/playwright/blob/v1.65.2/docs/src/api/class-jshandle.md)
+and [context guards](https://github.com/microsoft/playwright/blob/v1.65.2/packages/playwright-core/src/server/javascript.ts#L266)
+describe that reference/context lifetime.
+
+Finite raw origins before and after callbacks remain exact diagnostic evidence;
+origin changes are explicitly recorded. Two strictly increasing real native
+callback clocks, the 32-callback budget, existing 180-second lifecycle deadline,
+fonts, glyphs, scroll and input gates remain mandatory. There is no timer frame
+substitute, changed browser pin or new rendering flag. The wrapper is disposed
+after completed success or failure; disposal failure cannot replace an earlier
+error or make a successful settlement pass. Blocked operations remain owned by
+the existing deadline and context cleanup. Bounded failure snapshots include
+observed identity booleans and raw origins. The explicit phase cap is now
+`2 * 32 + 4 = 68` for the single capture phase, still under the 64 KiB bound.
+
+The regular harness additionally requires a native positive measurement plus
+isolated navigation, disposed-handle, wrong-context and different-Document
+negative controls. Aggregation rejects omitted or inconsistent control evidence.
+The navigation control counts two host frame evaluations, with only the first
+native callback delivered before navigation makes the retained wrapper unusable.
+This is distinct from claiming two native requests in that rejected fixture.
+
+Local preparation passed 304 focused controlled Node tests, including a complete
+32-attempt/68-phase untruncated failure trace below 64 KiB. These fixtures do not
+establish native browser behavior. The new regular native controls and a fresh
+complete 114-case/142-playback candidate run remain required; they were not run
+during this preparation. Chromium's native scheduling cause, physical-device
+acceptance, personal listening and publication remain unresolved.

@@ -1,5 +1,7 @@
 /** Runs synchronously in the browser; all measurements remain in CSS pixels. */
-export function measureLayoutDom() {
+export function measureLayoutDom(held) {
+  const sameDocumentBefore = document === held?.document;
+  if (!sameDocumentBefore) throw Error('Layout measurement requires the retained document');
   const exclusions = { decorativeBinary: new Set(), screenReaderOnly: new Set() };
   const clippedAccessibleLabel = element => {
     for (let node = element; node; node = node.parentElement) {
@@ -111,11 +113,14 @@ export function measureLayoutDom() {
   }
   if (document.documentElement.scrollWidth > innerWidth + 3)
     issues.push({ type: 'document-horizontal-overflow', width: innerWidth, documentWidth: document.documentElement.scrollWidth });
-  return { width: innerWidth, documentWidth: document.documentElement.scrollWidth, issues, scrollBoxMeasurements, visibleTextElements,
+  const measured = { width: innerWidth, documentWidth: document.documentElement.scrollWidth, issues, scrollBoxMeasurements, visibleTextElements,
     visibilityPreflight,
     language: document.documentElement.lang, fontFamily: getComputedStyle(root).fontFamily,
     nonPaintedOrDecorativeNodes: { screenReaderOnly: exclusions.screenReaderOnly.size, decorativeBinary: exclusions.decorativeBinary.size },
     replacementCharacter: root.textContent.includes('\uFFFD') };
+  const sameDocumentAfter = document === held.document;
+  if (!sameDocumentAfter) throw Error('Layout measurement changed the retained document');
+  return { documentIdentity: { sameDocumentBefore, sameDocumentAfter }, ...measured };
 }
 
 /** Read actual document state without changing focus, styles, or scroll. */
@@ -123,17 +128,42 @@ export function readLayoutVisibility() {
   return { visibilityState: document.visibilityState, hidden: document.hidden, hasFocus: document.hasFocus() };
 }
 
-/** One real callback per host evaluation; never replace a missing frame with a timer. */
-export function observeNativeLayoutFrame() {
-  const visibility = () => ({ visibilityState: document.visibilityState, hidden: document.hidden, hasFocus: document.hasFocus() });
-  const before = visibility();
+/** A plain wrapper retains the actual Document without cross-context DOM-node adoption. */
+export function captureLayoutDocument() { return { document }; }
+
+export async function settleLayoutFonts(held) {
+  const before = document === held?.document;
+  if (!before) return { before, after: document === held?.document };
+  await document.fonts.ready;
+  const after = document === held.document;
+  return { before, after };
+}
+
+export function finishFiniteLayoutTransitions(held) {
+  const before = document === held?.document;
+  if (!before) return { before, after: document === held?.document };
+  for (const animation of document.getAnimations()) {
+    if (animation.playState === 'running' && Number.isFinite(animation.effect?.getComputedTiming().endTime)) {
+      try { animation.finish(); } catch { /* Keep the original non-finishable lifecycle. */ }
+    }
+  }
+  const after = document === held.document;
+  return { before, after };
+}
+
+/** One real callback per current-page evaluation; never replace a missing frame with a timer. */
+export function observeNativeLayoutFrame(held) {
+  const observe = () => ({ visibilityState: document.visibilityState, hidden: document.hidden,
+    hasFocus: document.hasFocus(), sameDocument: document === held?.document, timeOrigin: performance.timeOrigin });
+  const before = observe();
+  if (before.sameDocument !== true) throw Error('Layout animation frame requires the retained document');
+  if (!Number.isFinite(before.timeOrigin)) throw Error('Layout document time origin must be finite');
   if (before.visibilityState !== 'visible' || before.hidden !== false)
     throw Error('Layout animation frame requires a visible document');
   return new Promise((resolve, reject) => {
     requestAnimationFrame(timestamp => {
-      try {
-        resolve({ before, timestamp, timeOrigin: performance.timeOrigin, ...visibility() });
-      } catch (error) { reject(error); }
+      try { resolve({ before, timestamp, ...observe() }); }
+      catch (error) { reject(error); }
     });
   });
 }
@@ -142,21 +172,23 @@ const requireVisibleLayoutState = state => {
   if (state?.visibilityState !== 'visible' || state?.hidden !== false || typeof state?.hasFocus !== 'boolean')
     throw Error('Layout measurement requires observed document visibility and focus state');
 };
+const requireSameLayoutDocument = state => {
+  if (state?.sameDocument !== true) throw Error('Layout animation frames must belong to the same retained document');
+  if (!Number.isFinite(state.timeOrigin)) throw Error('Layout document time origin must be finite');
+};
+const requireLayoutDocumentStep = (state, phase) => {
+  if (state?.before !== true) throw Error(`Layout ${phase} require the retained document`);
+  if (state?.after !== true) throw Error(`Layout ${phase} changed the retained document`);
+};
 
 export const nativeLayoutCallbackBudget = 32;
 
-/** Qualify two increasing native clocks; equal-clock callbacks never count as the second frame. */
-export async function settleNativeLayoutFrames(page, { evidence = {}, step = (_phase, run) => run() } = {}) {
-  evidence.foreground = [];
-  evidence.nativeFrames = [];
-  evidence.sameTimestampCallbacks = [];
-  evidence.nativeFrameAttempts = [];
+async function settleRetainedLayoutFrames(page, held, evidence, step) {
   while (evidence.nativeFrames.length < 2 && evidence.nativeFrameAttempts.length < nativeLayoutCallbackBudget) {
     const attempt = { index: evidence.nativeFrameAttempts.length + 1, disposition: 'pending',
       activationNeeded: null, activationRequested: false, activationPerformed: false };
     evidence.nativeFrameAttempts.push(attempt);
     await step(`settle-foreground-${attempt.index}`, async () => {
-      // Re-observe every request; activate only when the actual page needs it.
       const initial = await page.evaluate(readLayoutVisibility);
       attempt.initialForeground = initial;
       attempt.activationNeeded = initial?.visibilityState !== 'visible'
@@ -172,15 +204,20 @@ export async function settleNativeLayoutFrames(page, { evidence = {}, step = (_p
       requireVisibleLayoutState(observed);
     });
     await step(`settle-animation-frame-${attempt.index}`, async () => {
-      const frame = await page.evaluate(observeNativeLayoutFrame);
+      // Use the CURRENT page context with the one original plain wrapper handle.
+      // Stale/disposed/wrong-context handles fail; never recapture a new document.
+      const frame = await page.evaluate(observeNativeLayoutFrame, held);
       attempt.frame = frame;
       requireVisibleLayoutState(frame?.before);
       requireVisibleLayoutState(frame);
+      requireSameLayoutDocument(frame?.before);
+      requireSameLayoutDocument(frame);
       if (!Number.isFinite(frame.timestamp)) throw Error('Layout frame timestamp must be finite');
-      if (!Number.isFinite(frame.timeOrigin)) throw Error('Layout document time origin must be finite');
       const first = evidence.nativeFrames[0];
-      if (first && frame.timeOrigin !== first.timeOrigin)
-        throw Error('Layout animation frames must belong to the same document');
+      // Raw origins remain evidence. WebKit recomputes a wall-clock approximation
+      // per getter, so numeric equality cannot establish actual Document identity.
+      attempt.timeOriginObservation = { changedDuringCallback: frame.timeOrigin !== frame.before.timeOrigin,
+        changedSinceFirstQualified: !!first && frame.timeOrigin !== first.timeOrigin };
       if (first && frame.timestamp < first.timestamp)
         throw Error('Layout animation frame timestamps must not decrease');
       if (first && frame.timestamp === first.timestamp) {
@@ -197,7 +234,46 @@ export async function settleNativeLayoutFrames(page, { evidence = {}, step = (_p
     throw Error('Layout native callback budget exhausted before two increasing frame timestamps');
   return { foreground: evidence.foreground, frames: evidence.nativeFrames,
     sameTimestampCallbacks: evidence.sameTimestampCallbacks, attempts: evidence.nativeFrameAttempts,
-    callbackBudget: nativeLayoutCallbackBudget };
+    callbackBudget: nativeLayoutCallbackBudget, documentIdentity: evidence.documentIdentity };
+}
+
+async function inSettledLayoutDocument(page, { evidence, step }, measure) {
+  evidence.foreground = [];
+  evidence.nativeFrames = [];
+  evidence.sameTimestampCallbacks = [];
+  evidence.nativeFrameAttempts = [];
+  const identity = evidence.documentIdentity = { method: 'retained-document-reference/current-page-context',
+    acquired: false, disposeRequested: false, disposed: false };
+  let held, failed = false;
+  try {
+    held = await step('settle-document', () => page.evaluateHandle(captureLayoutDocument));
+    identity.acquired = true;
+    await step('settle-fonts', async () => {
+      identity.fonts = await page.evaluate(settleLayoutFonts, held);
+      requireLayoutDocumentStep(identity.fonts, 'fonts');
+    });
+    await step('settle-finite-transitions', async () => {
+      identity.transitions = await page.evaluate(finishFiniteLayoutTransitions, held);
+      requireLayoutDocumentStep(identity.transitions, 'transitions');
+    });
+    const settlement = await settleRetainedLayoutFrames(page, held, evidence, step);
+    return measure ? await measure(held, settlement) : settlement;
+  } catch (error) { failed = true; throw error; }
+  finally {
+    if (held) {
+      identity.disposeRequested = true;
+      try { await held.dispose(); identity.disposed = true; }
+      catch (error) {
+        try { identity.disposeError = String(error).slice(0, 256); } catch { identity.disposeError = 'Document handle disposal failed'; }
+        if (!failed) throw error;
+      }
+    }
+  }
+}
+
+/** One retained actual Document covers fonts, finite transitions and every real callback. */
+export async function settleNativeLayoutFrames(page, { evidence = {}, step = (_phase, run) => run() } = {}) {
+  return inSettledLayoutDocument(page, { evidence, step });
 }
 
 const layoutFailureSnapshots = new WeakMap();
@@ -228,8 +304,9 @@ function retainLayoutFailureEvidence(error, evidence) {
       return result;
     };
     const visibility = source => scalars(source, ['visibilityState', 'hidden', 'hasFocus'], 64);
-    const frame = source => ({ ...scalars(source, ['timestamp', 'timeOrigin', 'visibilityState', 'hidden', 'hasFocus'], 64),
-      ...(own(source, 'before') === undefined ? {} : { before: visibility(own(source, 'before')) }) });
+    const documentState = source => scalars(source, ['timeOrigin', 'sameDocument', 'visibilityState', 'hidden', 'hasFocus'], 64);
+    const frame = source => ({ ...scalars(source, ['timestamp', 'timeOrigin', 'sameDocument', 'visibilityState', 'hidden', 'hasFocus'], 64),
+      ...(own(source, 'before') === undefined ? {} : { before: documentState(own(source, 'before')) }) });
     const array = (key, limit, copy) => {
       const source = own(evidence, key);
       if (!Array.isArray(source)) return undefined;
@@ -240,7 +317,10 @@ function retainLayoutFailureEvidence(error, evidence) {
     };
     const snapshot = { schemaVersion: 1, bounded: true,
       ...scalars(evidence, ['layoutStartedAt', 'layoutCompletedAt', 'layoutFailedAt', 'layoutElapsedMs'], 64),
-      layoutPhases: array('layoutPhases', 2 * nativeLayoutCallbackBudget + 3, source => scalars(source,
+      documentIdentity: { ...scalars(own(evidence, 'documentIdentity'), ['method', 'acquired', 'disposeRequested', 'disposed', 'disposeError']),
+        fonts: scalars(own(own(evidence, 'documentIdentity'), 'fonts'), ['before', 'after']),
+        transitions: scalars(own(own(evidence, 'documentIdentity'), 'transitions'), ['before', 'after']) },
+      layoutPhases: array('layoutPhases', 2 * nativeLayoutCallbackBudget + 4, source => scalars(source,
         ['phase', 'startedAt', 'completedAt', 'failedAt', 'elapsedMs', 'error'])),
       foreground: array('foreground', 2, visibility), nativeFrames: array('nativeFrames', 2, frame),
       sameTimestampCallbacks: array('sameTimestampCallbacks', nativeLayoutCallbackBudget, source => ({
@@ -249,7 +329,8 @@ function retainLayoutFailureEvidence(error, evidence) {
         ...scalars(source, ['index', 'disposition', 'activationNeeded', 'activationRequested', 'activationPerformed'], 64),
         ...(own(source, 'initialForeground') === undefined ? {} : { initialForeground: visibility(own(source, 'initialForeground')) }),
         ...(own(source, 'foreground') === undefined ? {} : { foreground: visibility(own(source, 'foreground')) }),
-        ...(own(source, 'frame') === undefined ? {} : { frame: frame(own(source, 'frame')) }) })) };
+        ...(own(source, 'frame') === undefined ? {} : { frame: frame(own(source, 'frame')) }),
+        ...(own(source, 'timeOriginObservation') === undefined ? {} : { timeOriginObservation: scalars(own(source, 'timeOriginObservation'), ['changedDuringCallback', 'changedSinceFirstQualified']) }) })) };
     snapshot.truncated = truncated;
     if (new TextEncoder().encode(JSON.stringify(snapshot)).byteLength > layoutFailureEvidenceByteLimit) return;
     const freeze = value => {
@@ -291,20 +372,13 @@ export async function measureBrowserLayout(page, { evidence = {}, onPhase = () =
     }
   };
   try {
-    await step('settle-fonts', () => page.evaluate(async () => { await document.fonts.ready; }));
-    await step('settle-finite-transitions', () => page.evaluate(() => {
-      for (const animation of document.getAnimations()) {
-        if (animation.playState === 'running' && Number.isFinite(animation.effect?.getComputedTiming().endTime)) {
-          try { animation.finish(); } catch { /* Keep the original non-finishable lifecycle. */ }
-        }
-      }
-    }));
-    // Host-separated requests avoid nesting the successor inside a callback.
-    // Two increasing native frames remain mandatory, with a visible foreground
-    // precondition before each. The existing host deadline still owns failure.
-    const settlement = await settleNativeLayoutFrames(page, { evidence, step });
-    const measured = await step('measurement', () => page.evaluate(measureLayoutDom));
-    measured.nativeFrameSettlement = settlement;
+    const measured = await inSettledLayoutDocument(page, { evidence, step }, async (held, settlement) => {
+      const result = await step('measurement', () => page.evaluate(measureLayoutDom, held));
+      if (result?.documentIdentity?.sameDocumentBefore !== true || result?.documentIdentity?.sameDocumentAfter !== true)
+        throw Error('Layout measurement requires the same retained document');
+      result.nativeFrameSettlement = settlement;
+      return result;
+    });
     evidence.layoutCompletedAt = new Date().toISOString();
     evidence.layoutElapsedMs = Date.now() - started;
     onPhase('complete', evidence);
