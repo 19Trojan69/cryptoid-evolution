@@ -1,4 +1,4 @@
-name: Isolated Block 05 upstream Playwright 1.66 Chromium portrait control
+name: Isolated Block 05 idempotent foreground Chromium portrait control
 
 on:
   push:
@@ -40,67 +40,63 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24'
-      - name: Bind the candidate and disclose the exact upstream dependency control
+      - name: Bind original candidate and isolated foreground hypothesis
         working-directory: candidate
         run: |
           python - <<'PY'
           import hashlib,json,os,pathlib,subprocess
-          root=pathlib.Path.cwd()
-          tools=root.parent/'diagnostic-tools/.github/diagnostics'
-          git=lambda *args:subprocess.check_output(['git',*args],cwd=root).decode().strip()
-          expected='f078d5d6ed907be669f19f1068fe51320bda88f3'
-          tree='2f5d30212bcd7702c610fd69d1cfdca1029bb4e1'
-          assert git('rev-parse','HEAD')==expected
-          assert git('rev-parse','HEAD^{tree}')==tree
-          assert git('status','--porcelain','--untracked-files=no')==''
+          root=pathlib.Path.cwd();tools=root.parent/'diagnostic-tools/.github/diagnostics'
+          control=json.loads((tools/'idempotent-foreground-control-binding.json').read_text())
           observer=json.loads((tools/'admin-observer-base-binding.json').read_text())
-          upstream=json.loads((tools/'upstream-playwright-base-binding.json').read_text())
-          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-          for binding,patch_name in [(observer,'block05-admin-observer.patch'),(upstream,'block05-upstream-playwright.patch')]:
-              target=root/binding['path'];patch=tools/patch_name
-              assert binding['baseCommit']==expected and binding['baseTree']==tree
-              assert sha(target)==binding['baseSha256']
-              assert sha(patch)==binding['patchSha256']
+          expected=control['baseCommit'];tree=control['baseTree'];git=lambda *args:subprocess.check_output(['git',*args],cwd=root).decode().strip()
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          assert git('rev-parse','HEAD')==expected and git('rev-parse','HEAD^{tree}')==tree
+          assert git('status','--porcelain','--untracked-files=no')==''
+          targets=[observer]+control['targets']
+          for item in targets:assert sha((root/item['path']).read_bytes())==item['baseSha256']
+          for name,expected_hash in [('block05-admin-observer.patch',observer['patchSha256']),('block05-idempotent-foreground.patch',control['patchSha256'])]:
+              patch=tools/name;assert sha(patch.read_bytes())==expected_hash
               subprocess.run(['git','apply','--check',str(patch)],cwd=root,check=True)
               subprocess.run(['git','apply',str(patch)],cwd=root,check=True)
-              assert sha(target)==binding['proposedSha256']
-          expected_targets=sorted([observer['path'],upstream['path']])
-          assert git('diff','--name-only').splitlines()==expected_targets
-          package_base=subprocess.check_output(['git','show',expected+':'+upstream['path']],cwd=root).decode()
-          assert package_base.count('"playwright": "1.65.2"')==1
-          assert (root/upstream['path']).read_text()==package_base.replace('"playwright": "1.65.2"','"playwright": "1.66.0"',1)
-          guard_names=['localization-browser-lifecycle.mjs','localization-browser-layout.mjs',
-                       'localization-browser-scroll.mjs','localization-browser-aggregate.mjs',
-                       'localization-browser-fonts.mjs','localization-browser-stall-diagnostic.mjs']
+          for item in targets:assert sha((root/item['path']).read_bytes())==item['proposedSha256']
+          assert git('diff','--name-only').splitlines()==sorted(item['path'] for item in targets)
+          package=(root/control['packageSource']['path']).read_bytes()
+          assert sha(package)==control['packageSource']['sha256']
+          assert package==subprocess.check_output(['git','show',expected+':frontend/package.json'],cwd=root)
+          assert json.loads(package)['devDependencies']['playwright']=='1.65.2'
+          native=[]
+          for block in control['unchangedBlocks']:
+              current=(root/block['path']).read_text();original=subprocess.check_output(['git','show',expected+':'+block['path']],cwd=root).decode()
+              def selected(text):
+                  start=block['startAnchorInclusive'];end=block['endAnchorExclusive']
+                  assert text.count(start)==1 and text.count(end)==1
+                  pos=text.index(start);return text[pos:text.index(end,pos)].encode()
+              old,new=selected(original),selected(current)
+              assert old==new and len(new)==block['bytes'] and sha(new)==block['sha256']
+              native.append({'name':block['name'],'path':block['path'],'bytes':len(new),'sha256':sha(new),'baseAndProposedByteIdentical':True})
           guards={}
-          for name in guard_names:
-              p='frontend/scripts/'+name;current=(root/p).read_bytes()
-              assert current==subprocess.check_output(['git','show',expected+':'+p],cwd=root)
-              guards[p]=hashlib.sha256(current).hexdigest()
+          for name in ['localization-browser-lifecycle.mjs','localization-browser-scroll.mjs','localization-browser-aggregate.mjs','localization-browser-fonts.mjs','localization-browser-stall-diagnostic.mjs']:
+              path='frontend/scripts/'+name;current=(root/path).read_bytes()
+              assert current==subprocess.check_output(['git','show',expected+':'+path],cwd=root)
+              guards[path]=sha(current)
           locks={}
-          for p in ['frontend/yarn.lock','backend/package-lock.json']:
-              current=(root/p).read_bytes()
-              assert current==subprocess.check_output(['git','show',expected+':'+p],cwd=root)
-              locks[p]=hashlib.sha256(current).hexdigest()
+          for path in ['frontend/yarn.lock','backend/package-lock.json']:
+              current=(root/path).read_bytes();assert current==subprocess.check_output(['git','show',expected+':'+path],cwd=root);locks[path]=sha(current)
           out=root/'diagnostic-results';out.mkdir()
-          diff=subprocess.check_output(['git','diff','--no-ext-diff'],cwd=root)
-          (out/'instrumentation.diff').write_bytes(diff)
-          report={'diagnosticOnly':True,'releaseAcceptance':False,'doesNotReplaceFailedRuns':True,
-                  'diagnosticRunCommit':os.environ['GITHUB_SHA'],'candidateCommit':expected,
-                  'candidateTreeBeforeInstrumentation':tree,'candidateTreeVerifiedBeforeInstrumentation':True,
-                  'instrumentation':{'targets':[observer,upstream]},
-                  'instrumentationDiffSha256':hashlib.sha256(diff).hexdigest(),
-                  'unchangedGateFiles':guards,'unchangedTrackedLockFilesBeforeInstall':locks,
-                  'sourcePatchLockFilesChanged':False,'sourcePatchPhase':'before-normal-npm-install',
-                  'lifecycleMs':180000,'nativeQualifiedFrames':2,'nativeCallbackBudget':32,
-                  'requiredPortraitLanguages':19,'harnessSourceCommitRemainsActualDiagnosticRunCommit':True,
-                  'control':'official-upstream-Playwright-1.66.0-dependency-in-original-new-headless-mode',
-                  'declaredDependencyOverride':upstream,'browserDistribution':'chromium-new-headless',
-                  'chromiumHeadless':True,'headedPatchApplied':False,'gdbActivated':False,
+          diff=subprocess.check_output(['git','diff','--no-ext-diff'],cwd=root);(out/'instrumentation.diff').write_bytes(diff)
+          report={'diagnosticOnly':True,'releaseAcceptance':False,'doesNotReplaceFailedRuns':True,'diagnosticRunCommit':os.environ['GITHUB_SHA'],
+                  'candidateCommit':expected,'candidateTreeBeforeInstrumentation':tree,'candidateTreeVerifiedBeforeInstrumentation':True,
+                  'instrumentation':{'targets':targets,'foregroundPatchSha256':control['patchSha256']},'controlBinding':control,
+                  'instrumentationDiffSha256':sha(diff),'unchangedGateFiles':guards,'unchangedNativeBlocks':native,
+                  'unchangedTrackedLockFilesBeforeInstall':locks,'sourcePatchLockFilesChanged':False,'sourcePatchPhase':'before-normal-npm-install',
+                  'originalPackageJsonSha256':sha(package),'originalPlaywright':'1.65.2','packageUpgradeApplied':False,
+                  'lifecycleMs':180000,'nativeQualifiedFrames':2,'nativeCallbackBudget':32,'requiredPortraitLanguages':19,
+                  'harnessSourceCommitRemainsActualDiagnosticRunCommit':True,'control':'idempotent-real-foreground-activation-only',
+                  'browserDistribution':'chromium-new-headless','chromiumHeadless':True,'headedPatchApplied':False,'gdbActivated':False,
                   'internalNativeCauseClaimed':False}
           (out/'candidate-instrumentation-binding.json').write_text(json.dumps(report,indent=2)+'\n')
           PY
-      - name: Install the declared upstream dependency and its pinned Chromium
+      - name: Install original declared dependencies and pinned Chromium
         working-directory: candidate
         run: |
           npm install --prefix frontend --include=optional --ignore-scripts --no-audit --no-fund
@@ -110,109 +106,80 @@ jobs:
           npx playwright install --with-deps chromium
           sudo apt-get update
           sudo apt-get install -y fonts-noto-core fonts-noto-cjk binutils
-      - name: Verify official tarball integrity and every installed package file
+      - name: Verify original package integrity and full post-install source state
         working-directory: candidate
         run: |
           python - <<'PY'
           import base64,hashlib,io,json,pathlib,subprocess,tarfile,urllib.request
           root=pathlib.Path.cwd();tools=root.parent/'diagnostic-tools/.github/diagnostics'
-          binding=json.loads((tools/'upstream-playwright-base-binding.json').read_text())
-          observer=json.loads((tools/'admin-observer-base-binding.json').read_text())
-          expected=binding['baseCommit'];git=lambda *args:subprocess.check_output(['git',*args],cwd=root).decode().strip()
-          git_bytes=lambda *args:subprocess.check_output(['git',*args],cwd=root)
-          sha=lambda data:hashlib.sha256(data).hexdigest()
+          control=json.loads((tools/'idempotent-foreground-control-binding.json').read_text())
+          observer=json.loads((tools/'admin-observer-base-binding.json').read_text());targets=[observer]+control['targets']
+          expected=control['baseCommit'];git=lambda *args:subprocess.check_output(['git',*args],cwd=root).decode().strip()
+          git_bytes=lambda *args:subprocess.check_output(['git',*args],cwd=root);sha=lambda data:hashlib.sha256(data).hexdigest()
           state_dir=root/'diagnostic-results/installer-state';state_dir.mkdir(parents=True,exist_ok=True)
-          actual_paths=git('diff','--name-only').splitlines()
-          source_paths=sorted([binding['path'],observer['path']])
-          expected_paths=sorted(source_paths+['frontend/yarn.lock'])
-          full_diff=git_bytes('diff','--no-ext-diff')
-          (state_dir/'post-install-tracked.diff').write_bytes(full_diff)
+          actual_paths=git('diff','--name-only').splitlines();source_paths=sorted(item['path'] for item in targets)
+          full_diff=git_bytes('diff','--no-ext-diff');(state_dir/'post-install-tracked.diff').write_bytes(full_diff)
           (state_dir/'yarn-installer.diff').write_bytes(git_bytes('diff','--no-ext-diff','--','frontend/yarn.lock'))
           def lock_snapshot(path,label):
-              baseline=git_bytes('show',expected+':'+path)
-              current_path=root/path;current=current_path.read_bytes() if current_path.is_file() else None
+              baseline=git_bytes('show',expected+':'+path);current_path=root/path;current=current_path.read_bytes() if current_path.is_file() else None
               (state_dir/('baseline-'+label)).write_bytes(baseline)
               if current is not None:(state_dir/('installed-'+label)).write_bytes(current)
-              return {'path':path,'baselineSha256':sha(baseline),'baselineBytes':len(baseline),
-                      'installedExists':current is not None,'installedSha256':sha(current) if current is not None else None,
-                      'installedBytes':len(current) if current is not None else None,'changed':current!=baseline}
-          yarn=lock_snapshot('frontend/yarn.lock','yarn.lock')
-          backend=lock_snapshot('backend/package-lock.json','backend-package-lock.json')
-          npm_path=root/'frontend/package-lock.json'
-          npm_bytes=npm_path.read_bytes() if npm_path.is_file() else None
+              return {'path':path,'baselineSha256':sha(baseline),'baselineBytes':len(baseline),'installedExists':current is not None,
+                      'installedSha256':sha(current) if current is not None else None,'installedBytes':len(current) if current is not None else None,'changed':current!=baseline}
+          yarn=lock_snapshot('frontend/yarn.lock','yarn.lock');backend=lock_snapshot('backend/package-lock.json','backend-package-lock.json')
+          expected_paths=sorted(source_paths+(['frontend/yarn.lock'] if yarn['changed'] else []))
+          npm_path=root/'frontend/package-lock.json';npm_bytes=npm_path.read_bytes() if npm_path.is_file() else None
           if npm_bytes is not None:(state_dir/'npm-generated-package-lock.json').write_bytes(npm_bytes)
-          package_bytes=(root/binding['path']).read_bytes()
-          (state_dir/'post-install-package.json').write_bytes(package_bytes)
-          source_hashes={item['path']:sha((root/item['path']).read_bytes()) for item in [binding,observer]}
-          state={'diagnosticOnly':True,'releaseAcceptance':False,'capturedBeforeGuardAssertions':True,
-                 'candidateCommit':expected,'sourcePatchPhase':'before-normal-npm-install',
-                 'sourcePatchTrackedPaths':source_paths,'sourcePatchLockFilesChanged':False,
-                 'expectedPostInstallTrackedPaths':expected_paths,'actualPostInstallTrackedPaths':actual_paths,
-                 'postInstallTrackedDiffSha256':sha(full_diff),'sourceTargetSha256':source_hashes,
-                 'installerGeneratedLockChanged':yarn['changed'],'generatedYarnLock':yarn,
-                 'backendPackageLock':backend,'restoredOrHiddenTrackedFiles':False,
-                 'npmGeneratedLock':{'path':'frontend/package-lock.json','exists':npm_bytes is not None,
-                                     'sha256':sha(npm_bytes) if npm_bytes is not None else None,
-                                     'bytes':len(npm_bytes) if npm_bytes is not None else None}}
+          package=(root/'frontend/package.json').read_bytes();(state_dir/'post-install-package.json').write_bytes(package)
+          source_hashes={item['path']:sha((root/item['path']).read_bytes()) for item in targets}
+          state={'diagnosticOnly':True,'releaseAcceptance':False,'capturedBeforeGuardAssertions':True,'candidateCommit':expected,
+                 'sourcePatchTrackedPaths':source_paths,'sourcePatchLockFilesChanged':False,'sourcePatchPhase':'before-normal-npm-install',
+                 'expectedPostInstallTrackedPaths':expected_paths,'actualPostInstallTrackedPaths':actual_paths,'postInstallTrackedDiffSha256':sha(full_diff),
+                 'sourceTargetSha256':source_hashes,'originalPackageJsonSha256':sha(package),'packageUpgradeApplied':False,
+                 'installerGeneratedLockChanged':yarn['changed'],'generatedYarnLock':yarn,'backendPackageLock':backend,'restoredOrHiddenTrackedFiles':False,
+                 'npmGeneratedLock':{'path':'frontend/package-lock.json','exists':npm_bytes is not None,'sha256':sha(npm_bytes) if npm_bytes is not None else None,'bytes':len(npm_bytes) if npm_bytes is not None else None}}
           (state_dir/'post-install-state.json').write_text(json.dumps(state,indent=2)+'\n')
-          # Persist every observed path and lock byte above before rejecting any install drift.
+          # Full observed paths, diff and lock bytes are durable before any rejection.
           assert actual_paths==expected_paths,{'unexpectedTrackedPaths':actual_paths,'expected':expected_paths}
-          assert yarn['changed'] is True,'The measured normal npm install must retain its disclosed generated Yarn lock change'
-          assert backend['changed'] is False,'The backend package lock must remain byte-identical'
-          for item in [binding,observer]:
-              assert source_hashes[item['path']]==item['proposedSha256'],item['path']
+          assert backend['changed'] is False,'Backend package lock must remain byte-identical'
+          assert sha(package)==control['packageSource']['sha256'] and package==git_bytes('show',expected+':frontend/package.json')
+          assert json.loads(package)['devDependencies']['playwright']=='1.65.2'
+          for item in targets:assert source_hashes[item['path']]==item['proposedSha256'],item['path']
           guards={}
-          for name in ['localization-browser-lifecycle.mjs','localization-browser-layout.mjs',
-                       'localization-browser-scroll.mjs','localization-browser-aggregate.mjs',
-                       'localization-browser-fonts.mjs','localization-browser-stall-diagnostic.mjs']:
-              path='frontend/scripts/'+name;current=(root/path).read_bytes()
-              assert current==git_bytes('show',expected+':'+path),path
-              guards[path]=sha(current)
-          lock_path=root/'frontend/package-lock.json'
-          lock=json.loads(lock_path.read_text())
-          assert lock['packages']['']['devDependencies']['playwright']=='1.66.0'
-          assert json.loads((root/'frontend/package.json').read_text())['devDependencies']['playwright']=='1.66.0'
-          packages=[]
-          for package,version,info in [('playwright','1.66.0',binding['dependencyOverride']),('playwright-core','1.66.0',binding['coreDependency'])]:
-              installed=root/'frontend/node_modules'/package
-              package_data=json.loads((installed/'package.json').read_text())
-              locked=lock['packages']['node_modules/'+package]
-              assert package_data['name']==package and package_data['version']==version
-              assert locked['version']==version and locked['integrity']==info['integrity']
-              assert locked['resolved']==info['tarball']
-              if package=='playwright':assert package_data['dependencies']['playwright-core']=='1.66.0'
-              with urllib.request.urlopen(info['tarball'],timeout=90) as response:data=response.read()
-              integrity='sha512-'+base64.b64encode(hashlib.sha512(data).digest()).decode()
-              assert integrity==info['integrity']
-              matched=[]
-              with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz') as archive:
+          for name in ['localization-browser-lifecycle.mjs','localization-browser-scroll.mjs','localization-browser-aggregate.mjs','localization-browser-fonts.mjs','localization-browser-stall-diagnostic.mjs']:
+              path='frontend/scripts/'+name;current=(root/path).read_bytes();assert current==git_bytes('show',expected+':'+path),path;guards[path]=sha(current)
+          native=[]
+          for block in control['unchangedBlocks']:
+              current=(root/block['path']).read_text();original=git_bytes('show',expected+':'+block['path']).decode()
+              def selected(text):
+                  start=block['startAnchorInclusive'];end=block['endAnchorExclusive'];assert text.count(start)==1 and text.count(end)==1
+                  pos=text.index(start);return text[pos:text.index(end,pos)].encode()
+              before,after=selected(original),selected(current);assert before==after and len(after)==block['bytes'] and sha(after)==block['sha256']
+              native.append({'name':block['name'],'sha256':sha(after),'bytes':len(after),'baseAndProposedByteIdentical':True})
+          lock=json.loads(npm_bytes);assert lock['packages']['']['devDependencies']['playwright']=='1.65.2';packages=[]
+          for info in control['packages']:
+              name=info['name'];version=info['version'];installed=root/'frontend/node_modules'/name;data=json.loads((installed/'package.json').read_text());locked=lock['packages']['node_modules/'+name]
+              assert data['name']==name and data['version']==version=='1.65.2'
+              assert locked['version']==version and locked['integrity']==info['integrity'] and locked['resolved']==info['tarball']
+              if name=='playwright':assert data['dependencies']['playwright-core']=='1.65.2'
+              with urllib.request.urlopen(info['tarball'],timeout=90) as response:archive_bytes=response.read()
+              integrity='sha512-'+base64.b64encode(hashlib.sha512(archive_bytes).digest()).decode();assert integrity==info['integrity'];matched=[]
+              with tarfile.open(fileobj=io.BytesIO(archive_bytes),mode='r:gz') as archive:
                   for member in archive.getmembers():
-                      path=pathlib.PurePosixPath(member.name)
-                      assert not path.is_absolute() and '..' not in path.parts and path.parts[0]=='package'
+                      path=pathlib.PurePosixPath(member.name);assert not path.is_absolute() and '..' not in path.parts and path.parts[0]=='package'
                       if member.isdir():continue
-                      assert member.isfile()
-                      relative=pathlib.Path(*path.parts[1:]);published=archive.extractfile(member).read()
-                      target=installed/relative
-                      assert target.is_file() and not target.is_symlink() and target.read_bytes()==published
-                      matched.append(relative.as_posix())
-              actual=sorted(p.relative_to(installed).as_posix() for p in installed.rglob('*') if p.is_file())
-              assert actual==sorted(matched)
-              packages.append({'package':package,'version':version,'resolved':locked['resolved'],
-                               'expectedIntegrity':info['integrity'],'downloadedIntegrity':integrity,
-                               'archiveSha256':hashlib.sha256(data).hexdigest(),'archiveBytes':len(data),
-                               'matchedPublishedFileCount':len(matched),'allInstalledFilesMatchOfficialArchive':True})
-          report={'diagnosticOnly':True,'releaseAcceptance':False,'candidateCommit':expected,
-                  'dependencyOverride':binding,'normalNpmInstallIgnoreScripts':True,
-                  'installedPackageLockSha256':hashlib.sha256(lock_path.read_bytes()).hexdigest(),
-                  'trackedDirtyTargets':git('diff','--name-only').splitlines(),'packages':packages,
-                  'sourcePatchLockFilesChanged':False,'sourcePatchPhase':'before-normal-npm-install',
-                  'installerGeneratedLockChanged':yarn['changed'],'backendLockUnchanged':True,
-                  'postInstallState':state,'unchangedGateFilesAfterInstall':guards,'passed':True}
-          for p in ['backend/package-lock.json']:
-              assert (root/p).read_bytes()==subprocess.check_output(['git','show',expected+':'+p],cwd=root)
+                      assert member.isfile();relative=pathlib.Path(*path.parts[1:]);published=archive.extractfile(member).read();target=installed/relative
+                      assert target.is_file() and not target.is_symlink() and target.read_bytes()==published;matched.append(relative.as_posix())
+              actual=sorted(p.relative_to(installed).as_posix() for p in installed.rglob('*') if p.is_file());assert actual==sorted(matched) and len(matched)==info['publishedFileCount']
+              packages.append({'package':name,'version':version,'resolved':locked['resolved'],'expectedIntegrity':info['integrity'],'downloadedIntegrity':integrity,
+                               'archiveSha256':sha(archive_bytes),'archiveBytes':len(archive_bytes),'matchedPublishedFileCount':len(matched),'allInstalledFilesMatchOfficialArchive':True})
+          report={'diagnosticOnly':True,'releaseAcceptance':False,'candidateCommit':expected,'originalPackageJsonSha256':sha(package),'originalPlaywright':'1.65.2','packageUpgradeApplied':False,
+                  'normalNpmInstallIgnoreScripts':True,'installedPackageLockSha256':sha(npm_bytes),'trackedDirtyTargets':actual_paths,'packages':packages,
+                  'sourcePatchLockFilesChanged':False,'sourcePatchPhase':'before-normal-npm-install','installerGeneratedLockChanged':yarn['changed'],
+                  'backendLockUnchanged':True,'postInstallState':state,'unchangedGateFilesAfterInstall':guards,'unchangedNativeBlocksAfterInstall':native,'passed':True}
           (root/'diagnostic-results/installed-package-integrity.json').write_text(json.dumps(report,indent=2)+'\n')
           PY
-      - name: Require exact upstream browser pins and observe the actual ELF identity
+      - name: Require original browser pins and observe actual ELF identity
         working-directory: candidate/frontend
         run: |
           node --input-type=module - <<'JS'
@@ -226,19 +193,19 @@ jobs:
           const coreData=JSON.parse(fs.readFileSync('node_modules/playwright-core/package.json'));
           const browserBytes=fs.readFileSync('node_modules/playwright-core/browsers.json');
           const pins=JSON.parse(browserBytes);
-          assert.equal(packageData.version,'1.66.0');assert.equal(coreData.version,'1.66.0');
-          assert.equal(createHash('sha256').update(browserBytes).digest('hex'),'2c793eed65cebb572d971b3a34ca75d672fea5b83f12e71816051f6fbc9a74a3');
+          assert.equal(packageData.version,'1.65.2');assert.equal(coreData.version,'1.65.2');
+          assert.equal(createHash('sha256').update(browserBytes).digest('hex'),'38368519e09a8a988fdfdcc5b352d269bee040d4536c1cbd0ede48ffa8dde4a4');
           const chromium=pins.browsers.find(item=>item.name==='chromium');
           const headlessShell=pins.browsers.find(item=>item.name==='chromium-headless-shell');
           const webkit=pins.browsers.find(item=>item.name==='webkit');
-          assert.equal(chromium.browserVersion,'160.0.8195.19');assert.equal(chromium.revision,'1259');
-          assert.equal(headlessShell.browserVersion,'160.0.8195.19');assert.equal(headlessShell.revision,'1259');
-          assert.equal(webkit.browserVersion,'27.2');assert.equal(webkit.revision,'2405');
+          assert.equal(chromium.browserVersion,'159.0.8154.6');assert.equal(chromium.revision,'1255');
+          assert.equal(headlessShell.browserVersion,'159.0.8154.6');assert.equal(headlessShell.revision,'1255');
+          assert.equal(webkit.browserVersion,'27.2');assert.equal(webkit.revision,'2388');
           assert.deepEqual(browserLaunchOptions('chromium'),{headless:true,channel:'chromium'});
           assert.equal(browserDistributions.chromium,'chromium-new-headless');
           const executablePath=fs.realpathSync(chromiumType.executablePath());
           const binaryVersion=execFileSync(executablePath,['--version'],{encoding:'utf8'}).trim();
-          assert.match(binaryVersion,/160\.0\.8195\.19(?:$|\s)/);
+          assert.match(binaryVersion,/159\.0\.8154\.6(?:$|\s)/);
           const fd=fs.openSync(executablePath,'r');const magic=Buffer.alloc(4);
           try{assert.equal(fs.readSync(fd,magic,0,4,0),4);}finally{fs.closeSync(fd);}
           assert.equal(magic.toString('hex'),'7f454c46');
@@ -277,7 +244,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: block05-chromium-portrait-upstream166-control-nonrelease
+          name: block05-chromium-portrait-idempotent-foreground-control-nonrelease
           path: |
             candidate/diagnostic-results/candidate-instrumentation-binding.json
             candidate/diagnostic-results/instrumentation.diff

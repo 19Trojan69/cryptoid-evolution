@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "diagnosticOnly": true,
+  "releaseAcceptance": false,
+  "internalNativeCauseClaimed": false,
+  "baseCommit": "f078d5d6ed907be669f19f1068fe51320bda88f3",
+  "baseTree": "2f5d30212bcd7702c610fd69d1cfdca1029bb4e1",
+  "targets": [
+    {
+      "path": "frontend/scripts/localization-browser-layout.mjs",
+      "baseSha256": "ae425cf40b343f8913feb73b42885ea6a5bc41b78a5cc9fe8b3bed1d5d2f12ae",
+      "proposedSha256": "24f7256c73f51d221df526097c4372ea3e2e9a4fe2dc2abc617a29e9a831ff8c",
+      "bytes": 14158
+    },
+    {
+      "path": "frontend/scripts/localization-browser-layout.test.mjs",
+      "baseSha256": "276cdb03584ead4678ccd2d0f195769062a5e46e9a7b347fd713e755781bbdf9",
+      "proposedSha256": "be24dfb6db47c34247f327977e4e76b58acac2c8e44ab2cc97a2ce2a55427e76",
+      "bytes": 23460
+    }
+  ],
+  "patchSha256": "3e698451b01f21fb4ffdd802bc6b033a8a2a15825161027ec1282b6742c79add",
+  "unchangedBlocks": [
+    {
+      "name": "observeNativeLayoutFrame",
+      "path": "frontend/scripts/localization-browser-layout.mjs",
+      "startAnchorInclusive": "export function observeNativeLayoutFrame() {",
+      "endAnchorExclusive": "\nconst requireVisibleLayoutState = state => {",
+      "sha256": "07474f4d6ce861500f2010524e835ed807969c7f3f0bd57842984ea117dbd690",
+      "bytes": 597,
+      "baseAndProposedByteIdentical": true
+    },
+    {
+      "name": "finalObservedStateCheck",
+      "path": "frontend/scripts/localization-browser-layout.mjs",
+      "startAnchorInclusive": "const requireVisibleLayoutState = state => {",
+      "endAnchorExclusive": "\nexport const nativeLayoutCallbackBudget = 32;",
+      "sha256": "8c2d984e696287eba608b54cada471030e6d5c6d0f18da1f8e80c26e4000e21b",
+      "bytes": 252,
+      "baseAndProposedByteIdentical": true
+    },
+    {
+      "name": "nativeQualificationAndReturn",
+      "path": "frontend/scripts/localization-browser-layout.mjs",
+      "startAnchorInclusive": "    await step(`settle-animation-frame-${attempt.index}`, async () => {",
+      "endAnchorExclusive": "\n/** Separate existing settlement steps so a blocked call has an exact host phase. */",
+      "sha256": "16de444f186003d1dbf562b418dd09707349b8062d60279f3cd8ea959f912d22",
+      "bytes": 1531,
+      "baseAndProposedByteIdentical": true
+    }
+  ],
+  "strictLimits": {
+    "qualifiedNativeFrames": 2,
+    "nativeCallbackBudget": 32,
+    "lifecycleMs": 180000
+  },
+  "packageSource": {
+    "path": "frontend/package.json",
+    "sha256": "0e250249e28c041e8b7012375683eadad852d24b9aa993ff480f6bb1389039df",
+    "playwright": "1.65.2",
+    "packageUpgradeApplied": false
+  },
+  "packages": [
+    {
+      "name": "playwright",
+      "version": "1.65.2",
+      "tarball": "https://registry.npmjs.org/playwright/-/playwright-1.65.2.tgz",
+      "integrity": "sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==",
+      "publishedFileCount": 60
+    },
+    {
+      "name": "playwright-core",
+      "version": "1.65.2",
+      "tarball": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz",
+      "integrity": "sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==",
+      "publishedFileCount": 116
+    }
+  ],
+  "browserPins": {
+    "browsersJsonSha256": "38368519e09a8a988fdfdcc5b352d269bee040d4536c1cbd0ede48ffa8dde4a4",
+    "playwright": "1.65.2",
+    "playwrightCore": "1.65.2",
+    "chromiumVersion": "159.0.8154.6",
+    "chromiumRevision": "1255",
+    "chromiumHeadlessShellVersion": "159.0.8154.6",
+    "chromiumHeadlessShellRevision": "1255",
+    "webkitVersion": "27.2",
+    "webkitRevision": "2388"
+  },
+  "browserDistribution": "chromium-new-headless",
+  "chromiumHeadless": true,
+  "sourcePatchLockFilesChanged": false,
+  "sourcePatchPhase": "before-normal-npm-install",
+  "installerGeneratedLockPolicy": {
+    "path": "frontend/yarn.lock",
+    "onlyAdditionalTrackedPathAllowed": true,
+    "changedIsMeasuredNotRequired": true,
+    "fullBytesAndDiffCapturedBeforeAssertions": true,
+    "restoredOrHidden": false,
+    "backendPackageLockMustRemainUnchanged": true
+  },
+  "hypothesis": "Observe actual visibility/focus freshly before each native callback; request real activation only when that state requires it. Native observation, qualifier clocks, budget and deadline remain unchanged."
+}
