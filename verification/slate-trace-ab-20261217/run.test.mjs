@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { verifyReport, applyOverlay } from './run.mjs';
+import { verifyReport, applyOverlay, requireDependencyPreparation } from './run.mjs';
 import { traceCollectorPolicies } from './overlay/frontend/scripts/localization-browser-stall-diagnostic.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const sha = data => createHash('sha256').update(data).digest('hex');
@@ -111,4 +111,26 @@ test('hash-bound overlay verifies all originals before copying and freezes execu
     assert.throws(() => applyOverlay(root, { ...manifest, overlayFiles: [{ ...manifest.overlayFiles[0], sha256: '0'.repeat(64) }] }));
     assert.deepEqual(fs.readFileSync(path.join(root, targetPath)), original);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+
+test('only the actual generated yarn.lock delta is captured, bounded and source-bound', () => {
+  const baselineBytes = Buffer.from('synthetic original lock\n'), postDependencyBytes = Buffer.from('synthetic installed lock\n');
+  const diff = 'diff --git a/frontend/yarn.lock b/frontend/yarn.lock\nindex 123..456 100644\n--- a/frontend/yarn.lock\n+++ b/frontend/yarn.lock\n@@ -1 +1 @@\n-synthetic original lock\n+synthetic installed lock\n';
+  const expected = { path: 'frontend/yarn.lock', sha256: sha(baselineBytes), bytes: baselineBytes.length };
+  const options = { trackedPaths: ['frontend/yarn.lock'], baselineBytes, postDependencyBytes, diff, expected };
+  const receipt = requireDependencyPreparation(options);
+  assert.equal(receipt.changed, true); assert.equal(receipt.actualHeadBlobSha256, expected.sha256);
+  assert.equal(receipt.postDependencySha256, sha(postDependencyBytes)); assert.equal(receipt.diffSha256, sha(diff));
+  assert.equal(requireDependencyPreparation({ ...options, trackedPaths: [], postDependencyBytes: baselineBytes, diff: '' }).changed, false);
+  for (const overrides of [
+    { trackedPaths: ['frontend/package.json'] },
+    { trackedPaths: ['frontend/yarn.lock', 'frontend/src/main.tsx'] },
+    { baselineBytes: Buffer.from('wrong immutable source') },
+    { expected: { ...expected, path: 'frontend/package-lock.json' } },
+    { diff: 'diff --git a/frontend/package.json b/frontend/package.json\n' },
+    { diff: '' }, { postDependencyBytes: baselineBytes },
+    { trackedPaths: [], diff: '' },
+    { diff: 'x'.repeat(2 * 1024 * 1024 + 1) },
+  ]) assert.throws(() => requireDependencyPreparation({ ...options, ...overrides }));
 });

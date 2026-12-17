@@ -57,6 +57,7 @@ jobs:
             verification/slate-trace-ab-20261217/results/${{ matrix.collector }}/diagnostic-result.json
             verification/slate-trace-ab-20261217/results/${{ matrix.collector }}/overlay-host-tests.log
             verification/slate-trace-ab-20261217/results/${{ matrix.collector }}/native-harness.log
+            verification/slate-trace-ab-20261217/results/${{ matrix.collector }}/dependency-lock.diff
             verification/slate-trace-ab-20261217/results/${{ matrix.collector }}/browser/results.json
             verification/slate-trace-ab-20261217/results/${{ matrix.collector }}/browser/progress.json
             verification/slate-trace-ab-20261217/results/${{ matrix.collector }}/browser/desktop/en/locale-stall-diagnostic/**

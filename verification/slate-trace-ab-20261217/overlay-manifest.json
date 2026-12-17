@@ -142,5 +142,11 @@
       "baselineSha256": "2b702af4a06f027fd3b813571037c51899002ce0d6c504281bdac03327eb6a24",
       "onlyChange": "Add codex/slate-trace-ab-diag-20261217:false deployment flag"
     }
-  ]
+  ],
+  "dependencyLock": {
+    "path": "frontend/yarn.lock",
+    "sha256": "b6d496c5725bf24ddb4f51b576b0597ced9f35c5ea7927a65165a5fb6311ad1a",
+    "bytes": 99355,
+    "immutableBaseCommit": "c47ad6f3d360aa7def1b46f7efc5dd72f5a1c512"
+  }
 }

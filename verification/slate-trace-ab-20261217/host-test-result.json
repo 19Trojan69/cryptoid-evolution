@@ -1,6 +1,6 @@
 {
-  "tests": 62,
-  "passed": 62,
+  "tests": 63,
+  "passed": 63,
   "failed": 0,
   "nativeBrowserRun": false,
   "syntheticReceiptsNotNativeProof": true,
@@ -12,5 +12,5 @@
     "block06-work/trace-ab/proposal/verification/slate-trace-ab-20261217/overlay/frontend/scripts/localization-browser-stall-diagnostic.test.mjs",
     "block06-work/trace-ab/proposal/verification/slate-trace-ab-20261217/overlay/frontend/scripts/localization-browser-locale-diagnostic.test.mjs"
   ],
-  "tapSha256": "1f34734ee91484d46296294f7c7da1b64b7c5400aeb1c4916fcf70bec1ccb6b5"
+  "tapSha256": "31ce150a6ae7e27e3e7d04e513bc8652684a218ec950582124405886208a2862"
 }

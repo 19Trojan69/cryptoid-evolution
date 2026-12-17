@@ -110,6 +110,33 @@ export function verifyReport(report, collectorProfile, sourceCommit) {
       flushBudgetMs: trace.flushBudgetMs, flushElapsedMs: trace.flushElapsedMs, traceCoverage: coverage } };
 }
 
+export function requireDependencyPreparation({ trackedPaths, baselineBytes, postDependencyBytes, diff,
+  expected }) {
+  assert.equal(expected.path, 'frontend/yarn.lock');
+  assert.ok(trackedPaths.length === 0 || (trackedPaths.length === 1 && trackedPaths[0] === expected.path),
+    'Only the explicitly captured generated frontend/yarn.lock mutation is permitted before overlay');
+  assert.ok(Buffer.isBuffer(baselineBytes) && Buffer.isBuffer(postDependencyBytes));
+  assert.ok(baselineBytes.length <= 2 * 1024 * 1024 && postDependencyBytes.length <= 2 * 1024 * 1024,
+    'Dependency lock receipts remain bounded');
+  assert.equal(digest(baselineBytes), expected.sha256, 'Actual HEAD dependency lock must be the immutable C47 blob');
+  assert.equal(baselineBytes.length, expected.bytes);
+  assert.equal(typeof diff, 'string');
+  assert.ok(Buffer.byteLength(diff) <= 2 * 1024 * 1024, 'Dependency lock diff remains bounded');
+  const changed = trackedPaths.length === 1;
+  if (changed) {
+    assert.notEqual(digest(postDependencyBytes), expected.sha256);
+    assert.ok(diff.startsWith('diff --git a/frontend/yarn.lock b/frontend/yarn.lock\n'));
+    assert.ok(diff.includes('--- a/frontend/yarn.lock\n') && diff.includes('+++ b/frontend/yarn.lock\n'));
+  } else {
+    assert.equal(digest(postDependencyBytes), expected.sha256); assert.equal(diff, '');
+  }
+  return { path: expected.path, changed, immutableC47BlobSha256: expected.sha256,
+    actualHeadBlobSha256: digest(baselineBytes), actualHeadBlobBytes: baselineBytes.length,
+    postDependencySha256: digest(postDependencyBytes), postDependencyBytes: postDependencyBytes.length,
+    diffSha256: digest(diff), diffBytes: Buffer.byteLength(diff), diffArtifact: 'dependency-lock.diff',
+    sourceChangeAllowance: 'captured generated frontend/yarn.lock only; no other tracked path' };
+}
+
 export function applyOverlay(root, manifest = readJson(path.join(here, 'overlay-manifest.json'))) {
   const overlay = { diagnosticOnly: true, diagnosticOverlay: true, releaseGitSourceParity: false,
     releaseQualification: false, immutableBaseCommit: manifest.immutableBaseCommit,
@@ -142,10 +169,21 @@ function main() {
   const save = () => fs.writeFileSync(path.join(output, 'diagnostic-result.json'), JSON.stringify(receipt, null, 2) + '\n');
   try {
     receipt.beforeOverlayTrackedChanges = trackedChanges(root);
-    assert.deepEqual(receipt.beforeOverlayTrackedChanges, [], 'Dependency/art preparation must leave all tracked source unchanged');
-    receipt.overlay = applyOverlay(root);
+    const manifest = readJson(path.join(here, 'overlay-manifest.json'));
+    const lockBlob = spawnSync('git', ['show', 'HEAD:frontend/yarn.lock'], { cwd: root, maxBuffer: 2 * 1024 * 1024 });
+    assert.equal(lockBlob.status, 0, 'Original checkout dependency lock blob must be readable');
+    const lockDiff = spawnSync('git', ['diff', '--no-ext-diff', '--no-textconv', '--no-color', '--src-prefix=a/', '--dst-prefix=b/', '--', 'frontend/yarn.lock'],
+      { cwd: root, encoding: 'utf8', maxBuffer: 2 * 1024 * 1024 });
+    assert.equal(lockDiff.status, 0, 'Exact generated dependency lock diff must be readable');
+    receipt.dependencyPreparation = requireDependencyPreparation({ trackedPaths: receipt.beforeOverlayTrackedChanges,
+      baselineBytes: lockBlob.stdout, postDependencyBytes: fs.readFileSync(path.join(root, 'frontend/yarn.lock')),
+      diff: lockDiff.stdout, expected: manifest.dependencyLock });
+    fs.writeFileSync(path.join(output, 'dependency-lock.diff'), lockDiff.stdout);
+    save();
+    receipt.overlay = applyOverlay(root, manifest);
     receipt.overlay.dirtyWorktree = trackedChanges(root);
-    assert.deepEqual(receipt.overlay.dirtyWorktree, receipt.overlay.after.map(row => row.path).sort());
+    assert.deepEqual(receipt.overlay.dirtyWorktree,
+      [...receipt.beforeOverlayTrackedChanges, ...receipt.overlay.after.map(row => row.path)].sort());
     receipt.executedSourceHashes = receipt.overlay.after;
     save();
     const tests = spawnSync(process.execPath, ['--test', 'scripts/localization-browser-stall-diagnostic.test.mjs', 'scripts/localization-browser-locale-diagnostic.test.mjs'], { cwd: path.join(root, 'frontend'), encoding: 'utf8', timeout: 30000 });
@@ -162,6 +200,14 @@ function main() {
     fs.writeFileSync(path.join(output, 'native-harness.log'), (native.stdout ?? '') + (native.stderr ?? ''));
     receipt.harness.exitStatus = native.status; receipt.harness.signal = native.signal;
     receipt.harness.error = native.error ? String(native.error) : null;
+    const finalLock = fs.readFileSync(path.join(root, 'frontend/yarn.lock'));
+    receipt.dependencyPreparation.afterHarnessSha256 = digest(finalLock);
+    receipt.dependencyPreparation.afterHarnessBytes = finalLock.length;
+    assert.equal(receipt.dependencyPreparation.afterHarnessSha256, receipt.dependencyPreparation.postDependencySha256,
+      'Captured dependency lock must remain unchanged throughout overlay tests and actual native harness');
+    assert.equal(receipt.dependencyPreparation.afterHarnessBytes, receipt.dependencyPreparation.postDependencyBytes);
+    assert.deepEqual(trackedChanges(root), receipt.overlay.dirtyWorktree,
+      'No further tracked file may change during the diagnostic');
     const reportPath = path.join(output, 'browser/results.json');
     receipt.reportSha256 = hashFile(reportPath);
     const report = readJson(reportPath);

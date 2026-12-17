@@ -2,381 +2,387 @@ TAP version 13
 # Subtest: native tracing settles before the first layout and remains owned through all later locale views
 ok 1 - native tracing settles before the first layout and remains owned through all later locale views
   ---
-  duration_ms: 2.478987
+  duration_ms: 2.354498
   type: 'test'
   ...
 # Subtest: an actual late Admin error escapes immediately even when diagnostic cleanup never resolves
 ok 2 - an actual late Admin error escapes immediately even when diagnostic cleanup never resolves
   ---
-  duration_ms: 1.392649
+  duration_ms: 0.720369
   type: 'test'
   ...
 # Subtest: late diagnostic cleanup rejection never replaces the actual locale failure
 ok 3 - late diagnostic cleanup rejection never replaces the actual locale failure
   ---
-  duration_ms: 7.851793
+  duration_ms: 3.365703
   type: 'test'
   ...
 # Subtest: the scope wrapper does not run any layout or manufacture native frame evidence
 ok 4 - the scope wrapper does not run any layout or manufacture native frame evidence
   ---
-  duration_ms: 0.570716
+  duration_ms: 0.257696
   type: 'test'
   ...
 # Subtest: every explicit trace request value is passed unchanged by the wrapper
 ok 5 - every explicit trace request value is passed unchanged by the wrapper
   ---
-  duration_ms: 0.534381
+  duration_ms: 0.271787
   type: 'test'
   ...
 # Subtest: webkit/locale keeps its complete original operation without Chromium instrumentation
 ok 6 - webkit/locale keeps its complete original operation without Chromium instrumentation
   ---
-  duration_ms: 0.181152
+  duration_ms: 0.17344
   type: 'test'
   ...
 # Subtest: chromium/negative-native-document-identity keeps its complete original operation without Chromium instrumentation
 ok 7 - chromium/negative-native-document-identity keeps its complete original operation without Chromium instrumentation
   ---
-  duration_ms: 0.081722
+  duration_ms: 0.088392
   type: 'test'
   ...
 # Subtest: whole-locale ownership forwards the explicit collector profile without changing the operation
 ok 8 - whole-locale ownership forwards the explicit collector profile without changing the operation
   ---
-  duration_ms: 0.39388
+  duration_ms: 0.359368
   type: 'test'
   ...
 # Subtest: the default observer records host phases and processes without creating a CDP session
 ok 9 - the default observer records host phases and processes without creating a CDP session
   ---
-  duration_ms: 6.103091
+  duration_ms: 4.801886
   type: 'test'
   ...
 # Subtest: default pending and failed phases retain host checkpoints and the original failure without CDP
 ok 10 - default pending and failed phases retain host checkpoints and the original failure without CDP
   ---
-  duration_ms: 31.913381
+  duration_ms: 31.875476
   type: 'test'
   ...
 # Subtest: default host-only process sampling failures do not replace the actual case failure
 ok 11 - default host-only process sampling failures do not replace the actual case failure
   ---
-  duration_ms: 1.165708
+  duration_ms: 1.322592
   type: 'test'
   ...
 # Subtest: non-boolean native tracing requests are rejected before starting observation
 ok 12 - non-boolean native tracing requests are rejected before starting observation
   ---
-  duration_ms: 0.396314
+  duration_ms: 0.458197
   type: 'test'
   ...
 # Subtest: ordinary completion closes and discards the trace without changing any test verdict
 ok 13 - ordinary completion closes and discards the trace without changing any test verdict
   ---
-  duration_ms: 1.807901
+  duration_ms: 2.157212
   type: 'test'
   ...
 # Subtest: a pending phase saves host evidence before requesting an independent trace flush
 ok 14 - a pending phase saves host evidence before requesting an independent trace flush
   ---
-  duration_ms: 26.584151
+  duration_ms: 29.683141
   type: 'test'
   ...
 # Subtest: a scope failure preserves its original phase during browser teardown
 ok 15 - a scope failure preserves its original phase during browser teardown
   ---
-  duration_ms: 1.698857
+  duration_ms: 2.670892
   type: 'test'
   ...
 # Subtest: phase changes replace the pending timer and finished observers cannot rearm it
 ok 16 - phase changes replace the pending timer and finished observers cannot rearm it
   ---
-  duration_ms: 77.616269
+  duration_ms: 77.334871
   type: 'test'
   ...
 # Subtest: a blocked Tracing.end cannot prevent bounded observer cleanup
 ok 17 - a blocked Tracing.end cannot prevent bounded observer cleanup
   ---
-  duration_ms: 73.527599
+  duration_ms: 73.545831
   type: 'test'
   ...
 # Subtest: a blocked IO.read cannot prevent bounded observer cleanup
 ok 18 - a blocked IO.read cannot prevent bounded observer cleanup
   ---
-  duration_ms: 71.946338
+  duration_ms: 72.748705
   type: 'test'
   ...
 # Subtest: absent tracingComplete remains bounded and is not mislabeled as a captured trace
 ok 19 - absent tracingComplete remains bounded and is not mislabeled as a captured trace
   ---
-  duration_ms: 70.829453
+  duration_ms: 71.2707
   type: 'test'
   ...
 # Subtest: unbounded trace bytes cannot exceed the configured storage limit
 ok 20 - unbounded trace bytes cannot exceed the configured storage limit
   ---
-  duration_ms: 1.189384
+  duration_ms: 1.435411
   type: 'test'
   ...
 # Subtest: a blocked trace start preserves host observations and returns within its own bound
 ok 21 - a blocked trace start preserves host observations and returns within its own bound
   ---
-  duration_ms: 31.284249
+  duration_ms: 31.996287
   type: 'test'
   ...
 # Subtest: an unavailable process sampler is recorded without replacing the case error
 ok 22 - an unavailable process sampler is recorded without replacing the case error
   ---
-  duration_ms: 1.038327
+  duration_ms: 1.140519
   type: 'test'
   ...
 # Subtest: trace summaries report absent stacks and reject malformed trace data
 ok 23 - trace summaries report absent stacks and reject malformed trace data
   ---
-  duration_ms: 1.263514
+  duration_ms: 1.126028
   type: 'test'
   ...
 # Subtest: later pending phases never relabel the already captured trace
 ok 24 - later pending phases never relabel the already captured trace
   ---
-  duration_ms: 50.716976
+  duration_ms: 50.79077
   type: 'test'
   ...
 # Subtest: a failure during diagnostic finish remains recorded even if discarding has begun
 ok 25 - a failure during diagnostic finish remains recorded even if discarding has begun
   ---
-  duration_ms: 1.215022
+  duration_ms: 1.195121
   type: 'test'
   ...
 # Subtest: the actual entrypoint observes the complete locale operation, not only the Galaxy scan
 ok 26 - the actual entrypoint observes the complete locale operation, not only the Galaxy scan
   ---
-  duration_ms: 0.565057
+  duration_ms: 2.640948
   type: 'test'
   ...
 # Subtest: whole-locale pending observations keep native tracing active until the actual later failure
 ok 27 - whole-locale pending observations keep native tracing active until the actual later failure
   ---
-  duration_ms: 26.947255
+  duration_ms: 26.518298
   type: 'test'
   ...
 # Subtest: a successful whole locale discards native tracing after retaining slow-phase host checkpoints
 ok 28 - a successful whole locale discards native tracing after retaining slow-phase host checkpoints
   ---
-  duration_ms: 26.026415
+  duration_ms: 27.500249
   type: 'test'
   ...
 # Subtest: pending capture policy accepts only an explicit boolean
 ok 29 - pending capture policy accepts only an explicit boolean
   ---
-  duration_ms: 0.297236
+  duration_ms: 0.512087
   type: 'test'
   ...
 # Subtest: fixed collector legacy-stacks-8m-3s sends only the reviewed finite policy
 ok 30 - fixed collector legacy-stacks-8m-3s sends only the reviewed finite policy
   ---
-  duration_ms: 0.971626
+  duration_ms: 1.33471
   type: 'test'
   ...
 # Subtest: fixed collector timeline-8m-3s sends only the reviewed finite policy
 ok 31 - fixed collector timeline-8m-3s sends only the reviewed finite policy
   ---
-  duration_ms: 0.698678
+  duration_ms: 1.063304
   type: 'test'
   ...
 # Subtest: fixed collector timeline-32m-8s sends only the reviewed finite policy
 ok 32 - fixed collector timeline-32m-8s sends only the reviewed finite policy
   ---
-  duration_ms: 0.564196
+  duration_ms: 0.547711
   type: 'test'
   ...
 # Subtest: fixed diagnostic collector names are an exact finite allowlist
 ok 33 - fixed diagnostic collector names are an exact finite allowlist
   ---
-  duration_ms: 0.24003
+  duration_ms: 0.274952
   type: 'test'
   ...
 # Subtest: an unset profile preserves legacy categories, buffer, custom flush and no buffer subscription
 ok 34 - an unset profile preserves legacy categories, buffer, custom flush and no buffer subscription
   ---
-  duration_ms: 0.494792
+  duration_ms: 0.894781
   type: 'test'
   ...
 # Subtest: strict synthetic positive receipt for legacy-stacks-8m-3s remains diagnostic-only
 ok 35 - strict synthetic positive receipt for legacy-stacks-8m-3s remains diagnostic-only
   ---
-  duration_ms: 5.874878
+  duration_ms: 3.845903
   type: 'test'
   ...
 # Subtest: strict synthetic positive receipt for timeline-8m-3s remains diagnostic-only
 ok 36 - strict synthetic positive receipt for timeline-8m-3s remains diagnostic-only
   ---
-  duration_ms: 2.980844
+  duration_ms: 1.58152
   type: 'test'
   ...
 # Subtest: strict synthetic positive receipt for timeline-32m-8s remains diagnostic-only
 ok 37 - strict synthetic positive receipt for timeline-32m-8s remains diagnostic-only
   ---
-  duration_ms: 0.971066
+  duration_ms: 0.760459
   type: 'test'
   ...
 # Subtest: finite raw origin changes preserve the retained actual Document contract
 ok 38 - finite raw origin changes preserve the retained actual Document contract
   ---
-  duration_ms: 7.865724
+  duration_ms: 7.262552
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects native data loss
 ok 39 - strict diagnostic receipt rejects native data loss
   ---
-  duration_ms: 1.369794
+  duration_ms: 1.537173
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects raw lost-data completion
 ok 40 - strict diagnostic receipt rejects raw lost-data completion
   ---
-  duration_ms: 1.620059
+  duration_ms: 2.02841
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects missing raw completion
 ok 41 - strict diagnostic receipt rejects missing raw completion
   ---
-  duration_ms: 0.475553
+  duration_ms: 0.43384
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects missing raw no-loss value
 ok 42 - strict diagnostic receipt rejects missing raw no-loss value
   ---
-  duration_ms: 0.357887
+  duration_ms: 0.382563
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects flush error
 ok 43 - strict diagnostic receipt rejects flush error
   ---
-  duration_ms: 1.167501
+  duration_ms: 0.80116
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects flush budget exceeded
 ok 44 - strict diagnostic receipt rejects flush budget exceeded
   ---
-  duration_ms: 0.907741
+  duration_ms: 0.885828
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects unreviewed buffer
 ok 45 - strict diagnostic receipt rejects unreviewed buffer
   ---
-  duration_ms: 0.443795
+  duration_ms: 0.444136
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects wrong categories
 ok 46 - strict diagnostic receipt rejects wrong categories
   ---
-  duration_ms: 1.36062
+  duration_ms: 0.632588
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects missing buffer observations
 ok 47 - strict diagnostic receipt rejects missing buffer observations
   ---
-  duration_ms: 0.418998
+  duration_ms: 0.42077
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects short Galaxy scope
 ok 48 - strict diagnostic receipt rejects short Galaxy scope
   ---
-  duration_ms: 0.367001
+  duration_ms: 0.345889
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects trace before locale completion
 ok 49 - strict diagnostic receipt rejects trace before locale completion
   ---
-  duration_ms: 0.329554
+  duration_ms: 0.266419
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects trace ACK after first layout
 ok 50 - strict diagnostic receipt rejects trace ACK after first layout
   ---
-  duration_ms: 2.821746
+  duration_ms: 0.311807
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects missing late Admin view
 ok 51 - strict diagnostic receipt rejects missing late Admin view
   ---
-  duration_ms: 0.202794
+  duration_ms: 0.192088
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects incomplete layout count
 ok 52 - strict diagnostic receipt rejects incomplete layout count
   ---
-  duration_ms: 0.237736
+  duration_ms: 0.234301
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects unqualified native callback
 ok 53 - strict diagnostic receipt rejects unqualified native callback
   ---
-  duration_ms: 0.824037
+  duration_ms: 0.215463
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects equal native clocks
 ok 54 - strict diagnostic receipt rejects equal native clocks
   ---
-  duration_ms: 0.554371
+  duration_ms: 0.296645
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects changed callback budget
 ok 55 - strict diagnostic receipt rejects changed callback budget
   ---
-  duration_ms: 0.500991
+  duration_ms: 0.257106
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects font identity changed
 ok 56 - strict diagnostic receipt rejects font identity changed
   ---
-  duration_ms: 0.312158
+  duration_ms: 0.181191
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects native input failed
 ok 57 - strict diagnostic receipt rejects native input failed
   ---
-  duration_ms: 0.341252
+  duration_ms: 0.199288
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects negative control missing
 ok 58 - strict diagnostic receipt rejects negative control missing
   ---
-  duration_ms: 0.484606
+  duration_ms: 0.299038
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects false source identity
 ok 59 - strict diagnostic receipt rejects false source identity
   ---
-  duration_ms: 0.14642
+  duration_ms: 0.170135
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects full matrix overclaim
 ok 60 - strict diagnostic receipt rejects full matrix overclaim
   ---
-  duration_ms: 0.158188
+  duration_ms: 0.124466
   type: 'test'
   ...
 # Subtest: strict diagnostic receipt rejects non-English selection
 ok 61 - strict diagnostic receipt rejects non-English selection
   ---
-  duration_ms: 0.218167
+  duration_ms: 0.184607
   type: 'test'
   ...
 # Subtest: hash-bound overlay verifies all originals before copying and freezes executed source hashes
 ok 62 - hash-bound overlay verifies all originals before copying and freezes executed source hashes
   ---
-  duration_ms: 2.331837
+  duration_ms: 1.75487
   type: 'test'
   ...
-1..62
-# tests 62
+# Subtest: only the actual generated yarn.lock delta is captured, bounded and source-bound
+ok 63 - only the actual generated yarn.lock delta is captured, bounded and source-bound
+  ---
+  duration_ms: 2.395469
+  type: 'test'
+  ...
+1..63
+# tests 63
 # suites 0
-# pass 62
+# pass 63
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 649.25813
+# duration_ms 673.149655
