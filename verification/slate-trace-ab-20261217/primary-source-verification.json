@@ -1,0 +1,24 @@
+{
+  "verifiedPrimarySources": true,
+  "claims": [
+    {
+      "url": "https://chromium.googlesource.com/chromium/src/+/b822fd4f2802e8ac24b2955601d228e0ddb26b96/third_party/blink/renderer/core/dom/frame_request_callback_collection.cc",
+      "source": "Chromium Blink source at explicit revision",
+      "finding": "RegisterFrameCallback emits RequestAnimationFrame in devtools.timeline; ExecuteFrameCallbacks emits FireAnimationFrame around invocation in devtools.timeline.",
+      "scope": "Native callback-event category membership; does not qualify this project's native frame clocks or prove a collector fix."
+    },
+    {
+      "url": "https://chromium.googlesource.com/chromium/src/+/main/base/trace_event/builtin_categories.h",
+      "source": "Chromium category registry",
+      "finding": "devtools.timeline is registered separately from disabled-by-default-devtools.timeline.stack; the stack category has the slow tag.",
+      "inference": "Omitting optional stack collection may lower trace volume; actual A/B results are required."
+    },
+    {
+      "url": "https://chromedevtools.github.io/devtools-protocol/tot/Tracing/",
+      "source": "Official Chrome DevTools Protocol",
+      "finding": "Tracing supports continuous mode, a finite KiB trace buffer, bufferUsageReportingInterval and bufferUsage observations; tracingComplete reports known data loss, including a wrapped ring buffer.",
+      "scope": "The diagnostic requires an actual completion receipt with explicit false loss and no flush error; absent evidence does not qualify."
+    }
+  ],
+  "noCausalClaim": true
+}

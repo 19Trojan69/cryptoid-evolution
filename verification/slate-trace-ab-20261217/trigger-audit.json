@@ -1,0 +1,120 @@
+{
+  "immutableBaseCommit": "c47ad6f3d360aa7def1b46f7efc5dd72f5a1c512",
+  "proposedPathScope": [
+    ".github/workflows/slate-trace-ab-diagnostic.yml",
+    "verification/slate-trace-ab-20261217/**",
+    "vercel.json"
+  ],
+  "sixExistingAudioWorkflows": [
+    {
+      "workflow": ".github/workflows/slate-block01-playback.yml",
+      "sha256": "00b8eb4c251dd7e0b9b1b933adc2a2f6a18deb20258b0283c3be3530b6fe8bbf",
+      "patterns": [
+        ".github/workflows/slate-block01-playback.yml",
+        "docs/slate-block01-20261212/**",
+        "frontend/public/story/suno-block01-20261212/**",
+        "frontend/src/pages/story/**",
+        "frontend/src/pages/musicPlayback.ts",
+        "frontend/src/locales/storyTitles/**",
+        "frontend/package.json",
+        "frontend/scripts/prepare-browser-apt*",
+        "frontend/yarn.lock"
+      ],
+      "matches": []
+    },
+    {
+      "workflow": ".github/workflows/slate-block02-playback.yml",
+      "sha256": "4ea035fed9718023a6b8b8158cff7ccc3ea5fcea3f3faad9f5365bfb3da01af1",
+      "patterns": [
+        ".github/workflows/slate-block02-playback.yml",
+        "docs/slate-block02-20261215/**",
+        "frontend/public/story/suno-block02-20261215/**",
+        "frontend/src/pages/story/**",
+        "frontend/src/pages/musicPlayback.ts",
+        "frontend/src/locales/storyTitles/**",
+        "frontend/package.json",
+        "frontend/scripts/prepare-browser-apt*",
+        "frontend/yarn.lock"
+      ],
+      "matches": []
+    },
+    {
+      "workflow": ".github/workflows/slate-block03-playback.yml",
+      "sha256": "4e99152f69b7212652e4244a8f501676431f265e08129c20800f48bbeb0f18fd",
+      "patterns": [
+        ".github/workflows/slate-block03-playback.yml",
+        "docs/slate-block03-20261215/**",
+        "frontend/public/story/suno-block03-20261215/**",
+        "frontend/src/pages/story/**",
+        "frontend/src/pages/musicPlayback.ts",
+        "frontend/src/locales/storyTitles/**",
+        "frontend/package.json",
+        "frontend/scripts/prepare-browser-apt*",
+        "frontend/yarn.lock"
+      ],
+      "matches": []
+    },
+    {
+      "workflow": ".github/workflows/slate-block04-playback.yml",
+      "sha256": "94c5de1c5249611ad3b738903665584df79eac3c7e741ec2a3ac9f0f534348ec",
+      "patterns": [
+        ".github/workflows/slate-block04-playback.yml",
+        "docs/slate-block04-20261216/**",
+        "frontend/public/story/suno-block04-20261216/**",
+        "frontend/src/pages/story/**",
+        "frontend/src/pages/musicPlayback.ts",
+        "frontend/src/locales/storyTitles/**",
+        "frontend/package.json",
+        "frontend/scripts/prepare-browser-apt*",
+        "frontend/yarn.lock"
+      ],
+      "matches": []
+    },
+    {
+      "workflow": ".github/workflows/slate-block05-playback.yml",
+      "sha256": "96d702388dd74ba119e3640d44ac8934c500cb8341a27b4da928b772d7ebe6b0",
+      "patterns": [
+        ".github/workflows/slate-block05-playback.yml",
+        "docs/slate-block05-20261217/**",
+        "frontend/public/story/suno-block05-20261217/**",
+        "frontend/src/pages/story/**",
+        "frontend/src/pages/musicPlayback.ts",
+        "frontend/src/locales/storyTitles/**",
+        "frontend/package.json",
+        "frontend/scripts/prepare-browser-apt*",
+        "frontend/scripts/localization-original-media*",
+        "frontend/yarn.lock"
+      ],
+      "matches": []
+    },
+    {
+      "workflow": ".github/workflows/slate-block06-playback.yml",
+      "sha256": "18dbca23a4121d9882abff58a6fa04fa35d04d13a05aac2da2e433e147275f65",
+      "patterns": [
+        ".github/workflows/slate-block06-playback.yml",
+        "docs/slate-block06-20261217/**",
+        "frontend/public/story/suno-block06-20261217/**",
+        "frontend/src/pages/story/**",
+        "frontend/src/pages/musicPlayback.ts",
+        "frontend/src/pages/musicPreferences.ts",
+        "frontend/src/pages/ownerAudioAudit.ts",
+        "frontend/src/pages/audioClockRecovery.ts",
+        "frontend/src/lib/frameScheduler.ts",
+        "frontend/src/i18n.ts",
+        "frontend/src/locales/config.ts",
+        "frontend/src/locales/typography.css",
+        "frontend/scripts/localization-browser*.mjs",
+        "frontend/src/locales/storyTitles.ts",
+        "frontend/src/locales/storyTitles/**",
+        "frontend/package.json",
+        "frontend/scripts/prepare-browser-apt*",
+        "frontend/scripts/localization-original-media*",
+        "frontend/yarn.lock"
+      ],
+      "matches": []
+    }
+  ],
+  "allSixUnmatched": true,
+  "method": "Exact proposed scope paths compared with original pull_request path filters; slash literal scope makes the result independent of recursive-star differences.",
+  "genericLocalizationMayRun": true
+}

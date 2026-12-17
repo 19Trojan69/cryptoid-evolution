@@ -1,0 +1,16 @@
+{
+  "tests": 62,
+  "passed": 62,
+  "failed": 0,
+  "nativeBrowserRun": false,
+  "syntheticReceiptsNotNativeProof": true,
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "block06-work/trace-ab/proposal/verification/slate-trace-ab-20261217/run.test.mjs",
+    "block06-work/trace-ab/proposal/verification/slate-trace-ab-20261217/overlay/frontend/scripts/localization-browser-stall-diagnostic.test.mjs",
+    "block06-work/trace-ab/proposal/verification/slate-trace-ab-20261217/overlay/frontend/scripts/localization-browser-locale-diagnostic.test.mjs"
+  ],
+  "tapSha256": "1f34734ee91484d46296294f7c7da1b64b7c5400aeb1c4916fcf70bec1ccb6b5"
+}

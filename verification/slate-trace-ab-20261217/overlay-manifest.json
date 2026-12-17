@@ -1,0 +1,146 @@
+{
+  "immutableBaseCommit": "c47ad6f3d360aa7def1b46f7efc5dd72f5a1c512",
+  "baseTree": "b4040d83eb8d80d1258ec489dc2e66cb0c3b33e1",
+  "diagnosticOnly": true,
+  "releaseQualification": false,
+  "diagnosticOverlay": true,
+  "releaseGitSourceParity": false,
+  "baselineFiles": [
+    {
+      "path": "frontend/scripts/localization-browser.mjs",
+      "sha256": "d073e6521afd71af7ff6afd0c34cef341b1e78b629c84a787578bd6b7384a365",
+      "bytes": 68259,
+      "experimentalOverlayTarget": true
+    },
+    {
+      "path": "frontend/scripts/localization-browser-locale-diagnostic.mjs",
+      "sha256": "08e3af46d8817e5b4860428062009cc7f0f9a6060d0047888855f277fd94e0a1",
+      "bytes": 2459,
+      "experimentalOverlayTarget": true
+    },
+    {
+      "path": "frontend/scripts/localization-browser-stall-diagnostic.mjs",
+      "sha256": "c09bdd93fd71067fc5582e8a41321522d43c096b4ddb86b087e78ae738a7ed79",
+      "bytes": 12712,
+      "experimentalOverlayTarget": true
+    },
+    {
+      "path": "frontend/scripts/localization-browser-locale-diagnostic.test.mjs",
+      "sha256": "a3297dec4bc54d01c58007902879f3860f13dc90fc6366b3e252d16215e29e36",
+      "bytes": 5784,
+      "experimentalOverlayTarget": true
+    },
+    {
+      "path": "frontend/scripts/localization-browser-stall-diagnostic.test.mjs",
+      "sha256": "4e25af84a8b31c675503a8fb903d7fd5256b92fbe32150833029e62e6aa3f296",
+      "bytes": 16705,
+      "experimentalOverlayTarget": true
+    },
+    {
+      "path": "frontend/scripts/localization-browser-layout.mjs",
+      "sha256": "52a40d96ab629d9d2f4be6a10039a4c62921278b52249110fc4987b79799e236",
+      "bytes": 22479,
+      "experimentalOverlayTarget": false
+    },
+    {
+      "path": "frontend/scripts/localization-browser-lifecycle.mjs",
+      "sha256": "bf3b9ab46ad4d20de508c2a8ea3f17711725ab58f9293d76d7c3e07ec9267c6b",
+      "bytes": 4288,
+      "experimentalOverlayTarget": false
+    },
+    {
+      "path": "frontend/scripts/localization-browser-document-control.mjs",
+      "sha256": "7109307674dd00f824fd586723f136b4159c0e77bc2b053b3c10f48df456a341",
+      "bytes": 7106,
+      "experimentalOverlayTarget": false
+    },
+    {
+      "path": "frontend/scripts/localization-browser-input.mjs",
+      "sha256": "040683e6a72a0bcee56519d9f4a588022de4e8c46573caa8a192817395cdf164",
+      "bytes": 7808,
+      "experimentalOverlayTarget": false
+    },
+    {
+      "path": "frontend/scripts/localization-browser-aria-input.mjs",
+      "sha256": "78eccce037052f2d02f0f2e9830cf0d7cf4f93ebd73818d6ab2bbd5311038a86",
+      "bytes": 19696,
+      "experimentalOverlayTarget": false
+    },
+    {
+      "path": "frontend/scripts/localization-browser-content-visibility.mjs",
+      "sha256": "7f639164a8b8d8e8d4894ce6e04a017a3259cce2e95198fbd95a23aadb8c5b42",
+      "bytes": 10688,
+      "experimentalOverlayTarget": false
+    },
+    {
+      "path": "frontend/scripts/localization-browser-aggregate.mjs",
+      "sha256": "42c5b01dccdd77f5d71dc1a31bd4676bd610fcc32c424ec7e8ef860080b67a81",
+      "bytes": 20020,
+      "experimentalOverlayTarget": false
+    },
+    {
+      "path": "frontend/src/pages/story/robotCampaign.json",
+      "sha256": "f301ed6cc75929db78300a864692a9677c5541600aea3e42b09d3f72f9bc782a",
+      "bytes": 354563,
+      "experimentalOverlayTarget": false
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "41bbb8bfe9359378efb15fd119f127b1e00f1ac1a518f980530c3124e43eb7d8",
+      "bytes": 9314,
+      "experimentalOverlayTarget": false
+    },
+    {
+      "path": "frontend/scripts/localization-browser-fonts.mjs",
+      "sha256": "a12942c7640f87225f5ae71b55ed64f467af55a289e40e2e4b4acf7a39b83fad",
+      "bytes": 12452,
+      "experimentalOverlayTarget": false
+    },
+    {
+      "path": "frontend/scripts/localization-browser-scroll.mjs",
+      "sha256": "5a89c4254ee33b81d470b2a75a2132c3a838fa6086466c13469e03bcf95358cd",
+      "bytes": 4979,
+      "experimentalOverlayTarget": false
+    }
+  ],
+  "overlayFiles": [
+    {
+      "overlayPath": "overlay/frontend/scripts/localization-browser.mjs",
+      "targetPath": "frontend/scripts/localization-browser.mjs",
+      "sha256": "bd782d2215a32e9caab8031097ee30a1b71676fc4c1c0262f1ab8e488e4b72fd",
+      "bytes": 68339
+    },
+    {
+      "overlayPath": "overlay/frontend/scripts/localization-browser-locale-diagnostic.mjs",
+      "targetPath": "frontend/scripts/localization-browser-locale-diagnostic.mjs",
+      "sha256": "47aaf1666358b6b421ef5692677d04ba83fa639ad59858401645986f6dac1fad",
+      "bytes": 2495
+    },
+    {
+      "overlayPath": "overlay/frontend/scripts/localization-browser-stall-diagnostic.mjs",
+      "targetPath": "frontend/scripts/localization-browser-stall-diagnostic.mjs",
+      "sha256": "99e9e365915f3ff4e5103347ec8c22bda650d5094e5a4170adc5856d454fac49",
+      "bytes": 15015
+    },
+    {
+      "overlayPath": "overlay/frontend/scripts/localization-browser-locale-diagnostic.test.mjs",
+      "targetPath": "frontend/scripts/localization-browser-locale-diagnostic.test.mjs",
+      "sha256": "62da64bc36924c7c907700f5fea398761bd627056b1e89a1e64c4275879266ad",
+      "bytes": 6504
+    },
+    {
+      "overlayPath": "overlay/frontend/scripts/localization-browser-stall-diagnostic.test.mjs",
+      "targetPath": "frontend/scripts/localization-browser-stall-diagnostic.test.mjs",
+      "sha256": "b5bb76c47f242182a60c40a670fb985bb236225224e281b0b3f729e20853d678",
+      "bytes": 19769
+    }
+  ],
+  "routeFiles": [
+    {
+      "path": "vercel.json",
+      "sha256": "376ccfd4eb6f0d8ef27f362e6db90356313445315789508a8f7b08139829dc60",
+      "baselineSha256": "2b702af4a06f027fd3b813571037c51899002ce0d6c504281bdac03327eb6a24",
+      "onlyChange": "Add codex/slate-trace-ab-diag-20261217:false deployment flag"
+    }
+  ]
+}

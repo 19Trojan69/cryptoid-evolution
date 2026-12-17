@@ -1,0 +1,64 @@
+name: Diagnostic native trace collector A B (not release qualification)
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/slate-trace-ab-diagnostic.yml'
+      - 'verification/slate-trace-ab-20261217/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: slate-trace-ab-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  diagnostic-native-trace:
+    name: Diagnostic ${{ matrix.collector }} English desktop
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        collector: [legacy-stacks-8m-3s, timeline-8m-3s, timeline-32m-8s]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Validate bounded diagnostic collector and receipt tests
+        run: node --test verification/slate-trace-ab-20261217/run.test.mjs verification/slate-trace-ab-20261217/overlay/frontend/scripts/localization-browser-stall-diagnostic.test.mjs verification/slate-trace-ab-20261217/overlay/frontend/scripts/localization-browser-locale-diagnostic.test.mjs
+      - name: Install unchanged declared dependencies and native Chromium
+        run: |
+          npm install --prefix frontend --include=optional --ignore-scripts --no-audit --no-fund
+          cd frontend
+          node --test scripts/prepare-browser-apt.test.mjs
+          sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT "$(command -v node)" scripts/prepare-browser-apt.mjs --sources-directory /etc/apt/sources.list.d
+          npx playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core fonts-noto-cjk
+      - name: Prepare the unchanged ship artwork
+        run: npm run prepare:hulls --prefix frontend
+      - name: Run real unchanged English desktop smoke with explicit diagnostic overlay
+        timeout-minutes: 5
+        env:
+          VITE_CRYPTOID_DIAGNOSTICS: '0'
+        run: node verification/slate-trace-ab-20261217/run.mjs '${{ matrix.collector }}'
+      - name: Save actual strict diagnostic result (never release proof)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: slate-trace-ab-diagnostic-${{ matrix.collector }}
+          path: |
+            verification/slate-trace-ab-20261217/results/${{ matrix.collector }}/diagnostic-result.json
+            verification/slate-trace-ab-20261217/results/${{ matrix.collector }}/overlay-host-tests.log
+            verification/slate-trace-ab-20261217/results/${{ matrix.collector }}/native-harness.log
+            verification/slate-trace-ab-20261217/results/${{ matrix.collector }}/browser/results.json
+            verification/slate-trace-ab-20261217/results/${{ matrix.collector }}/browser/progress.json
+            verification/slate-trace-ab-20261217/results/${{ matrix.collector }}/browser/desktop/en/locale-stall-diagnostic/**
+          if-no-files-found: error
+          retention-days: 30
