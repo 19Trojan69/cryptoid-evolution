@@ -152,11 +152,22 @@ export async function settleNativeLayoutFrames(page, { evidence = {}, step = (_p
   evidence.sameTimestampCallbacks = [];
   evidence.nativeFrameAttempts = [];
   while (evidence.nativeFrames.length < 2 && evidence.nativeFrameAttempts.length < nativeLayoutCallbackBudget) {
-    const attempt = { index: evidence.nativeFrameAttempts.length + 1, disposition: 'pending' };
+    const attempt = { index: evidence.nativeFrameAttempts.length + 1, disposition: 'pending',
+      activationNeeded: null, activationRequested: false, activationPerformed: false };
     evidence.nativeFrameAttempts.push(attempt);
     await step(`settle-foreground-${attempt.index}`, async () => {
-      await page.bringToFront();
-      const observed = await page.evaluate(readLayoutVisibility);
+      // Re-observe every request; activate only when the actual page needs it.
+      const initial = await page.evaluate(readLayoutVisibility);
+      attempt.initialForeground = initial;
+      attempt.activationNeeded = initial?.visibilityState !== 'visible'
+        || initial?.hidden !== false || initial?.hasFocus !== true;
+      let observed = initial;
+      if (attempt.activationNeeded) {
+        attempt.activationRequested = true;
+        await page.bringToFront();
+        attempt.activationPerformed = true;
+        observed = await page.evaluate(readLayoutVisibility);
+      }
       attempt.foreground = observed;
       requireVisibleLayoutState(observed);
     });

@@ -150,3 +150,28 @@ frame gates. Frontend/backend, typecheck and localization gates must pass.
 Finally check every newly served audio byte and actual bundle binding, record
 commit/deployment and keep Mainnet outside this release. Technical playback and
 ASR do not replace personal listening.
+
+## Native foreground activation verification, 17 December 2026
+
+The original release matrix run 49958370980 failed twice in Chromium portrait:
+first during a Polish Admin native frame callback, then during a Russian Galaxy
+scroll assignment. Original failures and native diagnostics remain preserved in
+the private checkpoint. No specific Chromium internal cause is established.
+
+Isolated diagnostic run 49979307830, source
+`c3352f8b0a1f506d533e27184f3fa515b8e7ab41`, completed successfully with the
+original Playwright 1.65.2 / Chromium 159 pins and all nineteen portrait languages.
+It tests a minimal harness correction: freshly observe visibility and focus
+before every native callback, and request real foreground activation only when
+the observed page needs it. Activation is followed by a fresh state read.
+Already-visible focused pages retain the same strict state predicate without
+repeated activation. Initial state and requested/performed activation are recorded.
+
+The release candidate adopts only that layout helper and its tests. The native
+requestAnimationFrame observer, two strictly increasing callback timestamps from
+one document, 32-callback budget, 180-second deadline, font/glyph/scroll/negative
+controls and all product/audio sources remain unchanged by this correction.
+Thrown activation or failed visibility reads cannot reach frame qualification.
+The isolated diagnostic is evidence for this mitigation, not release acceptance
+or proof of a specific Chromium lock. A new complete six-profile, 114-case
+release matrix must pass for the updated candidate before publication.

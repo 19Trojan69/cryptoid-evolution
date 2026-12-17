@@ -106,10 +106,10 @@ test('font, finite-transition, frame, and measurement phases retain independent 
   const page = readyPage(expected);
   assert.equal(await measureBrowserLayout(page, { evidence, onPhase: phase => phases.push(phase) }), expected);
   assert.deepEqual(phases, settlementPhases);
-  assert.equal(page.calls.length, 9);
+  assert.equal(page.calls.length, 7);
   assert.equal(page.calls.at(-1), measureLayoutDom);
-  assert.deepEqual(page.calls.slice(2, -1), ['foreground', readLayoutVisibility, observeNativeLayoutFrame,
-    'foreground', readLayoutVisibility, observeNativeLayoutFrame]);
+  assert.deepEqual(page.calls.slice(2, -1), [readLayoutVisibility, observeNativeLayoutFrame,
+    readLayoutVisibility, observeNativeLayoutFrame]);
   assert.deepEqual(evidence.foreground, [visible(), visible()]);
   assert.deepEqual(evidence.nativeFrames, [receipt(16), receipt(32)]);
   assert.deepEqual(expected.nativeFrameSettlement, { foreground: evidence.foreground, frames: evidence.nativeFrames,
@@ -195,7 +195,7 @@ test('two native receipts are host-separated and both precede DOM measurement', 
   assert.equal(evidence.nativeFrames.length, 1);
   host.deliver(32);
   await pending;
-  assert.equal(page.calls.filter(call => call === 'foreground').length, 2);
+  assert.equal(page.calls.filter(call => call === 'foreground').length, 0);
   assert.equal(page.calls.filter(call => call === measureLayoutDom).length, 1);
   assert.equal(evidence.nativeFrames.length, 2);
 });
@@ -219,7 +219,7 @@ test('real callbacks 100, 100, 116 qualify exactly two increasing frames and ret
   assert.deepEqual(settled.sameTimestampCallbacks.map(item => [item.index, item.frame.timestamp]), [[2, 100]]);
   assert.deepEqual(settled.attempts.map(attempt => attempt.disposition), ['qualified', 'same-timestamp', 'qualified']);
   assert.equal(settled.attempts.length, 3);
-  assert.equal(page.calls.filter(call => call === 'foreground').length, 3);
+  assert.equal(page.calls.filter(call => call === 'foreground').length, 0);
   assert.equal(page.calls.filter(call => call === measureLayoutDom).length, 1);
 });
 
@@ -277,9 +277,13 @@ for (const invalid of [{ timestamp: 99 }, { timestamp: NaN }, { timeOrigin: 2000
 }
 
 test('a failed foreground activation cannot fall through to frames or DOM measurement', async () => {
-  const page = readyPage(), evidence = {};
+  const page = readyPage(), evidence = {}, originalEvaluate = page.evaluate;
+  page.evaluate = async fn => fn === readLayoutVisibility ? { ...visible(), hasFocus: false } : originalEvaluate.call(page, fn);
   page.bringToFront = async () => { throw Error('activation failed'); };
   await assert.rejects(measureBrowserLayout(page, { evidence }), /activation failed/);
+  assert.equal(evidence.nativeFrameAttempts[0].activationNeeded, true);
+  assert.equal(evidence.nativeFrameAttempts[0].activationRequested, true);
+  assert.equal(evidence.nativeFrameAttempts[0].activationPerformed, false);
   assert.equal(page.calls.includes(observeNativeLayoutFrame), false);
   assert.equal(page.calls.includes(measureLayoutDom), false);
   assert.equal(evidence.layoutPhases.at(-1).phase, 'settle-foreground-1');
@@ -303,7 +307,7 @@ test('visibility is rechecked before the second native request', async () => {
   const page = readyPage(), originalEvaluate = page.evaluate, evidence = {};
   let checks = 0, frames = 0;
   page.evaluate = async fn => {
-    if (fn === readLayoutVisibility && ++checks === 2) return { ...visible(), hidden: true };
+    if (fn === readLayoutVisibility && ++checks >= 2) return { ...visible(), hidden: true };
     if (fn === observeNativeLayoutFrame) frames++;
     return originalEvaluate.call(page, fn);
   };
@@ -373,4 +377,69 @@ test('ordinary settlement and measured layout share the same strict frame-pair h
   assert.match(ordinary, /return settleNativeLayoutFrames\(page\)/);
   assert.doesNotMatch(ordinary, /requestAnimationFrame|waitForTimeout|\.screenshot\s*\(/);
   assert.equal(typeof settleNativeLayoutFrames, 'function');
+});
+
+
+test('an already foreground page still waits for two genuine callback deliveries with zero activation', async () => {
+  const host = frameHost(), evidence = {};
+  let reads = 0, activations = 0;
+  const page = {
+    async bringToFront() { activations++; assert.fail('An observed foreground page must not be reactivated'); },
+    async evaluate(fn) {
+      if (fn === readLayoutVisibility) { reads++; return visible(); }
+      assert.equal(fn, observeNativeLayoutFrame); return host.observe();
+    },
+  };
+  const pending = settleNativeLayoutFrames(page, { evidence });
+  await host.requested(); assert.equal(reads, 1); assert.equal(evidence.nativeFrames.length, 0);
+  host.deliver(16);
+  await host.requested(); assert.equal(reads, 2); assert.equal(evidence.nativeFrames.length, 1);
+  host.deliver(32); await pending;
+  assert.equal(activations, 0); assert.deepEqual(evidence.nativeFrames.map(frame => frame.timestamp), [16, 32]);
+  for (const attempt of evidence.nativeFrameAttempts) {
+    assert.deepEqual(attempt.initialForeground, visible()); assert.deepEqual(attempt.foreground, visible());
+    assert.equal(attempt.activationNeeded, false); assert.equal(attempt.activationRequested, false);
+    assert.equal(attempt.activationPerformed, false);
+  }
+});
+
+for (const initial of [{ visibilityState: 'hidden', hidden: true, hasFocus: false }, { ...visible(), hasFocus: false }]) {
+  test(`hidden or blurred state triggers real activation and a fresh successful reread: ${JSON.stringify(initial)}`, async () => {
+    const evidence = {}, calls = []; let state = initial, frame = 0;
+    const page = {
+      async bringToFront() { calls.push('activate'); state = visible(); },
+      async evaluate(fn) {
+        if (fn === readLayoutVisibility) { calls.push('visibility'); return { ...state }; }
+        assert.equal(fn, observeNativeLayoutFrame); calls.push('frame'); return receipt(++frame * 16);
+      },
+    };
+    await settleNativeLayoutFrames(page, { evidence });
+    assert.deepEqual(calls, ['visibility', 'activate', 'visibility', 'frame', 'visibility', 'frame']);
+    assert.deepEqual(evidence.nativeFrameAttempts[0].initialForeground, initial);
+    assert.deepEqual(evidence.nativeFrameAttempts[0].foreground, visible());
+    assert.equal(evidence.nativeFrameAttempts[0].activationNeeded, true);
+    assert.equal(evidence.nativeFrameAttempts[0].activationRequested, true);
+    assert.equal(evidence.nativeFrameAttempts[0].activationPerformed, true);
+    assert.equal(evidence.nativeFrameAttempts[1].activationNeeded, false);
+    assert.equal(evidence.nativeFrameAttempts[1].activationPerformed, false);
+    assert.equal(evidence.nativeFrames.length, 2);
+  });
+}
+
+for (const failedRead of [1, 2]) test(`visibility read failure ${failedRead} cannot reach native callbacks`, async () => {
+  const evidence = {}; let reads = 0, activations = 0, frames = 0;
+  const page = {
+    async bringToFront() { activations++; },
+    async evaluate(fn) {
+      if (fn === readLayoutVisibility) {
+        if (++reads === failedRead) throw Error('visibility read failed');
+        return { ...visible(), hasFocus: false };
+      }
+      if (fn === observeNativeLayoutFrame) frames++;
+    },
+  };
+  await assert.rejects(settleNativeLayoutFrames(page, { evidence }), /visibility read failed/);
+  assert.equal(frames, 0); assert.equal(evidence.nativeFrames.length, 0);
+  assert.equal(activations, failedRead - 1);
+  assert.equal(evidence.nativeFrameAttempts[0].activationPerformed, failedRead === 2);
 });
