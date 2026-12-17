@@ -1,0 +1,38 @@
+{
+  "diagnosticOnly": true,
+  "sourceUrl": "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json",
+  "manifestTimestamp": "2026-12-16T23:09:07.643Z",
+  "stable": {
+    "channel": "Stable",
+    "version": "159.0.8154.107",
+    "revision": "1739869"
+  },
+  "platform": "linux64",
+  "canonicalDownloadUrl": "https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.107/linux64/chrome-linux64.zip",
+  "gcsMetadataUrl": "https://storage.googleapis.com/storage/v1/b/chrome-for-testing-public/o/159.0.8154.107%2Flinux64%2Fchrome-linux64.zip",
+  "gcsObject": {
+    "kind": "storage#object",
+    "id": "chrome-for-testing-public/159.0.8154.107/linux64/chrome-linux64.zip/1797295501514882",
+    "selfLink": "https://www.googleapis.com/storage/v1/b/chrome-for-testing-public/o/159.0.8154.107%2Flinux64%2Fchrome-linux64.zip",
+    "mediaLink": "https://storage.googleapis.com/download/storage/v1/b/chrome-for-testing-public/o/159.0.8154.107%2Flinux64%2Fchrome-linux64.zip?generation=1797295501514882&alt=media",
+    "name": "159.0.8154.107/linux64/chrome-linux64.zip",
+    "bucket": "chrome-for-testing-public",
+    "generation": "1797295501514882",
+    "metageneration": "1",
+    "contentType": "application/zip",
+    "storageClass": "STANDARD",
+    "size": "208992101",
+    "md5Hash": "XHzo8gZsdO5todW86zWURg==",
+    "crc32c": "U0PBlA==",
+    "etag": "CIKxsr+X1JgDEAE=",
+    "timeCreated": "2026-12-15T00:45:01.585Z",
+    "updated": "2026-12-15T00:45:01.585Z",
+    "timeStorageClassUpdated": "2026-12-15T00:45:01.585Z",
+    "timeFinalized": "2026-12-15T00:45:01.585Z"
+  },
+  "frozenGenerationDownloadUrl": "https://storage.googleapis.com/download/storage/v1/b/chrome-for-testing-public/o/159.0.8154.107%2Flinux64%2Fchrome-linux64.zip?generation=1797295501514882&alt=media",
+  "expectedArchiveSha256": null,
+  "sha256Policy": "No official SHA256 was supplied; compute/retain actual SHA256 onrunner before launch. Verify official frozen generation,size,MD5 and ZIP CRC. Never invent a SHA256.",
+  "largeBrowserDownloadedLocally": false,
+  "browserLaunchedLocally": false
+}

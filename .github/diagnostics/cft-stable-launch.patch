@@ -1,0 +1,15 @@
+--- a/frontend/scripts/localization-browser-aggregate.mjs
++++ b/frontend/scripts/localization-browser-aggregate.mjs
+@@ -9,10 +9,10 @@
+ import { contentVisibilityControlName, requireContentVisibilityEvidence } from './localization-browser-content-visibility.mjs';
+ 
+ export const browserEngines = Object.freeze(['chromium', 'webkit']);
+-export const browserDistributions = Object.freeze({ chromium: 'chromium-new-headless', webkit: 'webkit' });
++export const browserDistributions = Object.freeze({ chromium: 'chrome-for-testing-frozen-stable-159.0.8154.107-new-headless', webkit: 'webkit' });
+ export function browserLaunchOptions(engine) {
+   if (!browserEngines.includes(engine)) throw new Error('Unknown browser engine');
+-  return engine === 'chromium' ? { headless: true, channel: 'chromium' } : { headless: true };
++  return engine === 'chromium' ? { headless: true, channel: 'chromium', executablePath: '/tmp/cryptoid-cft-stable-159.0.8154.107/chrome-linux64/chrome' } : { headless: true };
+ }
+ export const browserViewportProfiles = Object.freeze([
+   Object.freeze({ name: 'portrait', viewport: Object.freeze({ width: 390, height: 844 }), isMobile: true, hasTouch: true }),

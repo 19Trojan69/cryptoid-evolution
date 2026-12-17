@@ -1,0 +1,128 @@
+name: Frozen Block05 pinned versus CfT Stable159.107 portrait diagnostic
+
+on:
+  push:
+    branches:
+      - codex/slate-block05-cft-stable-control-20261217
+
+permissions:
+  contents: read
+
+concurrency:
+  group: block05-cft-stable-control-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  portrait-binary-control:
+    if: github.repository == '19Trojan69/cryptoid-evolution' && github.ref == 'refs/heads/codex/slate-block05-cft-stable-control-20261217'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        arm: [pinned, stable]
+    env:
+      CONTROL_ARM: ${{ matrix.arm }}
+      CRYPTOID_BROWSER_ENGINE: chromium
+      CRYPTOID_BROWSER_PROFILE: portrait
+      CRYPTOID_BROWSER_NETWORK: testnet
+      CRYPTOID_BROWSER_GALAXY_TRACE: '1'
+      CRYPTOID_BROWSER_OUTPUT: ${{ github.workspace }}/candidate/diagnostic-results/browser/full
+    steps:
+      - name: Read isolated diagnostic tools
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          path: diagnostic-tools
+          persist-credentials: false
+      - name: Read frozen d859 candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: d8597efb502c3c35b2e2b362791d95313421aad8
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Bind exact source and this arm's sole launcher delta
+        working-directory: candidate
+        run: python ../diagnostic-tools/.github/diagnostics/cft_stable_control.py prepare
+      - name: Install unchanged dependencies and original pinned Chromium
+        working-directory: candidate
+        run: |
+          npm install --prefix frontend --include=optional --ignore-scripts --no-audit --no-fund
+          cd frontend
+          node --test scripts/prepare-browser-apt.test.mjs
+          sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT "$(command -v node)" scripts/prepare-browser-apt.mjs --sources-directory /etc/apt/sources.list.d
+          npx playwright install --with-deps "${CRYPTOID_BROWSER_ENGINE}"
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core fonts-noto-cjk binutils
+      - name: Preserve installer state before strict source assertions
+        working-directory: candidate
+        run: python ../diagnostic-tools/.github/diagnostics/cft_stable_control.py installer
+      - name: Download frozen official Stable separately and bind actual binaries
+        timeout-minutes: 8
+        working-directory: candidate
+        run: python ../diagnostic-tools/.github/diagnostics/cft_stable_control.py browsers
+      - name: Require unchanged native frame lifecycle scroll and diagnostic controls
+        working-directory: candidate/frontend
+        run: node --experimental-strip-types --test scripts/localization-browser-lifecycle.test.mjs scripts/localization-browser-layout.test.mjs scripts/localization-browser-scroll.test.mjs scripts/localization-browser-stall-diagnostic.test.mjs
+      - name: Prepare unchanged ship artwork
+        working-directory: candidate
+        run: npm run prepare:hulls --prefix frontend
+      - name: Preserve original English smoke gate
+        timeout-minutes: 5
+        working-directory: candidate
+        env:
+          CRYPTOID_BROWSER_SMOKE: '1'
+          CRYPTOID_BROWSER_OUTPUT: ${{ github.workspace }}/candidate/diagnostic-results/browser/smoke
+        run: npm run test:browser:i18n --prefix frontend
+      - name: Exercise all19languages with complete original portrait controls
+        timeout-minutes: 45
+        working-directory: candidate
+        run: npm run test:browser:i18n --prefix frontend
+      - name: Read back unchanged source and binary hashes without upgrading a verdict
+        if: always()
+        working-directory: candidate
+        run: python ../diagnostic-tools/.github/diagnostics/cft_stable_control.py finalize
+      - name: Preserve nonrelease control evidence without browser binaries or screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: block05-pinned-vs-cftstable159107-portrait-${{ matrix.arm }}-nonrelease
+          path: |
+            candidate/diagnostic-results/*.json
+            candidate/diagnostic-results/*.diff
+            candidate/diagnostic-results/*.txt
+            candidate/diagnostic-results/installer-state/**
+            candidate/diagnostic-results/browser/*/results.json
+            candidate/diagnostic-results/browser/*/progress.json
+            candidate/diagnostic-results/browser/*/portrait/*/galaxy-stall-diagnostic/**
+          if-no-files-found: error
+          retention-days: 30
+
+  compare-recorded-surfaces:
+    if: always()
+    needs: portrait-binary-control
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: block05-pinned-vs-cftstable159107-portrait-*-nonrelease
+          path: control-results
+          merge-multiple: false
+      - name: Compare actual dependencies OS fonts Node and binary receipts before interpretation
+        run: python .github/diagnostics/cft_stable_control.py compare --results control-results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: block05-pinned-vs-cftstable159107-comparison-nonrelease
+          path: control-results/comparison-readback.json
+          if-no-files-found: error
+          retention-days: 30
