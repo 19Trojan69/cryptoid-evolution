@@ -15,6 +15,7 @@ import { BrowserHostTimeout, runBrowserLifecycle, withBrowserHostDeadline } from
 import { verifyAdminReceipts, verifyAdminAudio, adminBrowserEvidenceErrors } from './localization-browser-admin.mjs';
 import { scanMarkedScrollArea } from './localization-browser-scroll.mjs';
 import { measureBrowserLayout, settleNativeLayoutFrames } from './localization-browser-layout.mjs';
+import { layoutFailureEvidence } from './localization-browser-layout.mjs';
 import { verifyContentVisibilityControl } from './localization-browser-content-visibility.mjs';
 import { createChromiumStallDiagnostic } from './localization-browser-stall-diagnostic.mjs';
 
@@ -102,6 +103,11 @@ async function browserScope(name, entry, run, { cleanup, diagnose } = {}) {
         entry.failurePhase ??= evidence.phase;
       }
       const failure = { scope: name, locale: entry?.locale ?? null, profile: entry?.profile ?? null, ...evidence };
+      const layoutEvidence = layoutFailureEvidence(error);
+      if (layoutEvidence) {
+        failure.layoutEvidence = layoutEvidence;
+        if (entry) entry.layoutFailureEvidence ??= layoutEvidence;
+      }
       report.errors.push(failure); save();
       console.error(JSON.stringify({ event: 'localization-browser-failure', mode: report.mode, ...failure }));
     },

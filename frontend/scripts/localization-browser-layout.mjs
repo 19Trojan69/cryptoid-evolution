@@ -200,6 +200,74 @@ export async function settleNativeLayoutFrames(page, { evidence = {}, step = (_p
     callbackBudget: nativeLayoutCallbackBudget };
 }
 
+const layoutFailureSnapshots = new WeakMap();
+export const layoutFailureEvidenceByteLimit = 65536;
+
+/** Host-only metadata; never use a diagnostic snapshot to qualify a frame. */
+export function layoutFailureEvidence(error) {
+  try { return layoutFailureSnapshots.get(error); } catch { return undefined; }
+}
+
+function retainLayoutFailureEvidence(error, evidence) {
+  if (!error || !['object', 'function'].includes(typeof error) || layoutFailureSnapshots.has(error)) return;
+  try {
+    let truncated = false;
+    const own = (object, key) => object && ['object', 'function'].includes(typeof object)
+      ? Object.getOwnPropertyDescriptor(object, key)?.value : undefined;
+    const scalars = (source, keys, stringLimit = 256) => {
+      const result = {};
+      for (const key of keys) {
+        const value = own(source, key);
+        if (typeof value === 'string') {
+          if (value.length > stringLimit) truncated = true;
+          result[key] = value.slice(0, stringLimit);
+        } else if (typeof value === 'number') {
+          result[key] = Number.isFinite(value) ? value : { type: 'non-finite-number', value: String(value) };
+        } else if (value === null || typeof value === 'boolean') result[key] = value;
+      }
+      return result;
+    };
+    const visibility = source => scalars(source, ['visibilityState', 'hidden', 'hasFocus'], 64);
+    const frame = source => ({ ...scalars(source, ['timestamp', 'timeOrigin', 'visibilityState', 'hidden', 'hasFocus'], 64),
+      ...(own(source, 'before') === undefined ? {} : { before: visibility(own(source, 'before')) }) });
+    const array = (key, limit, copy) => {
+      const source = own(evidence, key);
+      if (!Array.isArray(source)) return undefined;
+      const length = own(source, 'length');
+      if (!Number.isSafeInteger(length) || length < 0) return undefined;
+      if (length > limit) truncated = true;
+      return Array.from({ length: Math.min(length, limit) }, (_, index) => copy(own(source, String(index))));
+    };
+    const snapshot = { schemaVersion: 1, bounded: true,
+      ...scalars(evidence, ['layoutStartedAt', 'layoutCompletedAt', 'layoutFailedAt', 'layoutElapsedMs'], 64),
+      layoutPhases: array('layoutPhases', 2 * nativeLayoutCallbackBudget + 3, source => scalars(source,
+        ['phase', 'startedAt', 'completedAt', 'failedAt', 'elapsedMs', 'error'])),
+      foreground: array('foreground', 2, visibility), nativeFrames: array('nativeFrames', 2, frame),
+      sameTimestampCallbacks: array('sameTimestampCallbacks', nativeLayoutCallbackBudget, source => ({
+        ...scalars(source, ['index']), foreground: visibility(own(source, 'foreground')), frame: frame(own(source, 'frame')) })),
+      nativeFrameAttempts: array('nativeFrameAttempts', nativeLayoutCallbackBudget, source => ({
+        ...scalars(source, ['index', 'disposition', 'activationNeeded', 'activationRequested', 'activationPerformed'], 64),
+        ...(own(source, 'initialForeground') === undefined ? {} : { initialForeground: visibility(own(source, 'initialForeground')) }),
+        ...(own(source, 'foreground') === undefined ? {} : { foreground: visibility(own(source, 'foreground')) }),
+        ...(own(source, 'frame') === undefined ? {} : { frame: frame(own(source, 'frame')) }) })) };
+    snapshot.truncated = truncated;
+    if (new TextEncoder().encode(JSON.stringify(snapshot)).byteLength > layoutFailureEvidenceByteLimit) return;
+    const freeze = value => {
+      if (value && typeof value === 'object') {
+        Object.values(value).forEach(freeze);
+        Object.freeze(value);
+      }
+      return value;
+    };
+    freeze(snapshot);
+    layoutFailureSnapshots.set(error, snapshot);
+    try {
+      if (!Object.getOwnPropertyDescriptor(error, 'layoutEvidence'))
+        Object.defineProperty(error, 'layoutEvidence', { value: snapshot, configurable: true });
+    } catch { /* Frozen or proxy errors retain the WeakMap-backed snapshot. */ }
+  } catch { /* Diagnostic capture must never replace the original thrown value. */ }
+}
+
 /** Separate existing settlement steps so a blocked call has an exact host phase. */
 export async function measureBrowserLayout(page, { evidence = {}, onPhase = () => {} } = {}) {
   const started = Date.now();
@@ -218,7 +286,7 @@ export async function measureBrowserLayout(page, { evidence = {}, onPhase = () =
     } catch (error) {
       record.failedAt = new Date().toISOString();
       record.elapsedMs = Date.now() - start;
-      record.error = String(error);
+      try { record.error = String(error); } catch { record.error = 'Original error could not be formatted'; }
       throw error;
     }
   };
@@ -244,6 +312,7 @@ export async function measureBrowserLayout(page, { evidence = {}, onPhase = () =
   } catch (error) {
     evidence.layoutFailedAt = new Date().toISOString();
     evidence.layoutElapsedMs = Date.now() - started;
+    retainLayoutFailureEvidence(error, evidence);
     throw error;
   }
 }

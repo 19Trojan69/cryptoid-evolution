@@ -202,3 +202,26 @@ observer; diagnostic failures remain visible in the independent review. Earlier
 uninstrumented failures remain part of the release record. A passing instrumented
 matrix establishes functional coverage in that environment, not a reliable
 native scheduling fix. Personal listening and physical-device acceptance stay open.
+
+
+## Preserve failed layout receipts without changing acceptance
+
+The d8597efb candidate's WebKit portrait Chinese Terms check failed at
+`legal-terms/desktop-keyboard-end` with the existing same-document time-origin
+guard. Its default internal layout evidence was discarded when measurement threw,
+so that failed run does not contain the raw origin pair and its cause is unknown.
+
+Caught layout failures now retain a bounded, immutable host-side snapshot on the
+original Error, with a WeakMap fallback for frozen errors. The report stores all
+retained raw attempts, including the rejected receipt, before further diagnostics;
+the locale entry keeps its first snapshot. Metadata capture/formatting failure
+cannot replace the original throw. Finite clocks remain exact; nonfinite diagnostic
+values are tagged for JSON. No snapshot is used to qualify native frames.
+
+The observer, same-document/clock/visibility predicates, two-frame requirement,
+32-attempt budget, 180-second deadline and font/scroll/negative gates are unchanged.
+Seventeen appended failure-evidence controls and all 79 original focused gate tests
+pass in an isolated Node fixture. They do not recover the previous missing pair,
+identify a native cause, establish browser/physical-device acceptance or override
+the failed full matrix. New candidate checks remain mandatory before any release;
+all earlier failed artifacts and open hearing findings remain preserved.

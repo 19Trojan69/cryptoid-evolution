@@ -443,3 +443,212 @@ for (const failedRead of [1, 2]) test(`visibility read failure ${failedRead} can
   assert.equal(activations, failedRead - 1);
   assert.equal(evidence.nativeFrameAttempts[0].activationPerformed, failedRead === 2);
 });
+
+
+// Failure-evidence controls preserve all original tests above byte-for-byte.
+import * as failureEvidenceFs from 'node:fs';
+import failureEvidenceVm from 'node:vm';
+import { measureBrowserLayout as failureEvidenceMeasureBrowserLayout, measureLayoutDom as failureEvidenceMeasureLayoutDom,
+  observeNativeLayoutFrame as failureEvidenceObserveNativeLayoutFrame, readLayoutVisibility as failureEvidenceReadLayoutVisibility,
+  layoutFailureEvidence as failureEvidenceRead, layoutFailureEvidenceByteLimit as failureEvidenceByteLimit } from './localization-browser-layout.mjs';
+
+// Controlled host values only: these tests do not execute a native browser.
+const failureEvidenceVisible = () => ({ visibilityState: 'visible', hidden: false, hasFocus: true });
+const failureEvidenceReceipt = (timestamp, timeOrigin = 1000) => ({ before: failureEvidenceVisible(), timestamp, timeOrigin, ...failureEvidenceVisible() });
+function failureEvidencePageFor(frames, { failMeasurement, beforeSecond } = {}) {
+  let index = 0;
+  const page = { measured: false, activations: 0, async bringToFront() { page.activations++; },
+    async evaluate(fn) {
+      if (fn === failureEvidenceReadLayoutVisibility) return failureEvidenceVisible();
+      if (fn === failureEvidenceObserveNativeLayoutFrame) {
+        if (index === 1) beforeSecond?.();
+        return frames[index++];
+      }
+      if (fn === failureEvidenceMeasureLayoutDom) {
+        page.measured = true;
+        if (failMeasurement) throw failMeasurement;
+        return { issues: [], visibleTextElements: 3 };
+      }
+    } };
+  return page;
+}
+async function failureEvidenceRejected(run) {
+  let error;
+  try { await run(); } catch (caught) { error = caught; }
+  assert.notEqual(error, undefined, 'The original gate must fail');
+  return error;
+}
+
+test('layout failure evidence: omitted evidence retains both exact raw origins while same-document guard still rejects before DOM measurement', async () => {
+  const first = 1797495673141.4, second = 1797495673141.5;
+  const page = failureEvidencePageFor([failureEvidenceReceipt(100, first), failureEvidenceReceipt(116, second)]);
+  const error = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(page));
+  assert.equal(error.message, 'Layout animation frames must belong to the same document');
+  assert.equal(page.measured, false); assert.equal(page.activations, 0);
+  const saved = failureEvidenceRead(error);
+  assert.equal(saved, error.layoutEvidence);
+  assert.equal(Object.getOwnPropertyDescriptor(error, 'layoutEvidence').enumerable, false);
+  assert.equal(saved.nativeFrames.length, 1);
+  assert.deepEqual(saved.nativeFrameAttempts.map(a => a.frame.timeOrigin), [first, second]);
+  assert.deepEqual(saved.nativeFrameAttempts.map(a => a.disposition), ['qualified', 'pending']);
+  assert.equal(saved.nativeFrameAttempts[1].initialForeground.hasFocus, true);
+  assert.equal(saved.nativeFrameAttempts[1].foreground.hidden, false);
+  assert.equal(saved.nativeFrameAttempts[1].frame.before.visibilityState, 'visible');
+  assert.equal(saved.layoutPhases.at(-1).phase, 'settle-animation-frame-2');
+  assert.ok(saved.layoutFailedAt); assert.equal(saved.layoutCompletedAt, undefined);
+  assert.deepEqual(JSON.parse(JSON.stringify(saved)).nativeFrameAttempts.map(a => a.frame.timeOrigin), [first, second]);
+});
+
+test('layout failure evidence: failure metadata is a snapshot rather than a live alias to the caller evidence', async () => {
+  const evidence = {}, frames = [failureEvidenceReceipt(100), failureEvidenceReceipt(116, 2000)];
+  const error = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(failureEvidencePageFor(frames), { evidence }));
+  const saved = failureEvidenceRead(error);
+  frames[1].timeOrigin = 9000; evidence.nativeFrameAttempts[0].disposition = 'mutated'; evidence.layoutPhases.length = 0;
+  assert.equal(saved.nativeFrameAttempts[1].frame.timeOrigin, 2000);
+  assert.equal(saved.nativeFrameAttempts[0].disposition, 'qualified');
+  assert.ok(saved.layoutPhases.length > 0);
+});
+
+test('layout failure evidence: frozen original Error retains WeakMap evidence and is rethrown by exact identity', async () => {
+  const original = Object.freeze(new Error('original geometry failure'));
+  const error = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(failureEvidencePageFor([failureEvidenceReceipt(16), failureEvidenceReceipt(32)], { failMeasurement: original })));
+  assert.equal(error, original); assert.equal(error.layoutEvidence, undefined);
+  assert.equal(failureEvidenceRead(error).nativeFrames.length, 2);
+});
+
+test('layout failure evidence: attachment descriptor failure cannot replace the original proxy Error or its captured evidence', async () => {
+  const original = new Proxy(new Error('original proxy error'), {
+    getOwnPropertyDescriptor() { throw new Error('metadata attachment failed'); },
+  });
+  const error = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(failureEvidencePageFor([failureEvidenceReceipt(16), failureEvidenceReceipt(32)], { failMeasurement: original })));
+  assert.equal(error, original); assert.equal(failureEvidenceRead(error).nativeFrames.length, 2);
+});
+
+test('layout failure evidence: an Error attachment trap cannot introduce a cycle or change retained clocks before throwing', async () => {
+  let attachmentAttempted = false;
+  const original = new Proxy(new Error('original attachment-trap failure'), {
+    defineProperty(target, key, descriptor) {
+      if (key !== 'layoutEvidence') return Reflect.defineProperty(target, key, descriptor);
+      attachmentAttempted = true;
+      assert.equal(Reflect.defineProperty(descriptor.value, 'self', { value: descriptor.value }), false);
+      assert.equal(Reflect.defineProperty(descriptor.value.nativeFrames[0], 'timeOrigin', { value: 9000 }), false);
+      throw new Error('metadata attachment trap failed');
+    },
+  });
+  const error = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(failureEvidencePageFor([failureEvidenceReceipt(16), failureEvidenceReceipt(32)], { failMeasurement: original })));
+  assert.equal(error, original); assert.equal(attachmentAttempted, true);
+  const saved = failureEvidenceRead(error);
+  assert.equal(saved.self, undefined); assert.equal(saved.nativeFrames[0].timeOrigin, 1000);
+  assert.equal(Object.isFrozen(saved), true); assert.equal(Object.isFrozen(saved.nativeFrameAttempts), true);
+  assert.equal(Object.isFrozen(saved.nativeFrameAttempts[0].frame.before), true);
+  assert.doesNotThrow(() => JSON.stringify(saved));
+});
+
+test('layout failure evidence: snapshot capture failure cannot replace the unchanged same-document error', async () => {
+  const evidence = {};
+  const page = failureEvidencePageFor([failureEvidenceReceipt(16), failureEvidenceReceipt(32, 2000)], { beforeSecond() {
+    evidence.nativeFrameAttempts = new Proxy(evidence.nativeFrameAttempts, {
+      getOwnPropertyDescriptor() { throw new Error('metadata capture failed'); },
+    });
+  } });
+  const error = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(page, { evidence }));
+  assert.equal(error.message, 'Layout animation frames must belong to the same document');
+  assert.equal(failureEvidenceRead(error), undefined); assert.equal(page.measured, false);
+});
+
+test('layout failure evidence: unprintable original object and primitive throws retain their identity', async () => {
+  const original = { toString() { throw new Error('metadata formatting failed'); } };
+  const objectError = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(failureEvidencePageFor([failureEvidenceReceipt(16), failureEvidenceReceipt(32)], { failMeasurement: original })));
+  assert.equal(objectError, original);
+  assert.equal(failureEvidenceRead(original).layoutPhases.at(-1).error, 'Original error could not be formatted');
+  const primitive = 'original primitive failure';
+  const primitiveError = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(failureEvidencePageFor([failureEvidenceReceipt(16), failureEvidenceReceipt(32)], { failMeasurement: primitive })));
+  assert.equal(primitiveError, primitive); assert.equal(failureEvidenceRead(primitiveError), undefined);
+});
+
+test('layout failure evidence: snapshot never invokes unrelated getters/toJSON and cannot retain cycles', async () => {
+  let called = 0;
+  const second = failureEvidenceReceipt(32, 2000); second.self = second; second.before = second;
+  Object.defineProperty(second, 'toJSON', { get() { called++; throw new Error('must not execute'); } });
+  const error = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(failureEvidencePageFor([failureEvidenceReceipt(16), second])));
+  const saved = failureEvidenceRead(error);
+  assert.equal(error.message, 'Layout animation frames must belong to the same document');
+  assert.equal(called, 0); assert.doesNotThrow(() => JSON.stringify(saved));
+  assert.equal(saved.nativeFrameAttempts[1].frame.timeOrigin, 2000);
+  assert.equal(saved.nativeFrameAttempts[1].frame.self, undefined);
+});
+
+test('layout failure evidence: diagnostic strings/arrays and final UTF-8 evidence payload stay bounded', async () => {
+  const evidence = {}, original = new Error('original bounded failure');
+  const page = failureEvidencePageFor([failureEvidenceReceipt(16), failureEvidenceReceipt(32)]);
+  const evaluate = page.evaluate;
+  page.evaluate = async fn => {
+    if (fn === failureEvidenceMeasureLayoutDom) {
+      evidence.layoutPhases.push(...Array.from({ length: 500 }, () => ({ phase: 'x'.repeat(10000), error: 'y'.repeat(10000) })));
+      evidence.nativeFrameAttempts.push(...Array.from({ length: 500 }, () => ({ index: 3, disposition: 'qualified', frame: failureEvidenceReceipt(48) })));
+      throw original;
+    }
+    return evaluate(fn);
+  };
+  const error = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(page, { evidence }));
+  assert.equal(error, original);
+  const saved = failureEvidenceRead(error);
+  assert.equal(saved.truncated, true); assert.equal(saved.layoutPhases.length, 67); assert.equal(saved.nativeFrameAttempts.length, 32);
+  assert.ok(saved.layoutPhases.every(p => (!p.phase || p.phase.length <= 256) && (!p.error || p.error.length <= 256)));
+  assert.ok(new TextEncoder().encode(JSON.stringify(saved)).byteLength <= failureEvidenceByteLimit);
+});
+
+for (const [invalid, message] of [
+  [{ timestamp: 99 }, /timestamps must not decrease/],
+  [{ timestamp: NaN }, /timestamp must be finite/],
+  [{ timeOrigin: 2000 }, /same document/],
+  [{ timeOrigin: NaN }, /time origin must be finite/],
+  [{ hidden: true }, /observed document visibility/],
+  [{ before: { ...failureEvidenceVisible(), hidden: true } }, /observed document visibility/],
+]) test(`layout failure evidence: negative native evidence still fails unchanged: ${JSON.stringify(invalid)}`, async () => {
+  const page = failureEvidencePageFor([failureEvidenceReceipt(100), { ...failureEvidenceReceipt(116), ...invalid }]);
+  const error = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(page));
+  assert.match(error.message, message); assert.equal(page.measured, false);
+  const saved = failureEvidenceRead(error);
+  assert.equal(saved.nativeFrames.length, 1); assert.equal(saved.nativeFrameAttempts.length, 2);
+  if (Number.isNaN(invalid.timestamp))
+    assert.deepEqual(saved.nativeFrameAttempts[1].frame.timestamp, { type: 'non-finite-number', value: 'NaN' });
+  if (Number.isNaN(invalid.timeOrigin))
+    assert.deepEqual(saved.nativeFrameAttempts[1].frame.timeOrigin, { type: 'non-finite-number', value: 'NaN' });
+});
+
+function failureEvidenceActualOnFailure(entry, report, saved) {
+  const text = failureEvidenceFs.readFileSync(new URL('./localization-browser.mjs', import.meta.url), 'utf8');
+  const start = text.indexOf('    onFailure: (error, evidence) => {');
+  const end = text.indexOf('\n    run: async scope => {', start);
+  assert.ok(start > 0 && end > start);
+  const arrow = text.slice(start, end).trim().replace(/^onFailure: /, '').replace(/,$/, '');
+  return failureEvidenceVm.runInNewContext(`(${arrow})`, {
+    activeScanDiagnostic: undefined, name: 'locale', entry, report, layoutFailureEvidence: failureEvidenceRead,
+    save() { saved.push(JSON.parse(JSON.stringify(report))); }, console: { error() {} },
+  });
+}
+
+test('layout failure evidence: actual harness onFailure saves bounded raw pair on the failure and entry before later diagnostic errors', async () => {
+  const first = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(failureEvidencePageFor([failureEvidenceReceipt(16), failureEvidenceReceipt(32, 2000)])));
+  const entry = { locale: 'zh', profile: 'portrait' }, report = { mode: 'full', errors: [], passed: true }, saved = [];
+  const fail = failureEvidenceActualOnFailure(entry, report, saved);
+  fail(first, { kind: 'case-error', phase: 'legal-terms/desktop-keyboard-end', error: String(first) });
+  assert.equal(report.passed, false); assert.equal(entry.passed, false);
+  assert.deepEqual(report.errors[0].layoutEvidence.nativeFrameAttempts.map(a => a.frame.timeOrigin), [1000, 2000]);
+  assert.equal(entry.layoutFailureEvidence, failureEvidenceRead(first));
+  assert.deepEqual(saved[0].errors[0].layoutEvidence.nativeFrameAttempts.map(a => a.frame.timeOrigin), [1000, 2000]);
+  const second = await failureEvidenceRejected(() => failureEvidenceMeasureBrowserLayout(failureEvidencePageFor([failureEvidenceReceipt(16), failureEvidenceReceipt(32, 3000)])));
+  fail(second, { kind: 'diagnostic-error', phase: 'diagnostic-capture', error: String(second) });
+  assert.equal(entry.layoutFailureEvidence, failureEvidenceRead(first));
+  assert.equal(report.errors[1].layoutEvidence.nativeFrameAttempts[1].frame.timeOrigin, 3000);
+});
+
+test('layout failure evidence: actual harness does not read hostile layoutEvidence accessors or need a locale entry', () => {
+  let read = 0; const original = new Error('unattached original failure');
+  Object.defineProperty(original, 'layoutEvidence', { get() { read++; throw new Error('metadata must not replace original'); } });
+  const report = { mode: 'full', errors: [] }, saved = [], fail = failureEvidenceActualOnFailure(null, report, saved);
+  assert.doesNotThrow(() => fail(original, { kind: 'case-error', error: String(original) }));
+  assert.equal(read, 0); assert.equal(report.errors[0].layoutEvidence, undefined);
+  assert.equal(report.errors[0].error, 'Error: unattached original failure'); assert.equal(saved.length, 1);
+});
