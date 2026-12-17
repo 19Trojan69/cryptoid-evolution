@@ -97,6 +97,11 @@ test('levels 13 through 50 use reviewed recordings at all three story handoffs',
     [17, { block: '04', date: '20261216', briefing: 'level-17', intro: 'kelvash', outro: 'kelvash-outro' }],
     [18, { block: '04', date: '20261216', briefing: 'level-18', intro: 'othravel', outro: 'othravel-outro' }],
     [19, { block: '04', date: '20261216', briefing: 'level-19', intro: 'zarnvek', outro: 'zarnvek-outro' }],
+    [20, { block: '05', date: '20261217', briefing: 'level-20', intro: 'vorathen', outro: 'vorathen-outro' }],
+    [21, { block: '05', date: '20261217', briefing: 'level-21', intro: 'drazkell', outro: 'drazkell-outro' }],
+    [22, { block: '05', date: '20261217', briefing: 'level-22', intro: 'nethrava', outro: 'nethrava-outro' }],
+    [23, { block: '05', date: '20261217', briefing: 'level-23', intro: 'valdrek', outro: 'valdrek-outro' }],
+    [24, { block: '05', date: '20261217', briefing: 'level-24', intro: 'korzeth', outro: 'korzeth-outro' }],
   ]);
   for (let level = 13; level <= 50; level++) {
     const bossSector = level * 10;
@@ -109,7 +114,8 @@ test('levels 13 through 50 use reviewed recordings at all three story handoffs',
       const replacement = replacements.get(level);
       if (replacement) {
         assert.equal(scene, replacement[kind]);
-        assert.equal(storyScenes[scene].audio, `suno-block${replacement.block}-${replacement.date}/level-${level}-${kind}.mp3`);
+        const extension = scene === 'valdrek-outro' ? 'wav' : 'mp3';
+        assert.equal(storyScenes[scene].audio, `suno-block${replacement.block}-${replacement.date}/level-${level}-${kind}.${extension}`);
       } else {
         assert.equal(storyScenes[scene].audio, `recorded/level-${level}-${kind}.mp3`);
       }
@@ -128,6 +134,9 @@ test('the voice tracks retain their recorded cue timing and a quiet ending', () 
     { block: '04', date: '20261216', scenes: ['level-15', 'irdavoss', 'irdavoss-outro', 'level-16', 'rhazvorn',
       'rhazvorn-outro', 'level-17', 'kelvash', 'kelvash-outro', 'level-18', 'othravel',
       'othravel-outro', 'level-19', 'zarnvek', 'zarnvek-outro'] },
+    { block: '05', date: '20261217', scenes: ['level-20', 'vorathen', 'vorathen-outro', 'level-21', 'drazkell',
+      'drazkell-outro', 'level-22', 'nethrava', 'nethrava-outro', 'level-23', 'valdrek',
+      'valdrek-outro', 'level-24', 'korzeth', 'korzeth-outro'] },
   ];
   const imported = new Map();
   for (const { block, date, scenes } of importedBlocks) {
@@ -150,7 +159,8 @@ test('the voice tracks retain their recorded cue timing and a quiet ending', () 
     const recording = imported.get(scene);
     if (recording) {
       const { clip, aligned, block, date } = recording;
-      const expectedPath = `suno-block${block}-${date}/level-${String(aligned.level).padStart(2, '0')}-${aligned.kind}.mp3`;
+      const extension = block === '05' && scene === 'valdrek-outro' ? 'wav' : 'mp3';
+      const expectedPath = `suno-block${block}-${date}/level-${String(aligned.level).padStart(2, '0')}-${aligned.kind}.${extension}`;
       assert.equal(audio, expectedPath, scene + ' must use its reviewed Block ' + block + ' recording');
       assert.equal(clip.path, 'frontend/public/story/' + expectedPath);
       assert.equal(groups.flatMap(group => group.words).length, aligned.words.length);

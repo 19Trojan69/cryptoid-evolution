@@ -1,0 +1,152 @@
+# Block 05 — Slates 057–071, 17 December 2026
+
+Prepared from the actually published Testnet commit
+`c52d0278801ad6f14c0ef5df872f6b5750a4143c` on
+`codex/story-subtitles-testnet-20261211`. The supplied original replaces all
+fifteen Level 20–24 briefings, boss intros and boss outros for Vorathen,
+Drazkell, Nethrava, Valdrek and Korzeth in their existing order.
+All 629 canonical word strings, 70 sentence groups and eighteen translated
+caption packs remain unchanged. Only these scenes' audio URLs and complete
+source-aligned word/playback timings change. The opening, Blocks 01–04,
+other scenes, gameplay and owner-only Admin authorization are preserved.
+The existing Admin Story view exposes the same fifteen recordings individually.
+
+## Source, unchanged rate and complete coverage
+
+The original uploaded MP3 is 6,133,487 bytes, 48 kHz stereo and decodes to
+13,376,640 stereo sampleframes = 278.680000 seconds. SHA-256:
+`620a3318ae6ea67f529fbb9737fd6aa45c735bf7ad6c57fb4cad22d4d1ffc966`.
+The source Library identity is recorded in the manifest. The original upload
+and machine/model caches are not copied into Git or public game assets.
+
+All original source frames are retained at least once and in order; all aligned
+spoken intervals are retained exactly once. No speed, pitch, resampling,
+normalization, dynamics compression or voice generation is applied to exports.
+The permitted transforms are contiguous source intervals, guarded squared outer
+music fades and digital-silence padding. Exports retain 48 kHz stereo and rate 1.
+Every ordinary fade lasts at least 300 ms and stays at least 350 ms outside the
+independently estimated spoken boundary. Every clip has at least 600 ms lead-in
+and 1.8 seconds after the last canonical word, with silence padding when needed.
+
+Four short gaps would allow only 50–70 ms midpoint fades in the tightest cases.
+Measured music-only overlaps instead retain smooth guarded fades. These are
+explicit source-music duplicates, not duplicated speech or duplicated slates:
+
+| Adjacent scenes | Source interval (seconds) | Duplicated frames | Music seconds | Guard to each neighboring speech boundary |
+| --- | --- | --- | --- | --- |
+| vorathen-outro → level-21 | 57.830000–57.930000 | 4,800 | 0.100000 | 0.55 s |
+| nethrava-outro → level-23 | 166.990000–167.450000 | 22,080 | 0.460000 | 0.19 s |
+| valdrek-outro → level-24 | 218.290000–218.790000 | 24,000 | 0.500000 | 0.15 s |
+| korzeth → korzeth-outro | 255.470000–255.630000 | 7,680 | 0.160000 | 0.49 s |
+
+Total duplicated music is 58,560 sampleframes = 1.22 seconds; retained source
+frames including overlap are 13,435,200. The verifier independently measures
+these exact sample intervals, requires at least 50 ms separation from both
+adjacent spoken boundaries, rejects speech duplication/omission/reordering and
+requires the declared and measured overlap lists to agree. There is no claim
+that every source frame appears globally exactly once.
+
+## Scoped preservation of the uncertain original ending
+
+The last canonical word in Slate 071 ends at source 273.32 seconds. Its complete
+original post-canonical tail is 5.36 seconds. Prompt-free small.en additionally
+emits an unconfirmed website-like phrase at 277.26–278.66 seconds. That segment
+has no_speech_prob 0.9608452916; the first word has probability 0.0008892569,
+and seven subsequent word estimates have zero duration at 278.66 seconds.
+Prompt-free base.en emits no corresponding phrase. These are model observations,
+not a personal determination of what is audible. No added phrase is adopted into
+the canonical script, and the raw recognition remains available for hearing review.
+
+An artificial final fade would touch that uncertain interval. The last clip
+therefore preserves its entire original ending without an added final fade.
+Its source tail is bit-identical before encoding; an exact tail PCM hash binds
+that claim. 85,440 frames = 1.78 seconds of silence follow the source, leaving
+1.8 seconds after even the uncertain 278.66-second endpoint. The full final clip
+lasts 24.99 seconds. No tail audio was trimmed based on ASR.
+
+This is a tightly bounded verifier exception for exactly source SHA above,
+`korzeth-outro`/Slate 071, original source end frame 13,376,640,
+uncertain interval frames [13,308,480, 13,375,680], zero added ending-fade samples
+and exactly 85,440 padding frames. All other fades remain mandatory. Both the
+renderer and verifier guard zero-fade transforms explicitly, never applying
+`cut[-0:]` to the whole clip. The canonical and uncertain endpoints remain
+separate. Neither endpoint is human listening approval.
+
+## Encoding review and the single PCM16 WAV
+
+Fourteen final clips use 320 kbps MP3. Slate 068 (`valdrek-outro`) instead uses
+PCM16 WAV with the same 48 kHz stereo sample count, rate, gain, fades and padding.
+The initial default MP3 measured 34.920130 dB SNR, below the unchanged 35 dB gate.
+Explicit LAME algorithm quality 0 measured 32.984114 dB. A bounded comparison of
+qualities 0–5 with joint/true stereo at 320 kbps found no passing candidate;
+the best measured 34.981822 dB. Original failure reports and structured codec
+comparison remain in the private proof history. `codec-review.json` records
+all twelve configurations and the selected fallback without changing source PCM.
+
+PCM16 WAV measures 84.319789 dB against the same expected float PCM. Converting
+float source samples to PCM16 quantizes them; mathematical losslessness is not
+claimed. No source processing or weakened quality gate was used to force a pass.
+The superseded rejected public MP3 is absent. Exactly fifteen active outputs
+remain (fourteen MP3 plus one WAV). Across all fifteen clips the minimum measured
+SNR is 35.723667 dB. MP3 encoding is lossy.
+
+## Recognition, canonical alignment and private full-clip hearing samples
+
+Full, independent, prompt-free small.en and base.en recognition returned 639 and
+631 words, with 619 and 611 normalized exact canonical token matches. Both split
+two canonical hyphenated compounds into separate ASR words; their complete
+intervals are merged without changing source time. Small's eight extra tail words
+are kept as unconfirmed model-only evidence outside canonical alignment.
+All 629 canonical words have positive monotonic source times. Whole sentence
+groups select one independent model, avoiding three zero-duration estimates in
+each raw model; no supplied-token acoustic alignment is used in Block 05.
+`alignment-report.json` retains all group selections and raw timing limitations.
+
+`model-provenance.json`, raw transcripts, `asr-comparison.json` and
+`asr-provenance.json` record model revisions/checksums and recognition settings.
+The source's embedded lyrics match the canonical script after whitespace
+normalization; metadata confirms the supplied script, not its actual pronunciation.
+ASR input is separately converted to mono 16 kHz float32 only to avoid the
+PyAV 19 decoding incompatibility; exported recordings retain original stereo48kHz.
+
+`hearing-review.json` has five priority candidates: her/a in 063, as/has in 064,
+records/record in 065, signed/sign in 071, and the uncertain noncanonical tail in
+071. Twelve secondary proper-name, homophone or word-ending recognition
+observations remain recorded. They are not established audio defects. All prior
+Block 01/03/04 findings remain referenced and open for the shared final review.
+
+A private hearing collection byte-copies each of the twelve affected COMPLETE
+verified production clips exactly once, retaining its actual MP3/WAV extension.
+Its index binds hashes, durations, source and individual-clip times, candidate
+phrases and review status. These are full original-rate clips, with no extra
+cutting, re-encoding or gain changes. The private collection is outside Git and
+is retained with the Library proof archive. No personal hearing approval or
+physical iPhone/Pi Browser acceptance is claimed.
+
+## Reproduction and required release validation
+
+From this checkout, with the original authorized uploaded source retained outside
+Git:
+
+```sh
+python docs/slate-block05-20261217/render_media.py --source '/absolute/path/Block 05 - Level 20-24 - Slates 057-071.mp3'
+python docs/slate-block05-20261217/verify_media.py --source '/absolute/path/Block 05 - Level 20-24 - Slates 057-071.mp3' --report /tmp/block05-media-check.json
+```
+
+`recognize.py` reproduces both pinned prompt-free full decodes;
+`align_source.py` reconstructs the canonical-token mapping from the retained raw
+independent transcripts. The media verifier reconstructs exact pre-encode PCM,
+checks every canonical token/sample timestamp, full ordered coverage, all overlap
+and fade constraints, output sample counts and SNR >=35 dB. All fifteen media
+checks passed locally; source preservation and browser checks are recorded
+separately by the release process.
+
+Before Testnet publication require all fifteen complete rate-1 recordings in the
+real StoryBriefing/MusicPlayer path in Chromium and WebKit, including the PCM16
+WAV, no seeking, media errors or early transition, and full end/fade/return/finish.
+Preserve all previous-block regressions and the existing strict 19-language,
+three-viewport, two-engine matrix and original font/glyph/scroll/negative/native
+frame gates. Frontend/backend, typecheck and localization gates must pass.
+Finally check every newly served audio byte and actual bundle binding, record
+commit/deployment and keep Mainnet outside this release. Technical playback and
+ASR do not replace personal listening.
