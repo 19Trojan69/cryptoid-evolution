@@ -1,0 +1,11 @@
+--- a/frontend/package.json
++++ b/frontend/package.json
+@@ -78,7 +78,7 @@
+     "eslint-plugin-react-refresh": "^0.4.24",
+     "fake-indexeddb": "6.2.5",
+     "globals": "^16.5.0",
+-    "playwright": "1.65.2",
++    "playwright": "1.66.0",
+     "prettier": "^3.7.4",
+     "typescript": "~5.9.3",
+     "typescript-eslint": "^8.46.4",

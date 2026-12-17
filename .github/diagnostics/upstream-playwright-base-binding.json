@@ -1,0 +1,41 @@
+{
+  "baseCommit": "f078d5d6ed907be669f19f1068fe51320bda88f3",
+  "baseTree": "2f5d30212bcd7702c610fd69d1cfdca1029bb4e1",
+  "path": "frontend/package.json",
+  "baseSha256": "0e250249e28c041e8b7012375683eadad852d24b9aa993ff480f6bb1389039df",
+  "proposedSha256": "c0a09469e853e8a4f3b4e97ac88ab9416dd57a202d33421a8aea39f5e35d600d",
+  "patchSha256": "5d0da934ab30a159b206ae0ec21b8e28d083b2f26997227da60f9f7108cc2780",
+  "diagnosticOnly": true,
+  "releaseAcceptance": false,
+  "changedLines": 1,
+  "dependencyOverride": {
+    "section": "devDependencies",
+    "package": "playwright",
+    "before": "1.65.2",
+    "after": "1.66.0",
+    "registryMetadata": "https://registry.npmjs.org/playwright/1.66.0",
+    "tarball": "https://registry.npmjs.org/playwright/-/playwright-1.66.0.tgz",
+    "integrity": "sha512-GG19jftmeefQi14e+ovv4xQP+ZSZubqV7ZMcszvP27vE9Ke2SX/RlwmToHvq+IWCTZnidHuEWgdG3j8tqgwTfg=="
+  },
+  "coreDependency": {
+    "package": "playwright-core",
+    "version": "1.66.0",
+    "registryMetadata": "https://registry.npmjs.org/playwright-core/1.66.0",
+    "tarball": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.0.tgz",
+    "integrity": "sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA=="
+  },
+  "browserPins": {
+    "browsersJsonSha256": "2c793eed65cebb572d971b3a34ca75d672fea5b83f12e71816051f6fbc9a74a3",
+    "chromiumVersion": "160.0.8195.19",
+    "chromiumRevision": "1259",
+    "webkitVersion": "27.2",
+    "webkitRevision": "2405"
+  },
+  "browserDistribution": "chromium-new-headless",
+  "chromiumHeadless": true,
+  "releaseNotes": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+  "officialReleasePublishedAt": "2026-12-10T20:33:27Z",
+  "internalNativeCauseClaimed": false,
+  "trackedLockFilesChanged": false,
+  "generatedNpmInstallLock": "Untracked normal npm install metadata; its hash is captured separately and it is not a candidate source update."
+}

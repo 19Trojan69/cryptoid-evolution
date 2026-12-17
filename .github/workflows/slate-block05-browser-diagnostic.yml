@@ -1,4 +1,4 @@
-name: Isolated Block 05 headed Xvfb Chromium portrait control
+name: Isolated Block 05 upstream Playwright 1.66 Chromium portrait control
 
 on:
   push:
@@ -40,7 +40,7 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24'
-      - name: Bind the candidate and disclose diagnostic instrumentation
+      - name: Bind the candidate and disclose the exact upstream dependency control
         working-directory: candidate
         run: |
           python - <<'PY'
@@ -53,56 +53,53 @@ jobs:
           assert git('rev-parse','HEAD')==expected
           assert git('rev-parse','HEAD^{tree}')==tree
           assert git('status','--porcelain','--untracked-files=no')==''
-          binding=json.loads((tools/'admin-observer-base-binding.json').read_text())
-          headed=json.loads((tools/'headed-xvfb-base-binding.json').read_text())
-          target=root/binding['path']
+          observer=json.loads((tools/'admin-observer-base-binding.json').read_text())
+          upstream=json.loads((tools/'upstream-playwright-base-binding.json').read_text())
           sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-          assert sha(target)==binding['baseSha256']
-          patch=tools/'block05-admin-observer.patch'
-          assert sha(patch)==binding['patchSha256']
-          subprocess.run(['git','apply','--check',str(patch)],cwd=root,check=True)
-          subprocess.run(['git','apply',str(patch)],cwd=root,check=True)
-          assert sha(target)==binding['proposedSha256']
-          headed_target=root/headed['path']
-          assert sha(headed_target)==headed['baseSha256']
-          headed_patch=tools/'block05-headed-xvfb.patch'
-          assert sha(headed_patch)==headed['patchSha256']
-          subprocess.run(['git','apply','--check',str(headed_patch)],cwd=root,check=True)
-          subprocess.run(['git','apply',str(headed_patch)],cwd=root,check=True)
-          assert sha(headed_target)==headed['proposedSha256']
-          expected_targets=sorted([binding['path'],headed['path']])
+          for binding,patch_name in [(observer,'block05-admin-observer.patch'),(upstream,'block05-upstream-playwright.patch')]:
+              target=root/binding['path'];patch=tools/patch_name
+              assert binding['baseCommit']==expected and binding['baseTree']==tree
+              assert sha(target)==binding['baseSha256']
+              assert sha(patch)==binding['patchSha256']
+              subprocess.run(['git','apply','--check',str(patch)],cwd=root,check=True)
+              subprocess.run(['git','apply',str(patch)],cwd=root,check=True)
+              assert sha(target)==binding['proposedSha256']
+          expected_targets=sorted([observer['path'],upstream['path']])
           assert git('diff','--name-only').splitlines()==expected_targets
-          # The only aggregate changes are launch mode and its truthful diagnostic label.
-          aggregate_base=subprocess.check_output(['git','show',expected+':'+headed['path']],cwd=root).decode()
-          expected_aggregate=aggregate_base.replace("chromium: 'chromium-new-headless'", "chromium: 'chromium-headed-xvfb'",1)
-          expected_aggregate=expected_aggregate.replace("? { headless: true, channel: 'chromium' }", "? { headless: false, channel: 'chromium' }",1)
-          assert headed_target.read_text()==expected_aggregate
+          package_base=subprocess.check_output(['git','show',expected+':'+upstream['path']],cwd=root).decode()
+          assert package_base.count('"playwright": "1.65.2"')==1
+          assert (root/upstream['path']).read_text()==package_base.replace('"playwright": "1.65.2"','"playwright": "1.66.0"',1)
           guard_names=['localization-browser-lifecycle.mjs','localization-browser-layout.mjs',
-                       'localization-browser-scroll.mjs',
+                       'localization-browser-scroll.mjs','localization-browser-aggregate.mjs',
                        'localization-browser-fonts.mjs','localization-browser-stall-diagnostic.mjs']
           guards={}
           for name in guard_names:
-            p='frontend/scripts/'+name
-            current=(root/p).read_bytes()
-            original=subprocess.check_output(['git','show',expected+':'+p],cwd=root)
-            assert current==original
-            guards[p]=hashlib.sha256(current).hexdigest()
+              p='frontend/scripts/'+name;current=(root/p).read_bytes()
+              assert current==subprocess.check_output(['git','show',expected+':'+p],cwd=root)
+              guards[p]=hashlib.sha256(current).hexdigest()
+          locks={}
+          for p in ['frontend/yarn.lock','backend/package-lock.json']:
+              current=(root/p).read_bytes()
+              assert current==subprocess.check_output(['git','show',expected+':'+p],cwd=root)
+              locks[p]=hashlib.sha256(current).hexdigest()
           out=root/'diagnostic-results';out.mkdir()
           diff=subprocess.check_output(['git','diff','--no-ext-diff'],cwd=root)
           (out/'instrumentation.diff').write_bytes(diff)
           report={'diagnosticOnly':True,'releaseAcceptance':False,'doesNotReplaceFailedRuns':True,
                   'diagnosticRunCommit':os.environ['GITHUB_SHA'],'candidateCommit':expected,
                   'candidateTreeBeforeInstrumentation':tree,'candidateTreeVerifiedBeforeInstrumentation':True,
-                  'instrumentation':{'targets':[binding,headed]},'instrumentationDiffSha256':hashlib.sha256(diff).hexdigest(),
-                  'unchangedGateFiles':guards,'lifecycleMs':180000,'nativeQualifiedFrames':2,
-                  'nativeCallbackBudget':32,'requiredPortraitLanguages':19,
-                  'harnessSourceCommitRemainsActualDiagnosticRunCommit':True,
-                  'control':'same-pinned-Chromium-headed-under-Xvfb',
-                  'browserDistribution':'chromium-headed-xvfb','chromiumHeadless':False,
-                  'xvfbScreen':'1920x1080x24','internalNativeCauseClaimed':False}
+                  'instrumentation':{'targets':[observer,upstream]},
+                  'instrumentationDiffSha256':hashlib.sha256(diff).hexdigest(),
+                  'unchangedGateFiles':guards,'unchangedTrackedLockFiles':locks,
+                  'lifecycleMs':180000,'nativeQualifiedFrames':2,'nativeCallbackBudget':32,
+                  'requiredPortraitLanguages':19,'harnessSourceCommitRemainsActualDiagnosticRunCommit':True,
+                  'control':'official-upstream-Playwright-1.66.0-dependency-in-original-new-headless-mode',
+                  'declaredDependencyOverride':upstream,'browserDistribution':'chromium-new-headless',
+                  'chromiumHeadless':True,'headedPatchApplied':False,'gdbActivated':False,
+                  'internalNativeCauseClaimed':False}
           (out/'candidate-instrumentation-binding.json').write_text(json.dumps(report,indent=2)+'\n')
           PY
-      - name: Install the declared dependencies and identical pinned Chromium
+      - name: Install the declared upstream dependency and its pinned Chromium
         working-directory: candidate
         run: |
           npm install --prefix frontend --include=optional --ignore-scripts --no-audit --no-fund
@@ -111,24 +108,102 @@ jobs:
           sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT "$(command -v node)" scripts/prepare-browser-apt.mjs --sources-directory /etc/apt/sources.list.d
           npx playwright install --with-deps chromium
           sudo apt-get update
-          sudo apt-get install -y fonts-noto-core fonts-noto-cjk xvfb xauth
-      - name: Require exact browser pins before observing
+          sudo apt-get install -y fonts-noto-core fonts-noto-cjk binutils
+      - name: Verify official tarball integrity and every installed package file
+        working-directory: candidate
+        run: |
+          python - <<'PY'
+          import base64,hashlib,io,json,pathlib,subprocess,tarfile,urllib.request
+          root=pathlib.Path.cwd();tools=root.parent/'diagnostic-tools/.github/diagnostics'
+          binding=json.loads((tools/'upstream-playwright-base-binding.json').read_text())
+          observer=json.loads((tools/'admin-observer-base-binding.json').read_text())
+          expected=binding['baseCommit'];git=lambda *args:subprocess.check_output(['git',*args],cwd=root).decode().strip()
+          assert git('diff','--name-only').splitlines()==sorted([binding['path'],observer['path']])
+          for item in [binding,observer]:
+              assert hashlib.sha256((root/item['path']).read_bytes()).hexdigest()==item['proposedSha256']
+          lock_path=root/'frontend/package-lock.json'
+          lock=json.loads(lock_path.read_text())
+          assert lock['packages']['']['devDependencies']['playwright']=='1.66.0'
+          assert json.loads((root/'frontend/package.json').read_text())['devDependencies']['playwright']=='1.66.0'
+          packages=[]
+          for package,version,info in [('playwright','1.66.0',binding['dependencyOverride']),('playwright-core','1.66.0',binding['coreDependency'])]:
+              installed=root/'frontend/node_modules'/package
+              package_data=json.loads((installed/'package.json').read_text())
+              locked=lock['packages']['node_modules/'+package]
+              assert package_data['name']==package and package_data['version']==version
+              assert locked['version']==version and locked['integrity']==info['integrity']
+              assert locked['resolved']==info['tarball']
+              if package=='playwright':assert package_data['dependencies']['playwright-core']=='1.66.0'
+              with urllib.request.urlopen(info['tarball'],timeout=90) as response:data=response.read()
+              integrity='sha512-'+base64.b64encode(hashlib.sha512(data).digest()).decode()
+              assert integrity==info['integrity']
+              matched=[]
+              with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz') as archive:
+                  for member in archive.getmembers():
+                      path=pathlib.PurePosixPath(member.name)
+                      assert not path.is_absolute() and '..' not in path.parts and path.parts[0]=='package'
+                      if member.isdir():continue
+                      assert member.isfile()
+                      relative=pathlib.Path(*path.parts[1:]);published=archive.extractfile(member).read()
+                      target=installed/relative
+                      assert target.is_file() and not target.is_symlink() and target.read_bytes()==published
+                      matched.append(relative.as_posix())
+              actual=sorted(p.relative_to(installed).as_posix() for p in installed.rglob('*') if p.is_file())
+              assert actual==sorted(matched)
+              packages.append({'package':package,'version':version,'resolved':locked['resolved'],
+                               'expectedIntegrity':info['integrity'],'downloadedIntegrity':integrity,
+                               'archiveSha256':hashlib.sha256(data).hexdigest(),'archiveBytes':len(data),
+                               'matchedPublishedFileCount':len(matched),'allInstalledFilesMatchOfficialArchive':True})
+          report={'diagnosticOnly':True,'releaseAcceptance':False,'candidateCommit':expected,
+                  'dependencyOverride':binding,'normalNpmInstallIgnoreScripts':True,
+                  'installedPackageLockSha256':hashlib.sha256(lock_path.read_bytes()).hexdigest(),
+                  'trackedDirtyTargets':git('diff','--name-only').splitlines(),'packages':packages,
+                  'trackedLocksUnchanged':True,'passed':True}
+          for p in ['frontend/yarn.lock','backend/package-lock.json']:
+              assert (root/p).read_bytes()==subprocess.check_output(['git','show',expected+':'+p],cwd=root)
+          (root/'diagnostic-results/installed-package-integrity.json').write_text(json.dumps(report,indent=2)+'\n')
+          PY
+      - name: Require exact upstream browser pins and observe the actual ELF identity
         working-directory: candidate/frontend
         run: |
           node --input-type=module - <<'JS'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
           import {execFileSync} from 'node:child_process';
           import {chromium as chromiumType} from 'playwright';
+          import {browserLaunchOptions,browserDistributions} from './scripts/localization-browser-aggregate.mjs';
           const packageData=JSON.parse(fs.readFileSync('node_modules/playwright/package.json'));
-          const pins=JSON.parse(fs.readFileSync('node_modules/playwright-core/browsers.json'));
-          assert.equal(packageData.version,'1.65.2');
+          const coreData=JSON.parse(fs.readFileSync('node_modules/playwright-core/package.json'));
+          const browserBytes=fs.readFileSync('node_modules/playwright-core/browsers.json');
+          const pins=JSON.parse(browserBytes);
+          assert.equal(packageData.version,'1.66.0');assert.equal(coreData.version,'1.66.0');
+          assert.equal(createHash('sha256').update(browserBytes).digest('hex'),'2c793eed65cebb572d971b3a34ca75d672fea5b83f12e71816051f6fbc9a74a3');
           const chromium=pins.browsers.find(item=>item.name==='chromium');
-          assert.equal(chromium.browserVersion,'159.0.8154.6');
-          assert.equal(chromium.revision,'1255');
-          const binaryVersion=execFileSync(chromiumType.executablePath(),['--version'],{encoding:'utf8'}).trim();
-          assert.match(binaryVersion,/159\.0\.8154\.6(?:$|\s)/);
-          fs.writeFileSync('../diagnostic-results/browser-pins.json',JSON.stringify({playwright:packageData.version,chromium,binaryVersion,browserDistribution:'chromium-headed-xvfb'},null,2)+'\n');
+          const headlessShell=pins.browsers.find(item=>item.name==='chromium-headless-shell');
+          const webkit=pins.browsers.find(item=>item.name==='webkit');
+          assert.equal(chromium.browserVersion,'160.0.8195.19');assert.equal(chromium.revision,'1259');
+          assert.equal(headlessShell.browserVersion,'160.0.8195.19');assert.equal(headlessShell.revision,'1259');
+          assert.equal(webkit.browserVersion,'27.2');assert.equal(webkit.revision,'2405');
+          assert.deepEqual(browserLaunchOptions('chromium'),{headless:true,channel:'chromium'});
+          assert.equal(browserDistributions.chromium,'chromium-new-headless');
+          const executablePath=fs.realpathSync(chromiumType.executablePath());
+          const binaryVersion=execFileSync(executablePath,['--version'],{encoding:'utf8'}).trim();
+          assert.match(binaryVersion,/160\.0\.8195\.19(?:$|\s)/);
+          const fd=fs.openSync(executablePath,'r');const magic=Buffer.alloc(4);
+          try{assert.equal(fs.readSync(fd,magic,0,4,0),4);}finally{fs.closeSync(fd);}
+          assert.equal(magic.toString('hex'),'7f454c46');
+          const notes=execFileSync('readelf',['-n',executablePath],{encoding:'utf8',maxBuffer:1048576});
+          const elfBuildId=notes.match(/Build ID:\s*([a-f0-9]+)/i)?.[1];
+          assert.ok(elfBuildId,'The actual ELF GNU Build ID must be observed, not invented');
+          const binaryHash=createHash('sha256');for await(const chunk of fs.createReadStream(executablePath))binaryHash.update(chunk);
+          fs.writeFileSync('../diagnostic-results/browser-elf-notes.txt',notes);
+          fs.writeFileSync('../diagnostic-results/browser-pins.json',JSON.stringify({diagnosticOnly:true,releaseAcceptance:false,
+            playwright:packageData.version,playwrightCore:coreData.version,chromium,headlessShell,webkit,
+            webkitInstalledOrRun:false,binaryVersion,executablePath,elfMagic:magic.toString('hex'),actualElfBuildId:elfBuildId,
+            actualExecutableSha256:binaryHash.digest('hex'),browserDistribution:browserDistributions.chromium,
+            launchOptions:browserLaunchOptions('chromium'),actualDiagnosticRunCommit:process.env.GITHUB_SHA,
+            expectedVendorBuildIdClaim:false},null,2)+'\n');
           JS
       - name: Check unchanged lifecycle, layout, scroll and diagnostic controls
         working-directory: candidate/frontend
@@ -143,21 +218,23 @@ jobs:
           CRYPTOID_BROWSER_SMOKE: '1'
           CRYPTOID_BROWSER_OUTPUT: ${{ github.workspace }}/candidate/diagnostic-results/browser/smoke
         run: |
-          xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' python ../diagnostic-tools/.github/diagnostics/block05-host-observer.py --output-dir diagnostic-results/host-smoke -- npm run test:browser:i18n --prefix frontend
+          python ../diagnostic-tools/.github/diagnostics/block05-host-observer.py --output-dir diagnostic-results/host-smoke -- npm run test:browser:i18n --prefix frontend
       - name: Diagnose all 19 portrait languages with the complete unchanged controls
         working-directory: candidate
         timeout-minutes: 45
         run: |
-          xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' python ../diagnostic-tools/.github/diagnostics/block05-host-observer.py --output-dir diagnostic-results/host-full -- npm run test:browser:i18n --prefix frontend
+          python ../diagnostic-tools/.github/diagnostics/block05-host-observer.py --output-dir diagnostic-results/host-full -- npm run test:browser:i18n --prefix frontend
       - name: Preserve original bounded diagnostic evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: block05-chromium-portrait-headed-xvfb-control-nonrelease
+          name: block05-chromium-portrait-upstream166-control-nonrelease
           path: |
             candidate/diagnostic-results/candidate-instrumentation-binding.json
             candidate/diagnostic-results/instrumentation.diff
             candidate/diagnostic-results/browser-pins.json
+            candidate/diagnostic-results/browser-elf-notes.txt
+            candidate/diagnostic-results/installed-package-integrity.json
             candidate/diagnostic-results/host-*/**
             candidate/diagnostic-results/browser/*/results.json
             candidate/diagnostic-results/browser/*/progress.json
