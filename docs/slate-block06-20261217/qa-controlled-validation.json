@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "kind": "controlled-source-and-lifecycle-unit-guards",
+  "passed": true,
+  "tests": 77,
+  "failed": 0,
+  "skipped": 0,
+  "groups": {
+    "hostLifecycle": 9,
+    "actualCheckerPredicatesAndRequestFreeze": 43,
+    "actualFixtureTransformAndCleanup": 25
+  },
+  "command": "node --test --test-reporter=tap block06-work/qa-isolation/tests/*.test.mjs",
+  "nativeBrowserRuns": 0,
+  "providerWrites": false,
+  "repositoryWrites": false,
+  "proofLimit": "Controlled hosts/clocks are unit inputs, not native playback evidence or release acceptance. Fresh full172playback and114visual cases remain mandatory.",
+  "proposalInputs": [
+    {
+      "path": "docs/slate-block01-20261212/browser-fixture.tsx",
+      "sha256": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68"
+    },
+    {
+      "path": "docs/slate-block01-20261212/verify_browser_playback.mjs",
+      "sha256": "d93e884828873143ba4ed52989e86a7453c09273e4b13e0e90537eee3e9fe8c5"
+    },
+    {
+      "path": "docs/slate-block02-20261215/browser-fixture.tsx",
+      "sha256": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68"
+    },
+    {
+      "path": "docs/slate-block02-20261215/verify_browser_playback.mjs",
+      "sha256": "f4a9f19cbe7d34b7815978619de1108553d33e272af3832fda64ddd2357a0e3c"
+    },
+    {
+      "path": "docs/slate-block03-20261215/browser-fixture.tsx",
+      "sha256": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68"
+    },
+    {
+      "path": "docs/slate-block03-20261215/verify_browser_playback.mjs",
+      "sha256": "0b412d375a8ad0eddb268dc7d94049cf43b28037fc95c6de0154139f6788d36f"
+    },
+    {
+      "path": "docs/slate-block04-20261216/browser-fixture.tsx",
+      "sha256": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68"
+    },
+    {
+      "path": "docs/slate-block04-20261216/verify_browser_playback.mjs",
+      "sha256": "056387c9694529bd09c5f7179a4299100403bc9bf930d15051b17a26218f5985"
+    },
+    {
+      "path": "docs/slate-block05-20261217/browser-fixture.tsx",
+      "sha256": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68"
+    },
+    {
+      "path": "docs/slate-block05-20261217/verify_browser_playback.mjs",
+      "sha256": "ff97b338f3d2d12d77670ddb7c5937847f077e1625cf96fbbff857fc14bb9b1b"
+    },
+    {
+      "path": "docs/slate-block06-20261217/browser-fixture.tsx",
+      "sha256": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68"
+    },
+    {
+      "path": "docs/slate-block06-20261217/qaPlaybackHost.mjs",
+      "sha256": "52fdc61c949836e427912037137833163210540a8cfbe806ad6a4f3fe1679fc8"
+    },
+    {
+      "path": "docs/slate-block06-20261217/verify_browser_playback.mjs",
+      "sha256": "eea8469e6e8092cab30b5e6c3fb6236ef9fd197a556f0a03f7bf9feff8bf544d"
+    }
+  ],
+  "testFiles": [
+    {
+      "path": "acceptance-gates.test.mjs",
+      "sha256": "35414c0383f46c54be1da8484f1f8257fbd34936dda94b7346475c48f31708c0"
+    },
+    {
+      "path": "browser-lifecycle.test.mjs",
+      "sha256": "f9a06716a92ee6b6ad4d3be6ec892f03195c918c48b188fa57e2a31a5098b591"
+    },
+    {
+      "path": "fixture-lifecycle.test.mjs",
+      "sha256": "c7e61a0451c70c092a28d132bccdd64b2274d92c453b34d3fd8d82538655aaa1"
+    }
+  ],
+  "tapSha256": "39fbadffb1d5cd18c11740ae3a3c661a6b3408c8fb9ebe5a764dd886f12e5398"
+}

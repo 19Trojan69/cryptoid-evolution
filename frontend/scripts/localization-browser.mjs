@@ -18,7 +18,7 @@ import { measureBrowserLayout, settleNativeLayoutFrames } from './localization-b
 import { layoutFailureEvidence } from './localization-browser-layout.mjs';
 import { verifyNativeDocumentIdentityControl } from './localization-browser-document-control.mjs';
 import { verifyContentVisibilityControl } from './localization-browser-content-visibility.mjs';
-import { createChromiumStallDiagnostic } from './localization-browser-stall-diagnostic.mjs';
+import { runWithLocaleTraceDiagnostic } from './localization-browser-locale-diagnostic.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const engine = process.env.CRYPTOID_BROWSER_ENGINE || 'chromium';
@@ -71,7 +71,7 @@ for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
   report.errors.push({ infrastructure: 'Browser verification interrupted before completion', signal });
   save(); process.exit(signal === 'SIGINT' ? 130 : 143);
 });
-let server, browser, origin, url, activeLifecycle, activeScanDiagnostic;
+let server, browser, origin, url, activeLifecycle, activeLocaleDiagnostic;
 const serveOriginalFont = createOriginalFontCache(report.originalFontAssets, report.originalFontFailures, report.originalFontStylesheets);
 const nativeProbeCache = new Map();
 
@@ -84,7 +84,9 @@ async function browserScope(name, entry, run, { cleanup, diagnose } = {}) {
   const result = await runBrowserLifecycle({
     launch: () => ({ chromium, webkit })[engine].launch(browserLaunchOptions(engine)),
     onPhase: phase => {
-      activeScanDiagnostic?.setPhase(phase);
+      activeLocaleDiagnostic?.setPhase(phase);
+      const coverage = activeLocaleDiagnostic?.evidence.traceCoverage;
+      if (coverage) { coverage.lastPhaseAt = new Date().toISOString(); coverage.lastPhase = phase; }
       if (entry) entry.phase = phase;
       // Frequent checkpoints stay small; the complete report is saved at each
       // completed case and immediately on failure, before diagnostics/cleanup.
@@ -96,7 +98,7 @@ async function browserScope(name, entry, run, { cleanup, diagnose } = {}) {
       fs.renameSync(path.join(output, 'progress.json.tmp'), path.join(output, 'progress.json'));
     },
     onFailure: (error, evidence) => {
-      activeScanDiagnostic?.noteFailure(error);
+      activeLocaleDiagnostic?.noteFailure(error);
       report.passed = report.profileMatrixPassed = report.all19LanguageMatrixPassed = false;
       if (entry) {
         entry.passed = false;
@@ -114,8 +116,12 @@ async function browserScope(name, entry, run, { cleanup, diagnose } = {}) {
     },
     run: async scope => {
       browser = scope.browser; activeLifecycle = scope;
-      scope.setPhase(name);
-      await run(scope);
+      await runWithLocaleTraceDiagnostic({ scopeName: name, engine, entry, browser,
+        directory: entry ? path.join(output, entry.profile, entry.locale, 'locale-stall-diagnostic') : null,
+        traceRequested: process.env.CRYPTOID_BROWSER_GALAXY_TRACE === '1',
+        activate: diagnostic => { activeLocaleDiagnostic = diagnostic; },
+        failed: () => scope.failed, save,
+        operation: async () => { scope.setPhase(name); await run(scope); } });
     },
     cleanup, diagnose,
   });
@@ -424,75 +430,66 @@ async function settle(page) {
 }
 
 async function layout(page, options) {
-  return measureBrowserLayout(page, options);
+  const coverage = activeLocaleDiagnostic?.evidence.traceCoverage;
+  if (coverage) {
+    const startedAt = new Date().toISOString();
+    coverage.firstLayoutAt ??= startedAt; coverage.lastLayoutAt = startedAt;
+    coverage.layoutCallsStarted++;
+  }
+  try {
+    const result = await measureBrowserLayout(page, options);
+    if (coverage) coverage.layoutCallsCompleted++;
+    return result;
+  } catch (error) {
+    if (coverage) coverage.layoutCallsFailed++;
+    throw error;
+  } finally {
+    if (coverage) coverage.lastLayoutFinishedAt = new Date().toISOString();
+  }
 }
 
 /** Visit every scroll interval, including paragraphs below the first screen and nested drawers. */
 async function scanScrollAreas(page, view, entry, capture, { observe } = {}) {
-  let diagnostic, scanFailed = false;
-  if (view === 'galaxy' && engine === 'chromium') {
-    entry.galaxyScanDiagnostic = {};
-    diagnostic = createChromiumStallDiagnostic({ browser,
-      directory: path.join(output, entry.profile, entry.locale, 'galaxy-stall-diagnostic'),
-      traceRequested: process.env.CRYPTOID_BROWSER_GALAXY_TRACE === '1',
-      evidence: entry.galaxyScanDiagnostic });
-    activeScanDiagnostic = diagnostic;
-    await diagnostic.start();
-  }
-  try {
-    setPhase(entry, `${view}/scroll-discovery`);
-    const areas = await page.evaluate(() => {
-      document.querySelectorAll('[data-localization-scroll]').forEach(node => node.removeAttribute('data-localization-scroll'));
-      const dialogs = [...document.querySelectorAll('dialog[open], [role="dialog"][aria-modal="true"]')].filter(node => node.getBoundingClientRect().width > 0);
-      const root = dialogs.at(-1) || document.body;
-      const nodes = [...new Set([root === document.body ? document.scrollingElement : root, ...root.querySelectorAll('*')])].filter(Boolean);
-      return nodes.flatMap((node, index) => {
-        const style = getComputedStyle(node), box = node.getBoundingClientRect();
-        if (!box.width || !box.height || style.display === 'none' || style.visibility === 'hidden') return [];
-        if (node.scrollHeight <= node.clientHeight + 3 || node !== document.scrollingElement && !/(auto|scroll)/.test(style.overflowY)) return [];
-        const id = `scroll-${index}`; node.setAttribute('data-localization-scroll', id);
-        return [{ id, elementId: node.id, tag: node.tagName, className: String(node.className),
-          document: node === document.scrollingElement, height: node.clientHeight }];
-      });
+  setPhase(entry, `${view}/scroll-discovery`);
+  const areas = await page.evaluate(() => {
+    document.querySelectorAll('[data-localization-scroll]').forEach(node => node.removeAttribute('data-localization-scroll'));
+    const dialogs = [...document.querySelectorAll('dialog[open], [role="dialog"][aria-modal="true"]')].filter(node => node.getBoundingClientRect().width > 0);
+    const root = dialogs.at(-1) || document.body;
+    const nodes = [...new Set([root === document.body ? document.scrollingElement : root, ...root.querySelectorAll('*')])].filter(Boolean);
+    return nodes.flatMap((node, index) => {
+      const style = getComputedStyle(node), box = node.getBoundingClientRect();
+      if (!box.width || !box.height || style.display === 'none' || style.visibility === 'hidden') return [];
+      if (node.scrollHeight <= node.clientHeight + 3 || node !== document.scrollingElement && !/(auto|scroll)/.test(style.overflowY)) return [];
+      const id = `scroll-${index}`; node.setAttribute('data-localization-scroll', id);
+      return [{ id, elementId: node.id, tag: node.tagName, className: String(node.className),
+        document: node === document.scrollingElement, height: node.clientHeight }];
     });
-    for (const area of areas) {
-      const evidence = { view, ...area };
-      (entry.scrollScans ??= []).push(evidence);
-      await scanMarkedScrollArea({ page, area, evidence,
-        onStep: step => {
-          entry.activeScrollScan = { view, ...area, ...step };
-          setPhase(entry, `${view}/${area.id}/${step.index ?? 'area'}/${step.operation}${step.top === null ? '' : `@${step.top}`}`);
-        },
-        inspect: async (index, top) => {
-          const sample = evidence.samples[index];
-          const measured = await layout(page, { evidence: sample, onPhase: (phase, timing) => {
-            entry.activeScrollScan = { view, ...area, operation: 'layout', index, top, layoutPhase: phase,
-              layoutStartedAt: timing.layoutStartedAt, layoutCompletedAt: timing.layoutCompletedAt,
-              layoutElapsedMs: timing.layoutElapsedMs, layoutPhases: timing.layoutPhases };
-            setPhase(entry, `${view}/${area.id}/${index}/layout-${phase}@${top}`);
-          } });
-          entry.layouts.push({ view: `${view}/${area.id}/${index}`, ...measured });
-        },
-        captureBottom: () => capture(`${view}-${area.id}-bottom`), observe,
-      });
-    }
-    entry.activeScrollScan = null;
-    setPhase(entry, `${view}/document-scroll-reset`);
-    await page.evaluate(() => { if (!document.querySelector('dialog:modal')) window.scrollTo(0, 0); });
-    setPhase(entry, view);
-  } catch (error) {
-    scanFailed = true;
-    diagnostic?.noteFailure(error);
-    throw error;
-  } finally {
-    if (diagnostic) {
-      // Deliver an existing scan error immediately to the lifecycle reporter.
-      // Its diagnostic capture remains independently bounded in the background.
-      if (scanFailed) void diagnostic.finish();
-      else await diagnostic.finish();
-      if (activeScanDiagnostic === diagnostic) activeScanDiagnostic = undefined;
-    }
+  });
+  for (const area of areas) {
+    const evidence = { view, ...area };
+    (entry.scrollScans ??= []).push(evidence);
+    await scanMarkedScrollArea({ page, area, evidence,
+      onStep: step => {
+        entry.activeScrollScan = { view, ...area, ...step };
+        setPhase(entry, `${view}/${area.id}/${step.index ?? 'area'}/${step.operation}${step.top === null ? '' : `@${step.top}`}`);
+      },
+      inspect: async (index, top) => {
+        const sample = evidence.samples[index];
+        const measured = await layout(page, { evidence: sample, onPhase: (phase, timing) => {
+          entry.activeScrollScan = { view, ...area, operation: 'layout', index, top, layoutPhase: phase,
+            layoutStartedAt: timing.layoutStartedAt, layoutCompletedAt: timing.layoutCompletedAt,
+            layoutElapsedMs: timing.layoutElapsedMs, layoutPhases: timing.layoutPhases };
+          setPhase(entry, `${view}/${area.id}/${index}/layout-${phase}@${top}`);
+        } });
+        entry.layouts.push({ view: `${view}/${area.id}/${index}`, ...measured });
+      },
+      captureBottom: () => capture(`${view}-${area.id}-bottom`), observe,
+    });
   }
+  entry.activeScrollScan = null;
+  setPhase(entry, `${view}/document-scroll-reset`);
+  await page.evaluate(() => { if (!document.querySelector('dialog:modal')) window.scrollTo(0, 0); });
+  setPhase(entry, view);
 }
 
 async function verifyAncestorClippingGuard() {

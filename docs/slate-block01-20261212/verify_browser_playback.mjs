@@ -8,13 +8,16 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { browserLaunchOptions, browserDistributions } from '../../frontend/scripts/localization-browser-aggregate.mjs';
+import { runPlaybackCases } from '../slate-block06-20261217/qaPlaybackHost.mjs';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(directory, '../..');
 const frontend = path.join(root, 'frontend');
 const require = createRequire(path.join(frontend, 'package.json'));
 const { chromium, webkit } = require('playwright');
+assert.equal(require('playwright/package.json').version, '1.65.2', 'Keep the reviewed browser pin');
 const { createServer, transformWithEsbuild } = await import(pathToFileURL(require.resolve('vite')));
 const campaign = JSON.parse(await fs.readFile(path.join(frontend, 'src/pages/story/robotCampaign.json'), 'utf8'));
 const scenes = Object.keys(campaign).slice(0, 11);
@@ -22,11 +25,22 @@ const result = {
   schemaVersion: 1, generatedAt: new Date().toISOString(), requiredCases: 22,
   mode: 'real-component-real-MusicPlayer-natural-media-end',
   viewport: { width: 390, height: 844 }, sourceHashes: {}, mediaHashes: {}, fixtureTransformed: false,
+  qaIsolation: { revision: 'webkit-case-isolation-v1', webkitMode: 'fresh-browser-per-case-once',
+    chromiumMode: 'shared-browser-three-workers', chromiumWorkers: 3, retries: 0, engines: [] },
   cases: [], blockers: [], passed: false,
 };
+const checkedOutCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+result.sourceCommit = process.env.GITHUB_SHA || checkedOutCommit;
+assert.equal(result.sourceCommit, checkedOutCommit, 'Bind the actual checked-out candidate');
+result.workflowRun = { id: process.env.GITHUB_RUN_ID || null, attempt: process.env.GITHUB_RUN_ATTEMPT || null,
+  workflow: process.env.GITHUB_WORKFLOW || null };
+result.harnessHashes = {};
+for (const name of ['docs/slate-block01-20261212/browser-fixture.tsx', 'docs/slate-block01-20261212/verify_browser_playback.mjs',
+  'docs/slate-block06-20261217/qaPlaybackHost.mjs', '.github/workflows/slate-block01-playback.yml'])
+  result.harnessHashes[name] = createHash('sha256').update(await fs.readFile(path.join(root, name))).digest('hex');
 const subtitleFiles = (await fs.readdir(path.join(frontend, 'src/pages/story/subtitles')))
   .filter(name => name.endsWith('.json')).sort().map(name => 'src/pages/story/subtitles/' + name);
-for (const name of ['src/pages/story/StoryBriefing.tsx', 'src/pages/story/robotCampaign.json',
+for (const name of ['src/pages/musicPlayback.ts', 'src/pages/story/StoryBriefing.tsx', 'src/pages/story/robotCampaign.json',
   'src/pages/story/storyCaptions.ts', 'src/pages/story/storyFades.ts', ...subtitleFiles]) {
   result.sourceHashes[name] = createHash('sha256').update(await fs.readFile(path.join(frontend, name))).digest('hex');
 }
@@ -71,22 +85,56 @@ try {
       result.blockers.push({ engine, reason: 'Required browser executable is absent', path: executable || type.executablePath() });
       continue;
     }
-    let browser;
-    try { browser = await type.launch({ ...browserLaunchOptions(engine), ...(executable ? { executablePath: executable } : {}) }); }
-    catch (error) { result.blockers.push({ engine, reason: 'Browser launch failed', message: error.message }); continue; }
-    try {
-      let next = 0;
-      // One WebKit context isolates each real media clock from other concurrent
-      // audio graphs. Chromium retains three. Every original case and bound stays.
-      await Promise.all(Array.from({ length: engine === 'webkit' ? 1 : 3 }, async () => {
-        while (next < scenes.length) {
-          const scene = scenes[next++], locale = scene === scenes[10] ? 'th' : 'de';
-          const entry = { engine, browserDistribution: executable ? 'explicit-executable-override' : browserDistributions[engine], browserVersion: browser.version(), scene, locale, passed: false };
-          result.cases.push(entry);
-          const context = await browser.newContext({ viewport: result.viewport, locale, deviceScaleFactor: 1 });
+    const lifecycle = await runPlaybackCases({ engine, scenes, chromiumConcurrency: 3,
+      launch: () => type.launch({ ...browserLaunchOptions(engine), ...(executable ? { executablePath: executable } : {}) }),
+      createEntry: scene => {
+        const locale = scene === scenes[10] ? 'th' : 'de';
+        const entry = { engine, browserDistribution: executable ? 'explicit-executable-override' : browserDistributions[engine], browserVersion: null, scene, locale, passed: false };
+        result.cases.push(entry);
+        return entry;
+      },
+      runCase: async (scene, browser, entry) => {
+        const locale = entry.locale;
+        const context = await browser.newContext({ viewport: result.viewport, locale, deviceScaleFactor: 1 });
+        try {
           const page = await context.newPage();
           const errors = [], violations = [];
           page.on('pageerror', error => errors.push(error.message));
+          const nativeRequests = [], nativeRequestTasks = [], requestObservers = [];
+          let nativeRequestOverflow = false, nativeRequestsFrozen = false;
+          const observeRequest = (event, listener) => {
+            page.on(event, listener); requestObservers.push([event, listener]);
+          };
+          const mediaRequest = request => new URL(request.url()).pathname.startsWith('/story/');
+          const recordRequest = value => {
+            if (nativeRequestsFrozen) return;
+            if (nativeRequests.length >= 256) { nativeRequestOverflow = true; return; }
+            nativeRequests.push({ at: performance.now(), wallAt: Date.now(), ...value });
+          };
+          observeRequest('request', request => {
+            if (mediaRequest(request)) recordRequest({ type: 'request', url: request.url(), method: request.method(),
+              resourceType: request.resourceType(), range: request.headers().range ?? null });
+          });
+          observeRequest('response', response => {
+            const request = response.request();
+            if (mediaRequest(request)) {
+              const headers = response.headers();
+              recordRequest({ type: 'response', url: response.url(), status: response.status(),
+                contentType: headers['content-type'] ?? null, contentLength: headers['content-length'] ?? null,
+                contentRange: headers['content-range'] ?? null, acceptRanges: headers['accept-ranges'] ?? null });
+            }
+          });
+          observeRequest('requestfinished', request => {
+            if (!mediaRequest(request)) return;
+            recordRequest({ type: 'requestfinished', url: request.url() });
+            if (nativeRequestTasks.length >= 64) { nativeRequestOverflow = true; return; }
+            nativeRequestTasks.push(request.sizes().then(sizes => recordRequest({ type: 'request-sizes',
+              url: request.url(), sizes }), error => recordRequest({ type: 'request-sizes-error',
+              url: request.url(), error: String(error).slice(0, 2048) })));
+          });
+          observeRequest('requestfailed', request => {
+            if (mediaRequest(request)) recordRequest({ type: 'requestfailed', url: request.url(), failure: request.failure() });
+          });
           await context.route('**/*', route => {
             const request = route.request(), url = new URL(request.url());
             if (!['GET', 'HEAD'].includes(request.method()) || url.origin !== origin) {
@@ -125,6 +173,15 @@ try {
             entry.elapsedWallToEndMs = ended ? ended.wallAt - probe.startedWall : null;
             entry.elapsedToFadeMs = fade ? fade.at - probe.started : null;
             entry.fadeStart = fade;
+            entry.nativeProbe = { eventLimit: probe.eventLimit, eventOverflow: probe.eventOverflow,
+              captureClosed: probe.captureClosed, cleanup: probe.cleanup };
+            assert.equal(probe.eventOverflow, false, 'No native playback observations may be dropped');
+            assert.equal(probe.captureClosed, true, 'Playback observations must close only after the real finish');
+            assert.equal(probe.cleanup.error, null, 'Real Admin-style fixture cleanup must succeed');
+            assert.ok(probe.cleanup.finishObserved && probe.cleanup.observersDetached
+              && probe.cleanup.playerCloseReturned && probe.cleanup.unmountRequested && probe.cleanup.unmountedObserved,
+              'Observe finish, detach probes, close the real player and unmount StoryBriefing before qualification');
+            assert.equal(nativeRequestOverflow, false, 'Bounded native request diagnostics must not overflow');
             assert.ok(ended && fade && finish && returning, 'Producer end, actual DOM fade start and both transition callbacks are mandatory');
             assert.ok(ended.at <= fade.at && fade.at <= returning.at && returning.at <= finish.at,
               'The queued recording must be retained through fade start before return and finish');
@@ -147,14 +204,42 @@ try {
               try { entry.incompleteProbe = await page.evaluate(() => window.slatePlaybackProbe); }
               catch { /* Page failures still retain their original error above. */ }
             }
+            // Freeze the observed request window before native host teardown.
+            // Detaching first makes the pending-task list stable; every already
+            // observed size result settles before the final overflow decision.
+            for (const [event, listener] of requestObservers) page.off(event, listener);
+            await Promise.allSettled(nativeRequestTasks);
+            nativeRequestsFrozen = true;
+            entry.nativeRequestCapture = { observersDetached: true, frozen: true,
+              endedBeforeHostTeardown: true, at: performance.now(), wallAt: Date.now() };
+            entry.nativeRequests = nativeRequests;
+            entry.nativeRequestOverflow = nativeRequestOverflow;
+            if (nativeRequestOverflow) {
+              entry.passed = false;
+              entry.failure ??= 'Bounded native request diagnostics overflowed after pending observations settled';
+            }
             console.log(JSON.stringify({ engine, scene, passed: entry.passed, failure: entry.failure,
               mediaDuration: entry.mediaDuration, elapsedToEndMs: entry.elapsedToEndMs, elapsedToFadeMs: entry.elapsedToFadeMs }));
+          }
+        } finally {
+          entry.contextCleanup = { requested: { hostMs: performance.now(), wallAt: Date.now() }, status: 'pending' };
+          try {
             await context.close();
+            entry.contextCleanup.status = 'fulfilled';
+            entry.contextCleanup.fulfilled = { hostMs: performance.now(), wallAt: Date.now() };
+          } catch (error) {
+            entry.contextCleanup.status = 'rejected'; entry.contextCleanup.error = String(error);
+            throw error;
           }
         }
-      }));
-    } finally { await browser.close(); }
+      },
+    });
+    result.qaIsolation.engines.push(lifecycle);
+    if (!lifecycle.passed) result.blockers.push({ engine, reason: 'Native browser isolation or cleanup failed', lifecycle });
   }
+  for (const [name, expected] of Object.entries(result.harnessHashes))
+    assert.equal(createHash('sha256').update(await fs.readFile(path.join(root, name))).digest('hex'), expected,
+      `QA source changed during playback: ${name}`);
   result.passed = result.blockers.length === 0 && result.cases.length === result.requiredCases && result.cases.every(entry => entry.passed);
 } catch (error) { result.blockers.push({ reason: 'Verification setup failed', message: error.stack }); }
 finally {

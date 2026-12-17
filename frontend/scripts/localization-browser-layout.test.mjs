@@ -637,7 +637,7 @@ function failureEvidenceActualOnFailure(entry, report, saved) {
   assert.ok(start > 0 && end > start);
   const arrow = text.slice(start, end).trim().replace(/^onFailure: /, '').replace(/,$/, '');
   return failureEvidenceVm.runInNewContext(`(${arrow})`, {
-    activeScanDiagnostic: undefined, name: 'locale', entry, report, layoutFailureEvidence: failureEvidenceRead,
+    activeLocaleDiagnostic: undefined, name: 'locale', entry, report, layoutFailureEvidence: failureEvidenceRead,
     save() { saved.push(JSON.parse(JSON.stringify(report))); }, console: { error() {} },
   });
 }

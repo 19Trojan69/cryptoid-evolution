@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "revision": "webkit-case-isolation-v1",
+  "baselineCommit": "efeb6f147bad3b38d58d9ae40f9a4d573ba890d2",
+  "publishedBaselineCommit": "5d65092392545d81e30ce1c19df6f59dfe7c4b3a",
+  "purpose": "Explicitly reviewed QA-only browser isolation and genuine Admin finish cleanup; native cause unproven. No product/audio/acceptance-gate changes.",
+  "sourceFiles": [
+    {
+      "path": "docs/slate-block01-20261212/browser-fixture.tsx",
+      "baselineSha256": "88ad799075b3196a77877c8a1b8c95a554ebc7a716449b8a9d4fbc467cbe733a",
+      "sha256": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68"
+    },
+    {
+      "path": "docs/slate-block01-20261212/verify_browser_playback.mjs",
+      "baselineSha256": "28b52379bd24f866bc4bc0014bae15b90101d34163ee06bfb7f7133161d75520",
+      "sha256": "d93e884828873143ba4ed52989e86a7453c09273e4b13e0e90537eee3e9fe8c5"
+    },
+    {
+      "path": "docs/slate-block02-20261215/browser-fixture.tsx",
+      "baselineSha256": "88ad799075b3196a77877c8a1b8c95a554ebc7a716449b8a9d4fbc467cbe733a",
+      "sha256": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68"
+    },
+    {
+      "path": "docs/slate-block02-20261215/verify_browser_playback.mjs",
+      "baselineSha256": "5b9fda75a237fee2d8da9c39376c07b052271f0685e9d8731ae6e21bcb5baf8d",
+      "sha256": "f4a9f19cbe7d34b7815978619de1108553d33e272af3832fda64ddd2357a0e3c"
+    },
+    {
+      "path": "docs/slate-block03-20261215/browser-fixture.tsx",
+      "baselineSha256": "88ad799075b3196a77877c8a1b8c95a554ebc7a716449b8a9d4fbc467cbe733a",
+      "sha256": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68"
+    },
+    {
+      "path": "docs/slate-block03-20261215/verify_browser_playback.mjs",
+      "baselineSha256": "2735d299c76692a4bd671507acf9abdc76098c59f24025ab84b0fdf6e48db083",
+      "sha256": "0b412d375a8ad0eddb268dc7d94049cf43b28037fc95c6de0154139f6788d36f"
+    },
+    {
+      "path": "docs/slate-block04-20261216/browser-fixture.tsx",
+      "baselineSha256": "88ad799075b3196a77877c8a1b8c95a554ebc7a716449b8a9d4fbc467cbe733a",
+      "sha256": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68"
+    },
+    {
+      "path": "docs/slate-block04-20261216/verify_browser_playback.mjs",
+      "baselineSha256": "c50c5ef78f995406357259eaf33e5c7581eb5c34b1d18bd0dfe686a8c77ee818",
+      "sha256": "056387c9694529bd09c5f7179a4299100403bc9bf930d15051b17a26218f5985"
+    },
+    {
+      "path": "docs/slate-block05-20261217/browser-fixture.tsx",
+      "baselineSha256": "88ad799075b3196a77877c8a1b8c95a554ebc7a716449b8a9d4fbc467cbe733a",
+      "sha256": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68"
+    },
+    {
+      "path": "docs/slate-block05-20261217/verify_browser_playback.mjs",
+      "baselineSha256": "c3b8f1148077356c51e77ee2bc7114651ccb609d811a9b7a1a3f9914b17e6f9c",
+      "sha256": "ff97b338f3d2d12d77670ddb7c5937847f077e1625cf96fbbff857fc14bb9b1b"
+    },
+    {
+      "path": "docs/slate-block06-20261217/browser-fixture.tsx",
+      "baselineSha256": "88ad799075b3196a77877c8a1b8c95a554ebc7a716449b8a9d4fbc467cbe733a",
+      "sha256": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68"
+    },
+    {
+      "path": "docs/slate-block06-20261217/qaPlaybackHost.mjs",
+      "baselineSha256": null,
+      "sha256": "52fdc61c949836e427912037137833163210540a8cfbe806ad6a4f3fe1679fc8"
+    },
+    {
+      "path": "docs/slate-block06-20261217/verify_browser_playback.mjs",
+      "baselineSha256": "b33ef426e929e10c6885fcfb3da515bb92a3b1009b7fb3ae0ca82014aafbd468",
+      "sha256": "eea8469e6e8092cab30b5e6c3fb6236ef9fd197a556f0a03f7bf9feff8bf544d"
+    }
+  ],
+  "requiredCases": 172,
+  "requiredFreshVisualCases": 114,
+  "webkitMode": "fresh-browser-per-case-once",
+  "chromiumMode": "shared-browser-three-workers",
+  "retries": 0,
+  "unchangedAcceptanceBlockSha256": "be3e130e7a560f703319428ffaf3faea01973bea1692dae839bec0a85851a65c"
+}

@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { browserLaunchOptions, browserDistributions } from '../../frontend/scripts/localization-browser-aggregate.mjs';
+import { runPlaybackCases } from '../slate-block06-20261217/qaPlaybackHost.mjs';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(directory, '../..');
@@ -22,24 +23,24 @@ const scenes = Object.freeze([
   'level-28', 'odravik', 'odravik-outro',
   'level-29', 'varnokh', 'varnokh-outro',
 ]);
-// Keep historical fixtures immutable. Their fresh workflows plus this one must
-// supply 22 + 4*30 + 30 = 172 rate-1 cases from the same candidate source.
+// Pin the explicitly reviewed QA revision of prior fixtures/checkers; all five
+// prior workflows stay unchanged. Fresh reports must supply all 172 rate-1 cases.
 const priorHarnessHashes = {
   ".github/workflows/slate-block01-playback.yml": "00b8eb4c251dd7e0b9b1b933adc2a2f6a18deb20258b0283c3be3530b6fe8bbf",
-  "docs/slate-block01-20261212/browser-fixture.tsx": "88ad799075b3196a77877c8a1b8c95a554ebc7a716449b8a9d4fbc467cbe733a",
-  "docs/slate-block01-20261212/verify_browser_playback.mjs": "28b52379bd24f866bc4bc0014bae15b90101d34163ee06bfb7f7133161d75520",
+  "docs/slate-block01-20261212/browser-fixture.tsx": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68",
+  "docs/slate-block01-20261212/verify_browser_playback.mjs": "d93e884828873143ba4ed52989e86a7453c09273e4b13e0e90537eee3e9fe8c5",
   ".github/workflows/slate-block02-playback.yml": "4ea035fed9718023a6b8b8158cff7ccc3ea5fcea3f3faad9f5365bfb3da01af1",
-  "docs/slate-block02-20261215/browser-fixture.tsx": "88ad799075b3196a77877c8a1b8c95a554ebc7a716449b8a9d4fbc467cbe733a",
-  "docs/slate-block02-20261215/verify_browser_playback.mjs": "5b9fda75a237fee2d8da9c39376c07b052271f0685e9d8731ae6e21bcb5baf8d",
+  "docs/slate-block02-20261215/browser-fixture.tsx": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68",
+  "docs/slate-block02-20261215/verify_browser_playback.mjs": "f4a9f19cbe7d34b7815978619de1108553d33e272af3832fda64ddd2357a0e3c",
   ".github/workflows/slate-block03-playback.yml": "4e99152f69b7212652e4244a8f501676431f265e08129c20800f48bbeb0f18fd",
-  "docs/slate-block03-20261215/browser-fixture.tsx": "88ad799075b3196a77877c8a1b8c95a554ebc7a716449b8a9d4fbc467cbe733a",
-  "docs/slate-block03-20261215/verify_browser_playback.mjs": "2735d299c76692a4bd671507acf9abdc76098c59f24025ab84b0fdf6e48db083",
+  "docs/slate-block03-20261215/browser-fixture.tsx": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68",
+  "docs/slate-block03-20261215/verify_browser_playback.mjs": "0b412d375a8ad0eddb268dc7d94049cf43b28037fc95c6de0154139f6788d36f",
   ".github/workflows/slate-block04-playback.yml": "94c5de1c5249611ad3b738903665584df79eac3c7e741ec2a3ac9f0f534348ec",
-  "docs/slate-block04-20261216/browser-fixture.tsx": "88ad799075b3196a77877c8a1b8c95a554ebc7a716449b8a9d4fbc467cbe733a",
-  "docs/slate-block04-20261216/verify_browser_playback.mjs": "c50c5ef78f995406357259eaf33e5c7581eb5c34b1d18bd0dfe686a8c77ee818",
+  "docs/slate-block04-20261216/browser-fixture.tsx": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68",
+  "docs/slate-block04-20261216/verify_browser_playback.mjs": "056387c9694529bd09c5f7179a4299100403bc9bf930d15051b17a26218f5985",
   ".github/workflows/slate-block05-playback.yml": "96d702388dd74ba119e3640d44ac8934c500cb8341a27b4da928b772d7ebe6b0",
-  "docs/slate-block05-20261217/browser-fixture.tsx": "88ad799075b3196a77877c8a1b8c95a554ebc7a716449b8a9d4fbc467cbe733a",
-  "docs/slate-block05-20261217/verify_browser_playback.mjs": "c3b8f1148077356c51e77ee2bc7114651ccb609d811a9b7a1a3f9914b17e6f9c"
+  "docs/slate-block05-20261217/browser-fixture.tsx": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68",
+  "docs/slate-block05-20261217/verify_browser_playback.mjs": "ff97b338f3d2d12d77670ddb7c5937847f077e1625cf96fbbff857fc14bb9b1b"
 };
 const result = {
   schemaVersion: 1, generatedAt: new Date().toISOString(), requiredCases: 30,
@@ -48,11 +49,13 @@ const result = {
     workflow: process.env.GITHUB_WORKFLOW || null },
   mode: 'real-component-real-MusicPlayer-natural-media-end',
   viewport: { width: 390, height: 844 }, sourceHashes: {}, mediaHashes: {}, harnessHashes: {},
-  priorHarnessHashes: {}, priorHarnessPreserved: false, fixtureTransformed: false,
+  priorHarnessHashes: {}, priorHarnessReviewedPatchVerified: false, fixtureTransformed: false,
   coverage: { firstSlate: 72, lastSlate: 86, newScenes: [...scenes], newSceneCount: 15,
     priorSceneCount: 71, cumulativeSceneCount: 86, openingIncluded: false,
     expectedCumulativePlaybackCases: 172, expectedFreshVisualCases: 114,
     priorPlaybackCasesVerifiedByThisReport: false, visualMatrixVerifiedByThisReport: false },
+  qaIsolation: { revision: 'webkit-case-isolation-v1', webkitMode: 'fresh-browser-per-case-once',
+    chromiumMode: 'shared-browser-three-workers', chromiumWorkers: 3, retries: 0, engines: [] },
   cases: [], blockers: [], passed: false,
 };
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -70,9 +73,13 @@ async function bindCurrentSources() {
   for (const [name, expected] of Object.entries(priorHarnessHashes)) {
     const actual = sha(await fs.readFile(path.join(root, name)));
     result.priorHarnessHashes[name] = actual;
-    assert.equal(actual, expected, `Historical playback harness changed: ${name}`);
+    assert.equal(actual, expected, `Reviewed prior QA playback harness changed: ${name}`);
   }
-  result.priorHarnessPreserved = true;
+  result.priorHarnessReviewedPatchVerified = true;
+  result.priorHarnessQaPatch = { revision: 'webkit-case-isolation-v1',
+    baselineCommit: 'efeb6f147bad3b38d58d9ae40f9a4d573ba890d2',
+    publishedBaselineCommit: '5d65092392545d81e30ce1c19df6f59dfe7c4b3a',
+    workflowsUnchanged: true, fixtureAndCheckerChangesExplicitlyReviewed: true };
   // Preserve the existing common source hash keys so all six fresh reports can
   // be compared, and bind the complete current story/title/audio implementation.
   const sourceFiles = [
@@ -89,6 +96,7 @@ async function bindCurrentSources() {
   for (const name of ['.github/workflows/slate-block06-playback.yml',
     'docs/slate-block06-20261217/browser-fixture.tsx', 'docs/slate-block06-20261217/verify_browser_playback.mjs',
     'docs/slate-block06-20261217/media-manifest.json',
+    'docs/slate-block06-20261217/qaPlaybackHost.mjs',
     ...(await fs.readdir(path.join(frontend, 'scripts'))).filter(name => name.startsWith('localization-browser') && name.endsWith('.mjs'))
       .map(name => 'frontend/scripts/' + name)])
     result.harnessHashes[name] = sha(await fs.readFile(path.join(root, name)));
@@ -169,22 +177,56 @@ try {
       result.blockers.push({ engine, reason: 'Required browser executable is absent', path: executable || type.executablePath() });
       continue;
     }
-    let browser;
-    try { browser = await type.launch({ ...browserLaunchOptions(engine), ...(executable ? { executablePath: executable } : {}) }); }
-    catch (error) { result.blockers.push({ engine, reason: 'Browser launch failed', message: error.message }); continue; }
-    try {
-      let next = 0;
-      // One WebKit context isolates each real media clock from other concurrent
-      // audio graphs. Chromium retains three. Every original case and bound stays.
-      await Promise.all(Array.from({ length: engine === 'webkit' ? 1 : 3 }, async () => {
-        while (next < scenes.length) {
-          const scene = scenes[next++], locale = scene === 'varnokh-outro' ? 'th' : 'de';
-          const entry = { engine, slate: 72 + scenes.indexOf(scene), audio: campaign[scene].audio, mediaSha256: result.mediaHashes['public/story/' + campaign[scene].audio], browserDistribution: executable ? 'explicit-executable-override' : browserDistributions[engine], browserVersion: browser.version(), scene, locale, passed: false };
-          result.cases.push(entry);
-          const context = await browser.newContext({ viewport: result.viewport, locale, deviceScaleFactor: 1 });
+    const lifecycle = await runPlaybackCases({ engine, scenes, chromiumConcurrency: 3,
+      launch: () => type.launch({ ...browserLaunchOptions(engine), ...(executable ? { executablePath: executable } : {}) }),
+      createEntry: scene => {
+        const locale = scene === 'varnokh-outro' ? 'th' : 'de';
+        const entry = { engine, slate: 72 + scenes.indexOf(scene), audio: campaign[scene].audio, mediaSha256: result.mediaHashes['public/story/' + campaign[scene].audio], browserDistribution: executable ? 'explicit-executable-override' : browserDistributions[engine], browserVersion: null, scene, locale, passed: false };
+        result.cases.push(entry);
+        return entry;
+      },
+      runCase: async (scene, browser, entry) => {
+        const locale = entry.locale;
+        const context = await browser.newContext({ viewport: result.viewport, locale, deviceScaleFactor: 1 });
+        try {
           const page = await context.newPage();
           const errors = [], violations = [];
           page.on('pageerror', error => errors.push(error.message));
+          const nativeRequests = [], nativeRequestTasks = [], requestObservers = [];
+          let nativeRequestOverflow = false, nativeRequestsFrozen = false;
+          const observeRequest = (event, listener) => {
+            page.on(event, listener); requestObservers.push([event, listener]);
+          };
+          const mediaRequest = request => new URL(request.url()).pathname.startsWith('/story/');
+          const recordRequest = value => {
+            if (nativeRequestsFrozen) return;
+            if (nativeRequests.length >= 256) { nativeRequestOverflow = true; return; }
+            nativeRequests.push({ at: performance.now(), wallAt: Date.now(), ...value });
+          };
+          observeRequest('request', request => {
+            if (mediaRequest(request)) recordRequest({ type: 'request', url: request.url(), method: request.method(),
+              resourceType: request.resourceType(), range: request.headers().range ?? null });
+          });
+          observeRequest('response', response => {
+            const request = response.request();
+            if (mediaRequest(request)) {
+              const headers = response.headers();
+              recordRequest({ type: 'response', url: response.url(), status: response.status(),
+                contentType: headers['content-type'] ?? null, contentLength: headers['content-length'] ?? null,
+                contentRange: headers['content-range'] ?? null, acceptRanges: headers['accept-ranges'] ?? null });
+            }
+          });
+          observeRequest('requestfinished', request => {
+            if (!mediaRequest(request)) return;
+            recordRequest({ type: 'requestfinished', url: request.url() });
+            if (nativeRequestTasks.length >= 64) { nativeRequestOverflow = true; return; }
+            nativeRequestTasks.push(request.sizes().then(sizes => recordRequest({ type: 'request-sizes',
+              url: request.url(), sizes }), error => recordRequest({ type: 'request-sizes-error',
+              url: request.url(), error: String(error).slice(0, 2048) })));
+          });
+          observeRequest('requestfailed', request => {
+            if (mediaRequest(request)) recordRequest({ type: 'requestfailed', url: request.url(), failure: request.failure() });
+          });
           await context.route('**/*', route => {
             const request = route.request(), url = new URL(request.url());
             if (!['GET', 'HEAD'].includes(request.method()) || url.origin !== origin) {
@@ -223,6 +265,15 @@ try {
             entry.elapsedWallToEndMs = ended ? ended.wallAt - probe.startedWall : null;
             entry.elapsedToFadeMs = fade ? fade.at - probe.started : null;
             entry.fadeStart = fade;
+            entry.nativeProbe = { eventLimit: probe.eventLimit, eventOverflow: probe.eventOverflow,
+              captureClosed: probe.captureClosed, cleanup: probe.cleanup };
+            assert.equal(probe.eventOverflow, false, 'No native playback observations may be dropped');
+            assert.equal(probe.captureClosed, true, 'Playback observations must close only after the real finish');
+            assert.equal(probe.cleanup.error, null, 'Real Admin-style fixture cleanup must succeed');
+            assert.ok(probe.cleanup.finishObserved && probe.cleanup.observersDetached
+              && probe.cleanup.playerCloseReturned && probe.cleanup.unmountRequested && probe.cleanup.unmountedObserved,
+              'Observe finish, detach probes, close the real player and unmount StoryBriefing before qualification');
+            assert.equal(nativeRequestOverflow, false, 'Bounded native request diagnostics must not overflow');
             assert.ok(ended && fade && finish && returning, 'Producer end, actual DOM fade start and both transition callbacks are mandatory');
             assert.ok(ended.at <= fade.at && fade.at <= returning.at && returning.at <= finish.at,
               'The queued recording must be retained through fade start before return and finish');
@@ -245,13 +296,38 @@ try {
               try { entry.incompleteProbe = await page.evaluate(() => window.slatePlaybackProbe); }
               catch { /* Page failures still retain their original error above. */ }
             }
+            // Freeze the observed request window before native host teardown.
+            // Detaching first makes the pending-task list stable; every already
+            // observed size result settles before the final overflow decision.
+            for (const [event, listener] of requestObservers) page.off(event, listener);
+            await Promise.allSettled(nativeRequestTasks);
+            nativeRequestsFrozen = true;
+            entry.nativeRequestCapture = { observersDetached: true, frozen: true,
+              endedBeforeHostTeardown: true, at: performance.now(), wallAt: Date.now() };
+            entry.nativeRequests = nativeRequests;
+            entry.nativeRequestOverflow = nativeRequestOverflow;
+            if (nativeRequestOverflow) {
+              entry.passed = false;
+              entry.failure ??= 'Bounded native request diagnostics overflowed after pending observations settled';
+            }
             console.log(JSON.stringify({ engine, scene, passed: entry.passed, failure: entry.failure,
               mediaDuration: entry.mediaDuration, elapsedToEndMs: entry.elapsedToEndMs, elapsedToFadeMs: entry.elapsedToFadeMs }));
+          }
+        } finally {
+          entry.contextCleanup = { requested: { hostMs: performance.now(), wallAt: Date.now() }, status: 'pending' };
+          try {
             await context.close();
+            entry.contextCleanup.status = 'fulfilled';
+            entry.contextCleanup.fulfilled = { hostMs: performance.now(), wallAt: Date.now() };
+          } catch (error) {
+            entry.contextCleanup.status = 'rejected'; entry.contextCleanup.error = String(error);
+            throw error;
           }
         }
-      }));
-    } finally { await browser.close(); }
+      },
+    });
+    result.qaIsolation.engines.push(lifecycle);
+    if (!lifecycle.passed) result.blockers.push({ engine, reason: 'Native browser isolation or cleanup failed', lifecycle });
   }
   await requireSourcesUnchanged();
   const keys = result.cases.map(entry => entry.engine + '/' + entry.scene);

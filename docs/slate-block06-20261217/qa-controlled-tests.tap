@@ -1,0 +1,472 @@
+TAP version 13
+# Subtest: Exactly six required checkers retain the original acceptance predicate source
+ok 1 - Exactly six required checkers retain the original acceptance predicate source
+  ---
+  duration_ms: 18.871316
+  type: 'test'
+  ...
+# Subtest: docs/slate-block01-20261212/verify_browser_playback.mjs: exact250ms fade boundary passes; one millisecond earlier fails
+ok 2 - docs/slate-block01-20261212/verify_browser_playback.mjs: exact250ms fade boundary passes; one millisecond earlier fails
+  ---
+  duration_ms: 2.115296
+  type: 'test'
+  ...
+# Subtest: docs/slate-block01-20261212/verify_browser_playback.mjs: missing producer end, DOM fade or transition callbacks cannot pass
+ok 3 - docs/slate-block01-20261212/verify_browser_playback.mjs: missing producer end, DOM fade or transition callbacks cannot pass
+  ---
+  duration_ms: 0.877268
+  type: 'test'
+  ...
+# Subtest: docs/slate-block01-20261212/verify_browser_playback.mjs: producer completion and fade/return/finish ordering remain strict
+ok 4 - docs/slate-block01-20261212/verify_browser_playback.mjs: producer completion and fade/return/finish ordering remain strict
+  ---
+  duration_ms: 0.584828
+  type: 'test'
+  ...
+# Subtest: docs/slate-block01-20261212/verify_browser_playback.mjs: rate changes, missing rates, seeks and media errors reject
+ok 5 - docs/slate-block01-20261212/verify_browser_playback.mjs: rate changes, missing rates, seeks and media errors reject
+  ---
+  duration_ms: 1.697439
+  type: 'test'
+  ...
+# Subtest: docs/slate-block01-20261212/verify_browser_playback.mjs: stalled or reversed progress, page errors and network violations reject
+ok 6 - docs/slate-block01-20261212/verify_browser_playback.mjs: stalled or reversed progress, page errors and network violations reject
+  ---
+  duration_ms: 10.918635
+  type: 'test'
+  ...
+# Subtest: docs/slate-block01-20261212/verify_browser_playback.mjs: request overflow appearing during final async observations cannot remain passed
+ok 7 - docs/slate-block01-20261212/verify_browser_playback.mjs: request overflow appearing during final async observations cannot remain passed
+  ---
+  duration_ms: 0.688284
+  type: 'test'
+  ...
+# Subtest: docs/slate-block01-20261212/verify_browser_playback.mjs: actual HTTP observers detach before pending sizes settle and frozen diagnostics reject late callbacks
+ok 8 - docs/slate-block01-20261212/verify_browser_playback.mjs: actual HTTP observers detach before pending sizes settle and frozen diagnostics reject late callbacks
+  ---
+  duration_ms: 1.116947
+  type: 'test'
+  ...
+# Subtest: docs/slate-block02-20261215/verify_browser_playback.mjs: exact250ms fade boundary passes; one millisecond earlier fails
+ok 9 - docs/slate-block02-20261215/verify_browser_playback.mjs: exact250ms fade boundary passes; one millisecond earlier fails
+  ---
+  duration_ms: 0.290957
+  type: 'test'
+  ...
+# Subtest: docs/slate-block02-20261215/verify_browser_playback.mjs: missing producer end, DOM fade or transition callbacks cannot pass
+ok 10 - docs/slate-block02-20261215/verify_browser_playback.mjs: missing producer end, DOM fade or transition callbacks cannot pass
+  ---
+  duration_ms: 0.615815
+  type: 'test'
+  ...
+# Subtest: docs/slate-block02-20261215/verify_browser_playback.mjs: producer completion and fade/return/finish ordering remain strict
+ok 11 - docs/slate-block02-20261215/verify_browser_playback.mjs: producer completion and fade/return/finish ordering remain strict
+  ---
+  duration_ms: 0.284798
+  type: 'test'
+  ...
+# Subtest: docs/slate-block02-20261215/verify_browser_playback.mjs: rate changes, missing rates, seeks and media errors reject
+ok 12 - docs/slate-block02-20261215/verify_browser_playback.mjs: rate changes, missing rates, seeks and media errors reject
+  ---
+  duration_ms: 0.548053
+  type: 'test'
+  ...
+# Subtest: docs/slate-block02-20261215/verify_browser_playback.mjs: stalled or reversed progress, page errors and network violations reject
+ok 13 - docs/slate-block02-20261215/verify_browser_playback.mjs: stalled or reversed progress, page errors and network violations reject
+  ---
+  duration_ms: 1.07186
+  type: 'test'
+  ...
+# Subtest: docs/slate-block02-20261215/verify_browser_playback.mjs: request overflow appearing during final async observations cannot remain passed
+ok 14 - docs/slate-block02-20261215/verify_browser_playback.mjs: request overflow appearing during final async observations cannot remain passed
+  ---
+  duration_ms: 0.367822
+  type: 'test'
+  ...
+# Subtest: docs/slate-block02-20261215/verify_browser_playback.mjs: actual HTTP observers detach before pending sizes settle and frozen diagnostics reject late callbacks
+ok 15 - docs/slate-block02-20261215/verify_browser_playback.mjs: actual HTTP observers detach before pending sizes settle and frozen diagnostics reject late callbacks
+  ---
+  duration_ms: 0.637638
+  type: 'test'
+  ...
+# Subtest: docs/slate-block03-20261215/verify_browser_playback.mjs: exact250ms fade boundary passes; one millisecond earlier fails
+ok 16 - docs/slate-block03-20261215/verify_browser_playback.mjs: exact250ms fade boundary passes; one millisecond earlier fails
+  ---
+  duration_ms: 0.166399
+  type: 'test'
+  ...
+# Subtest: docs/slate-block03-20261215/verify_browser_playback.mjs: missing producer end, DOM fade or transition callbacks cannot pass
+ok 17 - docs/slate-block03-20261215/verify_browser_playback.mjs: missing producer end, DOM fade or transition callbacks cannot pass
+  ---
+  duration_ms: 0.346991
+  type: 'test'
+  ...
+# Subtest: docs/slate-block03-20261215/verify_browser_playback.mjs: producer completion and fade/return/finish ordering remain strict
+ok 18 - docs/slate-block03-20261215/verify_browser_playback.mjs: producer completion and fade/return/finish ordering remain strict
+  ---
+  duration_ms: 0.167231
+  type: 'test'
+  ...
+# Subtest: docs/slate-block03-20261215/verify_browser_playback.mjs: rate changes, missing rates, seeks and media errors reject
+ok 19 - docs/slate-block03-20261215/verify_browser_playback.mjs: rate changes, missing rates, seeks and media errors reject
+  ---
+  duration_ms: 0.387181
+  type: 'test'
+  ...
+# Subtest: docs/slate-block03-20261215/verify_browser_playback.mjs: stalled or reversed progress, page errors and network violations reject
+ok 20 - docs/slate-block03-20261215/verify_browser_playback.mjs: stalled or reversed progress, page errors and network violations reject
+  ---
+  duration_ms: 1.142075
+  type: 'test'
+  ...
+# Subtest: docs/slate-block03-20261215/verify_browser_playback.mjs: request overflow appearing during final async observations cannot remain passed
+ok 21 - docs/slate-block03-20261215/verify_browser_playback.mjs: request overflow appearing during final async observations cannot remain passed
+  ---
+  duration_ms: 0.234612
+  type: 'test'
+  ...
+# Subtest: docs/slate-block03-20261215/verify_browser_playback.mjs: actual HTTP observers detach before pending sizes settle and frozen diagnostics reject late callbacks
+ok 22 - docs/slate-block03-20261215/verify_browser_playback.mjs: actual HTTP observers detach before pending sizes settle and frozen diagnostics reject late callbacks
+  ---
+  duration_ms: 0.20672
+  type: 'test'
+  ...
+# Subtest: docs/slate-block04-20261216/verify_browser_playback.mjs: exact250ms fade boundary passes; one millisecond earlier fails
+ok 23 - docs/slate-block04-20261216/verify_browser_playback.mjs: exact250ms fade boundary passes; one millisecond earlier fails
+  ---
+  duration_ms: 0.145138
+  type: 'test'
+  ...
+# Subtest: docs/slate-block04-20261216/verify_browser_playback.mjs: missing producer end, DOM fade or transition callbacks cannot pass
+ok 24 - docs/slate-block04-20261216/verify_browser_playback.mjs: missing producer end, DOM fade or transition callbacks cannot pass
+  ---
+  duration_ms: 0.240461
+  type: 'test'
+  ...
+# Subtest: docs/slate-block04-20261216/verify_browser_playback.mjs: producer completion and fade/return/finish ordering remain strict
+ok 25 - docs/slate-block04-20261216/verify_browser_playback.mjs: producer completion and fade/return/finish ordering remain strict
+  ---
+  duration_ms: 0.181743
+  type: 'test'
+  ...
+# Subtest: docs/slate-block04-20261216/verify_browser_playback.mjs: rate changes, missing rates, seeks and media errors reject
+ok 26 - docs/slate-block04-20261216/verify_browser_playback.mjs: rate changes, missing rates, seeks and media errors reject
+  ---
+  duration_ms: 0.489095
+  type: 'test'
+  ...
+# Subtest: docs/slate-block04-20261216/verify_browser_playback.mjs: stalled or reversed progress, page errors and network violations reject
+ok 27 - docs/slate-block04-20261216/verify_browser_playback.mjs: stalled or reversed progress, page errors and network violations reject
+  ---
+  duration_ms: 1.69157
+  type: 'test'
+  ...
+# Subtest: docs/slate-block04-20261216/verify_browser_playback.mjs: request overflow appearing during final async observations cannot remain passed
+ok 28 - docs/slate-block04-20261216/verify_browser_playback.mjs: request overflow appearing during final async observations cannot remain passed
+  ---
+  duration_ms: 0.183515
+  type: 'test'
+  ...
+# Subtest: docs/slate-block04-20261216/verify_browser_playback.mjs: actual HTTP observers detach before pending sizes settle and frozen diagnostics reject late callbacks
+ok 29 - docs/slate-block04-20261216/verify_browser_playback.mjs: actual HTTP observers detach before pending sizes settle and frozen diagnostics reject late callbacks
+  ---
+  duration_ms: 0.318959
+  type: 'test'
+  ...
+# Subtest: docs/slate-block05-20261217/verify_browser_playback.mjs: exact250ms fade boundary passes; one millisecond earlier fails
+ok 30 - docs/slate-block05-20261217/verify_browser_playback.mjs: exact250ms fade boundary passes; one millisecond earlier fails
+  ---
+  duration_ms: 0.284498
+  type: 'test'
+  ...
+# Subtest: docs/slate-block05-20261217/verify_browser_playback.mjs: missing producer end, DOM fade or transition callbacks cannot pass
+ok 31 - docs/slate-block05-20261217/verify_browser_playback.mjs: missing producer end, DOM fade or transition callbacks cannot pass
+  ---
+  duration_ms: 0.353991
+  type: 'test'
+  ...
+# Subtest: docs/slate-block05-20261217/verify_browser_playback.mjs: producer completion and fade/return/finish ordering remain strict
+ok 32 - docs/slate-block05-20261217/verify_browser_playback.mjs: producer completion and fade/return/finish ordering remain strict
+  ---
+  duration_ms: 1.810378
+  type: 'test'
+  ...
+# Subtest: docs/slate-block05-20261217/verify_browser_playback.mjs: rate changes, missing rates, seeks and media errors reject
+ok 33 - docs/slate-block05-20261217/verify_browser_playback.mjs: rate changes, missing rates, seeks and media errors reject
+  ---
+  duration_ms: 0.365599
+  type: 'test'
+  ...
+# Subtest: docs/slate-block05-20261217/verify_browser_playback.mjs: stalled or reversed progress, page errors and network violations reject
+ok 34 - docs/slate-block05-20261217/verify_browser_playback.mjs: stalled or reversed progress, page errors and network violations reject
+  ---
+  duration_ms: 0.719861
+  type: 'test'
+  ...
+# Subtest: docs/slate-block05-20261217/verify_browser_playback.mjs: request overflow appearing during final async observations cannot remain passed
+ok 35 - docs/slate-block05-20261217/verify_browser_playback.mjs: request overflow appearing during final async observations cannot remain passed
+  ---
+  duration_ms: 0.071057
+  type: 'test'
+  ...
+# Subtest: docs/slate-block05-20261217/verify_browser_playback.mjs: actual HTTP observers detach before pending sizes settle and frozen diagnostics reject late callbacks
+ok 36 - docs/slate-block05-20261217/verify_browser_playback.mjs: actual HTTP observers detach before pending sizes settle and frozen diagnostics reject late callbacks
+  ---
+  duration_ms: 0.116345
+  type: 'test'
+  ...
+# Subtest: docs/slate-block06-20261217/verify_browser_playback.mjs: exact250ms fade boundary passes; one millisecond earlier fails
+ok 37 - docs/slate-block06-20261217/verify_browser_playback.mjs: exact250ms fade boundary passes; one millisecond earlier fails
+  ---
+  duration_ms: 0.131989
+  type: 'test'
+  ...
+# Subtest: docs/slate-block06-20261217/verify_browser_playback.mjs: missing producer end, DOM fade or transition callbacks cannot pass
+ok 38 - docs/slate-block06-20261217/verify_browser_playback.mjs: missing producer end, DOM fade or transition callbacks cannot pass
+  ---
+  duration_ms: 0.132389
+  type: 'test'
+  ...
+# Subtest: docs/slate-block06-20261217/verify_browser_playback.mjs: producer completion and fade/return/finish ordering remain strict
+ok 39 - docs/slate-block06-20261217/verify_browser_playback.mjs: producer completion and fade/return/finish ordering remain strict
+  ---
+  duration_ms: 0.078658
+  type: 'test'
+  ...
+# Subtest: docs/slate-block06-20261217/verify_browser_playback.mjs: rate changes, missing rates, seeks and media errors reject
+ok 40 - docs/slate-block06-20261217/verify_browser_playback.mjs: rate changes, missing rates, seeks and media errors reject
+  ---
+  duration_ms: 0.170436
+  type: 'test'
+  ...
+# Subtest: docs/slate-block06-20261217/verify_browser_playback.mjs: stalled or reversed progress, page errors and network violations reject
+ok 41 - docs/slate-block06-20261217/verify_browser_playback.mjs: stalled or reversed progress, page errors and network violations reject
+  ---
+  duration_ms: 0.462764
+  type: 'test'
+  ...
+# Subtest: docs/slate-block06-20261217/verify_browser_playback.mjs: request overflow appearing during final async observations cannot remain passed
+ok 42 - docs/slate-block06-20261217/verify_browser_playback.mjs: request overflow appearing during final async observations cannot remain passed
+  ---
+  duration_ms: 0.064958
+  type: 'test'
+  ...
+# Subtest: docs/slate-block06-20261217/verify_browser_playback.mjs: actual HTTP observers detach before pending sizes settle and frozen diagnostics reject late callbacks
+ok 43 - docs/slate-block06-20261217/verify_browser_playback.mjs: actual HTTP observers detach before pending sizes settle and frozen diagnostics reject late callbacks
+  ---
+  duration_ms: 0.095693
+  type: 'test'
+  ...
+# Subtest: WebKit assigns every required scene once to a distinct native browser and awaits close before the next launch
+ok 44 - WebKit assigns every required scene once to a distinct native browser and awaits close before the next launch
+  ---
+  duration_ms: 5.192316
+  type: 'test'
+  ...
+# Subtest: WebKit launch rejection is one failed attempt, never retried, and does not skip later required scenes
+ok 45 - WebKit launch rejection is one failed attempt, never retried, and does not skip later required scenes
+  ---
+  duration_ms: 1.535285
+  type: 'test'
+  ...
+# Subtest: WebKit case and close failures both remain failures; no retry or swallowed cleanup rejection
+ok 46 - WebKit case and close failures both remain failures; no retry or swallowed cleanup rejection
+  ---
+  duration_ms: 0.886491
+  type: 'test'
+  ...
+# Subtest: A native browser is still closed if version observation fails after a successful launch
+ok 47 - A native browser is still closed if version observation fails after a successful launch
+  ---
+  duration_ms: 0.443246
+  type: 'test'
+  ...
+# Subtest: WebKit does not launch the next case while native close is still pending
+ok 48 - WebKit does not launch the next case while native close is still pending
+  ---
+  duration_ms: 7.175474
+  type: 'test'
+  ...
+# Subtest: Chromium retains one browser and exactly three workers without duplicate assignments
+ok 49 - Chromium retains one browser and exactly three workers without duplicate assignments
+  ---
+  duration_ms: 1.393432
+  type: 'test'
+  ...
+# Subtest: Chromium shared-browser cleanup failure prevents a passing host receipt
+ok 50 - Chromium shared-browser cleanup failure prevents a passing host receipt
+  ---
+  duration_ms: 0.448493
+  type: 'test'
+  ...
+# Subtest: Duplicate required scenes and a changed Chromium worker count fail before any launch
+ok 51 - Duplicate required scenes and a changed Chromium worker count fail before any launch
+  ---
+  duration_ms: 7.87199
+  type: 'test'
+  ...
+# Subtest: A resolved native close that remains connected is rejected without a second close attempt
+ok 52 - A resolved native close that remains connected is rejected without a second close attempt
+  ---
+  duration_ms: 0.756085
+  type: 'test'
+  ...
+# Subtest: Exactly six actual Block01–06 fixtures are covered
+ok 53 - Exactly six actual Block01–06 fixtures are covered
+  ---
+  duration_ms: 1.776528
+  type: 'test'
+  ...
+# Subtest: docs/slate-block01-20261212/browser-fixture.tsx transforms and retires only after final observations
+ok 54 - docs/slate-block01-20261212/browser-fixture.tsx transforms and retires only after final observations
+  ---
+  duration_ms: 20.986362
+  type: 'test'
+  ...
+# Subtest: docs/slate-block01-20261212/browser-fixture.tsx records close failure and its actual checker rejects cleanup
+ok 55 - docs/slate-block01-20261212/browser-fixture.tsx records close failure and its actual checker rejects cleanup
+  ---
+  duration_ms: 6.250546
+  type: 'test'
+  ...
+# Subtest: docs/slate-block01-20261212/browser-fixture.tsx late native play settlement cannot append cleanup observations
+ok 56 - docs/slate-block01-20261212/browser-fixture.tsx late native play settlement cannot append cleanup observations
+  ---
+  duration_ms: 3.626335
+  type: 'test'
+  ...
+# Subtest: docs/slate-block01-20261212/browser-fixture.tsx bounded native-event overflow remains a rejected report
+ok 57 - docs/slate-block01-20261212/browser-fixture.tsx bounded native-event overflow remains a rejected report
+  ---
+  duration_ms: 15.827496
+  type: 'test'
+  ...
+# Subtest: docs/slate-block02-20261215/browser-fixture.tsx transforms and retires only after final observations
+ok 58 - docs/slate-block02-20261215/browser-fixture.tsx transforms and retires only after final observations
+  ---
+  duration_ms: 5.433178
+  type: 'test'
+  ...
+# Subtest: docs/slate-block02-20261215/browser-fixture.tsx records close failure and its actual checker rejects cleanup
+ok 59 - docs/slate-block02-20261215/browser-fixture.tsx records close failure and its actual checker rejects cleanup
+  ---
+  duration_ms: 4.518285
+  type: 'test'
+  ...
+# Subtest: docs/slate-block02-20261215/browser-fixture.tsx late native play settlement cannot append cleanup observations
+ok 60 - docs/slate-block02-20261215/browser-fixture.tsx late native play settlement cannot append cleanup observations
+  ---
+  duration_ms: 3.140556
+  type: 'test'
+  ...
+# Subtest: docs/slate-block02-20261215/browser-fixture.tsx bounded native-event overflow remains a rejected report
+ok 61 - docs/slate-block02-20261215/browser-fixture.tsx bounded native-event overflow remains a rejected report
+  ---
+  duration_ms: 18.296484
+  type: 'test'
+  ...
+# Subtest: docs/slate-block03-20261215/browser-fixture.tsx transforms and retires only after final observations
+ok 62 - docs/slate-block03-20261215/browser-fixture.tsx transforms and retires only after final observations
+  ---
+  duration_ms: 8.39849
+  type: 'test'
+  ...
+# Subtest: docs/slate-block03-20261215/browser-fixture.tsx records close failure and its actual checker rejects cleanup
+ok 63 - docs/slate-block03-20261215/browser-fixture.tsx records close failure and its actual checker rejects cleanup
+  ---
+  duration_ms: 4.544133
+  type: 'test'
+  ...
+# Subtest: docs/slate-block03-20261215/browser-fixture.tsx late native play settlement cannot append cleanup observations
+ok 64 - docs/slate-block03-20261215/browser-fixture.tsx late native play settlement cannot append cleanup observations
+  ---
+  duration_ms: 2.638421
+  type: 'test'
+  ...
+# Subtest: docs/slate-block03-20261215/browser-fixture.tsx bounded native-event overflow remains a rejected report
+ok 65 - docs/slate-block03-20261215/browser-fixture.tsx bounded native-event overflow remains a rejected report
+  ---
+  duration_ms: 12.711637
+  type: 'test'
+  ...
+# Subtest: docs/slate-block04-20261216/browser-fixture.tsx transforms and retires only after final observations
+ok 66 - docs/slate-block04-20261216/browser-fixture.tsx transforms and retires only after final observations
+  ---
+  duration_ms: 4.93494
+  type: 'test'
+  ...
+# Subtest: docs/slate-block04-20261216/browser-fixture.tsx records close failure and its actual checker rejects cleanup
+ok 67 - docs/slate-block04-20261216/browser-fixture.tsx records close failure and its actual checker rejects cleanup
+  ---
+  duration_ms: 5.059397
+  type: 'test'
+  ...
+# Subtest: docs/slate-block04-20261216/browser-fixture.tsx late native play settlement cannot append cleanup observations
+ok 68 - docs/slate-block04-20261216/browser-fixture.tsx late native play settlement cannot append cleanup observations
+  ---
+  duration_ms: 3.84929
+  type: 'test'
+  ...
+# Subtest: docs/slate-block04-20261216/browser-fixture.tsx bounded native-event overflow remains a rejected report
+ok 69 - docs/slate-block04-20261216/browser-fixture.tsx bounded native-event overflow remains a rejected report
+  ---
+  duration_ms: 22.434306
+  type: 'test'
+  ...
+# Subtest: docs/slate-block05-20261217/browser-fixture.tsx transforms and retires only after final observations
+ok 70 - docs/slate-block05-20261217/browser-fixture.tsx transforms and retires only after final observations
+  ---
+  duration_ms: 14.803217
+  type: 'test'
+  ...
+# Subtest: docs/slate-block05-20261217/browser-fixture.tsx records close failure and its actual checker rejects cleanup
+ok 71 - docs/slate-block05-20261217/browser-fixture.tsx records close failure and its actual checker rejects cleanup
+  ---
+  duration_ms: 4.347128
+  type: 'test'
+  ...
+# Subtest: docs/slate-block05-20261217/browser-fixture.tsx late native play settlement cannot append cleanup observations
+ok 72 - docs/slate-block05-20261217/browser-fixture.tsx late native play settlement cannot append cleanup observations
+  ---
+  duration_ms: 4.192896
+  type: 'test'
+  ...
+# Subtest: docs/slate-block05-20261217/browser-fixture.tsx bounded native-event overflow remains a rejected report
+ok 73 - docs/slate-block05-20261217/browser-fixture.tsx bounded native-event overflow remains a rejected report
+  ---
+  duration_ms: 28.894727
+  type: 'test'
+  ...
+# Subtest: docs/slate-block06-20261217/browser-fixture.tsx transforms and retires only after final observations
+ok 74 - docs/slate-block06-20261217/browser-fixture.tsx transforms and retires only after final observations
+  ---
+  duration_ms: 8.394305
+  type: 'test'
+  ...
+# Subtest: docs/slate-block06-20261217/browser-fixture.tsx records close failure and its actual checker rejects cleanup
+ok 75 - docs/slate-block06-20261217/browser-fixture.tsx records close failure and its actual checker rejects cleanup
+  ---
+  duration_ms: 5.837856
+  type: 'test'
+  ...
+# Subtest: docs/slate-block06-20261217/browser-fixture.tsx late native play settlement cannot append cleanup observations
+ok 76 - docs/slate-block06-20261217/browser-fixture.tsx late native play settlement cannot append cleanup observations
+  ---
+  duration_ms: 4.045034
+  type: 'test'
+  ...
+# Subtest: docs/slate-block06-20261217/browser-fixture.tsx bounded native-event overflow remains a rejected report
+ok 77 - docs/slate-block06-20261217/browser-fixture.tsx bounded native-event overflow remains a rejected report
+  ---
+  duration_ms: 11.58796
+  type: 'test'
+  ...
+1..77
+# tests 77
+# suites 0
+# pass 77
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 459.46761

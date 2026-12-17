@@ -826,6 +826,43 @@
     "varnokh": "mp3",
     "varnokh-outro": "mp3"
   },
+  "qaOnlyHarnessRevision": {
+    "baselineCommit": "efeb6f147bad3b38d58d9ae40f9a4d573ba890d2",
+    "manifestSha256": "af4a44089da72dcb6550bef675072cc992cd8af9008d1867e02c4d3a08106a73",
+    "independentReviewSha256": "2aee9d87946353e8d87f5662a8606d39e78449b725e092a51f3cc306a2702411",
+    "reviewedSourceCount": 13,
+    "productFixClaim": false
+  },
+  "originalMandatoryPlaybackAssertionsUnchanged": true,
+  "exactQaTestCiWiring": {
+    "path": "frontend/package.json",
+    "baselineSha256": "2a7c31da6e96f4dc96bd779c1b8ce7c00df26f9104b41418cdd5e2f36f017a7e",
+    "sha256": "41bbb8bfe9359378efb15fd119f127b1e00f1ac1a518f980530c3124e43eb7d8",
+    "exactSingleTestTokenInsertion": true,
+    "dependenciesAndAllOtherPackageBytesUnchanged": true
+  },
+  "exactNativeLayoutTestVmBinding": {
+    "path": "frontend/scripts/localization-browser-layout.test.mjs",
+    "baselineSha256": "83d74e68dfbb0c313ea4a6833614fc8015ce5fcd0a0cf1982e8e64a3b5ee3f4c",
+    "sha256": "7e1c9f68587e2fc43dee646b9be4b2106ecaed7942f1f74fafb2d0f40a522e34",
+    "singleExactTestVmBindingRename": true,
+    "allAssertionsAndOtherBytesUnchanged": true,
+    "reviewReceiptSha256": "c3962389317336c896dcae1b39af1c03467027dd79e5efa7f00743755b1446e0"
+  },
+  "reviewedQaSourcePathCount": 20,
+  "publishedQAWorkflowsAndNativeAcceptanceImplementationsUnchanged": true,
+  "reviewedWholeLocaleDiagnosticRevision": {
+    "manifestSha256": "2f5b69f57a13cb6a67b599aaeac25b8030cab4ce4d299e4360caef727d58b5c1",
+    "independentReviewSha256": "4afccaed5e1aee80e81e926632c20c1cc9574640d10c323028f614c57b72b158",
+    "exactSourcePaths": [
+      "frontend/scripts/localization-browser-locale-diagnostic.mjs",
+      "frontend/scripts/localization-browser-locale-diagnostic.test.mjs",
+      "frontend/scripts/localization-browser-stall-diagnostic.mjs",
+      "frontend/scripts/localization-browser-stall-diagnostic.test.mjs",
+      "frontend/scripts/localization-browser.mjs"
+    ],
+    "nativeCauseOrProductFixClaim": false
+  },
   "listeningClaim": false,
   "passed": true
 }

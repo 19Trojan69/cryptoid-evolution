@@ -72,13 +72,15 @@ export function summarizeBrowserTrace(buffer) {
  * Native CDP tracing is explicit opt-in; standard observation remains host-only.
  */
 export function createChromiumStallDiagnostic({ browser, directory, evidence = {},
-  traceRequested = false,
+  traceRequested = false, captureOnPending = true,
   stallMs = 5000, commandMs = 1000, flushMs = 3000, sampleMs = 1000,
   maxTraceBytes = 16 * 1024 * 1024, sampleProcesses = readBrowserProcessSamples } = {}) {
   if (typeof traceRequested !== 'boolean') throw Error('Native Chromium tracing requires an explicit boolean request');
+  if (typeof captureOnPending !== 'boolean') throw Error('Pending trace capture policy requires an explicit boolean');
   Object.assign(evidence, { kind: 'chromium-galaxy-scan-diagnostic-v1', diagnosticOnly: true,
     mode: traceRequested ? 'host-with-native-trace-requested' : 'host-only',
     changesVerdict: false, phase: null, phases: [], processSamples: [], errors: [],
+    capturePolicy: captureOnPending ? 'pending-failure-or-finish' : 'failure-or-finish',
     trace: { requested: traceRequested, enabled: false,
       categories: traceRequested ? [...galaxyTraceCategories] : [], bufferKiB: traceRequested ? 8192 : 0, started: false,
       disabledReason: traceRequested ? null : 'Native CDP tracing is opt-in; host observations remain active',
@@ -194,6 +196,7 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
         }
         evidence.trace.enabled = true;
         evidence.trace.started = true;
+        evidence.trace.startedAt = new Date().toISOString();
       }, commandMs, 'Chromium trace start').catch(error => {
         expired = true; errorRecord('trace-start', error);
       }).finally(() => {
@@ -210,7 +213,7 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
       if (evidence.phases.length > 128) evidence.phases.shift();
       log(observation); save();
       stallTimer = setTimeout(() => {
-        keepTrace = true;
+        if (captureOnPending) keepTrace = true;
         const observation = { phase, observedAt: new Date().toISOString(), thresholdMs: stallMs };
         if (!evidence.pending) evidence.pending = observation;
         else {
@@ -218,7 +221,7 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
           if (evidence.laterPending.length > 16) evidence.laterPending.shift();
         }
         sample('phase-pending'); save();
-        void capture('phase-pending');
+        if (captureOnPending) void capture('phase-pending');
       }, stallMs);
       stallTimer.unref();
     },

@@ -42,6 +42,19 @@ WORKFLOW = ".github/workflows/slate-block06-playback.yml"
 MEDIA_CHECKER = "frontend/scripts/localization-original-media.mjs"
 MEDIA_TEST = "frontend/scripts/localization-original-media.test.mjs"
 ASR_EVIDENCE_MANIFEST_SHA256 = "8517e916dc9c5d904d14742963826fdb700ab87997544238943675cd8ef416c0"
+QA_PARENT = "efeb6f147bad3b38d58d9ae40f9a4d573ba890d2"
+QA_MANIFEST_SHA256 = "af4a44089da72dcb6550bef675072cc992cd8af9008d1867e02c4d3a08106a73"
+QA_RECEIPT_SHA256 = "2aee9d87946353e8d87f5662a8606d39e78449b725e092a51f3cc306a2702411"
+QA_HELPER = DOCS + "/qaPlaybackHost.mjs"
+LOCALE_MANIFEST_SHA256 = "2f5b69f57a13cb6a67b599aaeac25b8030cab4ce4d299e4360caef727d58b5c1"
+LOCALE_RECEIPT_SHA256 = "4afccaed5e1aee80e81e926632c20c1cc9574640d10c323028f614c57b72b158"
+VM_BINDING_PATH = "frontend/scripts/localization-browser-layout.test.mjs"
+VM_BINDING_RECEIPT_SHA256 = "c3962389317336c896dcae1b39af1c03467027dd79e5efa7f00743755b1446e0"
+REVIEWED_QA_PROOF_FILES = {
+    DOCS + "/qa-controlled-tests.tap": "39fbadffb1d5cd18c11740ae3a3c661a6b3408c8fb9ebe5a764dd886f12e5398",
+    DOCS + "/locale-diagnostic-host-tests.log": "b7ff64330524250c0712ec9f31103958630bf1594824da9b14f0a64911327e63",
+}
+QA_DATES = ("20261212", "20261215", "20261215", "20261216", "20261217", "20261217")
 REVIEW_METHOD = ("Original-speed 48 kHz stereo contiguous source intervals, source-specific guarded squared music fades, "
                 "explicitly measured music-only overlaps and optional digital-silence padding; complete source retention, "
                 "canonical word alignment, exact pre-encode PCM hashes, decoded sample lengths and SNR >= 35 dB.")
@@ -238,16 +251,182 @@ def reviewed_asr_proof_paths() -> set[str]:
     return {DOCS + "/" + name for name in paths}
 
 
+def reviewed_qa_harness_paths() -> set[str]:
+    """Allow only the frozen QA isolation patch; preserve every old audio gate."""
+    manifest_bytes = (ROOT / DOCS / "qa-patch-review.json").read_bytes()
+    receipt_bytes = (ROOT / DOCS / "qa-harness-review.json").read_bytes()
+    require(hashlib.sha256(manifest_bytes).hexdigest() == QA_MANIFEST_SHA256
+            and hashlib.sha256(receipt_bytes).hexdigest() == QA_RECEIPT_SHA256,
+            "Reviewed QA manifest/receipt identity differs")
+    manifest, receipt = json.loads(manifest_bytes), json.loads(receipt_bytes)
+    require(manifest["schemaVersion"] == 1 and manifest["baselineCommit"] == QA_PARENT
+            and manifest["publishedBaselineCommit"] == BASE,
+            "QA mitigation baseline provenance differs")
+    require(receipt["passed"] is True and receipt["baselineCommit"] == QA_PARENT
+            and receipt["proposalManifestSha256"] == QA_MANIFEST_SHA256
+            and receipt["noProductAudioChange"] is True and receipt["acceptanceGatesUnchanged"] is True,
+            "Independent QA review does not bind the exact proposal")
+    expected = {f"docs/slate-block{number:02d}-{date}/{name}"
+                for number, date in enumerate(QA_DATES, 1)
+                for name in ("verify_browser_playback.mjs", "browser-fixture.tsx")} | {QA_HELPER}
+    files = manifest["sourceFiles"]
+    require(len(files) == 13 and {item["path"] for item in files} == expected,
+            "Only 12 reviewed QA edits and the one new QA helper are allowed")
+    by_path = {item["path"]: item for item in files}
+    for path, item in by_path.items():
+        file = ROOT / path
+        require(file.is_file() and not file.is_symlink(), f"QA source must be regular: {path}")
+        value = file.read_bytes()
+        require(hashlib.sha256(value).hexdigest() == item["sha256"], f"Reviewed QA bytes differ: {path}")
+        if path == QA_HELPER:
+            require(item["baselineSha256"] is None
+                    and not git("ls-tree", "-r", "--name-only", QA_PARENT, "--", path),
+                    "New QA helper must have no prior product/source identity")
+            continue
+        old = git("show", f"{QA_PARENT}:{path}")
+        require(hashlib.sha256(old).hexdigest() == item["baselineSha256"], f"QA parent bytes differ: {path}")
+        if not path.startswith(DOCS + "/"):
+            require(old == before_bytes(path), f"Prior QA source differs from published base: {path}")
+        if path.endswith("verify_browser_playback.mjs"):
+            before, after = old.decode(), value.decode()
+            def gate(text):
+                start = "assert.ok(ended && fade && finish && returning,"
+                require(text.count(start) == 1, "Exactly one original acceptance block is required")
+                first = text.index(start)
+                last = text.index("entry.passed = true;", first) + len("entry.passed = true;")
+                return "\n".join(line.strip() for line in text[first:last].splitlines()).strip()
+            require(gate(before) == gate(after), f"Mandatory old playback gates changed: {path}")
+            pattern = r"const scenes = [\s\S]*?;"
+            require(re.findall(pattern, before) == re.findall(pattern, after), f"Required scenes changed: {path}")
+            require(re.findall(r"requiredCases: (\d+)", before) == re.findall(r"requiredCases: (\d+)", after),
+                    f"Required case count changed: {path}")
+            require(after.count("runPlaybackCases({ engine, scenes, chromiumConcurrency: 3,") == 1,
+                    "Every checker must use the reviewed exact-once QA host with three Chromium workers")
+    new06 = (ROOT / DOCS / "verify_browser_playback.mjs").read_text()
+    table = re.search(r"const priorHarnessHashes = (\{[\s\S]*?\n\});", new06)
+    require(table is not None, "Missing explicit prior QA revision hash bindings")
+    actual_pins = json.loads(table.group(1))
+    expected_pins = {}
+    for number, date in enumerate(QA_DATES[:5], 1):
+        workflow = f".github/workflows/slate-block{number:02d}-playback.yml"
+        require((ROOT / workflow).read_bytes() == before_bytes(workflow), f"Published QA workflow changed: {workflow}")
+        expected_pins[workflow] = hashlib.sha256(before_bytes(workflow)).hexdigest()
+        for name in ("browser-fixture.tsx", "verify_browser_playback.mjs"):
+            path = f"docs/slate-block{number:02d}-{date}/{name}"
+            expected_pins[path] = by_path[path]["sha256"]
+    require(actual_pins == expected_pins, "Prior harness pins do not bind exact reviewed QA sources/unchanged workflows")
+    require("priorHarnessPreserved" not in new06 and "historical fixtures immutable" not in new06.lower(),
+            "The intentional QA revision cannot claim historical harness byte preservation")
+    return expected
+
+
+def verify_native_layout_vm_binding() -> dict:
+    """Allow exactly the renamed host diagnostic owner in one unit-test VM."""
+    before = before_bytes(VM_BINDING_PATH)
+    require(before == git("show", f"{QA_PARENT}:{VM_BINDING_PATH}"), "Test VM parent differs from published base")
+    old = b"activeScanDiagnostic: undefined, name:"
+    new = b"activeLocaleDiagnostic: undefined, name:"
+    require(before.count(old) == 1, "Expected exactly one original test VM diagnostic binding")
+    expected = before.replace(old, new, 1)
+    require((ROOT / VM_BINDING_PATH).read_bytes() == expected,
+            "Layout test may change only by the exact single diagnostic VM key rename")
+    require(hashlib.sha256(before).hexdigest() == "83d74e68dfbb0c313ea4a6833614fc8015ce5fcd0a0cf1982e8e64a3b5ee3f4c"
+            and hashlib.sha256(expected).hexdigest() == "7e1c9f68587e2fc43dee646b9be4b2106ecaed7942f1f74fafb2d0f40a522e34",
+            "Reviewed test VM source identity differs")
+    receipt_bytes = (ROOT / DOCS / "qa-vm-binding-review.json").read_bytes()
+    require(hashlib.sha256(receipt_bytes).hexdigest() == VM_BINDING_RECEIPT_SHA256,
+            "Exact VM binding review witness identity differs")
+    receipt = json.loads(receipt_bytes)
+    require(receipt["path"] == VM_BINDING_PATH and receipt["singleExactTestVmBindingRename"] is True
+            and receipt["allAssertionsAndOtherBytesUnchanged"] is True
+            and receipt["beforeSha256"] == hashlib.sha256(before).hexdigest()
+            and receipt["afterSha256"] == hashlib.sha256(expected).hexdigest(),
+            "VM binding review does not bind exact source bytes")
+    return {"path": VM_BINDING_PATH, "baselineSha256": hashlib.sha256(before).hexdigest(),
+            "sha256": hashlib.sha256(expected).hexdigest(), "singleExactTestVmBindingRename": True,
+            "allAssertionsAndOtherBytesUnchanged": True, "reviewReceiptSha256": VM_BINDING_RECEIPT_SHA256}
+
+
+def reviewed_locale_diagnostic_paths() -> set[str]:
+    """Pin the separate host-observer revision without weakening native gates."""
+    manifest_bytes = (ROOT / DOCS / "locale-diagnostic-revision.json").read_bytes()
+    receipt_bytes = (ROOT / DOCS / "locale-diagnostic-review.json").read_bytes()
+    require(hashlib.sha256(manifest_bytes).hexdigest() == LOCALE_MANIFEST_SHA256
+            and hashlib.sha256(receipt_bytes).hexdigest() == LOCALE_RECEIPT_SHA256,
+            "Reviewed locale diagnostic manifest/receipt identity differs")
+    manifest, receipt = json.loads(manifest_bytes), json.loads(receipt_bytes)
+    require(manifest["parentCommit"] == QA_PARENT and receipt["baselineCommit"] == QA_PARENT
+            and receipt["proposalManifestSha256"] == LOCALE_MANIFEST_SHA256
+            and receipt["passed"] is True and receipt["noProductAudioChange"] is True
+            and receipt["acceptanceGatesUnchanged"] is True,
+            "Independent locale diagnostic review does not bind the exact proposal")
+    expected = {"frontend/scripts/" + name for name in (
+        "localization-browser.mjs", "localization-browser-stall-diagnostic.mjs",
+        "localization-browser-stall-diagnostic.test.mjs", "localization-browser-locale-diagnostic.mjs",
+        "localization-browser-locale-diagnostic.test.mjs")}
+    require(len(manifest["files"]) == 5 and {item["path"] for item in manifest["files"]} == expected,
+            "Only the five reviewed host-diagnostic QA sources are allowed")
+    for item in manifest["files"]:
+        path = item["path"]
+        file = ROOT / path
+        require(file.is_file() and not file.is_symlink(), f"Diagnostic QA source must be regular: {path}")
+        value = file.read_bytes()
+        require(hashlib.sha256(value).hexdigest() == item["proposedSha256"]
+                and len(value) == item["proposedBytes"], f"Reviewed diagnostic QA bytes differ: {path}")
+        if item["beforeSha256"] is None:
+            require(not git("ls-tree", "-r", "--name-only", QA_PARENT, "--", path),
+                    f"New host diagnostic file already existed: {path}")
+        else:
+            old = git("show", f"{QA_PARENT}:{path}")
+            require(hashlib.sha256(old).hexdigest() == item["beforeSha256"] and old == before_bytes(path),
+                    f"Host diagnostic source parent differs from published base: {path}")
+    protected = manifest["protectedAcceptanceHelpers"]
+    require(len(protected) == 9, "Expected nine unchanged native acceptance helper files")
+    for item in protected:
+        require(hashlib.sha256(before_bytes(item["path"])).hexdigest() == item["sha256"],
+                f"Published native acceptance identity differs: {item['path']}")
+        if item["path"] == VM_BINDING_PATH:
+            verify_native_layout_vm_binding()
+        else:
+            require((ROOT / item["path"]).read_bytes() == before_bytes(item["path"]),
+                    f"Native layout/document/lifecycle/input/aggregate acceptance changed: {item['path']}")
+    before = git("show", f"{QA_PARENT}:frontend/scripts/localization-browser.mjs")
+    after = (ROOT / "frontend/scripts/localization-browser.mjs").read_bytes()
+    marker = b"    const lifecycle = await browserScope('locale', entry, async () => {"
+    require(before.count(marker) == after.count(marker) == 1
+            and before[before.index(marker):] == after[after.index(marker):],
+            "Original locale operation, cleanup, diagnostics or completion gates changed")
+    return expected
+
+
+def verify_qa_test_wiring() -> dict:
+    path = "frontend/package.json"
+    before = before_bytes(path)
+    require(before == git("show", f"{QA_PARENT}:{path}"), "Package parent differs from published base")
+    anchor = b"scripts/localization-browser-stall-diagnostic.test.mjs"
+    replacement = anchor + b" scripts/localization-browser-locale-diagnostic.test.mjs"
+    require(before.count(anchor) == 1, "Expected exactly one existing diagnostic test token")
+    expected = before.replace(anchor, replacement, 1)
+    require((ROOT / path).read_bytes() == expected,
+            "Package may change only by the exact additional host-wrapper test token")
+    return {"path": path, "baselineSha256": hashlib.sha256(before).hexdigest(),
+            "sha256": hashlib.sha256(expected).hexdigest(),
+            "exactSingleTestTokenInsertion": True, "dependenciesAndAllOtherPackageBytesUnchanged": True}
+
+
 def verify_repo_scope(clips: list[dict], extra_mutable: set[str]) -> list[str]:
     mutable = {CAMPAIGN, SEQUENCE, CONTRACT, INVENTORY, "vercel.json"} | extra_mutable
     changed = git("diff", "--name-only", BASE, "--").decode().splitlines()
     new = git("ls-files", "--others", "--exclude-standard").decode().splitlines()
     outputs = {clip["path"] for clip in clips}
     exact_asr_proof = reviewed_asr_proof_paths()
+    for path, expected_hash in REVIEWED_QA_PROOF_FILES.items():
+        require(hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == expected_hash,
+                f"Exact reviewed QA proof output differs: {path}")
     for path in set(changed + new):
         allowed_doc = path.startswith(DOCS + "/") and Path(path).suffix in {
             ".py", ".json", ".txt", ".md", ".tsx", ".mjs"}
-        require(path in mutable or path == WORKFLOW or path in outputs or allowed_doc or path in exact_asr_proof,
+        require(path in mutable or path == WORKFLOW or path in outputs or allowed_doc or path in exact_asr_proof or path in REVIEWED_QA_PROOF_FILES,
                 f"File outside bounded Block 06 scope changed/added: {path}")
         file = ROOT / path
         require(file.is_file() and not file.is_symlink(), f"Changed path must be a regular file: {path}")
@@ -452,7 +631,11 @@ def verify() -> dict:
     # review establishes that necessity; no Block 05 exception is transferred.
     wav_scenes = [scene for scene in SCENES if formats[scene] == "pcm_s16le"]
     require(not wav_scenes, "Block 06 WAV requires a fresh exact reviewed checker patch")
-    protected = verify_repo_scope(clips, set())
+    qa_paths = reviewed_qa_harness_paths()
+    locale_qa_paths = reviewed_locale_diagnostic_paths()
+    qa_vm_binding = verify_native_layout_vm_binding()
+    qa_test_wiring = verify_qa_test_wiring()
+    protected = verify_repo_scope(clips, qa_paths | locale_qa_paths | {qa_test_wiring["path"], qa_vm_binding["path"]})
     return {
         "schemaVersion": 1, "baselineCommit": BASE, "baselineTree": BASE_TREE,
         "sourceSha256": SOURCE_SHA256, "changedScenes": list(SCENES),
@@ -469,6 +652,17 @@ def verify() -> dict:
         "allRepositoryChangesWithinExactBlock06Allowlist": True,
         "newBranchAutomaticDeploymentDisabledOnly": True,
         "actualReviewedOutputCodecs": formats,
+        "qaOnlyHarnessRevision": {"baselineCommit": QA_PARENT, "manifestSha256": QA_MANIFEST_SHA256,
+                                  "independentReviewSha256": QA_RECEIPT_SHA256,
+                                  "reviewedSourceCount": 13, "productFixClaim": False},
+        "originalMandatoryPlaybackAssertionsUnchanged": True,
+        "exactQaTestCiWiring": qa_test_wiring,
+        "exactNativeLayoutTestVmBinding": qa_vm_binding,
+        "reviewedQaSourcePathCount": 20,
+        "publishedQAWorkflowsAndNativeAcceptanceImplementationsUnchanged": True,
+        "reviewedWholeLocaleDiagnosticRevision": {"manifestSha256": LOCALE_MANIFEST_SHA256,
+            "independentReviewSha256": LOCALE_RECEIPT_SHA256, "exactSourcePaths": sorted(locale_qa_paths),
+            "nativeCauseOrProductFixClaim": False},
         "listeningClaim": False, "passed": True,
     }
 
