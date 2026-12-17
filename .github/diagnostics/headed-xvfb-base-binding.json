@@ -1,0 +1,16 @@
+{
+  "baseCommit": "f078d5d6ed907be669f19f1068fe51320bda88f3",
+  "baseTree": "2f5d30212bcd7702c610fd69d1cfdca1029bb4e1",
+  "path": "frontend/scripts/localization-browser-aggregate.mjs",
+  "baseSha256": "92b145f7866785f6d4ef00a12c6803465e67288a9a4bc9a47c78be5d3ba7ebda",
+  "proposedSha256": "efaf979d2dd01e4ac7457b4569f95c526ee8939da216b5513562cac2bca216b7",
+  "patchSha256": "e7f70ef69537978141d92823ef2dd94fbab38faee402e0e3f49b35fe7d8c0ee4",
+  "diagnosticOnly": true,
+  "releaseAcceptance": false,
+  "changedLines": 2,
+  "chromiumVersion": "159.0.8154.6",
+  "chromiumRevision": "1255",
+  "chromiumHeadless": false,
+  "browserDistribution": "chromium-headed-xvfb",
+  "webkitUnchanged": true
+}

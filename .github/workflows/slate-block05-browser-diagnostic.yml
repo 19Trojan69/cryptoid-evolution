@@ -1,4 +1,4 @@
-name: Isolated Block 05 Chromium portrait diagnostic
+name: Isolated Block 05 headed Xvfb Chromium portrait control
 
 on:
   push:
@@ -54,6 +54,7 @@ jobs:
           assert git('rev-parse','HEAD^{tree}')==tree
           assert git('status','--porcelain','--untracked-files=no')==''
           binding=json.loads((tools/'admin-observer-base-binding.json').read_text())
+          headed=json.loads((tools/'headed-xvfb-base-binding.json').read_text())
           target=root/binding['path']
           sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
           assert sha(target)==binding['baseSha256']
@@ -62,9 +63,22 @@ jobs:
           subprocess.run(['git','apply','--check',str(patch)],cwd=root,check=True)
           subprocess.run(['git','apply',str(patch)],cwd=root,check=True)
           assert sha(target)==binding['proposedSha256']
-          assert git('diff','--name-only')==binding['path']
+          headed_target=root/headed['path']
+          assert sha(headed_target)==headed['baseSha256']
+          headed_patch=tools/'block05-headed-xvfb.patch'
+          assert sha(headed_patch)==headed['patchSha256']
+          subprocess.run(['git','apply','--check',str(headed_patch)],cwd=root,check=True)
+          subprocess.run(['git','apply',str(headed_patch)],cwd=root,check=True)
+          assert sha(headed_target)==headed['proposedSha256']
+          expected_targets=sorted([binding['path'],headed['path']])
+          assert git('diff','--name-only').splitlines()==expected_targets
+          # The only aggregate changes are launch mode and its truthful diagnostic label.
+          aggregate_base=subprocess.check_output(['git','show',expected+':'+headed['path']],cwd=root).decode()
+          expected_aggregate=aggregate_base.replace("chromium: 'chromium-new-headless'", "chromium: 'chromium-headed-xvfb'",1)
+          expected_aggregate=expected_aggregate.replace("? { headless: true, channel: 'chromium' }", "? { headless: false, channel: 'chromium' }",1)
+          assert headed_target.read_text()==expected_aggregate
           guard_names=['localization-browser-lifecycle.mjs','localization-browser-layout.mjs',
-                       'localization-browser-scroll.mjs','localization-browser-aggregate.mjs',
+                       'localization-browser-scroll.mjs',
                        'localization-browser-fonts.mjs','localization-browser-stall-diagnostic.mjs']
           guards={}
           for name in guard_names:
@@ -79,10 +93,13 @@ jobs:
           report={'diagnosticOnly':True,'releaseAcceptance':False,'doesNotReplaceFailedRuns':True,
                   'diagnosticRunCommit':os.environ['GITHUB_SHA'],'candidateCommit':expected,
                   'candidateTreeBeforeInstrumentation':tree,'candidateTreeVerifiedBeforeInstrumentation':True,
-                  'instrumentation':binding,'instrumentationDiffSha256':hashlib.sha256(diff).hexdigest(),
+                  'instrumentation':{'targets':[binding,headed]},'instrumentationDiffSha256':hashlib.sha256(diff).hexdigest(),
                   'unchangedGateFiles':guards,'lifecycleMs':180000,'nativeQualifiedFrames':2,
                   'nativeCallbackBudget':32,'requiredPortraitLanguages':19,
-                  'harnessSourceCommitRemainsActualDiagnosticRunCommit':True}
+                  'harnessSourceCommitRemainsActualDiagnosticRunCommit':True,
+                  'control':'same-pinned-Chromium-headed-under-Xvfb',
+                  'browserDistribution':'chromium-headed-xvfb','chromiumHeadless':False,
+                  'xvfbScreen':'1920x1080x24','internalNativeCauseClaimed':False}
           (out/'candidate-instrumentation-binding.json').write_text(json.dumps(report,indent=2)+'\n')
           PY
       - name: Install the declared dependencies and identical pinned Chromium
@@ -94,20 +111,24 @@ jobs:
           sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT "$(command -v node)" scripts/prepare-browser-apt.mjs --sources-directory /etc/apt/sources.list.d
           npx playwright install --with-deps chromium
           sudo apt-get update
-          sudo apt-get install -y fonts-noto-core fonts-noto-cjk
+          sudo apt-get install -y fonts-noto-core fonts-noto-cjk xvfb xauth
       - name: Require exact browser pins before observing
         working-directory: candidate/frontend
         run: |
           node --input-type=module - <<'JS'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {chromium as chromiumType} from 'playwright';
           const packageData=JSON.parse(fs.readFileSync('node_modules/playwright/package.json'));
           const pins=JSON.parse(fs.readFileSync('node_modules/playwright-core/browsers.json'));
           assert.equal(packageData.version,'1.65.2');
           const chromium=pins.browsers.find(item=>item.name==='chromium');
           assert.equal(chromium.browserVersion,'159.0.8154.6');
           assert.equal(chromium.revision,'1255');
-          fs.writeFileSync('../diagnostic-results/browser-pins.json',JSON.stringify({playwright:packageData.version,chromium},null,2)+'\n');
+          const binaryVersion=execFileSync(chromiumType.executablePath(),['--version'],{encoding:'utf8'}).trim();
+          assert.match(binaryVersion,/159\.0\.8154\.6(?:$|\s)/);
+          fs.writeFileSync('../diagnostic-results/browser-pins.json',JSON.stringify({playwright:packageData.version,chromium,binaryVersion,browserDistribution:'chromium-headed-xvfb'},null,2)+'\n');
           JS
       - name: Check unchanged lifecycle, layout, scroll and diagnostic controls
         working-directory: candidate/frontend
@@ -122,17 +143,17 @@ jobs:
           CRYPTOID_BROWSER_SMOKE: '1'
           CRYPTOID_BROWSER_OUTPUT: ${{ github.workspace }}/candidate/diagnostic-results/browser/smoke
         run: |
-          python ../diagnostic-tools/.github/diagnostics/block05-host-observer.py --output-dir diagnostic-results/host-smoke -- npm run test:browser:i18n --prefix frontend
+          xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' python ../diagnostic-tools/.github/diagnostics/block05-host-observer.py --output-dir diagnostic-results/host-smoke -- npm run test:browser:i18n --prefix frontend
       - name: Diagnose all 19 portrait languages with the complete unchanged controls
         working-directory: candidate
         timeout-minutes: 45
         run: |
-          python ../diagnostic-tools/.github/diagnostics/block05-host-observer.py --output-dir diagnostic-results/host-full -- npm run test:browser:i18n --prefix frontend
+          xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' python ../diagnostic-tools/.github/diagnostics/block05-host-observer.py --output-dir diagnostic-results/host-full -- npm run test:browser:i18n --prefix frontend
       - name: Preserve original bounded diagnostic evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: block05-chromium-portrait-diagnostic-nonrelease
+          name: block05-chromium-portrait-headed-xvfb-control-nonrelease
           path: |
             candidate/diagnostic-results/candidate-instrumentation-binding.json
             candidate/diagnostic-results/instrumentation.diff
