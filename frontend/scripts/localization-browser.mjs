@@ -15,6 +15,8 @@ import { BrowserHostTimeout, runBrowserLifecycle, withBrowserHostDeadline } from
 import { verifyAdminReceipts, verifyAdminAudio, adminBrowserEvidenceErrors } from './localization-browser-admin.mjs';
 import { scanMarkedScrollArea } from './localization-browser-scroll.mjs';
 import { measureBrowserLayout, settleNativeLayoutFrames } from './localization-browser-layout.mjs';
+import { layoutFailureEvidence } from './localization-browser-layout.mjs';
+import { verifyNativeDocumentIdentityControl } from './localization-browser-document-control.mjs';
 import { verifyContentVisibilityControl } from './localization-browser-content-visibility.mjs';
 import { createChromiumStallDiagnostic } from './localization-browser-stall-diagnostic.mjs';
 
@@ -102,6 +104,11 @@ async function browserScope(name, entry, run, { cleanup, diagnose } = {}) {
         entry.failurePhase ??= evidence.phase;
       }
       const failure = { scope: name, locale: entry?.locale ?? null, profile: entry?.profile ?? null, ...evidence };
+      const layoutEvidence = layoutFailureEvidence(error);
+      if (layoutEvidence) {
+        failure.layoutEvidence = layoutEvidence;
+        if (entry) entry.layoutFailureEvidence ??= layoutEvidence;
+      }
       report.errors.push(failure); save();
       console.error(JSON.stringify({ event: 'localization-browser-failure', mode: report.mode, ...failure }));
     },
@@ -413,15 +420,6 @@ async function verifyTermsInput(page, profile, locale, entry, capture) {
 }
 
 async function settle(page) {
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-    // Match Playwright screenshots: settle finite entry transitions before measuring.
-    for (const animation of document.getAnimations()) {
-      if (animation.playState === 'running' && Number.isFinite(animation.effect?.getComputedTiming().endTime)) {
-        try { animation.finish(); } catch { /* Non-finishable effects retain their normal lifecycle. */ }
-      }
-    }
-  });
   return settleNativeLayoutFrames(page);
 }
 
@@ -645,6 +643,14 @@ try {
   await withBrowserHostDeadline(() => server.listen(), 60000, 'Vite server startup');
   origin = `http://127.0.0.1:${server.httpServer.address().port}`;
   url = `${origin}/scripts/fixtures/localization-browser.html?network=${network}`;
+  await browserScope('negative-native-document-identity', null, async () => {
+    const context = await contextFor('en-GB', { viewport: { width: 500, height: 1000 } });
+    try {
+      const page = await context.newPage();
+      report.negativeTests.push(await verifyNativeDocumentIdentityControl({ page,
+        onPhase: phase => activeLifecycle.setPhase(`native-document-identity/${phase}`) }));
+    } finally { await closeContext(context); }
+  });
   await browserScope('negative-clipping-controls', null, verifyAncestorClippingGuard);
   await browserScope('negative-content-visibility', null, async () => {
     const context = await contextFor('en-GB', { viewport: { width: 500, height: 1000 } });

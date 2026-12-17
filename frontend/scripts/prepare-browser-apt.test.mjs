@@ -149,8 +149,8 @@ test('system directory authorization is checked without accessing system files',
   assert.doesNotThrow(() => requireRunnerAptDirectory('/tmp/fixture', {}));
 });
 
-test('all five browser workflows test and prepare ephemeral runner sources before the real dependency install', () => {
-  for (const name of ['cryptoid-localization', 'slate-block01-playback', 'slate-block02-playback', 'slate-block03-playback', 'slate-block04-playback']) {
+test('all six browser workflows test and prepare ephemeral runner sources before the real dependency install', () => {
+  for (const name of ['cryptoid-localization', 'slate-block01-playback', 'slate-block02-playback', 'slate-block03-playback', 'slate-block04-playback', 'slate-block05-playback']) {
     const workflow = fs.readFileSync(new URL(`../../.github/workflows/${name}.yml`, import.meta.url), 'utf8');
     const checks = workflow.indexOf('node --test scripts/prepare-browser-apt.test.mjs');
     const preparation = workflow.indexOf('sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT "$(command -v node)" scripts/prepare-browser-apt.mjs --sources-directory /etc/apt/sources.list.d');

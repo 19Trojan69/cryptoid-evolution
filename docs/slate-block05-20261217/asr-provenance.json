@@ -1,0 +1,206 @@
+{
+  "source": {
+    "filename": "Block 05 - Level 20-24 - Slates 057-071.mp3",
+    "libraryFileId": "libfile_fde3_f-3eda3c7af3648191941f9304f6d17860_e76b4b11a1a88191b2113517a34693a1",
+    "sha256": "620a3318ae6ea67f529fbb9737fd6aa45c735bf7ad6c57fb4cad22d4d1ffc966",
+    "bytes": 6133487,
+    "sampleRate": 48000,
+    "channels": 2,
+    "decodedSamples": 13376640,
+    "decodedSeconds": 278.68,
+    "metadataLyricsMatchesCanonicalWhitespaceNormalized": true,
+    "canonicalSourceCommit": "c52d0278801ad6f14c0ef5df872f6b5750a4143c"
+  },
+  "recognition": {
+    "models": {
+      "small.en": {
+        "repo": "Systran/faster-whisper-small.en",
+        "revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+        "files": {
+          "vocabulary.txt": {
+            "bytes": 422309,
+            "sha256": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf"
+          },
+          "model.bin": {
+            "bytes": 483545366,
+            "sha256": "62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a"
+          },
+          "tokenizer.json": {
+            "bytes": 2128466,
+            "sha256": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df"
+          },
+          "config.json": {
+            "bytes": 2657,
+            "sha256": "666a9605530ac1f61fa8177f3702b4dacec9966749e42610839fcc32661d5fae"
+          }
+        }
+      },
+      "base.en": {
+        "model": "Systran/faster-whisper-base.en",
+        "revision": "3d3d5dee26484f91867d81cb899cfcf72b96be6c",
+        "files": {
+          "config.json": {
+            "sizeBytes": 2227,
+            "sha256": "f3bc3821e9fc76a27bae538e11ae5b677dcdd352b4600429ce7951d398569aeb"
+          },
+          "model.bin": {
+            "sizeBytes": 145216508,
+            "sha256": "2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef"
+          },
+          "tokenizer.json": {
+            "sizeBytes": 2128466,
+            "sha256": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df"
+          },
+          "vocabulary.txt": {
+            "sizeBytes": 422309,
+            "sha256": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf"
+          }
+        },
+        "sourceFilename": "Block 05 - Level 20-24 - Slates 057-071.mp3",
+        "sourceSha256": "620a3318ae6ea67f529fbb9737fd6aa45c735bf7ad6c57fb4cad22d4d1ffc966",
+        "independent": true,
+        "canonicalTextProvided": false,
+        "initialPrompt": null,
+        "hotwords": null,
+        "language": "en",
+        "beamSize": 5,
+        "wordTimestamps": true,
+        "vadFilter": false,
+        "device": "cpu",
+        "computeType": "int8",
+        "cpuThreads": 2,
+        "recognitionInput": "ffmpeg decoded float32 mono 16000 Hz; playable exports are separate and retain original 48000 Hz stereo",
+        "softwareVersions": {
+          "faster-whisper": "1.2.1",
+          "ctranslate2": "4.9.3",
+          "huggingface-hub": "2.7.0",
+          "numpy": "2.3.5"
+        },
+        "humanListeningClaim": false
+      }
+    },
+    "promptFree": true,
+    "expectedTextSupplied": false,
+    "initialPrompt": null,
+    "hotwords": null,
+    "beamSize": 5,
+    "language": "en",
+    "wordTimestamps": true,
+    "device": "cpu",
+    "computeType": "int8",
+    "versions": {
+      "faster-whisper": "1.2.1",
+      "ctranslate2": "4.9.3",
+      "huggingface-hub": "2.7.0"
+    },
+    "inputConversion": "ffmpeg mono16k float32 only for ASR; exports original48k stereo",
+    "counts": {
+      "small.en": {
+        "recognizedWords": 639,
+        "exactCanonicalTokenMatches": 619,
+        "matchedHyphenCompounds": 2,
+        "additionalTailModelTokens": 8
+      },
+      "base.en": {
+        "recognizedWords": 631,
+        "exactCanonicalTokenMatches": 611,
+        "matchedHyphenCompounds": 2,
+        "additionalTailModelTokens": 0
+      }
+    },
+    "rawZeroDurationWordEstimatesPerModel": 3
+  },
+  "canonicalAlignment": {
+    "wordCount": 629,
+    "groupCount": 70,
+    "sceneCount": 15,
+    "sha256": "2161c84f0b1b93da1f9775e476273334ad9bb0568aeb3ea1e60fcf0b6ba71c03",
+    "wholeGroupModelSelection": true,
+    "suppliedTokenAcousticTimestampCount": 0,
+    "allDurationsPositive": true,
+    "sourcePositionsPreserved": true
+  },
+  "finalTail": {
+    "canonicalLastWordSeconds": 273.32,
+    "uncertainSmallModelIntervalSeconds": [
+      277.26,
+      278.66
+    ],
+    "sourceEndSeconds": 278.68,
+    "smallSegmentNoSpeechProbability": 0.9608452916145325,
+    "smallWordProbabilities": [
+      {
+        "start": 277.26000000000005,
+        "end": 278.66,
+        "word": " For",
+        "probability": 0.0008892568876035511
+      },
+      {
+        "start": 278.66,
+        "end": 278.66,
+        "word": " more",
+        "probability": 0.4422096014022827
+      },
+      {
+        "start": 278.66,
+        "end": 278.66,
+        "word": " information",
+        "probability": 0.893032431602478
+      },
+      {
+        "start": 278.66,
+        "end": 278.66,
+        "word": " on",
+        "probability": 0.16900938749313354
+      },
+      {
+        "start": 278.66,
+        "end": 278.66,
+        "word": " Korzeth,",
+        "probability": 0.0011120292547275312
+      },
+      {
+        "start": 278.66,
+        "end": 278.66,
+        "word": " visit",
+        "probability": 0.3209623098373413
+      },
+      {
+        "start": 278.66,
+        "end": 278.66,
+        "word": " Korzeth",
+        "probability": 0.7263175348440806
+      },
+      {
+        "start": 278.66,
+        "end": 278.66,
+        "word": ".com",
+        "probability": 0.5228424370288849
+      }
+    ],
+    "baseAdditionalWords": false,
+    "spokenAudioEstablished": false,
+    "adoptedIntoCanonicalText": false,
+    "sourceTailAttenuated": false,
+    "tailPaddingSamples": 85440,
+    "limitedNoFinalFadeException": true
+  },
+  "acceptanceLimit": "Automatic recognition and source-position estimates, not human hearing or physical iPhone/Pi Browser approval. All canonical text and actual original source audio retained.",
+  "renderSoftware": {
+    "python": "3.12.16",
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "numpy": "2.3.5"
+  },
+  "codecFallback": {
+    "slate": 68,
+    "scene": "valdrek-outro",
+    "path": "frontend/public/story/suno-block05-20261217/level-23-outro.wav",
+    "codec": "pcm_s16le",
+    "sampleRate": 48000,
+    "channels": 2,
+    "snrDb": 84.319789,
+    "floatSourceToPcm16Quantization": true,
+    "mathematicalLosslessnessClaim": false,
+    "reason": "No tested bounded320kbps MP3 setting met unchanged35dB threshold; PCM16 WAV does without source DSP/rate changes"
+  }
+}

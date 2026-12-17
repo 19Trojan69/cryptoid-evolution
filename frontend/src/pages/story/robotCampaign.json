@@ -1088,14 +1088,14 @@
     "title": "Level 20",
     "chapterTitle": "Who Was First",
     "heading": "LEVEL 20",
-    "audio": "recorded/level-20-briefing.mp3",
+    "audio": "suno-block05-20261217/level-20-briefing.mp3",
     "timing": {
-      "duration": 18.337,
+      "duration": 21.44,
       "groups": [
-        {"kind":"story","words":[{"text":"The","start":0.59,"end":0.721},{"text":"tug’s","start":0.768,"end":1.031},{"text":"log","start":1.079,"end":1.413},{"text":"matches","start":1.461,"end":1.841},{"text":"the","start":1.868,"end":1.918},{"text":"harbor’s","start":1.964,"end":2.352},{"text":"first","start":2.42,"end":2.635},{"text":"queue.","start":2.674,"end":3.157}]},
-        {"kind":"story","words":[{"text":"Since","start":3.757,"end":4.117},{"text":"then,","start":4.173,"end":4.496},{"text":"someone","start":4.619,"end":4.989},{"text":"moved","start":5.033,"end":5.277},{"text":"every","start":5.343,"end":5.587},{"text":"rescue","start":5.64,"end":5.994},{"text":"request","start":6.042,"end":6.546},{"text":"behind","start":6.594,"end":6.881},{"text":"the","start":6.909,"end":6.959},{"text":"same","start":7.024,"end":7.231},{"text":"six","start":7.291,"end":7.49},{"text":"freighters.","start":7.53,"end":8.347}]},
-        {"kind":"story","words":[{"text":"One","start":8.947,"end":9.217},{"text":"line","start":9.257,"end":9.537},{"text":"is","start":9.577,"end":9.639},{"text":"holding","start":9.681,"end":9.974},{"text":"oxygen","start":10.057,"end":10.428},{"text":"bottles","start":10.474,"end":10.908},{"text":"for","start":10.97,"end":11.102},{"text":"a","start":11.102,"end":11.149},{"text":"repair","start":11.196,"end":11.459},{"text":"crew.","start":11.51,"end":12.037}]},
-        {"kind":"order","words":[{"text":"Follow","start":12.637,"end":12.988},{"text":"the","start":13.009,"end":13.054},{"text":"moving","start":13.104,"end":13.389},{"text":"harbor","start":13.434,"end":13.734},{"text":"schedule","start":13.781,"end":14.422},{"text":"while","start":14.482,"end":14.632},{"text":"the","start":14.662,"end":14.73},{"text":"staff","start":14.777,"end":15.129},{"text":"marks","start":15.189,"end":15.451},{"text":"the","start":15.499,"end":15.591},{"text":"original","start":15.635,"end":15.981},{"text":"order.","start":16.009,"end":16.507}]}
+        {"kind":"story","words":[{"text":"The","start":1.44,"end":2.08},{"text":"tug’s","start":2.08,"end":2.5},{"text":"log","start":2.5,"end":2.62},{"text":"matches","start":2.62,"end":3.14},{"text":"the","start":3.14,"end":3.46},{"text":"harbor’s","start":3.46,"end":3.88},{"text":"first","start":3.88,"end":4.18},{"text":"queue.","start":4.18,"end":4.46}]},
+        {"kind":"story","words":[{"text":"Since","start":5.84,"end":6.04},{"text":"then,","start":6.04,"end":6.44},{"text":"someone","start":6.96,"end":7.3},{"text":"moved","start":7.3,"end":7.62},{"text":"every","start":7.62,"end":7.9},{"text":"rescue","start":7.9,"end":8.34},{"text":"request","start":8.34,"end":8.8},{"text":"behind","start":8.8,"end":9.16},{"text":"the","start":9.16,"end":9.34},{"text":"same","start":9.34,"end":9.62},{"text":"six","start":9.62,"end":9.96},{"text":"freighters.","start":9.96,"end":10.38}]},
+        {"kind":"story","words":[{"text":"One","start":11.78,"end":12.1},{"text":"line","start":12.1,"end":12.4},{"text":"is","start":12.4,"end":12.6},{"text":"holding","start":12.6,"end":12.9},{"text":"oxygen","start":12.9,"end":13.34},{"text":"bottles","start":13.34,"end":13.78},{"text":"for","start":13.78,"end":14.14},{"text":"a","start":14.14,"end":14.24},{"text":"repair","start":14.24,"end":14.52},{"text":"crew.","start":14.52,"end":14.9}]},
+        {"kind":"order","words":[{"text":"Follow","start":15.9,"end":16.16},{"text":"the","start":16.16,"end":16.36},{"text":"moving","start":16.36,"end":16.66},{"text":"harbor","start":16.66,"end":16.96},{"text":"schedule","start":16.96,"end":17.48},{"text":"while","start":17.48,"end":17.76},{"text":"the","start":17.76,"end":17.9},{"text":"staff","start":17.9,"end":18.22},{"text":"marks","start":18.22,"end":18.62},{"text":"the","start":18.62,"end":18.86},{"text":"original","start":18.86,"end":19.22},{"text":"order.","start":19.22,"end":19.64}]}
       ]
     }
   },
@@ -1105,17 +1105,17 @@
     "title": "Intro Vorathen",
     "chapterTitle": "Intro Vorathen",
     "heading": "Intro Vorathen",
-    "audio": "recorded/level-20-intro.mp3",
+    "audio": "suno-block05-20261217/level-20-intro.mp3",
     "bossSubtitle": "The Queue Raider",
     "timing": {
-      "duration": 19.406,
+      "duration": 21.64,
       "groups": [
-        {"kind":"story","words":[{"text":"Contact","start":0.59,"end":1.1},{"text":"confirmed.","start":1.13,"end":1.837}]},
-        {"kind":"contact","words":[{"text":"Vorathen,","start":2.437,"end":3.257},{"text":"the","start":3.313,"end":3.376},{"text":"Queue","start":3.421,"end":3.585},{"text":"Raider.","start":3.615,"end":4.196}]},
-        {"kind":"story","words":[{"text":"His","start":4.796,"end":5.015},{"text":"deck","start":5.087,"end":5.305},{"text":"used","start":5.353,"end":5.498},{"text":"to","start":5.522,"end":5.572},{"text":"keep","start":5.624,"end":5.854},{"text":"thousands","start":5.93,"end":6.511},{"text":"of","start":6.538,"end":6.59},{"text":"arrivals","start":6.637,"end":7.151},{"text":"in","start":7.214,"end":7.281},{"text":"order.","start":7.305,"end":7.766}]},
-        {"kind":"story","words":[{"text":"Now","start":8.366,"end":8.719},{"text":"he","start":8.76,"end":8.822},{"text":"sells","start":8.883,"end":9.13},{"text":"their","start":9.178,"end":9.319},{"text":"places","start":9.365,"end":9.822},{"text":"to","start":9.873,"end":9.956},{"text":"his","start":9.986,"end":10.099},{"text":"allies.","start":10.145,"end":10.826}]},
-        {"kind":"story","words":[{"text":"The","start":11.426,"end":11.574},{"text":"oxygen","start":11.616,"end":12.035},{"text":"shipment","start":12.104,"end":12.441},{"text":"was","start":12.491,"end":12.631},{"text":"first","start":12.696,"end":13.094},{"text":"when","start":13.143,"end":13.232},{"text":"the","start":13.267,"end":13.324},{"text":"gates","start":13.371,"end":13.602},{"text":"closed.","start":13.648,"end":14.276}]},
-        {"kind":"order","words":[{"text":"Break","start":14.876,"end":15.18},{"text":"Vorathen’s","start":15.223,"end":15.692},{"text":"hold","start":15.734,"end":16.123},{"text":"so","start":16.167,"end":16.264},{"text":"the","start":16.291,"end":16.364},{"text":"dock","start":16.429,"end":16.691},{"text":"can","start":16.734,"end":16.87},{"text":"call","start":16.916,"end":17.131},{"text":"it","start":17.179,"end":17.23},{"text":"in.","start":17.25,"end":17.576}]}
+        {"kind":"story","words":[{"text":"Contact","start":0.96,"end":1.24},{"text":"confirmed.","start":1.24,"end":1.86}]},
+        {"kind":"contact","words":[{"text":"Vorathen,","start":3.2,"end":3.52},{"text":"the","start":3.98,"end":4.14},{"text":"Queue","start":4.14,"end":4.32},{"text":"Raider.","start":4.32,"end":4.74}]},
+        {"kind":"story","words":[{"text":"His","start":5.72,"end":6.0},{"text":"deck","start":6.0,"end":6.22},{"text":"used","start":6.22,"end":6.44},{"text":"to","start":6.44,"end":6.62},{"text":"keep","start":6.62,"end":6.82},{"text":"thousands","start":6.82,"end":7.24},{"text":"of","start":7.24,"end":7.56},{"text":"arrivals","start":7.56,"end":7.9},{"text":"in","start":7.9,"end":8.22},{"text":"order.","start":8.22,"end":8.48}]},
+        {"kind":"story","words":[{"text":"Now","start":9.2,"end":9.78},{"text":"he","start":9.78,"end":9.96},{"text":"sells","start":9.96,"end":10.22},{"text":"their","start":10.22,"end":10.48},{"text":"places","start":10.48,"end":10.82},{"text":"to","start":10.82,"end":11.12},{"text":"his","start":11.12,"end":11.32},{"text":"allies.","start":11.32,"end":11.62}]},
+        {"kind":"story","words":[{"text":"The","start":12.84,"end":12.94},{"text":"oxygen","start":12.94,"end":13.32},{"text":"shipment","start":13.32,"end":13.74},{"text":"was","start":13.74,"end":14.02},{"text":"first","start":14.02,"end":14.38},{"text":"when","start":14.38,"end":14.64},{"text":"the","start":14.64,"end":14.78},{"text":"gates","start":14.78,"end":14.96},{"text":"closed.","start":14.96,"end":15.58}]},
+        {"kind":"order","words":[{"text":"Break","start":16.46,"end":16.54},{"text":"Vorathen’s","start":16.54,"end":17.18},{"text":"hold","start":17.18,"end":17.4},{"text":"so","start":18.0,"end":18.48},{"text":"the","start":18.48,"end":18.66},{"text":"dock","start":18.66,"end":18.86},{"text":"can","start":18.86,"end":19.14},{"text":"call","start":19.14,"end":19.38},{"text":"it","start":19.38,"end":19.52},{"text":"in.","start":19.52,"end":19.84}]}
       ]
     }
   },
@@ -1125,15 +1125,15 @@
     "title": "Outro Vorathen",
     "chapterTitle": "Outro Vorathen",
     "heading": "Outro Vorathen",
-    "audio": "recorded/level-20-outro.mp3",
+    "audio": "suno-block05-20261217/level-20-outro.mp3",
     "bossSubtitle": "The Queue Raider",
     "timing": {
-      "duration": 17.587,
+      "duration": 17.84,
       "groups": [
-        {"kind":"contact","words":[{"text":"The","start":0.59,"end":0.728},{"text":"oxygen","start":0.811,"end":1.232},{"text":"is","start":1.288,"end":1.355},{"text":"on","start":1.415,"end":1.54},{"text":"the","start":1.54,"end":1.597},{"text":"dock.","start":1.632,"end":2.06}]},
-        {"kind":"story","words":[{"text":"The","start":2.66,"end":2.795},{"text":"harbor","start":2.845,"end":3.119},{"text":"has","start":3.169,"end":3.293},{"text":"posted","start":3.343,"end":3.721},{"text":"the","start":3.747,"end":3.818},{"text":"queue","start":3.883,"end":4.201},{"text":"with","start":4.256,"end":4.355},{"text":"its","start":4.377,"end":4.488},{"text":"original","start":4.533,"end":4.982},{"text":"times,","start":5.032,"end":5.681},{"text":"and","start":5.815,"end":5.9},{"text":"the","start":5.93,"end":5.981},{"text":"waiting","start":6.022,"end":6.317},{"text":"crews","start":6.367,"end":6.714},{"text":"are","start":6.742,"end":6.818},{"text":"comparing","start":6.863,"end":7.275},{"text":"receipts.","start":7.313,"end":8.15}]},
-        {"kind":"story","words":[{"text":"Every","start":8.75,"end":9.041},{"text":"ship","start":9.128,"end":9.329},{"text":"just","start":9.386,"end":9.576},{"text":"got","start":9.628,"end":9.768},{"text":"a","start":9.789,"end":9.83},{"text":"tiny","start":9.892,"end":10.336},{"text":"unrequested","start":10.406,"end":11.029},{"text":"parcel.","start":11.065,"end":11.78}]},
-        {"kind":"story","words":[{"text":"An","start":12.38,"end":12.526},{"text":"observer","start":12.568,"end":12.97},{"text":"is","start":13.012,"end":13.097},{"text":"watching","start":13.16,"end":13.73},{"text":"which","start":13.802,"end":13.994},{"text":"crews","start":14.052,"end":14.418},{"text":"acknowledge","start":14.457,"end":14.992},{"text":"the","start":15.035,"end":15.072},{"text":"delivery.","start":15.101,"end":15.757}]}
+        {"kind":"contact","words":[{"text":"The","start":0.8,"end":1.12},{"text":"oxygen","start":1.12,"end":1.48},{"text":"is","start":1.48,"end":1.72},{"text":"on","start":1.72,"end":1.88},{"text":"the","start":1.88,"end":2.02},{"text":"dock.","start":2.02,"end":2.3}]},
+        {"kind":"story","words":[{"text":"The","start":3.18,"end":3.34},{"text":"harbor","start":3.34,"end":3.52},{"text":"has","start":3.52,"end":3.8},{"text":"posted","start":3.8,"end":4.16},{"text":"the","start":4.16,"end":4.48},{"text":"queue","start":4.48,"end":4.64},{"text":"with","start":4.64,"end":4.86},{"text":"its","start":4.86,"end":5.02},{"text":"original","start":5.02,"end":5.46},{"text":"times,","start":5.46,"end":5.92},{"text":"and","start":6.34,"end":6.68},{"text":"the","start":6.68,"end":6.78},{"text":"waiting","start":6.78,"end":7.0},{"text":"crews","start":7.0,"end":7.42},{"text":"are","start":7.42,"end":7.62},{"text":"comparing","start":7.62,"end":8.0},{"text":"receipts.","start":8.0,"end":8.46}]},
+        {"kind":"story","words":[{"text":"Every","start":9.56,"end":9.76},{"text":"ship","start":9.76,"end":10.04},{"text":"just","start":10.04,"end":10.28},{"text":"got","start":10.28,"end":10.52},{"text":"a","start":10.52,"end":10.64},{"text":"tiny","start":10.64,"end":11.06},{"text":"unrequested","start":11.06,"end":11.92},{"text":"parcel.","start":11.92,"end":12.2}]},
+        {"kind":"story","words":[{"text":"An","start":13.04,"end":13.22},{"text":"observer","start":13.22,"end":13.56},{"text":"is","start":13.56,"end":13.84},{"text":"watching","start":13.84,"end":14.2},{"text":"which","start":14.2,"end":14.48},{"text":"crews","start":14.48,"end":14.92},{"text":"acknowledge","start":14.92,"end":15.36},{"text":"the","start":15.36,"end":15.66},{"text":"delivery.","start":15.66,"end":16.04}]}
       ]
     }
   },
@@ -1143,14 +1143,14 @@
     "title": "Level 21",
     "chapterTitle": "Someone Is Counting Replies",
     "heading": "LEVEL 21",
-    "audio": "recorded/level-21-briefing.mp3",
+    "audio": "suno-block05-20261217/level-21-briefing.mp3",
     "timing": {
-      "duration": 18.11,
+      "duration": 19.17,
       "groups": [
-        {"kind":"story","words":[{"text":"The","start":0.59,"end":0.709},{"text":"harbor","start":0.757,"end":1.013},{"text":"crews","start":1.081,"end":1.462},{"text":"stopped","start":1.529,"end":1.821},{"text":"acknowledging","start":1.866,"end":2.495},{"text":"the","start":2.54,"end":2.631},{"text":"unsolicited","start":2.724,"end":3.321},{"text":"parcels.","start":3.36,"end":4.19}]},
-        {"kind":"story","words":[{"text":"We","start":4.79,"end":4.95},{"text":"found","start":4.998,"end":5.219},{"text":"the","start":5.245,"end":5.293},{"text":"same","start":5.36,"end":5.643},{"text":"tiny","start":5.717,"end":6.039},{"text":"delivery","start":6.088,"end":6.589},{"text":"at","start":6.64,"end":6.688},{"text":"private","start":6.734,"end":7.086},{"text":"berths","start":7.134,"end":7.615},{"text":"all","start":7.712,"end":7.926},{"text":"around","start":7.973,"end":8.219},{"text":"the","start":8.244,"end":8.293},{"text":"trade","start":8.339,"end":8.552},{"text":"lanes.","start":8.583,"end":9.2}]},
-        {"kind":"story","words":[{"text":"The","start":9.8,"end":9.901},{"text":"sender","start":9.959,"end":10.243},{"text":"is","start":10.291,"end":10.388},{"text":"tracking","start":10.436,"end":10.864},{"text":"who","start":10.917,"end":11.017},{"text":"responds","start":11.064,"end":11.874},{"text":"and","start":11.951,"end":12.03},{"text":"who","start":12.057,"end":12.155},{"text":"passes","start":12.2,"end":12.572},{"text":"a","start":12.596,"end":12.642},{"text":"parcel","start":12.687,"end":13.002},{"text":"on.","start":13.033,"end":13.49}]},
-        {"kind":"order","words":[{"text":"Follow","start":14.09,"end":14.428},{"text":"the","start":14.447,"end":14.489},{"text":"next","start":14.538,"end":14.794},{"text":"one","start":14.821,"end":15.005},{"text":"back","start":15.056,"end":15.317},{"text":"to","start":15.37,"end":15.441},{"text":"the","start":15.484,"end":15.545},{"text":"launch","start":15.585,"end":15.81},{"text":"bay.","start":15.835,"end":16.28}]}
+        {"kind":"story","words":[{"text":"The","start":0.65,"end":1.29},{"text":"harbor","start":1.29,"end":1.51},{"text":"crews","start":1.51,"end":1.93},{"text":"stopped","start":1.93,"end":2.29},{"text":"acknowledging","start":2.29,"end":2.87},{"text":"the","start":2.87,"end":3.11},{"text":"unsolicited","start":3.11,"end":3.75},{"text":"parcels.","start":3.75,"end":4.23}]},
+        {"kind":"story","words":[{"text":"We","start":5.41,"end":5.43},{"text":"found","start":5.43,"end":5.65},{"text":"the","start":5.65,"end":5.83},{"text":"same","start":5.83,"end":6.07},{"text":"tiny","start":6.07,"end":6.47},{"text":"delivery","start":6.47,"end":6.89},{"text":"at","start":6.89,"end":7.17},{"text":"private","start":7.17,"end":7.51},{"text":"berths","start":7.51,"end":7.99},{"text":"all","start":7.99,"end":8.19},{"text":"around","start":8.19,"end":8.45},{"text":"the","start":8.45,"end":8.63},{"text":"trade","start":8.63,"end":8.87},{"text":"lanes.","start":8.87,"end":9.27}]},
+        {"kind":"story","words":[{"text":"The","start":10.27,"end":10.39},{"text":"sender","start":10.39,"end":10.63},{"text":"is","start":10.63,"end":10.89},{"text":"tracking","start":10.89,"end":11.29},{"text":"who","start":11.29,"end":11.51},{"text":"responds","start":11.51,"end":11.99},{"text":"and","start":11.99,"end":12.29},{"text":"who","start":12.29,"end":12.43},{"text":"passes","start":12.43,"end":12.79},{"text":"a","start":12.79,"end":13.01},{"text":"parcel","start":13.01,"end":13.29},{"text":"on.","start":13.29,"end":13.69}]},
+        {"kind":"order","words":[{"text":"Follow","start":14.53,"end":14.81},{"text":"the","start":14.81,"end":15.01},{"text":"next","start":15.01,"end":15.21},{"text":"one","start":15.21,"end":15.55},{"text":"back","start":16.37,"end":16.57},{"text":"to","start":16.57,"end":16.73},{"text":"the","start":16.73,"end":16.87},{"text":"launch","start":16.87,"end":17.07},{"text":"bay.","start":17.07,"end":17.37}]}
       ]
     }
   },
@@ -1160,17 +1160,17 @@
     "title": "Intro Drazkell",
     "chapterTitle": "Intro Drazkell",
     "heading": "Intro Drazkell",
-    "audio": "recorded/level-21-intro.mp3",
+    "audio": "suno-block05-20261217/level-21-intro.mp3",
     "bossSubtitle": "The Dust Scatterer",
     "timing": {
-      "duration": 22.81,
+      "duration": 23.76,
       "groups": [
-        {"kind":"story","words":[{"text":"Contact","start":0.59,"end":1.101},{"text":"confirmed.","start":1.132,"end":1.877}]},
-        {"kind":"contact","words":[{"text":"Drazkell,","start":2.477,"end":3.315},{"text":"the","start":3.371,"end":3.447},{"text":"Dust","start":3.512,"end":3.75},{"text":"Scatterer.","start":3.794,"end":4.531}]},
-        {"kind":"story","words":[{"text":"Its","start":5.131,"end":5.308},{"text":"cargo","start":5.348,"end":5.667},{"text":"decks","start":5.712,"end":6.017},{"text":"once","start":6.09,"end":6.279},{"text":"supplied","start":6.324,"end":6.733},{"text":"energy","start":6.779,"end":7.111},{"text":"cells","start":7.185,"end":7.548},{"text":"to","start":7.602,"end":7.677},{"text":"navigation","start":7.723,"end":8.238},{"text":"beacons.","start":8.268,"end":8.92}]},
-        {"kind":"story","words":[{"text":"Now","start":9.52,"end":9.924},{"text":"each","start":9.98,"end":10.246},{"text":"unsolicited","start":10.322,"end":10.994},{"text":"delivery","start":11.039,"end":11.62},{"text":"can","start":11.685,"end":11.806},{"text":"reveal","start":11.858,"end":12.271},{"text":"one","start":12.329,"end":12.529},{"text":"more","start":12.586,"end":12.77},{"text":"private","start":12.818,"end":13.186},{"text":"link","start":13.236,"end":13.498},{"text":"between","start":13.553,"end":13.801},{"text":"stations.","start":13.837,"end":14.68}]},
-        {"kind":"story","words":[{"text":"The","start":15.28,"end":15.401},{"text":"recorder","start":15.445,"end":15.865},{"text":"is","start":15.909,"end":15.975},{"text":"still","start":16.02,"end":16.239},{"text":"collecting","start":16.282,"end":16.695},{"text":"replies.","start":16.73,"end":17.59}]},
-        {"kind":"order","words":[{"text":"Stop","start":18.19,"end":18.604},{"text":"the","start":18.629,"end":18.678},{"text":"launch","start":18.725,"end":18.998},{"text":"bay","start":19.043,"end":19.265},{"text":"before","start":19.309,"end":19.608},{"text":"it","start":19.649,"end":19.725},{"text":"sends","start":19.779,"end":20.043},{"text":"the","start":20.069,"end":20.117},{"text":"next","start":20.16,"end":20.377},{"text":"batch.","start":20.406,"end":20.98}]}
+        {"kind":"story","words":[{"text":"Contact","start":1.18,"end":1.42},{"text":"confirmed.","start":1.42,"end":1.96}]},
+        {"kind":"contact","words":[{"text":"Drazkell,","start":3.16,"end":3.54},{"text":"the","start":4.1,"end":4.2},{"text":"Dust","start":4.2,"end":4.38},{"text":"Scatterer.","start":4.38,"end":4.9}]},
+        {"kind":"story","words":[{"text":"Its","start":5.84,"end":6.02},{"text":"cargo","start":6.02,"end":6.38},{"text":"decks","start":6.38,"end":6.66},{"text":"once","start":6.66,"end":6.94},{"text":"supplied","start":6.94,"end":7.38},{"text":"energy","start":7.38,"end":7.76},{"text":"cells","start":7.76,"end":8.14},{"text":"to","start":8.14,"end":8.38},{"text":"navigation","start":8.38,"end":8.84},{"text":"beacons.","start":8.84,"end":9.38}]},
+        {"kind":"story","words":[{"text":"Now","start":10.2,"end":10.5},{"text":"each","start":10.5,"end":10.76},{"text":"unsolicited","start":10.76,"end":11.52},{"text":"delivery","start":11.52,"end":12.02},{"text":"can","start":12.02,"end":12.32},{"text":"reveal","start":12.32,"end":12.66},{"text":"one","start":12.66,"end":12.94},{"text":"more","start":12.94,"end":13.18},{"text":"private","start":13.18,"end":13.62},{"text":"link","start":13.62,"end":13.86},{"text":"between","start":13.86,"end":14.2},{"text":"stations.","start":14.2,"end":14.74}]},
+        {"kind":"story","words":[{"text":"The","start":15.88,"end":16.02},{"text":"recorder","start":16.02,"end":16.28},{"text":"is","start":16.28,"end":16.6},{"text":"still","start":16.6,"end":16.82},{"text":"collecting","start":16.82,"end":17.24},{"text":"replies.","start":17.24,"end":17.6}]},
+        {"kind":"order","words":[{"text":"Stop","start":18.92,"end":18.96},{"text":"the","start":18.96,"end":19.18},{"text":"launch","start":19.18,"end":19.4},{"text":"bay","start":19.4,"end":19.7},{"text":"before","start":19.7,"end":20.82},{"text":"it","start":20.82,"end":21.0},{"text":"sends","start":21.0,"end":21.22},{"text":"the","start":21.22,"end":21.44},{"text":"next","start":21.44,"end":21.62},{"text":"batch.","start":21.62,"end":21.96}]}
       ]
     }
   },
@@ -1180,15 +1180,15 @@
     "title": "Outro Drazkell",
     "chapterTitle": "Outro Drazkell",
     "heading": "Outro Drazkell",
-    "audio": "recorded/level-21-outro.mp3",
+    "audio": "suno-block05-20261217/level-21-outro.mp3",
     "bossSubtitle": "The Dust Scatterer",
     "timing": {
-      "duration": 18.769,
+      "duration": 19.18,
       "groups": [
-        {"kind":"contact","words":[{"text":"The","start":0.59,"end":0.698},{"text":"parcels","start":0.735,"end":1.084},{"text":"have","start":1.098,"end":1.18},{"text":"stopped.","start":1.22,"end":1.759}]},
-        {"kind":"story","words":[{"text":"The","start":2.359,"end":2.466},{"text":"stations","start":2.508,"end":2.936},{"text":"have","start":2.96,"end":3.085},{"text":"sealed","start":3.162,"end":3.434},{"text":"their","start":3.492,"end":3.619},{"text":"reply","start":3.647,"end":3.969},{"text":"logs,","start":4.022,"end":4.614},{"text":"and","start":4.739,"end":4.821},{"text":"the","start":4.851,"end":4.906},{"text":"crews","start":4.955,"end":5.256},{"text":"are","start":5.286,"end":5.364},{"text":"changing","start":5.409,"end":5.865},{"text":"which","start":5.912,"end":6.101},{"text":"channels","start":6.148,"end":6.551},{"text":"they","start":6.598,"end":6.74},{"text":"use","start":6.788,"end":7.039},{"text":"for","start":7.093,"end":7.19},{"text":"private","start":7.233,"end":7.478},{"text":"calls.","start":7.505,"end":8.073}]},
-        {"kind":"story","words":[{"text":"Inspectors","start":8.673,"end":9.342},{"text":"found","start":9.389,"end":9.603},{"text":"the","start":9.633,"end":9.687},{"text":"same","start":9.758,"end":10.031},{"text":"official-looking","start":10.083,"end":10.783},{"text":"stamp","start":10.835,"end":11.264},{"text":"on","start":11.319,"end":11.455},{"text":"every","start":11.509,"end":11.772},{"text":"crate","start":11.848,"end":12.138},{"text":"from","start":12.192,"end":12.315},{"text":"Drazkell.","start":12.343,"end":12.995}]},
-        {"kind":"story","words":[{"text":"Its","start":13.595,"end":13.804},{"text":"issuer","start":13.851,"end":14.225},{"text":"has","start":14.278,"end":14.435},{"text":"already","start":14.487,"end":14.783},{"text":"approved","start":14.829,"end":15.257},{"text":"next","start":15.301,"end":15.553},{"text":"week’s","start":15.601,"end":15.866},{"text":"supply","start":15.927,"end":16.207},{"text":"convoy.","start":16.236,"end":16.939}]}
+        {"kind":"contact","words":[{"text":"The","start":0.78,"end":1.18},{"text":"parcels","start":1.18,"end":1.48},{"text":"have","start":1.48,"end":1.72},{"text":"stopped.","start":1.72,"end":2.06}]},
+        {"kind":"story","words":[{"text":"The","start":3.04,"end":3.16},{"text":"stations","start":3.16,"end":3.52},{"text":"have","start":3.52,"end":3.74},{"text":"sealed","start":3.74,"end":3.98},{"text":"their","start":3.98,"end":4.16},{"text":"reply","start":4.16,"end":4.52},{"text":"logs,","start":4.52,"end":4.88},{"text":"and","start":5.5,"end":5.64},{"text":"the","start":5.64,"end":5.74},{"text":"crews","start":5.74,"end":6.0},{"text":"are","start":6.0,"end":6.18},{"text":"changing","start":6.18,"end":6.52},{"text":"which","start":6.52,"end":6.8},{"text":"channels","start":6.8,"end":7.18},{"text":"they","start":7.18,"end":7.44},{"text":"use","start":7.44,"end":7.66},{"text":"for","start":7.66,"end":7.92},{"text":"private","start":7.92,"end":8.26},{"text":"calls.","start":8.26,"end":8.7}]},
+        {"kind":"story","words":[{"text":"Inspectors","start":9.76,"end":10.26},{"text":"found","start":10.26,"end":10.52},{"text":"the","start":10.52,"end":10.7},{"text":"same","start":10.7,"end":10.92},{"text":"official-looking","start":10.92,"end":11.58},{"text":"stamp","start":11.58,"end":12.0},{"text":"on","start":12.0,"end":12.22},{"text":"every","start":12.22,"end":12.44},{"text":"crate","start":12.44,"end":12.68},{"text":"from","start":12.68,"end":12.96},{"text":"Drazkell.","start":12.96,"end":13.48}]},
+        {"kind":"story","words":[{"text":"Its","start":14.31,"end":14.62},{"text":"issuer","start":14.62,"end":14.94},{"text":"has","start":14.94,"end":15.22},{"text":"already","start":15.22,"end":15.5},{"text":"approved","start":15.5,"end":15.92},{"text":"next","start":15.92,"end":16.26},{"text":"week’s","start":16.26,"end":16.58},{"text":"supply","start":16.58,"end":16.88},{"text":"convoy.","start":16.88,"end":17.38}]}
       ]
     }
   },
@@ -1198,14 +1198,14 @@
     "title": "Level 22",
     "chapterTitle": "A Stamp for an Empty Check",
     "heading": "LEVEL 22",
-    "audio": "recorded/level-22-briefing.mp3",
+    "audio": "suno-block05-20261217/level-22-briefing.mp3",
     "timing": {
-      "duration": 17.194,
+      "duration": 15.91,
       "groups": [
-        {"kind":"story","words":[{"text":"A","start":0.59,"end":0.694},{"text":"harbor","start":0.732,"end":1.01},{"text":"inspector","start":1.033,"end":1.566},{"text":"compared","start":1.616,"end":1.975},{"text":"the","start":1.998,"end":2.068},{"text":"stamps","start":2.137,"end":2.582},{"text":"with","start":2.634,"end":2.747},{"text":"her","start":2.777,"end":2.878},{"text":"duty","start":2.939,"end":3.158},{"text":"roster.","start":3.19,"end":3.872}]},
-        {"kind":"story","words":[{"text":"The","start":4.472,"end":4.614},{"text":"officers","start":4.654,"end":5.096},{"text":"recorded","start":5.141,"end":5.58},{"text":"on","start":5.606,"end":5.716},{"text":"them","start":5.752,"end":6.021},{"text":"never","start":6.139,"end":6.392},{"text":"visited","start":6.474,"end":6.868},{"text":"the","start":6.894,"end":6.954},{"text":"cargo","start":6.983,"end":7.203},{"text":"bays.","start":7.233,"end":7.834}]},
-        {"kind":"story","words":[{"text":"The","start":8.434,"end":8.545},{"text":"newly","start":8.585,"end":8.82},{"text":"approved","start":8.865,"end":9.212},{"text":"convoy","start":9.259,"end":9.848},{"text":"is","start":9.898,"end":9.986},{"text":"waiting","start":10.041,"end":10.343},{"text":"for","start":10.401,"end":10.549},{"text":"a","start":10.549,"end":10.618},{"text":"real","start":10.683,"end":10.898},{"text":"inspection.","start":10.931,"end":11.764}]},
-        {"kind":"order","words":[{"text":"Fly","start":12.364,"end":12.713},{"text":"toward","start":12.756,"end":12.951},{"text":"the","start":12.972,"end":13.014},{"text":"mobile","start":13.053,"end":13.333},{"text":"office","start":13.374,"end":13.789},{"text":"that","start":13.831,"end":13.959},{"text":"issued","start":14.003,"end":14.35},{"text":"the","start":14.371,"end":14.428},{"text":"certificates.","start":14.459,"end":15.364}]}
+        {"kind":"story","words":[{"text":"A","start":0.69,"end":0.79},{"text":"harbor","start":0.79,"end":1.03},{"text":"inspector","start":1.03,"end":1.57},{"text":"compared","start":1.57,"end":1.97},{"text":"the","start":1.97,"end":2.19},{"text":"stamps","start":2.19,"end":2.49},{"text":"with","start":2.49,"end":2.71},{"text":"her","start":2.71,"end":2.85},{"text":"duty","start":2.85,"end":3.11},{"text":"roster.","start":3.11,"end":3.41}]},
+        {"kind":"story","words":[{"text":"The","start":4.35,"end":4.45},{"text":"officers","start":4.45,"end":4.77},{"text":"recorded","start":4.77,"end":5.23},{"text":"on","start":5.23,"end":5.49},{"text":"them","start":5.49,"end":5.63},{"text":"never","start":5.63,"end":5.89},{"text":"visited","start":5.89,"end":6.27},{"text":"the","start":6.27,"end":6.57},{"text":"cargo","start":6.57,"end":6.75},{"text":"bays.","start":6.75,"end":7.15}]},
+        {"kind":"story","words":[{"text":"The","start":7.85,"end":7.99},{"text":"newly","start":7.99,"end":8.31},{"text":"approved","start":8.31,"end":8.73},{"text":"convoy","start":8.73,"end":9.21},{"text":"is","start":9.21,"end":9.39},{"text":"waiting","start":9.39,"end":9.63},{"text":"for","start":9.63,"end":9.89},{"text":"a","start":9.89,"end":10.01},{"text":"real","start":10.01,"end":10.21},{"text":"inspection.","start":10.21,"end":10.77}]},
+        {"kind":"order","words":[{"text":"Fly","start":11.73,"end":11.79},{"text":"toward","start":11.79,"end":12.07},{"text":"the","start":12.07,"end":12.27},{"text":"mobile","start":12.27,"end":12.49},{"text":"office","start":12.49,"end":12.87},{"text":"that","start":12.87,"end":13.15},{"text":"issued","start":13.15,"end":13.41},{"text":"the","start":13.41,"end":13.63},{"text":"certificates.","start":13.63,"end":14.11}]}
       ]
     }
   },
@@ -1215,16 +1215,16 @@
     "title": "Intro Nethrava",
     "chapterTitle": "Intro Nethrava",
     "heading": "Intro Nethrava",
-    "audio": "recorded/level-22-intro.mp3",
+    "audio": "suno-block05-20261217/level-22-intro.mp3",
     "bossSubtitle": "The False Custodian",
     "timing": {
-      "duration": 20.6,
+      "duration": 20.72,
       "groups": [
-        {"kind":"contact","words":[{"text":"That’s","start":0.59,"end":0.919},{"text":"Nethrava,","start":0.975,"end":1.753},{"text":"the","start":1.808,"end":1.881},{"text":"False","start":1.942,"end":2.175},{"text":"Custodian.","start":2.206,"end":3.02}]},
-        {"kind":"story","words":[{"text":"Its","start":3.62,"end":3.778},{"text":"certificates","start":3.823,"end":4.44},{"text":"list","start":4.498,"end":4.727},{"text":"every","start":4.812,"end":5.088},{"text":"inspection","start":5.142,"end":5.791},{"text":"as","start":5.842,"end":5.916},{"text":"passed.","start":5.953,"end":6.484}]},
-        {"kind":"story","words":[{"text":"Crews","start":7.084,"end":7.413},{"text":"trusted","start":7.459,"end":7.783},{"text":"those","start":7.83,"end":8.019},{"text":"stamps","start":8.087,"end":8.642},{"text":"and","start":8.708,"end":8.786},{"text":"handed","start":8.828,"end":9.133},{"text":"supplies","start":9.173,"end":9.624},{"text":"to","start":9.667,"end":9.728},{"text":"ships","start":9.811,"end":10.156},{"text":"they","start":10.213,"end":10.301},{"text":"had","start":10.331,"end":10.444},{"text":"never","start":10.497,"end":10.722},{"text":"been","start":10.77,"end":10.91},{"text":"permitted","start":10.956,"end":11.35},{"text":"to","start":11.404,"end":11.489},{"text":"examine.","start":11.521,"end":12.236}]},
-        {"kind":"story","words":[{"text":"The","start":12.836,"end":12.949},{"text":"harbor","start":12.992,"end":13.267},{"text":"can","start":13.315,"end":13.439},{"text":"reopen","start":13.489,"end":13.878},{"text":"inspections","start":13.924,"end":14.727},{"text":"once","start":14.799,"end":15.024},{"text":"the","start":15.077,"end":15.15},{"text":"false","start":15.219,"end":15.498},{"text":"office","start":15.545,"end":15.939},{"text":"loses","start":16.007,"end":16.341},{"text":"its","start":16.391,"end":16.509},{"text":"link.","start":16.538,"end":17.036}]},
-        {"kind":"order","words":[{"text":"Take","start":17.636,"end":17.864},{"text":"that","start":17.894,"end":18.028},{"text":"link","start":18.071,"end":18.261},{"text":"down.","start":18.312,"end":18.77}]}
+        {"kind":"contact","words":[{"text":"That’s","start":0.7,"end":1.12},{"text":"Nethrava,","start":1.12,"end":1.78},{"text":"the","start":2.32,"end":2.58},{"text":"False","start":2.58,"end":2.82},{"text":"Custodian.","start":2.82,"end":3.54}]},
+        {"kind":"story","words":[{"text":"Its","start":4.42,"end":4.52},{"text":"certificates","start":4.52,"end":4.94},{"text":"list","start":4.94,"end":5.32},{"text":"every","start":5.32,"end":5.66},{"text":"inspection","start":5.66,"end":6.14},{"text":"as","start":6.14,"end":6.34},{"text":"passed.","start":6.34,"end":6.74}]},
+        {"kind":"story","words":[{"text":"Crews","start":7.5,"end":8.06},{"text":"trusted","start":8.06,"end":8.38},{"text":"those","start":8.38,"end":8.64},{"text":"stamps","start":8.64,"end":9.04},{"text":"and","start":9.04,"end":9.28},{"text":"handed","start":9.28,"end":9.56},{"text":"supplies","start":9.56,"end":10.02},{"text":"to","start":10.02,"end":10.34},{"text":"ships","start":10.34,"end":10.6},{"text":"they","start":10.6,"end":10.86},{"text":"had","start":10.86,"end":10.96},{"text":"never","start":10.96,"end":11.2},{"text":"been","start":11.2,"end":11.42},{"text":"permitted","start":11.42,"end":11.78},{"text":"to","start":11.78,"end":12.0},{"text":"examine.","start":12.0,"end":12.42}]},
+        {"kind":"story","words":[{"text":"The","start":13.44,"end":13.52},{"text":"harbor","start":13.52,"end":13.72},{"text":"can","start":13.72,"end":14.0},{"text":"reopen","start":14.0,"end":14.38},{"text":"inspections","start":14.38,"end":14.96},{"text":"once","start":14.96,"end":15.3},{"text":"the","start":15.3,"end":15.52},{"text":"false","start":15.52,"end":15.8},{"text":"office","start":15.8,"end":16.18},{"text":"loses","start":16.18,"end":16.44},{"text":"its","start":16.44,"end":16.76},{"text":"link.","start":16.76,"end":16.98}]},
+        {"kind":"order","words":[{"text":"Take","start":18.06,"end":18.16},{"text":"that","start":18.16,"end":18.38},{"text":"link","start":18.38,"end":18.56},{"text":"down.","start":18.56,"end":18.92}]}
       ]
     }
   },
@@ -1234,15 +1234,15 @@
     "title": "Outro Nethrava",
     "chapterTitle": "Outro Nethrava",
     "heading": "Outro Nethrava",
-    "audio": "recorded/level-22-outro.mp3",
+    "audio": "suno-block05-20261217/level-22-outro.mp3",
     "bossSubtitle": "The False Custodian",
     "timing": {
-      "duration": 17.576,
+      "duration": 16.84,
       "groups": [
-        {"kind":"contact","words":[{"text":"The","start":0.59,"end":0.706},{"text":"harbor","start":0.752,"end":1.027},{"text":"officers","start":1.073,"end":1.566},{"text":"inspected","start":1.609,"end":2.107},{"text":"the","start":2.13,"end":2.201},{"text":"convoy","start":2.248,"end":2.697},{"text":"in","start":2.73,"end":2.798},{"text":"person.","start":2.832,"end":3.5}]},
-        {"kind":"story","words":[{"text":"They","start":4.1,"end":4.24},{"text":"can","start":4.278,"end":4.376},{"text":"now","start":4.417,"end":4.626},{"text":"trace","start":4.689,"end":4.944},{"text":"the","start":4.994,"end":5.068},{"text":"crates","start":5.14,"end":5.579},{"text":"to","start":5.634,"end":5.71},{"text":"their","start":5.756,"end":5.887},{"text":"original","start":5.928,"end":6.267},{"text":"crews.","start":6.312,"end":6.957}]},
-        {"kind":"story","words":[{"text":"A","start":7.557,"end":7.664},{"text":"records","start":7.71,"end":8.055},{"text":"ship","start":8.124,"end":8.308},{"text":"came","start":8.354,"end":8.521},{"text":"through","start":8.572,"end":8.731},{"text":"overnight","start":8.772,"end":9.454},{"text":"and","start":9.544,"end":9.628},{"text":"deleted","start":9.68,"end":10.076},{"text":"the","start":10.104,"end":10.177},{"text":"inspection","start":10.221,"end":10.712},{"text":"histories","start":10.754,"end":11.347},{"text":"as","start":11.455,"end":11.567},{"text":"routine","start":11.614,"end":11.96},{"text":"cleanup.","start":11.991,"end":12.596}]},
-        {"kind":"story","words":[{"text":"One","start":13.196,"end":13.438},{"text":"officer","start":13.52,"end":13.886},{"text":"kept","start":13.93,"end":14.148},{"text":"a","start":14.175,"end":14.232},{"text":"carbon","start":14.295,"end":14.646},{"text":"copy","start":14.692,"end":15.028},{"text":"of","start":15.065,"end":15.153},{"text":"the","start":15.153,"end":15.229},{"text":"order.","start":15.286,"end":15.746}]}
+        {"kind":"contact","words":[{"text":"The","start":0.84,"end":0.92},{"text":"harbor","start":0.92,"end":1.16},{"text":"officers","start":1.16,"end":1.62},{"text":"inspected","start":1.62,"end":2.08},{"text":"the","start":2.08,"end":2.32},{"text":"convoy","start":2.32,"end":2.66},{"text":"in","start":2.66,"end":2.88},{"text":"person.","start":2.88,"end":3.22}]},
+        {"kind":"story","words":[{"text":"They","start":4.0,"end":4.12},{"text":"can","start":4.12,"end":4.24},{"text":"now","start":4.24,"end":4.46},{"text":"trace","start":4.46,"end":4.72},{"text":"the","start":4.72,"end":4.94},{"text":"crates","start":4.94,"end":5.16},{"text":"to","start":5.16,"end":5.4},{"text":"their","start":5.4,"end":5.54},{"text":"original","start":5.54,"end":5.94},{"text":"crews.","start":5.94,"end":6.26}]},
+        {"kind":"story","words":[{"text":"A","start":7.24,"end":7.4},{"text":"records","start":7.4,"end":7.68},{"text":"ship","start":7.68,"end":7.96},{"text":"came","start":7.96,"end":8.28},{"text":"through","start":8.28,"end":8.6},{"text":"overnight","start":8.6,"end":8.96},{"text":"and","start":8.96,"end":9.24},{"text":"deleted","start":9.24,"end":9.56},{"text":"the","start":9.56,"end":9.8},{"text":"inspection","start":9.8,"end":10.3},{"text":"histories","start":10.3,"end":10.72},{"text":"as","start":10.72,"end":11.0},{"text":"routine","start":11.0,"end":11.32},{"text":"cleanup.","start":11.32,"end":11.76}]},
+        {"kind":"story","words":[{"text":"One","start":12.84,"end":13.08},{"text":"officer","start":13.08,"end":13.36},{"text":"kept","start":13.36,"end":13.68},{"text":"a","start":13.68,"end":13.88},{"text":"carbon","start":13.88,"end":14.14},{"text":"copy","start":14.14,"end":14.46},{"text":"of","start":14.46,"end":14.68},{"text":"the","start":14.68,"end":14.8},{"text":"order.","start":14.8,"end":15.04}]}
       ]
     }
   },
@@ -1252,14 +1252,14 @@
     "title": "Level 23",
     "chapterTitle": "Routine Cleanup",
     "heading": "LEVEL 23",
-    "audio": "recorded/level-23-briefing.mp3",
+    "audio": "suno-block05-20261217/level-23-briefing.mp3",
     "timing": {
-      "duration": 17.42,
+      "duration": 17.81,
       "groups": [
-        {"kind":"story","words":[{"text":"The","start":0.59,"end":0.721},{"text":"officer’s","start":0.763,"end":1.161},{"text":"copy","start":1.203,"end":1.578},{"text":"lists","start":1.63,"end":1.931},{"text":"the","start":1.965,"end":2.051},{"text":"inspection","start":2.097,"end":2.617},{"text":"histories","start":2.662,"end":3.202},{"text":"as","start":3.293,"end":3.396},{"text":"disposable.","start":3.434,"end":4.4}]},
-        {"kind":"story","words":[{"text":"The","start":5.0,"end":5.116},{"text":"same","start":5.174,"end":5.4},{"text":"ship","start":5.505,"end":5.713},{"text":"visited","start":5.766,"end":6.115},{"text":"a","start":6.142,"end":6.191},{"text":"depot","start":6.256,"end":6.721},{"text":"whose","start":6.771,"end":6.947},{"text":"ownership","start":6.997,"end":7.44},{"text":"records","start":7.483,"end":7.792},{"text":"now","start":7.844,"end":8.091},{"text":"stop","start":8.155,"end":8.42},{"text":"halfway","start":8.474,"end":8.903},{"text":"through","start":8.95,"end":9.092},{"text":"a","start":9.116,"end":9.152},{"text":"shipment.","start":9.202,"end":9.74}]},
-        {"kind":"story","words":[{"text":"We","start":10.34,"end":10.501},{"text":"have","start":10.538,"end":10.706},{"text":"the","start":10.725,"end":10.783},{"text":"missing","start":10.821,"end":11.097},{"text":"page","start":11.158,"end":11.414},{"text":"numbers.","start":11.446,"end":12.08}]},
-        {"kind":"order","words":[{"text":"Find","start":12.68,"end":12.998},{"text":"the","start":13.019,"end":13.065},{"text":"ship","start":13.164,"end":13.411},{"text":"before","start":13.46,"end":13.712},{"text":"the","start":13.744,"end":13.795},{"text":"next","start":13.835,"end":14.089},{"text":"cleanup","start":14.133,"end":14.47},{"text":"detail","start":14.516,"end":14.92},{"text":"goes","start":14.965,"end":15.125},{"text":"out.","start":15.151,"end":15.59}]}
+        {"kind":"story","words":[{"text":"The","start":0.65,"end":1.21},{"text":"officer’s","start":1.21,"end":1.51},{"text":"copy","start":1.51,"end":1.89},{"text":"lists","start":1.89,"end":2.27},{"text":"the","start":2.27,"end":2.55},{"text":"inspection","start":2.55,"end":2.99},{"text":"histories","start":2.99,"end":3.43},{"text":"as","start":3.43,"end":3.63},{"text":"disposable.","start":3.63,"end":4.11}]},
+        {"kind":"story","words":[{"text":"The","start":5.23,"end":5.25},{"text":"same","start":5.25,"end":5.51},{"text":"ship","start":5.51,"end":5.77},{"text":"visited","start":5.77,"end":6.21},{"text":"a","start":6.21,"end":6.39},{"text":"depot","start":6.39,"end":6.63},{"text":"whose","start":6.63,"end":6.97},{"text":"ownership","start":6.97,"end":7.35},{"text":"records","start":7.35,"end":7.77},{"text":"now","start":7.77,"end":8.05},{"text":"stop","start":8.05,"end":8.39},{"text":"halfway","start":8.39,"end":8.77},{"text":"through","start":8.77,"end":9.05},{"text":"a","start":9.05,"end":9.19},{"text":"shipment.","start":9.19,"end":9.43}]},
+        {"kind":"story","words":[{"text":"We","start":10.67,"end":10.91},{"text":"have","start":10.91,"end":11.05},{"text":"the","start":11.05,"end":11.19},{"text":"missing","start":11.19,"end":11.43},{"text":"page","start":11.43,"end":11.69},{"text":"numbers.","start":11.69,"end":12.11}]},
+        {"kind":"order","words":[{"text":"Find","start":12.79,"end":13.07},{"text":"the","start":13.07,"end":13.21},{"text":"ship","start":13.21,"end":13.45},{"text":"before","start":13.45,"end":13.79},{"text":"the","start":13.79,"end":13.95},{"text":"next","start":13.95,"end":14.15},{"text":"cleanup","start":14.15,"end":14.51},{"text":"detail","start":14.51,"end":14.97},{"text":"goes","start":14.97,"end":15.23},{"text":"out.","start":15.23,"end":16.01}]}
       ]
     }
   },
@@ -1269,17 +1269,17 @@
     "title": "Intro Valdrek",
     "chapterTitle": "Intro Valdrek",
     "heading": "Intro Valdrek",
-    "audio": "recorded/level-23-intro.mp3",
+    "audio": "suno-block05-20261217/level-23-intro.mp3",
     "bossSubtitle": "The Memory Emptier",
     "timing": {
-      "duration": 20.213,
+      "duration": 19.72,
       "groups": [
-        {"kind":"story","words":[{"text":"Contact","start":0.59,"end":1.107},{"text":"confirmed.","start":1.138,"end":1.867}]},
-        {"kind":"contact","words":[{"text":"Valdrek,","start":2.467,"end":3.286},{"text":"the","start":3.345,"end":3.422},{"text":"Memory","start":3.467,"end":3.766},{"text":"Emptier.","start":3.811,"end":4.469}]},
-        {"kind":"story","words":[{"text":"He","start":5.069,"end":5.229},{"text":"was","start":5.254,"end":5.357},{"text":"built","start":5.407,"end":5.649},{"text":"to","start":5.695,"end":5.758},{"text":"clear","start":5.817,"end":6.097},{"text":"redundant","start":6.138,"end":6.551},{"text":"records.","start":6.582,"end":7.229}]},
-        {"kind":"story","words":[{"text":"Now","start":7.829,"end":8.156},{"text":"he","start":8.197,"end":8.259},{"text":"marks","start":8.3,"end":8.54},{"text":"evidence","start":8.632,"end":9.008},{"text":"of","start":9.035,"end":9.129},{"text":"theft","start":9.189,"end":9.462},{"text":"as","start":9.506,"end":9.594},{"text":"clutter","start":9.66,"end":10.369},{"text":"and","start":10.527,"end":10.625},{"text":"erases","start":10.676,"end":11.13},{"text":"it","start":11.175,"end":11.258},{"text":"from","start":11.296,"end":11.434},{"text":"the","start":11.434,"end":11.507},{"text":"stations","start":11.55,"end":12.047},{"text":"that","start":12.094,"end":12.199},{"text":"need","start":12.223,"end":12.317},{"text":"it.","start":12.341,"end":12.671}]},
-        {"kind":"story","words":[{"text":"The","start":13.271,"end":13.398},{"text":"removal","start":13.439,"end":13.811},{"text":"log","start":13.852,"end":14.128},{"text":"still","start":14.179,"end":14.445},{"text":"lists","start":14.5,"end":14.823},{"text":"which","start":14.876,"end":15.064},{"text":"files","start":15.126,"end":15.452},{"text":"he","start":15.475,"end":15.546},{"text":"took.","start":15.583,"end":16.031}]},
-        {"kind":"order","words":[{"text":"Disable","start":16.631,"end":17.145},{"text":"Valdrek’s","start":17.181,"end":17.561},{"text":"reactor.","start":17.597,"end":18.383}]}
+        {"kind":"story","words":[{"text":"Contact","start":0.9,"end":1.18},{"text":"confirmed.","start":1.18,"end":1.72}]},
+        {"kind":"contact","words":[{"text":"Valdrek,","start":3.06,"end":3.28},{"text":"the","start":3.88,"end":4.08},{"text":"Memory","start":4.08,"end":4.34},{"text":"Emptier.","start":4.34,"end":4.84}]},
+        {"kind":"story","words":[{"text":"He","start":5.5,"end":5.74},{"text":"was","start":5.74,"end":5.86},{"text":"built","start":5.86,"end":6.08},{"text":"to","start":6.08,"end":6.3},{"text":"clear","start":6.3,"end":6.52},{"text":"redundant","start":6.52,"end":6.88},{"text":"records.","start":6.88,"end":7.38}]},
+        {"kind":"story","words":[{"text":"Now","start":8.22,"end":8.52},{"text":"he","start":8.52,"end":8.64},{"text":"marks","start":8.64,"end":8.96},{"text":"evidence","start":8.96,"end":9.26},{"text":"of","start":9.26,"end":9.6},{"text":"theft","start":9.6,"end":9.78},{"text":"as","start":9.78,"end":10.08},{"text":"clutter","start":10.08,"end":10.38},{"text":"and","start":10.38,"end":10.6},{"text":"erases","start":10.6,"end":10.94},{"text":"it","start":10.94,"end":11.16},{"text":"from","start":11.16,"end":11.34},{"text":"the","start":11.34,"end":11.46},{"text":"stations","start":11.46,"end":11.82},{"text":"that","start":11.82,"end":12.06},{"text":"need","start":12.06,"end":12.24},{"text":"it.","start":12.24,"end":13.04}]},
+        {"kind":"story","words":[{"text":"The","start":13.58,"end":13.6},{"text":"removal","start":13.6,"end":13.86},{"text":"log","start":13.86,"end":14.24},{"text":"still","start":14.24,"end":14.56},{"text":"lists","start":14.56,"end":14.96},{"text":"which","start":14.96,"end":15.22},{"text":"files","start":15.22,"end":15.58},{"text":"he","start":15.58,"end":15.8},{"text":"took.","start":15.8,"end":16.06}]},
+        {"kind":"order","words":[{"text":"Disable","start":16.6,"end":16.88},{"text":"Valdrek’s","start":16.88,"end":17.68},{"text":"reactor.","start":17.68,"end":17.92}]}
       ]
     }
   },
@@ -1289,15 +1289,15 @@
     "title": "Outro Valdrek",
     "chapterTitle": "Outro Valdrek",
     "heading": "Outro Valdrek",
-    "audio": "recorded/level-23-outro.mp3",
+    "audio": "suno-block05-20261217/level-23-outro.wav",
     "bossSubtitle": "The Memory Emptier",
     "timing": {
-      "duration": 17.883,
+      "duration": 17.33,
       "groups": [
-        {"kind":"contact","words":[{"text":"The","start":0.59,"end":0.733},{"text":"officers","start":0.774,"end":1.241},{"text":"recovered","start":1.285,"end":1.672},{"text":"enough","start":1.719,"end":1.93},{"text":"copies","start":1.987,"end":2.468},{"text":"to","start":2.526,"end":2.6},{"text":"rebuild","start":2.66,"end":3.182},{"text":"the","start":3.214,"end":3.274},{"text":"depot’s","start":3.333,"end":3.776},{"text":"ownership","start":3.834,"end":4.228},{"text":"trail.","start":4.261,"end":4.792}]},
-        {"kind":"story","words":[{"text":"Valdrek","start":5.392,"end":5.902},{"text":"cleared","start":5.954,"end":6.235},{"text":"every","start":6.312,"end":6.562},{"text":"receipt","start":6.611,"end":7.028},{"text":"from","start":7.077,"end":7.23},{"text":"one","start":7.282,"end":7.451},{"text":"market","start":7.495,"end":7.897},{"text":"at","start":7.958,"end":8.028},{"text":"the","start":8.055,"end":8.122},{"text":"same","start":8.179,"end":8.333},{"text":"hour.","start":8.357,"end":8.796}]},
-        {"kind":"story","words":[{"text":"Its","start":9.396,"end":9.554},{"text":"sales","start":9.601,"end":9.881},{"text":"graphs","start":9.928,"end":10.309},{"text":"kept","start":10.352,"end":10.562},{"text":"rising","start":10.624,"end":11.161},{"text":"after","start":11.213,"end":11.482},{"text":"the","start":11.51,"end":11.56},{"text":"receipts","start":11.603,"end":12.01},{"text":"went","start":12.053,"end":12.201},{"text":"missing.","start":12.232,"end":12.813}]},
-        {"kind":"story","words":[{"text":"The","start":13.413,"end":13.54},{"text":"harbor","start":13.579,"end":13.849},{"text":"board","start":13.888,"end":14.139},{"text":"wants","start":14.177,"end":14.39},{"text":"someone","start":14.448,"end":14.743},{"text":"to","start":14.789,"end":14.858},{"text":"see","start":14.904,"end":15.055},{"text":"the","start":15.082,"end":15.147},{"text":"warehouses.","start":15.178,"end":16.053}]}
+        {"kind":"contact","words":[{"text":"The","start":0.79,"end":0.95},{"text":"officers","start":0.95,"end":1.23},{"text":"recovered","start":1.23,"end":1.77},{"text":"enough","start":1.77,"end":2.01},{"text":"copies","start":2.01,"end":2.43},{"text":"to","start":2.43,"end":2.67},{"text":"rebuild","start":2.67,"end":2.99},{"text":"the","start":2.99,"end":3.23},{"text":"depot’s","start":3.23,"end":3.67},{"text":"ownership","start":3.67,"end":3.97},{"text":"trail.","start":3.97,"end":4.39}]},
+        {"kind":"story","words":[{"text":"Valdrek","start":5.37,"end":5.67},{"text":"cleared","start":5.67,"end":6.07},{"text":"every","start":6.07,"end":6.37},{"text":"receipt","start":6.37,"end":6.73},{"text":"from","start":6.73,"end":6.99},{"text":"one","start":6.99,"end":7.17},{"text":"market","start":7.17,"end":7.51},{"text":"at","start":7.51,"end":7.69},{"text":"the","start":7.69,"end":7.83},{"text":"same","start":7.83,"end":8.01},{"text":"hour.","start":8.01,"end":8.31}]},
+        {"kind":"story","words":[{"text":"Its","start":9.27,"end":9.47},{"text":"sales","start":9.47,"end":9.77},{"text":"graphs","start":9.77,"end":10.17},{"text":"kept","start":10.17,"end":10.45},{"text":"rising","start":10.45,"end":10.87},{"text":"after","start":10.87,"end":11.15},{"text":"the","start":11.15,"end":11.35},{"text":"receipts","start":11.35,"end":11.65},{"text":"went","start":11.65,"end":11.89},{"text":"missing.","start":11.89,"end":12.29}]},
+        {"kind":"story","words":[{"text":"The","start":13.25,"end":13.49},{"text":"harbor","start":13.49,"end":13.67},{"text":"board","start":13.67,"end":14.03},{"text":"wants","start":14.03,"end":14.29},{"text":"someone","start":14.29,"end":14.59},{"text":"to","start":14.59,"end":14.79},{"text":"see","start":14.79,"end":14.97},{"text":"the","start":14.97,"end":15.13},{"text":"warehouses.","start":15.13,"end":15.53}]}
       ]
     }
   },
@@ -1307,15 +1307,15 @@
     "title": "Level 24",
     "chapterTitle": "All Those Sales",
     "heading": "LEVEL 24",
-    "audio": "recorded/level-24-briefing.mp3",
+    "audio": "suno-block05-20261217/level-24-briefing.mp3",
     "timing": {
-      "duration": 18.071,
+      "duration": 17.77,
       "groups": [
-        {"kind":"story","words":[{"text":"The","start":0.59,"end":0.705},{"text":"market’s","start":0.751,"end":1.113},{"text":"display","start":1.158,"end":1.611},{"text":"showed","start":1.679,"end":1.926},{"text":"dozens","start":2.006,"end":2.364},{"text":"of","start":2.393,"end":2.467},{"text":"sales","start":2.53,"end":2.972},{"text":"before","start":3.028,"end":3.341},{"text":"our","start":3.365,"end":3.486},{"text":"inspectors","start":3.51,"end":3.995},{"text":"arrived.","start":4.027,"end":4.67}]},
-        {"kind":"story","words":[{"text":"They","start":5.27,"end":5.424},{"text":"watched","start":5.465,"end":5.756},{"text":"one","start":5.804,"end":5.986},{"text":"loading","start":6.029,"end":6.307},{"text":"gate","start":6.371,"end":6.646},{"text":"for","start":6.694,"end":6.838},{"text":"an","start":6.838,"end":6.928},{"text":"hour.","start":7.007,"end":7.46}]},
-        {"kind":"story","words":[{"text":"It","start":8.06,"end":8.223},{"text":"never","start":8.277,"end":8.538},{"text":"opened.","start":8.596,"end":9.119}]},
-        {"kind":"story","words":[{"text":"Trade","start":9.719,"end":10.04},{"text":"traffic","start":10.083,"end":10.465},{"text":"is","start":10.503,"end":10.58},{"text":"heading","start":10.619,"end":10.873},{"text":"toward","start":10.918,"end":11.147},{"text":"the","start":11.175,"end":11.27},{"text":"advertised","start":11.309,"end":11.833},{"text":"stocks.","start":11.872,"end":12.701}]},
-        {"kind":"order","words":[{"text":"The","start":13.301,"end":13.456},{"text":"inspectors","start":13.497,"end":14.021},{"text":"are","start":14.064,"end":14.127},{"text":"waiting","start":14.169,"end":14.45},{"text":"for","start":14.494,"end":14.61},{"text":"you","start":14.659,"end":14.85},{"text":"at","start":14.897,"end":14.953},{"text":"the","start":14.995,"end":15.061},{"text":"warehouse","start":15.107,"end":15.472},{"text":"approaches.","start":15.503,"end":16.241}]}
+        {"kind":"story","words":[{"text":"The","start":0.65,"end":1.25},{"text":"market’s","start":1.25,"end":1.69},{"text":"display","start":1.69,"end":2.05},{"text":"showed","start":2.05,"end":2.39},{"text":"dozens","start":2.39,"end":2.79},{"text":"of","start":2.79,"end":2.97},{"text":"sales","start":2.97,"end":3.35},{"text":"before","start":3.35,"end":3.71},{"text":"our","start":3.71,"end":3.85},{"text":"inspectors","start":3.85,"end":4.23},{"text":"arrived.","start":4.23,"end":4.75}]},
+        {"kind":"story","words":[{"text":"They","start":5.65,"end":5.67},{"text":"watched","start":5.67,"end":5.89},{"text":"one","start":5.89,"end":6.17},{"text":"loading","start":6.17,"end":6.49},{"text":"gate","start":6.49,"end":6.75},{"text":"for","start":6.75,"end":6.95},{"text":"an","start":6.95,"end":7.07},{"text":"hour.","start":7.07,"end":7.29}]},
+        {"kind":"story","words":[{"text":"It","start":8.37,"end":8.49},{"text":"never","start":8.49,"end":8.71},{"text":"opened.","start":8.71,"end":9.03}]},
+        {"kind":"story","words":[{"text":"Trade","start":10.05,"end":10.27},{"text":"traffic","start":10.27,"end":10.71},{"text":"is","start":10.71,"end":10.93},{"text":"heading","start":10.93,"end":11.17},{"text":"toward","start":11.17,"end":11.41},{"text":"the","start":11.41,"end":11.59},{"text":"advertised","start":11.59,"end":11.93},{"text":"stocks.","start":11.93,"end":12.41}]},
+        {"kind":"order","words":[{"text":"The","start":13.59,"end":13.67},{"text":"inspectors","start":13.67,"end":14.05},{"text":"are","start":14.05,"end":14.29},{"text":"waiting","start":14.29,"end":14.47},{"text":"for","start":14.47,"end":14.71},{"text":"you","start":14.71,"end":14.85},{"text":"at","start":14.85,"end":14.97},{"text":"the","start":14.97,"end":15.09},{"text":"warehouse","start":15.09,"end":15.43},{"text":"approaches.","start":15.43,"end":15.97}]}
       ]
     }
   },
@@ -1325,17 +1325,17 @@
     "title": "Intro Korzeth",
     "chapterTitle": "Intro Korzeth",
     "heading": "Intro Korzeth",
-    "audio": "recorded/level-24-intro.mp3",
+    "audio": "suno-block05-20261217/level-24-intro.mp3",
     "bossSubtitle": "The Mirror Market",
     "timing": {
-      "duration": 21.1,
+      "duration": 21.7,
       "groups": [
-        {"kind":"story","words":[{"text":"Contact","start":0.59,"end":1.107},{"text":"confirmed.","start":1.138,"end":1.857}]},
-        {"kind":"contact","words":[{"text":"Korzeth,","start":2.457,"end":3.219},{"text":"the","start":3.299,"end":3.374},{"text":"Mirror","start":3.421,"end":3.624},{"text":"Market.","start":3.652,"end":4.224}]},
-        {"kind":"story","words":[{"text":"He’s","start":4.824,"end":4.97},{"text":"staging","start":5.011,"end":5.409},{"text":"trades","start":5.457,"end":5.849},{"text":"between","start":5.9,"end":6.16},{"text":"made-up","start":6.204,"end":6.534},{"text":"buyers","start":6.6,"end":7.037},{"text":"and","start":7.077,"end":7.146},{"text":"sellers.","start":7.191,"end":7.866}]},
-        {"kind":"story","words":[{"text":"The","start":8.466,"end":8.583},{"text":"same","start":8.64,"end":8.85},{"text":"cargo","start":8.895,"end":9.315},{"text":"appears","start":9.357,"end":9.619},{"text":"to","start":9.663,"end":9.73},{"text":"sell","start":9.799,"end":9.978},{"text":"again","start":10.021,"end":10.407},{"text":"every","start":10.478,"end":10.712},{"text":"few","start":10.781,"end":10.903},{"text":"minutes.","start":10.938,"end":11.616}]},
-        {"kind":"story","words":[{"text":"Crews","start":12.216,"end":12.612},{"text":"are","start":12.634,"end":12.7},{"text":"bringing","start":12.744,"end":12.987},{"text":"genuine","start":13.031,"end":13.466},{"text":"goods","start":13.513,"end":13.891},{"text":"to","start":13.938,"end":14.009},{"text":"empty","start":14.056,"end":14.304},{"text":"warehouses.","start":14.339,"end":15.248}]},
-        {"kind":"order","words":[{"text":"Clear","start":15.848,"end":16.133},{"text":"Korzeth","start":16.175,"end":16.552},{"text":"away","start":16.594,"end":16.816},{"text":"from","start":16.855,"end":17.003},{"text":"the","start":17.003,"end":17.084},{"text":"gates","start":17.132,"end":17.589},{"text":"so","start":17.669,"end":17.777},{"text":"the","start":17.804,"end":17.9},{"text":"inspectors","start":17.943,"end":18.508},{"text":"can","start":18.552,"end":18.658},{"text":"open","start":18.738,"end":18.912},{"text":"them.","start":18.935,"end":19.27}]}
+        {"kind":"story","words":[{"text":"Contact","start":0.82,"end":1.32},{"text":"confirmed.","start":1.32,"end":1.86}]},
+        {"kind":"contact","words":[{"text":"Korzeth,","start":3.0,"end":3.24},{"text":"the","start":3.86,"end":3.92},{"text":"Mirror","start":3.92,"end":4.1},{"text":"Market.","start":4.1,"end":4.48}]},
+        {"kind":"story","words":[{"text":"He’s","start":5.32,"end":5.64},{"text":"staging","start":5.64,"end":5.88},{"text":"trades","start":5.88,"end":6.36},{"text":"between","start":6.36,"end":6.66},{"text":"made-up","start":6.66,"end":7.06},{"text":"buyers","start":7.06,"end":7.42},{"text":"and","start":7.42,"end":7.66},{"text":"sellers.","start":7.66,"end":7.98}]},
+        {"kind":"story","words":[{"text":"The","start":8.86,"end":8.96},{"text":"same","start":8.96,"end":9.24},{"text":"cargo","start":9.24,"end":9.6},{"text":"appears","start":9.6,"end":9.98},{"text":"to","start":9.98,"end":10.22},{"text":"sell","start":10.22,"end":10.44},{"text":"again","start":10.44,"end":10.7},{"text":"every","start":10.7,"end":10.94},{"text":"few","start":10.94,"end":11.2},{"text":"minutes.","start":11.2,"end":11.5}]},
+        {"kind":"story","words":[{"text":"Crews","start":12.14,"end":12.66},{"text":"are","start":12.66,"end":12.76},{"text":"bringing","start":12.76,"end":12.98},{"text":"genuine","start":12.98,"end":13.46},{"text":"goods","start":13.46,"end":13.86},{"text":"to","start":13.86,"end":14.1},{"text":"empty","start":14.1,"end":14.36},{"text":"warehouses.","start":14.36,"end":14.9}]},
+        {"kind":"order","words":[{"text":"Clear","start":16.04,"end":16.12},{"text":"Korzeth","start":16.12,"end":16.56},{"text":"away","start":16.56,"end":16.78},{"text":"from","start":16.78,"end":17.0},{"text":"the","start":17.0,"end":17.14},{"text":"gates","start":17.14,"end":17.36},{"text":"so","start":17.8,"end":18.32},{"text":"the","start":18.32,"end":18.46},{"text":"inspectors","start":18.46,"end":18.82},{"text":"can","start":18.82,"end":19.14},{"text":"open","start":19.14,"end":19.38},{"text":"them.","start":19.38,"end":19.9}]}
       ]
     }
   },
@@ -1345,15 +1345,15 @@
     "title": "Outro Korzeth",
     "chapterTitle": "Outro Korzeth",
     "heading": "Outro Korzeth",
-    "audio": "recorded/level-24-outro.mp3",
+    "audio": "suno-block05-20261217/level-24-outro.mp3",
     "bossSubtitle": "The Mirror Market",
     "timing": {
-      "duration": 17.106,
+      "duration": 24.99,
       "groups": [
-        {"kind":"contact","words":[{"text":"The","start":0.59,"end":0.717},{"text":"warehouses","start":0.768,"end":1.333},{"text":"are","start":1.374,"end":1.434},{"text":"open.","start":1.454,"end":2.037}]},
-        {"kind":"story","words":[{"text":"The","start":2.637,"end":2.733},{"text":"cargo","start":2.767,"end":3.122},{"text":"that","start":3.166,"end":3.292},{"text":"did","start":3.348,"end":3.505},{"text":"arrive","start":3.554,"end":4.007},{"text":"is","start":4.064,"end":4.166},{"text":"going","start":4.21,"end":4.464},{"text":"back","start":4.512,"end":4.782},{"text":"with","start":4.812,"end":4.899},{"text":"its","start":4.912,"end":4.993},{"text":"crews.","start":5.033,"end":5.599}]},
-        {"kind":"story","words":[{"text":"A","start":6.199,"end":6.305},{"text":"freighter","start":6.359,"end":6.659},{"text":"took","start":6.708,"end":6.856},{"text":"a","start":6.881,"end":6.906},{"text":"recovery","start":6.955,"end":7.404},{"text":"shipment","start":7.472,"end":7.826},{"text":"toward","start":7.875,"end":8.107},{"text":"the","start":8.134,"end":8.206},{"text":"outer","start":8.248,"end":8.461},{"text":"stations","start":8.503,"end":9.177},{"text":"and","start":9.253,"end":9.329},{"text":"then","start":9.354,"end":9.514},{"text":"turned","start":9.577,"end":9.756},{"text":"around.","start":9.786,"end":10.356}]},
-        {"kind":"story","words":[{"text":"The","start":10.956,"end":11.077},{"text":"destination","start":11.12,"end":11.732},{"text":"received","start":11.78,"end":12.132},{"text":"a","start":12.178,"end":12.222},{"text":"signed","start":12.304,"end":12.593},{"text":"delivery","start":12.634,"end":13.006},{"text":"receipt","start":13.047,"end":13.531},{"text":"while","start":13.595,"end":13.72},{"text":"the","start":13.748,"end":13.822},{"text":"freighter","start":13.885,"end":14.221},{"text":"was","start":14.275,"end":14.358},{"text":"still","start":14.414,"end":14.663},{"text":"in","start":14.707,"end":14.773},{"text":"flight.","start":14.816,"end":15.276}]}
+        {"kind":"contact","words":[{"text":"The","start":0.65,"end":0.87},{"text":"warehouses","start":0.87,"end":1.31},{"text":"are","start":1.31,"end":1.61},{"text":"open.","start":1.61,"end":1.89}]},
+        {"kind":"story","words":[{"text":"The","start":2.87,"end":3.11},{"text":"cargo","start":3.11,"end":3.33},{"text":"that","start":3.33,"end":3.57},{"text":"did","start":3.57,"end":3.71},{"text":"arrive","start":3.71,"end":4.03},{"text":"is","start":4.03,"end":4.21},{"text":"going","start":4.21,"end":4.39},{"text":"back","start":4.39,"end":4.65},{"text":"with","start":4.65,"end":4.83},{"text":"its","start":4.83,"end":5.03},{"text":"crews.","start":5.03,"end":5.27}]},
+        {"kind":"story","words":[{"text":"A","start":6.33,"end":6.35},{"text":"freighter","start":6.35,"end":6.61},{"text":"took","start":6.61,"end":6.85},{"text":"a","start":6.85,"end":6.99},{"text":"recovery","start":6.99,"end":7.37},{"text":"shipment","start":7.37,"end":7.79},{"text":"toward","start":7.79,"end":8.11},{"text":"the","start":8.11,"end":8.27},{"text":"outer","start":8.27,"end":8.45},{"text":"stations","start":8.45,"end":8.91},{"text":"and","start":8.91,"end":9.17},{"text":"then","start":9.17,"end":9.31},{"text":"turned","start":9.31,"end":9.53},{"text":"around.","start":9.53,"end":9.87}]},
+        {"kind":"story","words":[{"text":"The","start":10.85,"end":11.09},{"text":"destination","start":11.09,"end":11.53},{"text":"received","start":11.53,"end":12.13},{"text":"a","start":12.13,"end":12.41},{"text":"signed","start":12.41,"end":12.63},{"text":"delivery","start":12.63,"end":13.05},{"text":"receipt","start":13.05,"end":13.55},{"text":"while","start":15.07,"end":15.59},{"text":"the","start":15.59,"end":15.75},{"text":"freighter","start":15.75,"end":16.03},{"text":"was","start":16.03,"end":17.07},{"text":"still","start":17.07,"end":17.39},{"text":"in","start":17.39,"end":17.59},{"text":"flight.","start":17.59,"end":17.85}]}
       ]
     }
   },

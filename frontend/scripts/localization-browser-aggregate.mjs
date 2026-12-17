@@ -6,6 +6,7 @@ import { requireStandaloneViewportEvidence, requireStandaloneReachability } from
 import { originalFontEvidenceErrors } from './localization-browser-fonts.mjs';
 import { adminBrowserEvidenceErrors } from './localization-browser-admin.mjs';
 import { requireProductionLanguageRoute } from './localization-browser-language-route.mjs';
+import { documentIdentityControlName, requireDocumentIdentityControlEvidence } from './localization-browser-document-control.mjs';
 import { contentVisibilityControlName, requireContentVisibilityEvidence } from './localization-browser-content-visibility.mjs';
 
 export const browserEngines = Object.freeze(['chromium', 'webkit']);
@@ -29,6 +30,7 @@ const negativeControls = Object.freeze([
   'glyph-clipping-detected-with-empty-pseudo-decoration-positive-control',
   'collection-file-unavailable-no-English-fallback-and-retry',
   'traditional-Chinese-is-not-Simplified-support',
+  documentIdentityControlName,
   contentVisibilityControlName,
 ]);
 const requiredChecks = Object.freeze([
@@ -149,6 +151,8 @@ export function aggregateBrowserReports(reports, options = {}) {
       && negativeControls.every(name => report.negativeTests.some(item => item.name === name)), 'Required browser negative controls did not pass');
     try { requireContentVisibilityEvidence(report.negativeTests?.find(item => item?.name === contentVisibilityControlName)?.evidence); }
     catch (error) { scoped(false, `Native content-visibility glyph coverage is missing or invalid: ${error.message}`); }
+    try { requireDocumentIdentityControlEvidence(report.negativeTests?.find(item => item?.name === documentIdentityControlName)?.evidence); }
+    catch (error) { scoped(false, `Native retained-Document controls are missing or invalid: ${error.message}`); }
     const localLanguages = [];
     for (const entry of Array.isArray(report.cases) ? report.cases : []) {
       if (!record(entry)) { scoped(false, 'Missing or malformed case'); continue; }
