@@ -36,6 +36,17 @@
   "releaseNotes": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
   "officialReleasePublishedAt": "2026-12-10T20:33:27Z",
   "internalNativeCauseClaimed": false,
-  "trackedLockFilesChanged": false,
-  "generatedNpmInstallLock": "Untracked normal npm install metadata; its hash is captured separately and it is not a candidate source update."
+  "generatedNpmInstallLock": "Untracked normal npm install metadata; its hash is captured separately and it is not a candidate source update.",
+  "sourcePatchLockFilesChanged": false,
+  "sourcePatchPhase": "before-normal-npm-install",
+  "installerGeneratedLockPolicy": {
+    "path": "frontend/yarn.lock",
+    "expectedChanged": true,
+    "phase": "after-normal-npm-install",
+    "onlyAdditionalTrackedPathAllowed": true,
+    "fullBaselineAndGeneratedBytesAndDiffRecordedBeforeAssertions": true,
+    "restoredOrHidden": false,
+    "backendPackageLockMustRemainUnchanged": true,
+    "observedReproduction": "ci-localization/diagnostic-upstream-control/local-installer-reproduction/summary.json"
+  }
 }

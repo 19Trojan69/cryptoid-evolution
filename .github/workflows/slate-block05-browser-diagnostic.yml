@@ -90,7 +90,8 @@ jobs:
                   'candidateTreeBeforeInstrumentation':tree,'candidateTreeVerifiedBeforeInstrumentation':True,
                   'instrumentation':{'targets':[observer,upstream]},
                   'instrumentationDiffSha256':hashlib.sha256(diff).hexdigest(),
-                  'unchangedGateFiles':guards,'unchangedTrackedLockFiles':locks,
+                  'unchangedGateFiles':guards,'unchangedTrackedLockFilesBeforeInstall':locks,
+                  'sourcePatchLockFilesChanged':False,'sourcePatchPhase':'before-normal-npm-install',
                   'lifecycleMs':180000,'nativeQualifiedFrames':2,'nativeCallbackBudget':32,
                   'requiredPortraitLanguages':19,'harnessSourceCommitRemainsActualDiagnosticRunCommit':True,
                   'control':'official-upstream-Playwright-1.66.0-dependency-in-original-new-headless-mode',
@@ -118,9 +119,55 @@ jobs:
           binding=json.loads((tools/'upstream-playwright-base-binding.json').read_text())
           observer=json.loads((tools/'admin-observer-base-binding.json').read_text())
           expected=binding['baseCommit'];git=lambda *args:subprocess.check_output(['git',*args],cwd=root).decode().strip()
-          assert git('diff','--name-only').splitlines()==sorted([binding['path'],observer['path']])
+          git_bytes=lambda *args:subprocess.check_output(['git',*args],cwd=root)
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          state_dir=root/'diagnostic-results/installer-state';state_dir.mkdir(parents=True,exist_ok=True)
+          actual_paths=git('diff','--name-only').splitlines()
+          source_paths=sorted([binding['path'],observer['path']])
+          expected_paths=sorted(source_paths+['frontend/yarn.lock'])
+          full_diff=git_bytes('diff','--no-ext-diff')
+          (state_dir/'post-install-tracked.diff').write_bytes(full_diff)
+          (state_dir/'yarn-installer.diff').write_bytes(git_bytes('diff','--no-ext-diff','--','frontend/yarn.lock'))
+          def lock_snapshot(path,label):
+              baseline=git_bytes('show',expected+':'+path)
+              current_path=root/path;current=current_path.read_bytes() if current_path.is_file() else None
+              (state_dir/('baseline-'+label)).write_bytes(baseline)
+              if current is not None:(state_dir/('installed-'+label)).write_bytes(current)
+              return {'path':path,'baselineSha256':sha(baseline),'baselineBytes':len(baseline),
+                      'installedExists':current is not None,'installedSha256':sha(current) if current is not None else None,
+                      'installedBytes':len(current) if current is not None else None,'changed':current!=baseline}
+          yarn=lock_snapshot('frontend/yarn.lock','yarn.lock')
+          backend=lock_snapshot('backend/package-lock.json','backend-package-lock.json')
+          npm_path=root/'frontend/package-lock.json'
+          npm_bytes=npm_path.read_bytes() if npm_path.is_file() else None
+          if npm_bytes is not None:(state_dir/'npm-generated-package-lock.json').write_bytes(npm_bytes)
+          package_bytes=(root/binding['path']).read_bytes()
+          (state_dir/'post-install-package.json').write_bytes(package_bytes)
+          source_hashes={item['path']:sha((root/item['path']).read_bytes()) for item in [binding,observer]}
+          state={'diagnosticOnly':True,'releaseAcceptance':False,'capturedBeforeGuardAssertions':True,
+                 'candidateCommit':expected,'sourcePatchPhase':'before-normal-npm-install',
+                 'sourcePatchTrackedPaths':source_paths,'sourcePatchLockFilesChanged':False,
+                 'expectedPostInstallTrackedPaths':expected_paths,'actualPostInstallTrackedPaths':actual_paths,
+                 'postInstallTrackedDiffSha256':sha(full_diff),'sourceTargetSha256':source_hashes,
+                 'installerGeneratedLockChanged':yarn['changed'],'generatedYarnLock':yarn,
+                 'backendPackageLock':backend,'restoredOrHiddenTrackedFiles':False,
+                 'npmGeneratedLock':{'path':'frontend/package-lock.json','exists':npm_bytes is not None,
+                                     'sha256':sha(npm_bytes) if npm_bytes is not None else None,
+                                     'bytes':len(npm_bytes) if npm_bytes is not None else None}}
+          (state_dir/'post-install-state.json').write_text(json.dumps(state,indent=2)+'\n')
+          # Persist every observed path and lock byte above before rejecting any install drift.
+          assert actual_paths==expected_paths,{'unexpectedTrackedPaths':actual_paths,'expected':expected_paths}
+          assert yarn['changed'] is True,'The measured normal npm install must retain its disclosed generated Yarn lock change'
+          assert backend['changed'] is False,'The backend package lock must remain byte-identical'
           for item in [binding,observer]:
-              assert hashlib.sha256((root/item['path']).read_bytes()).hexdigest()==item['proposedSha256']
+              assert source_hashes[item['path']]==item['proposedSha256'],item['path']
+          guards={}
+          for name in ['localization-browser-lifecycle.mjs','localization-browser-layout.mjs',
+                       'localization-browser-scroll.mjs','localization-browser-aggregate.mjs',
+                       'localization-browser-fonts.mjs','localization-browser-stall-diagnostic.mjs']:
+              path='frontend/scripts/'+name;current=(root/path).read_bytes()
+              assert current==git_bytes('show',expected+':'+path),path
+              guards[path]=sha(current)
           lock_path=root/'frontend/package-lock.json'
           lock=json.loads(lock_path.read_text())
           assert lock['packages']['']['devDependencies']['playwright']=='1.66.0'
@@ -158,8 +205,10 @@ jobs:
                   'dependencyOverride':binding,'normalNpmInstallIgnoreScripts':True,
                   'installedPackageLockSha256':hashlib.sha256(lock_path.read_bytes()).hexdigest(),
                   'trackedDirtyTargets':git('diff','--name-only').splitlines(),'packages':packages,
-                  'trackedLocksUnchanged':True,'passed':True}
-          for p in ['frontend/yarn.lock','backend/package-lock.json']:
+                  'sourcePatchLockFilesChanged':False,'sourcePatchPhase':'before-normal-npm-install',
+                  'installerGeneratedLockChanged':yarn['changed'],'backendLockUnchanged':True,
+                  'postInstallState':state,'unchangedGateFilesAfterInstall':guards,'passed':True}
+          for p in ['backend/package-lock.json']:
               assert (root/p).read_bytes()==subprocess.check_output(['git','show',expected+':'+p],cwd=root)
           (root/'diagnostic-results/installed-package-integrity.json').write_text(json.dumps(report,indent=2)+'\n')
           PY
@@ -235,6 +284,7 @@ jobs:
             candidate/diagnostic-results/browser-pins.json
             candidate/diagnostic-results/browser-elf-notes.txt
             candidate/diagnostic-results/installed-package-integrity.json
+            candidate/diagnostic-results/installer-state/**
             candidate/diagnostic-results/host-*/**
             candidate/diagnostic-results/browser/*/results.json
             candidate/diagnostic-results/browser/*/progress.json
