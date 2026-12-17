@@ -4,7 +4,7 @@
   "releaseAcceptance": false,
   "candidateCommit": "d8597efb502c3c35b2e2b362791d95313421aad8",
   "candidateTree": "eaef4008334fb638a18e709d4b82aed22041f712",
-  "diagnosticToolsBase": "6a2162144d4f9bd003984e15ef167ab9e70d5881",
+  "diagnosticToolsBase": "8898284fa5eb847c66b3f721e86a00798f45a26b",
   "sourcePatches": [],
   "adminObserverPatchApplied": false,
   "sourceHashes": {
@@ -55,9 +55,9 @@
   "nativeRootCauseEstablished": false,
   "control": "one-owned-current-renderer-native-snapshot-at-first-saved-pending-phase",
   "nativeHelperHashes": {
-    "native_snapshot_supervisor.py": "24adac8151735446eaeff82159a213db20da5436957d9c7d6e42b568e4a3354a",
+    "native_snapshot_supervisor.py": "bfb68c0003115b7db75e4c8497811bc6852346d702c271031192cd6be4259e42",
     "snapshot_driver.py": "a1744969ff1281dca15acea73b4e0bb846e8597b390e39048c83010b8b64aedc",
-    "test_native_snapshot_supervisor.py": "70f5fa3f0cc7577e7148853b79ef38d2d1ad5341eebcfd05e3d5e79ba1067157"
+    "test_native_snapshot_supervisor.py": "8c32e0ed56dd43400809efdb245736a64f4feab13c4d834a6e808d8dc30954a5"
   },
   "nativeSnapshotPolicy": {
     "oneOpportunityAcrossSmokeAndFull": true,
@@ -83,6 +83,25 @@
     "matchingCfTDwarfEstablished": false,
     "externalDebugSymbolsRequested": false,
     "debugLookupDisabled": true,
-    "actualGdbObjfilesInspected": false
+    "actualGdbObjfilesInspected": false,
+    "mapMetadataPolicy": {
+      "rawReadCapBytes": 1048576,
+      "selectedMetadataCapBytes": 131072,
+      "retainAllExecutableAndExactPinnedElfSegments": true,
+      "ordinaryNonExecutableHeapAndDataOmittedWithCounts": true,
+      "anonymousJitUnknown": true,
+      "rejectIncompleteRawScanOrCriticalMetadataOverflow": true,
+      "rejectMalformedOrMissingPinnedCode": true,
+      "preAttachMappingSnapshotNotAtomicWithBacktrace": true,
+      "rejectReversedEmptyRangesAndNonAsciiInode": true
+    }
+  },
+  "priorConsumedOpportunity": {
+    "run": 50014177257,
+    "captureAttempted": false,
+    "limitation": "map-metadata-bound",
+    "exactReadCharactersDerived": 131073,
+    "fullBytesAndRowsNotObserved": true,
+    "requiresSeparateNewAuthorization": true
   }
 }

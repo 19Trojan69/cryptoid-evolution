@@ -21,6 +21,8 @@ import time
 
 PROC = pathlib.Path('/proc')
 OUTPUT_CAP = 256 * 1024
+MAP_RAW_READ_CAP = 1024 * 1024
+MAP_METADATA_CAP = 128 * 1024
 
 
 def identity(pid):
@@ -61,28 +63,91 @@ def owned_target(expected, harness, uid, pinned):
     raise ValueError('target-not-owned-harness-descendant')
 
 
-def mapped_images(pid):
-    """Retain mapping addresses/offsets, basename only; never read mapped bytes."""
-    with (PROC / str(pid) / 'maps').open() as handle:
-        raw = handle.read(128*1024+1)
-    if len(raw) > 128*1024:
-        raise ValueError('map-metadata-bound')
-    rows = []
-    for line in raw.splitlines():
-        fields = line.split(None, 5)
-        if len(fields) < 5:
+def mapped_images(pid, pinned):
+    """Read bounded metadata bytes only; no target memory contents are read."""
+    with (PROC / str(pid) / 'maps').open('rb') as handle:
+        raw = handle.read(MAP_RAW_READ_CAP+1)
+    return summarize_map_metadata(raw, pinned)
+
+
+def summarize_map_metadata(raw, pinned, raw_cap=MAP_RAW_READ_CAP, metadata_cap=MAP_METADATA_CAP):
+    """Preserve EVERY executable mapping plus EVERY exact target-ELF segment.
+
+    Ordinary non-executable heap/data rows need no instruction-PC association.
+    Any incomplete scan, malformed row, missing pinned code, or oversized selected
+    metadata FAILS before attach. A failed summary never pretends to be full maps.
+    """
+    complete = len(raw) <= raw_cap
+    scanned = raw if complete else raw[:raw_cap]
+    partial_last = not complete and not scanned.endswith(b'\n')
+    lines = scanned.splitlines()
+    if partial_last:
+        lines = lines[:-1]
+    selected = []; omitted = {}; malformed = 0; target_segments = target_exec = executable_rows = 0
+    expected_device = (os.major(pinned['exeDev']), os.minor(pinned['exeDev']))
+    for raw_line in lines:
+        fields = raw_line.decode('utf-8', 'replace').split(None, 5)
+        valid = (len(fields) >= 5 and re.fullmatch(r'[0-9a-f]+-[0-9a-f]+', fields[0])
+                 and re.fullmatch(r'[r-][w-][x-][ps]', fields[1])
+                 and re.fullmatch(r'[0-9a-f]+', fields[2])
+                 and re.fullmatch(r'[0-9a-f]+:[0-9a-f]+', fields[3]) and re.fullmatch(r'[0-9]+', fields[4]))
+        if valid:
+            start, end = (int(value, 16) for value in fields[0].split('-'))
+            valid = start < end
+        if not valid:
+            malformed += 1; continue
+        device = tuple(int(part, 16) for part in fields[3].split(':'))
+        inode = int(fields[4]); path = fields[5] if len(fields) == 6 else ''
+        target = device == expected_device and inode == pinned['exeIno']
+        executable = 'x' in fields[1]
+        executable_rows += executable
+        if not target and not executable:
+            reason = 'anonymous-nonexecuting' if inode == 0 else 'other-file-backed-nonexecuting'
+            omitted[reason] = omitted.get(reason, 0)+1
             continue
-        rows.append({'range': fields[0], 'permissions': fields[1], 'offset': fields[2],
-                     'device': fields[3], 'inode': fields[4],
-                     'image': pathlib.Path(fields[5]).name if len(fields) == 6 else None})
-    return rows
+        if target:
+            target_segments += 1; target_exec += executable
+            kind = 'exact-pinned-target-elf-segment'
+        elif inode == 0 or path.startswith(('[', 'memfd:', '/memfd:')):
+            kind = 'anonymous-or-jit-executable-unknown'
+        else:
+            kind = 'file-backed-executable-elf-identity-unverified'
+        selected.append({'range': fields[0], 'permissions': fields[1], 'offset': fields[2],
+                         'device': fields[3], 'inode': fields[4],
+                         'image': pathlib.Path(path).name if path else None,
+                         'association': kind})
+    summary = {'rawReadBytes': len(raw), 'rawReadCapBytes': raw_cap,
+        'rawScanComplete': complete, 'fullRawByteCount': len(raw) if complete else None,
+        'fullMapRowCount': len(lines) if complete else None, 'completeRowsScanned': len(lines),
+        'partialFinalRowDiscarded': partial_last, 'malformedRows': malformed,
+        'selectedRowCount': len(selected), 'executableRowsScanned': executable_rows,
+        'pinnedTargetElfSegments': target_segments, 'pinnedTargetExecutableSegments': target_exec,
+        'omittedRowCounts': omitted, 'fullMapsClaimed': False,
+        'selectedMetadataCapBytes': metadata_cap, 'preAttachSnapshot': True,
+        'mapsAndBacktraceAreNotAtomic': True, 'anonymousJitIdentityEstablished': False,
+        'allRequiredCodeMappingsPreserved': False, 'mappings': []}
+    reason = ('map-raw-scan-bound' if not complete else 'map-malformed-row' if malformed
+              else 'map-pinned-target-code-missing' if target_exec == 0 else None)
+    if reason is None:
+        summary['mappings'] = selected
+        summary['allRequiredCodeMappingsPreserved'] = True
+        encoded = json.dumps(summary, separators=(',', ':')).encode()
+        summary['selectedMetadataBytesBeforeFinalCountField'] = len(encoded)
+        if len(json.dumps(summary, separators=(',', ':')).encode()) > metadata_cap:
+            reason = 'map-selected-code-metadata-bound'
+    if reason is not None:
+        # Do not emit a silently truncated critical mapping set. No attach follows.
+        summary['mappings'] = []; summary['allRequiredCodeMappingsPreserved'] = False
+        summary['failureReason'] = reason
+        summary['criticalMappingsNotEmittedBecauseCaptureRejected'] = True
+    return summary
 
 
 def gdb_command(expected, harness, uid, pinned, expires):
     # One explicit Python command owns attach/identity check/backtrace/detach.
     # If validation fails after a numeric-PID attach, no backtrace is collected.
     validation = pathlib.Path(__file__).read_text().split('def identity(pid):', 1)[1]
-    validation = 'def identity(pid):' + validation.split('\ndef mapped_images(pid):', 1)[0]
+    validation = 'def identity(pid):' + validation.split('\ndef mapped_images(', 1)[0]
     program = ('import os,pathlib,re,time,gdb\nPROC=pathlib.Path("/proc")\n' + validation
                + '\nexpected=' + repr(expected) + '\nharness=' + repr(harness)
                + '\nuid=' + repr(uid) + '\npinned=' + repr(pinned) + '\nexpires=' + repr(expires) + '\n'
@@ -153,7 +218,11 @@ def supervise(command, expected, harness, uid, pinned, expires, capture_seconds=
         if before['state'] in ('T', 't') or before['tracerPid'] != 0:
             raise ValueError('target-state-changed-before-attach')
         result['targetBefore'] = before
-        result['mappedImages'] = mapped_images(expected['pid'])
+        maps = mapped_images(expected['pid'], pinned)
+        result['mapsSummary'] = {key: value for key, value in maps.items() if key != 'mappings'}
+        if not maps['allRequiredCodeMappingsPreserved']:
+            raise ValueError(maps['failureReason'])
+        result['mappedImages'] = maps['mappings']
         if expires-time.monotonic() < 2.0:
             raise ValueError('request-expired-before-gdb-start')
         process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,

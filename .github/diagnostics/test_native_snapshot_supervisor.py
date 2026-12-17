@@ -227,6 +227,80 @@ class Supervision(unittest.TestCase):
                         os.close(harness_fd)
                     driver.wait(timeout=2); driver.stdout.close(); driver.stderr.close(); os.close(driver_fd)
 
+    def map_fixture(self):
+        pinned = {'exeDev': os.makedev(8, 1), 'exeIno': 99}
+        critical = (b'400000-401000 r--p 00000000 08:01 99 /official/chrome\n'
+                    b'401000-402000 r-xp 00001000 08:01 99 /official/chrome\n'
+                    b'402000-403000 rw-p 00002000 08:01 99 /official/chrome\n'
+                    b'700000-701000 r-xp 00000000 08:01 120 /lib/libc.so.6\n'
+                    b'800000-801000 r-xp 00000000 00:00 0 [anon:jit]\n')
+        return pinned, critical
+
+    def test_large_heap_metadata_keeps_all_code_and_exact_elf_under_original_output_cap(self):
+        pinned, critical = self.map_fixture()
+        heap = b''.join(f'{0x1000000+i*4096:x}-{0x1000000+(i+1)*4096:x} rw-p 00000000 00:00 0 [anon:heap]\n'.encode()
+                        for i in range(4000))
+        raw = heap+critical
+        self.assertGreater(len(raw), 128*1024)
+        summary = snapshot.summarize_map_metadata(raw, pinned)
+        self.assertTrue(summary['rawScanComplete']); self.assertTrue(summary['allRequiredCodeMappingsPreserved'])
+        self.assertEqual(summary['rawReadBytes'], len(raw)); self.assertEqual(summary['fullMapRowCount'], 4005)
+        self.assertEqual(summary['selectedRowCount'], 5); self.assertEqual(summary['pinnedTargetElfSegments'], 3)
+        self.assertEqual(summary['omittedRowCounts'], {'anonymous-nonexecuting': 4000})
+        self.assertEqual(summary['mappings'][-1]['association'], 'anonymous-or-jit-executable-unknown')
+        self.assertFalse(summary['fullMapsClaimed']); self.assertFalse(summary['anonymousJitIdentityEstablished'])
+        self.assertLessEqual(len(json.dumps(summary,separators=(',',':')).encode()), 128*1024)
+
+    def test_raw_one_mib_limit_fails_closed_even_when_pinned_elf_was_seen(self):
+        pinned, critical = self.map_fixture()
+        raw = (critical+b'900000-901000 rw-p 00000000 00:00 0 [anon:heap]\n'*30000)[:snapshot.MAP_RAW_READ_CAP+1]
+        summary = snapshot.summarize_map_metadata(raw, pinned)
+        self.assertEqual(summary['rawReadBytes'], 1024*1024+1)
+        self.assertFalse(summary['rawScanComplete']); self.assertIsNone(summary['fullRawByteCount'])
+        self.assertIsNone(summary['fullMapRowCount']); self.assertFalse(summary['allRequiredCodeMappingsPreserved'])
+        self.assertEqual(summary['failureReason'], 'map-raw-scan-bound'); self.assertEqual(summary['mappings'], [])
+
+    def test_excess_critical_metadata_is_rejected_instead_of_silently_truncated(self):
+        pinned, critical = self.map_fixture()
+        many = b''.join(f'{0x2000000+i*4096:x}-{0x2000000+(i+1)*4096:x} r-xp 00000000 08:01 {1000+i} /lib/code-{i}.so\n'.encode()
+                        for i in range(1200))
+        summary = snapshot.summarize_map_metadata(critical+many, pinned)
+        self.assertTrue(summary['rawScanComplete']); self.assertEqual(summary['selectedRowCount'], 1205)
+        self.assertFalse(summary['allRequiredCodeMappingsPreserved'])
+        self.assertEqual(summary['failureReason'], 'map-selected-code-metadata-bound')
+        self.assertEqual(summary['mappings'], []); self.assertTrue(summary['criticalMappingsNotEmittedBecauseCaptureRejected'])
+
+    def test_malformed_or_missing_exact_target_mapping_rejects_code_association(self):
+        pinned, critical = self.map_fixture()
+        malformed = snapshot.summarize_map_metadata(critical+b'not a maps row\n', pinned)
+        self.assertEqual(malformed['failureReason'], 'map-malformed-row')
+        self.assertFalse(malformed['allRequiredCodeMappingsPreserved'])
+        missing = snapshot.summarize_map_metadata(critical, {**pinned, 'exeIno': 98})
+        self.assertEqual(missing['failureReason'], 'map-pinned-target-code-missing')
+        self.assertFalse(missing['allRequiredCodeMappingsPreserved'])
+
+    def test_map_rejection_retains_counts_and_does_not_start_capture_child(self):
+        rejected = {'allRequiredCodeMappingsPreserved': False, 'failureReason': 'map-raw-scan-bound',
+                    'rawReadBytes': 1024*1024+1, 'rawScanComplete': False, 'mappings': []}
+        with mock.patch.object(snapshot, 'mapped_images', return_value=rejected):
+            result = snapshot.supervise(['/not-an-executable'], self.expected, self.harness,
+                os.getuid(), self.pinned, time.monotonic()+3)
+        self.assertFalse(result['attemptedAttach']); self.assertTrue(result['cleanupConfirmed'])
+        self.assertEqual(result['mapsSummary']['rawReadBytes'], 1024*1024+1)
+        self.assertIn('map-raw-scan-bound', result['limitation'])
+
+    def test_reversed_empty_ranges_and_non_ascii_inode_are_malformed(self):
+        pinned, critical = self.map_fixture()
+        for bad in ('401000-400000 r-xp 00001000 08:01 99 /official/chrome\n',
+                    '401000-401000 r-xp 00001000 08:01 99 /official/chrome\n',
+                    '401000-402000 r-xp 00001000 08:01 ٩٩ /official/chrome\n'):
+            with self.subTest(row=bad):
+                summary = snapshot.summarize_map_metadata(critical+bad.encode(), pinned)
+                self.assertEqual(summary['malformedRows'], 1)
+                self.assertEqual(summary['failureReason'], 'map-malformed-row')
+                self.assertFalse(summary['allRequiredCodeMappingsPreserved'])
+                self.assertEqual(summary['mappings'], [])
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
