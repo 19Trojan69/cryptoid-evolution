@@ -1,0 +1,8 @@
+{
+  "baseCommit": "f078d5d6ed907be669f19f1068fe51320bda88f3",
+  "baseTree": "2f5d30212bcd7702c610fd69d1cfdca1029bb4e1",
+  "path": "frontend/scripts/localization-browser.mjs",
+  "baseSha256": "ee820a3370325d9c12e16ff42c69c2721c6a74ca6367c8e02e51580f5a244558",
+  "proposedSha256": "50ff27af314a0eb2fa494b876c6d916c900c8502600e4a95b959c7fc9ea9bec1",
+  "patchSha256": "85f4248a11bb6f20938e802b402273d7c3e473c1043dfef2242e7bfcc2dae21a"
+}

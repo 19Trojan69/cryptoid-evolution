@@ -3,6 +3,8 @@ name: Mandatory localization in all 19 languages
 on:
   pull_request:
   push:
+    branches-ignore:
+      - codex/slate-block05-browser-diagnostic-20261217
   workflow_dispatch:
 
 permissions:

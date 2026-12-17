@@ -67,6 +67,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/slate-block05-browser-diagnostic-20261217": false,
       "codex/slate-block05-testnet-20261217": false,
       "codex/slate-block04-testnet-20261216": false,
       "codex/slate-block03-testnet-20261215": false,

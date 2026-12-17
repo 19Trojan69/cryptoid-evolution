@@ -1,0 +1,55 @@
+--- a/frontend/scripts/localization-browser.mjs
++++ b/frontend/scripts/localization-browser.mjs
+@@ -663,7 +663,10 @@
+     let context, page;
+     const directory = path.join(output, profile.name, locale); fs.mkdirSync(directory, { recursive: true });
+     async function capture(view, target = page, standaloneEvidence = null) {
+-      const result = await layout(target); entry.layouts.push({ view, ...result });
++      // Diagnostic-branch host phase labels only; native settlement and verdicts stay unchanged.
++      const diagnosticLayout = view === 'admin-scenes' && activeScanDiagnostic
++        ? { onPhase: phase => setPhase(entry, `admin-scenes/capture/${phase}`) } : undefined;
++      const result = await layout(target, diagnosticLayout); entry.layouts.push({ view, ...result });
+       // Preserve the actual page at failure, including an intentionally empty
+       // wrapper frame endpoint, before any verification can throw.
+       const filename = `${view}.png`;
+@@ -712,6 +715,21 @@
+ 
+       for (const view of ['game', 'guide', 'galaxy', 'ship', 'card-boss', 'card-ship', 'dossier', 'nft', 'nft-platinum', 'nft-diamond', 'cloaked', 'legal-terms', 'legal-terms-page', 'legal-privacy', 'settings', 'admin-receipts', ...(network === 'testnet' ? ['admin-checks'] : []), 'admin-scenes', 'story-campaign', 'story-boss']) {
+         const viewStarted = Date.now();
++        // Isolated diagnostic branch only. Start before setView/capture so the
++        // observed pre-scan native-frame stall is covered without querying the DOM.
++        let adminDiagnostic, adminDiagnosticFailed = false;
++        if (view === 'admin-scenes' && engine === 'chromium'
++          && process.env.CRYPTOID_BROWSER_ADMIN_SCENES_TRACE === '1') {
++          entry.adminScenesDiagnostic = {};
++          adminDiagnostic = createChromiumStallDiagnostic({ browser,
++            directory: path.join(output, entry.profile, entry.locale, 'admin-scenes-stall-diagnostic'),
++            traceRequested: true, evidence: entry.adminScenesDiagnostic });
++          Object.assign(entry.adminScenesDiagnostic, { kind: 'chromium-admin-scenes-diagnostic-v1',
++            scope: 'admin-scenes', diagnosticBranchOnly: true });
++          activeScanDiagnostic = adminDiagnostic;
++          await adminDiagnostic.start();
++        }
++        try {
+         setPhase(entry, view);
+         await page.evaluate(view => window.localizationQA.setView(view), view);
+         await page.waitForFunction(view => window.localizationQA.view === view && document.querySelector('[data-qa-view]')?.getAttribute('data-qa-view') === view, view);
+@@ -898,6 +916,18 @@
+           await scanScrollAreas(page, view, entry, capture);
+         }
+         entry.timings.push({ phase: view, elapsedMs: Date.now() - viewStarted });
++        } catch (error) {
++          adminDiagnosticFailed = true;
++          adminDiagnostic?.noteFailure(error);
++          throw error;
++        } finally {
++          if (adminDiagnostic) {
++            // Keep failures immediately observable by the unchanged lifecycle.
++            if (adminDiagnosticFailed) void adminDiagnostic.finish();
++            else await adminDiagnostic.finish();
++            if (activeScanDiagnostic === adminDiagnostic) activeScanDiagnostic = undefined;
++          }
++        }
+       }
+       assert.deepEqual(adminBrowserEvidenceErrors(entry, { network, profile }), [], 'Complete actual AdminPage observations');
+       entry.failures = await page.evaluate(() => window.localizationQA.failures());
