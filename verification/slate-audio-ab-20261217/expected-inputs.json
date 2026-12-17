@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "diagnosticOnly": true,
+  "releaseAcceptance": false,
+  "legacyFixtureCommit": "efeb6f147bad3b38d58d9ae40f9a4d573ba890d2",
+  "richFixtureCommit": "c47ad6f3d360aa7def1b46f7efc5dd72f5a1c512",
+  "references": {
+    "legacyFixtureSha256": "88ad799075b3196a77877c8a1b8c95a554ebc7a716449b8a9d4fbc467cbe733a",
+    "richFixtureSha256": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68",
+    "legacyCheckerSha256": "c3b8f1148077356c51e77ee2bc7114651ccb609d811a9b7a1a3f9914b17e6f9c",
+    "richCheckerSha256": "ff97b338f3d2d12d77670ddb7c5937847f077e1625cf96fbbff857fc14bb9b1b",
+    "originalAssertionBlockSha256": "be3e130e7a560f703319428ffaf3faea01973bea1692dae839bec0a85851a65c",
+    "richRequestsModuleSha256": "df471f999231611ec4698e1454523eff0762c51b6738f68ce16a4a301e12b502"
+  },
+  "fixtureHashes": {
+    "legacy-fixture.tsx": "88ad799075b3196a77877c8a1b8c95a554ebc7a716449b8a9d4fbc467cbe733a",
+    "cleanup-fixture.tsx": "a3ad2261b182321bc56a131afdb479feb8b50661bf3213ef63345d89f5ff6bfd",
+    "rich-fixture.tsx": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68"
+  },
+  "sourceHashes": {
+    "frontend/src/pages/musicPlayback.ts": "8e18e39757b3c11d6212cb2b71736001e6878f9d33d478cac86eb2c3fbefbc21",
+    "frontend/src/pages/musicPreferences.ts": "b474de79030c9b0087e51f0bb68e3d56cbf802fecd84f5c58942c7ac1671b076",
+    "frontend/src/pages/ownerAudioAudit.ts": "12819c55dc23c2ed945f9624b4db1e5074d1341aadb977c8a93216d4b209b886",
+    "frontend/src/pages/audioClockRecovery.ts": "f17073d4f11e1d842b36f664a329cdbbe4e9173f71f6545a451c85421d716f18",
+    "frontend/src/pages/AdminStoryScenes.tsx": "6f2980cd868fbff0e0a590c3a6ddc1d0ecbf4d734553cd480c4a436bcc69f36f",
+    "frontend/src/lib/frameScheduler.ts": "1d0c4d0384bc653a5247aee00d7e100a7c224e9ee6ad60030f273c779d7ccb7c",
+    "frontend/src/pages/story/StoryBriefing.tsx": "1d09bef2b4d7182f1f4ac245a19f6cad566ad1c490cc89b059e0a964721c20f9",
+    "frontend/src/pages/story/robotCampaign.json": "f301ed6cc75929db78300a864692a9677c5541600aea3e42b09d3f72f9bc782a",
+    "frontend/src/pages/story/storyCaptions.ts": "508f5443de43f2389510cb3f56e9a1d0266f2d1c4130fbeec11025d5cab17064",
+    "frontend/src/pages/story/storyFades.ts": "675616f816fe765dc1cbfcb1e7ce3d4da51ae4be6ee1591e052f4d60d1cf94c4",
+    "frontend/scripts/localization-browser-aggregate.mjs": "42c5b01dccdd77f5d71dc1a31bd4676bd610fcc32c424ec7e8ef860080b67a81",
+    "frontend/package.json": "41bbb8bfe9359378efb15fd119f127b1e00f1ac1a518f980530c3124e43eb7d8",
+    "docs/slate-block06-20261217/qaPlaybackHost.mjs": "52fdc61c949836e427912037137833163210540a8cfbe806ad6a4f3fe1679fc8"
+  },
+  "media": [
+    {
+      "scene": "varneth-outro",
+      "path": "frontend/public/story/suno-block01-20261212/level-01-outro.mp3",
+      "audio": "suno-block01-20261212/level-01-outro.mp3",
+      "sha256": "cfd054ba69cbfeb2300033cd4f930e1b50d006243c6bab7fdad2b194d7d5d322",
+      "decodedFrames": 1265760,
+      "sampleRate": 48000,
+      "channels": 2,
+      "decodedDurationSeconds": 26.37,
+      "authoredDurationSeconds": 26.37
+    },
+    {
+      "scene": "level-10",
+      "path": "frontend/public/story/suno-block03-20261215/level-10-briefing.mp3",
+      "audio": "suno-block03-20261215/level-10-briefing.mp3",
+      "sha256": "d42e0e67c76fa803fadf2e950ab0c7609ce7246d5ee316d279019cc380ae7c35",
+      "decodedFrames": 1033920,
+      "sampleRate": 48000,
+      "channels": 2,
+      "decodedDurationSeconds": 21.54,
+      "authoredDurationSeconds": 21.54
+    },
+    {
+      "scene": "level-24",
+      "path": "frontend/public/story/suno-block05-20261217/level-24-briefing.mp3",
+      "audio": "suno-block05-20261217/level-24-briefing.mp3",
+      "sha256": "9720d259239013ffe87f0c04d6dee7a527fa45490da7f5b0851d27d6f05afb8f",
+      "decodedFrames": 852960,
+      "sampleRate": 48000,
+      "channels": 2,
+      "decodedDurationSeconds": 17.77,
+      "authoredDurationSeconds": 17.77
+    }
+  ],
+  "plannedCases": [
+    {
+      "round": 1,
+      "scene": "varneth-outro",
+      "key": "round-1/varneth-outro"
+    },
+    {
+      "round": 1,
+      "scene": "level-10",
+      "key": "round-1/level-10"
+    },
+    {
+      "round": 1,
+      "scene": "level-24",
+      "key": "round-1/level-24"
+    },
+    {
+      "round": 2,
+      "scene": "varneth-outro",
+      "key": "round-2/varneth-outro"
+    },
+    {
+      "round": 2,
+      "scene": "level-10",
+      "key": "round-2/level-10"
+    },
+    {
+      "round": 2,
+      "scene": "level-24",
+      "key": "round-2/level-24"
+    }
+  ],
+  "requiredCasesPerVariant": 6,
+  "variants": {
+    "legacy-shared": {
+      "fixture": "legacy-fixture.tsx",
+      "fresh": false,
+      "rich": false,
+      "cleanup": false
+    },
+    "cleanup-shared": {
+      "fixture": "cleanup-fixture.tsx",
+      "fresh": false,
+      "rich": false,
+      "cleanup": true
+    },
+    "cleanup-fresh": {
+      "fixture": "cleanup-fixture.tsx",
+      "fresh": true,
+      "rich": false,
+      "cleanup": true
+    },
+    "rich-shared": {
+      "fixture": "rich-fixture.tsx",
+      "fresh": false,
+      "rich": true,
+      "cleanup": true
+    },
+    "rich-fresh": {
+      "fixture": "rich-fixture.tsx",
+      "fresh": true,
+      "rich": true,
+      "cleanup": true
+    }
+  },
+  "additionalNativeDurationDeviationLimitSeconds": 0.096
+}

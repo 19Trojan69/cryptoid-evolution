@@ -1,0 +1,72 @@
+{
+  "successfulCases": 170,
+  "maximumAbsoluteNativeAuthoredDeviationSeconds": 0.04600000000000293,
+  "maximumCases": [
+    {
+      "block": "audio-block01",
+      "engine": "webkit",
+      "scene": "level-four",
+      "authoredSeconds": 25.49,
+      "nativeSeconds": 25.536,
+      "differenceSeconds": 0.04600000000000293
+    },
+    {
+      "block": "audio-block02",
+      "engine": "webkit",
+      "scene": "zeraveth",
+      "authoredSeconds": 25.61,
+      "nativeSeconds": 25.656,
+      "differenceSeconds": 0.045999999999999375
+    },
+    {
+      "block": "audio-block05",
+      "engine": "webkit",
+      "scene": "level-23",
+      "authoredSeconds": 17.81,
+      "nativeSeconds": 17.856,
+      "differenceSeconds": 0.04600000000000293
+    },
+    {
+      "block": "audio-block06",
+      "engine": "webkit",
+      "scene": "odravik-outro",
+      "authoredSeconds": 15.65,
+      "nativeSeconds": 15.696,
+      "differenceSeconds": 0.045999999999999375
+    }
+  ],
+  "archiveEvidence": [
+    {
+      "block": "audio-block01",
+      "archiveSha256": "da884ed50a1ccdceca375db800a25594392e264275f694c460bfa7f795feb77a",
+      "reportMemberSha256": "04b83d5a5d824d86616621f440dc13ae817201d80c5aff16406c00284d5c0b37"
+    },
+    {
+      "block": "audio-block02",
+      "archiveSha256": "f899edb364169a7c32245fe562cba7f36b62d5ef57be499bbc79881f628da80b",
+      "reportMemberSha256": "7f3613d01c93e37d282c7fa8fd19ffbec10ca7092b741d397ab397592b896f08"
+    },
+    {
+      "block": "audio-block03",
+      "archiveSha256": "5429a6460b5ff6d9287fca5d1d9ec66212adde20dde1fb74cb224e3bd5bb3eef",
+      "reportMemberSha256": "9aa9d7a48972a2fc736f1e4cd00d55609e3a62b79bc583fb8c5764ca400cea5f"
+    },
+    {
+      "block": "audio-block04",
+      "archiveSha256": "09bb92893a1bf993c32d1b00951cc6ecb334c4bb55db2312b01d25d6ce2af061",
+      "reportMemberSha256": "b3b6e5a2137cc8fa7af21309b6a620c0cd595595b30746793a31d6602b0b9c39"
+    },
+    {
+      "block": "audio-block05",
+      "archiveSha256": "3c4fec0b4b39833f1ee8fe7e16c9c9a30fd4477a9c6f067825fab063eb99b55d",
+      "reportMemberSha256": "2c87b3d40136696e0342054b120b3bc9b76d089a270bc251ec7e35b3eb9160b4"
+    },
+    {
+      "block": "audio-block06",
+      "archiveSha256": "929cc432ef18fb764ecfa6e8afee4f360c3151f2c2ecfc328a6737f3fdc4ec40",
+      "reportMemberSha256": "1400c445cb9bd37a465996e4337b0f6b9b5da3f0eff7b47d83bfbc969532c777"
+    }
+  ],
+  "additionalDiagnosticDurationGuardSeconds": 0.096,
+  "guardRationale": "Four48k MP3 frames (1152samples/frame) =0.096s, greater than observed0.046s maximum but below0.1s; compare against both full decoded and authored source duration. Original strict core predicates remain unchanged."
+}

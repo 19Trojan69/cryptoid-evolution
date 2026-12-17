@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "diagnosticOnly": true,
+  "mediaAcceptance": false,
+  "releaseAcceptance": false,
+  "files": [
+    {
+      "path": ".github/workflows/slate-audio-ab-diagnostic.yml",
+      "sha256": "5f41922a59adca356e3e62dbe840df75bf45d108b7f1ba7771489f7569291d00",
+      "bytes": 2185
+    },
+    {
+      "path": "verification/slate-audio-ab-20261217/README.md",
+      "sha256": "e62339247c6a2c497c30881411f351fb04b67cd49eb74df83eae4e5cb1c6f0d7",
+      "bytes": 4891
+    },
+    {
+      "path": "verification/slate-audio-ab-20261217/cleanup-fixture.tsx",
+      "sha256": "a3ad2261b182321bc56a131afdb479feb8b50661bf3213ef63345d89f5ff6bfd",
+      "bytes": 4104
+    },
+    {
+      "path": "verification/slate-audio-ab-20261217/duration-baseline.json",
+      "sha256": "e8152881e1c7ca3e519ee5db790f7725b7b7c63e6d88c886130ef5565f1ddbb7",
+      "bytes": 2668
+    },
+    {
+      "path": "verification/slate-audio-ab-20261217/expected-inputs.json",
+      "sha256": "bea1fae49a15a0719083fda25fc43d837022b5a80e2fee3d2ec06b68f37690f2",
+      "bytes": 5293
+    },
+    {
+      "path": "verification/slate-audio-ab-20261217/legacy-fixture.tsx",
+      "sha256": "88ad799075b3196a77877c8a1b8c95a554ebc7a716449b8a9d4fbc467cbe733a",
+      "bytes": 2907
+    },
+    {
+      "path": "verification/slate-audio-ab-20261217/original-assertions.txt",
+      "sha256": "be3e130e7a560f703319428ffaf3faea01973bea1692dae839bec0a85851a65c",
+      "bytes": 1620
+    },
+    {
+      "path": "verification/slate-audio-ab-20261217/rich-fixture.tsx",
+      "sha256": "5452e4882f84ed16110bce5b3a28ee339f58fe7aa684bbfff5e14cbb94c9ae68",
+      "bytes": 5865
+    },
+    {
+      "path": "verification/slate-audio-ab-20261217/rich-requests.mjs",
+      "sha256": "df471f999231611ec4698e1454523eff0762c51b6738f68ce16a4a301e12b502",
+      "bytes": 3351
+    },
+    {
+      "path": "verification/slate-audio-ab-20261217/run.mjs",
+      "sha256": "9f27c841b1433698c6fa5c81579ac4f998bac14c0b58b62ceda94b2e0834312c",
+      "bytes": 15620
+    }
+  ]
+}

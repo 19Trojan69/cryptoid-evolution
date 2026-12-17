@@ -67,6 +67,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/slate-audio-ab-diag-20261217": false,
       "codex/slate-block06-testnet-20261217": false,
       "codex/slate-block05-testnet-20261217": false,
       "codex/slate-block04-testnet-20261216": false,
