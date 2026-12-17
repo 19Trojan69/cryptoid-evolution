@@ -1,0 +1,12 @@
+{
+  "path": "frontend/package.json",
+  "baselineCandidate": "efeb6f147bad3b38d58d9ae40f9a4d573ba890d2",
+  "beforeSha256": "2a7c31da6e96f4dc96bd779c1b8ce7c00df26f9104b41418cdd5e2f36f017a7e",
+  "afterSha256": "41bbb8bfe9359378efb15fd119f127b1e00f1ac1a518f980530c3124e43eb7d8",
+  "singleExactTokenInsertion": true,
+  "beforeToken": "scripts/localization-browser-stall-diagnostic.test.mjs",
+  "afterToken": "scripts/localization-browser-stall-diagnostic.test.mjs scripts/localization-browser-locale-diagnostic.test.mjs",
+  "dependenciesUnchanged": true,
+  "allOtherFieldsAndBytesUnchanged": true,
+  "authorizesOtherPackageChange": false
+}

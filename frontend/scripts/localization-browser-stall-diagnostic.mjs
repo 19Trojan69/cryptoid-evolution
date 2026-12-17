@@ -6,6 +6,18 @@ export const galaxyTraceCategories = Object.freeze([
   'devtools.timeline', 'disabled-by-default-devtools.timeline.stack',
 ]);
 
+export const traceCollectorPolicies = Object.freeze({
+  'legacy-stacks-8m-3s': Object.freeze({ categories: galaxyTraceCategories, bufferKiB: 8192, flushMs: 3000 }),
+  'timeline-8m-3s': Object.freeze({ categories: Object.freeze(['devtools.timeline']), bufferKiB: 8192, flushMs: 3000 }),
+  'timeline-32m-8s': Object.freeze({ categories: Object.freeze(['devtools.timeline']), bufferKiB: 32768, flushMs: 8000 }),
+});
+
+export function resolveTraceCollectorPolicy(name) {
+  if (typeof name !== 'string' || !Object.hasOwn(traceCollectorPolicies, name))
+    throw Error('Unknown fixed diagnostic trace collector profile');
+  return traceCollectorPolicies[name];
+}
+
 const bounded = async (task, milliseconds, label) => {
   let timer;
   try {
@@ -72,19 +84,27 @@ export function summarizeBrowserTrace(buffer) {
  * Native CDP tracing is explicit opt-in; standard observation remains host-only.
  */
 export function createChromiumStallDiagnostic({ browser, directory, evidence = {},
-  traceRequested = false,
+  traceRequested = false, captureOnPending = true, collectorProfile,
   stallMs = 5000, commandMs = 1000, flushMs = 3000, sampleMs = 1000,
   maxTraceBytes = 16 * 1024 * 1024, sampleProcesses = readBrowserProcessSamples } = {}) {
   if (typeof traceRequested !== 'boolean') throw Error('Native Chromium tracing requires an explicit boolean request');
+  if (typeof captureOnPending !== 'boolean') throw Error('Pending trace capture policy requires an explicit boolean');
+  const policy = collectorProfile === undefined ? null : resolveTraceCollectorPolicy(collectorProfile);
+  const categories = policy?.categories ?? galaxyTraceCategories;
+  const bufferKiB = policy?.bufferKiB ?? 8192;
+  if (policy) flushMs = policy.flushMs;
   Object.assign(evidence, { kind: 'chromium-galaxy-scan-diagnostic-v1', diagnosticOnly: true,
     mode: traceRequested ? 'host-with-native-trace-requested' : 'host-only',
     changesVerdict: false, phase: null, phases: [], processSamples: [], errors: [],
-    trace: { requested: traceRequested, enabled: false,
-      categories: traceRequested ? [...galaxyTraceCategories] : [], bufferKiB: traceRequested ? 8192 : 0, started: false,
+    capturePolicy: captureOnPending ? 'pending-failure-or-finish' : 'failure-or-finish',
+    collectorProfile: collectorProfile ?? null,
+    trace: { requested: traceRequested, enabled: false, flushBudgetMs: flushMs, maxTraceBytes,
+      bufferUsage: policy ? { reportingIntervalMs: 1000, samples: 0, first: null, last: null, peakPercentFull: null, peakEventCount: null } : null,
+      categories: traceRequested ? [...categories] : [], bufferKiB: traceRequested ? bufferKiB : 0, started: false,
       disabledReason: traceRequested ? null : 'Native CDP tracing is opt-in; host observations remain active',
       saved: false, discarded: false, compressedBytes: 0, summary: null } });
   let client, startTask, captureTask, finishTask, stallTimer, heartbeat, stopped = false, finished = false;
-  let keepTrace = false, logBytes = 0, tracingCompleteListener;
+  let keepTrace = false, logBytes = 0, tracingCompleteListener, bufferUsageListener;
   const filename = path.join(directory, 'diagnostic.json');
   const errorRecord = (stage, error) => {
     if (evidence.errors.length < 24) evidence.errors.push({ stage, error: String(error), at: new Date().toISOString() });
@@ -124,6 +144,7 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
     const chunks = [];
     let handle, expired = false;
     const requireCurrent = () => { if (expired) throw Error('Trace flush already ended at its host boundary'); };
+    const flushStarted = performance.now();
     captureTask = bounded(async () => {
       const complete = new Promise(resolve => {
         tracingCompleteListener = resolve;
@@ -135,6 +156,7 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
       requireCurrent();
       handle = receipt.stream;
       if (!handle) throw Error('Trace completion did not provide a stream');
+      evidence.trace.completionReceipt = { dataLossOccurred: receipt.dataLossOccurred ?? null, streamProvided: Boolean(receipt.stream) };
       evidence.trace.dataLossOccurred = receipt.dataLossOccurred === true;
       if (keepTrace) {
         for (;;) {
@@ -158,6 +180,7 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
     }, flushMs, 'Independent Chromium trace flush').catch(error => {
       expired = true; errorRecord('trace-flush', error);
     }).finally(() => {
+      evidence.trace.flushElapsedMs = performance.now() - flushStarted;
       if (tracingCompleteListener) client.off('Tracing.tracingComplete', tracingCompleteListener);
       // The bounded task may outlive a timed-out CDP request. Never wait for it
       // during lifecycle termination; the owned browser process is closed there.
@@ -184,9 +207,20 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
           await bounded(() => client.detach(), commandMs, 'Late trace session detach');
           return;
         }
-        await client.send('Tracing.start', { transferMode: 'ReturnAsStream', streamFormat: 'json', streamCompression: 'gzip',
-          traceConfig: { recordMode: 'recordContinuously', traceBufferSizeInKb: 8192,
-            includedCategories: [...galaxyTraceCategories] } });
+        if (policy) {
+          bufferUsageListener = receipt => {
+            const row = { at: new Date().toISOString(), percentFull: receipt.percentFull ?? null,
+              eventCount: receipt.eventCount ?? null, value: receipt.value ?? null };
+            const usage = evidence.trace.bufferUsage;
+            usage.samples++; usage.first ??= row; usage.last = row;
+            if (Number.isFinite(row.percentFull)) usage.peakPercentFull = Math.max(usage.peakPercentFull ?? 0, row.percentFull);
+            if (Number.isFinite(row.eventCount)) usage.peakEventCount = Math.max(usage.peakEventCount ?? 0, row.eventCount);
+          };
+          client.on('Tracing.bufferUsage', bufferUsageListener);
+        }
+        await client.send('Tracing.start', { ...(policy ? { bufferUsageReportingInterval: 1000 } : {}), transferMode: 'ReturnAsStream', streamFormat: 'json', streamCompression: 'gzip',
+          traceConfig: { recordMode: 'recordContinuously', traceBufferSizeInKb: bufferKiB,
+            includedCategories: [...categories] } });
         if (expired || stopped) {
           await bounded(() => client.send('Tracing.end'), commandMs, 'Late trace stop').catch(() => {});
           await bounded(() => client.detach(), commandMs, 'Late trace session detach');
@@ -194,6 +228,7 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
         }
         evidence.trace.enabled = true;
         evidence.trace.started = true;
+        evidence.trace.startedAt = new Date().toISOString();
       }, commandMs, 'Chromium trace start').catch(error => {
         expired = true; errorRecord('trace-start', error);
       }).finally(() => {
@@ -210,7 +245,7 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
       if (evidence.phases.length > 128) evidence.phases.shift();
       log(observation); save();
       stallTimer = setTimeout(() => {
-        keepTrace = true;
+        if (captureOnPending) keepTrace = true;
         const observation = { phase, observedAt: new Date().toISOString(), thresholdMs: stallMs };
         if (!evidence.pending) evidence.pending = observation;
         else {
@@ -218,7 +253,7 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
           if (evidence.laterPending.length > 16) evidence.laterPending.shift();
         }
         sample('phase-pending'); save();
-        void capture('phase-pending');
+        if (captureOnPending) void capture('phase-pending');
       }, stallMs);
       stallTimer.unref();
     },
@@ -237,6 +272,7 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
       sample('finish'); evidence.observationStoppedAt = new Date().toISOString(); save();
       finishTask = (async () => {
         await capture(keepTrace ? 'scan-failed-or-slow' : 'scan-complete');
+        if (client && bufferUsageListener) client.off('Tracing.bufferUsage', bufferUsageListener);
         if (client) await bounded(() => client.detach(), commandMs, 'Trace session detach').catch(error => errorRecord('trace-detach', error));
         finished = true; evidence.finishedAt = new Date().toISOString();
         save();

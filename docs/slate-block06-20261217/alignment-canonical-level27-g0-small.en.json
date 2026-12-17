@@ -1,0 +1,998 @@
+{
+  "sourceSha256": "424a490960a3dda2b2ac5a7a977327562db658276114d4aa30cc091c30b5f0f4",
+  "scene": "level-27",
+  "slate": "078",
+  "groupIndex": 0,
+  "method": "ctranslate2-whisper-align",
+  "canonicalTextProvided": true,
+  "independentRecognition": false,
+  "arbitraryInterpolation": false,
+  "canonicalText": "The pilot is safe in a tow bay.",
+  "words": [
+    {
+      "expected": "The",
+      "word": "The",
+      "tokens": [
+        464
+      ],
+      "start": 118.4,
+      "end": 119.38000000000001,
+      "probability": 0.00016303792654071003
+    },
+    {
+      "expected": "pilot",
+      "word": "pilot",
+      "tokens": [
+        8022
+      ],
+      "start": 119.38000000000001,
+      "end": 119.62,
+      "probability": 0.9337379336357117
+    },
+    {
+      "expected": "is",
+      "word": "is",
+      "tokens": [
+        318
+      ],
+      "start": 119.62,
+      "end": 119.84,
+      "probability": 0.9950451850891113
+    },
+    {
+      "expected": "safe",
+      "word": "safe",
+      "tokens": [
+        3338
+      ],
+      "start": 119.84,
+      "end": 120.12,
+      "probability": 0.9932550191879272
+    },
+    {
+      "expected": "in",
+      "word": "in",
+      "tokens": [
+        287
+      ],
+      "start": 120.12,
+      "end": 120.32000000000001,
+      "probability": 0.9856941103935242
+    },
+    {
+      "expected": "a",
+      "word": "a",
+      "tokens": [
+        257
+      ],
+      "start": 120.32000000000001,
+      "end": 120.4,
+      "probability": 0.19928346574306488
+    },
+    {
+      "expected": "tow",
+      "word": "tow",
+      "tokens": [
+        6094
+      ],
+      "start": 120.4,
+      "end": 120.60000000000001,
+      "probability": 0.2541806399822235
+    },
+    {
+      "expected": "bay.",
+      "word": "bay.",
+      "tokens": [
+        15489,
+        13
+      ],
+      "start": 120.60000000000001,
+      "end": 120.82000000000001,
+      "probability": 0.8907870054244995
+    }
+  ],
+  "validation": {
+    "canonicalTokenMatch": true,
+    "allDurationsPositive": true,
+    "nonoverlapping": true,
+    "withinSourceWindow": true
+  },
+  "provenance": {
+    "model": "small.en",
+    "repo": "Systran/faster-whisper-small.en",
+    "revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+    "modelFiles": {
+      "vocabulary.txt": {
+        "sha256": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf",
+        "bytes": 422309,
+        "url": "https://huggingface.co/Systran/faster-whisper-small.en/resolve/d1d751a5f8271d482d14ca55d9e2deeebbae577f/vocabulary.txt",
+        "providerBlobId": "ee695b8d3e3c10d488304e04468efec4ca27554a",
+        "providerLfsSha256": null,
+        "providerVerified": true
+      },
+      "model.bin": {
+        "sha256": "62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a",
+        "bytes": 483545366,
+        "url": "https://huggingface.co/Systran/faster-whisper-small.en/resolve/d1d751a5f8271d482d14ca55d9e2deeebbae577f/model.bin",
+        "providerBlobId": "8ebf0973579cfb13f4536b674d0ba3c6aecbc169",
+        "providerLfsSha256": "62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a",
+        "providerVerified": true
+      },
+      "tokenizer.json": {
+        "sha256": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df",
+        "bytes": 2128466,
+        "url": "https://huggingface.co/Systran/faster-whisper-small.en/resolve/d1d751a5f8271d482d14ca55d9e2deeebbae577f/tokenizer.json",
+        "providerBlobId": "15d7bdf9ba25718ca2504eec6a8f02bc55af0a6a",
+        "providerLfsSha256": null,
+        "providerVerified": true
+      },
+      "config.json": {
+        "sha256": "666a9605530ac1f61fa8177f3702b4dacec9966749e42610839fcc32661d5fae",
+        "bytes": 2657,
+        "url": "https://huggingface.co/Systran/faster-whisper-small.en/resolve/d1d751a5f8271d482d14ca55d9e2deeebbae577f/config.json",
+        "providerBlobId": "ced3fd5bbb3e9f7664658065d2d36164712cf1d5",
+        "providerLfsSha256": null,
+        "providerVerified": true
+      }
+    },
+    "canonicalMap": "/workspace/scratch/7d53e0383ce5/block06-work/canonical/canonical-map.json",
+    "canonicalMapSha256": "05f5b27a4b5830edac865ce54f0426bef321d9d95f19dad2fb06d81750060e3f",
+    "canonicalScenePointer": "/scenes/6/timing/groups/0/words",
+    "sourceSampleRate": 48000,
+    "startSourceSample": 5683200,
+    "endSourceSample": 5822400,
+    "globalOffsetSeconds": 118.4,
+    "recognitionSampleRate": 16000,
+    "startAsrSample": 1894400,
+    "endAsrSample": 1940800,
+    "windowDurationSeconds": 2.9,
+    "inputAudioSha256": "956366d390644582d548bff5da43705da365fe2e14fa77a824cf48929a87ccab",
+    "inputConversion": "Original full source decoded float32 mono16k for analysis only, then exact continuous window samples; production audio unchanged",
+    "features": {
+      "shape": [
+        80,
+        291
+      ],
+      "sha256": "dcab4a14993468d75383f7235c96bbc1853f3da48af68829cabc611dd9fa38ad",
+      "nonPaddingFrames": 290,
+      "encoderInputShape": [
+        80,
+        3000
+      ],
+      "encoderInputSha256": "4974fb69a7b4bedbcbdd9f46ba2d8401aba3c3a7742cd012e7a57b3471c54f3b",
+      "featureExtractorConfig": {
+        "samplingRate": 16000,
+        "hopLength": 160,
+        "nFft": 400,
+        "nMels": 80
+      }
+    },
+    "alignmentConfig": {
+      "api": "ctranslate2.models.Whisper.align",
+      "device": "cpu",
+      "computeType": "int8",
+      "cpuThreads": 4,
+      "medianFilterWidth": 7,
+      "tokensPerSecond": 50,
+      "startSequence": [
+        50257
+      ],
+      "canonicalTextTokens": [
+        464,
+        8022,
+        318,
+        3338,
+        287,
+        257,
+        6094,
+        15489,
+        13
+      ],
+      "initialPrompt": null,
+      "hotwords": null,
+      "recognitionGenerateCalled": false,
+      "durationHeuristicsUsed": false,
+      "wordBoundaryInterpolation": false,
+      "punctuationMerge": "official faster_whisper.transcribe.merge_punctuations merges punctuation text/tokens only; acoustic lexical boundaries unchanged"
+    },
+    "nativeAlignmentPath": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        0,
+        17
+      ],
+      [
+        0,
+        18
+      ],
+      [
+        0,
+        19
+      ],
+      [
+        0,
+        20
+      ],
+      [
+        0,
+        21
+      ],
+      [
+        0,
+        22
+      ],
+      [
+        0,
+        23
+      ],
+      [
+        0,
+        24
+      ],
+      [
+        0,
+        25
+      ],
+      [
+        0,
+        26
+      ],
+      [
+        0,
+        27
+      ],
+      [
+        0,
+        28
+      ],
+      [
+        0,
+        29
+      ],
+      [
+        0,
+        30
+      ],
+      [
+        0,
+        31
+      ],
+      [
+        0,
+        32
+      ],
+      [
+        0,
+        33
+      ],
+      [
+        0,
+        34
+      ],
+      [
+        0,
+        35
+      ],
+      [
+        0,
+        36
+      ],
+      [
+        0,
+        37
+      ],
+      [
+        0,
+        38
+      ],
+      [
+        0,
+        39
+      ],
+      [
+        0,
+        40
+      ],
+      [
+        0,
+        41
+      ],
+      [
+        0,
+        42
+      ],
+      [
+        0,
+        43
+      ],
+      [
+        0,
+        44
+      ],
+      [
+        0,
+        45
+      ],
+      [
+        0,
+        46
+      ],
+      [
+        0,
+        47
+      ],
+      [
+        0,
+        48
+      ],
+      [
+        0,
+        49
+      ],
+      [
+        1,
+        49
+      ],
+      [
+        1,
+        50
+      ],
+      [
+        1,
+        51
+      ],
+      [
+        1,
+        52
+      ],
+      [
+        1,
+        53
+      ],
+      [
+        1,
+        54
+      ],
+      [
+        1,
+        55
+      ],
+      [
+        1,
+        56
+      ],
+      [
+        1,
+        57
+      ],
+      [
+        1,
+        58
+      ],
+      [
+        1,
+        59
+      ],
+      [
+        1,
+        60
+      ],
+      [
+        1,
+        61
+      ],
+      [
+        2,
+        61
+      ],
+      [
+        2,
+        62
+      ],
+      [
+        2,
+        63
+      ],
+      [
+        2,
+        64
+      ],
+      [
+        2,
+        65
+      ],
+      [
+        2,
+        66
+      ],
+      [
+        2,
+        67
+      ],
+      [
+        2,
+        68
+      ],
+      [
+        2,
+        69
+      ],
+      [
+        2,
+        70
+      ],
+      [
+        2,
+        71
+      ],
+      [
+        2,
+        72
+      ],
+      [
+        3,
+        72
+      ],
+      [
+        3,
+        73
+      ],
+      [
+        3,
+        74
+      ],
+      [
+        3,
+        75
+      ],
+      [
+        3,
+        76
+      ],
+      [
+        3,
+        77
+      ],
+      [
+        3,
+        78
+      ],
+      [
+        3,
+        79
+      ],
+      [
+        3,
+        80
+      ],
+      [
+        3,
+        81
+      ],
+      [
+        3,
+        82
+      ],
+      [
+        3,
+        83
+      ],
+      [
+        3,
+        84
+      ],
+      [
+        3,
+        85
+      ],
+      [
+        3,
+        86
+      ],
+      [
+        4,
+        86
+      ],
+      [
+        4,
+        87
+      ],
+      [
+        4,
+        88
+      ],
+      [
+        4,
+        89
+      ],
+      [
+        4,
+        90
+      ],
+      [
+        4,
+        91
+      ],
+      [
+        4,
+        92
+      ],
+      [
+        4,
+        93
+      ],
+      [
+        4,
+        94
+      ],
+      [
+        4,
+        95
+      ],
+      [
+        4,
+        96
+      ],
+      [
+        5,
+        96
+      ],
+      [
+        5,
+        97
+      ],
+      [
+        5,
+        98
+      ],
+      [
+        5,
+        99
+      ],
+      [
+        5,
+        100
+      ],
+      [
+        6,
+        100
+      ],
+      [
+        6,
+        101
+      ],
+      [
+        6,
+        102
+      ],
+      [
+        6,
+        103
+      ],
+      [
+        6,
+        104
+      ],
+      [
+        6,
+        105
+      ],
+      [
+        6,
+        106
+      ],
+      [
+        6,
+        107
+      ],
+      [
+        6,
+        108
+      ],
+      [
+        6,
+        109
+      ],
+      [
+        6,
+        110
+      ],
+      [
+        7,
+        110
+      ],
+      [
+        7,
+        111
+      ],
+      [
+        7,
+        112
+      ],
+      [
+        7,
+        113
+      ],
+      [
+        7,
+        114
+      ],
+      [
+        7,
+        115
+      ],
+      [
+        7,
+        116
+      ],
+      [
+        7,
+        117
+      ],
+      [
+        7,
+        118
+      ],
+      [
+        7,
+        119
+      ],
+      [
+        7,
+        120
+      ],
+      [
+        7,
+        121
+      ],
+      [
+        8,
+        121
+      ],
+      [
+        8,
+        122
+      ],
+      [
+        8,
+        123
+      ],
+      [
+        8,
+        124
+      ],
+      [
+        8,
+        125
+      ],
+      [
+        8,
+        126
+      ],
+      [
+        8,
+        127
+      ],
+      [
+        8,
+        128
+      ],
+      [
+        8,
+        129
+      ],
+      [
+        8,
+        130
+      ],
+      [
+        8,
+        131
+      ],
+      [
+        8,
+        132
+      ],
+      [
+        8,
+        133
+      ],
+      [
+        8,
+        134
+      ],
+      [
+        8,
+        135
+      ],
+      [
+        8,
+        136
+      ],
+      [
+        8,
+        137
+      ],
+      [
+        8,
+        138
+      ],
+      [
+        8,
+        139
+      ],
+      [
+        8,
+        140
+      ],
+      [
+        8,
+        141
+      ],
+      [
+        8,
+        142
+      ],
+      [
+        8,
+        143
+      ],
+      [
+        8,
+        144
+      ],
+      [
+        9,
+        144
+      ]
+    ],
+    "nativeTextTokenProbabilities": [
+      0.00016303792654071003,
+      0.9337379336357117,
+      0.9950451850891113,
+      0.9932550191879272,
+      0.9856941103935242,
+      0.19928346574306488,
+      0.2541806399822235,
+      0.8907870054244995,
+      0.8776564002037048
+    ],
+    "nativeLocalDtwWords": [
+      {
+        "word": "The",
+        "tokens": [
+          464
+        ],
+        "start": 0.0,
+        "end": 0.98,
+        "probability": 0.00016303792654071003
+      },
+      {
+        "word": " pilot",
+        "tokens": [
+          8022
+        ],
+        "start": 0.98,
+        "end": 1.22,
+        "probability": 0.9337379336357117
+      },
+      {
+        "word": " is",
+        "tokens": [
+          318
+        ],
+        "start": 1.22,
+        "end": 1.44,
+        "probability": 0.9950451850891113
+      },
+      {
+        "word": " safe",
+        "tokens": [
+          3338
+        ],
+        "start": 1.44,
+        "end": 1.72,
+        "probability": 0.9932550191879272
+      },
+      {
+        "word": " in",
+        "tokens": [
+          287
+        ],
+        "start": 1.72,
+        "end": 1.92,
+        "probability": 0.9856941103935242
+      },
+      {
+        "word": " a",
+        "tokens": [
+          257
+        ],
+        "start": 1.92,
+        "end": 2.0,
+        "probability": 0.19928346574306488
+      },
+      {
+        "word": " tow",
+        "tokens": [
+          6094
+        ],
+        "start": 2.0,
+        "end": 2.2,
+        "probability": 0.2541806399822235
+      },
+      {
+        "word": " bay",
+        "tokens": [
+          15489
+        ],
+        "start": 2.2,
+        "end": 2.42,
+        "probability": 0.8907870054244995
+      },
+      {
+        "word": ".",
+        "tokens": [
+          13
+        ],
+        "start": 2.42,
+        "end": 2.88,
+        "probability": 0.8776564002037048
+      }
+    ],
+    "mergedLocalWords": [
+      {
+        "word": "The",
+        "tokens": [
+          464
+        ],
+        "start": 0.0,
+        "end": 0.98,
+        "probability": 0.00016303792654071003
+      },
+      {
+        "word": " pilot",
+        "tokens": [
+          8022
+        ],
+        "start": 0.98,
+        "end": 1.22,
+        "probability": 0.9337379336357117
+      },
+      {
+        "word": " is",
+        "tokens": [
+          318
+        ],
+        "start": 1.22,
+        "end": 1.44,
+        "probability": 0.9950451850891113
+      },
+      {
+        "word": " safe",
+        "tokens": [
+          3338
+        ],
+        "start": 1.44,
+        "end": 1.72,
+        "probability": 0.9932550191879272
+      },
+      {
+        "word": " in",
+        "tokens": [
+          287
+        ],
+        "start": 1.72,
+        "end": 1.92,
+        "probability": 0.9856941103935242
+      },
+      {
+        "word": " a",
+        "tokens": [
+          257
+        ],
+        "start": 1.92,
+        "end": 2.0,
+        "probability": 0.19928346574306488
+      },
+      {
+        "word": " tow",
+        "tokens": [
+          6094
+        ],
+        "start": 2.0,
+        "end": 2.2,
+        "probability": 0.2541806399822235
+      },
+      {
+        "word": " bay.",
+        "tokens": [
+          15489,
+          13
+        ],
+        "start": 2.2,
+        "end": 2.42,
+        "probability": 0.8907870054244995
+      }
+    ],
+    "timestampConversion": "Exact known window offset added to native DTW lexical word boundaries; no arbitrary split or duration interpolation",
+    "versions": {
+      "faster-whisper": "1.2.1",
+      "ctranslate2": "4.9.3",
+      "numpy": "2.3.5",
+      "tokenizers": "0.23.3"
+    },
+    "scriptSha256": "1ef9d59a628cfcc319ee927e2bc21f831b8a4a9000336ee58cbe24467d7515ee",
+    "createdAtUtc": "2026-12-17T11:25:55.734433+00:00",
+    "elapsedSeconds": 4.519150495529175,
+    "officialApiDocumentation": "https://opennmt.net/CTranslate2/python/ctranslate2.models.Whisper.html#ctranslate2.models.Whisper.align"
+  },
+  "limitations": "Canonical-assisted model acoustic alignment estimates; cannot establish human audibility, exact phonetic truth or device/browser acceptance. Independent raw ASRs are retained separately."
+}

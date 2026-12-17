@@ -1,0 +1,1187 @@
+{
+  "status": "human-hearing-approval-open",
+  "allCanonicalTextPreserved": true,
+  "originalSourcePreserved": true,
+  "timesAreApproximateOriginalSourceSeconds": true,
+  "automaticRecognitionIsNotListeningApproval": true,
+  "previousHearingReferences": [
+    {
+      "block": "01",
+      "source": "Existing project Page",
+      "findings": [
+        "Slate011 original04:31 and ambiguous earlier note Und Farifat remain open"
+      ]
+    },
+    {
+      "block": "03",
+      "source": "docs/slate-block04-20261216/hearing-review.json",
+      "findings": [
+        {
+          "slate": 30,
+          "originalSeconds": [
+            69.5,
+            72.0
+          ],
+          "canonical": "A trainee"
+        },
+        {
+          "slate": 39,
+          "originalSeconds": [
+            222.8,
+            223.3
+          ],
+          "canonical": "at a port"
+        },
+        {
+          "slate": 40,
+          "originalSeconds": [
+            245.5,
+            247.8
+          ],
+          "canonical": "in date order"
+        },
+        {
+          "slate": 41,
+          "originalSeconds": [
+            267,
+            272
+          ],
+          "canonical": "her mechanical clock’s reading"
+        }
+      ]
+    },
+    {
+      "block": "04",
+      "source": "docs/slate-block04-20261216/hearing-review.json",
+      "sha256": "3d93b93f4986ed33ce68ff6cd23344c033814c8edb8040aafe1df4fe829351ff",
+      "findings": [
+        {
+          "slate": 45,
+          "originalSeconds": [
+            71.7,
+            73.7
+          ],
+          "canonical": "Both received the same demand.",
+          "automaticEvidence": "Full small/base recognize receive; focused small recognizes received.",
+          "priority": "priority",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 46,
+          "originalSeconds": [
+            79.4,
+            81.7
+          ],
+          "canonical": "Rhazvorn, the Key Gaoler.",
+          "automaticEvidence": "Fictional name and title: goer/golem/killer in automatic recognition; supplied script unchanged.",
+          "priority": "priority",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 48,
+          "originalSeconds": [
+            122.3,
+            123.4
+          ],
+          "canonical": "a full stockroom.",
+          "automaticEvidence": "Base recognizes stock room (orthographic compound); small recognizes stock roll.",
+          "priority": "priority",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 50,
+          "originalSeconds": [
+            158.2,
+            159.5
+          ],
+          "canonical": "Two supply centers used the same photograph",
+          "automaticEvidence": "Both full recognizers and focused small render use instead of used.",
+          "priority": "priority",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 51,
+          "originalSeconds": [
+            179.4,
+            180.6
+          ],
+          "canonical": "issued the conflicting pages.",
+          "automaticEvidence": "Full base recognizes issued; full and focused small render eschewed.",
+          "priority": "priority",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 56,
+          "originalSeconds": [
+            280.7,
+            285.9
+          ],
+          "canonical": "The tug’s original time stamp is still in his logbook.",
+          "automaticEvidence": "Small recognizes Tuck’s, base tug’s; both recognize timestamp as a compound. Seven constrained acoustic timestamps are separately marked.",
+          "priority": "priority",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 43,
+          "originalSeconds": [
+            31.4,
+            32.3
+          ],
+          "canonical": "his station time.",
+          "automaticEvidence": "Base recognizes a station time; small retains his.",
+          "priority": "model-disagreement",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 45,
+          "originalSeconds": [
+            62.3,
+            63.2
+          ],
+          "canonical": "The clinic’s staff",
+          "automaticEvidence": "Base clinic staff; small clinic’s staff.",
+          "priority": "model-disagreement",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 48,
+          "originalSeconds": [
+            124.4,
+            125.7
+          ],
+          "canonical": "The crew has counted two medicine crates.",
+          "automaticEvidence": "Base is counting; full and focused small has counted.",
+          "priority": "model-disagreement",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 50,
+          "originalSeconds": [
+            154.3,
+            155.6
+          ],
+          "canonical": "The depot has sent medicine",
+          "automaticEvidence": "Base is sent; small has sent.",
+          "priority": "model-disagreement",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 54,
+          "originalSeconds": [
+            235.3,
+            236.2
+          ],
+          "canonical": "This sender will open",
+          "automaticEvidence": "Base The sender; small This sender.",
+          "priority": "model-disagreement",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 55,
+          "originalSeconds": [
+            247.2,
+            248.1
+          ],
+          "canonical": "the False Rescuer.",
+          "automaticEvidence": "Base false rescue; small False Rescuer.",
+          "priority": "model-disagreement",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 55,
+          "originalSeconds": [
+            253.3,
+            254.4
+          ],
+          "canonical": "Its docking bay has tracking gear",
+          "automaticEvidence": "Base is tracking gear; small has tracking gear.",
+          "priority": "model-disagreement",
+          "status": "review-with-user"
+        }
+      ]
+    },
+    {
+      "block": "05",
+      "source": "docs/slate-block05-20261217/hearing-review.json",
+      "sha256": "f490e1d26d8384a9963bf5c17732c614d6b815105af78888c7c3b532be5bb0ae",
+      "status": "All previous observations remain open for END round; no new listening claim",
+      "findings": [
+        {
+          "slate": 58,
+          "originalSeconds": [
+            23.6,
+            24.2
+          ],
+          "canonical": "Vorathen,",
+          "automaticEvidence": "Small Vorethan/base Vorethon; fictional-name spelling cannot establish pronunciation.",
+          "priority": "secondary",
+          "kind": "independent-model-disagreement",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "clipSeconds": [
+            3.0,
+            3.6
+          ]
+        },
+        {
+          "slate": 58,
+          "originalSeconds": [
+            37.0,
+            37.85
+          ],
+          "canonical": "Vorathen’s",
+          "automaticEvidence": "Both models render differing proper-name spelling; canonical text unchanged.",
+          "priority": "secondary",
+          "kind": "independent-model-disagreement",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "clipSeconds": [
+            16.4,
+            17.25
+          ]
+        },
+        {
+          "slate": 60,
+          "originalSeconds": [
+            65.1,
+            65.8
+          ],
+          "canonical": "private berths",
+          "automaticEvidence": "Base births/small berths; orthographic homophone difference, not proof of wrong spoken audio.",
+          "priority": "secondary",
+          "kind": "independent-model-disagreement",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "clipSeconds": [
+            7.27,
+            7.97
+          ]
+        },
+        {
+          "slate": 61,
+          "originalSeconds": [
+            79.1,
+            80.0
+          ],
+          "canonical": "Drazkell,",
+          "automaticEvidence": "Small Draskill/base Drasko; proper-name spelling uncertainty.",
+          "priority": "secondary",
+          "kind": "independent-model-disagreement",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "clipSeconds": [
+            2.72,
+            3.62
+          ]
+        },
+        {
+          "slate": 62,
+          "originalSeconds": [
+            111.9,
+            112.7
+          ],
+          "canonical": "Drazkell.",
+          "automaticEvidence": "Small Draskill/base Drasko; proper-name spelling uncertainty.",
+          "priority": "secondary",
+          "kind": "independent-model-disagreement",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "clipSeconds": [
+            12.78,
+            13.58
+          ]
+        },
+        {
+          "slate": 63,
+          "originalSeconds": [
+            119.7,
+            120.3
+          ],
+          "canonical": "her duty roster.",
+          "automaticEvidence": "Both full independent models render a instead of her.",
+          "priority": "priority",
+          "kind": "independent-model-disagreement",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "clipSeconds": [
+            2.51,
+            3.11
+          ]
+        },
+        {
+          "slate": 63,
+          "originalSeconds": [
+            123.7,
+            124.3
+          ],
+          "canonical": "cargo bays.",
+          "automaticEvidence": "Base base/small bays; homophone/ending recognition difference.",
+          "priority": "secondary",
+          "kind": "independent-model-disagreement",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "clipSeconds": [
+            6.51,
+            7.11
+          ]
+        },
+        {
+          "slate": 64,
+          "originalSeconds": [
+            137.9,
+            138.5
+          ],
+          "canonical": "as passed.",
+          "automaticEvidence": "Both independent models render has instead of as.",
+          "priority": "priority",
+          "kind": "independent-model-disagreement",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "clipSeconds": [
+            5.9,
+            6.5
+          ]
+        },
+        {
+          "slate": 65,
+          "originalSeconds": [
+            158.3,
+            159.6
+          ],
+          "canonical": "A records ship",
+          "automaticEvidence": "Both independent models render record instead of records.",
+          "priority": "priority",
+          "kind": "independent-model-disagreement",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "clipSeconds": [
+            6.54,
+            7.84
+          ]
+        },
+        {
+          "slate": 67,
+          "originalSeconds": [
+            186.4,
+            187.4
+          ],
+          "canonical": "Valdrek,",
+          "automaticEvidence": "Base Valdric/small Valdrek; proper-name spelling difference.",
+          "priority": "secondary",
+          "kind": "independent-model-disagreement",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "clipSeconds": [
+            2.5,
+            3.5
+          ]
+        },
+        {
+          "slate": 67,
+          "originalSeconds": [
+            200.7,
+            201.7
+          ],
+          "canonical": "Valdrek’s",
+          "automaticEvidence": "Base Valdric’s/small Valdrek’s; group uses positive base word times because small opening Disable has zero duration.",
+          "priority": "secondary",
+          "kind": "independent-model-disagreement",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "clipSeconds": [
+            16.8,
+            17.8
+          ]
+        },
+        {
+          "slate": 68,
+          "originalSeconds": [
+            207.8,
+            208.4
+          ],
+          "canonical": "Valdrek",
+          "automaticEvidence": "Base Valdric/small Valdrek; proper-name spelling difference.",
+          "priority": "secondary",
+          "kind": "independent-model-disagreement",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "clipSeconds": [
+            5.19,
+            5.79
+          ]
+        },
+        {
+          "slate": 69,
+          "originalSeconds": [
+            219.8,
+            220.4
+          ],
+          "canonical": "display showed",
+          "automaticEvidence": "Base displays/small display; ending recognition difference.",
+          "priority": "secondary",
+          "kind": "independent-model-disagreement",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "clipSeconds": [
+            1.51,
+            2.11
+          ]
+        },
+        {
+          "slate": 70,
+          "originalSeconds": [
+            237.6,
+            238.4
+          ],
+          "canonical": "Korzeth,",
+          "automaticEvidence": "Base Corzeth/small Korzeth; proper-name spelling difference.",
+          "priority": "secondary",
+          "kind": "independent-model-disagreement",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "clipSeconds": [
+            2.52,
+            3.32
+          ]
+        },
+        {
+          "slate": 70,
+          "originalSeconds": [
+            251.0,
+            251.7
+          ],
+          "canonical": "Korzeth",
+          "automaticEvidence": "Base Corzeth/small Korzeth; proper-name spelling difference.",
+          "priority": "secondary",
+          "kind": "independent-model-disagreement",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "clipSeconds": [
+            15.92,
+            16.62
+          ]
+        },
+        {
+          "slate": 71,
+          "originalSeconds": [
+            267.6,
+            268.3
+          ],
+          "canonical": "a signed delivery receipt",
+          "automaticEvidence": "Both independent models render sign instead of signed.",
+          "priority": "priority",
+          "kind": "independent-model-disagreement",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "clipSeconds": [
+            12.13,
+            12.83
+          ]
+        },
+        {
+          "slate": 71,
+          "originalSeconds": [
+            277.26,
+            278.66
+          ],
+          "description": "Unconfirmed model-only phrase in the complete original ending; no additional canonical speech is adopted",
+          "automaticEvidence": "Small emits For more information on Korzeth, visit Korzeth.com. Segment no_speech_prob0.9608452916; first For probability0.0008892569; seven subsequent tokens have zero duration at278.66s. Base emits no corresponding phrase. This suggests a possible recognition artifact but does not establish what is personally audible.",
+          "priority": "priority",
+          "kind": "unconfirmed-noncanonical-tail-recognition",
+          "status": "review-with-user",
+          "listeningClaim": false,
+          "canonicalTextUnchanged": true,
+          "sourceTailUnattenuated": true,
+          "clipSeconds": [
+            21.79,
+            23.19
+          ]
+        }
+      ]
+    }
+  ],
+  "block06": [
+    {
+      "slate": 72,
+      "scene": "level-25",
+      "groupIndex": 2,
+      "canonical": "asked",
+      "modelEvidence": {
+        "small.en": {
+          "word": "ask",
+          "mapping": "substitution",
+          "start": 12.2,
+          "end": 12.4,
+          "probability": 0.7818123698234558
+        },
+        "base.en": {
+          "word": "ask",
+          "mapping": "substitution",
+          "start": 12.14,
+          "end": 12.32,
+          "probability": 0.7820727229118347
+        }
+      },
+      "priority": "priority",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        12.14,
+        12.4
+      ],
+      "automaticEvidence": "small.en: ask (substitution); base.en: ask (substitution)",
+      "clipSeconds": [
+        12.14,
+        12.4
+      ],
+      "wholeVerifiedClip": "level-25-briefing.mp3",
+      "clipSha256": "0f3de601a99224331411be374469cdf482ede62fb0b08993d4cbee7253e2093b"
+    },
+    {
+      "slate": 73,
+      "scene": "thervoss",
+      "groupIndex": 0,
+      "canonical": "Thervoss,",
+      "modelEvidence": {
+        "small.en": {
+          "word": "Thervos,",
+          "mapping": "substitution",
+          "start": 22.32,
+          "end": 22.78,
+          "probability": 0.7182430326938629
+        },
+        "base.en": {
+          "word": "Thervos,",
+          "mapping": "substitution",
+          "start": 22.26,
+          "end": 22.64,
+          "probability": 0.5848685701688131
+        }
+      },
+      "priority": "secondary",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        22.26,
+        22.78
+      ],
+      "automaticEvidence": "small.en: Thervos, (substitution); base.en: Thervos, (substitution)",
+      "clipSeconds": [
+        1.19,
+        1.71
+      ],
+      "wholeVerifiedClip": "level-25-intro.mp3",
+      "clipSha256": "8826eaae09776277c402854bb6659faf0e7058edfe8c6d48a2d3d720d824af55"
+    },
+    {
+      "slate": 73,
+      "scene": "thervoss",
+      "groupIndex": 1,
+      "canonical": "a",
+      "modelEvidence": {
+        "base.en": {
+          "word": "his",
+          "mapping": "substitution",
+          "start": 26.98,
+          "end": 27.14,
+          "probability": 0.6495665907859802
+        }
+      },
+      "priority": "secondary",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        26.98,
+        27.22
+      ],
+      "automaticEvidence": "base.en: his (substitution)",
+      "clipSeconds": [
+        5.91,
+        6.15
+      ],
+      "wholeVerifiedClip": "level-25-intro.mp3",
+      "clipSha256": "8826eaae09776277c402854bb6659faf0e7058edfe8c6d48a2d3d720d824af55"
+    },
+    {
+      "slate": 73,
+      "scene": "thervoss",
+      "groupIndex": 5,
+      "canonical": "Thervoss’s",
+      "modelEvidence": {
+        "small.en": {
+          "word": "Thervos's",
+          "mapping": "substitution",
+          "start": 41.64,
+          "end": 42.34,
+          "probability": 0.3429665225557983
+        },
+        "base.en": {
+          "word": "Thervos's",
+          "mapping": "substitution",
+          "start": 41.58,
+          "end": 42.24,
+          "probability": 0.3243671508971602
+        }
+      },
+      "priority": "secondary",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        41.58,
+        42.34
+      ],
+      "automaticEvidence": "small.en: Thervos's (substitution); base.en: Thervos's (substitution)",
+      "clipSeconds": [
+        20.51,
+        21.27
+      ],
+      "wholeVerifiedClip": "level-25-intro.mp3",
+      "clipSha256": "8826eaae09776277c402854bb6659faf0e7058edfe8c6d48a2d3d720d824af55"
+    },
+    {
+      "slate": 76,
+      "scene": "akraveth",
+      "groupIndex": 1,
+      "canonical": "Akraveth,",
+      "modelEvidence": {
+        "small.en": {
+          "word": "Akravith,",
+          "mapping": "substitution",
+          "start": 81.84,
+          "end": 82.44,
+          "probability": 0.4791105364759763
+        },
+        "base.en": {
+          "word": "Akravith,",
+          "mapping": "substitution",
+          "start": 81.72,
+          "end": 82.28,
+          "probability": 0.34477881497393054
+        }
+      },
+      "priority": "secondary",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        81.72,
+        82.44
+      ],
+      "automaticEvidence": "small.en: Akravith, (substitution); base.en: Akravith, (substitution)",
+      "clipSeconds": [
+        2.97,
+        3.69
+      ],
+      "wholeVerifiedClip": "level-26-intro.mp3",
+      "clipSha256": "d5291be31d958291dbb6bc2d0ce82ac16d57b3530e49f0d58f3a7a4c81875fb6"
+    },
+    {
+      "slate": 76,
+      "scene": "akraveth",
+      "groupIndex": 2,
+      "canonical": "advisers",
+      "modelEvidence": {
+        "small.en": {
+          "word": "advisors",
+          "mapping": "substitution",
+          "start": 85.02,
+          "end": 85.44,
+          "probability": 0.5631555914878845
+        }
+      },
+      "priority": "secondary",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        84.98,
+        85.44
+      ],
+      "automaticEvidence": "small.en: advisors (substitution)",
+      "clipSeconds": [
+        6.23,
+        6.69
+      ],
+      "wholeVerifiedClip": "level-26-intro.mp3",
+      "clipSha256": "d5291be31d958291dbb6bc2d0ce82ac16d57b3530e49f0d58f3a7a4c81875fb6"
+    },
+    {
+      "slate": 76,
+      "scene": "akraveth",
+      "groupIndex": 3,
+      "canonical": "lists",
+      "modelEvidence": {
+        "base.en": {
+          "word": "list",
+          "mapping": "substitution",
+          "start": 92.0,
+          "end": 92.18,
+          "probability": 0.6931712627410889
+        }
+      },
+      "priority": "secondary",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        92.0,
+        92.28
+      ],
+      "automaticEvidence": "base.en: list (substitution)",
+      "clipSeconds": [
+        13.25,
+        13.53
+      ],
+      "wholeVerifiedClip": "level-26-intro.mp3",
+      "clipSha256": "d5291be31d958291dbb6bc2d0ce82ac16d57b3530e49f0d58f3a7a4c81875fb6"
+    },
+    {
+      "slate": 76,
+      "scene": "akraveth",
+      "groupIndex": 5,
+      "canonical": "Akraveth",
+      "modelEvidence": {
+        "small.en": {
+          "word": "Akravith",
+          "mapping": "substitution",
+          "start": 98.42,
+          "end": 98.94,
+          "probability": 0.9242390791575114
+        },
+        "base.en": {
+          "word": "Akravith",
+          "mapping": "substitution",
+          "start": 98.28,
+          "end": 98.92,
+          "probability": 0.9590553840001425
+        }
+      },
+      "priority": "secondary",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        98.28,
+        98.94
+      ],
+      "automaticEvidence": "small.en: Akravith (substitution); base.en: Akravith (substitution)",
+      "clipSeconds": [
+        19.53,
+        20.19
+      ],
+      "wholeVerifiedClip": "level-26-intro.mp3",
+      "clipSha256": "d5291be31d958291dbb6bc2d0ce82ac16d57b3530e49f0d58f3a7a4c81875fb6"
+    },
+    {
+      "slate": 76,
+      "scene": "akraveth",
+      "groupIndex": 5,
+      "canonical": "lane.",
+      "modelEvidence": {
+        "base.en": {
+          "word": "light.",
+          "mapping": "substitution",
+          "start": 99.74,
+          "end": 100.0,
+          "probability": 0.24591326713562012
+        }
+      },
+      "priority": "secondary",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        99.74,
+        100.08
+      ],
+      "automaticEvidence": "base.en: light. (substitution)",
+      "clipSeconds": [
+        20.99,
+        21.33
+      ],
+      "wholeVerifiedClip": "level-26-intro.mp3",
+      "clipSha256": "d5291be31d958291dbb6bc2d0ce82ac16d57b3530e49f0d58f3a7a4c81875fb6"
+    },
+    {
+      "slate": 77,
+      "scene": "akraveth-outro",
+      "groupIndex": 2,
+      "canonical": "Akraveth",
+      "modelEvidence": {
+        "small.en": {
+          "word": "Akravith",
+          "mapping": "substitution",
+          "start": 109.82,
+          "end": 110.3,
+          "probability": 0.3123604866365592
+        },
+        "base.en": {
+          "word": "Akravith",
+          "mapping": "substitution",
+          "start": 109.76,
+          "end": 110.28,
+          "probability": 0.39301387740609545
+        }
+      },
+      "priority": "secondary",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        109.76,
+        110.3
+      ],
+      "automaticEvidence": "small.en: Akravith (substitution); base.en: Akravith (substitution)",
+      "clipSeconds": [
+        9.09,
+        9.63
+      ],
+      "wholeVerifiedClip": "level-26-outro.mp3",
+      "clipSha256": "3e573b9c77897824a232f00e2812aded960223faa2b8404614b71938e8e5a8a4"
+    },
+    {
+      "slate": 78,
+      "scene": "level-27",
+      "groupIndex": 0,
+      "canonical": "The pilot is safe in a tow bay.",
+      "originalSeconds": [
+        118.98,
+        120.8
+      ],
+      "priority": "priority",
+      "kind": "merged-raw-recognition-with-transcript-assisted-acoustic-timing",
+      "automaticEvidence": "Full small.en emits in Atobe.; full base.en emits in a Tobey.; additional prompt-free context runs including medium.en retain the merge. Entire eight-word target group uses saved neighboring-context base.en native CT2 acoustic alignment, not independent recognition or arbitrary interpolation. tow120.34–120.52 / bay120.52–120.76 are machine boundary estimates; canonical text supplied only to acoustic alignment.",
+      "acousticEvidenceFile": "alignment-canonical-context-level27-g0-base.en.json",
+      "acousticEvidenceSha256": "23e56daf45960a8dbd75c4a5b13d6e0d2e12a191277ee6f46bda01c9c5072ffb",
+      "canonicalTextProvided": true,
+      "independentRecognition": false,
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "clipSeconds": [
+        0.65,
+        2.47
+      ],
+      "wholeVerifiedClip": "level-27-briefing.mp3",
+      "clipSha256": "3a809b932bc1e7063b7211c069153342d1444e6be064253a4f132e39ef90a7e6"
+    },
+    {
+      "slate": 79,
+      "scene": "zelkharn",
+      "groupIndex": 0,
+      "canonical": "Zelkharn,",
+      "modelEvidence": {
+        "small.en": {
+          "word": "Zelkarn,",
+          "mapping": "substitution",
+          "start": 137.18,
+          "end": 137.62,
+          "probability": 0.5653578837712606
+        },
+        "base.en": {
+          "word": "Zelkarn,",
+          "mapping": "substitution",
+          "start": 137.06,
+          "end": 137.58,
+          "probability": 0.5641793198883533
+        }
+      },
+      "priority": "secondary",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        137.06,
+        137.62
+      ],
+      "automaticEvidence": "small.en: Zelkarn, (substitution); base.en: Zelkarn, (substitution)",
+      "clipSeconds": [
+        1.35,
+        1.91
+      ],
+      "wholeVerifiedClip": "level-27-intro.mp3",
+      "clipSha256": "e74a47314191791c899df795e1de40ba1ebf4d17c8073000399cd3447d812388"
+    },
+    {
+      "slate": 79,
+      "scene": "zelkharn",
+      "groupIndex": 1,
+      "canonical": "flying.",
+      "modelEvidence": {
+        "small.en": {
+          "word": "fly.",
+          "mapping": "substitution",
+          "start": 142.22,
+          "end": 142.58,
+          "probability": 0.6643052697181702
+        },
+        "base.en": {
+          "word": "fly.",
+          "mapping": "substitution",
+          "start": 142.14,
+          "end": 142.44,
+          "probability": 0.9276019930839539
+        }
+      },
+      "priority": "priority",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        142.14,
+        142.58
+      ],
+      "automaticEvidence": "small.en: fly. (substitution); base.en: fly. (substitution)",
+      "clipSeconds": [
+        6.43,
+        6.87
+      ],
+      "wholeVerifiedClip": "level-27-intro.mp3",
+      "clipSha256": "e74a47314191791c899df795e1de40ba1ebf4d17c8073000399cd3447d812388"
+    },
+    {
+      "slate": 82,
+      "scene": "odravik",
+      "groupIndex": 1,
+      "canonical": "Odravik,",
+      "modelEvidence": {
+        "small.en": {
+          "word": "Odrovic,",
+          "mapping": "substitution",
+          "start": 188.84,
+          "end": 189.24,
+          "probability": 0.5778232216835022
+        },
+        "base.en": {
+          "word": "Odrovic,",
+          "mapping": "substitution",
+          "start": 188.64,
+          "end": 189.2,
+          "probability": 0.5045853058497111
+        }
+      },
+      "priority": "secondary",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        188.64,
+        189.24
+      ],
+      "automaticEvidence": "small.en: Odrovic, (substitution); base.en: Odrovic, (substitution)",
+      "clipSeconds": [
+        2.72,
+        3.32
+      ],
+      "wholeVerifiedClip": "level-28-intro.mp3",
+      "clipSha256": "dc262c31949121b4158cabb75e0961c6958bb39e3bd35ee82c4cbcd59bc21705"
+    },
+    {
+      "slate": 83,
+      "scene": "odravik-outro",
+      "groupIndex": 3,
+      "canonical": "as",
+      "modelEvidence": {
+        "small.en": {
+          "word": "is",
+          "mapping": "substitution",
+          "start": 217.0,
+          "end": 217.28,
+          "probability": 0.9234139323234558
+        }
+      },
+      "priority": "secondary",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        216.88,
+        217.28
+      ],
+      "automaticEvidence": "small.en: is (substitution)",
+      "clipSeconds": [
+        11.69,
+        12.09
+      ],
+      "wholeVerifiedClip": "level-28-outro.mp3",
+      "clipSha256": "f88b90523313eff29df4a03aeb9f3a5d04016d0d16b3a10fd356833f69349e33"
+    },
+    {
+      "slate": 84,
+      "scene": "level-29",
+      "groupIndex": 2,
+      "canonical": "it.",
+      "modelEvidence": {
+        "base.en": {
+          "word": null,
+          "mapping": "unrecognized-canonical",
+          "start": null,
+          "end": null,
+          "probability": null
+        }
+      },
+      "priority": "secondary",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        229.82,
+        230.44
+      ],
+      "automaticEvidence": "base.en: [no separate raw token] (unrecognized-canonical)",
+      "clipSeconds": [
+        10.27,
+        10.89
+      ],
+      "wholeVerifiedClip": "level-29-briefing.mp3",
+      "clipSha256": "0441406be8b6b1fef63f49362a392737dfc63315cf8eaddab066fb6537a115c5"
+    },
+    {
+      "slate": 85,
+      "scene": "varnokh",
+      "groupIndex": 1,
+      "canonical": "Varnokh,",
+      "modelEvidence": {
+        "small.en": {
+          "word": "Varnok,",
+          "mapping": "substitution",
+          "start": 239.38,
+          "end": 239.68,
+          "probability": 0.6753190755844116
+        },
+        "base.en": {
+          "word": "Varnock,",
+          "mapping": "substitution",
+          "start": 239.3,
+          "end": 239.62,
+          "probability": 0.6736300786336263
+        }
+      },
+      "priority": "secondary",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        239.3,
+        239.68
+      ],
+      "automaticEvidence": "small.en: Varnok, (substitution); base.en: Varnock, (substitution)",
+      "clipSeconds": [
+        2.89,
+        3.27
+      ],
+      "wholeVerifiedClip": "level-29-intro.mp3",
+      "clipSha256": "73db7a70144a08205323fdf878272315e281bb0f561eba19fd7bc257eb1e039f"
+    },
+    {
+      "slate": 85,
+      "scene": "varnokh",
+      "groupIndex": 2,
+      "canonical": "in",
+      "modelEvidence": {
+        "small.en": {
+          "word": "and",
+          "mapping": "substitution",
+          "start": 244.5,
+          "end": 244.72,
+          "probability": 0.5826143622398376
+        },
+        "base.en": {
+          "word": "and",
+          "mapping": "substitution",
+          "start": 244.5,
+          "end": 244.68,
+          "probability": 0.7030825614929199
+        }
+      },
+      "priority": "priority",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        244.5,
+        244.72
+      ],
+      "automaticEvidence": "small.en: and (substitution); base.en: and (substitution)",
+      "clipSeconds": [
+        8.09,
+        8.31
+      ],
+      "wholeVerifiedClip": "level-29-intro.mp3",
+      "clipSha256": "73db7a70144a08205323fdf878272315e281bb0f561eba19fd7bc257eb1e039f"
+    },
+    {
+      "slate": 85,
+      "scene": "varnokh",
+      "groupIndex": 5,
+      "canonical": "Varnokh’s",
+      "modelEvidence": {
+        "small.en": {
+          "word": "Varnok's",
+          "mapping": "substitution",
+          "start": 254.02,
+          "end": 254.6,
+          "probability": 0.5524479555897415
+        },
+        "base.en": {
+          "word": "Varnock's",
+          "mapping": "substitution",
+          "start": 253.82,
+          "end": 254.54,
+          "probability": 0.6081181615591049
+        }
+      },
+      "priority": "secondary",
+      "kind": "unconfirmed-independent-model-observation",
+      "status": "END-hearing-review-open",
+      "listeningClaim": false,
+      "originalSeconds": [
+        253.82,
+        254.6
+      ],
+      "automaticEvidence": "small.en: Varnok's (substitution); base.en: Varnock's (substitution)",
+      "clipSeconds": [
+        17.41,
+        18.19
+      ],
+      "wholeVerifiedClip": "level-29-intro.mp3",
+      "clipSha256": "73db7a70144a08205323fdf878272315e281bb0f561eba19fd7bc257eb1e039f"
+    }
+  ],
+  "canonicalCompoundNormalization": [
+    {
+      "model": "small.en",
+      "expected": "Supply-Chain",
+      "scene": "zelkharn",
+      "slate": 79,
+      "level": 27,
+      "kind": "intro",
+      "groupIndex": 0,
+      "mapping": "merged-asr-words",
+      "word": "supply chain",
+      "start": 138.44,
+      "end": 139.1,
+      "probability": 0.9200237393379211
+    },
+    {
+      "model": "base.en",
+      "expected": "Supply-Chain",
+      "scene": "zelkharn",
+      "slate": 79,
+      "level": 27,
+      "kind": "intro",
+      "groupIndex": 0,
+      "mapping": "merged-asr-words",
+      "word": "supply chain",
+      "start": 138.36,
+      "end": 139.06,
+      "probability": 0.9607412815093994
+    }
+  ],
+  "priorityCount": 4,
+  "secondaryCount": 15,
+  "acceptanceLimit": "Model observations and transcript-assisted timing do not prove audible wording or a defect. Complete clips remain available for the shared END hearing round."
+}

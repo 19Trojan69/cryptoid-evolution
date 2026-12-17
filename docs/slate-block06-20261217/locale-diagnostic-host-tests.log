@@ -1,0 +1,36 @@
+✔ native tracing settles before the first layout and remains owned through all later locale views (2.488015ms)
+✔ an actual late Admin error escapes immediately even when diagnostic cleanup never resolves (0.751645ms)
+✔ late diagnostic cleanup rejection never replaces the actual locale failure (3.43392ms)
+✔ the scope wrapper does not run any layout or manufacture native frame evidence (0.285979ms)
+✔ every explicit trace request value is passed unchanged by the wrapper (0.356013ms)
+✔ webkit/locale keeps its complete original operation without Chromium instrumentation (0.179278ms)
+✔ chromium/negative-native-document-identity keeps its complete original operation without Chromium instrumentation (0.100931ms)
+✔ the default observer records host phases and processes without creating a CDP session (5.34485ms)
+✔ default pending and failed phases retain host checkpoints and the original failure without CDP (32.310857ms)
+✔ default host-only process sampling failures do not replace the actual case failure (1.291213ms)
+✔ non-boolean native tracing requests are rejected before starting observation (0.349112ms)
+✔ ordinary completion closes and discards the trace without changing any test verdict (1.995878ms)
+✔ a pending phase saves host evidence before requesting an independent trace flush (26.570113ms)
+✔ a scope failure preserves its original phase during browser teardown (1.454707ms)
+✔ phase changes replace the pending timer and finished observers cannot rearm it (77.410388ms)
+✔ a blocked Tracing.end cannot prevent bounded observer cleanup (71.911987ms)
+✔ a blocked IO.read cannot prevent bounded observer cleanup (72.394789ms)
+✔ absent tracingComplete remains bounded and is not mislabeled as a captured trace (70.975667ms)
+✔ unbounded trace bytes cannot exceed the configured storage limit (1.151023ms)
+✔ a blocked trace start preserves host observations and returns within its own bound (30.44927ms)
+✔ an unavailable process sampler is recorded without replacing the case error (1.331223ms)
+✔ trace summaries report absent stacks and reject malformed trace data (1.100147ms)
+✔ later pending phases never relabel the already captured trace (51.799159ms)
+✔ a failure during diagnostic finish remains recorded even if discarding has begun (1.082431ms)
+✔ the actual entrypoint observes the complete locale operation, not only the Galaxy scan (0.671715ms)
+✔ whole-locale pending observations keep native tracing active until the actual later failure (26.302232ms)
+✔ a successful whole locale discards native tracing after retaining slow-phase host checkpoints (26.861931ms)
+✔ pending capture policy accepts only an explicit boolean (0.388973ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 639.570441

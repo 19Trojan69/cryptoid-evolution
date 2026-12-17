@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { EventEmitter } from 'node:events';
 import { gzipSync } from 'node:zlib';
-import { createChromiumStallDiagnostic, galaxyTraceCategories, summarizeBrowserTrace } from './localization-browser-stall-diagnostic.mjs';
+import { createChromiumStallDiagnostic, galaxyTraceCategories, traceCollectorPolicies, resolveTraceCollectorPolicy, summarizeBrowserTrace } from './localization-browser-stall-diagnostic.mjs';
 
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const never = () => new Promise(() => {});
@@ -216,54 +216,98 @@ test('a failure during diagnostic finish remains recorded even if discarding has
   assert.equal(f.evidence.trace.unavailableForFailure, 'discard-started-before-this-failure');
 }));
 
-test('the actual scan function propagates its original error without awaiting diagnostic cleanup', async () => {
+test('the actual entrypoint observes the complete locale operation, not only the Galaxy scan', () => {
   const source = fs.readFileSync(new URL('./localization-browser.mjs', import.meta.url), 'utf8');
-  const start = source.indexOf('async function scanScrollAreas(');
-  const end = source.indexOf('\nasync function verifyAncestorClippingGuard()', start);
-  assert.ok(start >= 0 && end > start);
-  const original = Error('actual scroll discovery failed');
-  const recorded = [], pendingCleanup = never(); let finished = false;
-  const create = () => ({ start: async () => {}, noteFailure: error => recorded.push(error),
-    finish: () => { finished = true; return pendingCleanup; } });
-  const build = new Function('createChromiumStallDiagnostic', 'path', `
-    const engine = 'chromium', browser = {}, output = '/synthetic-diagnostic-output';
-    let activeScanDiagnostic;
-    const setPhase = () => {};
-    ${source.slice(start, end)}
-    return scanScrollAreas;
-  `);
-  const scan = build(create, path);
-  let timer;
-  try {
-    await assert.rejects(Promise.race([
-      scan({ evaluate: async () => { throw original; } }, 'galaxy', { profile: 'portrait', locale: 'en' }, () => {}),
-      new Promise((_, reject) => { timer = setTimeout(() => reject(Error('diagnostic cleanup masked the original error')), 200); }),
-    ]), error => error === original);
-  } finally { clearTimeout(timer); }
-  assert.deepEqual(recorded, [original]); assert.equal(finished, true);
+  const start = source.indexOf('async function browserScope(');
+  const end = source.indexOf('\nasync function contextFor(', start);
+  const scope = source.slice(start, end);
+  assert.match(scope, /await runWithLocaleTraceDiagnostic\(\{/);
+  assert.match(scope, /operation: async \(\) => \{ scope\.setPhase\(name\); await run\(scope\); \}/);
+  assert.match(scope, /traceRequested: process\.env\.CRYPTOID_BROWSER_GALAXY_TRACE === '1'/);
+  assert.match(scope, /collectorProfile: 'timeline-32m-8s'/);
+  assert.doesNotMatch(scope, /CRYPTOID_BROWSER_TRACE_COLLECTOR_PROFILE/);
+  const scanStart = source.indexOf('async function scanScrollAreas(');
+  const scanEnd = source.indexOf('\nasync function verifyAncestorClippingGuard()', scanStart);
+  const scan = source.slice(scanStart, scanEnd);
+  assert.doesNotMatch(scan, /createChromiumStallDiagnostic|\.finish\(|galaxyScanDiagnostic/);
+  assert.match(source, /coverage\.firstLayoutAt \?\?= startedAt; coverage\.lastLayoutAt = startedAt/);
+  assert.match(source, /coverage\.layoutCallsCompleted\+\+/);
+  assert.match(source, /coverage\.layoutCallsFailed\+\+/);
 });
 
-test('the real scan caller enables heavy tracing only for the exact explicit environment flag', async () => {
-  const source = fs.readFileSync(new URL('./localization-browser.mjs', import.meta.url), 'utf8');
-  const start = source.indexOf('async function scanScrollAreas(');
-  const end = source.indexOf('\nasync function verifyAncestorClippingGuard()', start);
-  const build = new Function('createChromiumStallDiagnostic', 'path', 'process', `
-    const engine = 'chromium', browser = {}, output = '/synthetic-diagnostic-output';
-    let activeScanDiagnostic;
-    const setPhase = () => {};
-    ${source.slice(start, end)}
-    return scanScrollAreas;
-  `);
-  for (const value of [undefined, '', '0', 'true', '1']) {
-    let requested;
-    const original = Error('actual scan remains failed');
-    const create = options => {
-      requested = options.traceRequested;
-      return { start: async () => {}, noteFailure() {}, finish: async () => {} };
-    };
-    const scan = build(create, path, { env: { CRYPTOID_BROWSER_GALAXY_TRACE: value } });
-    await assert.rejects(scan({ evaluate: async () => { throw original; } }, 'galaxy',
-      { profile: 'portrait', locale: 'en' }, () => {}), error => error === original);
-    assert.equal(requested, value === '1');
+test('whole-locale pending observations keep native tracing active until the actual later failure', () => tracedFixture(async f => {
+  await f.diagnostic.start(); f.diagnostic.setPhase('galaxy/earlier-slow-step');
+  await delay(25);
+  assert.equal(f.evidence.pending.phase, 'galaxy/earlier-slow-step');
+  assert.equal(f.commands.filter(item => item.name === 'Tracing.end').length, 0);
+  f.diagnostic.setPhase('admin-scenes/scroll-3/26/layout-settle-animation-frame-2@17550');
+  f.diagnostic.noteFailure(Error('original locale host deadline')); await f.diagnostic.finish();
+  assert.match(f.evidence.failure.phase, /^admin-scenes\//);
+  assert.equal(f.evidence.trace.stopReason, 'scope-failure');
+  assert.equal(f.commands.filter(item => item.name === 'Tracing.end').length, 1);
+  assert.equal(f.evidence.trace.saved, true);
+  assert.ok(f.evidence.trace.startedAt);
+}, { config: { captureOnPending: false, stallMs: 10 } }));
+
+test('a successful whole locale discards native tracing after retaining slow-phase host checkpoints', () => tracedFixture(async f => {
+  await f.diagnostic.start(); f.diagnostic.setPhase('home/slow-observation'); await delay(25);
+  assert.ok(f.evidence.pending); assert.equal(f.commands.filter(item => item.name === 'Tracing.end').length, 0);
+  f.diagnostic.setPhase('standalone/final-layout'); await f.diagnostic.finish();
+  assert.equal(f.evidence.trace.discarded, true); assert.equal(f.evidence.trace.saved, false);
+  assert.equal(f.commands.filter(item => item.name === 'IO.read').length, 0);
+  assert.equal(f.commands.filter(item => item.name === 'Tracing.end').length, 1);
+  assert.equal(f.evidence.capturePolicy, 'failure-or-finish');
+}, { config: { captureOnPending: false, stallMs: 10 } }));
+
+test('pending capture policy accepts only an explicit boolean', () => {
+  for (const captureOnPending of ['0', 'false', 0, null])
+    assert.throws(() => createChromiumStallDiagnostic({ captureOnPending }), /explicit boolean/);
+});
+
+for (const [collectorProfile, policy] of Object.entries(traceCollectorPolicies))
+  test(`fixed collector ${collectorProfile} sends only the reviewed finite policy`, () => tracedFixture(async f => {
+    await f.diagnostic.start();
+    const args = f.commands.find(item => item.name === 'Tracing.start').args;
+    assert.deepEqual(args.traceConfig.includedCategories, policy.categories);
+    assert.equal(args.traceConfig.traceBufferSizeInKb, policy.bufferKiB);
+    assert.equal(args.traceConfig.recordMode, 'recordContinuously');
+    assert.equal(args.bufferUsageReportingInterval, 1000);
+    assert.equal(f.evidence.trace.flushBudgetMs, policy.flushMs);
+    assert.equal(f.evidence.trace.maxTraceBytes, 16 * 1024 * 1024);
+    f.client.emit('Tracing.bufferUsage', { percentFull: 0.25, eventCount: 42, value: 0.25 });
+    f.client.emit('Tracing.bufferUsage', { percentFull: 0.5, eventCount: 84, value: 0.5 });
+    await f.diagnostic.finish();
+    assert.equal(f.evidence.trace.bufferUsage.samples, 2);
+    assert.equal(f.evidence.trace.bufferUsage.peakPercentFull, 0.5);
+    assert.equal(f.evidence.trace.bufferUsage.peakEventCount, 84);
+    assert.ok(f.evidence.trace.flushElapsedMs >= 0);
+    assert.equal(f.evidence.trace.completionReceipt.dataLossOccurred, false);
+    assert.equal(f.evidence.trace.discarded, true);
+    assert.equal(f.commands.filter(item => item.name === 'IO.read').length, 0);
+  }, { config: { collectorProfile, captureOnPending: false }, send: async (name, args, { client }) => {
+    if (name === 'Tracing.end') queueMicrotask(() => client.emit('Tracing.tracingComplete', { stream: 'reviewed', dataLossOccurred: false }));
+    return {};
+  } }));
+
+test('fixed diagnostic collector names are an exact finite allowlist', () => {
+  assert.deepEqual(Object.keys(traceCollectorPolicies), ['legacy-stacks-8m-3s', 'timeline-8m-3s', 'timeline-32m-8s']);
+  for (const name of ['', null, 1, 'timeline-64m-60s', '__proto__', 'constructor']) {
+    assert.throws(() => resolveTraceCollectorPolicy(name), /Unknown fixed/);
+    assert.throws(() => createChromiumStallDiagnostic({ collectorProfile: name }), /Unknown fixed/);
+  }
+  assert.ok(Object.isFrozen(traceCollectorPolicies));
+  for (const policy of Object.values(traceCollectorPolicies)) {
+    assert.ok(Object.isFrozen(policy)); assert.ok(Object.isFrozen(policy.categories));
+    assert.ok(policy.flushMs <= 8000); assert.ok(policy.bufferKiB <= 32768);
   }
 });
+
+test('an unset profile preserves legacy categories, buffer, custom flush and no buffer subscription', () => tracedFixture(async f => {
+  await f.diagnostic.start(); await f.diagnostic.finish();
+  const args = f.commands.find(item => item.name === 'Tracing.start').args;
+  assert.deepEqual(args.traceConfig.includedCategories, galaxyTraceCategories);
+  assert.equal(args.traceConfig.traceBufferSizeInKb, 8192);
+  assert.equal('bufferUsageReportingInterval' in args, false);
+  assert.equal(f.evidence.trace.flushBudgetMs, 70);
+  assert.equal(f.evidence.trace.bufferUsage, null);
+}));

@@ -1,0 +1,249 @@
+{
+  "scope": "private Block06 work ASR toolchain; no repository or system dependencies changed",
+  "venv": "/workspace/scratch/7d53e0383ce5/block06-work/asr/.venv",
+  "python": "Python 3.12.16",
+  "checkedAtUtc": "2026-12-17T11:18:42.954273+00:00",
+  "cacheDiscovery": {
+    "roots": [
+      "/workspace",
+      "/opt",
+      "/root/.cache",
+      "/home",
+      "/tmp"
+    ],
+    "whisperModelCacheFound": false,
+    "preinstalledFasterWhisper": false,
+    "preinstalledTorch": false,
+    "preinstalledSoundfile": false
+  },
+  "priorScripts": {
+    "recognize.py": {
+      "path": "/workspace/scratch/7d53e0383ce5/cryptoid-evolution/docs/slate-block05-20261217/recognize.py",
+      "sha256": "4fc7f96c4ea3b4fe0710c20ae33028bb14d8eba59388ed5d471e56d4afb731ed"
+    },
+    "align_source.py": {
+      "path": "/workspace/scratch/7d53e0383ce5/cryptoid-evolution/docs/slate-block05-20261217/align_source.py",
+      "sha256": "a22ff89e1be6ff1b3d928b5bec9df14e8bbef0acfd0736db1f25bfbab3c39376"
+    },
+    "model-provenance.json": {
+      "path": "/workspace/scratch/7d53e0383ce5/cryptoid-evolution/docs/slate-block05-20261217/model-provenance.json",
+      "sha256": "75fa6f4101717f8961a5320096cafb4e144b14ef6a1e081ebef7ca860d00d555"
+    },
+    "asr-provenance.json": {
+      "path": "/workspace/scratch/7d53e0383ce5/cryptoid-evolution/docs/slate-block05-20261217/asr-provenance.json",
+      "sha256": "d023ac96aae463ccb51191469cef81ff2cedc23a2cb195117a8d8986aa5249a7"
+    }
+  },
+  "packages": [
+    {
+      "name": "faster-whisper",
+      "version": "1.2.1",
+      "downloadUrl": "https://files.pythonhosted.org/packages/05/99/49ee85903dee060d9f08297b4a342e5e0bcfca2f027a07b4ee0a38ab13f9/faster_whisper-1.2.1-py3-none-any.whl",
+      "archiveHashes": {
+        "sha256": "79a66ad50688c0b794dd501dc340a736992a6342f7f95e5811be60b5224a26a7"
+      },
+      "requested": true
+    },
+    {
+      "name": "ctranslate2",
+      "version": "4.9.3",
+      "downloadUrl": "https://files.pythonhosted.org/packages/2f/70/66b3bc44bf3fdd95ff8a18f0017f5f3f6848539d10f3858e3f1a7a307f9b/ctranslate2-4.9.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "archiveHashes": {
+        "sha256": "5a3661832b11b4b3adbd3c99af565d8bc0f32413492b6616d62f0c9bd30c359a"
+      },
+      "requested": true
+    },
+    {
+      "name": "tokenizers",
+      "version": "0.23.3",
+      "downloadUrl": "https://files.pythonhosted.org/packages/3a/40/6706b82693715581457c6d5423eaa7faae576bb0526c5738a57085eb4449/tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "archiveHashes": {
+        "sha256": "376851d22bcf9d650a5c3090bb83e6cf9e895fbf0595369fa4cd43c1f69b5f87"
+      },
+      "requested": true
+    },
+    {
+      "name": "huggingface_hub",
+      "version": "2.7.0",
+      "downloadUrl": "https://files.pythonhosted.org/packages/e7/1d/f38f1969e053cca5392d8dd6582f945df1d8a11ea32e9364a337c0c859aa/huggingface_hub-2.7.0-py3-none-any.whl",
+      "archiveHashes": {
+        "sha256": "25ba03433b07d6283d9e2e44dec70dc81995018c2800d72653dcb2ec2a2f8ad6"
+      },
+      "requested": true
+    },
+    {
+      "name": "onnxruntime",
+      "version": "1.32.0",
+      "downloadUrl": "https://files.pythonhosted.org/packages/a3/81/55845186c20cba59f614991f4065dea148e48eeb9749893768c85ce64327/onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "archiveHashes": {
+        "sha256": "99e1074c4b2197accd5073052a465361be17b89c093b8ffb6e6bd8f986c52df8"
+      },
+      "requested": true
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.5",
+      "downloadUrl": "https://files.pythonhosted.org/packages/04/ab/fceba584a2f90d2a598200c932c94f1c2ce6f01290a0b0a4971097e46004/pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "archiveHashes": {
+        "sha256": "16aa9de7f6e3f71936a4bd131b00fe968a35c5964ae7a2af6395c69686860426"
+      },
+      "requested": true
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "downloadUrl": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl",
+      "archiveHashes": {
+        "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+      },
+      "requested": true
+    },
+    {
+      "name": "hf-xet",
+      "version": "1.8.2",
+      "downloadUrl": "https://files.pythonhosted.org/packages/5c/10/512cf2d89ed1c9bd559ad6d7c44ef79f956d0ef44cb3817977244c201332/hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "archiveHashes": {
+        "sha256": "37ca99065226ae1795d51108603d3b7822e2f95b6e643aa10a10ab59d0704802"
+      },
+      "requested": true
+    },
+    {
+      "name": "httpx2",
+      "version": "2.18.1",
+      "downloadUrl": "https://files.pythonhosted.org/packages/ec/bc/be583006efe6a5bd50d64d3bbbea90d2bd42a5541868eda4d13359e17d18/httpx2-2.18.1-py3-none-any.whl",
+      "archiveHashes": {
+        "sha256": "72412b3d2491b60287ed0d261b197e3b1b884212a2054925cc486a8f3d878372"
+      },
+      "requested": true
+    },
+    {
+      "name": "numpy",
+      "version": "2.3.5",
+      "downloadUrl": "https://files.pythonhosted.org/packages/b6/23/2a1b231b8ff672b4c450dac27164a8b2ca7d9b7144f9c02d2396518352eb/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "archiveHashes": {
+        "sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28"
+      },
+      "requested": true
+    },
+    {
+      "name": "av",
+      "version": "19.1.0",
+      "downloadUrl": "https://files.pythonhosted.org/packages/ce/11/93c598ed5b6add25853444c65f0a7a74186d4f919d272ec20f27f28a9af4/av-19.1.0-cp312-abi3-manylinux_2_28_x86_64.whl",
+      "archiveHashes": {
+        "sha256": "11b038fd6a842030fb7d2bc9bb43c1fe3fe57009f98fe7c9ac9a5c26e1c4c190"
+      },
+      "requested": true
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.2",
+      "downloadUrl": "https://files.pythonhosted.org/packages/62/3b/1be88874b4a3ba59026e1eb28bf3a1e9b56641162e86cbfd38baeb3282d9/tqdm-4.70.2-py3-none-any.whl",
+      "archiveHashes": {
+        "sha256": "5420da0446299e28e4ffacbf567e78f76c304202c830ce2d8333284137ec592e"
+      },
+      "requested": true
+    },
+    {
+      "name": "filelock",
+      "version": "4.6.1",
+      "downloadUrl": "https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl",
+      "archiveHashes": {
+        "sha256": "0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091"
+      },
+      "requested": true
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "downloadUrl": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+      "archiveHashes": {
+        "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"
+      },
+      "requested": true
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "downloadUrl": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+      "archiveHashes": {
+        "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+      },
+      "requested": true
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "downloadUrl": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "archiveHashes": {
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+      },
+      "requested": true
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "downloadUrl": "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl",
+      "archiveHashes": {
+        "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+      },
+      "requested": true
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.18.1",
+      "downloadUrl": "https://files.pythonhosted.org/packages/3a/99/f09b0debe5548a1c72bda118309d664b281d463670d7afc54094e21784ab/httpcore2-2.18.1-py3-none-any.whl",
+      "archiveHashes": {
+        "sha256": "7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252"
+      },
+      "requested": true
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "downloadUrl": "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl",
+      "archiveHashes": {
+        "sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"
+      },
+      "requested": true
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5",
+      "downloadUrl": "https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl",
+      "archiveHashes": {
+        "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c"
+      },
+      "requested": true
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "downloadUrl": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+      "archiveHashes": {
+        "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+      },
+      "requested": true
+    },
+    {
+      "name": "flatbuffers",
+      "version": "26.12.11",
+      "downloadUrl": "https://files.pythonhosted.org/packages/e6/7f/bcc7654037a71c703a330be75a85a76b0b548c8d0edbfe092a662d268724/flatbuffers-26.12.11-py3-none-any.whl",
+      "archiveHashes": {
+        "sha256": "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3"
+      },
+      "requested": true
+    },
+    {
+      "name": "protobuf",
+      "version": "7.37.0",
+      "downloadUrl": "https://files.pythonhosted.org/packages/ab/dd/0bc7e56284e996545738a7b59fd96c41ace162f6f542aa6a9ddf6e55f670/protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl",
+      "archiveHashes": {
+        "sha256": "b711b8fea9ed92527a2239b1fc22b6f70a05ef1d58ff602d4698e35f10b271c7"
+      },
+      "requested": true
+    }
+  ],
+  "downloads": "Original Systran pinned Hugging Face provider revisions with prior SHA256 and provider LFS/Git blob hash verification",
+  "noCanonicalTextToRecognizer": true,
+  "rawTranscriptsCanonicalAuthority": false
+}

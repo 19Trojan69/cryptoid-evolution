@@ -1,0 +1,91 @@
+{
+  "_id": "655f218d65bc71935d8223a5",
+  "id": "Systran/faster-whisper-small.en",
+  "private": false,
+  "pipeline_tag": "automatic-speech-recognition",
+  "library_name": "ctranslate2",
+  "tags": [
+    "ctranslate2",
+    "audio",
+    "automatic-speech-recognition",
+    "en",
+    "license:mit",
+    "region:us"
+  ],
+  "downloads": 2482095,
+  "likes": 19,
+  "modelId": "Systran/faster-whisper-small.en",
+  "author": "Systran",
+  "sha": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+  "lastModified": "2023-11-23T11:00:00.000Z",
+  "gated": false,
+  "disabled": false,
+  "model-index": null,
+  "config": {},
+  "cardData": {
+    "language": [
+      "en"
+    ],
+    "tags": [
+      "audio",
+      "automatic-speech-recognition"
+    ],
+    "license": "mit",
+    "library_name": "ctranslate2"
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "c7d9f3332a950355d5a77d85000f05e6f45435ea",
+      "size": 1477
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "22c0743ac43946fd981ad42117140a871e916bc7",
+      "size": 1330
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "ced3fd5bbb3e9f7664658065d2d36164712cf1d5",
+      "size": 2657
+    },
+    {
+      "rfilename": "model.bin",
+      "blobId": "8ebf0973579cfb13f4536b674d0ba3c6aecbc169",
+      "size": 483545366,
+      "lfs": {
+        "sha256": "62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a",
+        "size": 483545366,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "tokenizer.json",
+      "blobId": "15d7bdf9ba25718ca2504eec6a8f02bc55af0a6a",
+      "size": 2128466
+    },
+    {
+      "rfilename": "vocabulary.txt",
+      "blobId": "ee695b8d3e3c10d488304e04468efec4ca27554a",
+      "size": 422309
+    }
+  ],
+  "spaces": [
+    "fedirz/faster-whisper-server",
+    "build-small-hackathon/pocket-pikachu",
+    "hbs2/dadk",
+    "jquinlangnr/911-urgency-prototype",
+    "Hamdy00/Raij-AI",
+    "amal-david/pocket-pikachu",
+    "rogerdemello/pitwall-live",
+    "Deltasthic/ApexSignal",
+    "Vyvo/DACFlow-EN-10k",
+    "AVHug/penguin-voice",
+    "asadmazari9/vibecutz-engine",
+    "waterduck/Final_Assignment_Template"
+  ],
+  "createdAt": "2023-11-23T09:55:25.000Z",
+  "usedStorage": 483545366,
+  "hashAlgorithm": "sha1",
+  "storageVersion": 1
+}
