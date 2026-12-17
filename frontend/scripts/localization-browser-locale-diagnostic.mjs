@@ -6,7 +6,7 @@ import { createChromiumStallDiagnostic } from './localization-browser-stall-diag
  * only an actual failure or locale completion ends this scope's native trace.
  */
 export async function runWithLocaleTraceDiagnostic({ scopeName, engine, entry, browser,
-  directory, traceRequested, operation, activate, failed = () => false, save = () => {},
+  directory, traceRequested, collectorProfile, operation, activate, failed = () => false, save = () => {},
   createDiagnostic = createChromiumStallDiagnostic }) {
   if (scopeName !== 'locale' || engine !== 'chromium') return operation();
   const coverage = { clock: 'host-ISO-diagnostic-only', nativeTraceStartedAt: null,
@@ -15,7 +15,7 @@ export async function runWithLocaleTraceDiagnostic({ scopeName, engine, entry, b
     layoutCallsStarted: 0, layoutCallsCompleted: 0, layoutCallsFailed: 0,
     localeChecksCompletedAt: null, finishRequestedAt: null, finishedAt: null };
   const evidence = entry.localeTraceDiagnostic = { scope: 'whole-locale', traceCoverage: coverage };
-  const diagnostic = createDiagnostic({ browser, directory, evidence, traceRequested, captureOnPending: false });
+  const diagnostic = createDiagnostic({ browser, directory, evidence, traceRequested, collectorProfile, captureOnPending: false });
   evidence.kind = 'chromium-whole-locale-diagnostic-v1';
   activate(diagnostic);
   let operationFailed = false;

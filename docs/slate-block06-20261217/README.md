@@ -163,15 +163,16 @@ All raw differences, proper-name candidates and Slate078 acoustic uncertainty
 remain collected for the shared END hearing round. Audio evidence does not itself establish or authorize publication; deployment and provider records are handled separately by the release process.
 
 
-## Reviewed QA browser isolation
+## Current minimal-observer playback QA
 
-The first candidate CI remains preserved with170/172 playback cases; two WebKit
-producer clocks stalled and never emitted ended. Their native cause is unproven.
-The reviewed QA-only revision launches one fresh WebKit browser per required scene
-exactly once and mirrors the real Admin finish close/unmount lifecycle. Chromium
-keeps its three workers in one browser. It records bounded native diagnostics;
-all original producer-ended, rate1, no-seek, full fade/return/finish and exact250ms
-fade-bound assertions remain byte-identical. See `QA-ISOLATION.md`, the exact
-13-file `qa-patch-review.json`, and77controlled lifecycle/fixture/negative guards.
-Every172playback case and114localization case must pass freshly from the updated
-candidate; the earlier successes and failures are not acceptance for this QA revision.
+The active QA mode is cleanup-shared: one reused WebKit browser per block,
+sequential once-only cases, and the existing Chromium browser/three workers.
+The exact tested minimal cleanup fixture replaces the richer observation bundle;
+no early buffer/state getters or extra HTTP observers run during qualification.
+All original core predicates remain byte-identical, plus a strict integer full-
+source duration guard of4608samples against independently decoded media and
+exactly bound authored samples. See `QA-MINIMAL-OBSERVERS.md`, the new13-source
+`qa-patch-review.json` and33 controlled guards. `QA-ISOLATION.md` records the
+superseded richer/fresh QA proposal and is historical. Every172playback case and
+114localization case must pass freshly; no prior or diagnostic result accepts
+this current revision.

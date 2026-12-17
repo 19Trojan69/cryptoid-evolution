@@ -119,6 +119,7 @@ async function browserScope(name, entry, run, { cleanup, diagnose } = {}) {
       await runWithLocaleTraceDiagnostic({ scopeName: name, engine, entry, browser,
         directory: entry ? path.join(output, entry.profile, entry.locale, 'locale-stall-diagnostic') : null,
         traceRequested: process.env.CRYPTOID_BROWSER_GALAXY_TRACE === '1',
+        collectorProfile: 'timeline-32m-8s',
         activate: diagnostic => { activeLocaleDiagnostic = diagnostic; },
         failed: () => scope.failed, save,
         operation: async () => { scope.setPhase(name); await run(scope); } });

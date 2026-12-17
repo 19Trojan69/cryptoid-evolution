@@ -827,10 +827,17 @@
     "varnokh-outro": "mp3"
   },
   "qaOnlyHarnessRevision": {
-    "baselineCommit": "efeb6f147bad3b38d58d9ae40f9a4d573ba890d2",
-    "manifestSha256": "af4a44089da72dcb6550bef675072cc992cd8af9008d1867e02c4d3a08106a73",
-    "independentReviewSha256": "2aee9d87946353e8d87f5662a8606d39e78449b725e092a51f3cc306a2702411",
+    "baselineCommit": "c47ad6f3d360aa7def1b46f7efc5dd72f5a1c512",
+    "manifestSha256": "13919ca25f88bd59f099ad5b0c5d30393f606e19bfc880399927bbb879dc5914",
+    "independentReviewSha256": "33705e02d8cc8057ecbb1e6d4fb4d863341d6b0865f1d2e4df46805b9d77bd4a",
     "reviewedSourceCount": 13,
+    "supportingFileCount": 10,
+    "fixedWebkitMode": "shared-browser-sequential-webkit",
+    "webkitWorkers": 1,
+    "chromiumWorkers": 3,
+    "adaptiveRetries": 0,
+    "fullSourceDurationClipsBound": 86,
+    "maximumNativeDurationDifferenceSamples": 4608,
     "productFixClaim": false
   },
   "originalMandatoryPlaybackAssertionsUnchanged": true,
@@ -851,6 +858,34 @@
   },
   "reviewedQaSourcePathCount": 20,
   "publishedQAWorkflowsAndNativeAcceptanceImplementationsUnchanged": true,
+  "reviewedFixedTraceCollectorRevision": {
+    "manifestSha256": "1a894aea859d6d06b616aaab2406ff75b5f221eb5e49fa7d86bd3ac4fef185cf",
+    "independentReviewSha256": "932669c337bda958662eb966bfce24c7b3512b68c914317668776bb061a5662a",
+    "sourceReceiptSha256": "6ba50517f567b608de4a3d1b61d44eb83c3bc42974e22f0238c341e55e0e1fe7",
+    "selectedProfile": "timeline-32m-8s",
+    "selectedPolicy": {
+      "categories": [
+        "devtools.timeline"
+      ],
+      "bufferKiB": 32768,
+      "flushMs": 8000,
+      "maxTraceBytes": 16777216
+    },
+    "exactSourcePaths": [
+      "frontend/scripts/localization-browser-locale-diagnostic.mjs",
+      "frontend/scripts/localization-browser-locale-diagnostic.test.mjs",
+      "frontend/scripts/localization-browser-stall-diagnostic.mjs",
+      "frontend/scripts/localization-browser-stall-diagnostic.test.mjs",
+      "frontend/scripts/localization-browser.mjs"
+    ],
+    "priorWholeLocaleRevisionSha256": "2f5b69f57a13cb6a67b599aaeac25b8030cab4ce4d299e4360caef727d58b5c1",
+    "actualDiagnosticSmokeRunId": 50065442934,
+    "actualDiagnosticLayouts": 280,
+    "actualDiagnosticFlushElapsedMs": 6056.464330999996,
+    "finalFull57CollectorQualification": false,
+    "releaseQualification": false,
+    "nativeCauseOrProductFixClaim": false
+  },
   "reviewedWholeLocaleDiagnosticRevision": {
     "manifestSha256": "2f5b69f57a13cb6a67b599aaeac25b8030cab4ce4d299e4360caef727d58b5c1",
     "independentReviewSha256": "4afccaed5e1aee80e81e926632c20c1cc9574640d10c323028f614c57b72b158",
@@ -861,6 +896,7 @@
       "frontend/scripts/localization-browser-stall-diagnostic.test.mjs",
       "frontend/scripts/localization-browser.mjs"
     ],
+    "supersededByFixedCollector": true,
     "nativeCauseOrProductFixClaim": false
   },
   "listeningClaim": false,

@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { EventEmitter } from 'node:events';
 import { gzipSync } from 'node:zlib';
-import { createChromiumStallDiagnostic, galaxyTraceCategories, summarizeBrowserTrace } from './localization-browser-stall-diagnostic.mjs';
+import { createChromiumStallDiagnostic, galaxyTraceCategories, traceCollectorPolicies, resolveTraceCollectorPolicy, summarizeBrowserTrace } from './localization-browser-stall-diagnostic.mjs';
 
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const never = () => new Promise(() => {});
@@ -224,6 +224,8 @@ test('the actual entrypoint observes the complete locale operation, not only the
   assert.match(scope, /await runWithLocaleTraceDiagnostic\(\{/);
   assert.match(scope, /operation: async \(\) => \{ scope\.setPhase\(name\); await run\(scope\); \}/);
   assert.match(scope, /traceRequested: process\.env\.CRYPTOID_BROWSER_GALAXY_TRACE === '1'/);
+  assert.match(scope, /collectorProfile: 'timeline-32m-8s'/);
+  assert.doesNotMatch(scope, /CRYPTOID_BROWSER_TRACE_COLLECTOR_PROFILE/);
   const scanStart = source.indexOf('async function scanScrollAreas(');
   const scanEnd = source.indexOf('\nasync function verifyAncestorClippingGuard()', scanStart);
   const scan = source.slice(scanStart, scanEnd);
@@ -261,3 +263,51 @@ test('pending capture policy accepts only an explicit boolean', () => {
   for (const captureOnPending of ['0', 'false', 0, null])
     assert.throws(() => createChromiumStallDiagnostic({ captureOnPending }), /explicit boolean/);
 });
+
+for (const [collectorProfile, policy] of Object.entries(traceCollectorPolicies))
+  test(`fixed collector ${collectorProfile} sends only the reviewed finite policy`, () => tracedFixture(async f => {
+    await f.diagnostic.start();
+    const args = f.commands.find(item => item.name === 'Tracing.start').args;
+    assert.deepEqual(args.traceConfig.includedCategories, policy.categories);
+    assert.equal(args.traceConfig.traceBufferSizeInKb, policy.bufferKiB);
+    assert.equal(args.traceConfig.recordMode, 'recordContinuously');
+    assert.equal(args.bufferUsageReportingInterval, 1000);
+    assert.equal(f.evidence.trace.flushBudgetMs, policy.flushMs);
+    assert.equal(f.evidence.trace.maxTraceBytes, 16 * 1024 * 1024);
+    f.client.emit('Tracing.bufferUsage', { percentFull: 0.25, eventCount: 42, value: 0.25 });
+    f.client.emit('Tracing.bufferUsage', { percentFull: 0.5, eventCount: 84, value: 0.5 });
+    await f.diagnostic.finish();
+    assert.equal(f.evidence.trace.bufferUsage.samples, 2);
+    assert.equal(f.evidence.trace.bufferUsage.peakPercentFull, 0.5);
+    assert.equal(f.evidence.trace.bufferUsage.peakEventCount, 84);
+    assert.ok(f.evidence.trace.flushElapsedMs >= 0);
+    assert.equal(f.evidence.trace.completionReceipt.dataLossOccurred, false);
+    assert.equal(f.evidence.trace.discarded, true);
+    assert.equal(f.commands.filter(item => item.name === 'IO.read').length, 0);
+  }, { config: { collectorProfile, captureOnPending: false }, send: async (name, args, { client }) => {
+    if (name === 'Tracing.end') queueMicrotask(() => client.emit('Tracing.tracingComplete', { stream: 'reviewed', dataLossOccurred: false }));
+    return {};
+  } }));
+
+test('fixed diagnostic collector names are an exact finite allowlist', () => {
+  assert.deepEqual(Object.keys(traceCollectorPolicies), ['legacy-stacks-8m-3s', 'timeline-8m-3s', 'timeline-32m-8s']);
+  for (const name of ['', null, 1, 'timeline-64m-60s', '__proto__', 'constructor']) {
+    assert.throws(() => resolveTraceCollectorPolicy(name), /Unknown fixed/);
+    assert.throws(() => createChromiumStallDiagnostic({ collectorProfile: name }), /Unknown fixed/);
+  }
+  assert.ok(Object.isFrozen(traceCollectorPolicies));
+  for (const policy of Object.values(traceCollectorPolicies)) {
+    assert.ok(Object.isFrozen(policy)); assert.ok(Object.isFrozen(policy.categories));
+    assert.ok(policy.flushMs <= 8000); assert.ok(policy.bufferKiB <= 32768);
+  }
+});
+
+test('an unset profile preserves legacy categories, buffer, custom flush and no buffer subscription', () => tracedFixture(async f => {
+  await f.diagnostic.start(); await f.diagnostic.finish();
+  const args = f.commands.find(item => item.name === 'Tracing.start').args;
+  assert.deepEqual(args.traceConfig.includedCategories, galaxyTraceCategories);
+  assert.equal(args.traceConfig.traceBufferSizeInKb, 8192);
+  assert.equal('bufferUsageReportingInterval' in args, false);
+  assert.equal(f.evidence.trace.flushBudgetMs, 70);
+  assert.equal(f.evidence.trace.bufferUsage, null);
+}));

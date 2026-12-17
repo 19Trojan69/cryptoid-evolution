@@ -43,16 +43,26 @@ MEDIA_CHECKER = "frontend/scripts/localization-original-media.mjs"
 MEDIA_TEST = "frontend/scripts/localization-original-media.test.mjs"
 ASR_EVIDENCE_MANIFEST_SHA256 = "8517e916dc9c5d904d14742963826fdb700ab87997544238943675cd8ef416c0"
 QA_PARENT = "efeb6f147bad3b38d58d9ae40f9a4d573ba890d2"
-QA_MANIFEST_SHA256 = "af4a44089da72dcb6550bef675072cc992cd8af9008d1867e02c4d3a08106a73"
-QA_RECEIPT_SHA256 = "2aee9d87946353e8d87f5662a8606d39e78449b725e092a51f3cc306a2702411"
+AUDIO_QA_PARENT = "c47ad6f3d360aa7def1b46f7efc5dd72f5a1c512"
+QA_MANIFEST_SHA256 = "13919ca25f88bd59f099ad5b0c5d30393f606e19bfc880399927bbb879dc5914"
+QA_RECEIPT_SHA256 = "33705e02d8cc8057ecbb1e6d4fb4d863341d6b0865f1d2e4df46805b9d77bd4a"
 QA_HELPER = DOCS + "/qaPlaybackHost.mjs"
 LOCALE_MANIFEST_SHA256 = "2f5b69f57a13cb6a67b599aaeac25b8030cab4ce4d299e4360caef727d58b5c1"
 LOCALE_RECEIPT_SHA256 = "4afccaed5e1aee80e81e926632c20c1cc9574640d10c323028f614c57b72b158"
+TRACE_DOC_SHA256 = {
+    "trace-collector-revision.json": "1a894aea859d6d06b616aaab2406ff75b5f221eb5e49fa7d86bd3ac4fef185cf",
+    "trace-collector-review.json": "932669c337bda958662eb966bfce24c7b3512b68c914317668776bb061a5662a",
+    "trace-collector-source-receipt.json": "6ba50517f567b608de4a3d1b61d44eb83c3bc42974e22f0238c341e55e0e1fe7",
+    "trace-collector-host-tests.tap": "1c9ef4cd28cad86963087b14392cefa359a6c75e6cd44dcaccf9876c98085a33",
+    "trace-collector-host-test-result.json": "b29f2b314315a4f50973780a28f0b3218cb1073cf0fc410089ecd87431f604e0",
+    "trace-collector-README.md": "7c9755eea1ed69715e653f9ca792b1aed38eee23c99b24d9c1e7fd53734db671",
+}
 VM_BINDING_PATH = "frontend/scripts/localization-browser-layout.test.mjs"
 VM_BINDING_RECEIPT_SHA256 = "c3962389317336c896dcae1b39af1c03467027dd79e5efa7f00743755b1446e0"
 REVIEWED_QA_PROOF_FILES = {
-    DOCS + "/qa-controlled-tests.tap": "39fbadffb1d5cd18c11740ae3a3c661a6b3408c8fb9ebe5a764dd886f12e5398",
+    DOCS + "/qa-controlled-tests.tap": "e4d5f482bf151939d635ae0142e3e476369338b5e8049d5157d732986db5e9e2",
     DOCS + "/locale-diagnostic-host-tests.log": "b7ff64330524250c0712ec9f31103958630bf1594824da9b14f0a64911327e63",
+    DOCS + "/trace-collector-host-tests.tap": TRACE_DOC_SHA256["trace-collector-host-tests.tap"],
 }
 QA_DATES = ("20261212", "20261215", "20261215", "20261216", "20261217", "20261217")
 REVIEW_METHOD = ("Original-speed 48 kHz stereo contiguous source intervals, source-specific guarded squared music fades, "
@@ -252,17 +262,17 @@ def reviewed_asr_proof_paths() -> set[str]:
 
 
 def reviewed_qa_harness_paths() -> set[str]:
-    """Allow only the frozen QA isolation patch; preserve every old audio gate."""
+    """Allow only the frozen minimal playback revision; preserve every old audio gate."""
     manifest_bytes = (ROOT / DOCS / "qa-patch-review.json").read_bytes()
     receipt_bytes = (ROOT / DOCS / "qa-harness-review.json").read_bytes()
     require(hashlib.sha256(manifest_bytes).hexdigest() == QA_MANIFEST_SHA256
             and hashlib.sha256(receipt_bytes).hexdigest() == QA_RECEIPT_SHA256,
             "Reviewed QA manifest/receipt identity differs")
     manifest, receipt = json.loads(manifest_bytes), json.loads(receipt_bytes)
-    require(manifest["schemaVersion"] == 1 and manifest["baselineCommit"] == QA_PARENT
+    require(manifest["schemaVersion"] == 1 and manifest["baselineCommit"] == AUDIO_QA_PARENT
             and manifest["publishedBaselineCommit"] == BASE,
             "QA mitigation baseline provenance differs")
-    require(receipt["passed"] is True and receipt["baselineCommit"] == QA_PARENT
+    require(receipt["passed"] is True and receipt["baselineCommit"] == AUDIO_QA_PARENT
             and receipt["proposalManifestSha256"] == QA_MANIFEST_SHA256
             and receipt["noProductAudioChange"] is True and receipt["acceptanceGatesUnchanged"] is True,
             "Independent QA review does not bind the exact proposal")
@@ -271,24 +281,20 @@ def reviewed_qa_harness_paths() -> set[str]:
                 for name in ("verify_browser_playback.mjs", "browser-fixture.tsx")} | {QA_HELPER}
     files = manifest["sourceFiles"]
     require(len(files) == 13 and {item["path"] for item in files} == expected,
-            "Only 12 reviewed QA edits and the one new QA helper are allowed")
+            "Only 12 reviewed QA edits and the reviewed shared QA helper are allowed")
     by_path = {item["path"]: item for item in files}
     for path, item in by_path.items():
         file = ROOT / path
         require(file.is_file() and not file.is_symlink(), f"QA source must be regular: {path}")
         value = file.read_bytes()
         require(hashlib.sha256(value).hexdigest() == item["sha256"], f"Reviewed QA bytes differ: {path}")
-        if path == QA_HELPER:
-            require(item["baselineSha256"] is None
-                    and not git("ls-tree", "-r", "--name-only", QA_PARENT, "--", path),
-                    "New QA helper must have no prior product/source identity")
-            continue
-        old = git("show", f"{QA_PARENT}:{path}")
+        old = git("show", f"{AUDIO_QA_PARENT}:{path}")
         require(hashlib.sha256(old).hexdigest() == item["baselineSha256"], f"QA parent bytes differ: {path}")
-        if not path.startswith(DOCS + "/"):
-            require(old == before_bytes(path), f"Prior QA source differs from published base: {path}")
         if path.endswith("verify_browser_playback.mjs"):
-            before, after = old.decode(), value.decode()
+            # Compare mandatory gates directly with their original reviewed
+            # source, even though this revision is based on the failed rich QA.
+            original = git("show", f"{QA_PARENT}:{path}") if path.startswith(DOCS + "/") else before_bytes(path)
+            before, after = original.decode(), value.decode()
             def gate(text):
                 start = "assert.ok(ended && fade && finish && returning,"
                 require(text.count(start) == 1, "Exactly one original acceptance block is required")
@@ -302,6 +308,45 @@ def reviewed_qa_harness_paths() -> set[str]:
                     f"Required case count changed: {path}")
             require(after.count("runPlaybackCases({ engine, scenes, chromiumConcurrency: 3,") == 1,
                     "Every checker must use the reviewed exact-once QA host with three Chromium workers")
+    supporting = manifest["supportingFiles"]
+    expected_supporting = {DOCS + "/" + name for name in (
+        "QA-ISOLATION.md", "QA-MINIMAL-OBSERVERS.md", "README.md", "qa-controlled-tests.tap",
+        "qa-controlled-validation.json", "qa-playback-policy.json", "qa-source-durations.json",
+        "qa-tests/acceptance-gates.test.mjs", "qa-tests/browser-lifecycle.test.mjs", "qa-tests/fixture-lifecycle.test.mjs")}
+    require(len(supporting) == 10 and {item["path"] for item in supporting} == expected_supporting,
+            "Expected exactly ten reviewed supporting policy/duration/test/proof files")
+    for item in supporting:
+        path = item["path"]
+        require(hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == item["sha256"],
+                f"Reviewed supporting QA bytes differ: {path}")
+        if item["baselineSha256"] is None:
+            require(not git("ls-tree", "-r", "--name-only", AUDIO_QA_PARENT, "--", path),
+                    f"New supporting QA evidence already existed: {path}")
+        else:
+            require(hashlib.sha256(git("show", f"{AUDIO_QA_PARENT}:{path}")).hexdigest() == item["baselineSha256"],
+                    f"Supporting QA parent differs: {path}")
+    policy = current_json(DOCS + "/qa-playback-policy.json")
+    require(policy["status"] == "reviewed-fixed-mode" and policy["webkitMode"] == "shared-browser-sequential-webkit"
+            and policy["allowedFixedModes"] == ["shared-browser-sequential-webkit"]
+            and policy["chromiumMode"] == "shared-browser-three-workers" and policy["chromiumWorkers"] == 3
+            and policy["adaptiveRetries"] == 0 and policy["nativeDurationToleranceSamples"] == 4608,
+            "Only the fixed reviewed cleanup-shared minimal playback policy is allowed")
+    durations = current_json(DOCS + "/qa-source-durations.json")
+    clips = [clip for number, date in enumerate(QA_DATES, 1)
+             for clip in current_json(f"docs/slate-block{number:02d}-{date}/media-manifest.json")["clips"]]
+    require(durations["sampleRate"] == SR and durations["channels"] == 2
+            and durations["sourceBaselineCommit"] == AUDIO_QA_PARENT
+            and durations["decodedClips"] == len(durations["clips"]) == len(clips) == 86
+            and [row["scene"] for row in durations["clips"]] == [clip["scene"] for clip in clips],
+            "Complete independent source-duration evidence must bind all 86 recordings in order")
+    campaign = current_json(CAMPAIGN)
+    for row, clip in zip(durations["clips"], clips):
+        require(row["path"] == clip["path"] and row["sha256"] == clip["sha256"]
+                == hashlib.sha256((ROOT / clip["path"]).read_bytes()).hexdigest()
+                and row["independentlyDecodedOutputSamples"] == row["manifestOutputSamples"]
+                == row["authoredDurationSamples"] == clip["outputSamples"]
+                == round(campaign[clip["scene"]]["timing"]["duration"] * SR),
+                f"Full decoded/authored/manifest/actual source binding differs: {clip['scene']}")
     new06 = (ROOT / DOCS / "verify_browser_playback.mjs").read_text()
     table = re.search(r"const priorHarnessHashes = (\{[\s\S]*?\n\});", new06)
     require(table is not None, "Missing explicit prior QA revision hash bindings")
@@ -347,6 +392,89 @@ def verify_native_layout_vm_binding() -> dict:
             "allAssertionsAndOtherBytesUnchanged": True, "reviewReceiptSha256": VM_BINDING_RECEIPT_SHA256}
 
 
+def reviewed_trace_collector_revision() -> dict:
+    """Bind only the reviewed fixed collector, with no inherited matrix approval."""
+    for name, expected_hash in TRACE_DOC_SHA256.items():
+        file = ROOT / DOCS / name
+        require(file.is_file() and not file.is_symlink()
+                and hashlib.sha256(file.read_bytes()).hexdigest() == expected_hash,
+                f"Exact reviewed trace collector proof differs: {name}")
+    manifest = current_json(DOCS + "/trace-collector-revision.json")
+    receipt = current_json(DOCS + "/trace-collector-review.json")
+    source = current_json(DOCS + "/trace-collector-source-receipt.json")
+    policy = {"categories": ["devtools.timeline"], "bufferKiB": 32768,
+              "flushMs": 8000, "maxTraceBytes": 16 * 1024 * 1024}
+    require(manifest["schemaVersion"] == 1 and manifest["baseCommit"] == AUDIO_QA_PARENT
+            and manifest["selectedProfile"] == "timeline-32m-8s" and manifest["selectedPolicy"] == policy
+            and manifest["diagnosticFreezeSha256"] == "148f8851cad7d16471969a231806af7a82767f04ade9868f12ba1d3ce9fb72e9"
+            and manifest["legacyCallerDefaultsUnchanged"] is True and manifest["nativeNineHelpersUnchanged"] is True,
+            "Only the measured and independently reviewed fixed trace policy is permitted")
+    require(receipt["passed"] is True and receipt["baselineCommit"] == AUDIO_QA_PARENT
+            and receipt["proposalManifestSha256"] == TRACE_DOC_SHA256["trace-collector-revision.json"]
+            and receipt["sourceReceiptSha256"] == TRACE_DOC_SHA256["trace-collector-source-receipt.json"]
+            and receipt["noProductAudioChange"] is True and receipt["acceptanceGatesUnchanged"] is True
+            and receipt["finalFull57CollectorQualification"] is False,
+            "Independent trace collector source review does not bind exact current proposal")
+    expected = {"frontend/scripts/" + name for name in (
+        "localization-browser.mjs", "localization-browser-stall-diagnostic.mjs",
+        "localization-browser-stall-diagnostic.test.mjs", "localization-browser-locale-diagnostic.mjs",
+        "localization-browser-locale-diagnostic.test.mjs")}
+    require(len(manifest["files"]) == len(manifest["baseFiles"]) == 5
+            and {item["path"] for item in manifest["files"]} == expected
+            and {item["path"] for item in manifest["baseFiles"]} == expected,
+            "Fixed trace revision must contain exactly the five reviewed QA sources")
+    for item in manifest["baseFiles"]:
+        value = git("show", f"{AUDIO_QA_PARENT}:{item['path']}")
+        require(hashlib.sha256(value).hexdigest() == item["sha256"] and len(value) == item["bytes"],
+                f"C47 collector source identity differs: {item['path']}")
+    for item in manifest["files"]:
+        file = ROOT / item["path"]
+        require(file.is_file() and not file.is_symlink(), f"Collector QA source must be regular: {item['path']}")
+        value = file.read_bytes()
+        require(hashlib.sha256(value).hexdigest() == item["sha256"] and len(value) == item["bytes"],
+                f"Fixed collector QA source differs: {item['path']}")
+    require(len(manifest["protectedNativeHelpers"]) == 9, "Expected nine original native acceptance helpers")
+    for item in manifest["protectedNativeHelpers"]:
+        baseline = git("show", f"{AUDIO_QA_PARENT}:{item['path']}")
+        require(hashlib.sha256(baseline).hexdigest() == item["sha256"]
+                and (ROOT / item["path"]).read_bytes() == baseline,
+                f"Original native acceptance implementation changed: {item['path']}")
+    entrypoint = (ROOT / "frontend/scripts/localization-browser.mjs").read_bytes()
+    constant = b"        collectorProfile: 'timeline-32m-8s',\n"
+    require(entrypoint.count(constant) == 1 and b"CRYPTOID_BROWSER_TRACE_COLLECTOR_PROFILE" not in entrypoint
+            and entrypoint.replace(constant, b"", 1)
+                == git("show", f"{AUDIO_QA_PARENT}:frontend/scripts/localization-browser.mjs"),
+            "Entrypoint may add only the reviewed fixed collector constant")
+    independent = source["independentAcceptance"]
+    require(source["diagnosticOnly"] is True and source["releaseQualification"] is False
+            and independent["independentDiagnosticPassed"] is True
+            and independent["traceErrors"] == [] and independent["dataLossOccurred"] is False
+            and independent["completionReceipt"] == {"dataLossOccurred": False, "streamProvided": True}
+            and independent["actualLayouts"] == 280 and independent["categories"] == policy["categories"]
+            and independent["bufferKiB"] == policy["bufferKiB"]
+            and 0 <= independent["flushElapsedMs"] < independent["flushBudgetMs"] == policy["flushMs"]
+            and source["independentAcceptanceSha256"] == manifest["actualIndependentDiagnosticAcceptanceSha256"]
+                == "4a8c94d284bc34662622005962208ad430331573cf7b4c685f1767ce78cd695c"
+            and independent["originalReceiptSha256"] == manifest["evidence"]["sha256"]
+            and independent["sourceCommit"] == manifest["evidence"]["actualCiCheckout"]
+            and source["artifact"]["digest"] == "sha256:" + independent["originalZipSha256"],
+            "Fixed policy must retain the actual source-bound one-smoke no-loss evidence")
+    tests = current_json(DOCS + "/trace-collector-host-test-result.json")
+    require((tests["tests"], tests["passed"], tests["failed"]) == (34, 34, 0)
+            and tests["nativeBrowserRun"] is False and tests["sourceFiles"] == manifest["files"]
+            and tests["tapSha256"] == TRACE_DOC_SHA256["trace-collector-host-tests.tap"],
+            "Collector controlled-test proof does not bind exact five current sources")
+    return {"manifestSha256": TRACE_DOC_SHA256["trace-collector-revision.json"],
+            "independentReviewSha256": TRACE_DOC_SHA256["trace-collector-review.json"],
+            "sourceReceiptSha256": TRACE_DOC_SHA256["trace-collector-source-receipt.json"],
+            "selectedProfile": "timeline-32m-8s", "selectedPolicy": policy,
+            "exactSourcePaths": sorted(expected), "priorWholeLocaleRevisionSha256": LOCALE_MANIFEST_SHA256,
+            "actualDiagnosticSmokeRunId": independent["runId"], "actualDiagnosticLayouts": 280,
+            "actualDiagnosticFlushElapsedMs": independent["flushElapsedMs"],
+            "finalFull57CollectorQualification": False, "releaseQualification": False,
+            "nativeCauseOrProductFixClaim": False}
+
+
 def reviewed_locale_diagnostic_paths() -> set[str]:
     """Pin the separate host-observer revision without weakening native gates."""
     manifest_bytes = (ROOT / DOCS / "locale-diagnostic-revision.json").read_bytes()
@@ -370,7 +498,9 @@ def reviewed_locale_diagnostic_paths() -> set[str]:
         path = item["path"]
         file = ROOT / path
         require(file.is_file() and not file.is_symlink(), f"Diagnostic QA source must be regular: {path}")
-        value = file.read_bytes()
+        # Preserve the earlier scope revision as provenance; current five bytes
+        # are separately pinned by reviewed_trace_collector_revision().
+        value = git("show", f"{AUDIO_QA_PARENT}:{path}")
         require(hashlib.sha256(value).hexdigest() == item["proposedSha256"]
                 and len(value) == item["proposedBytes"], f"Reviewed diagnostic QA bytes differ: {path}")
         if item["beforeSha256"] is None:
@@ -632,6 +762,7 @@ def verify() -> dict:
     wav_scenes = [scene for scene in SCENES if formats[scene] == "pcm_s16le"]
     require(not wav_scenes, "Block 06 WAV requires a fresh exact reviewed checker patch")
     qa_paths = reviewed_qa_harness_paths()
+    trace_collector = reviewed_trace_collector_revision()
     locale_qa_paths = reviewed_locale_diagnostic_paths()
     qa_vm_binding = verify_native_layout_vm_binding()
     qa_test_wiring = verify_qa_test_wiring()
@@ -652,17 +783,22 @@ def verify() -> dict:
         "allRepositoryChangesWithinExactBlock06Allowlist": True,
         "newBranchAutomaticDeploymentDisabledOnly": True,
         "actualReviewedOutputCodecs": formats,
-        "qaOnlyHarnessRevision": {"baselineCommit": QA_PARENT, "manifestSha256": QA_MANIFEST_SHA256,
+        "qaOnlyHarnessRevision": {"baselineCommit": AUDIO_QA_PARENT, "manifestSha256": QA_MANIFEST_SHA256,
                                   "independentReviewSha256": QA_RECEIPT_SHA256,
-                                  "reviewedSourceCount": 13, "productFixClaim": False},
+                                  "reviewedSourceCount": 13, "supportingFileCount": 10,
+                                  "fixedWebkitMode": "shared-browser-sequential-webkit", "webkitWorkers": 1,
+                                  "chromiumWorkers": 3, "adaptiveRetries": 0,
+                                  "fullSourceDurationClipsBound": 86, "maximumNativeDurationDifferenceSamples": 4608,
+                                  "productFixClaim": False},
         "originalMandatoryPlaybackAssertionsUnchanged": True,
         "exactQaTestCiWiring": qa_test_wiring,
         "exactNativeLayoutTestVmBinding": qa_vm_binding,
         "reviewedQaSourcePathCount": 20,
         "publishedQAWorkflowsAndNativeAcceptanceImplementationsUnchanged": True,
+        "reviewedFixedTraceCollectorRevision": trace_collector,
         "reviewedWholeLocaleDiagnosticRevision": {"manifestSha256": LOCALE_MANIFEST_SHA256,
             "independentReviewSha256": LOCALE_RECEIPT_SHA256, "exactSourcePaths": sorted(locale_qa_paths),
-            "nativeCauseOrProductFixClaim": False},
+            "supersededByFixedCollector": True, "nativeCauseOrProductFixClaim": False},
         "listeningClaim": False, "passed": True,
     }
 

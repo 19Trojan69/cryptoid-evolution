@@ -1,3 +1,10 @@
+# Historical richer/fresh QA revision — superseded
+
+This file preserves the c47 QA proposal and its controlled checks. It is not the
+current qualification mode. See QA-MINIMAL-OBSERVERS.md for the selected minimal
+cleanup-shared revision; no current report may infer per-case fresh launches
+from this historical document.
+
 # Proposed QA browser isolation and genuine finish cleanup
 
 This reviewed QA revision changes six playback checkers, their six fixtures and one

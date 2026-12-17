@@ -10,11 +10,17 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { browserLaunchOptions, browserDistributions } from '../../frontend/scripts/localization-browser-aggregate.mjs';
-import { runPlaybackCases } from '../slate-block06-20261217/qaPlaybackHost.mjs';
+import { runPlaybackCases, bindFullSourceDurations, assertNativeFullSourceDuration } from '../slate-block06-20261217/qaPlaybackHost.mjs';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(directory, '../..');
 const frontend = path.join(root, 'frontend');
+const qaPolicyBytes = await fs.readFile(path.resolve(directory, '../slate-block06-20261217/qa-playback-policy.json'));
+const qaPolicy = JSON.parse(qaPolicyBytes);
+assert.equal(qaPolicy.status, 'reviewed-fixed-mode', 'A fixed mode must be selected from actual A/B evidence before qualification');
+assert.equal(qaPolicy.webkitMode, 'shared-browser-sequential-webkit', 'Keep the explicitly selected cleanup-shared mode');
+assert.equal(qaPolicy.chromiumWorkers, 3); assert.equal(qaPolicy.adaptiveRetries, 0);
+assert.equal(qaPolicy.nativeDurationToleranceSamples, 4608);
 const require = createRequire(path.join(frontend, 'package.json'));
 const { chromium, webkit } = require('playwright');
 assert.equal(require('playwright/package.json').version, '1.65.2', 'Keep the reviewed browser pin');
@@ -25,7 +31,7 @@ const result = {
   schemaVersion: 1, generatedAt: new Date().toISOString(), requiredCases: 22,
   mode: 'real-component-real-MusicPlayer-natural-media-end',
   viewport: { width: 390, height: 844 }, sourceHashes: {}, mediaHashes: {}, fixtureTransformed: false,
-  qaIsolation: { revision: 'webkit-case-isolation-v1', webkitMode: 'fresh-browser-per-case-once',
+  qaIsolation: { revision: 'minimal-observer-source-duration-v1', webkitMode: qaPolicy.webkitMode,
     chromiumMode: 'shared-browser-three-workers', chromiumWorkers: 3, retries: 0, engines: [] },
   cases: [], blockers: [], passed: false,
 };
@@ -36,7 +42,8 @@ result.workflowRun = { id: process.env.GITHUB_RUN_ID || null, attempt: process.e
   workflow: process.env.GITHUB_WORKFLOW || null };
 result.harnessHashes = {};
 for (const name of ['docs/slate-block01-20261212/browser-fixture.tsx', 'docs/slate-block01-20261212/verify_browser_playback.mjs',
-  'docs/slate-block06-20261217/qaPlaybackHost.mjs', '.github/workflows/slate-block01-playback.yml'])
+  'docs/slate-block06-20261217/qaPlaybackHost.mjs',
+  'docs/slate-block06-20261217/qa-playback-policy.json', 'docs/slate-block06-20261217/qa-source-durations.json', '.github/workflows/slate-block01-playback.yml'])
   result.harnessHashes[name] = createHash('sha256').update(await fs.readFile(path.join(root, name))).digest('hex');
 const subtitleFiles = (await fs.readdir(path.join(frontend, 'src/pages/story/subtitles')))
   .filter(name => name.endsWith('.json')).sort().map(name => 'src/pages/story/subtitles/' + name);
@@ -50,8 +57,11 @@ for (const scene of scenes) {
 }
 const virtual = '\0slate-block01-verification.tsx';
 let server;
+let fullSourceDurations;
 const fixture = await fs.readFile(path.join(directory, 'browser-fixture.tsx'), 'utf8');
 try {
+  fullSourceDurations = await bindFullSourceDurations(root, scenes, campaign);
+  result.fullSourceDurations = fullSourceDurations;
   server = await createServer({
     root: frontend, configFile: path.join(frontend, 'vite.config.ts'),
     server: { host: '127.0.0.1', port: 0, strictPort: false },
@@ -85,7 +95,7 @@ try {
       result.blockers.push({ engine, reason: 'Required browser executable is absent', path: executable || type.executablePath() });
       continue;
     }
-    const lifecycle = await runPlaybackCases({ engine, scenes, chromiumConcurrency: 3,
+    const lifecycle = await runPlaybackCases({ engine, scenes, chromiumConcurrency: 3, webkitMode: qaPolicy.webkitMode,
       launch: () => type.launch({ ...browserLaunchOptions(engine), ...(executable ? { executablePath: executable } : {}) }),
       createEntry: scene => {
         const locale = scene === scenes[10] ? 'th' : 'de';
@@ -100,41 +110,6 @@ try {
           const page = await context.newPage();
           const errors = [], violations = [];
           page.on('pageerror', error => errors.push(error.message));
-          const nativeRequests = [], nativeRequestTasks = [], requestObservers = [];
-          let nativeRequestOverflow = false, nativeRequestsFrozen = false;
-          const observeRequest = (event, listener) => {
-            page.on(event, listener); requestObservers.push([event, listener]);
-          };
-          const mediaRequest = request => new URL(request.url()).pathname.startsWith('/story/');
-          const recordRequest = value => {
-            if (nativeRequestsFrozen) return;
-            if (nativeRequests.length >= 256) { nativeRequestOverflow = true; return; }
-            nativeRequests.push({ at: performance.now(), wallAt: Date.now(), ...value });
-          };
-          observeRequest('request', request => {
-            if (mediaRequest(request)) recordRequest({ type: 'request', url: request.url(), method: request.method(),
-              resourceType: request.resourceType(), range: request.headers().range ?? null });
-          });
-          observeRequest('response', response => {
-            const request = response.request();
-            if (mediaRequest(request)) {
-              const headers = response.headers();
-              recordRequest({ type: 'response', url: response.url(), status: response.status(),
-                contentType: headers['content-type'] ?? null, contentLength: headers['content-length'] ?? null,
-                contentRange: headers['content-range'] ?? null, acceptRanges: headers['accept-ranges'] ?? null });
-            }
-          });
-          observeRequest('requestfinished', request => {
-            if (!mediaRequest(request)) return;
-            recordRequest({ type: 'requestfinished', url: request.url() });
-            if (nativeRequestTasks.length >= 64) { nativeRequestOverflow = true; return; }
-            nativeRequestTasks.push(request.sizes().then(sizes => recordRequest({ type: 'request-sizes',
-              url: request.url(), sizes }), error => recordRequest({ type: 'request-sizes-error',
-              url: request.url(), error: String(error).slice(0, 2048) })));
-          });
-          observeRequest('requestfailed', request => {
-            if (mediaRequest(request)) recordRequest({ type: 'requestfailed', url: request.url(), failure: request.failure() });
-          });
           await context.route('**/*', route => {
             const request = route.request(), url = new URL(request.url());
             if (!['GET', 'HEAD'].includes(request.method()) || url.origin !== origin) {
@@ -173,15 +148,14 @@ try {
             entry.elapsedWallToEndMs = ended ? ended.wallAt - probe.startedWall : null;
             entry.elapsedToFadeMs = fade ? fade.at - probe.started : null;
             entry.fadeStart = fade;
-            entry.nativeProbe = { eventLimit: probe.eventLimit, eventOverflow: probe.eventOverflow,
-              captureClosed: probe.captureClosed, cleanup: probe.cleanup };
-            assert.equal(probe.eventOverflow, false, 'No native playback observations may be dropped');
-            assert.equal(probe.captureClosed, true, 'Playback observations must close only after the real finish');
-            assert.equal(probe.cleanup.error, null, 'Real Admin-style fixture cleanup must succeed');
+            entry.fixtureCleanup = probe.cleanup;
+            assert.equal(probe.captureClosed, true, 'Playback observations close only after the real finish');
+            assert.equal(probe.cleanup.error, null, 'Real Admin-style close/unmount must succeed');
             assert.ok(probe.cleanup.finishObserved && probe.cleanup.observersDetached
               && probe.cleanup.playerCloseReturned && probe.cleanup.unmountRequested && probe.cleanup.unmountedObserved,
-              'Observe finish, detach probes, close the real player and unmount StoryBriefing before qualification');
-            assert.equal(nativeRequestOverflow, false, 'Bounded native request diagnostics must not overflow');
+              'Observe finish, detach probes, close the real player and unmount StoryBriefing');
+            if (ended) entry.sourceDurationCheck = assertNativeFullSourceDuration(ended.duration,
+              campaign[scene].timing.duration, fullSourceDurations.bindings[scene]);
             assert.ok(ended && fade && finish && returning, 'Producer end, actual DOM fade start and both transition callbacks are mandatory');
             assert.ok(ended.at <= fade.at && fade.at <= returning.at && returning.at <= finish.at,
               'The queued recording must be retained through fade start before return and finish');
@@ -203,20 +177,6 @@ try {
             if (!entry.events) {
               try { entry.incompleteProbe = await page.evaluate(() => window.slatePlaybackProbe); }
               catch { /* Page failures still retain their original error above. */ }
-            }
-            // Freeze the observed request window before native host teardown.
-            // Detaching first makes the pending-task list stable; every already
-            // observed size result settles before the final overflow decision.
-            for (const [event, listener] of requestObservers) page.off(event, listener);
-            await Promise.allSettled(nativeRequestTasks);
-            nativeRequestsFrozen = true;
-            entry.nativeRequestCapture = { observersDetached: true, frozen: true,
-              endedBeforeHostTeardown: true, at: performance.now(), wallAt: Date.now() };
-            entry.nativeRequests = nativeRequests;
-            entry.nativeRequestOverflow = nativeRequestOverflow;
-            if (nativeRequestOverflow) {
-              entry.passed = false;
-              entry.failure ??= 'Bounded native request diagnostics overflowed after pending observations settled';
             }
             console.log(JSON.stringify({ engine, scene, passed: entry.passed, failure: entry.failure,
               mediaDuration: entry.mediaDuration, elapsedToEndMs: entry.elapsedToEndMs, elapsedToFadeMs: entry.elapsedToFadeMs }));

@@ -109,3 +109,15 @@ for (const [scopeName, engine] of [['locale', 'webkit'], ['negative-native-docum
       createDiagnostic: () => { throw Error('unexpected diagnostic'); } });
     assert.equal(called, 1);
   });
+
+
+test('whole-locale ownership forwards the explicit collector profile without changing the operation', async () => {
+  for (const collectorProfile of [undefined, 'legacy-stacks-8m-3s', 'timeline-8m-3s', 'timeline-32m-8s']) {
+    const f = setup(); let operations = 0;
+    await runWithLocaleTraceDiagnostic({ scopeName: 'locale', engine: 'chromium', entry: f.entry,
+      browser: {}, directory: '/synthetic-only', traceRequested: true, collectorProfile,
+      operation: async () => { operations++; }, activate() {}, createDiagnostic: f.createDiagnostic });
+    assert.equal(operations, 1); assert.equal(f.options[0].collectorProfile, collectorProfile);
+    assert.equal(f.options[0].captureOnPending, false);
+  }
+});

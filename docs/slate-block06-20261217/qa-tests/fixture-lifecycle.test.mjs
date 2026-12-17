@@ -176,12 +176,12 @@ async function finishPlayback(host, briefing) {
 async function cleanupGate(filename, probe) {
   const checker = filename.replace('browser-fixture.tsx', 'verify_browser_playback.mjs');
   const source = await fs.readFile(checker, 'utf8');
-  const start = source.indexOf('            entry.nativeProbe =');
+  const start = source.indexOf('            entry.fixtureCleanup =');
   const end = source.indexOf('            assert.ok(ended && fade && finish && returning', start);
   assert.ok(start >= 0 && end > start, 'Actual fixture-cleanup qualification block must exist');
   const entry = {};
-  Function('assert', 'probe', 'entry', 'nativeRequestOverflow', source.slice(start, end))(
-    assert, probe, entry, false);
+  Function('assert', 'probe', 'entry', 'ended', source.slice(start, end))(
+    assert, probe, entry, null);
   return entry;
 }
 
@@ -241,7 +241,7 @@ for (const filename of files) {
     assert.match(probe.cleanup.error, /native fixture close failed/);
     assert.equal(host.players[0].closeCount, 1);
     assert.ok(probe.events.every(event => event.rate === 1));
-    await assert.rejects(cleanupGate(filename, probe), /cleanup must succeed/);
+    await assert.rejects(cleanupGate(filename, probe), /close\/unmount must succeed/);
   });
   test(`${path.relative(proposal, filename)} late native play settlement cannot append cleanup observations`, async () => {
     let settle;
@@ -252,27 +252,11 @@ for (const filename of files) {
     const probe = host.window.slatePlaybackProbe;
     const before = probe.events.length;
     assert.equal(probe.cleanup.error, null);
-    assert.equal(probe.cleanup.lateObservationAttempts, 0);
     settle(true);
     await Promise.resolve(); await Promise.resolve();
     assert.equal(probe.events.length, before, 'Late promise resolution must not mutate accepted event evidence');
-    assert.equal(probe.cleanup.lateObservationAttempts, 1);
     assert.ok(probe.events.every(event => event.rate === 1));
     assert.equal(probe.cleanup.unmountedObserved, true);
     assert.equal(host.players[0].closeCount, 1);
-  });
-  test(`${path.relative(proposal, filename)} bounded native-event overflow remains a rejected report`, async () => {
-    const host = await loadFixture(filename);
-    const briefing = await host.start();
-    const probe = host.window.slatePlaybackProbe;
-    for (let index = 0; index < probe.eventLimit + 10; index++) {
-      host.players[0].audio.dispatchEvent(new Event('timeupdate'));
-    }
-    assert.equal(probe.events.length, probe.eventLimit);
-    assert.equal(probe.eventOverflow, true);
-    await finishPlayback(host, briefing);
-    assert.equal(probe.events.length, probe.eventLimit, 'Overflow cannot grow an unbounded observation list');
-    assert.equal(probe.done, true);
-    await assert.rejects(cleanupGate(filename, probe), /observations may be dropped/);
   });
 }
