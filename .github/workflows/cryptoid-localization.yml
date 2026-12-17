@@ -64,6 +64,9 @@ jobs:
       CRYPTOID_BROWSER_ENGINE: ${{ matrix.engine }}
       CRYPTOID_BROWSER_PROFILE: ${{ matrix.profile }}
       CRYPTOID_BROWSER_NETWORK: testnet
+      # Keep the native Chromium observation mode explicit and consistent.
+      # Tracing observes real frames; all existing acceptance gates still apply.
+      CRYPTOID_BROWSER_GALAXY_TRACE: ${{ matrix.engine == 'chromium' && '1' || '0' }}
       CRYPTOID_BROWSER_OUTPUT: ${{ github.workspace }}/localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803

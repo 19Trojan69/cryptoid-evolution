@@ -175,3 +175,30 @@ Thrown activation or failed visibility reads cannot reach frame qualification.
 The isolated diagnostic is evidence for this mitigation, not release acceptance
 or proof of a specific Chromium lock. A new complete six-profile, 114-case
 release matrix must pass for the updated candidate before publication.
+
+## Explicit native tracing in the mandatory Chromium QA configuration
+
+The regular e98 candidate run 50000320780 failed in portrait in both attempts:
+first a French Galaxy second-frame request, then a Spanish first-frame request.
+The complete failed reports remain preserved. Redundant foreground activation
+was therefore not established as a reliable correction of the native hang.
+Independent controls 49979307830 and 50003418547 each passed all nineteen portrait
+languages with native tracing plus the external host observer. The latter used
+the exact e98 source without an Admin or product patch. These observations do not
+establish tracing-only causality or a particular internal Chromium defect.
+
+The mandatory matrix now explicitly enables its existing Galaxy native tracing
+option in every Chromium profile. WebKit retains its existing configuration.
+This defines the instrumented QA environment; it does not claim an uninstrumented
+browser or physical-device fix. No product, rendering flag, browser pin, callback,
+font, glyph, scroll, input, negative control or deadline changes accompany it.
+Real two-frame qualification, the 32-callback budget and 180-second locale bound
+remain mandatory. The observer's timers never satisfy a frame requirement.
+
+Publication requires fresh complete 114-case and 142-playback evidence bound to
+this exact candidate, with tracing actually requested, enabled and started in
+all 57 Chromium cases. Successful traces are discarded by the existing bounded
+observer; diagnostic failures remain visible in the independent review. Earlier
+uninstrumented failures remain part of the release record. A passing instrumented
+matrix establishes functional coverage in that environment, not a reliable
+native scheduling fix. Personal listening and physical-device acceptance stay open.
