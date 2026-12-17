@@ -1,4 +1,4 @@
-name: Isolated Block 05 exact-candidate Galaxy tracing control
+name: Isolated Block 05 owned-renderer native snapshot
 
 on:
   push:
@@ -33,7 +33,7 @@ jobs:
       - name: Read the exact frozen release candidate
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: e98c0d1eaf6357eac21d0c352e71092672ac40aa
+          ref: d8597efb502c3c35b2e2b362791d95313421aad8
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
@@ -45,7 +45,7 @@ jobs:
           python - <<'PY'
           import hashlib,json,os,pathlib,subprocess
           root=pathlib.Path.cwd();tools=root.parent/'diagnostic-tools/.github/diagnostics'
-          control=json.loads((tools/'trace-only-control-binding.json').read_text())
+          control=json.loads((tools/'native-snapshot-control-binding.json').read_text())
           sha=lambda b:hashlib.sha256(b).hexdigest()
           git=lambda *a:subprocess.check_output(['git',*a],cwd=root).decode().strip()
           assert git('rev-parse','HEAD')==control['candidateCommit']
@@ -54,6 +54,7 @@ jobs:
           assert control['sourcePatches']==[] and control['adminObserverPatchApplied'] is False
           assert sha((root.parent/'diagnostic-tools'/control['externalObserver']['path']).read_bytes())==control['externalObserver']['sha256']
           for path,value in control['sourceHashes'].items():assert sha((root/path).read_bytes())==value,path
+          for name,value in control['nativeHelperHashes'].items():assert sha((tools/name).read_bytes())==value,name
           assert json.loads((root/'frontend/package.json').read_text())['devDependencies']['playwright']=='1.65.2'
           assert os.environ['CRYPTOID_BROWSER_GALAXY_TRACE']=='1'
           assert 'CRYPTOID_BROWSER_ADMIN_SCENES_TRACE' not in os.environ
@@ -67,7 +68,8 @@ jobs:
             'externalObserver':control['externalObserver'],'controlBinding':control,
             'nativeRootCauseEstablished':False,'doesNotReplaceFailedRuns':True,
             'limits':{'nativeQualifiedFrames':2,'callbackBudget':32,'lifecycleMs':180000},
-            'environmentDelta':{'CRYPTOID_BROWSER_GALAXY_TRACE':'1'}}
+            'environmentDelta':{'externalHostObserver':True,'oneReviewedNativeSnapshot':True},
+            'nativeSnapshotPolicy':control['nativeSnapshotPolicy']}
           (out/'candidate-control-binding.json').write_text(json.dumps(report,indent=2)+'\n')
           (out/'pre-install-tracked.diff').write_bytes(subprocess.check_output(['git','diff','--no-ext-diff'],cwd=root))
           PY
@@ -80,14 +82,14 @@ jobs:
           sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT "$(command -v node)" scripts/prepare-browser-apt.mjs --sources-directory /etc/apt/sources.list.d
           npx playwright install --with-deps "${CRYPTOID_BROWSER_ENGINE}"
           sudo apt-get update
-          sudo apt-get install -y fonts-noto-core fonts-noto-cjk
+          sudo apt-get install -y fonts-noto-core fonts-noto-cjk gdb binutils
       - name: Preserve installer changes and verify every tracked source byte
         working-directory: candidate
         run: |
           python - <<'PY'
           import hashlib,json,pathlib,subprocess
           root=pathlib.Path.cwd();tools=root.parent/'diagnostic-tools/.github/diagnostics'
-          control=json.loads((tools/'trace-only-control-binding.json').read_text())
+          control=json.loads((tools/'native-snapshot-control-binding.json').read_text())
           sha=lambda b:hashlib.sha256(b).hexdigest()
           git=lambda *a:subprocess.check_output(['git',*a],cwd=root)
           out=root/'diagnostic-results/installer-state';out.mkdir()
@@ -132,18 +134,36 @@ jobs:
           const version=execFileSync(executable,['--version'],{encoding:'utf8'}).trim();
           assert.match(version,/159\.0\.8154\.6(?:$|\s)/);
           const hash=createHash('sha256');for await(const chunk of fs.createReadStream(executable))hash.update(chunk);
+          const executableSha256=hash.digest('hex');
+          assert.equal(executableSha256,'045558b2f167db04624e36d952496705418a85d87ff9b5fb55a8c40cc59201ae');
           const notes=execFileSync('readelf',['-n',executable],{encoding:'utf8',maxBuffer:1048576});
-          const buildId=notes.match(/Build ID:\s*([a-f0-9]+)/i)?.[1];assert.ok(buildId);
+          const buildId=notes.match(/Build ID:\s*([a-f0-9]+)/i)?.[1];assert.equal(buildId,'924be6a77977bf852cd6c3c7c2a760b5ae201b76');
           fs.writeFileSync('../diagnostic-results/browser-elf-notes.txt',notes);
           fs.writeFileSync('../diagnostic-results/browser-pins.json',JSON.stringify({diagnosticOnly:true,
             releaseAcceptance:false,playwright:playwright.version,playwrightCore:core.version,chromium:pin,
             distribution:browserDistributions.chromium,launchOptions:browserLaunchOptions('chromium'),
-            actualVersion:version,actualElfBuildId:buildId,actualExecutableSha256:hash.digest('hex'),
+            actualVersion:version,executablePath:executable,actualElfBuildId:buildId,actualExecutableSha256:executableSha256,
             actualDiagnosticRunCommit:process.env.GITHUB_SHA,nativeRootCauseEstablished:false},null,2)+'\n');
           JS
       - name: Check the unchanged native gate controls
         working-directory: candidate/frontend
         run: node --experimental-strip-types --test scripts/localization-browser-lifecycle.test.mjs scripts/localization-browser-layout.test.mjs scripts/localization-browser-scroll.test.mjs scripts/localization-browser-stall-diagnostic.test.mjs
+      - name: Validate snapshot cleanup using disposable owned child processes only
+        working-directory: diagnostic-tools/.github/diagnostics
+        run: python3 -m unittest discover -s . -p 'test_native_snapshot_supervisor.py' -v
+      - name: Verify installed GDB Python support without attaching
+        working-directory: candidate
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib,resource,subprocess
+          resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+          command=['/usr/bin/gdb','--nx','--nh','--batch','--quiet','-iex','set auto-load off','-iex','set debuginfod enabled off','-ex','python import sys; print("GDB_PYTHON_READY")']
+          p=subprocess.run(command,capture_output=True,text=True,timeout=5,env={'PATH':'/usr/sbin:/usr/bin:/sbin:/bin','LANG':'C.UTF-8','DEBUGINFOD_URLS':''})
+          assert p.returncode==0 and 'GDB_PYTHON_READY' in p.stdout
+          binary=pathlib.Path('/usr/bin/gdb').resolve();version=subprocess.check_output([str(binary),'--version']).decode().splitlines()[0]
+          report={'diagnosticOnly':True,'releaseAcceptance':False,'attachPerformed':False,'pythonSupported':True,'version':version,'executableSha256':hashlib.sha256(binary.read_bytes()).hexdigest(),'coreDumpLimit':[0,0],'externalSymbolsOrNetworkEnabled':False}
+          pathlib.Path('diagnostic-results/gdb-preflight.json').write_text(json.dumps(report,indent=2)+'\n')
+          PY
       - name: Prepare the unchanged ship artwork
         working-directory: candidate
         run: npm run prepare:hulls --prefix frontend
@@ -156,22 +176,25 @@ jobs:
         env:
           CRYPTOID_BROWSER_SMOKE: '1'
           CRYPTOID_BROWSER_OUTPUT: ${{ github.workspace }}/candidate/diagnostic-results/browser/smoke
-        run: python ../diagnostic-tools/.github/diagnostics/block05-host-observer.py --output-dir diagnostic-results/host-smoke -- npm run test:browser:i18n --prefix frontend
+        run: python ../diagnostic-tools/.github/diagnostics/snapshot_driver.py --output-dir diagnostic-results/native-smoke --host-output diagnostic-results/host-smoke --browser-output "${CRYPTOID_BROWSER_OUTPUT}" --pins diagnostic-results/browser-pins.json --state-file diagnostic-results/native-snapshot-opportunity.json -- npm run test:browser:i18n --prefix frontend
       - name: Observe the exact regular harness through all 19 portrait languages
         working-directory: candidate
         timeout-minutes: 45
-        run: python ../diagnostic-tools/.github/diagnostics/block05-host-observer.py --output-dir diagnostic-results/host-full -- npm run test:browser:i18n --prefix frontend
+        run: python ../diagnostic-tools/.github/diagnostics/snapshot_driver.py --output-dir diagnostic-results/native-full --host-output diagnostic-results/host-full --browser-output "${CRYPTOID_BROWSER_OUTPUT}" --pins diagnostic-results/browser-pins.json --state-file diagnostic-results/native-snapshot-opportunity.json -- npm run test:browser:i18n --prefix frontend
       - name: Preserve bounded original diagnostic evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: block05-chromium-portrait-exact-e98-galaxy-trace-control-nonrelease
+          name: block05-chromium-portrait-owned-renderer-native-snapshot-nonrelease
           path: |
             candidate/diagnostic-results/candidate-control-binding.json
             candidate/diagnostic-results/pre-install-tracked.diff
             candidate/diagnostic-results/installer-state/**
             candidate/diagnostic-results/browser-pins.json
             candidate/diagnostic-results/browser-elf-notes.txt
+            candidate/diagnostic-results/gdb-preflight.json
+            candidate/diagnostic-results/native-*/**
+            candidate/diagnostic-results/native-snapshot-opportunity.json
             candidate/diagnostic-results/host-*/**
             candidate/diagnostic-results/browser/*/results.json
             candidate/diagnostic-results/browser/*/progress.json

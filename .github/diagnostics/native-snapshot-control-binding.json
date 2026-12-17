@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "diagnosticOnly": true,
+  "releaseAcceptance": false,
+  "candidateCommit": "d8597efb502c3c35b2e2b362791d95313421aad8",
+  "candidateTree": "eaef4008334fb638a18e709d4b82aed22041f712",
+  "diagnosticToolsBase": "6a2162144d4f9bd003984e15ef167ab9e70d5881",
+  "sourcePatches": [],
+  "adminObserverPatchApplied": false,
+  "sourceHashes": {
+    "frontend/package.json": "0e250249e28c041e8b7012375683eadad852d24b9aa993ff480f6bb1389039df",
+    "frontend/scripts/localization-browser.mjs": "ee820a3370325d9c12e16ff42c69c2721c6a74ca6367c8e02e51580f5a244558",
+    "frontend/scripts/localization-browser-layout.mjs": "24f7256c73f51d221df526097c4372ea3e2e9a4fe2dc2abc617a29e9a831ff8c",
+    "frontend/scripts/localization-browser-layout.test.mjs": "be24dfb6db47c34247f327977e4e76b58acac2c8e44ab2cc97a2ce2a55427e76",
+    "frontend/scripts/localization-browser-lifecycle.mjs": "bf3b9ab46ad4d20de508c2a8ea3f17711725ab58f9293d76d7c3e07ec9267c6b",
+    "frontend/scripts/localization-browser-scroll.mjs": "5a89c4254ee33b81d470b2a75a2132c3a838fa6086466c13469e03bcf95358cd",
+    "frontend/scripts/localization-browser-aggregate.mjs": "92b145f7866785f6d4ef00a12c6803465e67288a9a4bc9a47c78be5d3ba7ebda",
+    "frontend/scripts/localization-browser-fonts.mjs": "a12942c7640f87225f5ae71b55ed64f467af55a289e40e2e4b4acf7a39b83fad",
+    "frontend/scripts/localization-browser-stall-diagnostic.mjs": "ab01eedb22667b59b32eecc833a0da799b9f69c19b9fa0b471cfca4635a612fc"
+  },
+  "externalObserver": {
+    "path": ".github/diagnostics/block05-host-observer.py",
+    "sourceCommit": "c3352f8b0a1f506d533e27184f3fa515b8e7ab41",
+    "sha256": "f52bdf07e691732c7a5898c5944acc773fdbedcbea4849daf67fb4f9675f0105"
+  },
+  "nativeLimits": {
+    "qualifiedNativeFrames": 2,
+    "callbackBudget": 32,
+    "lifecycleMs": 180000
+  },
+  "browser": {
+    "playwright": "1.65.2",
+    "playwrightCore": "1.65.2",
+    "chromiumVersion": "159.0.8154.6",
+    "chromiumRevision": "1255",
+    "browsersJsonSha256": "38368519e09a8a988fdfdcc5b352d269bee040d4536c1cbd0ede48ffa8dde4a4",
+    "launchOptions": {
+      "headless": true,
+      "channel": "chromium"
+    },
+    "distribution": "chromium-new-headless"
+  },
+  "environmentDelta": {
+    "CRYPTOID_BROWSER_GALAXY_TRACE": "1"
+  },
+  "profile": "portrait",
+  "languages": 19,
+  "harnessSourceCommit": "actual diagnostic GITHUB_SHA; candidateCommit separately bound",
+  "packageUpgradeApplied": false,
+  "extraBrowserFlags": [],
+  "sourceMutationsAllowedAfterInstall": [
+    "frontend/yarn.lock"
+  ],
+  "restoredOrHiddenInstallerChanges": false,
+  "nativeRootCauseEstablished": false,
+  "control": "one-owned-current-renderer-native-snapshot-at-first-saved-pending-phase",
+  "nativeHelperHashes": {
+    "native_snapshot_supervisor.py": "24adac8151735446eaeff82159a213db20da5436957d9c7d6e42b568e4a3354a",
+    "snapshot_driver.py": "a1744969ff1281dca15acea73b4e0bb846e8597b390e39048c83010b8b64aedc",
+    "test_native_snapshot_supervisor.py": "70f5fa3f0cc7577e7148853b79ef38d2d1ad5341eebcfd05e3d5e79ba1067157"
+  },
+  "nativeSnapshotPolicy": {
+    "oneOpportunityAcrossSmokeAndFull": true,
+    "absoluteExpirySecondsBeforeSudo": 8,
+    "gdbCaptureSeconds": 4,
+    "gdbOutputCap": 262144,
+    "supervisorPipeCap": 2097152,
+    "targetSelection": "unique CrRendererMain in first current saved native trace; live own harness descendant",
+    "postattachIdentityAndTracerGuard": true,
+    "pidfdTracerKillAndOwnedTargetResume": true,
+    "caseAlwaysInterruptedAfterOpportunity": true,
+    "failClosedOnlyPreviouslyVerifiedOwnedDescendants": true,
+    "coreDumpLimit": 0,
+    "hostSecuritySettingsChanged": false,
+    "requiredAbortPidfds": [
+      "harness",
+      "currentRenderer"
+    ],
+    "gdbSideCleanupMarginSeconds": 1.5,
+    "rootCallerUidBoundToSudoUid": true,
+    "isolatedPrivilegedPython": true,
+    "rendererMainStackFirst": true,
+    "matchingCfTDwarfEstablished": false,
+    "externalDebugSymbolsRequested": false,
+    "debugLookupDisabled": true,
+    "actualGdbObjfilesInspected": false
+  }
+}
