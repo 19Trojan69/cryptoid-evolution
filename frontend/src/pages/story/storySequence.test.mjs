@@ -92,6 +92,9 @@ test('levels 13 through 50 use reviewed recordings at all three story handoffs',
   const block06Manifest = JSON.parse(readFileSync(new URL('../../../../docs/slate-block06-20261217/media-manifest.json', import.meta.url), 'utf8'));
   const reviewedBlock06 = new Map(block06Manifest.clips.map(clip => [clip.scene, clip.path.split('.').at(-1)]));
   assert.equal(reviewedBlock06.size, 15);
+  const block07Manifest = JSON.parse(readFileSync(new URL('../../../../docs/slate-block07-20261218/media-manifest.json', import.meta.url), 'utf8'));
+  const reviewedBlock07 = new Map(block07Manifest.clips.map(clip => [clip.scene, clip.path.split('.').at(-1)]));
+  assert.equal(reviewedBlock07.size, 15);
   const replacements = new Map([
     [13, { block: '03', date: '20261215', briefing: 'level-13', intro: 'dornavik', outro: 'dornavik-outro' }],
     [14, { block: '03', date: '20261215', briefing: 'level-14', intro: 'velkrath', outro: 'velkrath-outro' }],
@@ -110,6 +113,11 @@ test('levels 13 through 50 use reviewed recordings at all three story handoffs',
     [27, { block: '06', date: '20261217', briefing: 'level-27', intro: 'zelkharn', outro: 'zelkharn-outro' }],
     [28, { block: '06', date: '20261217', briefing: 'level-28', intro: 'odravik', outro: 'odravik-outro' }],
     [29, { block: '06', date: '20261217', briefing: 'level-29', intro: 'varnokh', outro: 'varnokh-outro' }],
+    [30, { block: '07', date: '20261218', briefing: 'level-30', intro: 'kezravel', outro: 'kezravel-outro' }],
+    [31, { block: '07', date: '20261218', briefing: 'level-31', intro: 'dravosk', outro: 'dravosk-outro' }],
+    [32, { block: '07', date: '20261218', briefing: 'level-32', intro: 'thalzek', outro: 'thalzek-outro' }],
+    [33, { block: '07', date: '20261218', briefing: 'level-33', intro: 'orvethra', outro: 'orvethra-outro' }],
+    [34, { block: '07', date: '20261218', briefing: 'level-34', intro: 'kelzorn', outro: 'kelzorn-outro' }],
   ]);
   for (let level = 13; level <= 50; level++) {
     const bossSector = level * 10;
@@ -123,7 +131,8 @@ test('levels 13 through 50 use reviewed recordings at all three story handoffs',
       if (replacement) {
         assert.equal(scene, replacement[kind]);
         const extension = scene === 'valdrek-outro' ? 'wav'
-          : replacement.block === '06' ? reviewedBlock06.get(scene) : 'mp3';
+          : replacement.block === '06' ? reviewedBlock06.get(scene)
+          : replacement.block === '07' ? reviewedBlock07.get(scene) : 'mp3';
         assert.equal(storyScenes[scene].audio, `suno-block${replacement.block}-${replacement.date}/level-${level}-${kind}.${extension}`);
       } else {
         assert.equal(storyScenes[scene].audio, `recorded/level-${level}-${kind}.mp3`);
@@ -149,6 +158,9 @@ test('the voice tracks retain their recorded cue timing and a quiet ending', () 
     { block: '06', date: '20261217', scenes: ['level-25', 'thervoss', 'thervoss-outro', 'level-26', 'akraveth',
       'akraveth-outro', 'level-27', 'zelkharn', 'zelkharn-outro', 'level-28', 'odravik',
       'odravik-outro', 'level-29', 'varnokh', 'varnokh-outro'] },
+    { block: '07', date: '20261218', scenes: ['level-30', 'kezravel', 'kezravel-outro', 'level-31', 'dravosk',
+      'dravosk-outro', 'level-32', 'thalzek', 'thalzek-outro', 'level-33', 'orvethra',
+      'orvethra-outro', 'level-34', 'kelzorn', 'kelzorn-outro'] },
   ];
   const imported = new Map();
   for (const { block, date, scenes } of importedBlocks) {
@@ -172,7 +184,7 @@ test('the voice tracks retain their recorded cue timing and a quiet ending', () 
     if (recording) {
       const { clip, aligned, block, date } = recording;
       const extension = block === '05' && scene === 'valdrek-outro' ? 'wav'
-        : block === '06' ? clip.path.split('.').at(-1) : 'mp3';
+        : block === '06' || block === '07' ? clip.path.split('.').at(-1) : 'mp3';
       const expectedPath = `suno-block${block}-${date}/level-${String(aligned.level).padStart(2, '0')}-${aligned.kind}.${extension}`;
       assert.equal(audio, expectedPath, scene + ' must use its reviewed Block ' + block + ' recording');
       assert.equal(clip.path, 'frontend/public/story/' + expectedPath);

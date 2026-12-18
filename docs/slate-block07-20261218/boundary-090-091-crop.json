@@ -1,0 +1,233 @@
+{
+  "sourceSha256": "5c3182ad419f69c7f686172f2fc7734f9af3d79cffe6e43051f0d6e51a796ac2",
+  "window": [
+    73.5,
+    85.5
+  ],
+  "expectedTextSupplied": false,
+  "initialPrompt": null,
+  "hotwords": null,
+  "purpose": "Fresh independent recognition of 090/091 boundary where full-source timestamps disagree",
+  "models": {
+    "base.en": [
+      {
+        "word": " We're",
+        "start": 73.5,
+        "end": 74.38,
+        "probability": 0.8764306604862213
+      },
+      {
+        "word": " keeping",
+        "start": 74.38,
+        "end": 74.52,
+        "probability": 0.9952976107597351
+      },
+      {
+        "word": " a",
+        "start": 74.52,
+        "end": 74.76,
+        "probability": 0.9884166121482849
+      },
+      {
+        "word": " separate",
+        "start": 74.76,
+        "end": 75.08,
+        "probability": 0.9808803200721741
+      },
+      {
+        "word": " link",
+        "start": 75.08,
+        "end": 75.34,
+        "probability": 0.9791050553321838
+      },
+      {
+        "word": " open.",
+        "start": 75.34,
+        "end": 75.64,
+        "probability": 0.9986588954925537
+      },
+      {
+        "word": " Find",
+        "start": 76.64,
+        "end": 76.92,
+        "probability": 0.9598732590675354
+      },
+      {
+        "word": " where",
+        "start": 76.92,
+        "end": 77.16,
+        "probability": 0.9782584309577942
+      },
+      {
+        "word": " the",
+        "start": 77.16,
+        "end": 77.28,
+        "probability": 0.9954402446746826
+      },
+      {
+        "word": " two",
+        "start": 77.28,
+        "end": 77.46,
+        "probability": 0.9827218651771545
+      },
+      {
+        "word": " messages",
+        "start": 77.46,
+        "end": 77.84,
+        "probability": 0.995545506477356
+      },
+      {
+        "word": " diverged.",
+        "start": 77.84,
+        "end": 78.64,
+        "probability": 0.9336692988872528
+      },
+      {
+        "word": " Contact",
+        "start": 80.16,
+        "end": 80.64,
+        "probability": 0.9812752604484558
+      },
+      {
+        "word": " confirmed.",
+        "start": 80.64,
+        "end": 81.2,
+        "probability": 0.7994315028190613
+      },
+      {
+        "word": " Dravask.",
+        "start": 82.5,
+        "end": 82.74,
+        "probability": 0.47129133840401966
+      },
+      {
+        "word": " The",
+        "start": 83.72,
+        "end": 83.8,
+        "probability": 0.9332822561264038
+      },
+      {
+        "word": " relay",
+        "start": 83.8,
+        "end": 83.96,
+        "probability": 0.49137091636657715
+      },
+      {
+        "word": " illusionist.",
+        "start": 83.96,
+        "end": 84.76,
+        "probability": 0.9771422445774078
+      }
+    ],
+    "small.en": [
+      {
+        "word": " We're",
+        "start": 73.5,
+        "end": 74.46,
+        "probability": 0.9148540496826172
+      },
+      {
+        "word": " keeping",
+        "start": 74.46,
+        "end": 74.62,
+        "probability": 0.9970472455024719
+      },
+      {
+        "word": " a",
+        "start": 74.62,
+        "end": 74.84,
+        "probability": 0.9971182346343994
+      },
+      {
+        "word": " separate",
+        "start": 74.84,
+        "end": 75.16,
+        "probability": 0.9808287024497986
+      },
+      {
+        "word": " link",
+        "start": 75.16,
+        "end": 75.4,
+        "probability": 0.9863312244415283
+      },
+      {
+        "word": " open,",
+        "start": 75.4,
+        "end": 75.82,
+        "probability": 0.9942114949226379
+      },
+      {
+        "word": " fine",
+        "start": 76.68,
+        "end": 77.0,
+        "probability": 0.6245245933532715
+      },
+      {
+        "word": " with",
+        "start": 77.0,
+        "end": 77.22,
+        "probability": 0.7765081524848938
+      },
+      {
+        "word": " the",
+        "start": 77.22,
+        "end": 77.34,
+        "probability": 0.9692140817642212
+      },
+      {
+        "word": " two",
+        "start": 77.34,
+        "end": 77.52,
+        "probability": 0.9750345945358276
+      },
+      {
+        "word": " messages",
+        "start": 77.52,
+        "end": 77.98,
+        "probability": 0.9916961789131165
+      },
+      {
+        "word": " diverged.",
+        "start": 77.98,
+        "end": 79.3,
+        "probability": 0.9909965395927429
+      },
+      {
+        "word": " Contact",
+        "start": 80.48,
+        "end": 80.76,
+        "probability": 0.979159951210022
+      },
+      {
+        "word": " confirmed.",
+        "start": 80.76,
+        "end": 81.42,
+        "probability": 0.9745967984199524
+      },
+      {
+        "word": " Dravosk,",
+        "start": 82.58,
+        "end": 83.12,
+        "probability": 0.8346232920885086
+      },
+      {
+        "word": " The",
+        "start": 83.74,
+        "end": 83.84,
+        "probability": 0.4337288737297058
+      },
+      {
+        "word": " Relay",
+        "start": 83.84,
+        "end": 84.16,
+        "probability": 0.9743499457836151
+      },
+      {
+        "word": " Illusionist.",
+        "start": 84.16,
+        "end": 84.86,
+        "probability": 0.9704112112522125
+      }
+    ]
+  }
+}
