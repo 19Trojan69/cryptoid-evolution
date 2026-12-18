@@ -1,0 +1,196 @@
+name: Export original Slate artifact evidence
+
+on:
+  push:
+    branches: [codex/slate-artifact-export-20261218]
+    paths: [.github/workflows/slate-artifact-export-20261218.yml]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  export-original-evidence:
+    name: Original evidence ${{ matrix.artifact_id }}
+    if: github.repository == '19Trojan69/cryptoid-evolution'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        artifact_id: ['17201302000', '17201028018']
+    steps:
+      - name: Verify original ZIP and export existing evidence only
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REQUESTED_ARTIFACT_ID: ${{ matrix.artifact_id }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime, hashlib, json, os, pathlib, shutil, stat, subprocess, zipfile
+
+          REPOSITORY = '19Trojan69/cryptoid-evolution'
+          ALLOWED = {
+              '17201302000': {
+                  'run_id': 50236226662,
+                  'name': 'localization-browser-chromium-desktop',
+                  'bytes': 914485679,
+                  'sha256': '0838829cc51193bfc6399186afa1be9f86ecac351be2413ad87de6ec9f4d1496',
+                  'profile': 'desktop',
+                  'engine': 'chromium',
+                  'source_commit': '891db115e3c77236188302c224c23306e2ba6645',
+                  'head_sha': '6a81f0a723b0392405672b6a0abfbd997ff8a9e0',
+              },
+              '17201028018': {
+                  'run_id': 50236226662,
+                  'name': 'localization-browser-webkit-desktop',
+                  'bytes': 798065013,
+                  'sha256': 'da3e1ab8b020520db9fa779accb8f84346d96d65f922a0ec7246aeeb653a6123',
+                  'profile': 'desktop',
+                  'engine': 'webkit',
+                  'source_commit': '891db115e3c77236188302c224c23306e2ba6645',
+                  'head_sha': '6a81f0a723b0392405672b6a0abfbd997ff8a9e0',
+              },
+          }
+          LOCALES = ['en', 'de', 'es', 'fr', 'pt', 'it', 'pl', 'tr', 'ru', 'hr',
+                     'cs', 'sk', 'hu', 'ro', 'sr', 'uk', 'th', 'zh', 'vi']
+          artifact_id = os.environ['REQUESTED_ARTIFACT_ID']
+          if artifact_id not in ALLOWED:
+              raise SystemExit('Artifact ID is not allowlisted')
+          expected = ALLOWED[artifact_id]
+          if os.environ['GITHUB_REPOSITORY'] != REPOSITORY:
+              raise SystemExit('Unexpected repository')
+          out = pathlib.Path(os.environ['RUNNER_TEMP']) / 'slate-artifact-export'
+          if out.exists():
+              shutil.rmtree(out)
+          out.mkdir(mode=0o700)
+          archive = pathlib.Path(os.environ['RUNNER_TEMP']) / ('original-' + artifact_id + '.zip')
+          env = dict(os.environ, GH_HOST='github.com', GH_PROMPT_DISABLED='1')
+          env.pop('GH_DEBUG', None)
+
+          def api(endpoint, output=None):
+              command = ['gh', 'api', '--method', 'GET', '-H',
+                         'X-GitHub-Api-Version: 2022-11-28', endpoint]
+              return subprocess.run(command, env=env, check=True, stdout=output or subprocess.PIPE).stdout
+
+          endpoint = 'repos/' + REPOSITORY + '/actions/artifacts/' + artifact_id
+          metadata = json.loads(api(endpoint))
+          if not (metadata['id'] == int(artifact_id)
+                  and metadata['name'] == expected['name']
+                  and metadata['size_in_bytes'] == expected['bytes']
+                  and metadata['digest'] == 'sha256:' + expected['sha256']
+                  and metadata['workflow_run']['id'] == expected['run_id']
+                  and metadata['workflow_run']['head_sha'] == expected['head_sha']
+                  and metadata['expired'] is False):
+              raise SystemExit('Original artifact metadata differs from allowlist')
+          try:
+              with archive.open('wb') as target:
+                  api(endpoint + '/zip', output=target)
+              digest = hashlib.sha256()
+              byte_count = 0
+              with archive.open('rb') as source:
+                  for chunk in iter(lambda: source.read(1024 * 1024), b''):
+                      byte_count += len(chunk)
+                      digest.update(chunk)
+              if byte_count != expected['bytes'] or digest.hexdigest() != expected['sha256']:
+                  raise SystemExit('Original ZIP bytes or SHA256 mismatch')
+
+              required = {'results.json'} | {
+                  expected['profile'] + '/' + locale + '/' + name
+                  for locale in LOCALES
+                  for name in ['story-campaign.png', 'story-boss.png']
+              }
+              members, selected, names = [], [], set()
+              with zipfile.ZipFile(archive) as z:
+                  infos = z.infolist()
+                  if sum(i.file_size for i in infos) > 8 * 1024**3:
+                      raise SystemExit('ZIP uncompressed size exceeds bound')
+                  for info in infos:
+                      name = info.filename
+                      path = pathlib.PurePosixPath(name)
+                      mode = stat.S_IFMT(info.external_attr >> 16)
+                      if (name in names or '\\' in name or '\x00' in name
+                              or path.is_absolute() or '..' in path.parts
+                              or str(path) != name.rstrip('/')
+                              or info.flag_bits & 1
+                              or mode not in (0, stat.S_IFREG, stat.S_IFDIR)
+                              or info.file_size > 512 * 1024**2):
+                          raise SystemExit('Unsafe or duplicate ZIP member')
+                      names.add(name)
+                      if info.is_dir():
+                          continue
+                      if name in required and info.file_size > 32 * 1024**2:
+                          raise SystemExit('Selected evidence member exceeds bound')
+                      member_hash, count, first = hashlib.sha256(), 0, b''
+                      target = None
+                      if name in required:
+                          destination = out / name
+                          destination.parent.mkdir(parents=True, exist_ok=True)
+                          target = destination.open('wb')
+                      try:
+                          # Reading every member to EOF validates every ZIP CRC.
+                          with z.open(info) as source:
+                              for chunk in iter(lambda: source.read(1024 * 1024), b''):
+                                  if not first:
+                                      first = chunk[:8]
+                                  count += len(chunk)
+                                  member_hash.update(chunk)
+                                  if target:
+                                      target.write(chunk)
+                      finally:
+                          if target:
+                              target.close()
+                      if count != info.file_size:
+                          raise SystemExit('ZIP member size mismatch')
+                      if name in required and name.endswith('.png') and first != b'\x89PNG\r\n\x1a\n':
+                          raise SystemExit('Selected PNG signature mismatch')
+                      row = {'path': name, 'bytes': count, 'compressedBytes': info.compress_size,
+                             'crc32': format(info.CRC, '08x'), 'sha256': member_hash.hexdigest(),
+                             'selected': name in required}
+                      members.append(row)
+                      if name in required:
+                          selected.append(row)
+              if {i['path'] for i in selected} != required or len(selected) != 39:
+                  raise SystemExit('Missing required38 PNGs/19locales or results.json')
+              results = json.loads((out / 'results.json').read_bytes())
+              if not (results['sourceCommit'] == expected['source_commit']
+                      and results['engine'] == expected['engine']
+                      and results['profileFilter'] == expected['profile']
+                      and set(results['supportedLanguages']) == set(LOCALES)
+                      and len(results['supportedLanguages']) == 19
+                      and len(results['cases']) == 19
+                      and {c['locale'] for c in results['cases']} == set(LOCALES)
+                      and all(c['profile'] == expected['profile'] for c in results['cases'])):
+                  raise SystemExit('Original results identity or19locale coverage differs')
+              receipt = {
+                  'schemaVersion': 1,
+                  'purpose': 'Read-only extraction of existing original evidence; no newQA results',
+                  'repository': REPOSITORY, 'originalRunId': expected['run_id'],
+                  'originalArtifactId': int(artifact_id), 'originalArtifactName': expected['name'],
+                  'originalZipBytes': byte_count, 'originalZipSha256': digest.hexdigest(),
+                  'originalSourceCommit': results['sourceCommit'],
+                  'originalArtifactCreatedAt': metadata['created_at'],
+                  'exportRunId': os.environ['GITHUB_RUN_ID'],
+                  'exportRunAttempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                  'exportWorkflowCommit': os.environ['GITHUB_SHA'],
+                  'exportedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                  'allMemberCrcVerified': True, 'locales': LOCALES, 'selectedFiles': selected,
+                  'allOriginalMembers': members,
+              }
+              (out / 'extraction-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+              print(json.dumps({'originalArtifactId': int(artifact_id), 'originalZipBytes': byte_count,
+                                'originalZipSha256': digest.hexdigest(), 'allMemberCrcVerified': True,
+                                'pngCount': 38, 'localeCount': 19, 'originalResultsCopied': True}))
+          finally:
+              archive.unlink(missing_ok=True)
+          PY
+
+      - name: Upload original selected evidence and receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: slate-original-evidence-${{ matrix.artifact_id }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/slate-artifact-export
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
