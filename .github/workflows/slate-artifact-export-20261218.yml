@@ -120,7 +120,8 @@ jobs:
                       names.add(name)
                       if info.is_dir():
                           continue
-                      if name in required and info.file_size > 32 * 1024**2:
+                      selected_limit = (128 if name == 'results.json' else 32) * 1024**2
+                      if name in required and info.file_size > selected_limit:
                           raise SystemExit('Selected evidence member exceeds bound')
                       member_hash, count, first = hashlib.sha256(), 0, b''
                       target = None
@@ -193,4 +194,4 @@ jobs:
           path: ${{ runner.temp }}/slate-artifact-export
           if-no-files-found: error
           retention-days: 7
-          compression-level: 0
+          compression-level: 6
