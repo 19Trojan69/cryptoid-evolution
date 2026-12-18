@@ -1,0 +1,33 @@
+{
+  "reviewRole": "independent-review-of-audio-and-integration-inputs; authored separate postrelease checker not independently approved by this reviewer",
+  "sourceSha256": "988940ab959945f2bca6fad385777649a6e488487df0508bc782b0095c48f923",
+  "manifestSha256": "a2fc51b7c016d148bbb04388c6af786eb95ee8790eef3a588bb29e95e3bdb381",
+  "mediaVerificationSha256": "2c804e3600d6f12fa2e6351f15f04187acafc27ad31b7222c2c81bb68cc20d82",
+  "independentVerifierPassed": true,
+  "independentVerifierCases": 15,
+  "minimumMeasuredSnrDb": 43.514585,
+  "originalFrames": 13382400,
+  "retainedFramesIncludingMusicOverlap": 13461120,
+  "sourceMusicOverlapFrames": 78720,
+  "sourceMusicOverlapSeconds": 1.64,
+  "sourceMusicOverlapCount": 6,
+  "rawModelWordIntersectionsWithFadesOrMusicOverlaps": [],
+  "allRawRecognizedPositiveWordsOutsideFadesAndOverlaps": true,
+  "wholeAlignmentRerunByteIdentical": true,
+  "originalTranscriptSingleWordRefinementReviewed": true,
+  "sourceSpecificEndingTailPcmHashesMatch": true,
+  "endingFadeGuardSeconds": 5.78,
+  "allBothModelDifferenceFlagsRetained": true,
+  "bothModelDifferenceFlagCount": 68,
+  "bothModelsNonExactTokenCount": 12,
+  "qualityConstraintsUnchanged": true,
+  "humanListeningClaim": false,
+  "spokenTextEqualityClaim": false,
+  "unresolvedBlockers": [],
+  "limitations": [
+    "ASR word boundaries are estimates, not direct sample-exact speech/silence measurements.",
+    "Canonical and embedded text equality do not prove actual spoken-word equality.",
+    "All68 machine differences and personal hearing/wording acceptance remain open.",
+    "MP3 remains lossy; SNR/PCM validation does not establish subjective sonic quality."
+  ]
+}

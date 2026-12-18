@@ -1,0 +1,395 @@
+{
+  "model": "small.en",
+  "sourceSha256": "988940ab959945f2bca6fad385777649a6e488487df0508bc782b0095c48f923",
+  "sourceCropStart": 160.0,
+  "sourceCropEnd": 172.0,
+  "timeCoordinates": "absolute source seconds; raw crop word timestamps shifted by exact cropStart only",
+  "recognitionInputSha256Float32": "ce85cdb4fe53b1728cb478b73566e92656940c59597b306e5f3c864d9cd2569e",
+  "independentRecognition": true,
+  "initialPrompt": null,
+  "hotwords": null,
+  "canonicalTextProvided": false,
+  "expectedTextSupplied": false,
+  "computeType": "int8",
+  "cpuThreads": 2,
+  "beamSize": 5,
+  "temperature": 0,
+  "vadFilter": false,
+  "wordTimestamps": true,
+  "segments": [
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 160.0,
+      "end": 165.64,
+      "text": " water shipment still hasn't moved. A supply operator sent us a live viewer for cue.",
+      "tokens": [
+        50363,
+        1660,
+        28652,
+        991,
+        5818,
+        470,
+        3888,
+        13,
+        317,
+        5127,
+        10088,
+        1908,
+        514,
+        257,
+        2107,
+        19091,
+        329,
+        28381,
+        13,
+        50643
+      ],
+      "avg_logprob": -0.24413494186268914,
+      "compression_ratio": 1.2678571428571428,
+      "no_speech_prob": 0.3391451835632324,
+      "words": [
+        {
+          "start": 160.0,
+          "end": 160.28,
+          "word": " water",
+          "probability": 0.17159798741340637
+        },
+        {
+          "start": 160.28,
+          "end": 160.68,
+          "word": " shipment",
+          "probability": 0.9490963220596313
+        },
+        {
+          "start": 160.68,
+          "end": 161.1,
+          "word": " still",
+          "probability": 0.9630393385887146
+        },
+        {
+          "start": 161.1,
+          "end": 161.4,
+          "word": " hasn't",
+          "probability": 0.9921100735664368
+        },
+        {
+          "start": 161.4,
+          "end": 161.92,
+          "word": " moved.",
+          "probability": 0.9950095415115356
+        },
+        {
+          "start": 163.3,
+          "end": 163.32,
+          "word": " A",
+          "probability": 0.9255684018135071
+        },
+        {
+          "start": 163.32,
+          "end": 163.66,
+          "word": " supply",
+          "probability": 0.9739720821380615
+        },
+        {
+          "start": 163.66,
+          "end": 164.1,
+          "word": " operator",
+          "probability": 0.960997998714447
+        },
+        {
+          "start": 164.1,
+          "end": 164.4,
+          "word": " sent",
+          "probability": 0.9670270681381226
+        },
+        {
+          "start": 164.4,
+          "end": 164.58,
+          "word": " us",
+          "probability": 0.9830787181854248
+        },
+        {
+          "start": 164.58,
+          "end": 164.68,
+          "word": " a",
+          "probability": 0.9835591912269592
+        },
+        {
+          "start": 164.68,
+          "end": 164.9,
+          "word": " live",
+          "probability": 0.9989463686943054
+        },
+        {
+          "start": 164.9,
+          "end": 165.18,
+          "word": " viewer",
+          "probability": 0.847433865070343
+        },
+        {
+          "start": 165.18,
+          "end": 165.4,
+          "word": " for",
+          "probability": 0.9742556214332581
+        },
+        {
+          "start": 165.4,
+          "end": 165.64,
+          "word": " cue.",
+          "probability": 0.2519552707672119
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 166.74,
+      "end": 170.42,
+      "text": " It looks busy and the same entries keep rising to the top.",
+      "tokens": [
+        50695,
+        632,
+        3073,
+        8179,
+        290,
+        262,
+        976,
+        12784,
+        1394,
+        7396,
+        284,
+        262,
+        1353,
+        13,
+        50879
+      ],
+      "avg_logprob": -0.24413494186268914,
+      "compression_ratio": 1.2678571428571428,
+      "no_speech_prob": 0.3391451835632324,
+      "words": [
+        {
+          "start": 166.74,
+          "end": 166.9,
+          "word": " It",
+          "probability": 0.9889481067657471
+        },
+        {
+          "start": 166.9,
+          "end": 167.06,
+          "word": " looks",
+          "probability": 0.996807336807251
+        },
+        {
+          "start": 167.06,
+          "end": 167.44,
+          "word": " busy",
+          "probability": 0.9981797933578491
+        },
+        {
+          "start": 167.44,
+          "end": 168.48,
+          "word": " and",
+          "probability": 0.5140536427497864
+        },
+        {
+          "start": 168.48,
+          "end": 168.6,
+          "word": " the",
+          "probability": 0.9975359439849854
+        },
+        {
+          "start": 168.6,
+          "end": 168.8,
+          "word": " same",
+          "probability": 0.9979649782180786
+        },
+        {
+          "start": 168.8,
+          "end": 169.18,
+          "word": " entries",
+          "probability": 0.9917889833450317
+        },
+        {
+          "start": 169.18,
+          "end": 169.46,
+          "word": " keep",
+          "probability": 0.9942797422409058
+        },
+        {
+          "start": 169.46,
+          "end": 169.84,
+          "word": " rising",
+          "probability": 0.9971952438354492
+        },
+        {
+          "start": 169.84,
+          "end": 170.04,
+          "word": " to",
+          "probability": 0.9947072267532349
+        },
+        {
+          "start": 170.04,
+          "end": 170.18,
+          "word": " the",
+          "probability": 0.9978758096694946
+        },
+        {
+          "start": 170.18,
+          "end": 170.42,
+          "word": " top.",
+          "probability": 0.9988237023353577
+        }
+      ],
+      "temperature": 0
+    }
+  ],
+  "info": {
+    "language": "en",
+    "language_probability": 1,
+    "duration": 12.0,
+    "duration_after_vad": 12.0,
+    "all_language_probs": null,
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        357,
+        366,
+        438,
+        532,
+        685,
+        705,
+        796,
+        930,
+        1058,
+        1220,
+        1267,
+        1279,
+        1303,
+        1343,
+        1377,
+        1391,
+        1635,
+        1782,
+        1875,
+        2162,
+        2361,
+        2488,
+        3467,
+        4008,
+        4211,
+        4600,
+        4808,
+        5299,
+        5855,
+        6329,
+        7203,
+        9609,
+        9959,
+        10563,
+        10786,
+        11420,
+        11709,
+        11907,
+        13163,
+        13697,
+        13700,
+        14808,
+        15306,
+        16410,
+        16791,
+        17992,
+        19203,
+        19510,
+        20724,
+        22305,
+        22935,
+        27007,
+        30109,
+        30420,
+        33409,
+        34949,
+        40283,
+        40493,
+        40549,
+        47282,
+        49146,
+        50257,
+        50357,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": true,
+      "prepend_punctuations": "\"'\u201c\u00bf([{-",
+      "append_punctuations": "\"'.\u3002,\uff0c!\uff01?\uff1f:\uff1a\u201d)]}\u3001",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  },
+  "elapsedSeconds": 5.641201019287109,
+  "humanListeningClaim": false,
+  "provenance": {
+    "method": "faster-whisper transcribe on real source crop with word timestamps; no expected text; same source decode then16k recognition resample",
+    "modelRepo": "Systran/faster-whisper-small.en",
+    "modelRevision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+    "versions": {
+      "faster-whisper": "1.2.1",
+      "ctranslate2": "4.9.3",
+      "huggingface-hub": "2.8.0",
+      "numpy": "2.5.5",
+      "tokenizers": "0.23.3",
+      "av": "19.1.0",
+      "onnxruntime": "1.32.0"
+    }
+  }
+}

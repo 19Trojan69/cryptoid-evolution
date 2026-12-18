@@ -1,0 +1,146 @@
+{
+  "sourceSha256": "988940ab959945f2bca6fad385777649a6e488487df0508bc782b0095c48f923",
+  "scene": "level-38",
+  "slate": 111,
+  "groupIndex": 0,
+  "method": "independent-fresh-crop-asr",
+  "independentRecognition": true,
+  "canonicalTextProvided": false,
+  "expectedTextSupplied": false,
+  "arbitraryInterpolation": false,
+  "words": [
+    {
+      "expected": "A",
+      "word": " A",
+      "start": 163.2,
+      "end": 163.28,
+      "probability": 0.5445336699485779,
+      "model": "base.en",
+      "independentRecognition": true,
+      "canonicalTextProvided": false
+    },
+    {
+      "expected": "supply",
+      "word": " supply",
+      "start": 163.28,
+      "end": 163.54,
+      "probability": 0.9749456644058228,
+      "model": "base.en",
+      "independentRecognition": true,
+      "canonicalTextProvided": false
+    },
+    {
+      "expected": "operator",
+      "word": " operator",
+      "start": 163.54,
+      "end": 163.94,
+      "probability": 0.9838976263999939,
+      "model": "base.en",
+      "independentRecognition": true,
+      "canonicalTextProvided": false
+    },
+    {
+      "expected": "sent",
+      "word": " sent",
+      "start": 163.94,
+      "end": 164.34,
+      "probability": 0.9269096255302429,
+      "model": "base.en",
+      "independentRecognition": true,
+      "canonicalTextProvided": false
+    },
+    {
+      "expected": "us",
+      "word": " us",
+      "start": 164.34,
+      "end": 164.52,
+      "probability": 0.9741479158401489,
+      "model": "base.en",
+      "independentRecognition": true,
+      "canonicalTextProvided": false
+    },
+    {
+      "expected": "a",
+      "word": " a",
+      "start": 164.52,
+      "end": 164.62,
+      "probability": 0.9951847195625305,
+      "model": "base.en",
+      "independentRecognition": true,
+      "canonicalTextProvided": false
+    },
+    {
+      "expected": "live",
+      "word": " live",
+      "start": 164.62,
+      "end": 164.82,
+      "probability": 0.9964132905006409,
+      "model": "base.en",
+      "independentRecognition": true,
+      "canonicalTextProvided": false
+    },
+    {
+      "expected": "view",
+      "word": " view",
+      "start": 164.82,
+      "end": 165.1,
+      "probability": 0.6406404972076416,
+      "model": "base.en",
+      "independentRecognition": true,
+      "canonicalTextProvided": false
+    },
+    {
+      "expected": "of",
+      "word": " of",
+      "start": 165.1,
+      "end": 165.26,
+      "probability": 0.9826785326004028,
+      "model": "base.en",
+      "independentRecognition": true,
+      "canonicalTextProvided": false
+    },
+    {
+      "expected": "her",
+      "word": " her",
+      "start": 165.26,
+      "end": 165.32,
+      "probability": 0.8128684163093567,
+      "model": "base.en",
+      "independentRecognition": true,
+      "canonicalTextProvided": false
+    },
+    {
+      "expected": "queue.",
+      "word": " queue.",
+      "start": 165.32,
+      "end": 165.58,
+      "probability": 0.6634396314620972,
+      "model": "base.en",
+      "independentRecognition": true,
+      "canonicalTextProvided": false
+    }
+  ],
+  "provenance": {
+    "cropArtifact": "crop-base.en-160.0-172.0.json",
+    "cropArtifactSha256": "c45592a29700e2518314e85b636a14304c3112ad7383a551836f0ff39ad6acfe",
+    "recognitionScript": "recognize_crop_block08.py",
+    "recognitionScriptSha256": "9ba12da042b075c94aa9fc0a7ca5f1c93d575f36f2373125358ac1a6e1e01570",
+    "sourceCropStart": 160.0,
+    "sourceCropEnd": 172.0,
+    "timeCoordinates": "absolute source seconds; raw crop word timestamps shifted by exact cropStart only",
+    "recognitionInputSha256Float32": "ce85cdb4fe53b1728cb478b73566e92656940c59597b306e5f3c864d9cd2569e",
+    "method": "faster-whisper transcribe on real source crop with word timestamps; no expected text; same source decode then16k recognition resample",
+    "modelRepo": "Systran/faster-whisper-base.en",
+    "modelRevision": "3d3d5dee26484f91867d81cb899cfcf72b96be6c",
+    "versions": {
+      "faster-whisper": "1.2.1",
+      "ctranslate2": "4.9.3",
+      "huggingface-hub": "2.8.0",
+      "numpy": "2.5.5",
+      "tokenizers": "0.23.3",
+      "av": "19.1.0",
+      "onnxruntime": "1.32.0"
+    }
+  },
+  "humanListeningClaim": false
+}

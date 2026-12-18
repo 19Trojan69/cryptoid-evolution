@@ -1,0 +1,38 @@
+{
+  "method": "single-zero-duration-word-replaced-by-source-bound-independent-prompt-free-same-model-crop",
+  "sourceSha256": "988940ab959945f2bca6fad385777649a6e488487df0508bc782b0095c48f923",
+  "originalTranscriptSha256": "b1cae26e29c87f8b57ff1a12535170faf9e0a4c79f00ed4eb1544feb873377d6",
+  "freshCropSha256": "f750ccd64c2612fa3631cfa64b36b352991745aa8799ebcdab64e43e8f70ff4a",
+  "initialPrompt": null,
+  "hotwords": null,
+  "canonicalTextProvidedToRecognition": false,
+  "expectedTextSuppliedToRecognition": false,
+  "independentRecognition": true,
+  "wordInterpolation": false,
+  "originalFullTranscriptPreserved": true,
+  "scene": "level-38",
+  "slate": 111,
+  "groupIndex": 0,
+  "segmentIndex": 45,
+  "wordIndex": 0,
+  "before": {
+    "start": 163.32,
+    "end": 163.32,
+    "word": " A",
+    "probability": 0.9092827439308167
+  },
+  "after": {
+    "start": 163.3,
+    "end": 163.32,
+    "word": " A",
+    "probability": 0.9255684018135071
+  },
+  "selectionReason": "Fresh prompt-free same-model crop recognizes A with positive20ms interval ending exactly at original supply onset. Only this actual measured word is replaced; all other634-word alignment inputs remain unchanged. Independent base crop also recognizes the entire11word sentence with positive intervals.",
+  "humanListeningClaim": false,
+  "spokenTextEqualityClaim": false,
+  "derivedTranscriptSha256": {
+    "small.en": "60a8af41424bb6de45dfc816fefb3ca450c454a47ba32a353e6e9e6818d957aa",
+    "base.en": "09c8618207723adbd127630432330b92dc76f89380cb305524967cda04dc48e8"
+  },
+  "containingSegmentMetadataNote": "Only the measured word entry changes. Enclosing original full-run segment45.start remains163.32s,20ms after refined word start163.30s; original segment metrics are retained as historical metadata and are not used for word alignment or source clipping."
+}

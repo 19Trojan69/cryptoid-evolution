@@ -1,0 +1,16 @@
+{
+  "baseCommit": "d764aea60164b3414105241f92e0c487645b96dd",
+  "sourceSha256": "4049121e0a7fb3ec7bd55a622361ee86d7f80c237e200c67cd3aa62ee324b63a",
+  "remotePath": "/vercel/project/frontend/src/pages/story/robotCampaign.json",
+  "remoteSession": "sbx_z0JuuoKL2UVwDhYUqnUxdCzVYSNl",
+  "remoteCommand": "cmd_a60055cf429b4309a4a533af8030",
+  "localBytes": 353683,
+  "counts": {
+    "scenes": 15,
+    "words": 634,
+    "groups": 72,
+    "levels": 5
+  },
+  "originalLyricsMetadataMatches": true,
+  "spokenTextEqualityClaim": false
+}
