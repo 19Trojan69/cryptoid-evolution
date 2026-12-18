@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        artifact_id: ['17201302000', '17201028018']
+        artifact_id: ['17217657279', '17217288566']
     steps:
       - name: Verify original ZIP and export existing evidence only
         shell: bash
@@ -32,26 +32,34 @@ jobs:
 
           REPOSITORY = '19Trojan69/cryptoid-evolution'
           ALLOWED = {
-              '17201302000': {
-                  'run_id': 50236226662,
-                  'name': 'localization-browser-chromium-desktop',
-                  'bytes': 914485679,
-                  'sha256': '0838829cc51193bfc6399186afa1be9f86ecac351be2413ad87de6ec9f4d1496',
-                  'profile': 'desktop',
-                  'engine': 'chromium',
-                  'source_commit': '891db115e3c77236188302c224c23306e2ba6645',
-                  'head_sha': '6a81f0a723b0392405672b6a0abfbd997ff8a9e0',
+              "17217657279": {
+                  "run_id": 50267330144,
+                  "run_attempt": 2,
+                  "name": "localization-browser-chromium-desktop",
+                  "bytes": 917457986,
+                  "sha256": "3b5655d3fb7446d59e7e64b2bfd19a27781dd4792f29a68c79edd47c715be335",
+                  "profile": "desktop",
+                  "engine": "chromium",
+                  "source_commit": "873f477f4a9d5478fd72d235a59c78a7d8b14b52",
+                  "head_sha": "5c60d99ff25cf1262cf5e433a2c79f2a8a04a0ef",
+                  "source_tree": "22bdd976826ce446956cecd61eff17248cc9e8a3",
+                  "results_bytes": 69491239,
+                  "results_sha256": "48da0c13e759f834981eb2983a319bd1669a52da2dd247f7632122aeeab385d0"
               },
-              '17201028018': {
-                  'run_id': 50236226662,
-                  'name': 'localization-browser-webkit-desktop',
-                  'bytes': 798065013,
-                  'sha256': 'da3e1ab8b020520db9fa779accb8f84346d96d65f922a0ec7246aeeb653a6123',
-                  'profile': 'desktop',
-                  'engine': 'webkit',
-                  'source_commit': '891db115e3c77236188302c224c23306e2ba6645',
-                  'head_sha': '6a81f0a723b0392405672b6a0abfbd997ff8a9e0',
-              },
+              "17217288566": {
+                  "run_id": 50267330144,
+                  "run_attempt": 2,
+                  "name": "localization-browser-webkit-desktop",
+                  "bytes": 797457148,
+                  "sha256": "239acb64ead447b376600e3beb76d153fa6fd627dff5615ca5c6ba51d664998a",
+                  "profile": "desktop",
+                  "engine": "webkit",
+                  "source_commit": "873f477f4a9d5478fd72d235a59c78a7d8b14b52",
+                  "head_sha": "5c60d99ff25cf1262cf5e433a2c79f2a8a04a0ef",
+                  "source_tree": "22bdd976826ce446956cecd61eff17248cc9e8a3",
+                  "results_bytes": 63168097,
+                  "results_sha256": "81d2660ca3ae87d428d807ba8ba5ab672b9021dacf333d85f4981134c84b9f54"
+              }
           }
           LOCALES = ['en', 'de', 'es', 'fr', 'pt', 'it', 'pl', 'tr', 'ru', 'hr',
                      'cs', 'sk', 'hu', 'ro', 'sr', 'uk', 'th', 'zh', 'vi']
@@ -82,8 +90,27 @@ jobs:
                   and metadata['digest'] == 'sha256:' + expected['sha256']
                   and metadata['workflow_run']['id'] == expected['run_id']
                   and metadata['workflow_run']['head_sha'] == expected['head_sha']
+                  and metadata['workflow_run']['head_branch'] == 'codex/slate-block08-testnet-20261218'
+                  and metadata['workflow_run']['repository_id'] == 1379416967
                   and metadata['expired'] is False):
               raise SystemExit('Original artifact metadata differs from allowlist')
+          run_metadata = json.loads(api('repos/' + REPOSITORY + '/actions/runs/'
+                                        + str(expected['run_id']) + '/attempts/' + str(expected['run_attempt'])))
+          if not (run_metadata['id'] == expected['run_id']
+                  and run_metadata['run_attempt'] == expected['run_attempt']
+                  and run_metadata['head_sha'] == expected['head_sha']
+                  and run_metadata['head_commit']['tree_id'] == expected['source_tree']
+                  and run_metadata['event'] == 'pull_request'
+                  and run_metadata['status'] == 'completed'
+                  and run_metadata['conclusion'] == 'success'
+                  and run_metadata['run_started_at'] <= metadata['created_at'] <= run_metadata['updated_at']):
+              raise SystemExit('Original run attempt/tree/success/time binding differs')
+          checkout = json.loads(api('repos/' + REPOSITORY + '/git/commits/' + expected['source_commit']))
+          if not (checkout['sha'] == expected['source_commit']
+                  and checkout['tree']['sha'] == expected['source_tree']
+                  and [p['sha'] for p in checkout['parents']] == [
+                      'd764aea60164b3414105241f92e0c487645b96dd', expected['head_sha']]):
+              raise SystemExit('Original checkout/tree/parents binding differs')
           try:
               with archive.open('wb') as target:
                   api(endpoint + '/zip', output=target)
@@ -101,9 +128,25 @@ jobs:
                   for locale in LOCALES
                   for name in ['story-campaign.png', 'story-boss.png']
               }
+              sidecar_names = {'diagnostic.json', 'host-observations.jsonl'}
+              sidecar_prefixes = {expected['profile'] + '/' + locale + '/locale-stall-diagnostic/'
+                                  for locale in LOCALES}
+              required_sidecars = {prefix + name for prefix in sidecar_prefixes for name in sidecar_names}
+              if expected['engine'] == 'chromium':
+                  required |= required_sidecars
               members, selected, names = [], [], set()
+              actual_sidecars, actual_gz = set(), set()
               with zipfile.ZipFile(archive) as z:
                   infos = z.infolist()
+                  for info in infos:
+                      member_path = pathlib.PurePosixPath(info.filename)
+                      prefix = str(member_path.parent) + '/'
+                      if not info.is_dir() and prefix in sidecar_prefixes:
+                          if member_path.name in sidecar_names:
+                              actual_sidecars.add(info.filename)
+                          elif member_path.suffix == '.gz':
+                              actual_gz.add(info.filename)
+                  selected_names = required | actual_sidecars | actual_gz
                   if sum(i.file_size for i in infos) > 8 * 1024**3:
                       raise SystemExit('ZIP uncompressed size exceeds bound')
                   for info in infos:
@@ -119,13 +162,21 @@ jobs:
                           raise SystemExit('Unsafe or duplicate ZIP member')
                       names.add(name)
                       if info.is_dir():
+                          if info.file_size != 0 or info.CRC != 0:
+                              raise SystemExit('Directory member must be empty')
+                          members.append({'path': name, 'bytes': 0, 'compressedBytes': info.compress_size,
+                                          'crc32': format(info.CRC, '08x'),
+                                          'sha256': hashlib.sha256(b'').hexdigest(),
+                                          'selected': False, 'directory': True, 'crcVerified': True})
                           continue
-                      selected_limit = (128 if name == 'results.json' else 32) * 1024**2
-                      if name in required and info.file_size > selected_limit:
+                      # Preserve the proven 128 MiB results bound and separate
+                      # PNG/sidecar limits; copy every selected byte unchanged.
+                      selected_limit = (128 if name == 'results.json' or name in actual_sidecars else 32) * 1024**2
+                      if name in selected_names and info.file_size > selected_limit:
                           raise SystemExit('Selected evidence member exceeds bound')
                       member_hash, count, first = hashlib.sha256(), 0, b''
                       target = None
-                      if name in required:
+                      if name in selected_names:
                           destination = out / name
                           destination.parent.mkdir(parents=True, exist_ok=True)
                           target = destination.open('wb')
@@ -144,18 +195,33 @@ jobs:
                               target.close()
                       if count != info.file_size:
                           raise SystemExit('ZIP member size mismatch')
-                      if name in required and name.endswith('.png') and first != b'\x89PNG\r\n\x1a\n':
+                      if name in selected_names and name.endswith('.png') and first != b'\x89PNG\r\n\x1a\n':
                           raise SystemExit('Selected PNG signature mismatch')
                       row = {'path': name, 'bytes': count, 'compressedBytes': info.compress_size,
                              'crc32': format(info.CRC, '08x'), 'sha256': member_hash.hexdigest(),
-                             'selected': name in required}
+                             'selected': name in selected_names, 'directory': False, 'crcVerified': True}
                       members.append(row)
-                      if name in required:
+                      if name in selected_names:
                           selected.append(row)
-              if {i['path'] for i in selected} != required or len(selected) != 39:
-                  raise SystemExit('Missing required38 PNGs/19locales or results.json')
-              results = json.loads((out / 'results.json').read_bytes())
+              selected_paths = {i['path'] for i in selected}
+              png_paths = {expected['profile'] + '/' + locale + '/' + name
+                           for locale in LOCALES for name in ['story-campaign.png', 'story-boss.png']}
+              if not (required <= selected_paths and selected_paths == selected_names
+                      and len(selected_paths & png_paths) == 38
+                      and len(members) == len(infos)):
+                  raise SystemExit('Required original files or complete member catalog missing')
+              if expected['engine'] == 'chromium' and not required_sidecars <= selected_paths:
+                  raise SystemExit('Missing nineteen original Chromium diagnostic/host pairs')
+              results_bytes = (out / 'results.json').read_bytes()
+              if not (len(results_bytes) == expected['results_bytes']
+                      and hashlib.sha256(results_bytes).hexdigest() == expected['results_sha256']):
+                  raise SystemExit('Full results bytes differ from verified successful attempt2 compact results')
+              results = json.loads(results_bytes)
               if not (results['sourceCommit'] == expected['source_commit']
+                      and results['mode'] == 'profile-matrix'
+                      and results['passed'] is True
+                      and results['profileMatrixPassed'] is True
+                      and results['all19LanguageMatrixPassed'] is False
                       and results['engine'] == expected['engine']
                       and results['profileFilter'] == expected['profile']
                       and set(results['supportedLanguages']) == set(LOCALES)
@@ -165,8 +231,25 @@ jobs:
                       and all(c['profile'] == expected['profile'] for c in results['cases'])):
                   raise SystemExit('Original results identity or19locale coverage differs')
               receipt = {
-                  'schemaVersion': 1,
-                  'purpose': 'Read-only extraction of existing original evidence; no newQA results',
+                  'schemaVersion': 2,
+                  'purpose': 'Read-only byte extraction of existing attempt2 evidence; no new qualification',
+                  'newQualificationCases': 0,
+                  'originalRunAttempt': expected['run_attempt'],
+                  'originalHeadSha': expected['head_sha'],
+                  'originalSourceTree': expected['source_tree'],
+                  'originalResultsBytes': len(results_bytes),
+                  'originalResultsSha256': hashlib.sha256(results_bytes).hexdigest(),
+                  'successfulCompactResultsByteBound': True,
+                  'attemptBinding': 'Exact successful attempt2 compact result SHA256 plus first-party run-attempt API',
+                  'originalRunStartedAt': run_metadata['run_started_at'],
+                  'originalRunUpdatedAt': run_metadata['updated_at'],
+                  'originalZipVerifiedByExporter': True,
+                  'allOriginalMemberSha256Computed': True,
+                  'localOriginalZipRetained': False,
+                  'runnerZipDeleted': True,
+                  'selectionPolicy': '38 original Campaign/Boss PNGs plus results; Chromium nineteen diagnostic/host pairs; only actual approved sidecars/GZ otherwise',
+                  'actualSidecarPaths': sorted(actual_sidecars),
+                  'actualGzPaths': sorted(actual_gz),
                   'repository': REPOSITORY, 'originalRunId': expected['run_id'],
                   'originalArtifactId': int(artifact_id), 'originalArtifactName': expected['name'],
                   'originalZipBytes': byte_count, 'originalZipSha256': digest.hexdigest(),
@@ -175,14 +258,20 @@ jobs:
                   'exportRunId': os.environ['GITHUB_RUN_ID'],
                   'exportRunAttempt': os.environ['GITHUB_RUN_ATTEMPT'],
                   'exportWorkflowCommit': os.environ['GITHUB_SHA'],
+                  'exportJob': os.environ['GITHUB_JOB'],
                   'exportedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(),
                   'allMemberCrcVerified': True, 'locales': LOCALES, 'selectedFiles': selected,
                   'allOriginalMembers': members,
+                  'originalMemberCount': len(members),
               }
               (out / 'extraction-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
               print(json.dumps({'originalArtifactId': int(artifact_id), 'originalZipBytes': byte_count,
                                 'originalZipSha256': digest.hexdigest(), 'allMemberCrcVerified': True,
-                                'pngCount': 38, 'localeCount': 19, 'originalResultsCopied': True}))
+                                'pngCount': 38, 'localeCount': 19, 'originalResultsCopied': True,
+                                'originalRunAttempt': expected['run_attempt'],
+                                'selectedFileCount': len(selected), 'originalMemberCount': len(members),
+                                'sidecarCount': len(actual_sidecars), 'actualGzCount': len(actual_gz),
+                                'newQualificationCases': 0}))
           finally:
               archive.unlink(missing_ok=True)
           PY
