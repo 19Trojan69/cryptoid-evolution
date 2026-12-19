@@ -1,0 +1,2088 @@
+{
+  "scope": "first 11 scenes only; owner-confirmed canonical negative sentence preserved",
+  "corrections": {
+    "de": [
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "Alle Familien der Konvoi-Crews sind in den Schutzräumen in Sicherheit.",
+        "after": "Die Familien der Konvoi-Crews sind in den Schutzräumen; niemand fehlt."
+      }
+    ],
+    "es": [
+      {
+        "scene": "level-two",
+        "cue": 0,
+        "before": "Varneth está abajo.",
+        "after": "Varneth ha caído."
+      },
+      {
+        "scene": "level-two",
+        "cue": 1,
+        "before": "Los relés de Génesis están llevando llamadas de socorro de nuevo.",
+        "after": "Los repetidores de Génesis vuelven a transmitir llamadas de socorro."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 1,
+        "before": "Una vez llevó envíos diplomáticos.",
+        "after": "Antes transportaba despachos diplomáticos."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 5,
+        "before": "Su nave está muerta por delante.",
+        "after": "Su nave está justo delante."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "Sin armas, Piloto.",
+        "after": "Fuego a discreción, piloto."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "Llamaré al convoy en un barco a la vez.",
+        "after": "Estoy haciendo regresar al convoy, una nave cada vez."
+      },
+      {
+        "scene": "level-three",
+        "cue": 0,
+        "before": "Piloto, Korvessa está abajo.",
+        "after": "Piloto, Korvessa ha caído."
+      },
+      {
+        "scene": "level-three",
+        "cue": 1,
+        "before": "Cada equipo de convoy lo hizo.",
+        "after": "Todas las tripulaciones del convoy lograron escapar."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 4,
+        "before": "Las puertas de refugio están abriendo.",
+        "after": "Las puertas de los refugios se están abriendo."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 5,
+        "before": "Las familias de los convoyes siguen dentro.",
+        "after": "Las familias de las tripulaciones del convoy siguen dentro."
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "Las familias de las tripulaciones del convoy están dentro y a salvo.",
+        "after": "Las familias de las tripulaciones del convoy están dentro; no falta nadie."
+      },
+      {
+        "scene": "level-four",
+        "cue": 0,
+        "before": "Los convoyes han hablado con sus familias.",
+        "after": "Las tripulaciones del convoy han hablado con sus familias."
+      },
+      {
+        "scene": "level-four",
+        "cue": 1,
+        "before": "Génesis está retenido.",
+        "after": "Génesis resiste."
+      },
+      {
+        "scene": "level-four",
+        "cue": 2,
+        "before": "Antes de la orden de Drelvorn, alguien borró a las familias de las listas de los refugios.",
+        "after": "Antes de que se enviara la orden de Drelvorn, alguien borró los nombres de las familias de las listas de los refugios."
+      },
+      {
+        "scene": "level-four",
+        "cue": 3,
+        "before": "Los recibos de entrega aún conservan los datos originales.",
+        "after": "Los recibos de entrega de las tripulaciones aún conservan las anotaciones originales."
+      }
+    ],
+    "fr": [
+      {
+        "scene": "varneth-outro",
+        "cue": 5,
+        "before": "Les secours sont en route.",
+        "after": "Les équipes médicales sont en route."
+      },
+      {
+        "scene": "level-two",
+        "cue": 0,
+        "before": "Varneth est à terre.",
+        "after": "Varneth est hors de combat."
+      },
+      {
+        "scene": "level-two",
+        "cue": 1,
+        "before": "Les relais de la Genèse transportent de nouveau des appels de détresse.",
+        "after": "Les relais de Genesis transmettent de nouveau les appels de détresse."
+      },
+      {
+        "scene": "level-two",
+        "cue": 5,
+        "before": "Pilote, suivez sa dernière transmission.",
+        "after": "Pilote, suis sa dernière transmission."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 1,
+        "before": "Elle a une fois transporté des dépêches diplomatiques.",
+        "after": "Elle transportait autrefois des dépêches diplomatiques."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 5,
+        "before": "Son vaisseau est mort devant.",
+        "after": "Son vaisseau est droit devant."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "Sans armes, Pilote.",
+        "after": "Feu à volonté, pilote."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "J'appelle le convoi dans un vaisseau à la fois.",
+        "after": "Je fais rentrer le convoi, un vaisseau à la fois."
+      },
+      {
+        "scene": "level-three",
+        "cue": 0,
+        "before": "Pilote, Korvessa est à terre.",
+        "after": "Pilote, Korvessa est hors de combat."
+      },
+      {
+        "scene": "level-three",
+        "cue": 1,
+        "before": "Chaque équipage de convois a réussi.",
+        "after": "Tous les équipages du convoi s’en sont sortis."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 4,
+        "before": "Les portes du refuge s'ouvrent.",
+        "after": "Les portes des abris s’ouvrent."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 5,
+        "before": "Les familles des équipages sont toujours à l'intérieur.",
+        "after": "Les familles des équipages du convoi sont toujours à l’intérieur."
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "Les familles des équipages sont à l’intérieur et en sécurité.",
+        "after": "Les familles des équipages du convoi sont à l’intérieur, et personne ne manque à l’appel."
+      },
+      {
+        "scene": "level-four",
+        "cue": 1,
+        "before": "La Genèse tient.",
+        "after": "Genesis tient bon."
+      },
+      {
+        "scene": "level-four",
+        "cue": 2,
+        "before": "Avant l’ordre de Drelvorn, quelqu’un a rayé les familles des listes des abris.",
+        "after": "Avant que l’ordre de Drelvorn soit transmis, quelqu’un a rayé les noms des familles des listes des abris."
+      },
+      {
+        "scene": "level-four",
+        "cue": 3,
+        "before": "Les reçus de livraison contiennent encore les données d’origine.",
+        "after": "Les reçus de livraison des équipages portent encore les inscriptions d’origine."
+      },
+      {
+        "scene": "level-four",
+        "cue": 4,
+        "before": "Mettez-les à côté du nouveau registre.",
+        "after": "Pose-les à côté du nouveau registre."
+      },
+      {
+        "scene": "level-four",
+        "cue": 5,
+        "before": "Vous pouvez voir où ça a changé.",
+        "after": "Tu peux voir où il a été modifié."
+      }
+    ],
+    "pt": [
+      {
+        "scene": "level-two",
+        "cue": 0,
+        "before": "Varneth está caído.",
+        "after": "Varneth foi derrotado."
+      },
+      {
+        "scene": "level-two",
+        "cue": 1,
+        "before": "Os relés do Genesis estão a carregar novamente pedidos de socorro.",
+        "after": "Os retransmissores de Genesis voltaram a transmitir pedidos de socorro."
+      },
+      {
+        "scene": "level-two",
+        "cue": 5,
+        "before": "Pilot, siga a sua última transmissão.",
+        "after": "Piloto, segue a sua última transmissão."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 1,
+        "before": "Uma vez, ela transportava despachos diplomáticos.",
+        "after": "Ela transportava despachos diplomáticos."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 2,
+        "before": "Todas as estações na fronteira sabiam o seu identificador de rádio.",
+        "after": "Todas as estações na fronteira conheciam o seu indicativo de rádio."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "Armas livres, Piloto.",
+        "after": "Fogo à vontade, piloto."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "Vou chamar o comboio numa nave de cada vez.",
+        "after": "Estou a orientar a entrada do comboio, uma nave de cada vez."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 4,
+        "before": "Dois já responderam.",
+        "after": "Duas já responderam."
+      },
+      {
+        "scene": "level-three",
+        "cue": 0,
+        "before": "Pilot, Korvessa caiu.",
+        "after": "Piloto, Korvessa foi derrotada."
+      },
+      {
+        "scene": "level-three",
+        "cue": 1,
+        "before": "Todos os comboios conseguiram sair.",
+        "after": "Todas as tripulações do comboio conseguiram sair."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 4,
+        "before": "As portas do abrigo estão a abrir-se.",
+        "after": "As portas dos abrigos estão a abrir-se."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 5,
+        "before": "As famílias das tripulações ainda estão lá dentro.",
+        "after": "As famílias das tripulações do comboio ainda estão lá dentro."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 6,
+        "before": "Vou avisá-los.",
+        "after": "Vou avisá-las."
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "As famílias das tripulações do comboio estão dentro, todas em segurança.",
+        "after": "As famílias das tripulações do comboio estão lá dentro, sem ninguém em falta."
+      },
+      {
+        "scene": "level-four",
+        "cue": 1,
+        "before": "O Genesis está a aguentar-se.",
+        "after": "Genesis está a resistir."
+      },
+      {
+        "scene": "level-four",
+        "cue": 2,
+        "before": "Antes da ordem de Drelvorn, alguém apagou as famílias das listas dos abrigos.",
+        "after": "Antes de a ordem de Drelvorn ser enviada, alguém apagou os nomes das famílias das listas dos abrigos."
+      },
+      {
+        "scene": "level-four",
+        "cue": 3,
+        "before": "Os comprovantes de entrega ainda guardam os dados originais.",
+        "after": "Os comprovantes de entrega das tripulações ainda contêm os registros originais."
+      }
+    ],
+    "it": [
+      {
+        "scene": "level-two",
+        "cue": 0,
+        "before": "Varneth e' a terra.",
+        "after": "Varneth è fuori combattimento."
+      },
+      {
+        "scene": "level-two",
+        "cue": 1,
+        "before": "I relè di Genesi stanno portando di nuovo chiamate di soccorso.",
+        "after": "I ripetitori di Genesis trasmettono di nuovo chiamate di soccorso."
+      },
+      {
+        "scene": "level-two",
+        "cue": 4,
+        "before": "Il convoglio e' ancora la' fuori.",
+        "after": "Il convoglio è ancora là fuori."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 1,
+        "before": "Una volta ha portato delle dispacci diplomatici.",
+        "after": "Un tempo trasportava dispacci diplomatici."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 5,
+        "before": "La sua nave e' morta.",
+        "after": "La sua nave è proprio davanti a noi."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "Armi gratis, Pilota.",
+        "after": "Fuoco a volontà, pilota."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 7,
+        "before": "Apri un modo per tornare a casa.",
+        "after": "Apri una via per tornare a casa."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "Chiamo il convoglio in una nave alla volta.",
+        "after": "Sto facendo rientrare il convoglio, una nave alla volta."
+      },
+      {
+        "scene": "level-three",
+        "cue": 0,
+        "before": "Pilota, Korvessa e' a terra.",
+        "after": "Pilota, Korvessa è fuori combattimento."
+      },
+      {
+        "scene": "level-three",
+        "cue": 1,
+        "before": "Ogni equipaggio convoy ce l'ha fatta.",
+        "after": "Tutti gli equipaggi del convoglio sono riusciti a mettersi in salvo."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 4,
+        "before": "Le porte del rifugio si stanno aprendo.",
+        "after": "Le porte dei rifugi si stanno aprendo."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 5,
+        "before": "Le famiglie dei convogli sono ancora dentro.",
+        "after": "Le famiglie degli equipaggi del convoglio sono ancora dentro."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 6,
+        "before": "Li avverto.",
+        "after": "Le avverto."
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "Le famiglie degli equipaggi sono dentro e tutte al sicuro.",
+        "after": "Le famiglie degli equipaggi del convoglio sono dentro: non manca nessuno."
+      },
+      {
+        "scene": "level-four",
+        "cue": 0,
+        "before": "I convogli hanno parlato con le loro famiglie.",
+        "after": "Gli equipaggi del convoglio hanno parlato con le loro famiglie."
+      },
+      {
+        "scene": "level-four",
+        "cue": 1,
+        "before": "La genesi sta tenendo.",
+        "after": "Genesis resiste."
+      },
+      {
+        "scene": "level-four",
+        "cue": 2,
+        "before": "Prima dell’ordine di Drelvorn, qualcuno ha cancellato le famiglie dalle liste dei rifugi.",
+        "after": "Prima che l’ordine di Drelvorn fosse trasmesso, qualcuno ha cancellato i nomi delle famiglie dagli elenchi dei rifugi."
+      },
+      {
+        "scene": "level-four",
+        "cue": 3,
+        "before": "Le ricevute di consegna conservano ancora i dati originali.",
+        "after": "Le ricevute di consegna degli equipaggi riportano ancora le voci originali."
+      },
+      {
+        "scene": "level-four",
+        "cue": 4,
+        "before": "Li lavi accanto al nuovo registro.",
+        "after": "Mettile accanto al nuovo registro."
+      },
+      {
+        "scene": "level-four",
+        "cue": 5,
+        "before": "Puoi vedere dove è cambiato.",
+        "after": "Puoi vedere dove è stato modificato."
+      }
+    ],
+    "pl": [
+      {
+        "scene": "varneth-outro",
+        "cue": 6,
+        "before": "Nie zajmuj kanału, pilocie.",
+        "after": "Pilnuj, żeby kanał był wolny, pilocie."
+      },
+      {
+        "scene": "level-two",
+        "cue": 0,
+        "before": "Varneth nie żyje.",
+        "after": "Varneth został pokonany."
+      },
+      {
+        "scene": "level-two",
+        "cue": 1,
+        "before": "Przekaźniki Genesis znów przenoszą wezwania o pomoc.",
+        "after": "Przekaźniki Genesis znów przekazują wezwania o pomoc."
+      },
+      {
+        "scene": "level-two",
+        "cue": 5,
+        "before": "Pilocie, podążaj za ostatnią transmisją.",
+        "after": "Pilocie, podążaj za ostatnią transmisją konwoju."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 1,
+        "before": "Kiedyś miała dyplomatyczne przesyłki.",
+        "after": "Kiedyś przewoziła depesze dyplomatyczne."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 2,
+        "before": "Każda stacja na granicy znała jej identyfikator radiowy.",
+        "after": "Każda stacja na granicy znała jej znak wywoławczy."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 5,
+        "before": "Jej statek jest przed nami.",
+        "after": "Jej statek jest dokładnie przed nami."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "- Nie strzelajcie, Pilocie.",
+        "after": "Ogień do woli, pilocie."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "Dzwonię do konwoju w jednym statku na raz.",
+        "after": "Wywołuję statki konwoju jeden po drugim."
+      },
+      {
+        "scene": "level-three",
+        "cue": 0,
+        "before": "Pilocie, Korvessa nie żyje.",
+        "after": "Pilocie, Korvessa została pokonana."
+      },
+      {
+        "scene": "level-three",
+        "cue": 1,
+        "before": "Każdy z konwojów to zrobił.",
+        "after": "Wszystkie załogi konwoju zdołały się wydostać."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 4,
+        "before": "Drzwi do schronu się otwierają.",
+        "after": "Drzwi schronów się otwierają."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 5,
+        "before": "Załogi konwoju wciąż są w środku.",
+        "after": "Rodziny załóg konwoju wciąż są w środku."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 6,
+        "before": "Ostrzegam ich.",
+        "after": "Ostrzegę je."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 7,
+        "before": "Uderz reaktor Drelvorn.",
+        "after": "Uderz w reaktor Drelvorna."
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "Rodziny załóg konwoju są w środku. Wszyscy są bezpieczni.",
+        "after": "Rodziny załóg konwoju są w środku. Nikogo nie brakuje."
+      },
+      {
+        "scene": "level-four",
+        "cue": 0,
+        "before": "Załoga konwoju rozmawiała z rodzinami.",
+        "after": "Załogi konwoju rozmawiały ze swoimi rodzinami."
+      },
+      {
+        "scene": "level-four",
+        "cue": 1,
+        "before": "Genesis trzyma.",
+        "after": "Genesis się trzyma."
+      },
+      {
+        "scene": "level-four",
+        "cue": 2,
+        "before": "Przed rozkazem Drelvorna ktoś wykreślił rodziny z list schronów.",
+        "after": "Zanim wysłano rozkaz Drelvorna, ktoś wykreślił nazwiska rodzin z list schronów."
+      },
+      {
+        "scene": "level-four",
+        "cue": 3,
+        "before": "Oryginalne wpisy są wciąż na potwierdzeniach dostaw.",
+        "after": "Potwierdzenia dostaw załóg nadal zawierają oryginalne wpisy."
+      },
+      {
+        "scene": "level-four",
+        "cue": 5,
+        "before": "Widać, gdzie się zmieniło.",
+        "after": "Widać, gdzie zmieniono rejestr."
+      }
+    ],
+    "tr": [
+      {
+        "scene": "level-two",
+        "cue": 0,
+        "before": "Varneth aşağı.",
+        "after": "Varneth etkisiz hale getirildi."
+      },
+      {
+        "scene": "level-two",
+        "cue": 1,
+        "before": "Genesis röleleri yine sıkıntı çağrılarını taşıyor.",
+        "after": "Genesis aktarıcıları yeniden yardım çağrılarını iletiyor."
+      },
+      {
+        "scene": "level-two",
+        "cue": 5,
+        "before": "Pilot, son iletimini takip edin.",
+        "after": "Pilot, onun son iletimini takip et."
+      },
+      {
+        "scene": "level-two",
+        "cue": 6,
+        "before": "Mürettebatı evlerine götürelim.",
+        "after": "O mürettebatları evlerine getirelim."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 1,
+        "before": "Bir zamanlar diplomatik sevkler taşıdı.",
+        "after": "Bir zamanlar diplomatik mesajlar taşırdı."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 2,
+        "before": "Sınırdaki her istasyon radyo tanımlayıcısını biliyordu.",
+        "after": "Sınırdaki her istasyon onun çağrı işaretini biliyordu."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 3,
+        "before": "Şimdi her kanalda farklı bir kod kullanıyor.",
+        "after": "Şimdi her kanalda farklı bir çağrı işareti kullanıyor."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 4,
+        "before": "Bu konvoy onu doğrudan bir ambush içine takip etti.",
+        "after": "O konvoy onu takip ederek doğrudan pusuya düştü."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 5,
+        "before": "Gemisi daha önce öldü.",
+        "after": "Gemisi tam karşımızda."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "Silahlar ücretsiz, Pilot.",
+        "after": "Ateş serbest, pilot."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 7,
+        "before": "Bir yol evi açın.",
+        "after": "Eve dönüş yolunu aç."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "Bir seferde bir gemide konvoyu çağırıyorum.",
+        "after": "Konvoydaki gemileri birer birer içeri çağırıyorum."
+      },
+      {
+        "scene": "level-three",
+        "cue": 0,
+        "before": "Pilot, Korvessa aşağı.",
+        "after": "Pilot, Korvessa etkisiz hale getirildi."
+      },
+      {
+        "scene": "level-three",
+        "cue": 1,
+        "before": "Her konvoy ekibi bunu yaptı.",
+        "after": "Konvoydaki bütün mürettebatlar kurtuldu."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 4,
+        "before": "Barınma kapıları açılıyor.",
+        "after": "Sığınakların kapıları açılıyor."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 5,
+        "before": "Konvoy mürettebatları hala içeride.",
+        "after": "Konvoy mürettebatlarının aileleri hâlâ içeride."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 7,
+        "before": "Hit Drelvorn'un reaktörü.",
+        "after": "Drelvorn’un reaktörünü vur."
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "Konvoy mürettebatının aileleri içeride. Hepsi güvende.",
+        "after": "Konvoy mürettebatlarının aileleri içeride. Kimse eksik değil."
+      },
+      {
+        "scene": "level-four",
+        "cue": 1,
+        "before": "Genesis tutuyor.",
+        "after": "Genesis direniyor."
+      },
+      {
+        "scene": "level-four",
+        "cue": 2,
+        "before": "Drelvorn’un emrinden önce biri aileleri sığınak listelerinden silmiş.",
+        "after": "Drelvorn’un emri gönderilmeden önce biri ailelerin isimlerini sığınak listelerinden silmiş."
+      },
+      {
+        "scene": "level-four",
+        "cue": 3,
+        "before": "Teslimat makbuzlarında özgün kayıtlar hâlâ duruyor.",
+        "after": "Mürettebatların teslimat makbuzlarında özgün kayıtlar hâlâ duruyor."
+      },
+      {
+        "scene": "level-four",
+        "cue": 4,
+        "before": "Onları yeni kayıt dışında tut.",
+        "after": "Onları yeni kayıt defterinin yanına koy."
+      },
+      {
+        "scene": "level-four",
+        "cue": 5,
+        "before": "Nerede değiştiğini görebilirsiniz.",
+        "after": "Nerede değiştiğini görebilirsin."
+      },
+      {
+        "scene": "talvrek-outro",
+        "cue": 1,
+        "before": "İki koloni özgün makbuzları doğrulayıp sığınak listelerini geri yükledi.",
+        "after": "İki koloni özgün makbuzları doğrulayıp sığınaklardakilerin isim listelerini geri yükledi."
+      }
+    ],
+    "ru": [
+      {
+        "scene": "level-two",
+        "cue": 0,
+        "before": "Варнет ранен.",
+        "after": "Варнет выведен из строя."
+      },
+      {
+        "scene": "level-two",
+        "cue": 1,
+        "before": "Эстафеты Бытия снова несут вызовы бедствия.",
+        "after": "Ретрансляторы Генезиса снова передают сигналы бедствия."
+      },
+      {
+        "scene": "level-two",
+        "cue": 5,
+        "before": "Пилот, следуйте за последней передачей.",
+        "after": "Пилот, следуй за его последней передачей."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 1,
+        "before": "Однажды она вела дипломатические переговоры.",
+        "after": "Когда-то она перевозила дипломатические депеши."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 2,
+        "before": "Каждая станция на границе знала свой радио-идентификатор.",
+        "after": "Каждая пограничная станция знала её позывной."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 5,
+        "before": "Ее корабль мертв впереди.",
+        "after": "Её корабль прямо по курсу."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "Оружие бесплатно, пилот.",
+        "after": "Огонь разрешён, пилот."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "Я звоню в конвой на одном корабле за раз.",
+        "after": "Я вызываю корабли конвоя по одному."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 4,
+        "before": "Двое уже ответили.",
+        "after": "Два корабля уже ответили."
+      },
+      {
+        "scene": "level-three",
+        "cue": 0,
+        "before": "Пилот, Корвесса ранена.",
+        "after": "Пилот, Корвесса выведена из строя."
+      },
+      {
+        "scene": "level-three",
+        "cue": 1,
+        "before": "Все экипажи конвоя выехали.",
+        "after": "Все экипажи конвоя выбрались."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 7,
+        "before": "Ударь реактор Дрелворна.",
+        "after": "Бей по реактору Дрелворна."
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "Семьи экипажей конвоя внутри. Все на месте и в безопасности.",
+        "after": "Семьи экипажей конвоя внутри. Все на месте."
+      },
+      {
+        "scene": "level-four",
+        "cue": 2,
+        "before": "Ещё до приказа Дрелворна семьи вычеркнули из списков убежищ.",
+        "after": "Ещё до отправки приказа Дрелворна кто-то вычеркнул имена членов семей из списков обитателей убежищ."
+      },
+      {
+        "scene": "level-four",
+        "cue": 3,
+        "before": "Исходные записи сохранились в квитанциях о доставке.",
+        "after": "В квитанциях экипажей о доставке всё ещё сохранились исходные записи."
+      },
+      {
+        "scene": "level-four",
+        "cue": 4,
+        "before": "Положите их рядом с новым регистром.",
+        "after": "Положи их рядом с новым реестром."
+      },
+      {
+        "scene": "level-four",
+        "cue": 5,
+        "before": "Вы можете видеть, где он изменился.",
+        "after": "Видно, где внесли изменения."
+      },
+      {
+        "scene": "talvrek",
+        "cue": 2,
+        "before": "Этот корабль исследовал молодые колонии и хранил их первые записи.",
+        "after": "Этот корабль когда-то исследовал новые колонии и хранил их первые записи."
+      },
+      {
+        "scene": "talvrek-outro",
+        "cue": 1,
+        "before": "Две колонии проверили исходные квитанции и восстановили списки убежищ.",
+        "after": "Две колонии проверили исходные квитанции и восстановили списки обитателей убежищ."
+      }
+    ],
+    "hr": [
+      {
+        "scene": "varneth",
+        "cue": 1,
+        "before": "Vrijeme je.",
+        "after": "Varneth."
+      },
+      {
+        "scene": "level-two",
+        "cue": 0,
+        "before": "Varneth je ispod.",
+        "after": "Varneth je onesposobljen."
+      },
+      {
+        "scene": "level-two",
+        "cue": 1,
+        "before": "Geneza ponovno nosi žalostne pozive.",
+        "after": "Relejne postaje Genesisa ponovno prenose pozive u pomoć."
+      },
+      {
+        "scene": "level-two",
+        "cue": 5,
+        "before": "Pilot, slijedite posljednju prijenosnu prijenosnu prijavu.",
+        "after": "Pilote, slijedi njegov posljednji prijenos."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 1,
+        "before": "Jednom je obavljala diplomatske poslove.",
+        "after": "Nekoć je prenosila diplomatske poruke."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 2,
+        "before": "Svaka stanica na granici znala je njezin radio identifikator.",
+        "after": "Svaka granična postaja znala je njezin pozivni znak."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 4,
+        "before": "Taj je konvoj slijedio njezino izravno u ambush.",
+        "after": "Taj ju je konvoj slijedio ravno u zasjedu."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 5,
+        "before": "Njegova je brodica umrla.",
+        "after": "Njezin je brod ravno ispred nas."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "Bez oružja, piloti.",
+        "after": "Paljba dopuštena, pilote."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 7,
+        "before": "Otvorite put kući.",
+        "after": "Otvori put kući."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "Zovem konvoj u jednom brodu u isto vrijeme.",
+        "after": "Pozivam brodove konvoja da ulaze jedan po jedan."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 4,
+        "before": "Dvije su već odgovorile.",
+        "after": "Dva su se broda već javila."
+      },
+      {
+        "scene": "level-three",
+        "cue": 0,
+        "before": "Piloti, Korvessa je ispod.",
+        "after": "Pilote, Korvessa je onesposobljena."
+      },
+      {
+        "scene": "level-three",
+        "cue": 1,
+        "before": "Svaki posada je to napravio.",
+        "after": "Sve posade konvoja uspjele su se izvući."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 4,
+        "before": "Otvorena su vrata skloništa.",
+        "after": "Vrata skloništa se otvaraju."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 5,
+        "before": "Obitelji posade konvoza još uvijek su unutra.",
+        "after": "Obitelji posada konvoja još su unutra."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 7,
+        "before": "Svijet Drelvornov reaktor.",
+        "after": "Pogodi Drelvornov reaktor."
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "Obitelji posada konvoja su unutra. Svi su na sigurnom.",
+        "after": "Obitelji posada konvoja su unutra. Svi su na broju."
+      },
+      {
+        "scene": "level-four",
+        "cue": 0,
+        "before": "Posada konvojnih posada razgovarala je sa svojim obiteljima.",
+        "after": "Posade konvoja razgovarale su sa svojim obiteljima."
+      },
+      {
+        "scene": "level-four",
+        "cue": 1,
+        "before": "Genesis je u tijeku.",
+        "after": "Genesis se drži."
+      },
+      {
+        "scene": "level-four",
+        "cue": 2,
+        "before": "Prije Drelvornove naredbe netko je izbrisao obitelji s popisa skloništa.",
+        "after": "Prije nego što je Drelvornova naredba poslana, netko je izbrisao imena članova obitelji s popisa stanara skloništa."
+      },
+      {
+        "scene": "level-four",
+        "cue": 3,
+        "before": "Potvrde o isporuci još čuvaju izvorne upise.",
+        "after": "Potvrde posada o isporuci još čuvaju izvorne upise."
+      },
+      {
+        "scene": "level-four",
+        "cue": 4,
+        "before": "Stavite ih uz novi registar.",
+        "after": "Stavi ih uz novi registar."
+      },
+      {
+        "scene": "level-four",
+        "cue": 5,
+        "before": "Možete vidjeti gdje se to promijenilo.",
+        "after": "Možeš vidjeti gdje je izmijenjen."
+      },
+      {
+        "scene": "talvrek",
+        "cue": 2,
+        "before": "Taj je brod kartirao mlade kolonije i čuvao njihove prve zapise.",
+        "after": "Taj je brod nekoć kartirao nove kolonije i čuvao njihove prve zapise."
+      },
+      {
+        "scene": "talvrek-outro",
+        "cue": 1,
+        "before": "Dvije su kolonije provjerile izvorne potvrde i obnovile popise skloništa.",
+        "after": "Dvije su kolonije provjerile izvorne potvrde i obnovile popise stanara skloništa."
+      }
+    ],
+    "cs": [
+      {
+        "scene": "varneth",
+        "cue": 5,
+        "before": "Pilote, přerušte ten signál.",
+        "after": "Pilote, přeruš ten signál."
+      },
+      {
+        "scene": "level-two",
+        "cue": 0,
+        "before": "Varneth je dole.",
+        "after": "Varneth je zneškodněn."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 1,
+        "before": "Jednou měla diplomatické zásilky.",
+        "after": "Kdysi převážela diplomatické depeše."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 2,
+        "before": "Každá stanice na hranicích znala její rádiový identifikátor.",
+        "after": "Každá pohraniční stanice znala její volací znak."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "Zbraně zdarma, Pilote.",
+        "after": "Palba povolena, pilote."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "Volám konvoj v jedné lodi najednou.",
+        "after": "Navádím konvoj dovnitř, jednu loď po druhé."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 4,
+        "before": "Dva už odpověděli.",
+        "after": "Dvě lodě už odpověděly."
+      },
+      {
+        "scene": "level-three",
+        "cue": 0,
+        "before": "Pilote, Korvessa je na zemi.",
+        "after": "Pilote, Korvessa je zneškodněna."
+      },
+      {
+        "scene": "level-three",
+        "cue": 1,
+        "before": "Každý z posádky konvoje to zvládl.",
+        "after": "Všechny posádky konvoje se dostaly ven."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 4,
+        "before": "Dveře se otevírají.",
+        "after": "Dveře krytů se otevírají."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 5,
+        "before": "Posádka konvoje je stále uvnitř.",
+        "after": "Rodiny posádek konvoje jsou stále uvnitř."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 7,
+        "before": "Nabourej se do Drelvornova reaktoru.",
+        "after": "Zasáhni Drelvornův reaktor."
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "Rodiny posádek konvoje jsou uvnitř. Všichni jsou v bezpečí.",
+        "after": "Rodiny posádek konvoje jsou uvnitř. Nikdo nechybí."
+      },
+      {
+        "scene": "level-four",
+        "cue": 0,
+        "before": "Posádka konvoje mluvila se svými rodinami.",
+        "after": "Posádky konvoje mluvily se svými rodinami."
+      },
+      {
+        "scene": "level-four",
+        "cue": 1,
+        "before": "Genesis drží.",
+        "after": "Genesis se drží."
+      },
+      {
+        "scene": "level-four",
+        "cue": 2,
+        "before": "Před Drelvornovým rozkazem někdo rodiny vyškrtl ze seznamů krytů.",
+        "after": "Než byl Drelvornův rozkaz odeslán, někdo vyškrtl jména členů rodin ze seznamů obyvatel krytů."
+      },
+      {
+        "scene": "level-four",
+        "cue": 3,
+        "before": "Potvrzení o dodávkách stále obsahují původní údaje.",
+        "after": "Potvrzení posádek o dodávkách stále obsahují původní údaje."
+      },
+      {
+        "scene": "level-four",
+        "cue": 4,
+        "before": "Položte je vedle nové pokladny.",
+        "after": "Polož je vedle nového registru."
+      },
+      {
+        "scene": "level-four",
+        "cue": 5,
+        "before": "Vidíte, kde se to změnilo.",
+        "after": "Vidíš, kde se změnil."
+      },
+      {
+        "scene": "talvrek-outro",
+        "cue": 1,
+        "before": "Dvě kolonie ověřily původní potvrzení a obnovily seznamy krytů.",
+        "after": "Dvě kolonie ověřily původní potvrzení a obnovily seznamy obyvatel krytů."
+      }
+    ],
+    "sk": [
+      {
+        "scene": "varneth",
+        "cue": 5,
+        "before": "Pilot, prerušte ten signál.",
+        "after": "Pilot, preruš ten signál."
+      },
+      {
+        "scene": "level-two",
+        "cue": 0,
+        "before": "Varneth je dole.",
+        "after": "Varneth je zneškodnený."
+      },
+      {
+        "scene": "level-two",
+        "cue": 1,
+        "before": "Mojžišovej relé zase prinášajú tiesne.",
+        "after": "Retranslátory Genesis opäť prenášajú tiesňové volania."
+      },
+      {
+        "scene": "level-two",
+        "cue": 5,
+        "before": "Pilot, sledujte posledné vysielanie.",
+        "after": "Pilot, sleduj jeho posledné vysielanie."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 1,
+        "before": "Raz mala diplomatické zásielky.",
+        "after": "Kedysi prepravovala diplomatické depeše."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 2,
+        "before": "Každá stanica na hranici poznala jej rádiový identifikátor.",
+        "after": "Každá pohraničná stanica poznala jej volací znak."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "Zbrane sú voľné, pilot.",
+        "after": "Paľba povolená, pilot."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "Volám konvoj na jednej lodi po druhej.",
+        "after": "Navádzam konvoj dovnútra, jednu loď za druhou."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 4,
+        "before": "Dvaja už odpovedali.",
+        "after": "Dve lode už odpovedali."
+      },
+      {
+        "scene": "level-three",
+        "cue": 0,
+        "before": "Pilot, Korvessa je dole.",
+        "after": "Pilot, Korvessa je zneškodnená."
+      },
+      {
+        "scene": "level-three",
+        "cue": 1,
+        "before": "Každý konvojový štáb sa dostal von.",
+        "after": "Všetky posádky konvoja sa dostali von."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 7,
+        "before": "Zrazil Drelvornov reaktor.",
+        "after": "Zasiahni Drelvornov reaktor."
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "Rodiny posádok konvoja sú vnútri. Všetci sú v bezpečí.",
+        "after": "Rodiny posádok konvoja sú vnútri. Nikto nechýba."
+      },
+      {
+        "scene": "level-four",
+        "cue": 0,
+        "before": "Konvojové posádky hovorili so svojimi rodinami.",
+        "after": "Posádky konvoja hovorili so svojimi rodinami."
+      },
+      {
+        "scene": "level-four",
+        "cue": 1,
+        "before": "Genesis drží.",
+        "after": "Genesis sa drží."
+      },
+      {
+        "scene": "level-four",
+        "cue": 2,
+        "before": "Pred Drelvornovým rozkazom niekto vyškrtol rodiny zo zoznamov krytov.",
+        "after": "Skôr než bol Drelvornov rozkaz odoslaný, niekto vyškrtol mená členov rodín zo zoznamov obyvateľov krytov."
+      },
+      {
+        "scene": "level-four",
+        "cue": 3,
+        "before": "Potvrdenia o dodávkach stále obsahujú pôvodné údaje.",
+        "after": "Potvrdenia posádok o dodávkach stále obsahujú pôvodné údaje."
+      },
+      {
+        "scene": "level-four",
+        "cue": 5,
+        "before": "Vidíte, kde sa to zmenilo.",
+        "after": "Vidíš, kde sa zmenil."
+      },
+      {
+        "scene": "talvrek-outro",
+        "cue": 1,
+        "before": "Dve kolónie overili pôvodné potvrdenia a obnovili zoznamy krytov.",
+        "after": "Dve kolónie overili pôvodné potvrdenia a obnovili zoznamy obyvateľov krytov."
+      }
+    ],
+    "hu": [
+      {
+        "scene": "level-two",
+        "cue": 0,
+        "before": "Varneth meghalt.",
+        "after": "Varneth harcképtelenné vált."
+      },
+      {
+        "scene": "level-two",
+        "cue": 1,
+        "before": "A Genesis relék megint vészhívásokat szállítanak.",
+        "after": "Genesis átjátszói ismét segélyhívásokat továbbítanak."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 1,
+        "before": "Egyszer volt diplomáciai kirendelése.",
+        "after": "Egykor diplomáciai üzeneteket szállított."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 2,
+        "before": "A határnál minden állomás ismerte a rádióazonosítóját.",
+        "after": "A határ minden állomása ismerte a hívójelét."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 4,
+        "before": "A konvoj követte őt egy csapdába.",
+        "after": "Az a konvoj követte őt, egyenesen a csapdába."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "Fegyverek szabadon, Pilóta.",
+        "after": "Szabad tűz, pilóta."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 7,
+        "before": "Nyisson egy utat hazafelé.",
+        "after": "Nyiss utat hazafelé."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "Egyszerre egy hajón hívom a konvojt.",
+        "after": "Egyenként hívom be a konvoj hajóit."
+      },
+      {
+        "scene": "level-three",
+        "cue": 0,
+        "before": "Pilóta, Korvessa halott.",
+        "after": "Pilóta, Korvessa harcképtelenné vált."
+      },
+      {
+        "scene": "level-three",
+        "cue": 1,
+        "before": "Minden konvoj kijutott.",
+        "after": "A konvoj összes legénysége kijutott."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 4,
+        "before": "A menedékajtók kinyílnak.",
+        "after": "Az óvóhelyek ajtói kinyílnak."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 5,
+        "before": "A konvoj legénységi családjai még mindig bent vannak.",
+        "after": "A konvoj legénységeinek családjai még mindig odabent vannak."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 7,
+        "before": "- A Drelvorn reaktorba.",
+        "after": "Találd el Drelvorn reaktorát."
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "A konvoj legénységének családtagjai odabent vannak. Mindenki biztonságban van.",
+        "after": "A konvoj legénységeinek családjai odabent vannak. Senki sem hiányzik."
+      },
+      {
+        "scene": "level-four",
+        "cue": 0,
+        "before": "A konvoj legénysége beszélt a családjukkal.",
+        "after": "A konvoj legénységei beszéltek a családjaikkal."
+      },
+      {
+        "scene": "level-four",
+        "cue": 1,
+        "before": "A Genezis kitart.",
+        "after": "Genesis kitart."
+      },
+      {
+        "scene": "level-four",
+        "cue": 2,
+        "before": "Valaki már Drelvorn parancsa előtt kitörölte a családokat az óvóhelyi névsorból.",
+        "after": "Valaki még Drelvorn parancsának kiküldése előtt kihúzta a családtagok nevét az óvóhelyi névsorokból."
+      },
+      {
+        "scene": "level-four",
+        "cue": 3,
+        "before": "A szállítási bizonylatokon még ott vannak az eredeti bejegyzések.",
+        "after": "A legénységek szállítási bizonylatain még ott vannak az eredeti bejegyzések."
+      },
+      {
+        "scene": "level-four",
+        "cue": 4,
+        "before": "Rakd őket az új kasszához.",
+        "after": "Tedd őket az új nyilvántartás mellé."
+      }
+    ],
+    "ro": [
+      {
+        "scene": "varneth-outro",
+        "cue": 3,
+        "before": "O echipă de intervenție de pe inelul exterior cere ajutor de la răsărit.",
+        "after": "O echipă de reparații de pe inelul exterior transmite apeluri încă din zori."
+      },
+      {
+        "scene": "varneth-outro",
+        "cue": 4,
+        "before": "Am coordonatele.",
+        "after": "Am coordonatele lor."
+      },
+      {
+        "scene": "level-two",
+        "cue": 0,
+        "before": "Varneth e la pământ.",
+        "after": "Varneth a fost doborât."
+      },
+      {
+        "scene": "level-two",
+        "cue": 1,
+        "before": "Releele Genezei transmit din nou apeluri de ajutor.",
+        "after": "Releele Genesis transmit din nou apeluri de ajutor."
+      },
+      {
+        "scene": "level-two",
+        "cue": 5,
+        "before": "Pilot, urmează ultima transmisie.",
+        "after": "Pilot, urmărește ultima transmisie a convoiului."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 1,
+        "before": "A purtat odată expediţii diplomatice.",
+        "after": "Cândva transporta depeșe diplomatice."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 2,
+        "before": "Fiecare staţie de la graniţă ştia numărul ei de identificare radio.",
+        "after": "Fiecare stație de la graniță îi cunoștea indicativul radio."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "Armele sunt libere, Pilot.",
+        "after": "Ai liber la foc, pilot."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "Sun convoiul pe rând.",
+        "after": "Chem navele convoiului înăuntru, una câte una."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 4,
+        "before": "Doi au răspuns deja.",
+        "after": "Două nave au răspuns deja."
+      },
+      {
+        "scene": "level-three",
+        "cue": 0,
+        "before": "Pilot, Korvessa e la pământ.",
+        "after": "Pilot, Korvessa a fost doborâtă."
+      },
+      {
+        "scene": "level-three",
+        "cue": 1,
+        "before": "Fiecare echipaj convoi a scăpat.",
+        "after": "Toate echipajele convoiului au scăpat."
+      },
+      {
+        "scene": "level-three",
+        "cue": 6,
+        "before": "Voi cerceta arhiva lui Korvessa cât timp ești în zbor.",
+        "after": "Voi cerceta arhiva Korvessei cât timp ești în zbor."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 0,
+        "before": "Pilot, arhiva Korvessei confirmă.",
+        "after": "Pilot, arhiva Korvessei confirmă asta."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 7,
+        "before": "A lovit reactorul lui Drelvorn.",
+        "after": "Lovește reactorul lui Drelvorn."
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "Familiile echipajelor sunt înăuntru. Toate sunt în siguranță.",
+        "after": "Familiile echipajelor convoiului sunt înăuntru și s-a confirmat prezența tuturor."
+      },
+      {
+        "scene": "level-four",
+        "cue": 2,
+        "before": "Înainte de ordinul lui Drelvorn, cineva a șters familiile din listele adăposturilor.",
+        "after": "Înainte ca ordinul lui Drelvorn să fie trimis, cineva a șters numele familiilor din listele adăposturilor."
+      },
+      {
+        "scene": "talvrek",
+        "cue": 4,
+        "before": "Portul folosește versiunea lui pentru a refuza alimente și medicamente.",
+        "after": "Controlul portuar folosește versiunea lui pentru a refuza alimentele și medicamentele."
+      }
+    ],
+    "sr": [
+      {
+        "scene": "varneth",
+        "cue": 0,
+        "before": "Kontakt potvrđen.",
+        "after": "Контакт потврђен."
+      },
+      {
+        "scene": "varneth",
+        "cue": 1,
+        "before": "Варнетх је.",
+        "after": "Варнет."
+      },
+      {
+        "scene": "level-two",
+        "cue": 0,
+        "before": "Varneth je na dnu.",
+        "after": "Варнет је онеспособљен."
+      },
+      {
+        "scene": "level-two",
+        "cue": 1,
+        "before": "Генезијски релеи поново носе тужне позиве.",
+        "after": "Релејне станице Генезиса поново преносе позиве у помоћ."
+      },
+      {
+        "scene": "level-two",
+        "cue": 4,
+        "before": "Konvoj je još uvek tu.",
+        "after": "Конвој је и даље тамо."
+      },
+      {
+        "scene": "level-two",
+        "cue": 5,
+        "before": "Пилот, пратите његову последњу трансмисију.",
+        "after": "Пилоте, прати његов последњи сигнал."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 1,
+        "before": "Једном је носила дипломатске дистрибуције.",
+        "after": "Некада је преносила дипломатске депеше."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 2,
+        "before": "Свака станица на граници знала је њен радио идентификатор.",
+        "after": "Свака станица на граници знала је њен позивни знак."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 4,
+        "before": "Та конвоја је пратила директно у амбушу.",
+        "after": "Тај конвој ју је пратио право у заседу."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 5,
+        "before": "Njegova brodica je mrtva.",
+        "after": "Њен брод је право испред нас."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "Оружје слободно, пилот.",
+        "after": "Паљба је одобрена, пилоте."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 7,
+        "before": "Otvorite put kući.",
+        "after": "Отвори пут кући."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "Zovem konvoj u jednom brodu u jednom trenutku.",
+        "after": "Позивам бродове конвоја да уђу, један по један."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 4,
+        "before": "Dva su već odgovorila.",
+        "after": "Два брода су се већ јавила."
+      },
+      {
+        "scene": "level-three",
+        "cue": 0,
+        "before": "Пилот, Корвеса је доле.",
+        "after": "Пилоте, Корвеса је онеспособљена."
+      },
+      {
+        "scene": "level-three",
+        "cue": 1,
+        "before": "Сваки посада конвоја га је извукао.",
+        "after": "Све посаде конвоја су се извукле."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 4,
+        "before": "Врата за притисак су отворена.",
+        "after": "Врата склоништа се отварају."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 5,
+        "before": "Породице екипажа конвоја и даље су унутра.",
+        "after": "Породице посада конвоја су још унутра."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 6,
+        "before": "Ja ću ih upozoriti.",
+        "after": "Упозорићу их."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 7,
+        "before": "Подигните реактор Дрелворна.",
+        "after": "Погоди Дрелворнов реактор."
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "Породице посада конвоја су унутра. Сви су на сигурном.",
+        "after": "Породице посада конвоја су унутра и сви су на броју."
+      },
+      {
+        "scene": "level-four",
+        "cue": 0,
+        "before": "Posada konvoza razgovarala je sa svojim porodicama.",
+        "after": "Посаде конвоја су разговарале са својим породицама."
+      },
+      {
+        "scene": "level-four",
+        "cue": 1,
+        "before": "Генезија се држи.",
+        "after": "Генезис одолева."
+      },
+      {
+        "scene": "level-four",
+        "cue": 2,
+        "before": "Пре Дрелворнове наредбе неко је избрисао породице са спискова склоништа.",
+        "after": "Пре него што је Дрелворнова наредба послата, неко је избрисао имена породица са спискова склоништа."
+      },
+      {
+        "scene": "level-four",
+        "cue": 5,
+        "before": "Možeš da vidiš gde se to promenilo.",
+        "after": "Можеш да видиш где је дошло до измене."
+      },
+      {
+        "scene": "talvrek",
+        "cue": 2,
+        "before": "Тај брод је некада мапирао младе колоније и чувао њихове прве записе.",
+        "after": "Тај брод је некада мапирао нове колоније и чувао њихове прве записе."
+      },
+      {
+        "scene": "talvrek",
+        "cue": 4,
+        "before": "Лучка контрола се ослања на њих и одбија храну и лекове.",
+        "after": "Лучка контрола користи његову верзију да одбија пошиљке хране и лекова."
+      },
+      {
+        "scene": "talvrek-outro",
+        "cue": 4,
+        "before": "Сервисна платформа Зеревет блокира прилаз.",
+        "after": "Сервисна платформа Зеравет блокира прилаз."
+      }
+    ],
+    "uk": [
+      {
+        "scene": "varneth",
+        "cue": 1,
+        "before": "Варнеф.",
+        "after": "Варнет."
+      },
+      {
+        "scene": "level-two",
+        "cue": 0,
+        "before": "Варнет вниз.",
+        "after": "Варнета знешкоджено."
+      },
+      {
+        "scene": "level-two",
+        "cue": 1,
+        "before": "Реле Genesis знову переносить виклики дискету.",
+        "after": "Ретранслятори Генезису знову передають сигнали лиха."
+      },
+      {
+        "scene": "level-two",
+        "cue": 4,
+        "before": "Спондж все ще виходить.",
+        "after": "Конвой досі там."
+      },
+      {
+        "scene": "level-two",
+        "cue": 5,
+        "before": "Пілот, слідувати за останню передачу.",
+        "after": "Пілоте, простеж його останню передачу."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 2,
+        "before": "Кожна станція на кордоні знала її радіоідентифікатор.",
+        "after": "Кожна станція на кордоні знала її позивний."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 4,
+        "before": "Що конву звернулася її прямо в амбашку.",
+        "after": "Той конвой пішов за нею просто в засідку."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 5,
+        "before": "Її корабель помер.",
+        "after": "Її корабель просто попереду."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "Сапони безкоштовно, Пілот.",
+        "after": "Вогонь дозволено, пілоте."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 7,
+        "before": "Відкрийте будинок для дому.",
+        "after": "Проклади шлях додому."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "Я зателефоную конвію в одному кораблі в той час.",
+        "after": "Я викликаю кораблі конвою по одному."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 4,
+        "before": "У мене вже відповіли.",
+        "after": "Два кораблі вже відповіли."
+      },
+      {
+        "scene": "level-three",
+        "cue": 0,
+        "before": "Пило, Корвесса вниз.",
+        "after": "Пілоте, Корвессу знешкоджено."
+      },
+      {
+        "scene": "level-three",
+        "cue": 1,
+        "before": "Зроблено це в рамках проекту.",
+        "after": "Усі екіпажі конвою вибралися."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 4,
+        "before": "Відкриття критих дверей.",
+        "after": "Двері укриттів відчиняються."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 5,
+        "before": "Сім'ї екіпажів, які знаходяться вгорі.",
+        "after": "Родини екіпажів конвою досі всередині."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 6,
+        "before": "Я попередив їх.",
+        "after": "Я попереджу їх."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 7,
+        "before": "Хіба реактора Дрєверна.",
+        "after": "Уразь реактор Дрелворна."
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "Родини екіпажів конвою всередині. Усі в безпеці.",
+        "after": "Родини екіпажів конвою всередині, усі на місці."
+      },
+      {
+        "scene": "level-four",
+        "cue": 0,
+        "before": "Зібрані екіпажі заспівали своїм сім'ям.",
+        "after": "Екіпажі конвою поговорили зі своїми родинами."
+      },
+      {
+        "scene": "level-four",
+        "cue": 1,
+        "before": "Генезис – холдинг.",
+        "after": "Генезис тримається."
+      },
+      {
+        "scene": "level-four",
+        "cue": 2,
+        "before": "Ще до наказу Дрелворна хтось викреслив родини зі списків укриттів.",
+        "after": "Ще до того, як було надіслано наказ Дрелворна, хтось викреслив імена родин зі списків укриттів."
+      },
+      {
+        "scene": "talvrek",
+        "cue": 4,
+        "before": "Порт за його версією відхиляє вантажі з їжею та ліками.",
+        "after": "Портова служба використовує його версію, щоб відмовляти у прийманні їжі та ліків."
+      }
+    ],
+    "th": [
+      {
+        "scene": "level-two",
+        "cue": 1,
+        "before": "สัญญาณขอความช่วยเหลือของพระเยเนซิศกําลังส่งกลับมาอีกครั้ง",
+        "after": "สถานีถ่ายทอดสัญญาณของเจเนซิสกลับมาส่งต่อสัญญาณขอความช่วยเหลืออีกครั้ง"
+      },
+      {
+        "scene": "level-two",
+        "cue": 4,
+        "before": "ขบวนรถยังอยู่ข้างนอก",
+        "after": "ขบวนยานยังอยู่ข้างนอก"
+      },
+      {
+        "scene": "korvessa",
+        "cue": 1,
+        "before": "เธอเคยดําเนินการการส่งทางการทูต",
+        "after": "ครั้งหนึ่งเธอเคยขนส่งสารทางการทูต"
+      },
+      {
+        "scene": "korvessa",
+        "cue": 2,
+        "before": "ทุกสถานีบนชายแดนรู้จักผู้ระบุสัญญาณวิทยุของเธอ",
+        "after": "ทุกสถานีตามแนวชายแดนรู้จักนามเรียกขานของเธอ"
+      },
+      {
+        "scene": "korvessa",
+        "cue": 4,
+        "before": "ขบวนรถนั่นตามเธอเข้าจุดซุ่มโจมตี",
+        "after": "ขบวนยานนั้นตามเธอตรงเข้าสู่จุดซุ่มโจมตี"
+      },
+      {
+        "scene": "korvessa",
+        "cue": 5,
+        "before": "เรือของเธอตายอยู่ข้างหน้า",
+        "after": "ยานของเธออยู่ตรงหน้า"
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "ไม่มีอาวุธนักบิน",
+        "after": "อนุญาตให้เปิดฉากยิง นักบิน"
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 1,
+        "before": "ยานขนส่งลำนำเปิดไฟขนถ่ายสินค้าแล้ว",
+        "after": "ยานขนส่งสินค้าลำหน้าเปิดไฟขนถ่ายสินค้าแล้ว"
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "ฉันจะเรียกขบวนรถขึ้นยานลําหนึ่ง",
+        "after": "ฉันกำลังเรียกยานในขบวนให้เข้ามาทีละลำ"
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 4,
+        "before": "สองคนตอบไปแล้ว",
+        "after": "ตอบกลับมาแล้วสองลำ"
+      },
+      {
+        "scene": "level-three",
+        "cue": 0,
+        "before": "นักบินโคเวสซ่าล้มแล้ว",
+        "after": "นักบิน คอร์เวสซาถูกโค่นแล้ว"
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 7,
+        "before": "กดปุ่มปฏิกรณ์ของเดลวอน",
+        "after": "โจมตีเตาปฏิกรณ์ของเดรลวอร์น"
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "ครอบครัวลูกเรือในขบวนอยู่ข้างในและปลอดภัยครบทุกคน",
+        "after": "ครอบครัวของลูกเรือในขบวนยานอยู่ข้างในและตรวจนับครบทุกคนแล้ว"
+      },
+      {
+        "scene": "level-four",
+        "cue": 1,
+        "before": "เยเนซิศกําลังยึดอยู่.",
+        "after": "เจเนซิสยังต้านทานอยู่"
+      },
+      {
+        "scene": "level-four",
+        "cue": 4,
+        "before": "วางมันไว้ข้างเครื่องลงทะเบียนใหม่",
+        "after": "วางเอกสารเหล่านั้นไว้ข้างทะเบียนฉบับใหม่"
+      },
+      {
+        "scene": "level-four",
+        "cue": 5,
+        "before": "คุณจะเห็นว่ามันเปลี่ยนไปยังไง",
+        "after": "คุณจะเห็นว่าข้อมูลถูกแก้ไขตรงไหน"
+      }
+    ],
+    "zh": [
+      {
+        "scene": "varneth-outro",
+        "cue": 1,
+        "before": "瓦尔内斯的信号消失了。",
+        "after": "瓦内斯的信号消失了。"
+      },
+      {
+        "scene": "level-two",
+        "cue": 1,
+        "before": "创世中继机又携带了求救电话。",
+        "after": "创世星的中继站又在传递求救信号了。"
+      },
+      {
+        "scene": "level-two",
+        "cue": 4,
+        "before": "车队还在外面。",
+        "after": "船队还在外面。"
+      },
+      {
+        "scene": "korvessa",
+        "cue": 1,
+        "before": "她曾经携带外交邮递。",
+        "after": "她曾负责运送外交公文。"
+      },
+      {
+        "scene": "korvessa",
+        "cue": 2,
+        "before": "边境的每个电台都知道她的无线电识别码。",
+        "after": "边境的每座空间站都知道她的呼号。"
+      },
+      {
+        "scene": "korvessa",
+        "cue": 4,
+        "before": "那支车队直接跟踪她埋伏了。",
+        "after": "那支运输船队跟着她，径直驶入了埋伏圈。"
+      },
+      {
+        "scene": "korvessa",
+        "cue": 5,
+        "before": "她的船在前面没了。",
+        "after": "她的飞船就在正前方。"
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "空手道，飞行员。",
+        "after": "准许开火，飞行员。"
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "我一次打给车队。",
+        "after": "我正呼叫船队，让它们一艘接一艘地进来。"
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 4,
+        "before": "二已答已。",
+        "after": "已经有两艘船回应了。"
+      },
+      {
+        "scene": "level-three",
+        "cue": 0,
+        "before": "飞行员，科维萨下水了。",
+        "after": "飞行员，科尔维萨已被击败。"
+      },
+      {
+        "scene": "level-three",
+        "cue": 1,
+        "before": "车队的全体队员都来了。",
+        "after": "船队的所有船员都逃出来了。"
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 1,
+        "before": "你追踪的飞船是德雷尔沃恩，印记窃贼。",
+        "after": "你追踪的飞船是德雷尔沃恩，印章窃贼。"
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 4,
+        "before": "掩蔽门打开了。",
+        "after": "避难所的门正在打开。"
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 5,
+        "before": "车队人员的家人仍然在里面。",
+        "after": "运输船队船员的家属还在里面。"
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "运输船队船员的家属都在里面，人数已核对，全员安全。",
+        "after": "运输船队船员的家属都在里面，人数已核对。"
+      },
+      {
+        "scene": "level-four",
+        "cue": 0,
+        "before": "车队人员已经与家人进行了交谈。",
+        "after": "船队的船员已经与家人交谈过了。"
+      },
+      {
+        "scene": "level-four",
+        "cue": 1,
+        "before": "创世是持。",
+        "after": "创世星仍在坚守。"
+      },
+      {
+        "scene": "level-four",
+        "cue": 2,
+        "before": "德雷尔沃恩下令前，有人从避难所名单里删掉了这些家属。",
+        "after": "德雷尔沃恩下令前，有人从避难所名单里删掉了这些家属的名字。"
+      },
+      {
+        "scene": "level-four",
+        "cue": 5,
+        "before": "汝可知其变处。",
+        "after": "你能看出哪里被改动了。"
+      }
+    ],
+    "vi": [
+      {
+        "scene": "varneth-outro",
+        "cue": 3,
+        "before": "Một đội sửa chữa ngoài vành đai đã cầu cứu từ lúc rạng sáng.",
+        "after": "Một đội sửa chữa trên vành đai ngoài đã gọi cầu cứu từ lúc rạng sáng."
+      },
+      {
+        "scene": "level-two",
+        "cue": 1,
+        "before": "Các rơ-le Genesis lại mang theo tiếng gọi phiền muộn.",
+        "after": "Các trạm chuyển tiếp Genesis đang truyền tín hiệu cầu cứu trở lại."
+      },
+      {
+        "scene": "level-two",
+        "cue": 4,
+        "before": "Đoàn xe vẫn còn ngoài đó.",
+        "after": "Đoàn tàu vẫn còn ngoài đó."
+      },
+      {
+        "scene": "level-two",
+        "cue": 5,
+        "before": "Phi công, theo tín hiệu cuối cùng.",
+        "after": "Phi công, lần theo tín hiệu cuối cùng của đoàn tàu."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 2,
+        "before": "Mọi trạm trên biên giới đều biết radio của cô ta.",
+        "after": "Mọi trạm ở biên giới đều biết hô hiệu của cô ta."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 4,
+        "before": "Đoàn xe đó đi theo thẳng vào một cuộc phục kích.",
+        "after": "Đoàn tàu đó đã đi theo cô ta thẳng vào một ổ phục kích."
+      },
+      {
+        "scene": "korvessa",
+        "cue": 6,
+        "before": "Không có vũ khí, phi công.",
+        "after": "Được phép khai hỏa, phi công."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 3,
+        "before": "Tôi sẽ gọi đoàn hộ tống trong từng chiếc tàu một.",
+        "after": "Tôi đang gọi các tàu trong đoàn lần lượt tiến vào, từng chiếc một."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 4,
+        "before": "Hai người đã trả lời rồi.",
+        "after": "Đã có hai tàu trả lời."
+      },
+      {
+        "scene": "korvessa-outro",
+        "cue": 6,
+        "before": "Tôi muốn nghe cả đội cuối cùng báo đã qua.",
+        "after": "Tôi muốn nghe thủy thủ đoàn cuối cùng báo danh."
+      },
+      {
+        "scene": "level-three",
+        "cue": 1,
+        "before": "Mọi đoàn hộ tống đều thoát ra.",
+        "after": "Tất cả các thủy thủ đoàn trong đoàn tàu đều đã thoát ra."
+      },
+      {
+        "scene": "drelvorn",
+        "cue": 5,
+        "before": "Gia đình đoàn hộ tống vẫn còn ở trong.",
+        "after": "Gia đình của các thủy thủ trong đoàn tàu vẫn còn ở bên trong."
+      },
+      {
+        "scene": "drelvorn-outro",
+        "cue": 3,
+        "before": "Gia đình các thủy thủ đoàn đều ở trong hầm và đã được xác nhận an toàn.",
+        "after": "Gia đình các thủy thủ đoàn đều ở bên trong và đã được kiểm đếm đầy đủ."
+      },
+      {
+        "scene": "level-four",
+        "cue": 0,
+        "before": "Đội hộ tống đã nói chuyện với gia đình họ.",
+        "after": "Các thủy thủ đoàn trong đoàn tàu đã nói chuyện với gia đình họ."
+      },
+      {
+        "scene": "level-four",
+        "cue": 1,
+        "before": "Genesis đang giữ máy.",
+        "after": "Genesis vẫn trụ vững."
+      },
+      {
+        "scene": "level-four",
+        "cue": 3,
+        "before": "Phiếu giao hàng của các đoàn vẫn lưu những mục gốc.",
+        "after": "Phiếu giao hàng của các thủy thủ đoàn vẫn lưu những mục gốc."
+      },
+      {
+        "scene": "talvrek",
+        "cue": 4,
+        "before": "Cảng dựa vào bản của hắn để từ chối lương thực và thuốc men.",
+        "after": "Bộ phận điều hành cảng đang dùng phiên bản của hắn để từ chối lương thực và thuốc men."
+      }
+    ]
+  },
+  "totalChangedCues": 341
+}

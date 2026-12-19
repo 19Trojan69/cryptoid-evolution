@@ -108,6 +108,34 @@ test('WebKit ro parking receipt accepts the trusted intermediate move before the
   assert.equal(document.listeners.size, 0);
 }));
 
+test('WebKit parking preserves a trusted initial exit from an already hovered target', async () => withDom(async ({ page, document, button }) => {
+  button.hovered = true;
+  const move = page.mouse.move;
+  page.mouse.move = async (x, y) => {
+    if (window.localizationAriaParkingCapture) document.listeners.get('pointermove')?.({
+      type: 'pointermove', isTrusted: true, clientX: 120, clientY: 84, target: button,
+    });
+    await move(x, y);
+  };
+  const evidence = await nativeAriaSettingsClick(page);
+  assert.equal(evidence.parking.before.hovered, true);
+  assert.deepEqual(evidence.parking.receipt.events.map(event => event.insideTarget), [true, false]);
+  requireAriaSettingsClickEvidence(evidence);
+  for (const mutate of [
+    receipt => { receipt.parking.before.hovered = false; },
+    receipt => { receipt.parking.receipt.events[0].trusted = false; },
+    receipt => { receipt.parking.receipt.events[0].x = 211; },
+    receipt => { receipt.parking.receipt.events[0].y = 109; },
+    receipt => { receipt.parking.receipt.events.unshift({ ...receipt.parking.receipt.events.at(-1) }); },
+    receipt => { receipt.parking.receipt.events.pop(); },
+  ]) {
+    const invalid = structuredClone(evidence);
+    mutate(invalid);
+    assert.throws(() => requireAriaSettingsClickEvidence(invalid), /Trusted native pointer movement/);
+  }
+  assert.equal(document.listeners.size, 0);
+}));
+
 for (const [name, change] of [
   ['untrusted intermediate move', event => ({ ...event, isTrusted: false })],
   ['non-pointer intermediate event', event => ({ ...event, type: 'mousemove' })],

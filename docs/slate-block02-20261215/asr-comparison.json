@@ -1,0 +1,358 @@
+{
+  "small.en": [
+    {
+      "op": "replace",
+      "expected": "Besieger.",
+      "observed": "beseeker.",
+      "start": 27.62,
+      "end": 28.18,
+      "expectedIndices": [
+        47,
+        48
+      ]
+    },
+    {
+      "op": "insert",
+      "expected": "",
+      "observed": "it",
+      "start": 70.48,
+      "end": 70.6,
+      "expectedIndices": [
+        134,
+        134
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "where",
+      "observed": "were",
+      "start": 114.54,
+      "end": 114.78,
+      "expectedIndices": [
+        225,
+        226
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Keldrava…",
+      "observed": "Kel Drava,",
+      "start": 145.84,
+      "end": 146.34,
+      "expectedIndices": [
+        288,
+        289
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "stamped",
+      "observed": "stamp",
+      "start": 154.74,
+      "end": 155.04,
+      "expectedIndices": [
+        309,
+        310
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "news",
+      "observed": "new",
+      "start": 172.4,
+      "end": 172.62,
+      "expectedIndices": [
+        351,
+        352
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "crews’",
+      "observed": "crew's",
+      "start": 193.7,
+      "end": 194.08,
+      "expectedIndices": [
+        404,
+        405
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Rumour",
+      "observed": "rumor",
+      "start": 204.76,
+      "end": 205.0,
+      "expectedIndices": [
+        422,
+        423
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "seed",
+      "observed": "seat",
+      "start": 234.8,
+      "end": 235.04,
+      "expectedIndices": [
+        498,
+        499
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "seed",
+      "observed": "seat",
+      "start": 245.98,
+      "end": 246.32,
+      "expectedIndices": [
+        524,
+        525
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Neravoss,",
+      "observed": "Nervos,",
+      "start": 268.52,
+      "end": 268.88,
+      "expectedIndices": [
+        571,
+        572
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "hold.",
+      "observed": "hole.",
+      "start": 289.34,
+      "end": 289.54,
+      "expectedIndices": [
+        619,
+        620
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "seed",
+      "observed": "seat",
+      "start": 292.56,
+      "end": 292.84,
+      "expectedIndices": [
+        624,
+        625
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Neravoss",
+      "observed": "Nervos",
+      "start": 295.34,
+      "end": 295.92,
+      "expectedIndices": [
+        631,
+        632
+      ]
+    },
+    {
+      "op": "delete",
+      "expected": "narrow",
+      "observed": "",
+      "start": 307.84,
+      "end": 307.84,
+      "expectedIndices": [
+        649,
+        650
+      ]
+    },
+    {
+      "op": "delete",
+      "expected": "has sent an invoice to every one",
+      "observed": "",
+      "start": 307.88,
+      "end": 307.88,
+      "expectedIndices": [
+        651,
+        658
+      ]
+    },
+    {
+      "op": "delete",
+      "expected": "them. Even",
+      "observed": "",
+      "start": 308.1,
+      "end": 308.1,
+      "expectedIndices": [
+        659,
+        661
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "medics",
+      "observed": "day. The paramedics",
+      "start": 308.1,
+      "end": 308.1,
+      "expectedIndices": [
+        662,
+        663
+      ]
+    }
+  ],
+  "base.en": [
+    {
+      "op": "replace",
+      "expected": "dock lights",
+      "observed": "docklights",
+      "start": 14.76,
+      "end": 15.26,
+      "expectedIndices": [
+        30,
+        32
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Besieger.",
+      "observed": "Besegar.",
+      "start": 27.54,
+      "end": 28.12,
+      "expectedIndices": [
+        47,
+        48
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Orvask’s",
+      "observed": "Orvask",
+      "start": 104.52,
+      "end": 105.08,
+      "expectedIndices": [
+        207,
+        208
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "inside her",
+      "observed": "insider",
+      "start": 151.28,
+      "end": 151.68,
+      "expectedIndices": [
+        300,
+        302
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "stamped",
+      "observed": "stamp",
+      "start": 154.64,
+      "end": 154.92,
+      "expectedIndices": [
+        309,
+        310
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "news",
+      "observed": "new",
+      "start": 172.36,
+      "end": 172.5,
+      "expectedIndices": [
+        351,
+        352
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "crews’",
+      "observed": "crew's",
+      "start": 193.62,
+      "end": 194.0,
+      "expectedIndices": [
+        404,
+        405
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Rumour",
+      "observed": "rumor",
+      "start": 204.72,
+      "end": 204.9,
+      "expectedIndices": [
+        422,
+        423
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "seed stock",
+      "observed": "seeds stocked",
+      "start": 234.7,
+      "end": 235.32,
+      "expectedIndices": [
+        498,
+        500
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "panic.",
+      "observed": "padding.",
+      "start": 235.82,
+      "end": 236.08,
+      "expectedIndices": [
+        502,
+        503
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Neravoss,",
+      "observed": "Nervos.",
+      "start": 268.08,
+      "end": 268.72,
+      "expectedIndices": [
+        571,
+        572
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "seed",
+      "observed": "seat",
+      "start": 292.5,
+      "end": 292.82,
+      "expectedIndices": [
+        624,
+        625
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "Neravoss",
+      "observed": "Nervos",
+      "start": 295.34,
+      "end": 295.82,
+      "expectedIndices": [
+        631,
+        632
+      ]
+    },
+    {
+      "op": "replace",
+      "expected": "are taking",
+      "observed": "have taken",
+      "start": 298.52,
+      "end": 299.02,
+      "expectedIndices": [
+        637,
+        639
+      ]
+    }
+  ]
+}

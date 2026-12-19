@@ -33,8 +33,8 @@
     "…alguien ahí fuera va a oír una respuesta."
   ],
   "level-two": [
-    "Varneth está abajo.",
-    "Los relés de Génesis están llevando llamadas de socorro de nuevo.",
+    "Varneth ha caído.",
+    "Los repetidores de Génesis vuelven a transmitir llamadas de socorro.",
     "Un convoy de suministros acaba de cambiar de rumbo por orden de una estación fronteriza.",
     "La estación jura que nunca emitió esa orden.",
     "El convoy sigue ahí fuera.",
@@ -43,26 +43,26 @@
   ],
   "korvessa": [
     "Piloto, hemos rastreado la señal hasta Korvessa.",
-    "Una vez llevó envíos diplomáticos.",
+    "Antes transportaba despachos diplomáticos.",
     "Cada estación de la frontera conocía su identificador de radio.",
     "Ahora usa uno distinto en cada canal.",
     "Ese convoy la siguió directamente a una emboscada.",
-    "Su nave está muerta por delante.",
-    "Sin armas, Piloto.",
+    "Su nave está justo delante.",
+    "Fuego a discreción, piloto.",
     "Abre un camino a casa."
   ],
   "korvessa-outro": [
     "Piloto, el repetidor de Korvessa ha caído.",
     "El carguero que va al frente ha encendido las luces de carga.",
     "Su tripulación está señalando un paso entre los restos.",
-    "Llamaré al convoy en un barco a la vez.",
+    "Estoy haciendo regresar al convoy, una nave cada vez.",
     "Dos ya han respondido.",
     "Mantén la ruta despejada para las demás, piloto.",
     "Quiero oír cómo se reporta la última tripulación."
   ],
   "level-three": [
-    "Piloto, Korvessa está abajo.",
-    "Cada equipo de convoy lo hizo.",
+    "Piloto, Korvessa ha caído.",
+    "Todas las tripulaciones del convoy lograron escapar.",
     "El último carguero trajo una grabación de la emboscada.",
     "Mientras combatíamos contra Korvessa, una segunda nave se abrió paso entre los restos y puso rumbo a Génesis.",
     "Sus familias esperan allí, en los refugios.",
@@ -74,8 +74,8 @@
     "La nave que seguiste es Drelvorn, el ladrón de sellos.",
     "Su guardián robó los sellos de los comandantes de la flota durante la revuelta.",
     "Génesis acaba de recibir una orden de evacuación firmada con uno de esos sellos.",
-    "Las puertas de refugio están abriendo.",
-    "Las familias de los convoyes siguen dentro.",
+    "Las puertas de los refugios se están abriendo.",
+    "Las familias de las tripulaciones del convoy siguen dentro.",
     "Les avisaré.",
     "Golpea el reactor de Drelvorn."
   ],
@@ -83,17 +83,17 @@
     "Génesis, cancelad la evacuación.",
     "El transmisor de Drelvorn ha caído.",
     "Los responsables de los refugios han asegurado las puertas.",
-    "Las familias de las tripulaciones del convoy están dentro y a salvo.",
+    "Las familias de las tripulaciones del convoy están dentro; no falta nadie.",
     "Hemos revocado el sello robado.",
     "Un registro colonial hizo que la orden falsa pasara todos los controles.",
     "Ese registro también da los refugios por vacíos.",
     "Voy a recuperar los registros originales."
   ],
   "level-four": [
-    "Los convoyes han hablado con sus familias.",
-    "Génesis está retenido.",
-    "Antes de la orden de Drelvorn, alguien borró a las familias de las listas de los refugios.",
-    "Los recibos de entrega aún conservan los datos originales.",
+    "Las tripulaciones del convoy han hablado con sus familias.",
+    "Génesis resiste.",
+    "Antes de que se enviara la orden de Drelvorn, alguien borró los nombres de las familias de las listas de los refugios.",
+    "Los recibos de entrega de las tripulaciones aún conservan las anotaciones originales.",
     "Ponlos al lado del nuevo registro.",
     "Puedes ver dónde cambió.",
     "Sigue el rastro de esa primera copia alterada, piloto."

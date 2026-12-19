@@ -1,0 +1,449 @@
+[
+  {
+    "start": 49.8,
+    "end": 59,
+    "segments": [
+      {
+        "text": " Varnath is down.",
+        "words": [
+          {
+            "word": " Varnath",
+            "start": 51.12,
+            "end": 51.839999999999996,
+            "probability": 0.6389665305614471
+          },
+          {
+            "word": " is",
+            "start": 51.839999999999996,
+            "end": 52.019999999999996,
+            "probability": 0.9906300902366638
+          },
+          {
+            "word": " down.",
+            "start": 52.019999999999996,
+            "end": 52.379999999999995,
+            "probability": 0.9926550388336182
+          }
+        ]
+      },
+      {
+        "text": " The Genesis relays are carrying distress calls again.",
+        "words": [
+          {
+            "word": " The",
+            "start": 53.739999999999995,
+            "end": 53.86,
+            "probability": 0.9794460535049438
+          },
+          {
+            "word": " Genesis",
+            "start": 53.86,
+            "end": 54.22,
+            "probability": 0.9413413405418396
+          },
+          {
+            "word": " relays",
+            "start": 54.22,
+            "end": 54.739999999999995,
+            "probability": 0.8561587929725647
+          },
+          {
+            "word": " are",
+            "start": 54.739999999999995,
+            "end": 54.94,
+            "probability": 0.5751978754997253
+          },
+          {
+            "word": " carrying",
+            "start": 54.94,
+            "end": 55.22,
+            "probability": 0.863395094871521
+          },
+          {
+            "word": " distress",
+            "start": 55.22,
+            "end": 55.699999999999996,
+            "probability": 0.9628720879554749
+          },
+          {
+            "word": " calls",
+            "start": 55.699999999999996,
+            "end": 56.12,
+            "probability": 0.9873746037483215
+          },
+          {
+            "word": " again.",
+            "start": 56.12,
+            "end": 56.559999999999995,
+            "probability": 0.9959977865219116
+          }
+        ]
+      },
+      {
+        "text": " A supply convoy just...",
+        "words": [
+          {
+            "word": " A",
+            "start": 57.68,
+            "end": 57.81999999999999,
+            "probability": 0.9895562529563904
+          },
+          {
+            "word": " supply",
+            "start": 57.81999999999999,
+            "end": 58.18,
+            "probability": 0.9513688087463379
+          },
+          {
+            "word": " convoy",
+            "start": 58.18,
+            "end": 58.76,
+            "probability": 0.9959696531295776
+          },
+          {
+            "word": " just...",
+            "start": 58.76,
+            "end": 58.98,
+            "probability": 0.47044601291418076
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "start": 85,
+    "end": 96,
+    "segments": [
+      {
+        "text": " sign. Now she wears a different one on every channel. The convoy followed her straight",
+        "words": [
+          {
+            "word": " sign.",
+            "start": 85.0,
+            "end": 85.34,
+            "probability": 0.13673032820224762
+          },
+          {
+            "word": " Now",
+            "start": 86.64,
+            "end": 86.78,
+            "probability": 0.9495287537574768
+          },
+          {
+            "word": " she",
+            "start": 86.78,
+            "end": 87.02,
+            "probability": 0.9658620953559875
+          },
+          {
+            "word": " wears",
+            "start": 87.02,
+            "end": 87.2,
+            "probability": 0.9951412677764893
+          },
+          {
+            "word": " a",
+            "start": 87.2,
+            "end": 87.44,
+            "probability": 0.9964422583580017
+          },
+          {
+            "word": " different",
+            "start": 87.44,
+            "end": 87.68,
+            "probability": 0.9973465204238892
+          },
+          {
+            "word": " one",
+            "start": 87.68,
+            "end": 87.86,
+            "probability": 0.9878923892974854
+          },
+          {
+            "word": " on",
+            "start": 87.86,
+            "end": 88.02,
+            "probability": 0.9902129769325256
+          },
+          {
+            "word": " every",
+            "start": 88.02,
+            "end": 88.22,
+            "probability": 0.9960976839065552
+          },
+          {
+            "word": " channel.",
+            "start": 88.22,
+            "end": 88.62,
+            "probability": 0.9797032475471497
+          },
+          {
+            "word": " The",
+            "start": 89.58,
+            "end": 89.7,
+            "probability": 0.979233980178833
+          },
+          {
+            "word": " convoy",
+            "start": 89.7,
+            "end": 90.12,
+            "probability": 0.938340961933136
+          },
+          {
+            "word": " followed",
+            "start": 90.12,
+            "end": 90.6,
+            "probability": 0.9861246943473816
+          },
+          {
+            "word": " her",
+            "start": 90.6,
+            "end": 90.78,
+            "probability": 0.9976187348365784
+          },
+          {
+            "word": " straight",
+            "start": 90.78,
+            "end": 91.08,
+            "probability": 0.9934280514717102
+          }
+        ]
+      },
+      {
+        "text": " into an ambush. Her ship is dead ahead. Weapons free.",
+        "words": [
+          {
+            "word": " into",
+            "start": 91.08,
+            "end": 91.36,
+            "probability": 0.994354248046875
+          },
+          {
+            "word": " an",
+            "start": 91.36,
+            "end": 91.56,
+            "probability": 0.9934772253036499
+          },
+          {
+            "word": " ambush.",
+            "start": 91.56,
+            "end": 91.94,
+            "probability": 0.9977758526802063
+          },
+          {
+            "word": " Her",
+            "start": 93.1,
+            "end": 93.24,
+            "probability": 0.9882036447525024
+          },
+          {
+            "word": " ship",
+            "start": 93.24,
+            "end": 93.48,
+            "probability": 0.9974291920661926
+          },
+          {
+            "word": " is",
+            "start": 93.48,
+            "end": 93.74,
+            "probability": 0.9961368441581726
+          },
+          {
+            "word": " dead",
+            "start": 93.74,
+            "end": 93.92,
+            "probability": 0.9969689249992371
+          },
+          {
+            "word": " ahead.",
+            "start": 93.92,
+            "end": 94.32,
+            "probability": 0.9950571060180664
+          },
+          {
+            "word": " Weapons",
+            "start": 95.72,
+            "end": 95.72,
+            "probability": 0.9799699187278748
+          },
+          {
+            "word": " free.",
+            "start": 95.72,
+            "end": 95.98,
+            "probability": 0.9674410820007324
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "start": 267.5,
+    "end": 280,
+    "segments": [
+      {
+        "text": " The first medicine carrier is cleared to dock.",
+        "words": [
+          {
+            "word": " The",
+            "start": 267.5,
+            "end": 267.5,
+            "probability": 0.4091303050518036
+          },
+          {
+            "word": " first",
+            "start": 267.5,
+            "end": 267.74,
+            "probability": 0.9480950236320496
+          },
+          {
+            "word": " medicine",
+            "start": 267.74,
+            "end": 268.16,
+            "probability": 0.9673508405685425
+          },
+          {
+            "word": " carrier",
+            "start": 268.16,
+            "end": 268.58,
+            "probability": 0.9838525056838989
+          },
+          {
+            "word": " is",
+            "start": 268.58,
+            "end": 268.8,
+            "probability": 0.9617231488227844
+          },
+          {
+            "word": " cleared",
+            "start": 268.8,
+            "end": 269.08,
+            "probability": 0.9643229842185974
+          },
+          {
+            "word": " to",
+            "start": 269.08,
+            "end": 269.3,
+            "probability": 0.9958938360214233
+          },
+          {
+            "word": " dock.",
+            "start": 269.3,
+            "end": 269.52,
+            "probability": 0.9967542290687561
+          }
+        ]
+      },
+      {
+        "text": " One station still has an answer.",
+        "words": [
+          {
+            "word": " One",
+            "start": 270.94,
+            "end": 271.08,
+            "probability": 0.9819035530090332
+          },
+          {
+            "word": " station",
+            "start": 271.08,
+            "end": 271.5,
+            "probability": 0.9826955795288086
+          },
+          {
+            "word": " still",
+            "start": 271.5,
+            "end": 272.26,
+            "probability": 0.9583873152732849
+          },
+          {
+            "word": " has",
+            "start": 272.26,
+            "end": 272.5,
+            "probability": 0.991672933101654
+          },
+          {
+            "word": " an",
+            "start": 272.5,
+            "end": 272.64,
+            "probability": 0.9968698620796204
+          },
+          {
+            "word": " answer.",
+            "start": 272.64,
+            "end": 272.94,
+            "probability": 0.999491810798645
+          }
+        ]
+      },
+      {
+        "text": " A repair platform named Zarevith",
+        "words": [
+          {
+            "word": " A",
+            "start": 274.08,
+            "end": 274.2,
+            "probability": 0.9915297031402588
+          },
+          {
+            "word": " repair",
+            "start": 274.2,
+            "end": 274.5,
+            "probability": 0.9978882670402527
+          },
+          {
+            "word": " platform",
+            "start": 274.5,
+            "end": 275.08,
+            "probability": 0.9914684295654297
+          },
+          {
+            "word": " named",
+            "start": 275.08,
+            "end": 275.4,
+            "probability": 0.9643670916557312
+          },
+          {
+            "word": " Zarevith",
+            "start": 275.4,
+            "end": 275.96,
+            "probability": 0.7694261372089386
+          }
+        ]
+      },
+      {
+        "text": " is parked across its approach.",
+        "words": [
+          {
+            "word": " is",
+            "start": 276.73,
+            "end": 277.04,
+            "probability": 0.8963150382041931
+          },
+          {
+            "word": " parked",
+            "start": 277.04,
+            "end": 277.32,
+            "probability": 0.9935362339019775
+          },
+          {
+            "word": " across",
+            "start": 277.32,
+            "end": 277.66,
+            "probability": 0.9924426078796387
+          },
+          {
+            "word": " its",
+            "start": 277.66,
+            "end": 277.9,
+            "probability": 0.950398325920105
+          },
+          {
+            "word": " approach.",
+            "start": 277.9,
+            "end": 278.34,
+            "probability": 0.9940158128738403
+          }
+        ]
+      }
+    ]
+  }
+]

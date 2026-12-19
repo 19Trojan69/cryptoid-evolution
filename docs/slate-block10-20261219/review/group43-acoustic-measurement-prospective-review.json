@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "blockingFindings": [],
+  "purpose": "Prospective approval of exactly one source-bound canonical-assisted acoustic measurement for two blocked lexical boundaries; no rendering approval",
+  "reviewedAtUtc": "2026-12-19T08:28:43.150119+00:00",
+  "measurementScriptSha256": "81671ce990822124a70662d73887dd4eec25044be9574093021bc3854f470247",
+  "installedApiSourceSha256": "228ac957167a7d728f9df9c5ac3ad9eb9d8070a3d06dd11678e2f03d09bc4137",
+  "sourceSha256": "22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb",
+  "scene": "keldroth-outro",
+  "slate": 140,
+  "groupIndex": 2,
+  "globalGroupIndex": 43,
+  "cropStartSeconds": 174.2,
+  "cropEndSeconds": 177.2,
+  "recognitionRate": 16000,
+  "cropSamples": 48000,
+  "actualAcousticFrames": 300,
+  "defaultFeatureExtractorPaddingSamples": 160,
+  "fixedModel": "small.en",
+  "modelRevision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+  "cachedFilesOnly": true,
+  "realAcousticEncoderAndCTranslate2Alignment": true,
+  "canonicalContextWords": [
+    "Every",
+    "one",
+    "lists",
+    "a",
+    "different",
+    "shipyard."
+  ],
+  "onlyTwoAppliedTargetWords": [
+    "Every",
+    "one"
+  ],
+  "requiredTargetsPositiveOrderedInsideCrop": true,
+  "requiredAssistedOneEndBeforeOriginalListsStart": 175.18,
+  "otherFourTargetGroupWordsRemainOriginalIndependentIntervals": true,
+  "allRawContextOutputPreservedIncludingPunctuation": true,
+  "arbitraryInterpolation": false,
+  "newAsrRecognition": false,
+  "originalRawAsrModified": false,
+  "rootAuthorizedBoundedMeasurement": true,
+  "measurementExecutionsByReviewer": 0,
+  "renderApproval": false,
+  "personalHearingClaim": false,
+  "spokenTextEqualityClaim": false,
+  "limitations": [
+    "Actual measurement has not been accepted here. Save raw result even if target assertions fail; no repeat is authorized by this recipe approval.",
+    "Acoustic alignment is conditioned on canonical text and must never be labelled independent recognition or proof of audible words.",
+    "Supplemental DP adapter and actual resulting monotonic alignment still require review; all raw-positive350ms/SNR/fullsource gates remain unchanged."
+  ]
+}

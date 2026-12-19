@@ -1,0 +1,11 @@
+{
+  "stage": "pre-ASR-source-preparation",
+  "initialCommandId": "cmd_8d364741c6c54266bb5765baf570",
+  "initialExecutable": "python3",
+  "initialExitCode": 1,
+  "initialError": "ModuleNotFoundError: No module named av",
+  "failureBeforeSourceAssembly": true,
+  "asrRuns": 0,
+  "processedClips": 0,
+  "correction": "Use existing cached ASR virtual environment /vercel/asr-env/bin/python, discovered via read-only find; no dependency installation or product source changes."
+}

@@ -1,0 +1,470 @@
+{
+  "sceneCount": 12,
+  "wordCount": 529,
+  "groupCount": 58,
+  "sourceSha256": "22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb",
+  "canonicalSnapshotSha256": "5101afd4a5b6a4027456d0ae57b341b8c5a4770c000b70d0c056ef77f406e214",
+  "transcriptSha256": {
+    "small.en": "e48d980c26b5df5c7ae04ca04e66fc44b92aaac55621b6c89fd896aee89f4336",
+    "base.en": "3117204f35041eb99b4b454b9fb7989437ce319fd298d4a502b48c00cfc97310"
+  },
+  "supplementalAcousticEvidenceSha256": {
+    "/workspace/scratch/38dd3bdf8bb6/block10/alignment/group43-acoustic-evidence.json": "551775eeedc8ba6a2f78b643b14f16917d1b88efe8b47adeb668fdf96171f501"
+  },
+  "supplementalAcousticGroups": [
+    {
+      "scene": "keldroth-outro",
+      "groupIndex": 2,
+      "method": "ctranslate2-whisper-align",
+      "canonicalTextProvided": true,
+      "independentRecognition": false,
+      "assistedWordCount": 6,
+      "retainedIndependentWordCount": 0
+    }
+  ],
+  "modelGroupSelections": [
+    {
+      "scene": "level-45",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-45",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-45",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-45",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-45",
+      "groupIndex": 4,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "vezrakh",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "vezrakh",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 1
+    },
+    {
+      "scene": "vezrakh",
+      "groupIndex": 2,
+      "model": "base.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "vezrakh",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "vezrakh",
+      "groupIndex": 4,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "vezrakh",
+      "groupIndex": 5,
+      "model": "small.en",
+      "recognizedDifferences": 1
+    },
+    {
+      "scene": "vezrakh-outro",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "vezrakh-outro",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "vezrakh-outro",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "vezrakh-outro",
+      "groupIndex": 3,
+      "model": "base.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "vezrakh-outro",
+      "groupIndex": 4,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-46",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-46",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-46",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-46",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-46",
+      "groupIndex": 4,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "orzhaven",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 1
+    },
+    {
+      "scene": "orzhaven",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "orzhaven",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "orzhaven",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "orzhaven",
+      "groupIndex": 4,
+      "model": "small.en",
+      "recognizedDifferences": 1
+    },
+    {
+      "scene": "orzhaven-outro",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "orzhaven-outro",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "orzhaven-outro",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "orzhaven-outro",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-47",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-47",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-47",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-47",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-47",
+      "groupIndex": 4,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "keldroth",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "keldroth",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 1
+    },
+    {
+      "scene": "keldroth",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "keldroth",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "keldroth",
+      "groupIndex": 4,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "keldroth",
+      "groupIndex": 5,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "keldroth-outro",
+      "groupIndex": 0,
+      "model": "base.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "keldroth-outro",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "keldroth-outro",
+      "groupIndex": 2,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "recognizedDifferences": 6
+    },
+    {
+      "scene": "keldroth-outro",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-48",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-48",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-48",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-48",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "zhavrek",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 1
+    },
+    {
+      "scene": "zhavrek",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "zhavrek",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "zhavrek",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "zhavrek",
+      "groupIndex": 4,
+      "model": "small.en",
+      "recognizedDifferences": 1
+    },
+    {
+      "scene": "zhavrek-outro",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "zhavrek-outro",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "zhavrek-outro",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "zhavrek-outro",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    }
+  ],
+  "interSceneGaps": [
+    {
+      "previous": "level-45",
+      "next": "vezrakh",
+      "speechEnd": 22.8,
+      "speechStart": 25.06,
+      "gap": 2.26,
+      "midpoint": 23.93
+    },
+    {
+      "previous": "vezrakh",
+      "next": "vezrakh-outro",
+      "speechEnd": 46.32,
+      "speechStart": 48.2,
+      "gap": 1.88,
+      "midpoint": 47.26
+    },
+    {
+      "previous": "vezrakh-outro",
+      "next": "level-46",
+      "speechEnd": 67.58,
+      "speechStart": 69.28,
+      "gap": 1.7,
+      "midpoint": 68.43
+    },
+    {
+      "previous": "level-46",
+      "next": "orzhaven",
+      "speechEnd": 86.48,
+      "speechStart": 88.4,
+      "gap": 1.92,
+      "midpoint": 87.44
+    },
+    {
+      "previous": "orzhaven",
+      "next": "orzhaven-outro",
+      "speechEnd": 107.12,
+      "speechStart": 108.36,
+      "gap": 1.24,
+      "midpoint": 107.74
+    },
+    {
+      "previous": "orzhaven-outro",
+      "next": "level-47",
+      "speechEnd": 123.1,
+      "speechStart": 124.38,
+      "gap": 1.28,
+      "midpoint": 123.74
+    },
+    {
+      "previous": "level-47",
+      "next": "keldroth",
+      "speechEnd": 142.5,
+      "speechStart": 144.92,
+      "gap": 2.42,
+      "midpoint": 143.71
+    },
+    {
+      "previous": "keldroth",
+      "next": "keldroth-outro",
+      "speechEnd": 164.32,
+      "speechStart": 165.86,
+      "gap": 1.54,
+      "midpoint": 165.09
+    },
+    {
+      "previous": "keldroth-outro",
+      "next": "level-48",
+      "speechEnd": 181.66,
+      "speechStart": 182.54,
+      "gap": 0.88,
+      "midpoint": 182.1
+    },
+    {
+      "previous": "level-48",
+      "next": "zhavrek",
+      "speechEnd": 198.9,
+      "speechStart": 200.44,
+      "gap": 1.54,
+      "midpoint": 199.67
+    },
+    {
+      "previous": "zhavrek",
+      "next": "zhavrek-outro",
+      "speechEnd": 217.9,
+      "speechStart": 219.5,
+      "gap": 1.6,
+      "midpoint": 218.7
+    }
+  ],
+  "wordsUnrecognizedByBothModels": [],
+  "independentOnly": false,
+  "allDurationsPositive": true,
+  "monotonicWithinScenes": true,
+  "humanListeningClaim": false
+}

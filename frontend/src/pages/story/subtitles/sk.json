@@ -19,7 +19,7 @@
     "Kedysi prevážal záznamy o zásobovaní medzi kolóniami Genesis.",
     "Zmizol pri opustenom retranslátore.",
     "Teraz sa vrátil. Jeho vysielanie prehlušuje každé volanie o pomoc.",
-    "Pilot, prerušte ten signál."
+    "Pilot, preruš ten signál."
   ],
   "varneth-outro": [
     "Pilot.",
@@ -33,36 +33,36 @@
     "…tam niekto začuje odpoveď."
   ],
   "level-two": [
-    "Varneth je dole.",
-    "Mojžišovej relé zase prinášajú tiesne.",
+    "Varneth je zneškodnený.",
+    "Retranslátory Genesis opäť prenášajú tiesňové volania.",
     "Zásobovací konvoj práve zmenil kurz na rozkaz pohraničnej stanice.",
     "Stanica prisahá, že ten rozkaz nikdy nevyslala.",
     "Konvoj je stále tam vonku.",
-    "Pilot, sledujte posledné vysielanie.",
+    "Pilot, sleduj jeho posledné vysielanie.",
     "Dostaňme tie posádky domov."
   ],
   "korvessa": [
     "Pilot, signál nás priviedol ku Korvesse.",
-    "Raz mala diplomatické zásielky.",
-    "Každá stanica na hranici poznala jej rádiový identifikátor.",
+    "Kedysi prepravovala diplomatické depeše.",
+    "Každá pohraničná stanica poznala jej volací znak.",
     "Teraz na každom kanáli používa iný.",
     "Ten konvoj ju sledoval priamo do pasce.",
     "Jej loď je pred nami.",
-    "Zbrane sú voľné, pilot.",
+    "Paľba povolená, pilot.",
     "Otvor cestu domov."
   ],
   "korvessa-outro": [
     "Pilot, Korvessin retranslátor je mimo prevádzky.",
     "Vedúca nákladná loď rozsvietila nákladné svetlá.",
     "Jej posádka vyznačuje priechod medzi troskami.",
-    "Volám konvoj na jednej lodi po druhej.",
-    "Dvaja už odpovedali.",
+    "Navádzam konvoj dovnútra, jednu loď za druhou.",
+    "Dve lode už odpovedali.",
     "Udržuj priechod voľný pre ostatné lode, pilot.",
     "Chcem počuť hlásenie aj od poslednej posádky."
   ],
   "level-three": [
-    "Pilot, Korvessa je dole.",
-    "Každý konvojový štáb sa dostal von.",
+    "Pilot, Korvessa je zneškodnená.",
+    "Všetky posádky konvoja sa dostali von.",
     "Posledná nákladná loď priniesla záznam prepadu.",
     "Kým sme bojovali s Korvessou, druhá loď prekĺzla troskami a zamierila ku Genesis.",
     "Rodiny posádok tam čakajú v krytoch.",
@@ -77,25 +77,25 @@
     "Dvere krytu sa otvárajú.",
     "Rodiny konvojových posádok sú stále vo vnútri.",
     "Varujem ich.",
-    "Zrazil Drelvornov reaktor."
+    "Zasiahni Drelvornov reaktor."
   ],
   "drelvorn-outro": [
     "Genesis, zrušte evakuáciu.",
     "Drelvornov vysielač je mimo prevádzky.",
     "Správcovia krytov zaistili dvere.",
-    "Rodiny posádok konvoja sú vnútri. Všetci sú v bezpečí.",
+    "Rodiny posádok konvoja sú vnútri. Nikto nechýba.",
     "Platnosť ukradnutej pečate bola zrušená.",
     "Vďaka koloniálnemu registru prešiel falošný rozkaz všetkými kontrolami.",
     "Ten istý register uvádza, že kryty sú prázdne.",
     "Vyhľadávam pôvodné záznamy."
   ],
   "level-four": [
-    "Konvojové posádky hovorili so svojimi rodinami.",
-    "Genesis drží.",
-    "Pred Drelvornovým rozkazom niekto vyškrtol rodiny zo zoznamov krytov.",
-    "Potvrdenia o dodávkach stále obsahujú pôvodné údaje.",
+    "Posádky konvoja hovorili so svojimi rodinami.",
+    "Genesis sa drží.",
+    "Skôr než bol Drelvornov rozkaz odoslaný, niekto vyškrtol mená členov rodín zo zoznamov obyvateľov krytov.",
+    "Potvrdenia posádok o dodávkach stále obsahujú pôvodné údaje.",
     "Polož ich vedľa nového registra.",
-    "Vidíte, kde sa to zmenilo.",
+    "Vidíš, kde sa zmenil.",
     "Sleduj stopu prvej pozmenenej kópie, pilot."
   ],
   "talvrek": [
@@ -109,7 +109,7 @@
   ],
   "talvrek-outro": [
     "Talvrekov vysielač stíchol.",
-    "Dve kolónie overili pôvodné potvrdenia a obnovili zoznamy krytov.",
+    "Dve kolónie overili pôvodné potvrdenia a obnovili zoznamy obyvateľov krytov.",
     "Prvá loď s liekmi má povolenie zakotviť.",
     "Jedna stanica stále neodpovedá.",
     "Prílet k nej blokuje opravárenská plošina Zeraveth.",

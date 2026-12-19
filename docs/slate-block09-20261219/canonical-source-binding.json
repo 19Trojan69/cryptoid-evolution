@@ -1,0 +1,13 @@
+{
+  "sourcePath": "frontend/src/pages/story/robotCampaign.json",
+  "publishedCommit": "31c992425f5c1ce611bdd04b65f4b33f04cc1b5e",
+  "baselineSnapshotSha256": "1f26b627fe63a62343c7d1e53eed61a77a66d80b56864a13df99fbe22fcd998a",
+  "canonicalSnapshotSha256": "aa22b00b71326b052859736ed1ab39cfa662e0c7da9ba666d5860772ed8bd0e8",
+  "userSuppliedTextSha256": "01e7db1ab9adb56572d9663bf533c3b234e6ca5f2cf6ac86f6f555ca27f5208b",
+  "sceneCount": 15,
+  "canonicalWordCount": 634,
+  "canonicalGroupCount": 70,
+  "all15SourceTextsAndGroupKindsPreserved": true,
+  "referenceTimingsAreOldPublishedOnly": true,
+  "newAlignmentNotInferredFromOldTimings": true
+}

@@ -1,0 +1,58 @@
+{
+  "sourceSha256": "988940ab959945f2bca6fad385777649a6e488487df0508bc782b0095c48f923",
+  "sourceBytes": 6278695,
+  "sourceFloat32leSha256": "2eb0f544802964c22dfd138502bc0e9675acd469097681c4b759d5534923b05d",
+  "sourceFrames": 13382400,
+  "sourceDurationSeconds": 278.8,
+  "canonicalSnapshotIsProvisional": true,
+  "canonicalSceneCount": 15,
+  "canonicalWords": 634,
+  "canonicalGroups": 72,
+  "embeddedLyricsMatchesCanonical": true,
+  "sourceIdentityConsistent": true,
+  "lastSeconds": [
+    {
+      "secondsBeforeEnd": 10,
+      "rmsDb": -20.713,
+      "peakDb": -3.106
+    },
+    {
+      "secondsBeforeEnd": 5,
+      "rmsDb": -22.353,
+      "peakDb": -8.93
+    },
+    {
+      "secondsBeforeEnd": 2,
+      "rmsDb": -30.986,
+      "peakDb": -17.312
+    },
+    {
+      "secondsBeforeEnd": 1,
+      "rmsDb": -37.862,
+      "peakDb": -25.018
+    },
+    {
+      "secondsBeforeEnd": 0.6,
+      "rmsDb": -44.695,
+      "peakDb": -31.478
+    },
+    {
+      "secondsBeforeEnd": 0.3,
+      "rmsDb": -53.154,
+      "peakDb": -42.53
+    },
+    {
+      "secondsBeforeEnd": 0.1,
+      "rmsDb": -55.592,
+      "peakDb": -46.522
+    },
+    {
+      "secondsBeforeEnd": 0.01,
+      "rmsDb": -54.889,
+      "peakDb": -48.439
+    }
+  ],
+  "humanListeningClaim": false,
+  "spokenWordsProven": false,
+  "finalApproval": false
+}

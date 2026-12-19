@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { statSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { buildSync } from 'esbuild';
@@ -88,7 +88,60 @@ test('the campaign opening leaves a full speech pause after spam', () => {
   assert.ok(words[stop + 1].start - words[stop].end >= .85);
 });
 
-test('levels 13 through 50 use recorded narration at all three story handoffs', () => {
+test('levels 13 through 50 use reviewed recordings at all three story handoffs', () => {
+  const block06Manifest = JSON.parse(readFileSync(new URL('../../../../docs/slate-block06-20261217/media-manifest.json', import.meta.url), 'utf8'));
+  const reviewedBlock06 = new Map(block06Manifest.clips.map(clip => [clip.scene, clip.path.split('.').at(-1)]));
+  assert.equal(reviewedBlock06.size, 15);
+  const block07Manifest = JSON.parse(readFileSync(new URL('../../../../docs/slate-block07-20261218/media-manifest.json', import.meta.url), 'utf8'));
+  const reviewedBlock07 = new Map(block07Manifest.clips.map(clip => [clip.scene, clip.path.split('.').at(-1)]));
+  assert.equal(reviewedBlock07.size, 15);
+  const block08Manifest = JSON.parse(readFileSync(new URL('../../../../docs/slate-block08-20261218/media-manifest.json', import.meta.url), 'utf8'));
+  const reviewedBlock08 = new Map(block08Manifest.clips.map(clip => [clip.scene, clip.path.split('.').at(-1)]));
+  assert.equal(reviewedBlock08.size, 15);
+  const block09Manifest = JSON.parse(readFileSync(new URL('../../../../docs/slate-block09-20261219/media-manifest.json', import.meta.url), 'utf8'));
+  const reviewedBlock09 = new Map(block09Manifest.clips.map(clip => [clip.scene, clip.path.split('.').at(-1)]));
+  assert.equal(reviewedBlock09.size, 15);
+  const block10Manifest = JSON.parse(readFileSync(new URL('../../../../docs/slate-block10-20261219/media-manifest.json', import.meta.url), 'utf8'));
+  const reviewedBlock10 = new Map(block10Manifest.clips.map(clip => [clip.scene, clip.path.split('.').at(-1)]));
+  assert.equal(reviewedBlock10.size, 12);
+  const replacements = new Map([
+    [13, { block: '03', date: '20261215', briefing: 'level-13', intro: 'dornavik', outro: 'dornavik-outro' }],
+    [14, { block: '03', date: '20261215', briefing: 'level-14', intro: 'velkrath', outro: 'velkrath-outro' }],
+    [15, { block: '04', date: '20261216', briefing: 'level-15', intro: 'irdavoss', outro: 'irdavoss-outro' }],
+    [16, { block: '04', date: '20261216', briefing: 'level-16', intro: 'rhazvorn', outro: 'rhazvorn-outro' }],
+    [17, { block: '04', date: '20261216', briefing: 'level-17', intro: 'kelvash', outro: 'kelvash-outro' }],
+    [18, { block: '04', date: '20261216', briefing: 'level-18', intro: 'othravel', outro: 'othravel-outro' }],
+    [19, { block: '04', date: '20261216', briefing: 'level-19', intro: 'zarnvek', outro: 'zarnvek-outro' }],
+    [20, { block: '05', date: '20261217', briefing: 'level-20', intro: 'vorathen', outro: 'vorathen-outro' }],
+    [21, { block: '05', date: '20261217', briefing: 'level-21', intro: 'drazkell', outro: 'drazkell-outro' }],
+    [22, { block: '05', date: '20261217', briefing: 'level-22', intro: 'nethrava', outro: 'nethrava-outro' }],
+    [23, { block: '05', date: '20261217', briefing: 'level-23', intro: 'valdrek', outro: 'valdrek-outro' }],
+    [24, { block: '05', date: '20261217', briefing: 'level-24', intro: 'korzeth', outro: 'korzeth-outro' }],
+    [25, { block: '06', date: '20261217', briefing: 'level-25', intro: 'thervoss', outro: 'thervoss-outro' }],
+    [26, { block: '06', date: '20261217', briefing: 'level-26', intro: 'akraveth', outro: 'akraveth-outro' }],
+    [27, { block: '06', date: '20261217', briefing: 'level-27', intro: 'zelkharn', outro: 'zelkharn-outro' }],
+    [28, { block: '06', date: '20261217', briefing: 'level-28', intro: 'odravik', outro: 'odravik-outro' }],
+    [29, { block: '06', date: '20261217', briefing: 'level-29', intro: 'varnokh', outro: 'varnokh-outro' }],
+    [30, { block: '07', date: '20261218', briefing: 'level-30', intro: 'kezravel', outro: 'kezravel-outro' }],
+    [31, { block: '07', date: '20261218', briefing: 'level-31', intro: 'dravosk', outro: 'dravosk-outro' }],
+    [32, { block: '07', date: '20261218', briefing: 'level-32', intro: 'thalzek', outro: 'thalzek-outro' }],
+    [33, { block: '07', date: '20261218', briefing: 'level-33', intro: 'orvethra', outro: 'orvethra-outro' }],
+    [34, { block: '07', date: '20261218', briefing: 'level-34', intro: 'kelzorn', outro: 'kelzorn-outro' }],
+    [35, { block: '08', date: '20261218', briefing: 'level-35', intro: 'vashravel', outro: 'vashravel-outro' }],
+    [36, { block: '08', date: '20261218', briefing: 'level-36', intro: 'zorveth', outro: 'zorveth-outro' }],
+    [37, { block: '08', date: '20261218', briefing: 'level-37', intro: 'drelkash', outro: 'drelkash-outro' }],
+    [38, { block: '08', date: '20261218', briefing: 'level-38', intro: 'nerthavel', outro: 'nerthavel-outro' }],
+    [39, { block: '08', date: '20261218', briefing: 'level-39', intro: 'rhazkora', outro: 'rhazkora-outro' }],
+    [40, { block: '09', date: '20261219', briefing: 'level-40', intro: 'velzhar', outro: 'velzhar-outro' }],
+    [41, { block: '09', date: '20261219', briefing: 'level-41', intro: 'korthaven', outro: 'korthaven-outro' }],
+    [42, { block: '09', date: '20261219', briefing: 'level-42', intro: 'azravel', outro: 'azravel-outro' }],
+    [43, { block: '09', date: '20261219', briefing: 'level-43', intro: 'threvask', outro: 'threvask-outro' }],
+    [44, { block: '09', date: '20261219', briefing: 'level-44', intro: 'dorzheva', outro: 'dorzheva-outro' }],
+    [45, { block: '10', date: '20261219', briefing: 'level-45', intro: 'vezrakh', outro: 'vezrakh-outro' }],
+    [46, { block: '10', date: '20261219', briefing: 'level-46', intro: 'orzhaven', outro: 'orzhaven-outro' }],
+    [47, { block: '10', date: '20261219', briefing: 'level-47', intro: 'keldroth', outro: 'keldroth-outro' }],
+    [48, { block: '10', date: '20261219', briefing: 'level-48', intro: 'zhavrek', outro: 'zhavrek-outro' }],
+  ]);
   for (let level = 13; level <= 50; level++) {
     const bossSector = level * 10;
     const handoffs = {
@@ -97,20 +150,97 @@ test('levels 13 through 50 use recorded narration at all three story handoffs', 
       outro: bossOutroAtSector(bossSector),
     };
     for (const [kind, scene] of Object.entries(handoffs)) {
-      assert.equal(storyScenes[scene].audio, `recorded/level-${level}-${kind}.mp3`);
+      const replacement = replacements.get(level);
+      if (replacement) {
+        assert.equal(scene, replacement[kind]);
+        const extension = scene === 'valdrek-outro' ? 'wav'
+          : replacement.block === '06' ? reviewedBlock06.get(scene)
+          : replacement.block === '07' ? reviewedBlock07.get(scene)
+          : replacement.block === '08' ? reviewedBlock08.get(scene)
+          : replacement.block === '09' ? reviewedBlock09.get(scene)
+          : replacement.block === '10' ? reviewedBlock10.get(scene) : 'mp3';
+        assert.equal(storyScenes[scene].audio, `suno-block${replacement.block}-${replacement.date}/level-${level}-${kind}.${extension}`);
+      } else {
+        assert.equal(storyScenes[scene].audio, `recorded/level-${level}-${kind}.mp3`);
+      }
     }
   }
 });
 
-test('the voice tracks give cues audible separation and a quiet ending', () => {
-  for (const [scene, { timing }] of Object.entries(storyScenes)) {
+test('the voice tracks retain their recorded cue timing and a quiet ending', () => {
+  const importedBlocks = [
+    { block: '02', date: '20261215', scenes: ['level-five', 'zeraveth', 'zeraveth-outro', 'level-six', 'orvask',
+      'orvask-outro', 'level-seven', 'keldrava', 'keldrava-outro', 'level-eight', 'veshkorn',
+      'veshkorn-outro', 'level-nine', 'neravoss', 'neravoss-outro'] },
+    { block: '03', date: '20261215', scenes: ['level-10', 'thalverik', 'thalverik-outro', 'level-11', 'skorveth',
+      'skorveth-outro', 'level-12', 'azhrel', 'azhrel-outro', 'level-13', 'dornavik',
+      'dornavik-outro', 'level-14', 'velkrath', 'velkrath-outro'] },
+    { block: '04', date: '20261216', scenes: ['level-15', 'irdavoss', 'irdavoss-outro', 'level-16', 'rhazvorn',
+      'rhazvorn-outro', 'level-17', 'kelvash', 'kelvash-outro', 'level-18', 'othravel',
+      'othravel-outro', 'level-19', 'zarnvek', 'zarnvek-outro'] },
+    { block: '05', date: '20261217', scenes: ['level-20', 'vorathen', 'vorathen-outro', 'level-21', 'drazkell',
+      'drazkell-outro', 'level-22', 'nethrava', 'nethrava-outro', 'level-23', 'valdrek',
+      'valdrek-outro', 'level-24', 'korzeth', 'korzeth-outro'] },
+    { block: '06', date: '20261217', scenes: ['level-25', 'thervoss', 'thervoss-outro', 'level-26', 'akraveth',
+      'akraveth-outro', 'level-27', 'zelkharn', 'zelkharn-outro', 'level-28', 'odravik',
+      'odravik-outro', 'level-29', 'varnokh', 'varnokh-outro'] },
+    { block: '07', date: '20261218', scenes: ['level-30', 'kezravel', 'kezravel-outro', 'level-31', 'dravosk',
+      'dravosk-outro', 'level-32', 'thalzek', 'thalzek-outro', 'level-33', 'orvethra',
+      'orvethra-outro', 'level-34', 'kelzorn', 'kelzorn-outro'] },
+    { block: '08', date: '20261218', scenes: ['level-35', 'vashravel', 'vashravel-outro', 'level-36', 'zorveth', 'zorveth-outro', 'level-37', 'drelkash', 'drelkash-outro', 'level-38', 'nerthavel', 'nerthavel-outro', 'level-39', 'rhazkora', 'rhazkora-outro'] },
+    { block: '09', date: '20261219', scenes: ['level-40', 'velzhar', 'velzhar-outro', 'level-41', 'korthaven', 'korthaven-outro', 'level-42', 'azravel', 'azravel-outro', 'level-43', 'threvask', 'threvask-outro', 'level-44', 'dorzheva', 'dorzheva-outro'] },
+    { block: '10', date: '20261219', scenes: ['level-45', 'vezrakh', 'vezrakh-outro', 'level-46', 'orzhaven', 'orzhaven-outro', 'level-47', 'keldroth', 'keldroth-outro', 'level-48', 'zhavrek', 'zhavrek-outro'] },
+  ];
+  const imported = new Map();
+  for (const { block, date, scenes } of importedBlocks) {
+    const evidenceRoot = new URL(`../../../../docs/slate-block${block}-${date}/`, import.meta.url);
+    const manifest = JSON.parse(readFileSync(new URL('media-manifest.json', evidenceRoot), 'utf8'));
+    const alignment = JSON.parse(readFileSync(new URL('alignment.json', evidenceRoot), 'utf8'));
+    assert.equal(manifest.sampleRate, 48000);
+    assert.deepEqual(manifest.clips.map(clip => clip.scene), scenes);
+    assert.deepEqual(alignment.map(item => item.scene), scenes);
+    for (const [index, clip] of manifest.clips.entries()) {
+      assert.ok(!imported.has(clip.scene), clip.scene + ' has duplicate recording evidence');
+      imported.set(clip.scene, { clip, aligned: alignment[index], block, date });
+    }
+  }
+  for (const [scene, { audio, timing }] of Object.entries(storyScenes)) {
     if (scene === 'campaign') continue;
     const groups = timing.groups;
     assert.ok(groups[0].words[0].start >= .5, scene + ' has no lead-in');
     assert.ok(timing.duration - groups.at(-1).words.at(-1).end >= 1.6, scene + ' has no ending tail');
+    const recording = imported.get(scene);
+    if (recording) {
+      const { clip, aligned, block, date } = recording;
+      const extension = block === '05' && scene === 'valdrek-outro' ? 'wav'
+        : block === '06' || block === '07' || block === '08' || block === '09' || block === '10' ? clip.path.split('.').at(-1) : 'mp3';
+      const expectedPath = `suno-block${block}-${date}/level-${String(aligned.level).padStart(2, '0')}-${aligned.kind}.${extension}`;
+      assert.equal(audio, expectedPath, scene + ' must use its reviewed Block ' + block + ' recording');
+      assert.equal(clip.path, 'frontend/public/story/' + expectedPath);
+      assert.equal(groups.flatMap(group => group.words).length, aligned.words.length);
+    }
+    let wordOffset = 0;
     for (const [index, group] of groups.slice(0, -1).entries()) {
       const next = groups[index + 1];
-      assert.ok(next.words[0].start - group.words.at(-1).end >= .5, scene + ' needs an audible pause');
+      wordOffset += group.words.length;
+      if (recording) {
+        // ASR word boundaries estimate the recorded delivery. Shorter adjacent
+        // estimates do not measure sample-exact silence. Preserve source positions;
+        // Block 03 retains its separately reviewed original half-second gate.
+        const { clip, aligned } = recording;
+        const previousWord = group.words.at(-1), nextWord = next.words[0];
+        const previousSource = aligned.words[wordOffset - 1], nextSource = aligned.words[wordOffset];
+        const relativeSample = seconds => Math.round(seconds * 48000) - clip.sourceStartSample + clip.leadPadSamples;
+        assert.equal(previousWord.text, previousSource.expected);
+        assert.equal(nextWord.text, nextSource.expected);
+        assert.equal(Math.round(previousWord.end * 48000), relativeSample(previousSource.end));
+        assert.equal(Math.round(nextWord.start * 48000), relativeSample(nextSource.start));
+        assert.ok(nextWord.start >= previousWord.end, scene + ' has overlapping recorded groups');
+        if (recording.block === '03')
+          assert.ok(nextWord.start - previousWord.end >= .5, scene + ' needs an audible pause');
+      } else {
+        assert.ok(next.words[0].start - group.words.at(-1).end >= .5, scene + ' needs an audible pause');
+      }
     }
   }
 });

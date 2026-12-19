@@ -1,0 +1,30 @@
+--- block09/tools/render_media.py
++++ block10/tools/render_media.py
+@@ -15,8 +15,8 @@
+ 
+ import numpy as np
+ 
+-SOURCE_SHA = 'b902127fa7936590175f84708eead8afb6d3c968b74ae9f7addce773571b183c'
+-SOURCE_FRAMES = 13_574_400
++SOURCE_SHA = '22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb'
++SOURCE_FRAMES = 11_616_000
+ SR, CH = 48_000, 2
+ EXPECTED_CONSTRAINTS = {'minSnrDb': 35, 'minFadeSamples': 14_400,
+                         'minSpeechGuardSamples': 16_800,
+@@ -69,12 +69,12 @@
+     ending = json.loads(ending_path.read_bytes())
+     assert ending['sourceSha256'] == identity['sha256']
+     assert ending['decision'] == plan['endingReview']['decision']
+-    assert [c['slate'] for c in plan['clips']] == list(range(117, 132))
++    assert [c['slate'] for c in plan['clips']] == list(range(132, 144))
+     assert len(set(args.wav_slate)) == len(args.wav_slate)
+-    assert set(args.wav_slate) <= set(range(117, 132))
++    assert set(args.wav_slate) <= set(range(132, 144))
+     assert list(canonical) == [a['scene'] for a in alignment] == [c['scene'] for c in plan['clips']]
+-    assert canonical_map['counts']['words'] == sum(len(a['words']) for a in alignment) == 634
+-    assert canonical_map['counts']['groups'] == sum(len(c['timing']['groups']) for c in canonical.values()) == 70
++    assert canonical_map['counts']['words'] == sum(len(a['words']) for a in alignment) == 529
++    assert canonical_map['counts']['groups'] == sum(len(c['timing']['groups']) for c in canonical.values()) == 58
+     for scene in canonical:
+         expected = canonical[scene]['timing']['groups']
+         current = campaign[scene]['timing']['groups']

@@ -1,0 +1,465 @@
+{
+  "runId": 48971768529,
+  "runUrl": "https://github.com/19Trojan69/cryptoid-evolution/actions/runs/48971768529",
+  "jobId": 150623971659,
+  "headCommit": "76dcd193230669fbda901d5c17e3f8a97a963359",
+  "artifactId": 16615878195,
+  "artifactZipSha256": "4fd728dc9b8a66e1f44fafcb77d1fe49bb1459089fc041a728c148676705e4c0",
+  "extractedJsonSha256": "2c564cad161631e4bf40d02e5c5f086e89f03126065b50101367e3f01e181e3f",
+  "passed": 12,
+  "required": 22,
+  "completed": 22,
+  "failures": [
+    {
+      "scene": "varneth-outro",
+      "engine": "webkit",
+      "mediaDurationMs": 26400.0,
+      "elapsedMs": 25990,
+      "earlyMs": 410.0,
+      "firstEvents": [
+        {
+          "type": "start",
+          "at": 667,
+          "wallAt": 1797077120833,
+          "mediaTime": 0,
+          "audioClockMs": 0,
+          "duration": null,
+          "rate": 1,
+          "ended": false,
+          "paused": true,
+          "error": null
+        },
+        {
+          "type": "loadedmetadata",
+          "at": 1296,
+          "wallAt": 1797077121461,
+          "mediaTime": 1.032,
+          "audioClockMs": 598,
+          "duration": 26.4,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        },
+        {
+          "type": "playing",
+          "at": 1296,
+          "wallAt": 1797077121462,
+          "mediaTime": 1.032,
+          "audioClockMs": 598,
+          "duration": 26.4,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "scene": "level-two",
+      "engine": "webkit",
+      "mediaDurationMs": 25392.0,
+      "elapsedMs": 24743,
+      "earlyMs": 649.0,
+      "firstEvents": [
+        {
+          "type": "start",
+          "at": 340,
+          "wallAt": 1797077149110,
+          "mediaTime": 0,
+          "audioClockMs": 0,
+          "duration": null,
+          "rate": 1,
+          "ended": false,
+          "paused": true,
+          "error": null
+        },
+        {
+          "type": "loadedmetadata",
+          "at": 760,
+          "wallAt": 1797077149531,
+          "mediaTime": 1.032,
+          "audioClockMs": 389,
+          "duration": 25.392,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        },
+        {
+          "type": "playing",
+          "at": 760,
+          "wallAt": 1797077149531,
+          "mediaTime": 1.032,
+          "audioClockMs": 389,
+          "duration": 25.392,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "scene": "korvessa",
+      "engine": "webkit",
+      "mediaDurationMs": 25464.0,
+      "elapsedMs": 24746,
+      "earlyMs": 718.0,
+      "firstEvents": [
+        {
+          "type": "start",
+          "at": 363,
+          "wallAt": 1797077176134,
+          "mediaTime": 0,
+          "audioClockMs": 0,
+          "duration": null,
+          "rate": 1,
+          "ended": false,
+          "paused": true,
+          "error": null
+        },
+        {
+          "type": "loadedmetadata",
+          "at": 681,
+          "wallAt": 1797077176452,
+          "mediaTime": 0.096,
+          "audioClockMs": 287,
+          "duration": 25.464,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        },
+        {
+          "type": "playing",
+          "at": 681,
+          "wallAt": 1797077176452,
+          "mediaTime": 0.096,
+          "audioClockMs": 287,
+          "duration": 25.464,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "scene": "korvessa-outro",
+      "engine": "webkit",
+      "mediaDurationMs": 24216.0,
+      "elapsedMs": 23497,
+      "earlyMs": 719.0,
+      "firstEvents": [
+        {
+          "type": "start",
+          "at": 327,
+          "wallAt": 1797077203136,
+          "mediaTime": 0,
+          "audioClockMs": 0,
+          "duration": null,
+          "rate": 1,
+          "ended": false,
+          "paused": true,
+          "error": null
+        },
+        {
+          "type": "loadedmetadata",
+          "at": 647,
+          "wallAt": 1797077203455,
+          "mediaTime": 1.032,
+          "audioClockMs": 290,
+          "duration": 24.216,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        },
+        {
+          "type": "playing",
+          "at": 647,
+          "wallAt": 1797077203455,
+          "mediaTime": 1.032,
+          "audioClockMs": 290,
+          "duration": 24.216,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "scene": "level-three",
+      "engine": "webkit",
+      "mediaDurationMs": 27336.0,
+      "elapsedMs": 26602,
+      "earlyMs": 734.0,
+      "firstEvents": [
+        {
+          "type": "start",
+          "at": 342,
+          "wallAt": 1797077228923,
+          "mediaTime": 0,
+          "audioClockMs": 0,
+          "duration": null,
+          "rate": 1,
+          "ended": false,
+          "paused": true,
+          "error": null
+        },
+        {
+          "type": "loadedmetadata",
+          "at": 662,
+          "wallAt": 1797077229244,
+          "mediaTime": 1.032,
+          "audioClockMs": 290,
+          "duration": 27.336,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        },
+        {
+          "type": "playing",
+          "at": 662,
+          "wallAt": 1797077229244,
+          "mediaTime": 1.032,
+          "audioClockMs": 290,
+          "duration": 27.336,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "scene": "drelvorn",
+      "engine": "webkit",
+      "mediaDurationMs": 30120.0,
+      "elapsedMs": 29407,
+      "earlyMs": 713.0,
+      "firstEvents": [
+        {
+          "type": "start",
+          "at": 338,
+          "wallAt": 1797077257777,
+          "mediaTime": 0,
+          "audioClockMs": 0,
+          "duration": null,
+          "rate": 1,
+          "ended": false,
+          "paused": true,
+          "error": null
+        },
+        {
+          "type": "loadedmetadata",
+          "at": 659,
+          "wallAt": 1797077258098,
+          "mediaTime": 1.032,
+          "audioClockMs": 290,
+          "duration": 30.12,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        },
+        {
+          "type": "playing",
+          "at": 659,
+          "wallAt": 1797077258098,
+          "mediaTime": 1.032,
+          "audioClockMs": 290,
+          "duration": 30.12,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "scene": "drelvorn-outro",
+      "engine": "webkit",
+      "mediaDurationMs": 28776.0,
+      "elapsedMs": 28088,
+      "earlyMs": 688.0,
+      "firstEvents": [
+        {
+          "type": "start",
+          "at": 345,
+          "wallAt": 1797077289456,
+          "mediaTime": 0,
+          "audioClockMs": 0,
+          "duration": null,
+          "rate": 1,
+          "ended": false,
+          "paused": true,
+          "error": null
+        },
+        {
+          "type": "loadedmetadata",
+          "at": 711,
+          "wallAt": 1797077289822,
+          "mediaTime": 1.032,
+          "audioClockMs": 334,
+          "duration": 28.776,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        },
+        {
+          "type": "playing",
+          "at": 711,
+          "wallAt": 1797077289822,
+          "mediaTime": 1.032,
+          "audioClockMs": 334,
+          "duration": 28.776,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "scene": "level-four",
+      "engine": "webkit",
+      "mediaDurationMs": 25536.0,
+      "elapsedMs": 24779,
+      "earlyMs": 757.0,
+      "firstEvents": [
+        {
+          "type": "start",
+          "at": 346,
+          "wallAt": 1797077319815,
+          "mediaTime": 0,
+          "audioClockMs": 0,
+          "duration": null,
+          "rate": 1,
+          "ended": false,
+          "paused": true,
+          "error": null
+        },
+        {
+          "type": "loadedmetadata",
+          "at": 634,
+          "wallAt": 1797077320103,
+          "mediaTime": 1.032,
+          "audioClockMs": 258,
+          "duration": 25.536,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        },
+        {
+          "type": "playing",
+          "at": 634,
+          "wallAt": 1797077320103,
+          "mediaTime": 1.032,
+          "audioClockMs": 258,
+          "duration": 25.536,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "scene": "talvrek",
+      "engine": "webkit",
+      "mediaDurationMs": 27984.0,
+      "elapsedMs": 27243,
+      "earlyMs": 741.0,
+      "firstEvents": [
+        {
+          "type": "start",
+          "at": 370,
+          "wallAt": 1797077346913,
+          "mediaTime": 0,
+          "audioClockMs": 0,
+          "duration": null,
+          "rate": 1,
+          "ended": false,
+          "paused": true,
+          "error": null
+        },
+        {
+          "type": "loadedmetadata",
+          "at": 669,
+          "wallAt": 1797077347212,
+          "mediaTime": 1.032,
+          "audioClockMs": 267,
+          "duration": 27.984,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        },
+        {
+          "type": "playing",
+          "at": 669,
+          "wallAt": 1797077347212,
+          "mediaTime": 1.032,
+          "audioClockMs": 267,
+          "duration": 27.984,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "scene": "talvrek-outro",
+      "engine": "webkit",
+      "mediaDurationMs": 35712.0,
+      "elapsedMs": 35021,
+      "earlyMs": 691.0,
+      "firstEvents": [
+        {
+          "type": "start",
+          "at": 353,
+          "wallAt": 1797077376437,
+          "mediaTime": 0,
+          "audioClockMs": 0,
+          "duration": null,
+          "rate": 1,
+          "ended": false,
+          "paused": true,
+          "error": null
+        },
+        {
+          "type": "loadedmetadata",
+          "at": 680,
+          "wallAt": 1797077376763,
+          "mediaTime": 1.008,
+          "audioClockMs": 284,
+          "duration": 35.712,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        },
+        {
+          "type": "playing",
+          "at": 680,
+          "wallAt": 1797077376763,
+          "mediaTime": 1.008,
+          "audioClockMs": 284,
+          "duration": 35.712,
+          "rate": 1,
+          "ended": false,
+          "paused": false,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "observations": "All Chromium pass. Only first WebKit passes. Other WebKit cases report a startup media-clock offset at the real loadedmetadata/playing events; every observed rate remains 1 and no seeks or media/page/network errors are reported. performance.now and Date.now agree. Serial playback does not remove the failure, so concurrency alone is not established as the cause."
+}

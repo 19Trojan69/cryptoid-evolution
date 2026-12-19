@@ -6,9 +6,15 @@ import { requireStandaloneViewportEvidence, requireStandaloneReachability } from
 import { originalFontEvidenceErrors } from './localization-browser-fonts.mjs';
 import { adminBrowserEvidenceErrors } from './localization-browser-admin.mjs';
 import { requireProductionLanguageRoute } from './localization-browser-language-route.mjs';
+import { documentIdentityControlName, requireDocumentIdentityControlEvidence } from './localization-browser-document-control.mjs';
 import { contentVisibilityControlName, requireContentVisibilityEvidence } from './localization-browser-content-visibility.mjs';
 
 export const browserEngines = Object.freeze(['chromium', 'webkit']);
+export const browserDistributions = Object.freeze({ chromium: 'chromium-new-headless', webkit: 'webkit' });
+export function browserLaunchOptions(engine) {
+  if (!browserEngines.includes(engine)) throw new Error('Unknown browser engine');
+  return engine === 'chromium' ? { headless: true, channel: 'chromium' } : { headless: true };
+}
 export const browserViewportProfiles = Object.freeze([
   Object.freeze({ name: 'portrait', viewport: Object.freeze({ width: 390, height: 844 }), isMobile: true, hasTouch: true }),
   Object.freeze({ name: 'landscape', viewport: Object.freeze({ width: 844, height: 390 }), isMobile: true, hasTouch: true }),
@@ -24,6 +30,7 @@ const negativeControls = Object.freeze([
   'glyph-clipping-detected-with-empty-pseudo-decoration-positive-control',
   'collection-file-unavailable-no-English-fallback-and-retry',
   'traditional-Chinese-is-not-Simplified-support',
+  documentIdentityControlName,
   contentVisibilityControlName,
 ]);
 const requiredChecks = Object.freeze([
@@ -120,6 +127,8 @@ export function aggregateBrowserReports(reports, options = {}) {
     const scoped = (ok, message) => check(ok, `${label}: ${message}`);
     const expectedProfile = browserViewportProfiles.find(profile => profile.name === report.profileFilter);
     scoped(browserEngines.includes(report.engine) && Boolean(expectedProfile), 'Unknown engine or profile');
+    scoped(report.browserDistribution === browserDistributions[report.engine]
+      && typeof report.browserDistribution === 'string', 'Browser distribution is missing or does not match the required engine');
     scoped(!pairs.has(label), 'Duplicate engine/profile report'); pairs.add(label);
     scoped(report.network === network && report.sourceCommit === sourceCommit, 'Network or source commit mismatch');
     scoped(report.schemaVersion === 2, 'Unsupported or missing report schema');
@@ -142,6 +151,8 @@ export function aggregateBrowserReports(reports, options = {}) {
       && negativeControls.every(name => report.negativeTests.some(item => item.name === name)), 'Required browser negative controls did not pass');
     try { requireContentVisibilityEvidence(report.negativeTests?.find(item => item?.name === contentVisibilityControlName)?.evidence); }
     catch (error) { scoped(false, `Native content-visibility glyph coverage is missing or invalid: ${error.message}`); }
+    try { requireDocumentIdentityControlEvidence(report.negativeTests?.find(item => item?.name === documentIdentityControlName)?.evidence); }
+    catch (error) { scoped(false, `Native retained-Document controls are missing or invalid: ${error.message}`); }
     const localLanguages = [];
     for (const entry of Array.isArray(report.cases) ? report.cases : []) {
       if (!record(entry)) { scoped(false, 'Missing or malformed case'); continue; }

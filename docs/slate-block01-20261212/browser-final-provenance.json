@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "632a3bbd202c848cb9bba859bf541d4d68c258f0",
+  "workflowRunId": 48976150434,
+  "jobId": 150637969839,
+  "artifactId": 16618031907,
+  "workflowUrl": "https://github.com/19Trojan69/cryptoid-evolution/actions/runs/48976150434",
+  "artifactZip": "browser-final-artifact.zip",
+  "zipSha256": "c5b3dfcbd9e97c3a5cf7d80bcbba5d64603b8c543c3aec9efbb9533193fad5d7",
+  "jsonSha256": "24821ef900aeda9d61804a4dd8489eb2d932e76e3a6503158a8536ae8f62bcbd",
+  "verification": "browser-final-verification.json",
+  "passed": true,
+  "actualCases": 22,
+  "note": "Final complete-scene playback acceptance. All 22 recorded source hashes and 11 media hashes match the source commit. Other release gates are tracked separately."
+}

@@ -1,0 +1,81 @@
+Collecting faster-whisper==1.2.1
+  Downloading faster_whisper-1.2.1-py3-none-any.whl.metadata (16 kB)
+Collecting ctranslate2==4.9.3
+  Downloading ctranslate2-4.9.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+Collecting huggingface-hub==2.7.0
+  Downloading huggingface_hub-2.7.0-py3-none-any.whl.metadata (16 kB)
+Collecting numpy==2.3.5
+  Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting tokenizers==0.23.3
+  Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.8 kB)
+Collecting onnxruntime==1.32.0
+  Downloading onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (5.8 kB)
+Collecting av==19.1.0
+  Downloading av-19.1.0-cp312-abi3-manylinux_2_28_x86_64.whl.metadata (5.4 kB)
+Collecting tqdm==4.70.2
+  Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)
+Collecting PyYAML==6.0.5
+  Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting click==8.5.1
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting filelock==4.6.1
+  Downloading filelock-4.6.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting fsspec==2026.9.0
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting hf-xet==1.8.2
+  Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting httpx2==2.18.1
+  Downloading httpx2-2.18.1-py3-none-any.whl.metadata (9.7 kB)
+Collecting packaging==26.4
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting typing_extensions==4.16.0
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting anyio==4.16.0
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpcore2==2.18.1
+  Downloading httpcore2-2.18.1-py3-none-any.whl.metadata (31 kB)
+Collecting idna==3.22
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting truststore==0.10.5
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11==0.16.0
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting flatbuffers==26.12.11
+  Downloading flatbuffers-26.12.11-py3-none-any.whl.metadata (937 bytes)
+Collecting protobuf==7.37.0
+  Downloading protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl.metadata (587 bytes)
+Downloading faster_whisper-1.2.1-py3-none-any.whl (1.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 14.2 MB/s  0:00:00
+Downloading ctranslate2-4.9.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (28.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 28.3/28.3 MB 56.8 MB/s  0:00:00
+Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 63.7 MB/s  0:00:00
+Downloading huggingface_hub-2.7.0-py3-none-any.whl (869 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 870.0/870.0 kB 11.2 MB/s  0:00:00
+Downloading onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl (27.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 27.8/27.8 MB 63.7 MB/s  0:00:00
+Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 848.8/848.8 kB 54.8 MB/s  0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 39.2 MB/s  0:00:00
+Downloading httpx2-2.18.1-py3-none-any.whl (99 kB)
+Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 57.5 MB/s  0:00:00
+Downloading av-19.1.0-cp312-abi3-manylinux_2_28_x86_64.whl (29.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.6/29.6 MB 70.2 MB/s  0:00:00
+Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
+Downloading filelock-4.6.1-py3-none-any.whl (250 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading httpcore2-2.18.1-py3-none-any.whl (87 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading flatbuffers-26.12.11-py3-none-any.whl (30 kB)
+Downloading protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+Installing collected packages: flatbuffers, typing_extensions, truststore, tqdm, PyYAML, protobuf, packaging, numpy, idna, hf-xet, h11, fsspec, filelock, click, av, onnxruntime, httpcore2, ctranslate2, anyio, httpx2, huggingface-hub, tokenizers, faster-whisper
+
+Successfully installed PyYAML-6.0.5 anyio-4.16.0 av-19.1.0 click-8.5.1 ctranslate2-4.9.3 faster-whisper-1.2.1 filelock-4.6.1 flatbuffers-26.12.11 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.2 httpcore2-2.18.1 httpx2-2.18.1 huggingface-hub-2.7.0 idna-3.22 numpy-2.3.5 onnxruntime-1.32.0 packaging-26.4 protobuf-7.37.0 tokenizers-0.23.3 tqdm-4.70.2 truststore-0.10.5 typing_extensions-4.16.0

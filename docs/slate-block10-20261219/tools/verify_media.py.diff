@@ -1,0 +1,75 @@
+--- block09/tools/verify_media.py
++++ block10/tools/verify_media.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Verify private Block09 outputs against actual source and canonical evidence.
++"""Verify private Block10 outputs against actual source and canonical evidence.
+ 
+ Read-only apart from the requested JSON report. This does not establish personal
+ hearing approval, browser playback or native-device acceptance.
+@@ -15,8 +15,8 @@
+ import numpy as np
+ 
+ SR, CH = 48_000, 2
+-SOURCE_SHA = 'b902127fa7936590175f84708eead8afb6d3c968b74ae9f7addce773571b183c'
+-SOURCE_FRAMES = 13_574_400
++SOURCE_SHA = '22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb'
++SOURCE_FRAMES = 11_616_000
+ CONSTRAINTS = {'minSnrDb': 35, 'minFadeSamples': 14_400,
+                'minSpeechGuardSamples': 16_800, 'minOverlapSpeechGuardSamples': 2_400,
+                'minLeadSamples': 28_800, 'minTailSamples': 86_400}
+@@ -227,14 +227,14 @@
+             ending['decision'] == manifest['endingReview']['decision'], 'Ending review source/decision differs')
+     clips = manifest['clips']
+     scenes = list(canonical)
+-    require(len(scenes) == len(clips) == len(alignment) == len(updates) == 15, 'Require15distinct scenes')
++    require(len(scenes) == len(clips) == len(alignment) == len(updates) == 12, 'Require12distinct scenes')
+     require([c['scene'] for c in clips] == [a['scene'] for a in alignment] == list(updates) == scenes,
+             'Scene membership or original order changed')
+-    require([c['slate'] for c in clips] == [a['slate'] for a in alignment] == list(range(117, 132)),
+-            'Slates117–131required')
+-    require(len({c['path'] for c in clips}) == 15, 'Distinct outputs required')
++    require([c['slate'] for c in clips] == [a['slate'] for a in alignment] == list(range(132, 144)),
++            'Slates132–143required')
++    require(len({c['path'] for c in clips}) == 12, 'Distinct outputs required')
+     require({p.name for p in args.media_directory.iterdir() if p.is_file()} ==
+-            {Path(c['path']).name for c in clips}, 'Media directory must contain exactly15finaloutputs')
++            {Path(c['path']).name for c in clips}, 'Media directory must contain exactly12finaloutputs')
+     source_path = args.source or Path(identity['sourcePath'])
+     require(sha(source_path.read_bytes()) == SOURCE_SHA, 'Original file hash differs')
+     source_probe = probe(source_path)
+@@ -292,7 +292,7 @@
+                     'Unexpected output codec/container')
+             if required_codec == 'pcm_s16le':
+                 require(clip.get('floatSourceToPcm16Quantization') is True, 'PCM16 quantization not recorded')
+-            expected, detail = reconstruct(source, clip, index == 14, ending)
++            expected, detail = reconstruct(source, clip, index == 11, ending)
+             case.update(detail)
+             actual = decode(output)
+             require(actual.shape == expected.shape, 'Decoded output sample shape differs')
+@@ -307,13 +307,13 @@
+             case['passed'] = True
+         except (KeyError, OSError, ValueError, TypeError, subprocess.CalledProcessError) as error:
+             case['error'] = str(error)
+-    require(len(ordered_words) == 634 and groups == 70, 'Expected634canonical tokens/70groups')
++    require(len(ordered_words) == 529 and groups == 58, 'Expected529canonical tokens/58groups')
+     lyrics = source_probe['format'].get('tags', {}).get('lyrics-eng')
+     require(isinstance(lyrics, str) and ' '.join(lyrics.split()) == ' '.join(ordered_words),
+             'Embedded full lyrics evidence differs from unchanged canonical text')
+     result.update({'schemaVersion': 1, 'sourceSha256': SOURCE_SHA, 'sampleRate': SR, 'channels': CH,
+-                   'rate': 1, 'minimumSnrDb': 35, 'orderedRuntimeWords': 634,
+-                   'orderedSentenceGroups': 70, 'originalLyricsMetadataMatches': True,
++                   'rate': 1, 'minimumSnrDb': 35, 'orderedRuntimeWords': 529,
++                   'orderedSentenceGroups': 58, 'originalLyricsMetadataMatches': True,
+                    'allWordsWithinCompleteAudio': True,
+                    'speechEndpointsMatchSourceSampleAlignment': True,
+                    'allWordTextAndSampleTimesMatchSourceAlignment': True,
+@@ -329,7 +329,7 @@
+                    'textMetadataIsNotSpokenAudioProof': True,
+                    'allRawAsrWordIntervalsProtected': True,
+                    'rawAsrProtection': raw_protection,
+-                   'passed': len(cases) == 15 and all(c['passed'] for c in cases)})
++                   'passed': len(cases) == 12 and all(c['passed'] for c in cases)})
+     return result
+ 
+ 

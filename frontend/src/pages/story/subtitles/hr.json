@@ -15,7 +15,7 @@
   ],
   "varneth": [
     "Kontakt potvrđen.",
-    "Vrijeme je.",
+    "Varneth.",
     "Nekoć je prevozio zapise o opskrbi između kolonija Genesisa.",
     "Nestao je kraj napuštene relejne postaje.",
     "Sada se vratio. Njegov signal zaglušuje svaki poziv u pomoć.",
@@ -33,36 +33,36 @@
     "…netko će ondje čuti odgovor."
   ],
   "level-two": [
-    "Varneth je ispod.",
-    "Geneza ponovno nosi žalostne pozive.",
+    "Varneth je onesposobljen.",
+    "Relejne postaje Genesisa ponovno prenose pozive u pomoć.",
     "Opskrbni konvoj upravo je promijenio kurs po zapovijedi granične postaje.",
     "Na postaji se kunu da tu zapovijed nikad nisu poslali.",
     "Konvoj je još uvijek tu.",
-    "Pilot, slijedite posljednju prijenosnu prijenosnu prijavu.",
+    "Pilote, slijedi njegov posljednji prijenos.",
     "Vratimo te posade kući."
   ],
   "korvessa": [
     "Pilote, ušli smo u trag signalu. Dolazi s broda Korvessa.",
-    "Jednom je obavljala diplomatske poslove.",
-    "Svaka stanica na granici znala je njezin radio identifikator.",
+    "Nekoć je prenosila diplomatske poruke.",
+    "Svaka granična postaja znala je njezin pozivni znak.",
     "Sad na svakom kanalu upotrebljava drugi.",
-    "Taj je konvoj slijedio njezino izravno u ambush.",
-    "Njegova je brodica umrla.",
-    "Bez oružja, piloti.",
-    "Otvorite put kući."
+    "Taj ju je konvoj slijedio ravno u zasjedu.",
+    "Njezin je brod ravno ispred nas.",
+    "Paljba dopuštena, pilote.",
+    "Otvori put kući."
   ],
   "korvessa-outro": [
     "Pilote, Korvessin je relej izvan pogona.",
     "Vodeći teretnjak upalio je teretna svjetla.",
     "Njegova posada označava prolaz kroz olupine.",
-    "Zovem konvoj u jednom brodu u isto vrijeme.",
-    "Dvije su već odgovorile.",
+    "Pozivam brodove konvoja da ulaze jedan po jedan.",
+    "Dva su se broda već javila.",
     "Drži prolaz slobodnim za ostale, pilote.",
     "Želim čuti da se javila i posljednja posada."
   ],
   "level-three": [
-    "Piloti, Korvessa je ispod.",
-    "Svaki posada je to napravio.",
+    "Pilote, Korvessa je onesposobljena.",
+    "Sve posade konvoja uspjele su se izvući.",
     "Posljednji teretni brod donio je snimku zasjede.",
     "Dok smo se borili protiv Korvesse, drugi se brod provukao kroz krhotine i krenuo prema Genesisu.",
     "Obitelji posada čekaju ondje u skloništima.",
@@ -74,34 +74,34 @@
     "Brod koji si slijedio je Drelvorn, Kradljivac pečata.",
     "Njegov je čuvar tijekom pobune ukrao pečate zapovjednika flote.",
     "Genesis je upravo primio naredbu za evakuaciju potpisanu jednim od tih pečata.",
-    "Otvorena su vrata skloništa.",
-    "Obitelji posade konvoza još uvijek su unutra.",
+    "Vrata skloništa se otvaraju.",
+    "Obitelji posada konvoja još su unutra.",
     "Ja ću ih upozoriti.",
-    "Svijet Drelvornov reaktor."
+    "Pogodi Drelvornov reaktor."
   ],
   "drelvorn-outro": [
     "Genesis, otkažite evakuaciju.",
     "Drelvornov odašiljač je ugašen.",
     "Čuvari skloništa osigurali su vrata.",
-    "Obitelji posada konvoja su unutra. Svi su na sigurnom.",
+    "Obitelji posada konvoja su unutra. Svi su na broju.",
     "Ukradeni je pečat poništen.",
     "Zbog kolonijalnog registra lažna je naredba prošla sve provjere.",
     "U istom registru skloništa su označena kao prazna.",
     "Dohvaćam izvorne zapise."
   ],
   "level-four": [
-    "Posada konvojnih posada razgovarala je sa svojim obiteljima.",
-    "Genesis je u tijeku.",
-    "Prije Drelvornove naredbe netko je izbrisao obitelji s popisa skloništa.",
-    "Potvrde o isporuci još čuvaju izvorne upise.",
-    "Stavite ih uz novi registar.",
-    "Možete vidjeti gdje se to promijenilo.",
+    "Posade konvoja razgovarale su sa svojim obiteljima.",
+    "Genesis se drži.",
+    "Prije nego što je Drelvornova naredba poslana, netko je izbrisao imena članova obitelji s popisa stanara skloništa.",
+    "Potvrde posada o isporuci još čuvaju izvorne upise.",
+    "Stavi ih uz novi registar.",
+    "Možeš vidjeti gdje je izmijenjen.",
     "Slijedi trag prve izmijenjene kopije, pilote."
   ],
   "talvrek": [
     "Kontakt potvrđen.",
     "Talvrek, Krivotvoritelj kronika.",
-    "Taj je brod kartirao mlade kolonije i čuvao njihove prve zapise.",
+    "Taj je brod nekoć kartirao nove kolonije i čuvao njihove prve zapise.",
     "Njegove kopije sada tvrde da ti ljudi ondje nikad nisu živjeli.",
     "Lučka kontrola na temelju toga odbija hranu i lijekove.",
     "Izvorne potvrde već su kod nas.",
@@ -109,7 +109,7 @@
   ],
   "talvrek-outro": [
     "Talvrekov je odašiljač utihnuo.",
-    "Dvije su kolonije provjerile izvorne potvrde i obnovile popise skloništa.",
+    "Dvije su kolonije provjerile izvorne potvrde i obnovile popise stanara skloništa.",
     "Prvi teretnjak s lijekovima ima dopuštenje za pristajanje.",
     "Jedna postaja još ne odgovara.",
     "Servisna platforma Zeraveth blokira prilaz.",

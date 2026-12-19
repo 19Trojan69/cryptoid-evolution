@@ -1,0 +1,27 @@
+{
+  "runId": 48970915543,
+  "runUrl": "https://github.com/19Trojan69/cryptoid-evolution/actions/runs/48970915543",
+  "jobId": 150621290526,
+  "headCommit": "9df956bc74cf6b29b6110f4fa5662410961cc664",
+  "artifactId": 16615154349,
+  "artifactName": "slate-block01-natural-playback-22-cases",
+  "artifactZipSha256": "ad59869fd7d2d21760eea541e21fcc3dc433a8072c5092d2e2b047c087abae3c",
+  "extractedJsonSha256": "f2965f10472227b7a717a73236971c6a47458ff606cb874c997398e80851d18b",
+  "result": {
+    "required": 22,
+    "completed": 22,
+    "passed": 18,
+    "failed": 4
+  },
+  "failedScenes": [
+    "drelvorn",
+    "level-four",
+    "talvrek",
+    "talvrek-outro"
+  ],
+  "failedEngine": "webkit",
+  "failure": "Playback cannot be accelerated",
+  "limitation": "Original harness assigned media events and numeric elapsed values only after successful assertions. Four failed cases therefore contain the failure text and empty page/network error lists, but no recoverable raw timing events or numeric elapsed values. Those missing observations are not invented.",
+  "artifactZipPath": "browser-first-run-artifact.zip",
+  "extractedJsonPath": "browser-first-run.json"
+}

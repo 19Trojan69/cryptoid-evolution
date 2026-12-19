@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "oldManifestRejectedByFreshRawGuard": true,
+  "negativeControlError": "Raw ASR opening guard below350ms: base.en/298  That 0.230000s",
+  "rawGuardThresholdUnchangedSamples": 16800,
+  "all1274CurrentRawPositiveIntervalsPass": true,
+  "changedMediaSlates": [
+    123,
+    124
+  ],
+  "other13ClipRecordsAndByteHashesExactlyPreserved": true,
+  "all15OriginalSupersededMediaHashesVerified": true,
+  "all4AlignmentRerunFilesByteIdentical": true,
+  "allCurrentEndingTailPCMHashesIndependentlyVerified": true,
+  "completeFinalSourceTailSeconds": 6.42,
+  "finalSourceFadeGuardSeconds": 5.82,
+  "sourceWordAlignmentChanged": false,
+  "ASRRerunOrManualTimesIntroduced": false
+}

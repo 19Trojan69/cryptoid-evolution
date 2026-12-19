@@ -1,0 +1,185 @@
+{
+  "reviewType": "independent-all-original-ASR-positive-word-guard-and-zero-time-audit",
+  "passed": true,
+  "sourceSha256": "b902127fa7936590175f84708eead8afb6d3c968b74ae9f7addce773571b183c",
+  "manifestSha256": "a14395847d5064e7c91210132f747d057faabeeba3bdcb40a8e122419108d32f",
+  "boundaryEnvelopesSha256": "2fc33a96e96049c4489cdbf2078c8e56edc877712387c4e9a91bab832a31dfa6",
+  "alignmentSha256": "cf80e83ff38530e6151a492e545be2d6da381917baba5b6bd0bb0ca37836fdea",
+  "allPositiveRawWordsInsideExactlyOneRetainedClip": true,
+  "allPositiveRawWordsInsideConservativeEnvelopes": true,
+  "allPositiveRawWordFadeGuardsAtLeast350ms": true,
+  "allPositiveRawWordsOutsideMusicOverlap": true,
+  "minimumOpeningGuardSeconds": 0.35,
+  "minimumEndingGuardSeconds": 0.35,
+  "models": {
+    "small.en": {
+      "rawWords": 638,
+      "positiveWords": 637,
+      "zeroDurationWords": 1,
+      "originalTranscriptSha256": "bb7062594bd34d610918fde39bc5045257ffcb6e7b07f844ad52614cd8263875",
+      "modelRevision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f"
+    },
+    "base.en": {
+      "rawWords": 638,
+      "positiveWords": 637,
+      "zeroDurationWords": 1,
+      "originalTranscriptSha256": "ad88933225dc513af8e1cf5f76fc56be0eb4e03695c01848f4e15a38511811a3",
+      "modelRevision": "3d3d5dee26484f91867d81cb899cfcf72b96be6c"
+    }
+  },
+  "originalZeroTimeWordsPreservedAndResolvedByOtherModelWholeGroup": [
+    {
+      "model": "small.en",
+      "originalRawWord": {
+        "start": 191.54,
+        "end": 191.54,
+        "word": " His",
+        "probability": 0.7575393319129944
+      },
+      "canonicalWordIndex": 429,
+      "scene": "threvask",
+      "groupIndex": 2,
+      "selectedIndependentWholeGroupModel": "base.en",
+      "positiveOriginalAlternate": {
+        "expected": "His",
+        "scene": "threvask",
+        "slate": 127,
+        "level": 43,
+        "kind": "intro",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "His",
+        "start": 191.44,
+        "end": 191.5,
+        "probability": 0.9360524415969849
+      },
+      "selectedCanonicalStart": 191.44,
+      "selectedCanonicalEnd": 191.5
+    },
+    {
+      "model": "base.en",
+      "originalRawWord": {
+        "start": 69.7,
+        "end": 69.7,
+        "word": " Every",
+        "probability": 0.9968611001968384
+      },
+      "canonicalWordIndex": 146,
+      "scene": "level-41",
+      "groupIndex": 2,
+      "selectedIndependentWholeGroupModel": "small.en",
+      "positiveOriginalAlternate": {
+        "expected": "Every",
+        "scene": "level-41",
+        "slate": 120,
+        "level": 41,
+        "kind": "briefing",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Every",
+        "start": 69.6,
+        "end": 69.8,
+        "probability": 0.9973184466362
+      },
+      "selectedCanonicalStart": 69.6,
+      "selectedCanonicalEnd": 69.8
+    }
+  ],
+  "all6AdditionalOriginalRawWords": [
+    {
+      "model": "small.en",
+      "originalRawWord": {
+        "start": 136.52,
+        "end": 136.54,
+        "word": " That",
+        "probability": 0.9355082511901855
+      },
+      "scene": "azravel",
+      "openingGuardSeconds": 0.47,
+      "endingGuardSeconds": 17.41,
+      "insideExactlyOneRetainedSourceClip": true,
+      "fadeAndOverlapProtected": true
+    },
+    {
+      "model": "small.en",
+      "originalRawWord": {
+        "start": 152.28,
+        "end": 152.48,
+        "word": " as",
+        "probability": 0.933164656162262
+      },
+      "scene": "azravel",
+      "openingGuardSeconds": 16.23,
+      "endingGuardSeconds": 1.47,
+      "insideExactlyOneRetainedSourceClip": true,
+      "fadeAndOverlapProtected": true
+    },
+    {
+      "model": "small.en",
+      "originalRawWord": {
+        "start": 188.48,
+        "end": 189.04,
+        "word": " Three",
+        "probability": 0.07918258756399155
+      },
+      "scene": "threvask",
+      "openingGuardSeconds": 2.19,
+      "endingGuardSeconds": 16.03,
+      "insideExactlyOneRetainedSourceClip": true,
+      "fadeAndOverlapProtected": true
+    },
+    {
+      "model": "base.en",
+      "originalRawWord": {
+        "start": 136.4,
+        "end": 136.52,
+        "word": " That",
+        "probability": 0.8471996784210205
+      },
+      "scene": "azravel",
+      "openingGuardSeconds": 0.35,
+      "endingGuardSeconds": 17.43,
+      "insideExactlyOneRetainedSourceClip": true,
+      "fadeAndOverlapProtected": true
+    },
+    {
+      "model": "base.en",
+      "originalRawWord": {
+        "start": 152.2,
+        "end": 152.44,
+        "word": " as",
+        "probability": 0.9938402771949768
+      },
+      "scene": "azravel",
+      "openingGuardSeconds": 16.15,
+      "endingGuardSeconds": 1.51,
+      "insideExactlyOneRetainedSourceClip": true,
+      "fadeAndOverlapProtected": true
+    },
+    {
+      "model": "base.en",
+      "originalRawWord": {
+        "start": 188.57999999999998,
+        "end": 189.14,
+        "word": " Three've",
+        "probability": 0.006347725284285843
+      },
+      "scene": "threvask",
+      "openingGuardSeconds": 2.29,
+      "endingGuardSeconds": 15.93,
+      "insideExactlyOneRetainedSourceClip": true,
+      "fadeAndOverlapProtected": true
+    }
+  ],
+  "canonicalMismatchRows": 34,
+  "canonicalGroupedHints": 20,
+  "bothModelMismatchPriorityHints": 13,
+  "extraContextNotAdditionalUniqueCanonicalHints": true,
+  "noCropsInterpolatedOrManualTimestampEvidence": true,
+  "personalHearingClaim": false,
+  "spokenTextEqualityClaim": false,
+  "ASRTimesAreEstimates": true,
+  "reviewedAtUtc": "2026-12-19T02:54:41.777253+00:00"
+}

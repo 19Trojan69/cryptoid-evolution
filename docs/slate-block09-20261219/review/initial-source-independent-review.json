@@ -1,0 +1,62 @@
+{
+  "reviewType": "independent-direct-source-file-and-pcm-review",
+  "passed": true,
+  "reviewedAtUtc": "2026-12-19T02:45:04.599847+00:00",
+  "sourceSha256": "b902127fa7936590175f84708eead8afb6d3c968b74ae9f7addce773571b183c",
+  "sourceBytes": 6196446,
+  "decodedFloat32leSha256": "10636fef25d98bbed4fcbfdd4086131302d26939fc061e50de74ac13d2938e9a",
+  "decodedFrames": 13574400,
+  "sourceDurationSeconds": 282.8,
+  "sampleRate": 48000,
+  "channels": 2,
+  "existingAudioAgentPCMMatchesIndependentDecode": true,
+  "exactDigitalClipSamples": 0,
+  "lastSeconds": [
+    {
+      "secondsBeforeEnd": 10,
+      "rmsDb": -18.002,
+      "peakDb": -3.562
+    },
+    {
+      "secondsBeforeEnd": 5,
+      "rmsDb": -17.916,
+      "peakDb": -5.956
+    },
+    {
+      "secondsBeforeEnd": 2,
+      "rmsDb": -32.424,
+      "peakDb": -16.24
+    },
+    {
+      "secondsBeforeEnd": 1,
+      "rmsDb": -39.239,
+      "peakDb": -25.585
+    },
+    {
+      "secondsBeforeEnd": 0.6,
+      "rmsDb": -42.289,
+      "peakDb": -31.282
+    },
+    {
+      "secondsBeforeEnd": 0.3,
+      "rmsDb": -44.216,
+      "peakDb": -33.219
+    },
+    {
+      "secondsBeforeEnd": 0.1,
+      "rmsDb": -45.453,
+      "peakDb": -35.798
+    },
+    {
+      "secondsBeforeEnd": 0.01,
+      "rmsDb": -48.661,
+      "peakDb": -37.988
+    }
+  ],
+  "canonicalSnapshotStillPending": true,
+  "ASRAlignmentStillPending": true,
+  "renderedOutputsStillPending": true,
+  "humanListeningClaim": false,
+  "spokenTextEqualityClaim": false,
+  "releaseAcceptance": false
+}
