@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "sourcePath": "/workspace/scratch/38dd3bdf8bb6/upload/Block 09 - Level 40-44 - Slates 117-131.mp3",
+  "originalFilename": "Block 09 - Level 40-44 - Slates 117-131.mp3",
+  "libraryFileId": "libfile_fde3_f-dee3fabcf9b48191a4f3944f8040f31a_e76b4b11a1a88191b2113517a34693a1",
+  "sha256": "b902127fa7936590175f84708eead8afb6d3c968b74ae9f7addce773571b183c",
+  "fileSizeBytes": 6196446,
+  "sampleRate": 48000,
+  "channels": 2,
+  "decodedFrames": 13574400,
+  "decodedDurationSeconds": 282.8,
+  "decodedFloat32leBytes": 108595200,
+  "decodedFloat32leSha256": "10636fef25d98bbed4fcbfdd4086131302d26939fc061e50de74ac13d2938e9a",
+  "containerDurationSeconds": 282.84,
+  "codec": "mp3",
+  "rate": 1,
+  "block": 9,
+  "slateRange": [
+    117,
+    131
+  ],
+  "levelRange": [
+    40,
+    44
+  ]
+}

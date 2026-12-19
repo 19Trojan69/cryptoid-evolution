@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "oldManifestSha256": "00f32a68a32f60815e0f9b1850e83e4e5c121765818f761a8b56d911a70de8a8",
+  "sameOriginalSourceSha256": "b902127fa7936590175f84708eead8afb6d3c968b74ae9f7addce773571b183c",
+  "negativeControlRejectedOldMappedOnlyGuards": true,
+  "actualFailure": "Raw ASR opening guard below350ms: base.en/298  That 0.230000s",
+  "guardThresholdUnchangedSamples": 16800,
+  "recognitionRerun": false,
+  "sourceAudioChanged": false,
+  "personalHearingClaim": false
+}

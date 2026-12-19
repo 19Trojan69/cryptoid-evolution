@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "block": 9,
+  "firstSlate": 117,
+  "lastSlate": 131,
+  "firstLevel": 40,
+  "lastLevel": 44,
+  "userMessageLiteralCompared": true,
+  "utf8Bytes": 3859,
+  "userTextSha256": "01e7db1ab9adb56572d9663bf533c3b234e6ca5f2cf6ac86f6f555ca27f5208b",
+  "words": 634,
+  "sentenceGroups": 70,
+  "scenes": 15,
+  "studioRevision": 8,
+  "studioSnapshotSha256": "dcdbacea8bac27da86ead8d8149ddf005aa50d5fcdef572fbaf5fa32d15176a4",
+  "all15ParagraphsExact": true,
+  "all15SceneLevelAndOrderBindingsPass": true,
+  "personalHearingClaim": false,
+  "personalReviewAtObservedSnapshot": {
+    "listened": 0,
+    "allCriteriaApproved": 0,
+    "statuses": {
+      "offen": 15
+    }
+  },
+  "rows": [
+    {
+      "slate": 117,
+      "level": 40,
+      "scene": "level-40",
+      "kind": "briefing",
+      "textSha256": "e7ae6b2891fcfd67ba19b0daa1aec9edb5f006abf90713a19765511d83affec8",
+      "words": 44,
+      "groups": 4,
+      "exactUserParagraphAndStudioMatch": true
+    },
+    {
+      "slate": 118,
+      "level": 40,
+      "scene": "velzhar",
+      "kind": "bossintro",
+      "textSha256": "8916df9f8b0dd84ea0b43d3decc78bc442e82b6a2bcf92411d2b841e51d01ed9",
+      "words": 43,
+      "groups": 5,
+      "exactUserParagraphAndStudioMatch": true
+    },
+    {
+      "slate": 119,
+      "level": 40,
+      "scene": "velzhar-outro",
+      "kind": "outro",
+      "textSha256": "738f9f8434ecf513bbc184ac60847e0949c93832842839b1d908bf169532686e",
+      "words": 44,
+      "groups": 4,
+      "exactUserParagraphAndStudioMatch": true
+    },
+    {
+      "slate": 120,
+      "level": 41,
+      "scene": "level-41",
+      "kind": "briefing",
+      "textSha256": "3d734996fa0a3a33bf653ee40a268b62843d4d6a61f6cca3ffdf8b48e752394a",
+      "words": 40,
+      "groups": 5,
+      "exactUserParagraphAndStudioMatch": true
+    },
+    {
+      "slate": 121,
+      "level": 41,
+      "scene": "korthaven",
+      "kind": "bossintro",
+      "textSha256": "79711a4ecf4222045e393879ff39a63f08601591c1f9bee3d3702364250679ab",
+      "words": 42,
+      "groups": 6,
+      "exactUserParagraphAndStudioMatch": true
+    },
+    {
+      "slate": 122,
+      "level": 41,
+      "scene": "korthaven-outro",
+      "kind": "outro",
+      "textSha256": "ae07a2ee5030e2ba46c05431d2d9a3c17aa521fcca60dfe918f9b829e7d60148",
+      "words": 43,
+      "groups": 5,
+      "exactUserParagraphAndStudioMatch": true
+    },
+    {
+      "slate": 123,
+      "level": 42,
+      "scene": "level-42",
+      "kind": "briefing",
+      "textSha256": "967c156beeed32169678295392b7656ec46cf9b33ef155c949e276cf0223be16",
+      "words": 42,
+      "groups": 4,
+      "exactUserParagraphAndStudioMatch": true
+    },
+    {
+      "slate": 124,
+      "level": 42,
+      "scene": "azravel",
+      "kind": "bossintro",
+      "textSha256": "7d2e329d586502daa2e01b383cdd4e6d77a583ee15ea447ca16a2d3ecfba9759",
+      "words": 43,
+      "groups": 5,
+      "exactUserParagraphAndStudioMatch": true
+    },
+    {
+      "slate": 125,
+      "level": 42,
+      "scene": "azravel-outro",
+      "kind": "outro",
+      "textSha256": "af5c4bff882a91e79a6ab3aa532ea75e118b40c0ae4fde1e6c46916cbc8765b3",
+      "words": 42,
+      "groups": 4,
+      "exactUserParagraphAndStudioMatch": true
+    },
+    {
+      "slate": 126,
+      "level": 43,
+      "scene": "level-43",
+      "kind": "briefing",
+      "textSha256": "4979be62c32c0c2da8aaa796bf7301bcb8775c9a7857cbd998883bf4f05dc780",
+      "words": 40,
+      "groups": 4,
+      "exactUserParagraphAndStudioMatch": true
+    },
+    {
+      "slate": 127,
+      "level": 43,
+      "scene": "threvask",
+      "kind": "bossintro",
+      "textSha256": "b5df83e449b576fcf07e27552f7474a885794b3c70fedad4800a149b83533b17",
+      "words": 39,
+      "groups": 6,
+      "exactUserParagraphAndStudioMatch": true
+    },
+    {
+      "slate": 128,
+      "level": 43,
+      "scene": "threvask-outro",
+      "kind": "outro",
+      "textSha256": "14932b9ccb124105adc9139e6c54b87e3f7ebf38788be7c110be50433f31c28f",
+      "words": 47,
+      "groups": 4,
+      "exactUserParagraphAndStudioMatch": true
+    },
+    {
+      "slate": 129,
+      "level": 44,
+      "scene": "level-44",
+      "kind": "briefing",
+      "textSha256": "06cdb6a3f711e7afffcf5d61e47e910180963a72b6fd706985bda7377c975a67",
+      "words": 43,
+      "groups": 5,
+      "exactUserParagraphAndStudioMatch": true
+    },
+    {
+      "slate": 130,
+      "level": 44,
+      "scene": "dorzheva",
+      "kind": "bossintro",
+      "textSha256": "7a85a4da44ff89f656d1595493e6f6c512ab314956cc666e376e1dc8b93e5876",
+      "words": 40,
+      "groups": 5,
+      "exactUserParagraphAndStudioMatch": true
+    },
+    {
+      "slate": 131,
+      "level": 44,
+      "scene": "dorzheva-outro",
+      "kind": "outro",
+      "textSha256": "551f66a3523fd9569f4fea02cbaed01a892f32725d2d27c1182800b242ea6094",
+      "words": 42,
+      "groups": 4,
+      "exactUserParagraphAndStudioMatch": true
+    }
+  ],
+  "limitations": [
+    "This checks the supplied written text and observed Studio mapping only, not spoken words or audio timing.",
+    "The observed Studio snapshot is revision 8; subsequent writes require fresh state and preservation checks."
+  ]
+}

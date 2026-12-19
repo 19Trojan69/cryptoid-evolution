@@ -1,0 +1,134 @@
+{
+  "reviewType": "independent-additional-raw-ASR-context-classification",
+  "passed": true,
+  "all6AdditionalRowsRetained": true,
+  "additionalRows": 6,
+  "canonicalMismatchRows": 34,
+  "canonicalGroupedHints": 20,
+  "additionalUniqueCanonicalHints": 0,
+  "existingCanonicalHintIndicesWithExtraContext": [
+    298,
+    337,
+    425
+  ],
+  "rows": [
+    {
+      "model": "small.en",
+      "rawAdditionalWord": {
+        "start": 136.52,
+        "end": 136.54,
+        "word": " That",
+        "probability": 0.9355082511901855
+      },
+      "canonicalWordIndex": 298,
+      "scene": "azravel",
+      "slate": 124,
+      "groupIndex": 0,
+      "existingExpectedToken": "That’s",
+      "adjacentMappedRawWord": "says",
+      "temporalGapSeconds": 0,
+      "coveredByExistingCanonicalMismatchHint": true,
+      "classification": "additional-original-ASR-context-adjacent-to-an-existing-canonical-mismatch",
+      "confirmedSpokenError": false
+    },
+    {
+      "model": "small.en",
+      "rawAdditionalWord": {
+        "start": 152.28,
+        "end": 152.48,
+        "word": " as",
+        "probability": 0.933164656162262
+      },
+      "canonicalWordIndex": 337,
+      "scene": "azravel",
+      "slate": 124,
+      "groupIndex": 4,
+      "existingExpectedToken": "Azravel",
+      "adjacentMappedRawWord": "Ravel",
+      "temporalGapSeconds": 0,
+      "coveredByExistingCanonicalMismatchHint": true,
+      "classification": "additional-original-ASR-context-adjacent-to-an-existing-canonical-mismatch",
+      "confirmedSpokenError": false
+    },
+    {
+      "model": "small.en",
+      "rawAdditionalWord": {
+        "start": 188.48,
+        "end": 189.04,
+        "word": " Three",
+        "probability": 0.07918258756399155
+      },
+      "canonicalWordIndex": 425,
+      "scene": "threvask",
+      "slate": 127,
+      "groupIndex": 1,
+      "existingExpectedToken": "Threvask,",
+      "adjacentMappedRawWord": "Vasque,",
+      "temporalGapSeconds": 0,
+      "coveredByExistingCanonicalMismatchHint": true,
+      "classification": "additional-original-ASR-context-adjacent-to-an-existing-canonical-mismatch",
+      "confirmedSpokenError": false
+    },
+    {
+      "model": "base.en",
+      "rawAdditionalWord": {
+        "start": 136.4,
+        "end": 136.52,
+        "word": " That",
+        "probability": 0.8471996784210205
+      },
+      "canonicalWordIndex": 298,
+      "scene": "azravel",
+      "slate": 124,
+      "groupIndex": 0,
+      "existingExpectedToken": "That’s",
+      "adjacentMappedRawWord": "says",
+      "temporalGapSeconds": 0,
+      "coveredByExistingCanonicalMismatchHint": true,
+      "classification": "additional-original-ASR-context-adjacent-to-an-existing-canonical-mismatch",
+      "confirmedSpokenError": false
+    },
+    {
+      "model": "base.en",
+      "rawAdditionalWord": {
+        "start": 152.2,
+        "end": 152.44,
+        "word": " as",
+        "probability": 0.9938402771949768
+      },
+      "canonicalWordIndex": 337,
+      "scene": "azravel",
+      "slate": 124,
+      "groupIndex": 4,
+      "existingExpectedToken": "Azravel",
+      "adjacentMappedRawWord": "Ravel",
+      "temporalGapSeconds": 0,
+      "coveredByExistingCanonicalMismatchHint": true,
+      "classification": "additional-original-ASR-context-adjacent-to-an-existing-canonical-mismatch",
+      "confirmedSpokenError": false
+    },
+    {
+      "model": "base.en",
+      "rawAdditionalWord": {
+        "start": 188.57999999999998,
+        "end": 189.14,
+        "word": " Three've",
+        "probability": 0.006347725284285843
+      },
+      "canonicalWordIndex": 425,
+      "scene": "threvask",
+      "slate": 127,
+      "groupIndex": 1,
+      "existingExpectedToken": "Threvask,",
+      "adjacentMappedRawWord": "asked",
+      "temporalGapSeconds": 0,
+      "coveredByExistingCanonicalMismatchHint": true,
+      "classification": "additional-original-ASR-context-adjacent-to-an-existing-canonical-mismatch",
+      "confirmedSpokenError": false
+    }
+  ],
+  "doNotConcludeWordSplittingOrExactSpeechFromASR": true,
+  "personalHearingClaim": false,
+  "finalAudioApprovalPendingEnvelopeExtension": true,
+  "reviewedAtUtc": "2026-12-19T02:51:09.073685+00:00"
+}
