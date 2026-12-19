@@ -1,0 +1,100 @@
+{
+  "sourceSha256": "b902127fa7936590175f84708eead8afb6d3c968b74ae9f7addce773571b183c",
+  "recognizerSha256": "b056254d43840b5a7a102b88708b31cd486fcfcdbcf703d64d9e4433564c07ce",
+  "sourceTransferReceiptSha256": "2c465cc837632b3291601d1bf72929c5f90e8bdc489e898f0104e55be058a79b",
+  "bothModelsSameExactSource": true,
+  "fullOriginalTranscriptsRetained": true,
+  "canonicalTextProvidedToRecognition": false,
+  "initialPrompt": null,
+  "hotwords": null,
+  "modelDownloads": 0,
+  "cachedModelFilesReused": true,
+  "models": {
+    "base.en": {
+      "transcriptSha256": "ad88933225dc513af8e1cf5f76fc56be0eb4e03695c01848f4e15a38511811a3",
+      "repo": "Systran/faster-whisper-base.en",
+      "revision": "3d3d5dee26484f91867d81cb899cfcf72b96be6c",
+      "device": "cpu",
+      "computeType": "int8",
+      "cpuThreads": 2,
+      "beamSize": 5,
+      "temperature": 0,
+      "vadFilter": false,
+      "wordTimestamps": true,
+      "recognizedWords": 638,
+      "elapsedSeconds": 24.877029418945312,
+      "modelFiles": {
+        "vocabulary.txt": {
+          "sha256": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf",
+          "bytes": 422309
+        },
+        "tokenizer.json": {
+          "sha256": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df",
+          "bytes": 2128466
+        },
+        "config.json": {
+          "sha256": "f3bc3821e9fc76a27bae538e11ae5b677dcdd352b4600429ce7951d398569aeb",
+          "bytes": 2227
+        },
+        "model.bin": {
+          "sha256": "2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef",
+          "bytes": 145216508
+        }
+      },
+      "versions": {
+        "faster-whisper": "1.2.1",
+        "ctranslate2": "4.9.3",
+        "huggingface-hub": "2.8.0",
+        "numpy": "2.5.5",
+        "tokenizers": "0.23.3",
+        "av": "19.1.0",
+        "onnxruntime": "1.32.0"
+      }
+    },
+    "small.en": {
+      "transcriptSha256": "bb7062594bd34d610918fde39bc5045257ffcb6e7b07f844ad52614cd8263875",
+      "repo": "Systran/faster-whisper-small.en",
+      "revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+      "device": "cpu",
+      "computeType": "int8",
+      "cpuThreads": 2,
+      "beamSize": 5,
+      "temperature": 0,
+      "vadFilter": false,
+      "wordTimestamps": true,
+      "recognizedWords": 638,
+      "elapsedSeconds": 72.37092399597168,
+      "modelFiles": {
+        "vocabulary.txt": {
+          "sha256": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf",
+          "bytes": 422309
+        },
+        "config.json": {
+          "sha256": "666a9605530ac1f61fa8177f3702b4dacec9966749e42610839fcc32661d5fae",
+          "bytes": 2657
+        },
+        "tokenizer.json": {
+          "sha256": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df",
+          "bytes": 2128466
+        },
+        "model.bin": {
+          "sha256": "62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a",
+          "bytes": 483545366
+        }
+      },
+      "versions": {
+        "faster-whisper": "1.2.1",
+        "ctranslate2": "4.9.3",
+        "huggingface-hub": "2.8.0",
+        "numpy": "2.5.5",
+        "tokenizers": "0.23.3",
+        "av": "19.1.0",
+        "onnxruntime": "1.32.0"
+      }
+    }
+  },
+  "asrReruns": 0,
+  "cropsOrCanonicalAssistanceUsed": false,
+  "personalHearingClaim": false,
+  "physicalDeviceClaim": false
+}

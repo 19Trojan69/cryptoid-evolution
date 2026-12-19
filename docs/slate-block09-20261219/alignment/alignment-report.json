@@ -1,0 +1,554 @@
+{
+  "sceneCount": 15,
+  "wordCount": 634,
+  "groupCount": 70,
+  "sourceSha256": "b902127fa7936590175f84708eead8afb6d3c968b74ae9f7addce773571b183c",
+  "canonicalSnapshotSha256": "aa22b00b71326b052859736ed1ab39cfa662e0c7da9ba666d5860772ed8bd0e8",
+  "transcriptSha256": {
+    "small.en": "bb7062594bd34d610918fde39bc5045257ffcb6e7b07f844ad52614cd8263875",
+    "base.en": "ad88933225dc513af8e1cf5f76fc56be0eb4e03695c01848f4e15a38511811a3"
+  },
+  "supplementalAcousticEvidenceSha256": {},
+  "supplementalAcousticGroups": [],
+  "modelGroupSelections": [
+    {
+      "scene": "level-40",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-40",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-40",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-40",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "velzhar",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 1
+    },
+    {
+      "scene": "velzhar",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "velzhar",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "velzhar",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "velzhar",
+      "groupIndex": 4,
+      "model": "small.en",
+      "recognizedDifferences": 1
+    },
+    {
+      "scene": "velzhar-outro",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "velzhar-outro",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "velzhar-outro",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "velzhar-outro",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-41",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-41",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-41",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-41",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-41",
+      "groupIndex": 4,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "korthaven",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "korthaven",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "korthaven",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "korthaven",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "korthaven",
+      "groupIndex": 4,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "korthaven",
+      "groupIndex": 5,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "korthaven-outro",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "korthaven-outro",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "korthaven-outro",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "korthaven-outro",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "korthaven-outro",
+      "groupIndex": 4,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-42",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-42",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-42",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-42",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "azravel",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 3
+    },
+    {
+      "scene": "azravel",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 1
+    },
+    {
+      "scene": "azravel",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "azravel",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "azravel",
+      "groupIndex": 4,
+      "model": "small.en",
+      "recognizedDifferences": 1
+    },
+    {
+      "scene": "azravel-outro",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "azravel-outro",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "azravel-outro",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "azravel-outro",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-43",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-43",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-43",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-43",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "threvask",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "threvask",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 1
+    },
+    {
+      "scene": "threvask",
+      "groupIndex": 2,
+      "model": "base.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "threvask",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "threvask",
+      "groupIndex": 4,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "threvask",
+      "groupIndex": 5,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "threvask-outro",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "threvask-outro",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 1
+    },
+    {
+      "scene": "threvask-outro",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "threvask-outro",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-44",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-44",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-44",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-44",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "level-44",
+      "groupIndex": 4,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "dorzheva",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 1
+    },
+    {
+      "scene": "dorzheva",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "dorzheva",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "dorzheva",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "dorzheva",
+      "groupIndex": 4,
+      "model": "base.en",
+      "recognizedDifferences": 2
+    },
+    {
+      "scene": "dorzheva-outro",
+      "groupIndex": 0,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "dorzheva-outro",
+      "groupIndex": 1,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    },
+    {
+      "scene": "dorzheva-outro",
+      "groupIndex": 2,
+      "model": "small.en",
+      "recognizedDifferences": 1
+    },
+    {
+      "scene": "dorzheva-outro",
+      "groupIndex": 3,
+      "model": "small.en",
+      "recognizedDifferences": 0
+    }
+  ],
+  "interSceneGaps": [
+    {
+      "previous": "level-40",
+      "next": "velzhar",
+      "speechEnd": 20.9,
+      "speechStart": 22.76,
+      "gap": 1.86,
+      "midpoint": 21.83
+    },
+    {
+      "previous": "velzhar",
+      "next": "velzhar-outro",
+      "speechEnd": 41.4,
+      "speechStart": 43.12,
+      "gap": 1.72,
+      "midpoint": 42.26
+    },
+    {
+      "previous": "velzhar-outro",
+      "next": "level-41",
+      "speechEnd": 61.1,
+      "speechStart": 62.72,
+      "gap": 1.62,
+      "midpoint": 61.91
+    },
+    {
+      "previous": "level-41",
+      "next": "korthaven",
+      "speechEnd": 80.26,
+      "speechStart": 82.16,
+      "gap": 1.9,
+      "midpoint": 81.21
+    },
+    {
+      "previous": "korthaven",
+      "next": "korthaven-outro",
+      "speechEnd": 101.08,
+      "speechStart": 102.56,
+      "gap": 1.48,
+      "midpoint": 101.82
+    },
+    {
+      "previous": "korthaven-outro",
+      "next": "level-42",
+      "speechEnd": 119.2,
+      "speechStart": 120.88,
+      "gap": 1.68,
+      "midpoint": 120.04
+    },
+    {
+      "previous": "level-42",
+      "next": "azravel",
+      "speechEnd": 134.72,
+      "speechStart": 136.54,
+      "gap": 1.82,
+      "midpoint": 135.63
+    },
+    {
+      "previous": "azravel",
+      "next": "azravel-outro",
+      "speechEnd": 153.6,
+      "speechStart": 155.02,
+      "gap": 1.42,
+      "midpoint": 154.31
+    },
+    {
+      "previous": "azravel-outro",
+      "next": "level-43",
+      "speechEnd": 170.78,
+      "speechStart": 172.0,
+      "gap": 1.22,
+      "midpoint": 171.39
+    },
+    {
+      "previous": "level-43",
+      "next": "threvask",
+      "speechEnd": 185.56,
+      "speechStart": 187.0,
+      "gap": 1.44,
+      "midpoint": 186.28
+    },
+    {
+      "previous": "threvask",
+      "next": "threvask-outro",
+      "speechEnd": 204.72,
+      "speechStart": 205.94,
+      "gap": 1.22,
+      "midpoint": 205.33
+    },
+    {
+      "previous": "threvask-outro",
+      "next": "level-44",
+      "speechEnd": 220.62,
+      "speechStart": 221.9,
+      "gap": 1.28,
+      "midpoint": 221.26
+    },
+    {
+      "previous": "level-44",
+      "next": "dorzheva",
+      "speechEnd": 237.78,
+      "speechStart": 239.10000000000002,
+      "gap": 1.32,
+      "midpoint": 238.44
+    },
+    {
+      "previous": "dorzheva",
+      "next": "dorzheva-outro",
+      "speechEnd": 257.46,
+      "speechStart": 258.8,
+      "gap": 1.34,
+      "midpoint": 258.13
+    }
+  ],
+  "wordsUnrecognizedByBothModels": [],
+  "independentOnly": true,
+  "allDurationsPositive": true,
+  "monotonicWithinScenes": true,
+  "humanListeningClaim": false
+}

@@ -1,0 +1,45 @@
+{
+  "sourceSha256": "b902127fa7936590175f84708eead8afb6d3c968b74ae9f7addce773571b183c",
+  "sandboxSessionId": "sbx_cpIByxyc9iAe9bjhoEQeJtZi1y5S",
+  "sourceTransferParts": 9,
+  "sourceBytes": 6196446,
+  "fullSourceSha256VerifiedInSandbox": true,
+  "asrTransfer": {
+    "parts": 41,
+    "encodedLength": 60080,
+    "archiveBytes": 45060,
+    "archiveSha256": "8e881e2ff437b7433b08eb6ac6c6257d17d6c5eb561d2ef8fdeaafdcb2dbf363",
+    "files": [
+      {
+        "name": "transcript-base.en.json",
+        "bytes": 134508,
+        "sha256": "ad88933225dc513af8e1cf5f76fc56be0eb4e03695c01848f4e15a38511811a3"
+      },
+      {
+        "name": "transcript-small.en.json",
+        "bytes": 134712,
+        "sha256": "bb7062594bd34d610918fde39bc5045257ffcb6e7b07f844ad52614cd8263875"
+      },
+      {
+        "name": "recognize_block09.py",
+        "bytes": 2799,
+        "sha256": "b056254d43840b5a7a102b88708b31cd486fcfcdbcf703d64d9e4433564c07ce"
+      }
+    ]
+  },
+  "archiveSha256Verified": true,
+  "allMemberHashesVerified": true,
+  "models": {
+    "base.en": {
+      "commandId": "cmd_31ebaab1502b472daa8c7edbb5d5",
+      "exitCode": 0,
+      "durationMs": 25431
+    },
+    "small.en": {
+      "commandId": "cmd_7bc3bfdbac054000bca891d836cf",
+      "exitCode": 0,
+      "durationMs": 73232
+    }
+  },
+  "personalHearingClaim": false
+}

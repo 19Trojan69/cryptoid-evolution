@@ -1,0 +1,286 @@
+{
+  "state": "media-gates-passed-human-hearing-open",
+  "sourceSha256": "b902127fa7936590175f84708eead8afb6d3c968b74ae9f7addce773571b183c",
+  "canonicalWords": 634,
+  "canonicalGroups": 70,
+  "mediaCount": 15,
+  "minimumSnrDb": 44.926896,
+  "humanListeningClaim": false,
+  "allRawOriginalPositiveAsrIntervalsProtected": true,
+  "originalPositiveAsrIntervalCount": 1274,
+  "rawZeroDurationEntriesPreserved": 2,
+  "docsFiles": [
+    {
+      "path": "identity.json",
+      "sha256": "453963086bd1ca1474900afdbbb0f83b7fd661ee393ff4d3d8183851af3f9d49",
+      "bytes": 806
+    },
+    {
+      "path": "canonical-map.json",
+      "sha256": "aa22b00b71326b052859736ed1ab39cfa662e0c7da9ba666d5860772ed8bd0e8",
+      "bytes": 93608
+    },
+    {
+      "path": "canonical-source-binding.json",
+      "sha256": "d684b35d1deed0df2656e99b440acb228e205a3e598642372694566aeba16d85",
+      "bytes": 644
+    },
+    {
+      "path": "user-text-map-proof.json",
+      "sha256": "b73c337ef0837101863f9a4126ecf79ebda764f537e0334b88db78410d501e7c",
+      "bytes": 362
+    },
+    {
+      "path": "source-signal-analysis.json",
+      "sha256": "e1c063e1a7d6add5e2a798dd507ea8cacc9bcd6c800ef3272e63b84f84896915",
+      "bytes": 460
+    },
+    {
+      "path": "asr-provenance-receipt.json",
+      "sha256": "9826681b1a71bf707a43855a4ab207a1d2ad136a52d646910b2050980d8f96c9",
+      "bytes": 3372
+    },
+    {
+      "path": "recognize_block09.py",
+      "sha256": "b056254d43840b5a7a102b88708b31cd486fcfcdbcf703d64d9e4433564c07ce",
+      "bytes": 2799
+    },
+    {
+      "path": "transcript-base.en.json",
+      "sha256": "ad88933225dc513af8e1cf5f76fc56be0eb4e03695c01848f4e15a38511811a3",
+      "bytes": 134508
+    },
+    {
+      "path": "transcript-small.en.json",
+      "sha256": "bb7062594bd34d610918fde39bc5045257ffcb6e7b07f844ad52614cd8263875",
+      "bytes": 134712
+    },
+    {
+      "path": "alignment.json",
+      "sha256": "cf80e83ff38530e6151a492e545be2d6da381917baba5b6bd0bb0ca37836fdea",
+      "bytes": 155732
+    },
+    {
+      "path": "alignment-alias-proof.json",
+      "sha256": "e283334d5b39c7b2ea48f9bf6669058f7437fc9369d38f23b8c2bc6fa606b2f2",
+      "bytes": 330
+    },
+    {
+      "path": "alignment/alignment.json",
+      "sha256": "cf80e83ff38530e6151a492e545be2d6da381917baba5b6bd0bb0ca37836fdea",
+      "bytes": 155732
+    },
+    {
+      "path": "alignment/alignment-report.json",
+      "sha256": "868603bd3a81c23ccb9c85992da5128769fb616dbae021e40f51491b221c2459",
+      "bytes": 11875
+    },
+    {
+      "path": "alignment/asr-comparison.json",
+      "sha256": "0bf935a13b999087a68853a4181377d92cf22f4b53dc65b8149f5053db017703",
+      "bytes": 13821
+    },
+    {
+      "path": "alignment/mapped-models.json",
+      "sha256": "e4fc705274888e80fbabd287afe3776773485d451e0daa3949edd28981ef0119",
+      "bytes": 433537
+    },
+    {
+      "path": "boundary-envelopes.json",
+      "sha256": "2fc33a96e96049c4489cdbf2078c8e56edc877712387c4e9a91bab832a31dfa6",
+      "bytes": 44214
+    },
+    {
+      "path": "raw-asr-scene-assignments.json",
+      "sha256": "933ef5838d3dd2e350a70c5b33ee8190185bb7e994cb2826120ae5c7c1b40fe2",
+      "bytes": 368104
+    },
+    {
+      "path": "raw-asr-guard-negative-control.json",
+      "sha256": "c3a5dd4df7c1d24eb0f27cff2ba3e5777fd2f0edc749feaf1857eb5446a2f590",
+      "bytes": 484
+    },
+    {
+      "path": "prefreeze-guard-repair-history.json",
+      "sha256": "79dc85be649056de7daef29e43f1f3c7b1e3921e19ef4741afd36b405daf3802",
+      "bytes": 1959
+    },
+    {
+      "path": "additional-asr-context-review.json",
+      "sha256": "b0083c46f0bb3b5a61de051d8fe36dab173a12662cfb843f63a8722e66f440dd",
+      "bytes": 11571
+    },
+    {
+      "path": "ending-review.json",
+      "sha256": "c74e731f13485acdc67657d0bd052836194451eac238504720eca6e233ca10fa",
+      "bytes": 6444
+    },
+    {
+      "path": "interval-plan.json",
+      "sha256": "65dea6a71c9e9c544c7fa1e7375f1fd9731a9c58ce3900f88c3768d6909a8e57",
+      "bytes": 13471
+    },
+    {
+      "path": "hearing-flags.json",
+      "sha256": "53a05cd8680fdd4ffeac2e8bee73b79d4f3f1220bb2e40d802adde2992644669",
+      "bytes": 27906
+    },
+    {
+      "path": "rendered/media-manifest.json",
+      "sha256": "a14395847d5064e7c91210132f747d057faabeeba3bdcb40a8e122419108d32f",
+      "bytes": 16642
+    },
+    {
+      "path": "rendered/runtime-campaign-updates.json",
+      "sha256": "445e3ab741a6710ec6b1109e58c98761fa11b250058f9a346dd17df507bfdd3b",
+      "bytes": 81325
+    },
+    {
+      "path": "rendered/media-verification.json",
+      "sha256": "9cb2397a207b4fff1babf738c186777023cb4c41f2959e6ce5cf8df31d460cef",
+      "bytes": 419264
+    },
+    {
+      "path": "AUDIO-PREPARATION.md",
+      "sha256": "e31ce4bb4f6bcc4be9c819479ad2409fc18e5be6fd59af8daa0fe8e7d55635dc",
+      "bytes": 3323
+    },
+    {
+      "path": "tools/align_source.py",
+      "sha256": "2a907d8d3c9901dd8070ff77c6632a401307544d393a90a7a26858381afd760f",
+      "bytes": 15921
+    },
+    {
+      "path": "tools/derive_evidence.py",
+      "sha256": "6fa8149dc5192fac4295f7dad51cc920e43b0fbbf03b63e4f84411802818ec85",
+      "bytes": 9098
+    },
+    {
+      "path": "tools/plan_intervals.py",
+      "sha256": "33ee2e930cce5f37e40b21271163457c3ac4d923094dad53d9c3794bf96c5bac",
+      "bytes": 9900
+    },
+    {
+      "path": "tools/render_media.py",
+      "sha256": "346ba5b7e2fce90c536c7c2fc35210e86a4513abbbe18a1f59589c97cf2d6bfc",
+      "bytes": 10359
+    },
+    {
+      "path": "tools/verify_media.py",
+      "sha256": "3204aaffdacc309c868c902235111e3e8d3c1adb6eb2c91f26760a1d5441fe72",
+      "bytes": 22223
+    },
+    {
+      "path": "requirements.lock.txt",
+      "sha256": "26db8532df165d04d30bb83a2ed6fb36172c0d6817e2d5be7880bfa8df0b8d3d",
+      "bytes": 127
+    },
+    {
+      "path": "audio/asr-transfer-receipt.json",
+      "sha256": "2c465cc837632b3291601d1bf72929c5f90e8bdc489e898f0104e55be058a79b",
+      "bytes": 1329
+    },
+    {
+      "path": "audio/first-render-before-raw-extra-guard-refinement/preservation-receipt.json",
+      "sha256": "f70d40f7a20a7913947e3db4daaea7a765d69f5c7e7dbb97508d5debcb0485ba",
+      "bytes": 552
+    },
+    {
+      "path": "audio/first-render-before-raw-extra-guard-refinement/identity.json",
+      "sha256": "453963086bd1ca1474900afdbbb0f83b7fd661ee393ff4d3d8183851af3f9d49",
+      "bytes": 806
+    },
+    {
+      "path": "audio/first-render-before-raw-extra-guard-refinement/boundary-envelopes.json",
+      "sha256": "2179d4c4a3e2aa9a52dff0540e7b1f8160b4b33f198ab1c54ec53d3f55f9bf85",
+      "bytes": 18105
+    },
+    {
+      "path": "audio/first-render-before-raw-extra-guard-refinement/ending-review.json",
+      "sha256": "363c089dcb52c22849ad644df5e6af69dea9595b0a2443b0b013eb63aeb9be56",
+      "bytes": 4923
+    },
+    {
+      "path": "audio/first-render-before-raw-extra-guard-refinement/interval-plan.json",
+      "sha256": "1c35c25dd784db257b5dfd1bf4c4986855d65a9497765a6a005764815d1a3ca9",
+      "bytes": 13471
+    },
+    {
+      "path": "audio/first-render-before-raw-extra-guard-refinement/hearing-flags.json",
+      "sha256": "0526877334e8c8ddec2416b6434c5e45d2b96b36a74cfb0ade5075d0a71a54a3",
+      "bytes": 27512
+    },
+    {
+      "path": "audio/first-render-before-raw-extra-guard-refinement/rendered/media-manifest.json",
+      "sha256": "00f32a68a32f60815e0f9b1850e83e4e5c121765818f761a8b56d911a70de8a8",
+      "bytes": 16642
+    },
+    {
+      "path": "audio/first-render-before-raw-extra-guard-refinement/rendered/media-verification.json",
+      "sha256": "6ecff09c962ce97af71a09c6d8827c73954c6eb4e88a287bae44301b7331bea7",
+      "bytes": 16816
+    },
+    {
+      "path": "audio/first-render-before-raw-extra-guard-refinement/rendered/runtime-campaign-updates.json",
+      "sha256": "ddd4b53cb0003a7ebcc0e87ae6f1a4a2c9843069a78ee7630e6ac9973420858a",
+      "bytes": 81329
+    },
+    {
+      "path": "review/initial-source-independent-review.json",
+      "sha256": "3546030ccb7fd70f203ce37d361040500e66fc1ae852a37238d247b1bbf7a160",
+      "bytes": 1505
+    },
+    {
+      "path": "review/text-map-independent-review.json",
+      "sha256": "deb2159e87acfe35d012019bb99de10b60a597d007d1c19bac6bee3389e8caa3",
+      "bytes": 5159
+    },
+    {
+      "path": "review/additional-raw-ASR-independent-context-review.json",
+      "sha256": "91249be486fca3b7a71ccafe345aea6338db30d6552f307d48462268b289c542",
+      "bytes": 4173
+    },
+    {
+      "path": "review/independent-media-verification-before-raw-envelope-extension.json",
+      "sha256": "6ecff09c962ce97af71a09c6d8827c73954c6eb4e88a287bae44301b7331bea7",
+      "bytes": 16816
+    },
+    {
+      "path": "review/independent-media-verification.json",
+      "sha256": "15f2f369bd5318be8d75034b5613cfd1be5420670a8ded4f6f3138ee1122ba7c",
+      "bytes": 16816
+    },
+    {
+      "path": "review/all-raw-word-guards-independent-review.json",
+      "sha256": "71d20709af5f12292c4d1868a52d13d4c4ee2243f57ec782130d24a8eacfab1e",
+      "bytes": 5609
+    },
+    {
+      "path": "review/raw-guard-repair-independent-review.json",
+      "sha256": "035188a106d6c5b83f0fa289b4a0c55f81ba44d49929ea5333448c28b2a2acc3",
+      "bytes": 689
+    },
+    {
+      "path": "review/final-audio-input-independent-review.json",
+      "sha256": "823c7226ca894eb33adf15efa7879c283955132e9808fd8b14f16a6671227c30",
+      "bytes": 2860
+    },
+    {
+      "path": "review/check_all_raw_word_guards.py",
+      "sha256": "be343a4ca60ba9a9e9337c1ae368c1c17b3205e3856fa5dc0e0b634828f1dfee",
+      "bytes": 6718
+    },
+    {
+      "path": "review/verify_media_independent.py",
+      "sha256": "113e35af7468218ae6ee2c25bbe438a0b603d26a3a72354180f1886df11df4a5",
+      "bytes": 18476
+    }
+  ],
+  "independentAudioInputReviewPassed": true,
+  "independentFinalAudioReviewSha256": "823c7226ca894eb33adf15efa7879c283955132e9808fd8b14f16a6671227c30",
+  "allOriginalSourceFramesRetained": true,
+  "allOriginalRawPositiveIntervalGuardsAtLeast350ms": true,
+  "priorMappedOnlyAttemptPreserved": true,
+  "finalManifestSha256": "a14395847d5064e7c91210132f747d057faabeeba3bdcb40a8e122419108d32f",
+  "personalHearingApproval": false
+}
