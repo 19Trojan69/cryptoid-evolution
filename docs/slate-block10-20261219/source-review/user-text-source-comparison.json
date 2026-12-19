@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "recordedAtUtc": "2026-12-19T08:20:29.116777+00:00",
+  "sourceTextFile": "user-supplied-text.txt",
+  "userFileRawSha256": "009dce816bdea9410fc30079a06d106d29c43ad9c8cdbbaf1a99f2ad061c3f31",
+  "userFileLiteralOrigin": "Root coordinator copied the current supplied message with exact Unicode and paragraph lines; this agent compares that immutable local file.",
+  "block": 10,
+  "scenes": 12,
+  "words": 529,
+  "groups": 58,
+  "sourceBinding": {
+    "sourcePath": "frontend/src/pages/story/robotCampaign.json",
+    "publishedCommit": "806105fc91a718b345decdf62e9930a5712e1f42",
+    "publishedTree": "30b35685534f2a60044b821126c248fe80801096",
+    "baselineSnapshotSha256": "1ed1f4156a589da6eab88f1da6959b5edce2306d6d6a9efe81ffa6f89e3bba20",
+    "baselineSourceGitBlob": "9070ca6f64dd4ec3defcfd6a1562cb307d853c0b",
+    "canonicalSnapshotSha256": "5101afd4a5b6a4027456d0ae57b341b8c5a4770c000b70d0c056ef77f406e214",
+    "userSuppliedTextSha256": "009dce816bdea9410fc30079a06d106d29c43ad9c8cdbbaf1a99f2ad061c3f31",
+    "sceneCount": 12,
+    "canonicalWordCount": 529,
+    "canonicalGroupCount": 58,
+    "all12SourceTextsAndGroupKindsPreserved": true,
+    "referenceTimingsAreOldPublishedOnly": true,
+    "newAlignmentNotInferredFromOldTimings": true,
+    "freshStudioRevision": 11,
+    "freshStudioSnapshotSha256": "18230c4257b277f6d120a9d90c4fecf5fb3474160c59600a3a71211ff8d13a3a",
+    "baselineReceiptSha256": "cdcb24cf44d712664a01e798b406dda83c9dfd7191f2aaf3fa6230455d072586",
+    "previousQualifiedCandidateManifestSha256": "6821ca5587b6ea186050327c7d1744bcdccb1ab173bee921da3ff8e3cddf70d1",
+    "previousActualMergeReceiptSha256": "f399337c1b585093a5edd5fd96e146262395a474dd0f029d5e0c33fa9348dbeb",
+    "previousIndependentGateSha256": "f89d70778dcb879435e4d7fb99fd7deafc53586c0dbb013fa5e35c8230489434",
+    "previousGateReceiptHashesRechecked": 20,
+    "exactSuppliedTextComparisonPerformed": true,
+    "unicodeNormalizationApplied": false,
+    "spokenWordEqualityClaim": false,
+    "personalHearingClaim": false,
+    "freshNativeBaselineCommitReceiptSha256": "75861ca115bd112df92459ae68fca1a86871609ac6e2f108c578e271ad733990",
+    "freshNativeCommitAndTreeExactlyMatch": true
+  },
+  "rows": [
+    {
+      "slate": 132,
+      "scene": "level-45",
+      "level": 45,
+      "kind": "briefing",
+      "textSha256": "26ae2bb4bfc38c00f5c472619645f80b06cc45fcff1cf5ee63251434569b3110",
+      "words": 47,
+      "groups": 5,
+      "exactUserParagraphStudioAndPublishedSourceMatch": true,
+      "exactUnicodeWordsAndGroupBoundariesMatch": true,
+      "groupKinds": [
+        "story",
+        "story",
+        "story",
+        "story",
+        "order"
+      ],
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 133,
+      "scene": "vezrakh",
+      "level": 45,
+      "kind": "intro",
+      "textSha256": "d4d4f0f0f645851ed00c1e74cd73d7671462c670784031d1a83e46cd4c427fea",
+      "words": 46,
+      "groups": 6,
+      "exactUserParagraphStudioAndPublishedSourceMatch": true,
+      "exactUnicodeWordsAndGroupBoundariesMatch": true,
+      "groupKinds": [
+        "story",
+        "contact",
+        "story",
+        "story",
+        "story",
+        "order"
+      ],
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 134,
+      "scene": "vezrakh-outro",
+      "level": 45,
+      "kind": "outro",
+      "textSha256": "aa8b4dff111df0a9aee6c6d4f5569e44f740058b4793b1be241c4a3c1eaece88",
+      "words": 49,
+      "groups": 5,
+      "exactUserParagraphStudioAndPublishedSourceMatch": true,
+      "exactUnicodeWordsAndGroupBoundariesMatch": true,
+      "groupKinds": [
+        "contact",
+        "story",
+        "story",
+        "story",
+        "story"
+      ],
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 135,
+      "scene": "level-46",
+      "level": 46,
+      "kind": "briefing",
+      "textSha256": "1a68a8021ce6db7cb41e8a68274d4413a938ea573539462c15a945f2f5172614",
+      "words": 45,
+      "groups": 5,
+      "exactUserParagraphStudioAndPublishedSourceMatch": true,
+      "exactUnicodeWordsAndGroupBoundariesMatch": true,
+      "groupKinds": [
+        "story",
+        "story",
+        "story",
+        "story",
+        "order"
+      ],
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 136,
+      "scene": "orzhaven",
+      "level": 46,
+      "kind": "intro",
+      "textSha256": "86b24f6806e7880f3790394feb7cd20084034f95fb411966331de20a3bd6ef25",
+      "words": 44,
+      "groups": 5,
+      "exactUserParagraphStudioAndPublishedSourceMatch": true,
+      "exactUnicodeWordsAndGroupBoundariesMatch": true,
+      "groupKinds": [
+        "contact",
+        "story",
+        "story",
+        "story",
+        "order"
+      ],
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 137,
+      "scene": "orzhaven-outro",
+      "level": 46,
+      "kind": "outro",
+      "textSha256": "d03aabdd67c2e488fb9391916eb972485f10bfdee175498a0016128fba81e022",
+      "words": 37,
+      "groups": 4,
+      "exactUserParagraphStudioAndPublishedSourceMatch": true,
+      "exactUnicodeWordsAndGroupBoundariesMatch": true,
+      "groupKinds": [
+        "contact",
+        "story",
+        "story",
+        "story"
+      ],
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 138,
+      "scene": "level-47",
+      "level": 47,
+      "kind": "briefing",
+      "textSha256": "cc3ae168c5f1d250af6946678ed1371fc0f40d5d68f095720290b8da50d5fb07",
+      "words": 42,
+      "groups": 5,
+      "exactUserParagraphStudioAndPublishedSourceMatch": true,
+      "exactUnicodeWordsAndGroupBoundariesMatch": true,
+      "groupKinds": [
+        "story",
+        "story",
+        "story",
+        "story",
+        "order"
+      ],
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 139,
+      "scene": "keldroth",
+      "level": 47,
+      "kind": "intro",
+      "textSha256": "020f9fbf7817eb6a3819b891a99f5417ac5d37a53fbd16313037923507f1f7d8",
+      "words": 43,
+      "groups": 6,
+      "exactUserParagraphStudioAndPublishedSourceMatch": true,
+      "exactUnicodeWordsAndGroupBoundariesMatch": true,
+      "groupKinds": [
+        "story",
+        "contact",
+        "story",
+        "story",
+        "story",
+        "order"
+      ],
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 140,
+      "scene": "keldroth-outro",
+      "level": 47,
+      "kind": "outro",
+      "textSha256": "402606444e2148cd8196fec36cfe8539379fdb79706c1001f66cf8042a55518c",
+      "words": 45,
+      "groups": 4,
+      "exactUserParagraphStudioAndPublishedSourceMatch": true,
+      "exactUnicodeWordsAndGroupBoundariesMatch": true,
+      "groupKinds": [
+        "contact",
+        "story",
+        "story",
+        "story"
+      ],
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 141,
+      "scene": "level-48",
+      "level": 48,
+      "kind": "briefing",
+      "textSha256": "7a6daddf966101c0f7aa3a2a98d61854f979aac69165b032712f28599656e4b0",
+      "words": 45,
+      "groups": 4,
+      "exactUserParagraphStudioAndPublishedSourceMatch": true,
+      "exactUnicodeWordsAndGroupBoundariesMatch": true,
+      "groupKinds": [
+        "story",
+        "story",
+        "story",
+        "order"
+      ],
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 142,
+      "scene": "zhavrek",
+      "level": 48,
+      "kind": "intro",
+      "textSha256": "fd3bbc02a430060088381fcff79e9881541d48567bab52daa3f0020aae05551b",
+      "words": 41,
+      "groups": 5,
+      "exactUserParagraphStudioAndPublishedSourceMatch": true,
+      "exactUnicodeWordsAndGroupBoundariesMatch": true,
+      "groupKinds": [
+        "contact",
+        "story",
+        "story",
+        "story",
+        "order"
+      ],
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 143,
+      "scene": "zhavrek-outro",
+      "level": 48,
+      "kind": "outro",
+      "textSha256": "725d2b8e7e49337dabe24f0b98c448d2a59501e8ec59d37d29fab18cc1ac03a3",
+      "words": 45,
+      "groups": 4,
+      "exactUserParagraphStudioAndPublishedSourceMatch": true,
+      "exactUnicodeWordsAndGroupBoundariesMatch": true,
+      "groupKinds": [
+        "contact",
+        "story",
+        "story",
+        "story"
+      ],
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    }
+  ],
+  "noNewAudioTimingProduced": true,
+  "oldPublishedTimingReferenceOnly": true,
+  "personalHearingClaim": false,
+  "spokenWordEqualityClaim": false,
+  "limitations": [
+    "Written-text source comparison does not prove audible word equality or audio timing.",
+    "Fresh state is revision11 at the recorded observation; later writes must reread current state and preserve personal fields.",
+    "Existing expected-text artifacts describe the earlier audio-only intake and are superseded by this supplied-text binding."
+  ]
+}

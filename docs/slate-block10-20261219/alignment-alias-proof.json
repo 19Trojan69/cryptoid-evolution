@@ -1,0 +1,8 @@
+{
+  "canonicalAlignmentPath": "alignment/alignment.json",
+  "aliasPath": "alignment.json",
+  "sha256": "dad362c5e7e085a1e52f4d8af7f04fef729e3ceecf8d50dda77fff7c6e86bca3",
+  "byteIdentical": true,
+  "origin": "Actual accepted58groupalignment;57originalgroups+1canonical-assistedDTWgroup",
+  "humanListeningClaim": false
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb",
+  "additionalRawObservations": 0,
+  "additionalUniqueCanonicalHints": 0,
+  "mappedRawRecognitionRows": 30,
+  "uniqueCanonicalHintGroups": 18,
+  "bothModelsNonExactWordPositions": 12,
+  "allOriginalAdditionalRawWordsPreserved": true,
+  "rawTimesChanged": false,
+  "allRowsLinkToExistingPriorityHint": true,
+  "machineContextClassificationDoesNotProveSpokenEquality": true,
+  "humanListeningClaim": false,
+  "rows": []
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "blockingFindings": [],
+  "purpose": "Prospective bounded group43 global-path blocker adapter review, pending real acoustic measurement and actual alignment",
+  "reviewedAtUtc": "2026-12-19T08:29:35.481152+00:00",
+  "baseAlignerSha256": "54359de9bacd3647fccf440d0589961aea4577ffedcfa4605ef02ff8e9b970db",
+  "adapterSha256": "6cd74df46e57c304c17f983c999e4365abcf0af61a82bcae09424295ec49c614",
+  "exactDiffSha256": "caa668f89b0fcdcae43e02c03acdda2e862197323db1397d89eb93616b4c76c4",
+  "preservedOriginalGlobalPathDiagnosticSha256": "adb308bfe11cdc89d8d988fd8471fc6a96eaee2176f96485fdcb63981aaec8ca",
+  "scopeOnlyNewOptionalDiagnosticArgumentAndGuardedBlockedGroupBranch": true,
+  "remainingWholeProgramAstExactAfterRemovingNarrowBranch": true,
+  "sourceBoundDiagnosticRequired": true,
+  "exactCurrentPreviousCanonicalAndOptionEqualityRequired": true,
+  "narrowScope": {
+    "globalGroupIndex": 43,
+    "scene": "keldroth-outro",
+    "groupIndex": 2,
+    "slate": 140
+  },
+  "allRecordedReachablePreviousStatesActuallyOverlapEveryCurrentIndependentOption": true,
+  "recordedPreviousOptions": 1,
+  "recordedCurrentOptions": 1,
+  "actualPreviousLastSpeechEnd": 173.88,
+  "badLocalCurrentFirstStart": 173.44,
+  "preservedFailureCause": "Both recognizers render everyone as one token; current locallypositive base mapping borrows preceding stock/stuck interval and cannot follow the actual previousgroup endpoint.",
+  "globalMonotonicPathSelectionUnchanged": true,
+  "supplementalPositiveDurationAndGroupMonotonicChecksUnchanged": true,
+  "fourIndependentWordTimesMustMatchOriginalMappedEqualWords": true,
+  "rawRecognitionStreamsUnchanged": true,
+  "arbitraryInterpolation": false,
+  "renderApproval": false,
+  "actualAcousticMeasurementAccepted": false,
+  "scriptOrAlignmentExecutionByReviewer": false,
+  "personalHearingClaim": false,
+  "limitations": [
+    "Actual two-target acoustic measurements, supplement provenance/hashes, complete new positive monotonic path and unchanged raw350ms/source/SNR/fade checks still required.",
+    "Diagnostic reachability is independently checked against the retained actual diagnostic; its instrumented producer changes only writing the failure before the original assertion."
+  ]
+}

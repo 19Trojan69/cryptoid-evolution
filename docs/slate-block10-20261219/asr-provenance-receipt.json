@@ -1,0 +1,121 @@
+{
+  "sourceSha256": "22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb",
+  "recognizerSha256": "1186bfba154229411374d94b39f18c72241acb91662ecd282f3aaa85bbda2a64",
+  "sourceTransferReceiptSha256": "28e9d7c9bf6772a5fb1d759cfe5989c139b707921eeb761f53ab3a27000e87d0",
+  "bothModelsSameExactSource": true,
+  "fullOriginalTranscriptsRetained": true,
+  "canonicalTextProvidedToRecognition": false,
+  "initialPrompt": null,
+  "hotwords": null,
+  "modelDownloads": 0,
+  "cachedModelFilesReused": true,
+  "models": {
+    "base.en": {
+      "repo": "Systran/faster-whisper-base.en",
+      "revision": "3d3d5dee26484f91867d81cb899cfcf72b96be6c",
+      "device": "cpu",
+      "computeType": "int8",
+      "cpuThreads": 2,
+      "beamSize": 5,
+      "temperature": 0,
+      "vadFilter": false,
+      "wordTimestamps": true,
+      "elapsedSeconds": 14.61093020439148,
+      "modelFiles": {
+        "vocabulary.txt": {
+          "sha256": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf",
+          "bytes": 422309
+        },
+        "tokenizer.json": {
+          "sha256": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df",
+          "bytes": 2128466
+        },
+        "config.json": {
+          "sha256": "f3bc3821e9fc76a27bae538e11ae5b677dcdd352b4600429ce7951d398569aeb",
+          "bytes": 2227
+        },
+        "model.bin": {
+          "sha256": "2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef",
+          "bytes": 145216508
+        }
+      },
+      "versions": {
+        "faster-whisper": "1.2.1",
+        "ctranslate2": "4.9.3",
+        "huggingface-hub": "2.8.0",
+        "numpy": "2.5.5",
+        "tokenizers": "0.23.3",
+        "av": "19.1.0",
+        "onnxruntime": "1.32.0"
+      },
+      "transcriptSha256": "3117204f35041eb99b4b454b9fb7989437ce319fd298d4a502b48c00cfc97310",
+      "recognizedWords": 529,
+      "nativeCommandId": "cmd_fa1a8a45edca4b139e8091f2e29d",
+      "nativeExitCode": 0
+    },
+    "small.en": {
+      "repo": "Systran/faster-whisper-small.en",
+      "revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+      "device": "cpu",
+      "computeType": "int8",
+      "cpuThreads": 2,
+      "beamSize": 5,
+      "temperature": 0,
+      "vadFilter": false,
+      "wordTimestamps": true,
+      "elapsedSeconds": 39.786959171295166,
+      "modelFiles": {
+        "vocabulary.txt": {
+          "sha256": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf",
+          "bytes": 422309
+        },
+        "config.json": {
+          "sha256": "666a9605530ac1f61fa8177f3702b4dacec9966749e42610839fcc32661d5fae",
+          "bytes": 2657
+        },
+        "tokenizer.json": {
+          "sha256": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df",
+          "bytes": 2128466
+        },
+        "model.bin": {
+          "sha256": "62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a",
+          "bytes": 483545366
+        }
+      },
+      "versions": {
+        "faster-whisper": "1.2.1",
+        "ctranslate2": "4.9.3",
+        "huggingface-hub": "2.8.0",
+        "numpy": "2.5.5",
+        "tokenizers": "0.23.3",
+        "av": "19.1.0",
+        "onnxruntime": "1.32.0"
+      },
+      "transcriptSha256": "e48d980c26b5df5c7ae04ca04e66fc44b92aaac55621b6c89fd896aee89f4336",
+      "recognizedWords": 531,
+      "nativeCommandId": "cmd_2b8bc1bba27e4ac7aeafea53a87c",
+      "nativeExitCode": 0
+    }
+  },
+  "asrReruns": 0,
+  "cropsOrCanonicalAssistanceUsed": true,
+  "supplementalAcousticAlignment": {
+    "canonicalTextProvided": true,
+    "independentRecognition": false,
+    "actualAcousticMeasurements": 2,
+    "initialHybridGuardFailed": true,
+    "acceptedContextMeasurementGroups": 1,
+    "assistedWords": 6,
+    "measurementPath": "audio/supplement/group43-context-original-acoustic-measurement.json",
+    "measurementSha256": "c8914cce1260f4ebfe4b3a83343496378d66427f1a299c81e612bb2d41521255",
+    "evidencePath": "alignment/group43-acoustic-evidence.json",
+    "evidenceSha256": "551775eeedc8ba6a2f78b643b14f16917d1b88efe8b47adeb668fdf96171f501",
+    "allOther57GroupsOriginalModelIntervals": true,
+    "firstFailedMeasurementRawPath": "audio/supplement/group43-original-acoustic-measurement.json",
+    "firstFailedMeasurementRawSha256": "bd9f0635c56ea9a3e413db76ab895334829472ef3bf6af344bcf42e8d9a2a126",
+    "arbitraryInterpolation": false,
+    "originalRawTranscriptsModified": false
+  },
+  "personalHearingClaim": false,
+  "physicalDeviceClaim": false
+}

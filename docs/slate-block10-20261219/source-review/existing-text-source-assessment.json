@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-19T08:17:24.279842+00:00",
+  "scope": "Read-only local source assessment and provisional extraction",
+  "passedExistingTextComparison": true,
+  "canonicalSpeechApproval": false,
+  "all12StoredStudioTextsEqualSource": true,
+  "sourceCampaignFrozenBlobVerified": true,
+  "existingExpectedMapSha256": "e2def8e8b6cf5e37e8310f523525ecec86c117457e467c5054c26fc085ab92b7",
+  "existingExpectedTextSha256": "009dce816bdea9410fc30079a06d106d29c43ad9c8cdbbaf1a99f2ad061c3f31",
+  "existingExpectedWords": 529,
+  "existingExpectedGroups": 58,
+  "provenance": {
+    "schemaVersion": 1,
+    "purpose": "Provisional existing expected text for prompt-free ASR comparison; NOT new user-supplied text or approval of spoken content",
+    "block": 10,
+    "firstSlate": 132,
+    "lastSlate": 143,
+    "firstLevel": 45,
+    "lastLevel": 48,
+    "repositoryPath": "frontend/src/pages/story/robotCampaign.json",
+    "localSourcePath": "block09/product-source/frontend/src/pages/story/robotCampaign.json",
+    "sourceCampaignSha256": "1ed1f4156a589da6eab88f1da6959b5edce2306d6d6a9efe81ffa6f89e3bba20",
+    "sourceCampaignGitBlob": "9070ca6f64dd4ec3defcfd6a1562cb307d853c0b",
+    "acceptedCandidateCommit": "cbacd582f96044573943f99831afaa09c85d231e",
+    "acceptedCandidateTree": "30b35685534f2a60044b821126c248fe80801096",
+    "publishedBaselineCommit": "806105fc91a718b345decdf62e9930a5712e1f42",
+    "frozenManifestSha256": "6821ca5587b6ea186050327c7d1744bcdccb1ab173bee921da3ff8e3cddf70d1",
+    "sourceCampaignFrozenBlobVerified": true,
+    "observedSavedStudioRevision": 11,
+    "observedSavedStudioSnapshotSha256": "eaa0a065c3db2bf8fecc1dee61fb2c3908633968f12fccec6f8c016ad95e9d5d",
+    "freshStudioReadByThisAgent": false,
+    "newUserTextSuppliedInThisTurn": false,
+    "newRecordingCompared": false,
+    "newTimingDerived": false,
+    "personalHearingClaim": false,
+    "oldTimingReuseForNewAudioAllowed": false,
+    "counts": {
+      "scenes": 12,
+      "levels": 4,
+      "words": 529,
+      "groups": 58
+    },
+    "scenes": []
+  },
+  "limitations": [
+    "Saved Studio revision11 is historical; parent must check fresh state before writes.",
+    "All12 texts originated in an older repository snapshot and are marked expected, not heard/approved wording.",
+    "This turn supplies only audio; no new written text has been observed by this agent.",
+    "No transcription/audio comparison has been run by this agent.",
+    "Old timings are reference-only and must not define new segmentation or speech rate."
+  ]
+}
