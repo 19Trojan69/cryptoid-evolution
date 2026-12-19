@@ -67,6 +67,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/slate-block09-testnet-20261219": false,
       "codex/slate-block08-testnet-20261218": false,
       "codex/slate-block07-testnet-20261218": false,
       "codex/slate-block06-testnet-20261217": false,
