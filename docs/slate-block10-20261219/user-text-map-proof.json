@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "sourceTextSha256": "009dce816bdea9410fc30079a06d106d29c43ad9c8cdbbaf1a99f2ad061c3f31",
+  "canonicalSnapshotSha256": "5101afd4a5b6a4027456d0ae57b341b8c5a4770c000b70d0c056ef77f406e214",
+  "sceneCount": 12,
+  "groupCount": 58,
+  "wordCount": 529,
+  "all12ParagraphsAndAll58SentenceGroupsExactlyMatch": true,
+  "unicodeNormalizationApplied": false,
+  "personalHearingClaim": false
+}

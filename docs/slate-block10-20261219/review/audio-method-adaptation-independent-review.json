@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "blockingFindings": [],
+  "purpose": "Prospective independent static recipe review before rendering; no current media acceptance or root render authorization implied",
+  "reviewedAtUtc": "2026-12-19T08:23:39.263174+00:00",
+  "block": 10,
+  "sourceSha256": "22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb",
+  "sourceFrames": 11616000,
+  "sourceDurationSeconds": 242,
+  "canonicalMapSha256": "5101afd4a5b6a4027456d0ae57b341b8c5a4770c000b70d0c056ef77f406e214",
+  "files": [
+    {
+      "path": "tools/align_source.py",
+      "sha256": "54359de9bacd3647fccf440d0589961aea4577ffedcfa4605ef02ff8e9b970db",
+      "priorPath": "block09/tools/align_source.py",
+      "priorSha256": "2a907d8d3c9901dd8070ff77c6632a401307544d393a90a7a26858381afd760f",
+      "diffSha256": "6062d392fd7d413e49264847039f7b81e42b5e115a13c7c05f2e6a5d713973eb",
+      "onlyConstantOrDocumentationChanges": true
+    },
+    {
+      "path": "tools/derive_evidence.py",
+      "sha256": "716c26d21bcef6a5e5fd87d51036c5558e9ceb1852ff36c055d011b2ad12e118",
+      "priorPath": "block09/tools/derive_evidence.py",
+      "priorSha256": "6fa8149dc5192fac4295f7dad51cc920e43b0fbbf03b63e4f84411802818ec85",
+      "diffSha256": "3f20c9a3fe976bd2cfee5a2ce51b417c41f74edebefd6cf640d33af2a787a9ef",
+      "onlyConstantOrDocumentationChanges": true
+    },
+    {
+      "path": "tools/plan_intervals.py",
+      "sha256": "7caa74e0edb023e11283067e66188fb116af1272c56ae130c0b4b30d58b69c0f",
+      "priorPath": "block09/tools/plan_intervals.py",
+      "priorSha256": "33ee2e930cce5f37e40b21271163457c3ac4d923094dad53d9c3794bf96c5bac",
+      "diffSha256": "23b19f4338e35299e6d6671a7a5e55537922b30d118a0dab4840a460404153b9",
+      "onlyConstantOrDocumentationChanges": true
+    },
+    {
+      "path": "tools/render_media.py",
+      "sha256": "5bb2c5de269d279b1057a327ca9d1f6ce62eabbe76c1fe0b276a86b695e05294",
+      "priorPath": "block09/tools/render_media.py",
+      "priorSha256": "346ba5b7e2fce90c536c7c2fc35210e86a4513abbbe18a1f59589c97cf2d6bfc",
+      "diffSha256": "171d684ce9406952ff9f7e453a5a7483845b0ddba077766a38e084049a967832",
+      "onlyConstantOrDocumentationChanges": true
+    },
+    {
+      "path": "tools/verify_media.py",
+      "sha256": "0c820f81cf64fb4f5f6f55bc1c3bd442ec38dcf308311cbb4dec18ec9d248059",
+      "priorPath": "block09/tools/verify_media.py",
+      "priorSha256": "3204aaffdacc309c868c902235111e3e8d3c1adb6eb2c91f26760a1d5441fe72",
+      "diffSha256": "6d7671dd063d5b49465d7d04e8db6f3bffdbfeb87e7e51faef66b80a827ea7bb",
+      "onlyConstantOrDocumentationChanges": true
+    }
+  ],
+  "reviewedDeltas": "Only exact new source identity/frame count,12 scenes132–143/levels45–48,529words58groups,asset labels and final scene index11. No transform, raw-word protection or quality predicates changed.",
+  "unchangedExactFunctionAsts": [
+    "verify_raw_asr_guards",
+    "reconstruct",
+    "coverage"
+  ],
+  "qualityConstraints": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "rate": 1,
+    "minSnrDb": 35,
+    "minimumNonzeroFadeSamples": 14400,
+    "everyPositiveRawAsrFadeGuardSamples": 16800,
+    "minOverlapSpeechGuardSamples": 2400,
+    "minimumLeadSamples": 28800,
+    "minimumTailSamples": 86400
+  },
+  "allRawPositiveOriginalIntervalsGuardedNotOnlyMappedTokens": true,
+  "sourceCoverageGatePreserved": true,
+  "fullFinalSourceEndingGatePreserved": true,
+  "independentFullRawModelEndingTreatmentRequired": true,
+  "noTempoOrPitchFiltersAdded": true,
+  "scriptDiffsVerifiedAgainstActualBytes": true,
+  "renderRunsByReviewer": 0,
+  "networkRequestsByReviewer": 0,
+  "personalHearingClaim": false,
+  "spokenWordEqualityClaim": false,
+  "limitations": [
+    "Static method review is not a passed current render. Actual ASR intervals/partitions, measured ending, planned fades, reconstructed source and encoded SNR must pass unchanged gates.",
+    "Source-identity staging must preserve exact source hash/frame/PCM and Library identity while using the existing required schema.",
+    "Zero-duration ASR entries remain recorded; positive interval guards do not prove heard word equality."
+  ],
+  "reviewerPreparationNotes": [
+    "Two local read-only review checks initially used an incorrect helper name and source identity key; both stopped before writing a review receipt. No tool/product/source edits, render or qualification resulted."
+  ]
+}

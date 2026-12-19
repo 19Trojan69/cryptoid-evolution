@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "blockingFindings": [],
+  "purpose": "Independent interpretation of actual coherent context acoustic measurement and supplemental sixword evidence; not render acceptance",
+  "reviewedAtUtc": "2026-12-19T08:35:46.196465+00:00",
+  "rawContextMeasurementSha256": "c8914cce1260f4ebfe4b3a83343496378d66427f1a299c81e612bb2d41521255",
+  "supplementalGroupEvidenceSha256": "551775eeedc8ba6a2f78b643b14f16917d1b88efe8b47adeb668fdf96171f501",
+  "recipeSha256": "da575f16007de0bb60c7a8f7bc44403751c3e3226d3e1ba445b08c986a4060d9",
+  "nativeCommand": "cmd_bb92f56cb00f497c8cabadc8fd45",
+  "nativeExitCode": 0,
+  "nativeDurationMs": 3928,
+  "sourceSha256": "22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb",
+  "canonicalMapSha256": "5101afd4a5b6a4027456d0ae57b341b8c5a4770c000b70d0c056ef77f406e214",
+  "actualWords": [
+    {
+      "expected": "Every",
+      "start": 174.86,
+      "end": 175.04,
+      "probability": 0.08041463047266006,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "one",
+      "start": 175.04,
+      "end": 175.28,
+      "probability": 0.9838347434997559,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "lists",
+      "start": 175.28,
+      "end": 175.54,
+      "probability": 0.9926306009292603,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "a",
+      "start": 175.54,
+      "end": 175.78,
+      "probability": 0.9943761825561523,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "different",
+      "start": 175.78,
+      "end": 176.04,
+      "probability": 0.9979332685470581,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "shipyard.",
+      "start": 176.04,
+      "end": 176.58,
+      "probability": 0.9859058260917664,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    }
+  ],
+  "sourceCropSeconds": [
+    164.8,
+    182.2
+  ],
+  "actualAcousticFrames": 1740,
+  "targetStrictlyInsideCrop": true,
+  "targetAfterOriginalPreviousEnd": true,
+  "targetBeforeOriginalFollowingStart": true,
+  "allSixTargetTimesEqualActualCoherentModelOutput": true,
+  "noMixtureWithFourPriorIntervals": true,
+  "exactOfficialPunctuationLabelHelperIndependentlyReplayed": true,
+  "lexicalTimestampsUnchangedByPunctuationJoin": true,
+  "originalRawContextAndMergedContextBothPreserved": true,
+  "originalModelFileIdentitiesEqualBothFirstMeasurementAndOriginalSmallAsr": true,
+  "originalIndependentTranscriptsRehashedUnchanged": {
+    "small.en": "e48d980c26b5df5c7ae04ca04e66fc44b92aaac55621b6c89fd896aee89f4336",
+    "base.en": "3117204f35041eb99b4b454b9fb7989437ce319fd298d4a502b48c00cfc97310"
+  },
+  "canonicalAssistedRecognitionClaim": false,
+  "independentRecognition": false,
+  "arbitraryInterpolation": false,
+  "firstFailedHybridAccepted": false,
+  "firstFailedHybridRawSha256": "bd9f0635c56ea9a3e413db76ab895334829472ef3bf6af344bcf42e8d9a2a126",
+  "lowConditionalPosteriorEvery": 0.08041463047266006,
+  "lowPosteriorRequiresPersonalHearingFlag": true,
+  "rawSourceGuard350msAndSnr35dBGatesRemainRequired": true,
+  "renderApproval": false,
+  "applicationQualificationCases": 0,
+  "measurementRerunsByReviewer": 0,
+  "personalHearingClaim": false,
+  "spokenTextEqualityClaim": false,
+  "limitations": [
+    "This accepts the six actual measured timestamps as explicit canonical-assisted alignment evidence; it does not establish audible Every/one word equality.",
+    "Every has low conditional posterior0.08041463047266006; hearing review remains mandatory and no spoken-error conclusion is asserted.",
+    "Full final529word global path, source partitions/guards, measured ending and interval plan still need actual review before root rendering authorization."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "sourceBytes": 5329460,
+  "sourceSha256": "22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb",
+  "sourcePartCount": 8,
+  "sampleRate": 48000,
+  "channels": 2,
+  "decodedFrames": 11616000,
+  "decodedFloat32leSha256": "9f571d8585eae2bfe1efd022a54b10678478ca5cb8589b1574f3d60898d2498b",
+  "matchesLocalDecodedPcm": true,
+  "recognizerSha256": "1186bfba154229411374d94b39f18c72241acb91662ecd282f3aaa85bbda2a64",
+  "pyavVersion": "19.1.0",
+  "noSourceCutOrRender": true
+}

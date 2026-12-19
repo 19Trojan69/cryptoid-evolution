@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "passedAsFailureInterpretation": true,
+  "rawResultSha256": "bd9f0635c56ea9a3e413db76ab895334829472ef3bf6af344bcf42e8d9a2a126",
+  "outcomeSha256": "f66ea303e5c35ba5e17b2d1f10384b3d3a0b5da257b594a81b825be3a1e7ea4a",
+  "nativeCommand": "cmd_8838050d0a4f4ee5a75f064844bc",
+  "nativeExitCode": 1,
+  "actualFirstWordStartAtCropBoundary": true,
+  "actualFirstWordProbability": 0.022408710792660713,
+  "actualOneEnd": 175.26,
+  "originalIndependentListsStart": 175.18,
+  "hybridAcceptance": false,
+  "failureGuardHeld": true,
+  "fullRawAlignmentPreserved": true,
+  "intervalsClampedOrInterpolated": false,
+  "applicationQualificationCases": 0,
+  "renderingAcceptance": false,
+  "personalHearingClaim": false,
+  "causeBoundary": "Observed crop-edge firstword and incompatible hybridendpoints motivate a wider coherent measurement; neither actual audible word error nor intrinsic model cause is established."
+}
