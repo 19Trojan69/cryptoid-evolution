@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        artifact_id: ['17217657279', '17217288566']
+        artifact_id: ["17290653809", "17290502989", "17290108294", "17289988908", "17291102891", "17290767916"]
     steps:
       - name: Verify original ZIP and export existing evidence only
         shell: bash
@@ -32,33 +32,89 @@ jobs:
 
           REPOSITORY = '19Trojan69/cryptoid-evolution'
           ALLOWED = {
-              "17217657279": {
-                  "run_id": 50267330144,
+              "17290653809": {
+                  "run_id": 50435436303,
+                  "run_attempt": 2,
+                  "name": "localization-browser-chromium-portrait",
+                  "bytes": 333083218,
+                  "sha256": "4c7ab1a61743d513ec4c08cd325f01de5d0b9351f9adbe4a95d4fe1c668716ea",
+                  "engine": "chromium",
+                  "profile": "portrait",
+                  "source_commit": "1c021a9ed3aaaddfbfabaa58429adeacf88d62b2",
+                  "head_sha": "cbacd582f96044573943f99831afaa09c85d231e",
+                  "source_tree": "30b35685534f2a60044b821126c248fe80801096",
+                  "results_bytes": 87306418,
+                  "results_sha256": "38dc33958c58fb85ba9c96c5800a0921ddd7f6d243c078d46f06136393532858"
+              },
+              "17290502989": {
+                  "run_id": 50435436303,
+                  "run_attempt": 2,
+                  "name": "localization-browser-chromium-landscape",
+                  "bytes": 353472745,
+                  "sha256": "176a3b5f5863678b6b5688a61da8656ddba63cd5ed35fd080cc3025bf7911f5b",
+                  "engine": "chromium",
+                  "profile": "landscape",
+                  "source_commit": "1c021a9ed3aaaddfbfabaa58429adeacf88d62b2",
+                  "head_sha": "cbacd582f96044573943f99831afaa09c85d231e",
+                  "source_tree": "30b35685534f2a60044b821126c248fe80801096",
+                  "results_bytes": 165142316,
+                  "results_sha256": "1ecf55f13c139d207797c7ff28a1aadf0c4607441a88d9c4e21fd23547dbc27b"
+              },
+              "17290108294": {
+                  "run_id": 50435436303,
                   "run_attempt": 2,
                   "name": "localization-browser-chromium-desktop",
-                  "bytes": 917457986,
-                  "sha256": "3b5655d3fb7446d59e7e64b2bfd19a27781dd4792f29a68c79edd47c715be335",
-                  "profile": "desktop",
+                  "bytes": 908023398,
+                  "sha256": "ba64ab746209c861414d4732fffde8909d55671baa4d283e3e8130a37c85f975",
                   "engine": "chromium",
-                  "source_commit": "873f477f4a9d5478fd72d235a59c78a7d8b14b52",
-                  "head_sha": "5c60d99ff25cf1262cf5e433a2c79f2a8a04a0ef",
-                  "source_tree": "22bdd976826ce446956cecd61eff17248cc9e8a3",
-                  "results_bytes": 69491239,
-                  "results_sha256": "48da0c13e759f834981eb2983a319bd1669a52da2dd247f7632122aeeab385d0"
+                  "profile": "desktop",
+                  "source_commit": "1c021a9ed3aaaddfbfabaa58429adeacf88d62b2",
+                  "head_sha": "cbacd582f96044573943f99831afaa09c85d231e",
+                  "source_tree": "30b35685534f2a60044b821126c248fe80801096",
+                  "results_bytes": 68753241,
+                  "results_sha256": "54221cfb091d7315d30280139306fc63fd77308530ecfbfa38b48de40e8d25d0"
               },
-              "17217288566": {
-                  "run_id": 50267330144,
+              "17289988908": {
+                  "run_id": 50435436303,
+                  "run_attempt": 2,
+                  "name": "localization-browser-webkit-portrait",
+                  "bytes": 319812998,
+                  "sha256": "8817b132d54556f9e78e8a023c11cc72106cbc539de8330b7835750607ca970f",
+                  "engine": "webkit",
+                  "profile": "portrait",
+                  "source_commit": "1c021a9ed3aaaddfbfabaa58429adeacf88d62b2",
+                  "head_sha": "cbacd582f96044573943f99831afaa09c85d231e",
+                  "source_tree": "30b35685534f2a60044b821126c248fe80801096",
+                  "results_bytes": 81934712,
+                  "results_sha256": "dc5157e48e9e617b15abf93016abcf74b5d7b35ed1af7bc5c67bf3a13e1b3bf4"
+              },
+              "17291102891": {
+                  "run_id": 50435436303,
+                  "run_attempt": 2,
+                  "name": "localization-browser-webkit-landscape",
+                  "bytes": 278622429,
+                  "sha256": "d0a273b6ef72a049351611a087a89a231be3bb4818f62fe0504abd5803bdc2af",
+                  "engine": "webkit",
+                  "profile": "landscape",
+                  "source_commit": "1c021a9ed3aaaddfbfabaa58429adeacf88d62b2",
+                  "head_sha": "cbacd582f96044573943f99831afaa09c85d231e",
+                  "source_tree": "30b35685534f2a60044b821126c248fe80801096",
+                  "results_bytes": 158592902,
+                  "results_sha256": "5ca0b1eb86b6175011ad94023ba9e678367fae9e694061a7aac1580f06860a33"
+              },
+              "17290767916": {
+                  "run_id": 50435436303,
                   "run_attempt": 2,
                   "name": "localization-browser-webkit-desktop",
-                  "bytes": 797457148,
-                  "sha256": "239acb64ead447b376600e3beb76d153fa6fd627dff5615ca5c6ba51d664998a",
-                  "profile": "desktop",
+                  "bytes": 794553861,
+                  "sha256": "f1204ca109e71a99d6b854817f160bc439e1ec0e65a6d71ea84fb527e78a6935",
                   "engine": "webkit",
-                  "source_commit": "873f477f4a9d5478fd72d235a59c78a7d8b14b52",
-                  "head_sha": "5c60d99ff25cf1262cf5e433a2c79f2a8a04a0ef",
-                  "source_tree": "22bdd976826ce446956cecd61eff17248cc9e8a3",
-                  "results_bytes": 63168097,
-                  "results_sha256": "81d2660ca3ae87d428d807ba8ba5ab672b9021dacf333d85f4981134c84b9f54"
+                  "profile": "desktop",
+                  "source_commit": "1c021a9ed3aaaddfbfabaa58429adeacf88d62b2",
+                  "head_sha": "cbacd582f96044573943f99831afaa09c85d231e",
+                  "source_tree": "30b35685534f2a60044b821126c248fe80801096",
+                  "results_bytes": 63165737,
+                  "results_sha256": "563e2a952f6cc0daf9755f43862f1b63661ab7e13e6ecee2d7cb4b1560b51008"
               }
           }
           LOCALES = ['en', 'de', 'es', 'fr', 'pt', 'it', 'pl', 'tr', 'ru', 'hr',
@@ -90,7 +146,7 @@ jobs:
                   and metadata['digest'] == 'sha256:' + expected['sha256']
                   and metadata['workflow_run']['id'] == expected['run_id']
                   and metadata['workflow_run']['head_sha'] == expected['head_sha']
-                  and metadata['workflow_run']['head_branch'] == 'codex/slate-block08-testnet-20261218'
+                  and metadata['workflow_run']['head_branch'] == 'codex/slate-block09-testnet-20261219'
                   and metadata['workflow_run']['repository_id'] == 1379416967
                   and metadata['expired'] is False):
               raise SystemExit('Original artifact metadata differs from allowlist')
@@ -109,7 +165,7 @@ jobs:
           if not (checkout['sha'] == expected['source_commit']
                   and checkout['tree']['sha'] == expected['source_tree']
                   and [p['sha'] for p in checkout['parents']] == [
-                      'd764aea60164b3414105241f92e0c487645b96dd', expected['head_sha']]):
+                      '31c992425f5c1ce611bdd04b65f4b33f04cc1b5e', expected['head_sha']]):
               raise SystemExit('Original checkout/tree/parents binding differs')
           try:
               with archive.open('wb') as target:
@@ -169,9 +225,9 @@ jobs:
                                           'sha256': hashlib.sha256(b'').hexdigest(),
                                           'selected': False, 'directory': True, 'crcVerified': True})
                           continue
-                      # Preserve the proven 128 MiB results bound and separate
+                      # Use a 256 MiB results bound for the current reports and separate
                       # PNG/sidecar limits; copy every selected byte unchanged.
-                      selected_limit = (128 if name == 'results.json' or name in actual_sidecars else 32) * 1024**2
+                      selected_limit = (256 if name == 'results.json' else 128 if name in actual_sidecars else 32) * 1024**2
                       if name in selected_names and info.file_size > selected_limit:
                           raise SystemExit('Selected evidence member exceeds bound')
                       member_hash, count, first = hashlib.sha256(), 0, b''
@@ -215,7 +271,7 @@ jobs:
               results_bytes = (out / 'results.json').read_bytes()
               if not (len(results_bytes) == expected['results_bytes']
                       and hashlib.sha256(results_bytes).hexdigest() == expected['results_sha256']):
-                  raise SystemExit('Full results bytes differ from verified successful attempt2 compact results')
+                  raise SystemExit('Full results bytes differ from verified current successful attempt compact results')
               results = json.loads(results_bytes)
               if not (results['sourceCommit'] == expected['source_commit']
                       and results['mode'] == 'profile-matrix'
@@ -232,7 +288,7 @@ jobs:
                   raise SystemExit('Original results identity or19locale coverage differs')
               receipt = {
                   'schemaVersion': 2,
-                  'purpose': 'Read-only byte extraction of existing attempt2 evidence; no new qualification',
+                  'purpose': 'Read-only byte extraction of existing current-attempt evidence; no new qualification',
                   'newQualificationCases': 0,
                   'originalRunAttempt': expected['run_attempt'],
                   'originalHeadSha': expected['head_sha'],
@@ -240,7 +296,7 @@ jobs:
                   'originalResultsBytes': len(results_bytes),
                   'originalResultsSha256': hashlib.sha256(results_bytes).hexdigest(),
                   'successfulCompactResultsByteBound': True,
-                  'attemptBinding': 'Exact successful attempt2 compact result SHA256 plus first-party run-attempt API',
+                  'attemptBinding': 'Exact successful current-attempt compact result SHA256 plus first-party run-attempt API',
                   'originalRunStartedAt': run_metadata['run_started_at'],
                   'originalRunUpdatedAt': run_metadata['updated_at'],
                   'originalZipVerifiedByExporter': True,
