@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "reviewedAtUtc": "2026-12-22T14:31:32.923824+00:00",
+  "helperPath": "audio/derive_hearing_evidence.py",
+  "helperSha256": "c8c8f27999d3a313898bd9f92420505150159745e20c16ad990563250632c217",
+  "priorHelperSha256": "673e9e3bc6fb9d9729e968ca1e059b4b2f7e51a0602660a74feb69188df7e2b9",
+  "scope": "Prospective independent source review of the seventh current audio helper; no execution",
+  "allOriginalMappedAndBothModelHintRowsRetained": true,
+  "originalTranscriptInvalidTimestampRowsRetainedWithoutEditing": true,
+  "canonicalAndTranscriptHashesCrossBoundToBothAlignmentReportAndMappedModels": true,
+  "actualAdditionalRowsPreservedAndBlockFinalFlagsUntilExplicitCurrentReview": true,
+  "noZeroAdditionalRowResultInherited": true,
+  "noOldEveryOrAssistedGroupOrTailHistoryInherited": true,
+  "positiveCompleteIndependentModel46GroupSelectionRequired": true,
+  "allHumanHearingAndSpokenWordEqualityClaimsFalse": true,
+  "coreAudioToolsCompanionReview": "review/core-audio-tools-prospective-independent-review.json",
+  "recognizerCompanionReview": "review/recognizer-prospective-independent-review.json",
+  "rootExecutionGoRequired": true,
+  "actualAlignmentAndEndingAndSourceProtectionStillRequiredBeforeRendering": true,
+  "asrAlignmentRenderBrowserOrTestRunsByReviewer": 0,
+  "blockingFindings": []
+}

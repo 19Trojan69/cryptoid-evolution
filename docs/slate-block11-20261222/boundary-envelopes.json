@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+  "sampleRate": 48000,
+  "alignmentSha256": "6b489880dd05b29a235ea98ba447e9fca24b0851b25a7d5f1398ae08b52fcb32",
+  "alignmentReportSha256": "0f56fb485d0e8515f70a008a52e4fa8c247322d324a34a93ce7f26b560fb115b",
+  "mappedModelsSha256": "56305f3dd30a06a4899f05fdefbf12d0eaa8598e56a84a42c9b0c6f8ffe76496",
+  "rawAsrSceneAssignmentsSha256": "14cc91c61869e8e833654daca4aae0af798b1efe4c7c50119008adde590cac40",
+  "allPositiveRawAsrWordsIncluded": true,
+  "transcriptSha256": {
+    "small.en": "d7bd4b832701f42511110684c020bde1186b34a1b0195805fcee93e4b6c04fdf",
+    "base.en": "a47997a1a7a896dbfc85676046f132764551309db8dd859cc587872b9a8bc97e"
+  },
+  "originalFullTranscriptSha256": {
+    "small.en": "d7bd4b832701f42511110684c020bde1186b34a1b0195805fcee93e4b6c04fdf",
+    "base.en": "a47997a1a7a896dbfc85676046f132764551309db8dd859cc587872b9a8bc97e"
+  },
+  "scenes": [
+    {
+      "scene": "level-49",
+      "slate": 144,
+      "firstSpeechSample": 83520,
+      "lastSpeechSample": 962880,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 87360,
+          "lastSpeechSample": 962880,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "clear.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "clear.",
+          "positiveMappedWords": 46,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal",
+          "mappedFirstSpeechSample": 87360,
+          "mappedLastSpeechSample": 962880,
+          "allRawPositiveWords": 46,
+          "firstRawRecognizedWord": {
+            "rawWordIndex": 0,
+            "scene": "level-49",
+            "slate": 144,
+            "sourceStartSample": 87360,
+            "sourceEndSample": 114240,
+            "start": 1.8200000000000012,
+            "end": 2.38,
+            "word": " The",
+            "probability": 0.439700722694397
+          },
+          "lastRawRecognizedWord": {
+            "rawWordIndex": 45,
+            "scene": "level-49",
+            "slate": 144,
+            "sourceStartSample": 940800,
+            "sourceEndSample": 962880,
+            "start": 19.6,
+            "end": 20.06,
+            "word": " clear.",
+            "probability": 0.9981016516685486
+          }
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 83520,
+          "lastSpeechSample": 954240,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "clear.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "clear.",
+          "positiveMappedWords": 45,
+          "excludedInvalidOrUnrecognizedWords": 1,
+          "firstMapping": "equal",
+          "lastMapping": "equal",
+          "mappedFirstSpeechSample": 83520,
+          "mappedLastSpeechSample": 954240,
+          "allRawPositiveWords": 45,
+          "firstRawRecognizedWord": {
+            "rawWordIndex": 0,
+            "scene": "level-49",
+            "slate": 144,
+            "sourceStartSample": 83520,
+            "sourceEndSample": 112320,
+            "start": 1.7399999999999984,
+            "end": 2.34,
+            "word": " The",
+            "probability": 0.2997751533985138
+          },
+          "lastRawRecognizedWord": {
+            "rawWordIndex": 45,
+            "scene": "level-49",
+            "slate": 144,
+            "sourceStartSample": 937920,
+            "sourceEndSample": 954240,
+            "start": 19.54,
+            "end": 19.88,
+            "word": " clear.",
+            "probability": 0.9966030120849609
+          }
+        }
+      ],
+      "selection": "union-of-ALL-positive-original-independent-ASR-word-intervals-including-unmatched-fragments"
+    },
+    {
+      "scene": "vorthaz",
+      "slate": 145,
+      "firstSpeechSample": 1055040,
+      "lastSpeechSample": 2077440,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 1067520,
+          "lastSpeechSample": 2077440,
+          "firstRecognizedWord": "Contact",
+          "lastRecognizedWord": "online.",
+          "firstExpectedToken": "Contact",
+          "lastExpectedToken": "online.",
+          "positiveMappedWords": 46,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal",
+          "mappedFirstSpeechSample": 1067520,
+          "mappedLastSpeechSample": 2077440,
+          "allRawPositiveWords": 46,
+          "firstRawRecognizedWord": {
+            "rawWordIndex": 46,
+            "scene": "vorthaz",
+            "slate": 145,
+            "sourceStartSample": 1067520,
+            "sourceEndSample": 1080960,
+            "start": 22.24,
+            "end": 22.52,
+            "word": " Contact",
+            "probability": 0.9856746792793274
+          },
+          "lastRawRecognizedWord": {
+            "rawWordIndex": 91,
+            "scene": "vorthaz",
+            "slate": 145,
+            "sourceStartSample": 2055360,
+            "sourceEndSample": 2077440,
+            "start": 42.82,
+            "end": 43.28,
+            "word": " online.",
+            "probability": 0.884001612663269
+          }
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 1055040,
+          "lastSpeechSample": 2062080,
+          "firstRecognizedWord": "Contact",
+          "lastRecognizedWord": "online.",
+          "firstExpectedToken": "Contact",
+          "lastExpectedToken": "online.",
+          "positiveMappedWords": 46,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal",
+          "mappedFirstSpeechSample": 1055040,
+          "mappedLastSpeechSample": 2062080,
+          "allRawPositiveWords": 46,
+          "firstRawRecognizedWord": {
+            "rawWordIndex": 46,
+            "scene": "vorthaz",
+            "slate": 145,
+            "sourceStartSample": 1055040,
+            "sourceEndSample": 1075200,
+            "start": 21.98,
+            "end": 22.4,
+            "word": " Contact",
+            "probability": 0.9724388718605042
+          },
+          "lastRawRecognizedWord": {
+            "rawWordIndex": 91,
+            "scene": "vorthaz",
+            "slate": 145,
+            "sourceStartSample": 2053440,
+            "sourceEndSample": 2062080,
+            "start": 42.78,
+            "end": 42.96,
+            "word": " online.",
+            "probability": 0.8026056289672852
+          }
+        }
+      ],
+      "selection": "union-of-ALL-positive-original-independent-ASR-word-intervals-including-unmatched-fragments"
+    },
+    {
+      "scene": "vorthaz-outro",
+      "slate": 146,
+      "firstSpeechSample": 2167680,
+      "lastSpeechSample": 3127680,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 2167680,
+          "lastSpeechSample": 3127680,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "origin.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "origin.",
+          "positiveMappedWords": 48,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal",
+          "mappedFirstSpeechSample": 2167680,
+          "mappedLastSpeechSample": 3127680,
+          "allRawPositiveWords": 49,
+          "firstRawRecognizedWord": {
+            "rawWordIndex": 92,
+            "scene": "vorthaz-outro",
+            "slate": 146,
+            "sourceStartSample": 2167680,
+            "sourceEndSample": 2197440,
+            "start": 45.16,
+            "end": 45.78,
+            "word": " The",
+            "probability": 0.9903490543365479
+          },
+          "lastRawRecognizedWord": {
+            "rawWordIndex": 140,
+            "scene": "vorthaz-outro",
+            "slate": 146,
+            "sourceStartSample": 3112320,
+            "sourceEndSample": 3127680,
+            "start": 64.84,
+            "end": 65.16,
+            "word": " origin.",
+            "probability": 0.9885013103485107
+          }
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 2181600,
+          "lastSpeechSample": 3117120,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "origin.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "origin.",
+          "positiveMappedWords": 48,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal",
+          "mappedFirstSpeechSample": 2181600,
+          "mappedLastSpeechSample": 3117120,
+          "allRawPositiveWords": 49,
+          "firstRawRecognizedWord": {
+            "rawWordIndex": 92,
+            "scene": "vorthaz-outro",
+            "slate": 146,
+            "sourceStartSample": 2181600,
+            "sourceEndSample": 2195520,
+            "start": 45.45,
+            "end": 45.74,
+            "word": " The",
+            "probability": 0.991771399974823
+          },
+          "lastRawRecognizedWord": {
+            "rawWordIndex": 140,
+            "scene": "vorthaz-outro",
+            "slate": 146,
+            "sourceStartSample": 3109440,
+            "sourceEndSample": 3117120,
+            "start": 64.78,
+            "end": 64.94,
+            "word": " origin.",
+            "probability": 0.9957991242408752
+          }
+        }
+      ],
+      "selection": "union-of-ALL-positive-original-independent-ASR-word-intervals-including-unmatched-fragments"
+    },
+    {
+      "scene": "level-50",
+      "slate": 147,
+      "firstSpeechSample": 3213120,
+      "lastSpeechSample": 4263360,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 3213120,
+          "lastSpeechSample": 4263360,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "reach.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "reach.",
+          "positiveMappedWords": 50,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal",
+          "mappedFirstSpeechSample": 3213120,
+          "mappedLastSpeechSample": 4263360,
+          "allRawPositiveWords": 50,
+          "firstRawRecognizedWord": {
+            "rawWordIndex": 141,
+            "scene": "level-50",
+            "slate": 147,
+            "sourceStartSample": 3213120,
+            "sourceEndSample": 3227520,
+            "start": 66.94,
+            "end": 67.24,
+            "word": " The",
+            "probability": 0.996669590473175
+          },
+          "lastRawRecognizedWord": {
+            "rawWordIndex": 190,
+            "scene": "level-50",
+            "slate": 147,
+            "sourceStartSample": 4243200,
+            "sourceEndSample": 4263360,
+            "start": 88.4,
+            "end": 88.82,
+            "word": " reach.",
+            "probability": 0.9975283741950989
+          }
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 3218880,
+          "lastSpeechSample": 4251840,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "reach.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "reach.",
+          "positiveMappedWords": 49,
+          "excludedInvalidOrUnrecognizedWords": 1,
+          "firstMapping": "equal",
+          "lastMapping": "equal",
+          "mappedFirstSpeechSample": 3218880,
+          "mappedLastSpeechSample": 4251840,
+          "allRawPositiveWords": 49,
+          "firstRawRecognizedWord": {
+            "rawWordIndex": 141,
+            "scene": "level-50",
+            "slate": 147,
+            "sourceStartSample": 3218880,
+            "sourceEndSample": 3224640,
+            "start": 67.06,
+            "end": 67.18,
+            "word": " The",
+            "probability": 0.9919697642326355
+          },
+          "lastRawRecognizedWord": {
+            "rawWordIndex": 190,
+            "scene": "level-50",
+            "slate": 147,
+            "sourceStartSample": 4237440,
+            "sourceEndSample": 4251840,
+            "start": 88.28,
+            "end": 88.58,
+            "word": " reach.",
+            "probability": 0.9770529270172119
+          }
+        }
+      ],
+      "selection": "union-of-ALL-positive-original-independent-ASR-word-intervals-including-unmatched-fragments"
+    },
+    {
+      "scene": "drazevorn",
+      "slate": 148,
+      "firstSpeechSample": 4406400,
+      "lastSpeechSample": 5532480,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 4415040,
+          "lastSpeechSample": 5532480,
+          "firstRecognizedWord": "Contact",
+          "lastRecognizedWord": "reactor.",
+          "firstExpectedToken": "Contact",
+          "lastExpectedToken": "reactor.",
+          "positiveMappedWords": 48,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal",
+          "mappedFirstSpeechSample": 4415040,
+          "mappedLastSpeechSample": 5532480,
+          "allRawPositiveWords": 48,
+          "firstRawRecognizedWord": {
+            "rawWordIndex": 191,
+            "scene": "drazevorn",
+            "slate": 148,
+            "sourceStartSample": 4415040,
+            "sourceEndSample": 4441920,
+            "start": 91.98,
+            "end": 92.54,
+            "word": " Contact",
+            "probability": 0.9739086031913757
+          },
+          "lastRawRecognizedWord": {
+            "rawWordIndex": 238,
+            "scene": "drazevorn",
+            "slate": 148,
+            "sourceStartSample": 5518080,
+            "sourceEndSample": 5532480,
+            "start": 114.96,
+            "end": 115.26,
+            "word": " reactor.",
+            "probability": 0.9806493520736694
+          }
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 4406400,
+          "lastSpeechSample": 5525760,
+          "firstRecognizedWord": "Contact",
+          "lastRecognizedWord": "reactor.",
+          "firstExpectedToken": "Contact",
+          "lastExpectedToken": "reactor.",
+          "positiveMappedWords": 48,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal",
+          "mappedFirstSpeechSample": 4406400,
+          "mappedLastSpeechSample": 5525760,
+          "allRawPositiveWords": 48,
+          "firstRawRecognizedWord": {
+            "rawWordIndex": 191,
+            "scene": "drazevorn",
+            "slate": 148,
+            "sourceStartSample": 4406400,
+            "sourceEndSample": 4435200,
+            "start": 91.80000000000001,
+            "end": 92.4,
+            "word": " Contact",
+            "probability": 0.9075788855552673
+          },
+          "lastRawRecognizedWord": {
+            "rawWordIndex": 238,
+            "scene": "drazevorn",
+            "slate": 148,
+            "sourceStartSample": 5517120,
+            "sourceEndSample": 5525760,
+            "start": 114.94,
+            "end": 115.12,
+            "word": " reactor.",
+            "probability": 0.8945133090019226
+          }
+        }
+      ],
+      "selection": "union-of-ALL-positive-original-independent-ASR-word-intervals-including-unmatched-fragments"
+    },
+    {
+      "scene": "drazevorn-outro",
+      "slate": 149,
+      "firstSpeechSample": 5648640,
+      "lastSpeechSample": 8447520,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 5653440,
+          "lastSpeechSample": 8447520,
+          "firstRecognizedWord": "Drazevorn's",
+          "lastRecognizedWord": "going.",
+          "firstExpectedToken": "Drazevorn’s",
+          "lastExpectedToken": "going.",
+          "positiveMappedWords": 118,
+          "excludedInvalidOrUnrecognizedWords": 7,
+          "firstMapping": "equal",
+          "lastMapping": "equal",
+          "mappedFirstSpeechSample": 5653440,
+          "mappedLastSpeechSample": 8447520,
+          "allRawPositiveWords": 118,
+          "firstRawRecognizedWord": {
+            "rawWordIndex": 239,
+            "scene": "drazevorn-outro",
+            "slate": 149,
+            "sourceStartSample": 5653440,
+            "sourceEndSample": 5681280,
+            "start": 117.78,
+            "end": 118.36,
+            "word": " Drazevorn's",
+            "probability": 0.9857833743095398
+          },
+          "lastRawRecognizedWord": {
+            "rawWordIndex": 358,
+            "scene": "drazevorn-outro",
+            "slate": 149,
+            "sourceStartSample": 8434080,
+            "sourceEndSample": 8447520,
+            "start": 175.71,
+            "end": 175.99,
+            "word": " going.",
+            "probability": 0.9985910058021545
+          }
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 5648640,
+          "lastSpeechSample": 8443200,
+          "firstRecognizedWord": "Drazevon's",
+          "lastRecognizedWord": "going.",
+          "firstExpectedToken": "Drazevorn’s",
+          "lastExpectedToken": "going.",
+          "positiveMappedWords": 125,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "substitution",
+          "lastMapping": "equal",
+          "mappedFirstSpeechSample": 5648640,
+          "mappedLastSpeechSample": 8443200,
+          "allRawPositiveWords": 125,
+          "firstRawRecognizedWord": {
+            "rawWordIndex": 239,
+            "scene": "drazevorn-outro",
+            "slate": 149,
+            "sourceStartSample": 5648640,
+            "sourceEndSample": 5677440,
+            "start": 117.68,
+            "end": 118.28,
+            "word": " Drazevon's",
+            "probability": 0.9800511002540588
+          },
+          "lastRawRecognizedWord": {
+            "rawWordIndex": 363,
+            "scene": "drazevorn-outro",
+            "slate": 149,
+            "sourceStartSample": 8431680,
+            "sourceEndSample": 8443200,
+            "start": 175.66,
+            "end": 175.9,
+            "word": " going.",
+            "probability": 0.9985396862030029
+          }
+        }
+      ],
+      "selection": "union-of-ALL-positive-original-independent-ASR-word-intervals-including-unmatched-fragments"
+    }
+  ],
+  "humanListeningClaim": false,
+  "machineBoundariesAreNotSampleExactSilenceMeasurements": true
+}

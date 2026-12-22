@@ -1,0 +1,48 @@
+{
+  "sceneCount": 6,
+  "wordCount": 363,
+  "groupCount": 46,
+  "sourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+  "interSceneGaps": [
+    {
+      "previous": "level-49",
+      "next": "vorthaz",
+      "speechEnd": 20.06,
+      "speechStart": 22.24,
+      "gap": 2.18,
+      "midpoint": 21.15
+    },
+    {
+      "previous": "vorthaz",
+      "next": "vorthaz-outro",
+      "speechEnd": 43.28,
+      "speechStart": 45.16,
+      "gap": 1.88,
+      "midpoint": 44.22
+    },
+    {
+      "previous": "vorthaz-outro",
+      "next": "level-50",
+      "speechEnd": 65.16,
+      "speechStart": 66.94,
+      "gap": 1.78,
+      "midpoint": 66.05
+    },
+    {
+      "previous": "level-50",
+      "next": "drazevorn",
+      "speechEnd": 88.82,
+      "speechStart": 91.98,
+      "gap": 3.16,
+      "midpoint": 90.4
+    },
+    {
+      "previous": "drazevorn",
+      "next": "drazevorn-outro",
+      "speechEnd": 115.26,
+      "speechStart": 117.78,
+      "gap": 2.52,
+      "midpoint": 116.52
+    }
+  ]
+}

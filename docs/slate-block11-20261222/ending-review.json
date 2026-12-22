@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "block": 11,
+  "sourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+  "decodedFloat32leSha256": "d3bedd9a8ef9974cc7a5d05bc79c2cd5686f96ab7f90361327816e827cc7095f",
+  "decodedSourceFrames": 8793600,
+  "decodedSourceDurationSeconds": 183.2,
+  "decision": "guarded-fade",
+  "alignmentSha256": "6b489880dd05b29a235ea98ba447e9fca24b0851b25a7d5f1398ae08b52fcb32",
+  "boundaryEnvelopesSha256": "acb6071eae694d79b0e1055758318b2c9cf550d91d9f51ff9b4bf70ee8df6795",
+  "transcriptSha256": {
+    "small.en": "d7bd4b832701f42511110684c020bde1186b34a1b0195805fcee93e4b6c04fdf",
+    "base.en": "a47997a1a7a896dbfc85676046f132764551309db8dd859cc587872b9a8bc97e"
+  },
+  "completeSourceEndingRetained": true,
+  "lastScene": "drazevorn-outro",
+  "lastSlate": 149,
+  "conservativeLastSpeechSample": 8447520,
+  "uncertainTailEndSample": null,
+  "lastSpeechByModel": [
+    {
+      "model": "small.en",
+      "firstSpeechSample": 5653440,
+      "lastSpeechSample": 8447520,
+      "firstRecognizedWord": "Drazevorn's",
+      "lastRecognizedWord": "going.",
+      "firstExpectedToken": "Drazevorn’s",
+      "lastExpectedToken": "going.",
+      "positiveMappedWords": 118,
+      "excludedInvalidOrUnrecognizedWords": 7,
+      "firstMapping": "equal",
+      "lastMapping": "equal",
+      "mappedFirstSpeechSample": 5653440,
+      "mappedLastSpeechSample": 8447520,
+      "allRawPositiveWords": 118,
+      "firstRawRecognizedWord": {
+        "rawWordIndex": 239,
+        "scene": "drazevorn-outro",
+        "slate": 149,
+        "sourceStartSample": 5653440,
+        "sourceEndSample": 5681280,
+        "start": 117.78,
+        "end": 118.36,
+        "word": " Drazevorn's",
+        "probability": 0.9857833743095398
+      },
+      "lastRawRecognizedWord": {
+        "rawWordIndex": 358,
+        "scene": "drazevorn-outro",
+        "slate": 149,
+        "sourceStartSample": 8434080,
+        "sourceEndSample": 8447520,
+        "start": 175.71,
+        "end": 175.99,
+        "word": " going.",
+        "probability": 0.9985910058021545
+      }
+    },
+    {
+      "model": "base.en",
+      "firstSpeechSample": 5648640,
+      "lastSpeechSample": 8443200,
+      "firstRecognizedWord": "Drazevon's",
+      "lastRecognizedWord": "going.",
+      "firstExpectedToken": "Drazevorn’s",
+      "lastExpectedToken": "going.",
+      "positiveMappedWords": 125,
+      "excludedInvalidOrUnrecognizedWords": 0,
+      "firstMapping": "substitution",
+      "lastMapping": "equal",
+      "mappedFirstSpeechSample": 5648640,
+      "mappedLastSpeechSample": 8443200,
+      "allRawPositiveWords": 125,
+      "firstRawRecognizedWord": {
+        "rawWordIndex": 239,
+        "scene": "drazevorn-outro",
+        "slate": 149,
+        "sourceStartSample": 5648640,
+        "sourceEndSample": 5677440,
+        "start": 117.68,
+        "end": 118.28,
+        "word": " Drazevon's",
+        "probability": 0.9800511002540588
+      },
+      "lastRawRecognizedWord": {
+        "rawWordIndex": 363,
+        "scene": "drazevorn-outro",
+        "slate": 149,
+        "sourceStartSample": 8431680,
+        "sourceEndSample": 8443200,
+        "start": 175.66,
+        "end": 175.9,
+        "word": " going.",
+        "probability": 0.9985396862030029
+      }
+    }
+  ],
+  "proposedFade": {
+    "type": "squared",
+    "samples": 28800,
+    "seconds": 0.6,
+    "sourceStartSample": 8764800,
+    "sourceEndSample": 8793600,
+    "speechGuardSamples": 317280,
+    "speechGuardSeconds": 6.61,
+    "minimumRequiredSpeechGuardSamples": 16800
+  },
+  "measuredSourceTail": [
+    {
+      "label": "tail-after-outer-model-speech",
+      "startSample": 8447520,
+      "endSample": 8793600,
+      "durationSeconds": 7.21,
+      "peakLinear": 0.3559725880622864,
+      "peakDbfs": -8.971668878275453,
+      "rmsLinear": 0.0899488149068885,
+      "rmsDbfs": -20.92009108389819,
+      "float32leSha256": "05c9e229faf23915c7f697f29d4cd4001e298ba323583e2b233ebcbb37a5193d"
+    },
+    {
+      "label": "last-3-seconds",
+      "startSample": 8649600,
+      "endSample": 8793600,
+      "durationSeconds": 3.0,
+      "peakLinear": 0.322573721408844,
+      "peakDbfs": -9.827420309430076,
+      "rmsLinear": 0.06014903619197198,
+      "rmsDbfs": -24.41542654515662,
+      "float32leSha256": "d068b90d1c26de668db9bf43702732fd61a8d1a7f53d49d2ae05054775ada336"
+    },
+    {
+      "label": "last-1.8-seconds",
+      "startSample": 8707200,
+      "endSample": 8793600,
+      "durationSeconds": 1.8,
+      "peakLinear": 0.13619130849838257,
+      "peakDbfs": -17.3170121497328,
+      "rmsLinear": 0.019475180175724603,
+      "rmsDbfs": -34.21037031473979,
+      "float32leSha256": "12d8f5d61c9607fba04efd08cdf816e98d572299ed334436eb34b4f664431384"
+    },
+    {
+      "label": "proposed-600ms-fade",
+      "startSample": 8764800,
+      "endSample": 8793600,
+      "durationSeconds": 0.6,
+      "peakLinear": 0.011890803463757038,
+      "peakDbfs": -38.49577598065079,
+      "rmsLinear": 0.0023793219759545457,
+      "rmsDbfs": -52.47093568284694,
+      "float32leSha256": "ebccbe8fd49d7853822c16ccd0bd83e9f5818d007c31d16b092e41fd8d2e3822"
+    },
+    {
+      "label": "last-100ms",
+      "startSample": 8788800,
+      "endSample": 8793600,
+      "durationSeconds": 0.1,
+      "peakLinear": 0.0051501053385436535,
+      "peakDbfs": -45.7636777590582,
+      "rmsLinear": 0.0012696256275640469,
+      "rmsDbfs": -57.92648639744413,
+      "float32leSha256": "dfa701045b91a2e2919dd1ad481733f1196c47fbf595f548ca42755d6f54cf05"
+    }
+  ],
+  "rawIndependentEndingChecks": {
+    "small.en": {
+      "lastRawRecognizedWord": {
+        "start": 175.71,
+        "end": 175.99,
+        "word": " going.",
+        "probability": 0.9985910058021545
+      },
+      "recognizedWordIntervalsAfterConservativeEnd": []
+    },
+    "base.en": {
+      "lastRawRecognizedWord": {
+        "start": 175.66,
+        "end": 175.9,
+        "word": " going.",
+        "probability": 0.9985396862030029
+      },
+      "recognizedWordIntervalsAfterConservativeEnd": []
+    }
+  },
+  "decisionBasis": "Full original decoded source through final frame is retained; choose added600ms squared fade only if complete raw independent speech endpoints leave at least350ms separation. No prior block tail constants or guessed spoken words reused. Timings are model estimates and not a human hearing check.",
+  "humanListeningClaim": false,
+  "spokenTextEqualityClaim": false,
+  "sourceTailPreservedThroughEndingFrame": true
+}

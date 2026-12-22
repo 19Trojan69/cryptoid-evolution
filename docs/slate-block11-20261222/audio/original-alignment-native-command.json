@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "command": {
+        "id": "cmd_4e27cd3706ac4012acfb6311f0d4",
+        "name": "/usr/bin/python3",
+        "args": [
+          "-c",
+          "from pathlib import Path\nimport hashlib,json,shutil,subprocess,time,datetime,sys\nW=Path('/vercel/block11-rendered');S=Path('/vercel/block11/audio');rows=json.loads(sys.argv[1])\nsha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\nfor e in rows:assert (W/e['path']).stat().st_size==e['bytes'] and sha(W/e['path'])==e['sha256'],e['path']\nassert sha(S/'recognize_block11.py')=='7ee1240e0c253ef5f71ee823d3f30a9f5df6dd7822bb1edbaa4b41917a41ae18'\nassert sha(S/'identity.json')=='edea0508de2b5bfb558e777efb71d8b0557cbe171986c8d26855076a62f09c0b'\nassert sha(S/'source.f32')=='d3bedd9a8ef9974cc7a5d05bc79c2cd5686f96ab7f90361327816e827cc7095f'\nfor name,expected in {'transcript-base.en.json':'a47997a1a7a896dbfc85676046f132764551309db8dd859cc587872b9a8bc97e','transcript-small.en.json':'d7bd4b832701f42511110684c020bde1186b34a1b0195805fcee93e4b6c04fdf'}.items():assert sha(S/name)==expected\nfor name in ['identity.json','source.f32','transcript-base.en.json','transcript-small.en.json','source-probe.json']:\n assert not(W/name).exists();shutil.copyfile(S/name,W/name);assert (S/name).read_bytes()==(W/name).read_bytes()\nassert not(W/'alignment').exists() and not(W/'alignment-original.log').exists()\ncommand=['/vercel/asr-env/bin/python',str(W/'tools/align_source.py'),'--canonical-map',str(W/'canonical-map.json'),'--transcripts',str(W),'--output',str(W/'alignment'),'--source-sha256','9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6','--first-level','49','--last-level','50','--first-slate','144','--word-count','363','--group-count','46']\nstarted=datetime.datetime.now(datetime.timezone.utc).isoformat();timer=time.perf_counter()\nwith(W/'alignment-original.log').open('xb') as f:result=subprocess.run(command,stdout=f,stderr=subprocess.STDOUT)\nreport={'schemaVersion':1,'stage':'original-whole-source-independent-alignment','startedAt':started,'completedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'durationSeconds':time.perf_counter()-timer,'childExitCode':result.retur...[truncated]",
+          "[{\"path\":\"tools/align_source.py\",\"bytes\":15921,\"sha256\":\"078cda1782af689dc5f4a5209064274bf64e3a8e3da255af6668bc703f31d3da\"},{\"path\":\"tools/derive_evidence.py\",\"bytes\":9098,\"sha256\":\"88c00988a3c86d730318622254f3c7e7d1ade12b665e2f4b80ed5f9117055c2c\"},{\"path\":\"tools/plan_intervals.py\",\"bytes\":9897,\"sha256\":\"744f72345c211ef0578858f3ac14010919e45444f191743f876310533d07356e\"},{\"path\":\"tools/render_media.py\",\"bytes\":10358,\"sha256\":\"adee1ed8a64c2b280c15dce5f030931611c433ddddbaf9894c47ddf95871cfcb\"},{\"path\":\"tools/verify_media.py\",\"bytes\":22217,\"sha256\":\"5225f8f4c916698a41fd9e95d8f16baf007fb528e3256f6f9bd6fb4f2f5539d6\"},{\"path\":\"audio/derive_hearing_evidence.py\",\"bytes\":5646,\"sha256\":\"c8c8f27999d3a313898bd9f92420505150159745e20c16ad990563250632c217\"},{\"path\":\"canonical-map.json\",\"bytes\":53647,\"sha256\":\"4ba574fb359241f6d099d60aaf741477ea9db6d804ccc6d0e425ef2e52f31de1\"},{\"path\":\"user-supplied-text.txt\",\"bytes\":2121,\"sha256\":\"7897c6ed49c793f579f1c67139bd84598c128ce1aac994d76cb30c7f116fe9a5\"},{\"path\":\"audio/source-lyrics-metadata.txt\",\"bytes\":2110,\"sha256\":\"a9a0889f2063d9053e3f762a770ab41d51b7caad4b9e8f6be25aa6cda3c41005\"},{\"path\":\"campaign-source.json\",\"bytes\":351074,\"sha256\":\"6b8ab1dfea2aad4fd77f8ad95ac0d1a4a07040af5464400863c7ff5c0fc332e5\"}]"
+        ],
+        "cwd": "/vercel",
+        "sessionId": "sbx_yFYjrBa1dEVnGwEh3SUIWkxT6waf",
+        "startedAt": 1797950148721,
+        "exitCode": null
+      }
+    },
+    {
+      "command": {
+        "id": "cmd_4e27cd3706ac4012acfb6311f0d4",
+        "name": "/usr/bin/python3",
+        "args": [
+          "-c",
+          "from pathlib import Path\nimport hashlib,json,shutil,subprocess,time,datetime,sys\nW=Path('/vercel/block11-rendered');S=Path('/vercel/block11/audio');rows=json.loads(sys.argv[1])\nsha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\nfor e in rows:assert (W/e['path']).stat().st_size==e['bytes'] and sha(W/e['path'])==e['sha256'],e['path']\nassert sha(S/'recognize_block11.py')=='7ee1240e0c253ef5f71ee823d3f30a9f5df6dd7822bb1edbaa4b41917a41ae18'\nassert sha(S/'identity.json')=='edea0508de2b5bfb558e777efb71d8b0557cbe171986c8d26855076a62f09c0b'\nassert sha(S/'source.f32')=='d3bedd9a8ef9974cc7a5d05bc79c2cd5686f96ab7f90361327816e827cc7095f'\nfor name,expected in {'transcript-base.en.json':'a47997a1a7a896dbfc85676046f132764551309db8dd859cc587872b9a8bc97e','transcript-small.en.json':'d7bd4b832701f42511110684c020bde1186b34a1b0195805fcee93e4b6c04fdf'}.items():assert sha(S/name)==expected\nfor name in ['identity.json','source.f32','transcript-base.en.json','transcript-small.en.json','source-probe.json']:\n assert not(W/name).exists();shutil.copyfile(S/name,W/name);assert (S/name).read_bytes()==(W/name).read_bytes()\nassert not(W/'alignment').exists() and not(W/'alignment-original.log').exists()\ncommand=['/vercel/asr-env/bin/python',str(W/'tools/align_source.py'),'--canonical-map',str(W/'canonical-map.json'),'--transcripts',str(W),'--output',str(W/'alignment'),'--source-sha256','9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6','--first-level','49','--last-level','50','--first-slate','144','--word-count','363','--group-count','46']\nstarted=datetime.datetime.now(datetime.timezone.utc).isoformat();timer=time.perf_counter()\nwith(W/'alignment-original.log').open('xb') as f:result=subprocess.run(command,stdout=f,stderr=subprocess.STDOUT)\nreport={'schemaVersion':1,'stage':'original-whole-source-independent-alignment','startedAt':started,'completedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'durationSeconds':time.perf_counter()-timer,'childExitCode':result.retur...[truncated]",
+          "[{\"path\":\"tools/align_source.py\",\"bytes\":15921,\"sha256\":\"078cda1782af689dc5f4a5209064274bf64e3a8e3da255af6668bc703f31d3da\"},{\"path\":\"tools/derive_evidence.py\",\"bytes\":9098,\"sha256\":\"88c00988a3c86d730318622254f3c7e7d1ade12b665e2f4b80ed5f9117055c2c\"},{\"path\":\"tools/plan_intervals.py\",\"bytes\":9897,\"sha256\":\"744f72345c211ef0578858f3ac14010919e45444f191743f876310533d07356e\"},{\"path\":\"tools/render_media.py\",\"bytes\":10358,\"sha256\":\"adee1ed8a64c2b280c15dce5f030931611c433ddddbaf9894c47ddf95871cfcb\"},{\"path\":\"tools/verify_media.py\",\"bytes\":22217,\"sha256\":\"5225f8f4c916698a41fd9e95d8f16baf007fb528e3256f6f9bd6fb4f2f5539d6\"},{\"path\":\"audio/derive_hearing_evidence.py\",\"bytes\":5646,\"sha256\":\"c8c8f27999d3a313898bd9f92420505150159745e20c16ad990563250632c217\"},{\"path\":\"canonical-map.json\",\"bytes\":53647,\"sha256\":\"4ba574fb359241f6d099d60aaf741477ea9db6d804ccc6d0e425ef2e52f31de1\"},{\"path\":\"user-supplied-text.txt\",\"bytes\":2121,\"sha256\":\"7897c6ed49c793f579f1c67139bd84598c128ce1aac994d76cb30c7f116fe9a5\"},{\"path\":\"audio/source-lyrics-metadata.txt\",\"bytes\":2110,\"sha256\":\"a9a0889f2063d9053e3f762a770ab41d51b7caad4b9e8f6be25aa6cda3c41005\"},{\"path\":\"campaign-source.json\",\"bytes\":351074,\"sha256\":\"6b8ab1dfea2aad4fd77f8ad95ac0d1a4a07040af5464400863c7ff5c0fc332e5\"}]"
+        ],
+        "cwd": "/vercel",
+        "sessionId": "sbx_yFYjrBa1dEVnGwEh3SUIWkxT6waf",
+        "startedAt": 1797950148721,
+        "exitCode": 0,
+        "durationMs": 3910
+      }
+    }
+  ],
+  "context": {
+    "totalItems": 2,
+    "returnedItems": 2,
+    "truncated": false
+  }
+}

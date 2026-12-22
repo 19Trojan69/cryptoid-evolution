@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "reviewedAtUtc": "2026-12-22T14:26:07.042834+00:00",
+  "files": [
+    {
+      "path": "audio/recognize_block11.py",
+      "sourceSha256": "1186bfba154229411374d94b39f18c72241acb91662ecd282f3aaa85bbda2a64",
+      "sha256": "7ee1240e0c253ef5f71ee823d3f30a9f5df6dd7822bb1edbaa4b41917a41ae18",
+      "astStructureUnchangedExceptReviewedScopeConstants": true
+    },
+    {
+      "path": "tools/align_source.py",
+      "sourceSha256": "54359de9bacd3647fccf440d0589961aea4577ffedcfa4605ef02ff8e9b970db",
+      "sha256": "078cda1782af689dc5f4a5209064274bf64e3a8e3da255af6668bc703f31d3da",
+      "astStructureUnchangedExceptReviewedScopeConstants": true
+    },
+    {
+      "path": "tools/derive_evidence.py",
+      "sourceSha256": "716c26d21bcef6a5e5fd87d51036c5558e9ceb1852ff36c055d011b2ad12e118",
+      "sha256": "88c00988a3c86d730318622254f3c7e7d1ade12b665e2f4b80ed5f9117055c2c",
+      "astStructureUnchangedExceptReviewedScopeConstants": true
+    },
+    {
+      "path": "tools/plan_intervals.py",
+      "sourceSha256": "7caa74e0edb023e11283067e66188fb116af1272c56ae130c0b4b30d58b69c0f",
+      "sha256": "744f72345c211ef0578858f3ac14010919e45444f191743f876310533d07356e",
+      "astStructureUnchangedExceptReviewedScopeConstants": true
+    },
+    {
+      "path": "tools/render_media.py",
+      "sourceSha256": "5bb2c5de269d279b1057a327ca9d1f6ce62eabbe76c1fe0b276a86b695e05294",
+      "sha256": "adee1ed8a64c2b280c15dce5f030931611c433ddddbaf9894c47ddf95871cfcb",
+      "astStructureUnchangedExceptReviewedScopeConstants": true
+    },
+    {
+      "path": "tools/verify_media.py",
+      "sourceSha256": "0c820f81cf64fb4f5f6f55bc1c3bd442ec38dcf308311cbb4dec18ec9d248059",
+      "sha256": "5225f8f4c916698a41fd9e95d8f16baf007fb528e3256f6f9bd6fb4f2f5539d6",
+      "astStructureUnchangedExceptReviewedScopeConstants": true
+    }
+  ],
+  "actualSourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+  "counts": {
+    "scenes": 6,
+    "words": 363,
+    "groups": 46,
+    "firstSlate": 144,
+    "lastSlate": 149,
+    "firstLevel": 49,
+    "lastLevel": 50
+  },
+  "reviewedCompleteCurrentDiff": true,
+  "originalStructurallyIdenticalProgramsExceptExplicitScopeIdentityConstants": true,
+  "initialPreparationFinding": "Old plan level range45..48 and stale verify12-output error label identified before actual planning; original preparation preserved, corrected scope49..50/6 label reviewed.",
+  "allOriginalSampleAndRawAsrSpeechProtectionPredicatesUnchanged": true,
+  "snrDbMinimum": 35,
+  "fadeSpeechGuardMs": 350,
+  "sourceRate48kStereo1x": true,
+  "fullSource183Point2Seconds8793600Frames": true,
+  "oldAssistedEvidenceOrTailExceptionInherited": false,
+  "genericHearingHelperReviewStillPending": true,
+  "actualRecognitionAlignmentRenderTestsPerformedByReviewer": 0,
+  "personalHearingClaim": false,
+  "coreRenderExecutionRequiresActualSourceAndAlignmentAndEndingReview": true
+}

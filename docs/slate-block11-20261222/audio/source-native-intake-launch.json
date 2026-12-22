@@ -1,0 +1,15 @@
+{
+  "command": {
+    "id": "cmd_a12b712d32fe409ea3335e4715f6",
+    "name": "/usr/bin/python3",
+    "args": [
+      "-c",
+      "import sys;exec(sys.argv[1])",
+      "from pathlib import Path\nimport array,base64,datetime,gzip,hashlib,io,json,math,subprocess,sys,tarfile\n\nROOT=Path('/vercel/block11/audio')\nSOURCE=ROOT/'original.mp3'\nSHA='9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6'\nPCM_SHA='d3bedd9a8ef9974cc7a5d05bc79c2cd5686f96ab7f90361327816e827cc7095f'\nEXPECTED_FRAMES=8793600\nassert SOURCE.is_file() and not SOURCE.is_symlink()\noriginal=SOURCE.read_bytes()\nassert len(original)==3940569 and hashlib.sha256(original).hexdigest()==SHA\nfor name in ['identity.json','source.f32','source-probe.json','source-native-continuity.json','.intake-transfer']:\n assert not(ROOT/name).exists(),name\nprobe_args=['/usr/bin/ffprobe','-v','error','-show_format','-show_streams','-of','json',str(SOURCE)]\nprobe_raw=subprocess.check_output(probe_args);probe=json.loads(probe_raw)\naudio=[s for s in probe['streams'] if s['codec_type']=='audio'];assert len(audio)==1\nassert int(audio[0]['sample_rate'])==48000 and audio[0]['channels']==2\n(ROOT/'source-probe.json').write_bytes(probe_raw)\ndecode_args=['/usr/bin/ffmpeg','-v','error','-i',str(SOURCE),'-map','0:a:0','-f','f32le','-acodec','pcm_f32le','-ar','48000','-ac','2','pipe:1']\nproc=subprocess.Popen(decode_args,stdout=subprocess.PIPE,stderr=subprocess.PIPE)\nh=hashlib.sha256();total=0;peak=0.;square=0.;values=0;tail=b'';clipped=0\nwith(ROOT/'source.f32').open('xb') as output:\n while True:\n  chunk=proc.stdout.read(262144)\n  if not chunk:break\n  output.write(chunk);h.update(chunk);total+=len(chunk);tail=(tail+chunk)[-7680:]\n  block=array.array('f');block.frombytes(chunk)\n  if sys.byteorder!='little':block.byteswap()\n  for value in block:\n   assert math.isfinite(value)\n   square+=float(value)*value;peak=max(peak,abs(value));clipped+=abs(value)>=1\n  values+=len(block)\nstderr=proc.stderr.read();exit_code=proc.wait();assert exit_code==0,stderr.decode()\nassert total==70348800 and total//8==EXPECTED_FRAMES and h.hexdigest()==PCM_SHA\nassert values==total//4 and len(tail)==7680\nt=array.array('f');t.from...[truncated]"
+    ],
+    "cwd": "/vercel",
+    "sessionId": "sbx_yFYjrBa1dEVnGwEh3SUIWkxT6waf",
+    "startedAt": 1797949436935,
+    "exitCode": null
+  }
+}

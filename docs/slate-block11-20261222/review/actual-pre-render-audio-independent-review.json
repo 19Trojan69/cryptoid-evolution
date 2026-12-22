@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "block": 11,
+  "reviewer": "independent text/source reviewer",
+  "recordedAt": "2026-12-22T14:46:30.562320+00:00",
+  "passed": true,
+  "blockingFindings": [],
+  "sourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+  "canonicalMapSha256": "4ba574fb359241f6d099d60aaf741477ea9db6d804ccc6d0e425ef2e52f31de1",
+  "alignmentSha256": "6b489880dd05b29a235ea98ba447e9fca24b0851b25a7d5f1398ae08b52fcb32",
+  "alignmentReportSha256": "0f56fb485d0e8515f70a008a52e4fa8c247322d324a34a93ce7f26b560fb115b",
+  "evidenceSha256": {
+    "identity.json": "edea0508de2b5bfb558e777efb71d8b0557cbe171986c8d26855076a62f09c0b",
+    "canonical-map.json": "4ba574fb359241f6d099d60aaf741477ea9db6d804ccc6d0e425ef2e52f31de1",
+    "transcript-small.en.json": "d7bd4b832701f42511110684c020bde1186b34a1b0195805fcee93e4b6c04fdf",
+    "transcript-base.en.json": "a47997a1a7a896dbfc85676046f132764551309db8dd859cc587872b9a8bc97e",
+    "alignment/alignment.json": "6b489880dd05b29a235ea98ba447e9fca24b0851b25a7d5f1398ae08b52fcb32",
+    "alignment/alignment-report.json": "0f56fb485d0e8515f70a008a52e4fa8c247322d324a34a93ce7f26b560fb115b",
+    "alignment/mapped-models.json": "56305f3dd30a06a4899f05fdefbf12d0eaa8598e56a84a42c9b0c6f8ffe76496",
+    "alignment/asr-comparison.json": "50da504551c4b537d052f4785a6af84cc9d99b7bfd0602fa9a7f7c346652d8c3",
+    "raw-asr-scene-assignments.json": "14cc91c61869e8e833654daca4aae0af798b1efe4c7c50119008adde590cac40",
+    "boundary-envelopes.json": "acb6071eae694d79b0e1055758318b2c9cf550d91d9f51ff9b4bf70ee8df6795",
+    "ending-review.json": "ee53767d86228a036a97144252810e25fe121562111a97dd7bff8e43f2d8dded",
+    "hearing-flags.json": "cca7fc012df9063178f8319bede4c50812aa05cd865b41d792f377f686c7ccb1",
+    "additional-asr-context-review.json": "28f04071115bc03d496c765655d1dc15a0412058361a95474bfc139b5ffd0a98",
+    "interval-plan.json": "56218c959b44b2c97fa845fe67e3ea5a9e9a414797a5788c68d1fd45af8ac1aa",
+    "audio/source-signal-analysis-prealignment.json": "6323999538c68fbcef5139d2e458f4b9ecc4a5ba0b4ef902034394cbd063629d",
+    "audio/native-intake/source-native-continuity.json": "36fc879a01bc891a40b011796d4cd4d1448b2c9ae34b9a37b5d1f4581dedfec8",
+    "audio/pre-render-proposal-execution.json": "1ffb8baaf36d1d355674e76bdb19c82c2d09b61cdfeb936a1ffa6583232839ba"
+  },
+  "sourceFrames": 8793600,
+  "sampleRate": 48000,
+  "completeContiguousSourceCoverage": true,
+  "counts": {
+    "scenes": 6,
+    "words": 363,
+    "groups": 46,
+    "independentModelGroups": {
+      "small.en": 41,
+      "base.en": 5
+    },
+    "assistedGroups": 0,
+    "positiveRawIntervals": {
+      "small.en": 357,
+      "base.en": 362
+    },
+    "originalInvalidIntervalsPreserved": {
+      "small.en": 2,
+      "base.en": 2
+    },
+    "hearingHintRows": 22,
+    "uniqueHintPositions": 17,
+    "bothModelHintPositions": 5,
+    "additionalRawRecognitionRows": 0
+  },
+  "sceneChecks": [
+    {
+      "scene": "level-49",
+      "slate": 144,
+      "sourceStartSample": 0,
+      "sourceEndSample": 1008960,
+      "sourceSeconds": 21.02,
+      "positiveRawIntervals": 91,
+      "firstRawSpeechSample": 83520,
+      "lastRawSpeechSample": 962880,
+      "fadeInGuardSamples": 54720,
+      "fadeOutGuardSamples": 57600,
+      "tailPadSamples": 40320,
+      "outputSamples": 1049280
+    },
+    {
+      "scene": "vorthaz",
+      "slate": 145,
+      "sourceStartSample": 1008960,
+      "sourceEndSample": 2122560,
+      "sourceSeconds": 23.2,
+      "positiveRawIntervals": 92,
+      "firstRawSpeechSample": 1055040,
+      "lastRawSpeechSample": 2077440,
+      "fadeInGuardSamples": 17280,
+      "fadeOutGuardSamples": 58080,
+      "tailPadSamples": 41280,
+      "outputSamples": 1154880
+    },
+    {
+      "scene": "vorthaz-outro",
+      "slate": 146,
+      "sourceStartSample": 2122560,
+      "sourceEndSample": 3170400,
+      "sourceSeconds": 21.83,
+      "positiveRawIntervals": 98,
+      "firstRawSpeechSample": 2167680,
+      "lastRawSpeechSample": 3127680,
+      "fadeInGuardSamples": 16800,
+      "fadeOutGuardSamples": 60480,
+      "tailPadSamples": 43680,
+      "outputSamples": 1091520
+    },
+    {
+      "scene": "level-50",
+      "slate": 147,
+      "sourceStartSample": 3170400,
+      "sourceEndSample": 4334880,
+      "sourceSeconds": 24.26,
+      "positiveRawIntervals": 99,
+      "firstRawSpeechSample": 3213120,
+      "lastRawSpeechSample": 4263360,
+      "fadeInGuardSamples": 16800,
+      "fadeOutGuardSamples": 57600,
+      "tailPadSamples": 14880,
+      "outputSamples": 1179360
+    },
+    {
+      "scene": "drazevorn",
+      "slate": 148,
+      "sourceStartSample": 4334880,
+      "sourceEndSample": 5590560,
+      "sourceSeconds": 26.16,
+      "positiveRawIntervals": 96,
+      "firstRawSpeechSample": 4406400,
+      "lastRawSpeechSample": 5532480,
+      "fadeInGuardSamples": 42720,
+      "fadeOutGuardSamples": 57600,
+      "tailPadSamples": 28320,
+      "outputSamples": 1284000
+    },
+    {
+      "scene": "drazevorn-outro",
+      "slate": 149,
+      "sourceStartSample": 5590560,
+      "sourceEndSample": 8793600,
+      "sourceSeconds": 66.73,
+      "positiveRawIntervals": 243,
+      "firstRawSpeechSample": 5648640,
+      "lastRawSpeechSample": 8447520,
+      "fadeInGuardSamples": 29280,
+      "fadeOutGuardSamples": 317280,
+      "tailPadSamples": 0,
+      "outputSamples": 3203040
+    }
+  ],
+  "ending": {
+    "sourceEndSample": 8793600,
+    "lastPositiveOriginalSpeechSample": 8447520,
+    "tailSeconds": 7.21,
+    "fadeSourceStartSample": 8764800,
+    "fadeSourceEndSample": 8793600,
+    "fadeSeconds": 0.6,
+    "rawSpeechGuardSeconds": 6.61,
+    "minimumRequiredGuardSeconds": 0.35,
+    "wholeWindowSignalCrossChecks": [
+      {
+        "label": "last-3-seconds",
+        "frames": 144000,
+        "peakLinear": 0.322573721408844,
+        "rmsLinear": 0.060149036191971976,
+        "agreesWithPrealignmentSignal": true
+      },
+      {
+        "label": "last-1.8-seconds",
+        "frames": 86400,
+        "peakLinear": 0.13619130849838257,
+        "rmsLinear": 0.019475180175724603,
+        "agreesWithPrealignmentSignal": true
+      },
+      {
+        "label": "proposed-600ms-fade",
+        "frames": 28800,
+        "peakLinear": 0.011890803463757038,
+        "rmsLinear": 0.0023793219759545457,
+        "agreesWithPrealignmentSignal": true
+      },
+      {
+        "label": "last-100ms",
+        "frames": 4800,
+        "peakLinear": 0.0051501053385436535,
+        "rmsLinear": 0.0012696256275640467,
+        "agreesWithPrealignmentSignal": true
+      }
+    ]
+  },
+  "scope": "Hashes, exact Unicode word/group coverage, selected original-model timestamps, raw interval ownership, envelope union, sample arithmetic, source ending and preserved hearing hints; no ASR/alignment/planning/render rerun.",
+  "humanListeningClaim": false,
+  "spokenTextEqualityClaim": false,
+  "browserAcceptanceClaim": false,
+  "publicationApprovalClaim": false,
+  "renderExecutedByReviewer": false,
+  "remainingGates": [
+    "Root render authorization",
+    "Actual six-output media/SNR verification",
+    "Personal END hearing approval remains open"
+  ],
+  "reviewToolHistory": [
+    "Initial local reviewer invocation stopped before any report write on identity.sourceSha256 KeyError; corrected to actual identity.sha256 field. No source/evidence/audio or native execution changed."
+  ]
+}

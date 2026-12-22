@@ -1,0 +1,55 @@
+{
+  "files": [
+    {
+      "name": "recognize_block11.py",
+      "bytes": 2801,
+      "sha256": "7ee1240e0c253ef5f71ee823d3f30a9f5df6dd7822bb1edbaa4b41917a41ae18"
+    },
+    {
+      "name": "run_original_asr.py",
+      "bytes": 3336,
+      "sha256": "dabd0152ce002fa87ada13b8f5e73841661e31542e1dc5eb50c87959e8262bdc"
+    }
+  ],
+  "tarGzSha256": "26c8caa403f6e5ede55a65c7a139e2018713a0150713b9a57a47143bae7f72ef",
+  "nativePrecondition": {
+    "items": [
+      {
+        "command": {
+          "id": "cmd_9ef62c85761a446c8c92f6a25f31",
+          "name": "/usr/bin/python3",
+          "args": [
+            "-c",
+            "from pathlib import Path\nimport hashlib,json\nr=Path('/vercel/block11/audio')\nfor n,s in {'recognize_block11.py':'7ee1240e0c253ef5f71ee823d3f30a9f5df6dd7822bb1edbaa4b41917a41ae18','run_original_asr.py':'dabd0152ce002fa87ada13b8f5e73841661e31542e1dc5eb50c87959e8262bdc'}.items():assert hashlib.sha256((r/n).read_bytes()).hexdigest()==s,n\nfor m in ['base.en','small.en']:\n for n in [f'transcript-{m}.json',f'asr-{m}.log',f'asr-{m}-execution.json']:assert not(r/n).exists(),n\n assert Path('/vercel/block08/models',m,'model.bin').is_file()\nassert Path('/vercel/asr-env/bin/python').is_file()\nassert hashlib.sha256((r/'original.mp3').read_bytes()).hexdigest()=='9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6'\nassert hashlib.sha256((r/'source.f32').read_bytes()).hexdigest()=='d3bedd9a8ef9974cc7a5d05bc79c2cd5686f96ab7f90361327816e827cc7095f'\nprint(json.dumps({'helpersByteExact':True,'freshBothOriginalTranscriptLogOutputs':True,'cachedModelsAndEnvironmentAvailable':True,'sourceAndPcmExact':True,'asrExecuted':False}))"
+          ],
+          "cwd": "/vercel",
+          "sessionId": "sbx_yFYjrBa1dEVnGwEh3SUIWkxT6waf",
+          "startedAt": 1797949669309,
+          "exitCode": null
+        }
+      },
+      {
+        "command": {
+          "id": "cmd_9ef62c85761a446c8c92f6a25f31",
+          "name": "/usr/bin/python3",
+          "args": [
+            "-c",
+            "from pathlib import Path\nimport hashlib,json\nr=Path('/vercel/block11/audio')\nfor n,s in {'recognize_block11.py':'7ee1240e0c253ef5f71ee823d3f30a9f5df6dd7822bb1edbaa4b41917a41ae18','run_original_asr.py':'dabd0152ce002fa87ada13b8f5e73841661e31542e1dc5eb50c87959e8262bdc'}.items():assert hashlib.sha256((r/n).read_bytes()).hexdigest()==s,n\nfor m in ['base.en','small.en']:\n for n in [f'transcript-{m}.json',f'asr-{m}.log',f'asr-{m}-execution.json']:assert not(r/n).exists(),n\n assert Path('/vercel/block08/models',m,'model.bin').is_file()\nassert Path('/vercel/asr-env/bin/python').is_file()\nassert hashlib.sha256((r/'original.mp3').read_bytes()).hexdigest()=='9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6'\nassert hashlib.sha256((r/'source.f32').read_bytes()).hexdigest()=='d3bedd9a8ef9974cc7a5d05bc79c2cd5686f96ab7f90361327816e827cc7095f'\nprint(json.dumps({'helpersByteExact':True,'freshBothOriginalTranscriptLogOutputs':True,'cachedModelsAndEnvironmentAvailable':True,'sourceAndPcmExact':True,'asrExecuted':False}))"
+          ],
+          "cwd": "/vercel",
+          "sessionId": "sbx_yFYjrBa1dEVnGwEh3SUIWkxT6waf",
+          "startedAt": 1797949669309,
+          "exitCode": 0,
+          "durationMs": 276
+        }
+      }
+    ],
+    "context": {
+      "totalItems": 2,
+      "returnedItems": 2,
+      "truncated": false
+    }
+  },
+  "independentRecognizerReview": "review/recognizer-promptfree-independent-review.json",
+  "rootConditionalGoReceived": true
+}
