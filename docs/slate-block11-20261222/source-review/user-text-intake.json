@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "block": 11,
+  "source": "verbatim latest user text; six paragraphs with original line boundaries",
+  "textFile": "block11/user-supplied-text.txt",
+  "utf8Bytes": 2121,
+  "sha256": "7897c6ed49c793f579f1c67139bd84598c128ce1aac994d76cb30c7f116fe9a5",
+  "lineEnding": "LF",
+  "paragraphSeparator": "three LF characters (two empty lines), matching displayed user text",
+  "finalNewline": true,
+  "counts": {
+    "paragraphs": 6,
+    "wordsWhitespaceDelimited": 363,
+    "sentenceGroupsByUserLines": 46,
+    "levels": 2
+  },
+  "scenes": [
+    {
+      "slate": 144,
+      "level": 49,
+      "boss": "Vorthaz",
+      "scene": "level-49",
+      "type": "Level-Briefing",
+      "paragraph": 1,
+      "text": "The refuge answered our old distress frequency.\nIts residents were told the whole network had turned on them.\nWe offered to put them on a line with a station they choose.\nThey asked for the repair crew on the Genesis outer ring.\nKeep that route clear.",
+      "words": 46,
+      "sentenceGroups": 5,
+      "firstGroupIndex": 0,
+      "groups": [
+        "The refuge answered our old distress frequency.",
+        "Its residents were told the whole network had turned on them.",
+        "We offered to put them on a line with a station they choose.",
+        "They asked for the repair crew on the Genesis outer ring.",
+        "Keep that route clear."
+      ]
+    },
+    {
+      "slate": 145,
+      "level": 49,
+      "boss": "Vorthaz",
+      "scene": "vorthaz",
+      "type": "Boss-Intro",
+      "paragraph": 2,
+      "text": "Contact confirmed.\nVorthaz, the Final Isolator.\nIt once guarded the refuge after a long war.\nNow it blocks its windows onto the network and fills them with chosen broadcasts.\nThe residents want to hear beyond the wall.\nMake space for their own antenna to come online.",
+      "words": 46,
+      "sentenceGroups": 6,
+      "firstGroupIndex": 5,
+      "groups": [
+        "Contact confirmed.",
+        "Vorthaz, the Final Isolator.",
+        "It once guarded the refuge after a long war.",
+        "Now it blocks its windows onto the network and fills them with chosen broadcasts.",
+        "The residents want to hear beyond the wall.",
+        "Make space for their own antenna to come online."
+      ]
+    },
+    {
+      "slate": 146,
+      "level": 49,
+      "boss": "Vorthaz",
+      "scene": "vorthaz-outro",
+      "type": "Boss-Outro",
+      "paragraph": 3,
+      "text": "The refuge put its own antenna on the air.\nThe outer-ring crew answered by name.\nThen both stations saw the same command appear in their local ledgers.\nA ship at the core wants every free node to accept one master register.\nThe refuge sent us the command’s origin.",
+      "words": 48,
+      "sentenceGroups": 5,
+      "firstGroupIndex": 11,
+      "groups": [
+        "The refuge put its own antenna on the air.",
+        "The outer-ring crew answered by name.",
+        "Then both stations saw the same command appear in their local ledgers.",
+        "A ship at the core wants every free node to accept one master register.",
+        "The refuge sent us the command’s origin."
+      ]
+    },
+    {
+      "slate": 147,
+      "level": 50,
+      "boss": "Drazevorn",
+      "scene": "level-50",
+      "type": "Level-Briefing",
+      "paragraph": 4,
+      "text": "The stations are keeping their own records.\nGenesis has the repair crew’s first call.\nThe refuge has its own log of the answer.\nDrazevorn is asking them to surrender both to his register.\nThey’ve opened independent lines to one another.\nFly into the core, Pilot.\nKeep those lines within reach.",
+      "words": 50,
+      "sentenceGroups": 7,
+      "firstGroupIndex": 16,
+      "groups": [
+        "The stations are keeping their own records.",
+        "Genesis has the repair crew’s first call.",
+        "The refuge has its own log of the answer.",
+        "Drazevorn is asking them to surrender both to his register.",
+        "They’ve opened independent lines to one another.",
+        "Fly into the core, Pilot.",
+        "Keep those lines within reach."
+      ]
+    },
+    {
+      "slate": 148,
+      "level": 50,
+      "boss": "Drazevorn",
+      "scene": "drazevorn",
+      "type": "Boss-Intro",
+      "paragraph": 5,
+      "text": "Contact confirmed.\nDrazevorn, the Lord of False Truth.\nHis decks carry stolen names, false chronicles, and evidence hidden by the ships we stopped.\nHe just marked the Genesis relay silent.\nI can hear the repair crew on the other line.\nLet them keep talking, Pilot.\nHit Drazevorn’s reactor.",
+      "words": 48,
+      "sentenceGroups": 7,
+      "firstGroupIndex": 23,
+      "groups": [
+        "Contact confirmed.",
+        "Drazevorn, the Lord of False Truth.",
+        "His decks carry stolen names, false chronicles, and evidence hidden by the ships we stopped.",
+        "He just marked the Genesis relay silent.",
+        "I can hear the repair crew on the other line.",
+        "Let them keep talking, Pilot.",
+        "Hit Drazevorn’s reactor."
+      ]
+    },
+    {
+      "slate": 149,
+      "level": 50,
+      "boss": "Drazevorn",
+      "scene": "drazevorn-outro",
+      "type": "Boss-Outro",
+      "paragraph": 6,
+      "text": "Drazevorn’s register has stopped answering.\nThe colonies are checking the original records together.\nGenesis found the repair crew’s first call from the outer ring.\nThe refuge has its own recording of the answer.\nListen for a moment.\nThe stations are playing both recordings over the open channel.\nThere are still differences to work through.\nEvery station can speak for itself now.\nA voice just came in from Earth.\nGenesis relay, this is Earth.\nWe read you.\nThe repair crew is answering now.\nThey’re asking Earth to keep the channel open for the stations farther out.\nKeep the channel clear, Pilot.\nThe next ships are asking for clearance to explore.\nWhen the first one clears the ring, I want to hear where its crew is going.",
+      "words": 125,
+      "sentenceGroups": 16,
+      "firstGroupIndex": 30,
+      "groups": [
+        "Drazevorn’s register has stopped answering.",
+        "The colonies are checking the original records together.",
+        "Genesis found the repair crew’s first call from the outer ring.",
+        "The refuge has its own recording of the answer.",
+        "Listen for a moment.",
+        "The stations are playing both recordings over the open channel.",
+        "There are still differences to work through.",
+        "Every station can speak for itself now.",
+        "A voice just came in from Earth.",
+        "Genesis relay, this is Earth.",
+        "We read you.",
+        "The repair crew is answering now.",
+        "They’re asking Earth to keep the channel open for the stations farther out.",
+        "Keep the channel clear, Pilot.",
+        "The next ships are asking for clearance to explore.",
+        "When the first one clears the ring, I want to hear where its crew is going."
+      ]
+    }
+  ],
+  "publishedCampaignComparisonPerformed": false,
+  "canonicalSchemaAdaptationPerformed": false
+}

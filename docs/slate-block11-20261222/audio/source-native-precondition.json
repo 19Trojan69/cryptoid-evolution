@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "command": {
+        "id": "cmd_c7ae5f20a8854bc88fbc6033e8ba",
+        "name": "/usr/bin/python3",
+        "args": [
+          "-c",
+          "from pathlib import Path\nimport json\np=Path('/vercel/block11/audio')\nfor n in ['original.mp3','identity.json','source.f32','source-native-continuity.json']: assert not(p/n).exists(),n\nprint(json.dumps({'freshSourceAndIntakePaths':True,'asrOrRender':False}))"
+        ],
+        "cwd": "/vercel",
+        "sessionId": "sbx_yFYjrBa1dEVnGwEh3SUIWkxT6waf",
+        "startedAt": 1797949233233,
+        "exitCode": null
+      }
+    },
+    {
+      "command": {
+        "id": "cmd_c7ae5f20a8854bc88fbc6033e8ba",
+        "name": "/usr/bin/python3",
+        "args": [
+          "-c",
+          "from pathlib import Path\nimport json\np=Path('/vercel/block11/audio')\nfor n in ['original.mp3','identity.json','source.f32','source-native-continuity.json']: assert not(p/n).exists(),n\nprint(json.dumps({'freshSourceAndIntakePaths':True,'asrOrRender':False}))"
+        ],
+        "cwd": "/vercel",
+        "sessionId": "sbx_yFYjrBa1dEVnGwEh3SUIWkxT6waf",
+        "startedAt": 1797949233233,
+        "exitCode": 0,
+        "durationMs": 56
+      }
+    }
+  ],
+  "context": {
+    "totalItems": 2,
+    "returnedItems": 2,
+    "truncated": false
+  }
+}

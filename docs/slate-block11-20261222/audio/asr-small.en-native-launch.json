@@ -1,0 +1,14 @@
+{
+  "command": {
+    "id": "cmd_9f18296bfc544267b5b6e5b2a3c5",
+    "name": "/vercel/asr-env/bin/python",
+    "args": [
+      "/vercel/block11/audio/run_original_asr.py",
+      "small.en"
+    ],
+    "cwd": "/vercel",
+    "sessionId": "sbx_yFYjrBa1dEVnGwEh3SUIWkxT6waf",
+    "startedAt": 1797949670683,
+    "exitCode": null
+  }
+}

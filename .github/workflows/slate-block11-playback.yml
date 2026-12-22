@@ -1,0 +1,72 @@
+name: Verify complete Block 11 recordings at normal speed
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/slate-block11-playback.yml'
+      - 'docs/slate-block11-20261222/**'
+      - 'frontend/public/story/suno-block06-20261217/**'
+      - 'frontend/public/story/suno-block07-20261218/**'
+      - 'frontend/public/story/suno-block08-20261218/**'
+      - 'frontend/public/story/suno-block09-20261219/**'
+      - 'frontend/public/story/suno-block10-20261219/**'
+      - 'frontend/public/story/suno-block11-20261222/**'
+      - 'frontend/src/pages/story/**'
+      - 'frontend/src/pages/musicPlayback.ts'
+      - 'frontend/src/pages/musicPreferences.ts'
+      - 'frontend/src/pages/ownerAudioAudit.ts'
+      - 'frontend/src/pages/audioClockRecovery.ts'
+      - 'frontend/src/lib/frameScheduler.ts'
+      - 'frontend/src/i18n.ts'
+      - 'frontend/src/locales/config.ts'
+      - 'frontend/src/locales/typography.css'
+      - 'frontend/scripts/localization-browser*.mjs'
+      - 'frontend/src/locales/storyTitles.ts'
+      - 'frontend/src/locales/storyTitles/**'
+      - 'frontend/package.json'
+      - 'frontend/scripts/prepare-browser-apt*'
+      - 'frontend/scripts/localization-original-media*'
+      - 'frontend/yarn.lock'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  natural-media-playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Clear the previous local report
+        run: rm -f docs/slate-block11-20261222/browser-playback.json
+      - name: Install declared frontend and backend dependencies
+        run: |
+          npm install --prefix frontend --include=optional --ignore-scripts --no-audit --no-fund
+          npm ci --prefix backend --include=optional --ignore-scripts --no-audit --no-fund
+      - name: Install both pinned Playwright engines and required system libraries
+        working-directory: frontend
+        run: |
+          node --test scripts/prepare-browser-apt.test.mjs
+          sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT "$(command -v node)" scripts/prepare-browser-apt.mjs --sources-directory /etc/apt/sources.list.d
+          npx playwright install --with-deps chromium webkit
+      # Block01–10 workflows rerun on this same campaign source (286 more cases).
+      # cryptoid-localization.yml independently requires the fresh strict114 matrix.
+      - name: Require all 6 fresh recordings in Chromium and WebKit
+        run: node docs/slate-block11-20261222/verify_browser_playback.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: slate-block11-natural-playback-12-cases
+          path: docs/slate-block11-20261222/browser-playback.json
+          if-no-files-found: error
+          retention-days: 30

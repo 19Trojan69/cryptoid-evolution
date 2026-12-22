@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "state": "actual-authorized-independent-read-only-review-passed",
+  "recordedAt": "2026-12-22T14:56:38.196153+00:00",
+  "command": [
+    "python3",
+    "block11/review/review_actual_encoded_media.py"
+  ],
+  "localExecutionChunk": "215b95",
+  "exitCode": 0,
+  "observedWallSeconds": 3.8956543569999997,
+  "executions": 1,
+  "reviewerScriptSha256": "062d5a13eb44fec9f0b785d344f448b7a450d733610c2323832f6b0f2b6705c6",
+  "reviewSha256": "8f922069788f07c625b8df206a1935026fcf3bf79f1ae922406e6fa9d26c5e51",
+  "preRenderReviewSha256": "362b229362ae41b3dbd2bc64ac0d7742f4a2dfb4a4aa307aeb8f4d03b5cbdb92",
+  "sourceCutGuardCorrectionSha256": "372de289de8bfc2d69f063bd6220b798f809ffb4b63d1a804070ac2ff198d064",
+  "nativeRenderExecutionSha256": "a55cc3ac1f2697002ef6c00e9b838e47f46ef68b7585c76a4a28bbb531257e4e",
+  "allIncomingThreeRenderDocumentsAndExecutionPinsCheckedBeforeRun": true,
+  "decodedInputs": 7,
+  "encodedOutputs": 0,
+  "asrAlignmentPlanningRenderOrNativeQualificationReruns": 0,
+  "humanListeningClaim": false
+}

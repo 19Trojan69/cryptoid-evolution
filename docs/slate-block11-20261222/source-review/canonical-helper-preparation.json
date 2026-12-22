@@ -1,0 +1,11 @@
+{
+  "preparedOnly": true,
+  "sourceHelperSha256": "7b770d3e743de6c8cc74f835f481bb2e87f01aae35a01195c644841fbcfeff00",
+  "currentHelperSha256": "263d59a8efaeaff39bcfcd75733fa47d367bbcf7452916da80faa607b9c9f437",
+  "expectedScenes": 6,
+  "expectedWords": 363,
+  "expectedGroups": 46,
+  "freshStudioInputStillRequired": true,
+  "previousGateReceiptHashChecksRetained": 39,
+  "audioOrTimingOrExternalWrites": 0
+}

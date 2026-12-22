@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "command": {
+        "id": "cmd_ee3bda2cf1b447f3bfd8991f37df",
+        "name": "/usr/bin/python3",
+        "args": [
+          "-c",
+          "from pathlib import Path\nimport json,hashlib,tarfile,io,gzip\nW=Path('/vercel/block11-rendered');sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();m=json.loads((W/'rendered/media-manifest.json').read_bytes());v=json.loads((W/'rendered/media-verification.json').read_bytes());assert v['passed'] and len(m['clips'])==6\nfiles=[W/n for n in ['rendered/media-manifest.json','rendered/media-verification.json','rendered/runtime-campaign-updates.json','render-verification-execution.json','render-original.log','verify-original.log']]\nbuf=io.BytesIO()\nwith tarfile.open(fileobj=buf,mode='w') as t:\n for p in files:\n  b=p.read_bytes();i=tarfile.TarInfo(p.relative_to(W).as_posix());i.size=len(b);i.mode=0o600;i.mtime=0;t.addfile(i,io.BytesIO(b))\nraw=buf.getvalue();z=gzip.compress(raw,mtime=0);folder=W/'.media-docs-transfer';assert not folder.exists();folder.mkdir();parts=[]\nfor n,start in enumerate(range(0,len(z),900)):\n b=z[start:start+900];(folder/f'part-{n:03}.bin').write_bytes(b);parts.append({'index':n,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})\nsummary={'tarBytes':len(raw),'tarSha256':hashlib.sha256(raw).hexdigest(),'gzipBytes':len(z),'gzipSha256':hashlib.sha256(z).hexdigest(),'parts':parts,'files':[{'name':p.relative_to(W).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p)} for p in files]};b=(json.dumps(summary,separators=(',',':'))+'\\n').encode();(folder/'summary.json').write_bytes(b)\nfor n,start in enumerate(range(0,len(b),900)):(folder/f'summary-{n:03}.bin').write_bytes(b[start:start+900])\n(folder/'summary-header.json').write_text(json.dumps({'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'parts':(len(b)+899)//900,'chunkBytes':900})+'\\n')\nprint(json.dumps({'manifestSha256':sha(W/'rendered/media-manifest.json'),'verificationSha256':sha(W/'rendered/media-verification.json'),'updatesSha256':sha(W/'rendered/runtime-campaign-updates.json'),'minSnr':min(c['snrDb'] for c in v['clips']),'clips':[{'slate':c['slate'],'file':Path(c['path']).name,'bytes':(W/'r...[truncated]"
+        ],
+        "cwd": "/vercel",
+        "sessionId": "sbx_yFYjrBa1dEVnGwEh3SUIWkxT6waf",
+        "startedAt": 1797951120337,
+        "exitCode": null
+      }
+    },
+    {
+      "command": {
+        "id": "cmd_ee3bda2cf1b447f3bfd8991f37df",
+        "name": "/usr/bin/python3",
+        "args": [
+          "-c",
+          "from pathlib import Path\nimport json,hashlib,tarfile,io,gzip\nW=Path('/vercel/block11-rendered');sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();m=json.loads((W/'rendered/media-manifest.json').read_bytes());v=json.loads((W/'rendered/media-verification.json').read_bytes());assert v['passed'] and len(m['clips'])==6\nfiles=[W/n for n in ['rendered/media-manifest.json','rendered/media-verification.json','rendered/runtime-campaign-updates.json','render-verification-execution.json','render-original.log','verify-original.log']]\nbuf=io.BytesIO()\nwith tarfile.open(fileobj=buf,mode='w') as t:\n for p in files:\n  b=p.read_bytes();i=tarfile.TarInfo(p.relative_to(W).as_posix());i.size=len(b);i.mode=0o600;i.mtime=0;t.addfile(i,io.BytesIO(b))\nraw=buf.getvalue();z=gzip.compress(raw,mtime=0);folder=W/'.media-docs-transfer';assert not folder.exists();folder.mkdir();parts=[]\nfor n,start in enumerate(range(0,len(z),900)):\n b=z[start:start+900];(folder/f'part-{n:03}.bin').write_bytes(b);parts.append({'index':n,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})\nsummary={'tarBytes':len(raw),'tarSha256':hashlib.sha256(raw).hexdigest(),'gzipBytes':len(z),'gzipSha256':hashlib.sha256(z).hexdigest(),'parts':parts,'files':[{'name':p.relative_to(W).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p)} for p in files]};b=(json.dumps(summary,separators=(',',':'))+'\\n').encode();(folder/'summary.json').write_bytes(b)\nfor n,start in enumerate(range(0,len(b),900)):(folder/f'summary-{n:03}.bin').write_bytes(b[start:start+900])\n(folder/'summary-header.json').write_text(json.dumps({'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'parts':(len(b)+899)//900,'chunkBytes':900})+'\\n')\nprint(json.dumps({'manifestSha256':sha(W/'rendered/media-manifest.json'),'verificationSha256':sha(W/'rendered/media-verification.json'),'updatesSha256':sha(W/'rendered/runtime-campaign-updates.json'),'minSnr':min(c['snrDb'] for c in v['clips']),'clips':[{'slate':c['slate'],'file':Path(c['path']).name,'bytes':(W/'r...[truncated]"
+        ],
+        "cwd": "/vercel",
+        "sessionId": "sbx_yFYjrBa1dEVnGwEh3SUIWkxT6waf",
+        "startedAt": 1797951120337,
+        "exitCode": 0,
+        "durationMs": 83
+      }
+    }
+  ],
+  "context": {
+    "totalItems": 2,
+    "returnedItems": 2,
+    "truncated": false
+  }
+}

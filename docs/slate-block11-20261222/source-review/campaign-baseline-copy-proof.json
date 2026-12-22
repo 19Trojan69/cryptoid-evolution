@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-22T14:46:54.010979+00:00",
+  "source": "/workspace/scratch/38dd3bdf8bb6/block11/source-review/published-campaign.json",
+  "destination": "/workspace/scratch/38dd3bdf8bb6/block11/repo/campaign-baseline.json",
+  "bytes": 351074,
+  "sha256": "6b8ab1dfea2aad4fd77f8ad95ac0d1a4a07040af5464400863c7ff5c0fc332e5",
+  "gitBlob": "f1c223bfb2cf06327011d485198b03f26691f17f",
+  "publishedRef": "348644d8cb9431b65ac638ffc6d23c124e1e3652",
+  "publishedTree": "c156d287328a57f9185d3b98bbc17aa1c89c8940",
+  "byteExact": true,
+  "priorRecoveryBaselineUsed": false
+}

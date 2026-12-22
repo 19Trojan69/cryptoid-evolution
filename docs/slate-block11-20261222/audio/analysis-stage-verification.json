@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "files": [
+    {
+      "path": "tools/align_source.py",
+      "bytes": 15921,
+      "sha256": "078cda1782af689dc5f4a5209064274bf64e3a8e3da255af6668bc703f31d3da"
+    },
+    {
+      "path": "tools/derive_evidence.py",
+      "bytes": 9098,
+      "sha256": "88c00988a3c86d730318622254f3c7e7d1ade12b665e2f4b80ed5f9117055c2c"
+    },
+    {
+      "path": "tools/plan_intervals.py",
+      "bytes": 9897,
+      "sha256": "744f72345c211ef0578858f3ac14010919e45444f191743f876310533d07356e"
+    },
+    {
+      "path": "tools/render_media.py",
+      "bytes": 10358,
+      "sha256": "adee1ed8a64c2b280c15dce5f030931611c433ddddbaf9894c47ddf95871cfcb"
+    },
+    {
+      "path": "tools/verify_media.py",
+      "bytes": 22217,
+      "sha256": "5225f8f4c916698a41fd9e95d8f16baf007fb528e3256f6f9bd6fb4f2f5539d6"
+    },
+    {
+      "path": "audio/derive_hearing_evidence.py",
+      "bytes": 5646,
+      "sha256": "c8c8f27999d3a313898bd9f92420505150159745e20c16ad990563250632c217"
+    },
+    {
+      "path": "canonical-map.json",
+      "bytes": 53647,
+      "sha256": "4ba574fb359241f6d099d60aaf741477ea9db6d804ccc6d0e425ef2e52f31de1"
+    },
+    {
+      "path": "user-supplied-text.txt",
+      "bytes": 2121,
+      "sha256": "7897c6ed49c793f579f1c67139bd84598c128ce1aac994d76cb30c7f116fe9a5"
+    },
+    {
+      "path": "audio/source-lyrics-metadata.txt",
+      "bytes": 2110,
+      "sha256": "a9a0889f2063d9053e3f762a770ab41d51b7caad4b9e8f6be25aa6cda3c41005"
+    },
+    {
+      "path": "campaign-source.json",
+      "bytes": 351074,
+      "sha256": "6b8ab1dfea2aad4fd77f8ad95ac0d1a4a07040af5464400863c7ff5c0fc332e5"
+    }
+  ],
+  "sourceCacheCopiesByteExact": true,
+  "noSourceRepoOrProductEdits": true
+}

@@ -1,0 +1,90 @@
+{
+  "sourceArchive": "recovery/library/Cryptoid_Evolution_Block10_Audio_Pruefnachweise_2026-12-19.zip",
+  "sourceArchiveSha256FromCoordinator": "d5e78a94be9e2b7f03c3db35f2d0f06c195bb2d35684ae71d53855caf4c034a1",
+  "wholeArchiveRehashRepeated": false,
+  "initialDirectNameLookupFailedBeforeWrites": true,
+  "correction": "Resolve selected archive member by exact previous-gate SHA and basename, preserving mapped member identity; no body edits.",
+  "extraSmallMetadataMembersExtracted": [
+    {
+      "originalGatePath": "ci-locale/functional-trace-verification.json",
+      "actualArchiveMember": "ci-locale/verification/functional-trace-verification.json",
+      "allEquivalentMatchingMembers": [
+        "ci-locale/verification/functional-trace-verification.json"
+      ],
+      "bytes": 88566,
+      "sha256": "67d7e6f29805bbf82e697327faf132c2828c8c38cb7f35aef30f9bc275a82ee6",
+      "zipMemberCrcVerified": true
+    },
+    {
+      "originalGatePath": "ci-locale/visual-verification.json",
+      "actualArchiveMember": "ci-locale/verification/visual-verification.json",
+      "allEquivalentMatchingMembers": [
+        "ci-locale/verification/visual-verification.json"
+      ],
+      "bytes": 224323,
+      "sha256": "ba15540f52d190004372f00d5320bbb9c7754e829449f162e13931ea6d09fe13",
+      "zipMemberCrcVerified": true
+    },
+    {
+      "originalGatePath": "ci-locale/visual-review-chromium.json",
+      "actualArchiveMember": "ci-locale/verification/visual-review-chromium.json",
+      "allEquivalentMatchingMembers": [
+        "ci-locale/verification/visual-review-chromium.json"
+      ],
+      "bytes": 110577,
+      "sha256": "64d048f38c9ec80cbc29d5a5fea8e2bb971767880e9fc09ba0b44071dcc306c2",
+      "zipMemberCrcVerified": true
+    },
+    {
+      "originalGatePath": "ci-locale/visual-review-webkit.json",
+      "actualArchiveMember": "ci-locale/verification/visual-review-webkit.json",
+      "allEquivalentMatchingMembers": [
+        "ci-locale/verification/visual-review-webkit.json"
+      ],
+      "bytes": 167789,
+      "sha256": "ecd7be591137009ba770b6d27ffd363004d1308ef2b52dd35e20d6385e78d0e4",
+      "zipMemberCrcVerified": true
+    },
+    {
+      "originalGatePath": "ci-locale/source-job-binding.json",
+      "actualArchiveMember": "ci-locale/verification/source-job-binding.json",
+      "allEquivalentMatchingMembers": [
+        "ci-locale/verification/source-job-binding.json"
+      ],
+      "bytes": 31474,
+      "sha256": "97fee2a626f22af31c2ee3d67938800e401b4d6839e0f5e1c751a16f59e3fea4",
+      "zipMemberCrcVerified": true
+    },
+    {
+      "originalGatePath": "ci-locale/source-byte-binding.json",
+      "actualArchiveMember": "ci-locale/verification/source-byte-binding.json",
+      "allEquivalentMatchingMembers": [
+        "ci-locale/verification/source-byte-binding.json"
+      ],
+      "bytes": 3540,
+      "sha256": "47e3191ad749b9ed0b605e534c707e603ed6829133e178bf069c55ba0ddc822f",
+      "zipMemberCrcVerified": true
+    },
+    {
+      "originalGatePath": "ci-locale/static-inventory-verification.json",
+      "actualArchiveMember": "ci-locale/verification/static-inventory-verification.json",
+      "allEquivalentMatchingMembers": [
+        "ci-locale/verification/static-inventory-verification.json"
+      ],
+      "bytes": 10231,
+      "sha256": "3942f1aa44f1bbba8a9d152bc1b6c5f47421e7d480de6e0c02e7f622a1cb9a2b",
+      "zipMemberCrcVerified": true
+    },
+    {
+      "originalGatePath": "artifact-export-fallback/prepush-independent-review.json",
+      "actualArchiveMember": "ci-locale/export-chain/artifact-export-fallback/prepush-independent-review.json",
+      "allEquivalentMatchingMembers": [
+        "ci-locale/export-chain/artifact-export-fallback/prepush-independent-review.json"
+      ],
+      "bytes": 5610,
+      "sha256": "60f5c5c1efc3d82eef245ea495d5dd910766bb6c60131cb250bac1d66bd2fd71",
+      "zipMemberCrcVerified": true
+    }
+  ],
+  "all39PreviousGateReferencedHashesVerified": true
+}

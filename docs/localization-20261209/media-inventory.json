@@ -2414,51 +2414,105 @@
     },
     {
       "scene": "level-49",
-      "path": "frontend/public/story/recorded/level-49-briefing.mp3",
+      "path": "frontend/public/story/suno-block11-20261222/level-49-briefing.mp3",
       "originalLanguage": "en",
-      "gitBlob": "db814b1505f48891fb44c3c93bd8c72e91eccabc",
+      "gitBlob": "cdc4c38bbbe7c96254df41ba8fd902fc87bde758",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-22",
+        "sourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+        "manifest": "docs/slate-block11-20261222/media-manifest.json",
+        "verification": "docs/slate-block11-20261222/media-verification.json",
+        "method": "Original-speed 48 kHz stereo contiguous source intervals, source-specific guarded squared music fades, explicitly measured music-only overlaps and optional digital-silence padding; complete source retention, current source-bound canonical word alignment, unchanged original raw transcripts, exact pre-encode PCM hashes, decoded sample lengths and SNR >= 35 dB; personal hearing remains open.",
+        "machineTranscriptionIsNotListeningAcceptance": true,
+        "listeningClaim": false
+      }
     },
     {
       "scene": "vorthaz",
-      "path": "frontend/public/story/recorded/level-49-intro.mp3",
+      "path": "frontend/public/story/suno-block11-20261222/level-49-intro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "b83b44f14bae116da6cad658bf03529ecab2c600",
+      "gitBlob": "174b2e3a432fc77106900152181988b9df81aadb",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-22",
+        "sourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+        "manifest": "docs/slate-block11-20261222/media-manifest.json",
+        "verification": "docs/slate-block11-20261222/media-verification.json",
+        "method": "Original-speed 48 kHz stereo contiguous source intervals, source-specific guarded squared music fades, explicitly measured music-only overlaps and optional digital-silence padding; complete source retention, current source-bound canonical word alignment, unchanged original raw transcripts, exact pre-encode PCM hashes, decoded sample lengths and SNR >= 35 dB; personal hearing remains open.",
+        "machineTranscriptionIsNotListeningAcceptance": true,
+        "listeningClaim": false
+      }
     },
     {
       "scene": "vorthaz-outro",
-      "path": "frontend/public/story/recorded/level-49-outro.mp3",
+      "path": "frontend/public/story/suno-block11-20261222/level-49-outro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "aee9fdfb9d5a9b676de83fa585eefc18955edfc2",
+      "gitBlob": "8afda0f49124f57870ff3f3593d027ff24dbdf89",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-22",
+        "sourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+        "manifest": "docs/slate-block11-20261222/media-manifest.json",
+        "verification": "docs/slate-block11-20261222/media-verification.json",
+        "method": "Original-speed 48 kHz stereo contiguous source intervals, source-specific guarded squared music fades, explicitly measured music-only overlaps and optional digital-silence padding; complete source retention, current source-bound canonical word alignment, unchanged original raw transcripts, exact pre-encode PCM hashes, decoded sample lengths and SNR >= 35 dB; personal hearing remains open.",
+        "machineTranscriptionIsNotListeningAcceptance": true,
+        "listeningClaim": false
+      }
     },
     {
       "scene": "level-50",
-      "path": "frontend/public/story/recorded/level-50-briefing.mp3",
+      "path": "frontend/public/story/suno-block11-20261222/level-50-briefing.mp3",
       "originalLanguage": "en",
-      "gitBlob": "babbe13a27de335a22f290ebba9d4b03faa19ece",
+      "gitBlob": "e6d51141c979afef85c1f9c5f362a299fd83bccc",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-22",
+        "sourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+        "manifest": "docs/slate-block11-20261222/media-manifest.json",
+        "verification": "docs/slate-block11-20261222/media-verification.json",
+        "method": "Original-speed 48 kHz stereo contiguous source intervals, source-specific guarded squared music fades, explicitly measured music-only overlaps and optional digital-silence padding; complete source retention, current source-bound canonical word alignment, unchanged original raw transcripts, exact pre-encode PCM hashes, decoded sample lengths and SNR >= 35 dB; personal hearing remains open.",
+        "machineTranscriptionIsNotListeningAcceptance": true,
+        "listeningClaim": false
+      }
     },
     {
       "scene": "drazevorn",
-      "path": "frontend/public/story/recorded/level-50-intro.mp3",
+      "path": "frontend/public/story/suno-block11-20261222/level-50-intro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "cf25e3f3e48c71b335804ab0bdd195e92d3cfab8",
+      "gitBlob": "72aa971bec56430da41a2705abd33f07ccf3bc3b",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-22",
+        "sourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+        "manifest": "docs/slate-block11-20261222/media-manifest.json",
+        "verification": "docs/slate-block11-20261222/media-verification.json",
+        "method": "Original-speed 48 kHz stereo contiguous source intervals, source-specific guarded squared music fades, explicitly measured music-only overlaps and optional digital-silence padding; complete source retention, current source-bound canonical word alignment, unchanged original raw transcripts, exact pre-encode PCM hashes, decoded sample lengths and SNR >= 35 dB; personal hearing remains open.",
+        "machineTranscriptionIsNotListeningAcceptance": true,
+        "listeningClaim": false
+      }
     },
     {
       "scene": "drazevorn-outro",
-      "path": "frontend/public/story/recorded/level-50-outro.mp3",
+      "path": "frontend/public/story/suno-block11-20261222/level-50-outro.mp3",
       "originalLanguage": "en",
-      "gitBlob": "63291e5fbcf2cd0775b16fed92d6bcbc2dbe97dd",
+      "gitBlob": "6efaa446548a6d3a103823abf14a8509ff556c9e",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-22",
+        "sourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+        "manifest": "docs/slate-block11-20261222/media-manifest.json",
+        "verification": "docs/slate-block11-20261222/media-verification.json",
+        "method": "Original-speed 48 kHz stereo contiguous source intervals, source-specific guarded squared music fades, explicitly measured music-only overlaps and optional digital-silence padding; complete source retention, current source-bound canonical word alignment, unchanged original raw transcripts, exact pre-encode PCM hashes, decoded sample lengths and SNR >= 35 dB; personal hearing remains open.",
+        "machineTranscriptionIsNotListeningAcceptance": true,
+        "listeningClaim": false
+      }
     }
   ],
   "shipNftOriginalArtwork": [
@@ -3594,6 +3648,30 @@
       "uncertainTailEndSample": null
     },
     "verification": "docs/slate-block10-20261219/media-verification.json",
+    "limitations": "Machine recognition and acoustic word estimates do not establish pronunciation or personal hearing approval. Source-specific uncertainties remain open. Browser acceptance and publication are recorded separately.",
+    "listeningClaim": false
+  },
+  "block11Replacement": {
+    "date": "2026-12-22",
+    "sceneCount": 6,
+    "sourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+    "mediaVerificationPassed": true,
+    "minimumMeasuredSnrDb": 46.030845,
+    "allOutputNoiseIsZero": false,
+    "scope": "Only Slates 144–149 / Level 49–50 active narration URLs, durations and word timestamps change. All 363 canonical words, 46 groups, all nineteen localized text alternatives, the campaign opening, Blocks 01–10, other narration, authorization, gameplay and raster artwork remain unchanged.",
+    "musicOnlyOverlapCount": 0,
+    "musicOnlyOverlapSamples": 0,
+    "musicOnlyOverlapSeconds": 0.0,
+    "musicOnlyOverlaps": [],
+    "outputCodecCounts": {
+      "libmp3lame": 6
+    },
+    "endingReview": {
+      "sha256": "ee53767d86228a036a97144252810e25fe121562111a97dd7bff8e43f2d8dded",
+      "decision": "guarded-fade",
+      "uncertainTailEndSample": null
+    },
+    "verification": "docs/slate-block11-20261222/media-verification.json",
     "limitations": "Machine recognition and acoustic word estimates do not establish pronunciation or personal hearing approval. Source-specific uncertainties remain open. Browser acceptance and publication are recorded separately.",
     "listeningClaim": false
   }
