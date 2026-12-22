@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        artifact_id: ["17304835442", "17303474283", "17304815432", "17304875679", "17304187580", "17303668766"]
+        artifact_id: ["17564445653", "17566030289"]
     steps:
       - name: Verify original ZIP and export existing evidence only
         shell: bash
@@ -32,89 +32,89 @@ jobs:
 
           REPOSITORY = '19Trojan69/cryptoid-evolution'
           ALLOWED = {
-              "17304835442": {
-                  "run_id": 50468155746,
-                  "run_attempt": 2,
+              "17562889645": {
+                  "run_id": 51091406657,
+                  "run_attempt": 1,
                   "name": "localization-browser-chromium-portrait",
-                  "bytes": 332257279,
-                  "sha256": "6f9f9078250bbf1b636508b0b40017524fb9a524c0efdeaa396422059f8f125e",
+                  "bytes": 332315864,
+                  "sha256": "13682f59c73ee6f4714b286809e0e8f37f6b63467114811af085ff1b4e5f624f",
                   "engine": "chromium",
                   "profile": "portrait",
-                  "source_commit": "bad906e649c356a180919a5e302cf0ba9b0b491a",
-                  "head_sha": "f4e3749b7e26c3b006837d416af4e7c105ae5d12",
-                  "source_tree": "c156d287328a57f9185d3b98bbc17aa1c89c8940",
-                  "results_bytes": 87595488,
-                  "results_sha256": "26b2fff1a64b1ee55b347dcfb0febe0f32fe45175ab7fe1ae9a1406723f47812"
+                  "source_commit": "19a8a448609f314bf1c348d4396863e0dfe3d325",
+                  "head_sha": "a1544f3170d0f6969cc94acedd3f2aabc5585fef",
+                  "source_tree": "e1f2ca12a7551fed5fd0df4cf8120dd5729a2a06",
+                  "results_bytes": 87255548,
+                  "results_sha256": "dae59a53e6344ecb5a02d0eb4415f6671eaee0187c7cc9c61299affe654f01a7"
               },
-              "17303474283": {
-                  "run_id": 50468155746,
-                  "run_attempt": 2,
+              "17562358486": {
+                  "run_id": 51091406657,
+                  "run_attempt": 1,
                   "name": "localization-browser-chromium-landscape",
-                  "bytes": 353163558,
-                  "sha256": "93e9e8309ce52d6e3c1c7720fcfd291cdc7885edc277e860162f99e6a09315c5",
+                  "bytes": 353935083,
+                  "sha256": "20016970fbdbea850ef1044f57e69b43b9599a9f48fefda76a19112c39567428",
                   "engine": "chromium",
                   "profile": "landscape",
-                  "source_commit": "bad906e649c356a180919a5e302cf0ba9b0b491a",
-                  "head_sha": "f4e3749b7e26c3b006837d416af4e7c105ae5d12",
-                  "source_tree": "c156d287328a57f9185d3b98bbc17aa1c89c8940",
-                  "results_bytes": 164419336,
-                  "results_sha256": "b3990ecf85076a511aa94fbeb26323951f807a9ac2eb56d07fe769418a771517"
+                  "source_commit": "19a8a448609f314bf1c348d4396863e0dfe3d325",
+                  "head_sha": "a1544f3170d0f6969cc94acedd3f2aabc5585fef",
+                  "source_tree": "e1f2ca12a7551fed5fd0df4cf8120dd5729a2a06",
+                  "results_bytes": 164531970,
+                  "results_sha256": "b5e34f5d8453c0b9f8b971bcc7b2e2f3e8b7b4b9214044e3ee5919ee50753893"
               },
-              "17304815432": {
-                  "run_id": 50468155746,
-                  "run_attempt": 2,
+              "17564445653": {
+                  "run_id": 51091406657,
+                  "run_attempt": 1,
                   "name": "localization-browser-chromium-desktop",
-                  "bytes": 914394108,
-                  "sha256": "74ecea942f3d69c64a559ac34e986fd5967e66e5c54a8a57d42dfc395c08861f",
+                  "bytes": 915985760,
+                  "sha256": "781bd3a90e19525a669bc70fc4e1b8b4cdd6bb2dcea89b9599168bcb2bfc0305",
                   "engine": "chromium",
                   "profile": "desktop",
-                  "source_commit": "bad906e649c356a180919a5e302cf0ba9b0b491a",
-                  "head_sha": "f4e3749b7e26c3b006837d416af4e7c105ae5d12",
-                  "source_tree": "c156d287328a57f9185d3b98bbc17aa1c89c8940",
-                  "results_bytes": 68993178,
-                  "results_sha256": "b675754e66fa72b815885126d058d62d33859c91d923b828e10d5439eb739f6e"
+                  "source_commit": "19a8a448609f314bf1c348d4396863e0dfe3d325",
+                  "head_sha": "a1544f3170d0f6969cc94acedd3f2aabc5585fef",
+                  "source_tree": "e1f2ca12a7551fed5fd0df4cf8120dd5729a2a06",
+                  "results_bytes": 69901631,
+                  "results_sha256": "8c4bc908c2cc9f5648c4162136be6165391533c6793141d252ece067879e9c20"
               },
-              "17304875679": {
-                  "run_id": 50468155746,
-                  "run_attempt": 2,
+              "17565005131": {
+                  "run_id": 51091406657,
+                  "run_attempt": 1,
                   "name": "localization-browser-webkit-portrait",
-                  "bytes": 321295621,
-                  "sha256": "b9c4ed39d32a832652d80b315486342fe66fe8c4e9aa4ac29a2ad51a2481b5d0",
+                  "bytes": 319720136,
+                  "sha256": "2f374ef2d0387b4740fc8870d219b361ea0a3ba6401446a6f4872e86e5ac6833",
                   "engine": "webkit",
                   "profile": "portrait",
-                  "source_commit": "bad906e649c356a180919a5e302cf0ba9b0b491a",
-                  "head_sha": "f4e3749b7e26c3b006837d416af4e7c105ae5d12",
-                  "source_tree": "c156d287328a57f9185d3b98bbc17aa1c89c8940",
-                  "results_bytes": 81939647,
-                  "results_sha256": "99fad5b7f04c64745d038ddaa77a3f5c0aa4300510aebe9260ce0a767ad7d23d"
+                  "source_commit": "19a8a448609f314bf1c348d4396863e0dfe3d325",
+                  "head_sha": "a1544f3170d0f6969cc94acedd3f2aabc5585fef",
+                  "source_tree": "e1f2ca12a7551fed5fd0df4cf8120dd5729a2a06",
+                  "results_bytes": 81936326,
+                  "results_sha256": "f36422c6d03d100532a77cacb23139a43282523258f4e3303022de39254f1899"
               },
-              "17304187580": {
-                  "run_id": 50468155746,
-                  "run_attempt": 2,
+              "17563553148": {
+                  "run_id": 51091406657,
+                  "run_attempt": 1,
                   "name": "localization-browser-webkit-landscape",
-                  "bytes": 280350951,
-                  "sha256": "94be2d6d1761fa5c6d0960f8abae32e5e40fa40ede10f107eecf15d6c92c8943",
+                  "bytes": 279564322,
+                  "sha256": "db1614754054c9d2b279b7445c16dd69012fabc7866a54d180f2dec10498b547",
                   "engine": "webkit",
                   "profile": "landscape",
-                  "source_commit": "bad906e649c356a180919a5e302cf0ba9b0b491a",
-                  "head_sha": "f4e3749b7e26c3b006837d416af4e7c105ae5d12",
-                  "source_tree": "c156d287328a57f9185d3b98bbc17aa1c89c8940",
-                  "results_bytes": 158585026,
-                  "results_sha256": "c580a6ed352669b735440b79defad58b497c4228f2547415994b2759b2cd90a8"
+                  "source_commit": "19a8a448609f314bf1c348d4396863e0dfe3d325",
+                  "head_sha": "a1544f3170d0f6969cc94acedd3f2aabc5585fef",
+                  "source_tree": "e1f2ca12a7551fed5fd0df4cf8120dd5729a2a06",
+                  "results_bytes": 158587833,
+                  "results_sha256": "00a5c6857d8266021f3db15e71e6be88519f176a8e4de733beaef54add3afe2e"
               },
-              "17303668766": {
-                  "run_id": 50468155746,
-                  "run_attempt": 2,
+              "17566030289": {
+                  "run_id": 51091406657,
+                  "run_attempt": 1,
                   "name": "localization-browser-webkit-desktop",
-                  "bytes": 789097094,
-                  "sha256": "34c84d398bd8c1bb1b5df71e7bf69ea40922da5bb54dbea3085e1af7dd5f40a4",
+                  "bytes": 797167316,
+                  "sha256": "0372b075f9fbd93272dd338cfad5da830f7ed0da2a5609faeae0040626eb12d6",
                   "engine": "webkit",
                   "profile": "desktop",
-                  "source_commit": "bad906e649c356a180919a5e302cf0ba9b0b491a",
-                  "head_sha": "f4e3749b7e26c3b006837d416af4e7c105ae5d12",
-                  "source_tree": "c156d287328a57f9185d3b98bbc17aa1c89c8940",
-                  "results_bytes": 63164989,
-                  "results_sha256": "3d39c0e5931cc1d4700988ffd5d896d7fd4c1db33da6de25831fd7c2f0a5537a"
+                  "source_commit": "19a8a448609f314bf1c348d4396863e0dfe3d325",
+                  "head_sha": "a1544f3170d0f6969cc94acedd3f2aabc5585fef",
+                  "source_tree": "e1f2ca12a7551fed5fd0df4cf8120dd5729a2a06",
+                  "results_bytes": 63169422,
+                  "results_sha256": "d647b0f2f3722e5261b59e095fa4b67fa8f1f13fae4cc8f710adcddb0c78cc2f"
               }
           }
           LOCALES = ['en', 'de', 'es', 'fr', 'pt', 'it', 'pl', 'tr', 'ru', 'hr',
@@ -146,7 +146,7 @@ jobs:
                   and metadata['digest'] == 'sha256:' + expected['sha256']
                   and metadata['workflow_run']['id'] == expected['run_id']
                   and metadata['workflow_run']['head_sha'] == expected['head_sha']
-                  and metadata['workflow_run']['head_branch'] == 'codex/slate-block10-testnet-20261219'
+                  and metadata['workflow_run']['head_branch'] == 'codex/slate-block11-testnet-20261222'
                   and metadata['workflow_run']['repository_id'] == 1379416967
                   and metadata['expired'] is False):
               raise SystemExit('Original artifact metadata differs from allowlist')
@@ -165,7 +165,7 @@ jobs:
           if not (checkout['sha'] == expected['source_commit']
                   and checkout['tree']['sha'] == expected['source_tree']
                   and [p['sha'] for p in checkout['parents']] == [
-                      '806105fc91a718b345decdf62e9930a5712e1f42', expected['head_sha']]):
+                      '348644d8cb9431b65ac638ffc6d23c124e1e3652', expected['head_sha']]):
               raise SystemExit('Original checkout/tree/parents binding differs')
           try:
               with archive.open('wb') as target:
