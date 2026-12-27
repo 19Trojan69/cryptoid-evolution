@@ -19,6 +19,7 @@ on:
       - 'frontend/src/locales/storyTitles.ts'
       - 'frontend/src/locales/storyTitles/**'
       - 'frontend/package.json'
+      - 'frontend/package-lock.json'
       - 'frontend/scripts/prepare-browser-apt*'
       - 'frontend/scripts/localization-original-media*'
       - 'frontend/yarn.lock'
