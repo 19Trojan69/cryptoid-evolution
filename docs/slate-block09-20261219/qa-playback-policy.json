@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "revision": "minimal-observer-source-duration-v1",
+  "status": "reviewed-fixed-mode",
+  "webkitMode": "shared-browser-sequential-webkit",
+  "allowedFixedModes": [
+    "shared-browser-sequential-webkit"
+  ],
+  "chromiumMode": "shared-browser-three-workers",
+  "chromiumWorkers": 3,
+  "adaptiveRetries": 0,
+  "nativeDurationToleranceSamples": 4608,
+  "modeEvidence": {
+    "selection": "Root selected cleanup-shared from actual five-way A/B; no adaptive fallback or retries",
+    "results": {
+      "legacy-shared": "6/6",
+      "cleanup-shared": "6/6",
+      "cleanup-fresh": "6/6",
+      "rich-shared": "0/6",
+      "rich-fresh": "0/6"
+    },
+    "interpretation": "Rich observer bundle differs in these actual runs; no identification of one getter or upstream native cause",
+    "artifacts": [
+      {
+        "variant": "legacy-shared",
+        "archiveSha256": "b20c2655e438743e6d13a377c64ca8cbbc96b61b0a021013f2a331871c70d5c9"
+      },
+      {
+        "variant": "cleanup-shared",
+        "archiveSha256": "0df82d82e2e0b927a299b2b91d53c0766a7b695980238c327c28346527087ea5"
+      },
+      {
+        "variant": "cleanup-fresh",
+        "archiveSha256": "08b5fe749edd90606b4f6b8cc35929337da30f4bdaeca07408dfee0f3127f6cf"
+      },
+      {
+        "variant": "rich-shared",
+        "archiveSha256": "2bdf24780714d233bda90187e148c0c0079103bf3c5dcc54f819c0618a95aef2"
+      },
+      {
+        "variant": "rich-fresh",
+        "archiveSha256": "5a316f40be0a4cfae0b9b5ac77fc2ed5cab7d8631c5437656e432ce1a28a0a9f"
+      }
+    ]
+  }
+}

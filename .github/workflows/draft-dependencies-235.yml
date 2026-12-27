@@ -1,0 +1,79 @@
+name: Draft 235 dependency review
+
+on:
+  pull_request:
+    branches: [codex/story-subtitles-mainnet-20261211]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: draft-235-dependencies
+  cancel-in-progress: true
+
+jobs:
+  package-report:
+    if: github.event.pull_request.number == 235 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/prep-story-career-mainnet-20261227'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Audit the pinned packages including production scopes
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/package-review"
+          mkdir -p "$out"
+          npm --version > "$out/npm-version.txt"
+          echo "$GITHUB_SHA" > "$out/source.txt"
+          for part in frontend backend; do
+            (
+              cd "$part"
+              npm ci --include=optional --ignore-scripts --no-audit --no-fund
+              npm audit --json --ignore-scripts > "$out/$part-all.json"
+              npm audit --omit=dev --json --ignore-scripts > "$out/$part-runtime.json"
+            )
+          done
+          git diff --exit-code -- frontend/package-lock.json backend/package-lock.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: draft-235-dependency-review
+          path: ${{ runner.temp }}/package-review
+          if-no-files-found: error
+          retention-days: 7
+
+  local-storage:
+    if: github.event.pull_request.number == 235 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/prep-story-career-mainnet-20261227'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Build and verify the backend
+        run: |
+          npm ci --prefix backend --include=optional --ignore-scripts --no-audit --no-fund
+          env -u VERCEL -u CRYPTOID_TESTNET_ACCOUNT_DELETION npm test --prefix backend
+      - name: Start an empty loopback-only test database
+        run: |
+          docker run --detach --rm --name draft-storage -p 127.0.0.1:27018:27017 mongo:8.0
+          for i in {1..30}; do
+            if docker exec draft-storage mongosh --quiet --eval "db.adminCommand({ping:1}).ok" 2>/dev/null | grep -q '^1$'; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Exercise sessions and score writes with synthetic users
+        run: node backend/scripts/draft-235-storage.mjs
+      - name: Remove the disposable database
+        if: always()
+        run: docker stop draft-storage || true

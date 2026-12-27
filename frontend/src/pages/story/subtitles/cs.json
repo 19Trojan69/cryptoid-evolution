@@ -19,7 +19,7 @@
     "Kdysi přepravoval záznamy o zásobování mezi koloniemi Genesis.",
     "Zmizel poblíž opuštěného retranslátoru.",
     "Teď se vrátil. Jeho vysílání přehlušuje všechna volání o pomoc.",
-    "Pilote, přerušte ten signál."
+    "Pilote, přeruš ten signál."
   ],
   "varneth-outro": [
     "Pilote.",
@@ -33,7 +33,7 @@
     "…tam někdo uslyší odpověď."
   ],
   "level-two": [
-    "Varneth je dole.",
+    "Varneth je zneškodněn.",
     "Relé Genesis opět přenášejí tísňová volání.",
     "Zásobovací konvoj právě změnil kurz na rozkaz pohraniční stanice.",
     "Stanice přísahá, že ten rozkaz nikdy nevyslala.",
@@ -43,26 +43,26 @@
   ],
   "korvessa": [
     "Pilote, signál nás dovedl ke Korvesse.",
-    "Jednou měla diplomatické zásilky.",
-    "Každá stanice na hranicích znala její rádiový identifikátor.",
+    "Kdysi převážela diplomatické depeše.",
+    "Každá pohraniční stanice znala její volací znak.",
     "Teď na každém kanálu používá jiný.",
     "Ten konvoj ji sledoval přímo do pasti.",
     "Její loď je přímo před námi.",
-    "Zbraně zdarma, Pilote.",
+    "Palba povolena, pilote.",
     "Otevři cestu domů."
   ],
   "korvessa-outro": [
     "Pilote, Korvessin retranslátor je mimo provoz.",
     "První nákladní loď rozsvítila nákladová světla.",
     "Její posádka vyznačuje průlet mezi troskami.",
-    "Volám konvoj v jedné lodi najednou.",
-    "Dva už odpověděli.",
+    "Navádím konvoj dovnitř, jednu loď po druhé.",
+    "Dvě lodě už odpověděly.",
     "Udrž průlet volný pro ostatní, pilote.",
     "Chci slyšet hlášení i od poslední posádky."
   ],
   "level-three": [
-    "Pilote, Korvessa je na zemi.",
-    "Každý z posádky konvoje to zvládl.",
+    "Pilote, Korvessa je zneškodněna.",
+    "Všechny posádky konvoje se dostaly ven.",
     "Poslední nákladní loď přivezla záznam přepadení.",
     "Zatímco jsme bojovali s Korvessou, druhá loď proklouzla troskami a zamířila ke Genesis.",
     "Rodiny posádek tam čekají v krytech.",
@@ -74,28 +74,28 @@
     "Loď, kterou jsi sledoval, je Drelvorn, Zloděj pečetí.",
     "Jeho strážce během povstání ukradl pečeti velitelů flotily.",
     "Genesis právě obdržela evakuační příkaz podepsaný jednou z těch pečetí.",
-    "Dveře se otevírají.",
-    "Posádka konvoje je stále uvnitř.",
+    "Dveře krytů se otevírají.",
+    "Rodiny posádek konvoje jsou stále uvnitř.",
     "Varuju je.",
-    "Nabourej se do Drelvornova reaktoru."
+    "Zasáhni Drelvornův reaktor."
   ],
   "drelvorn-outro": [
     "Genesis, zrušte evakuaci.",
     "Drelvornův vysílač je mimo provoz.",
     "Správci krytů zajistili dveře.",
-    "Rodiny posádek konvoje jsou uvnitř. Všichni jsou v bezpečí.",
+    "Rodiny posádek konvoje jsou uvnitř. Nikdo nechybí.",
     "Platnost ukradené pečeti byla zrušena.",
     "Díky koloniálnímu registru prošel falešný rozkaz všemi kontrolami.",
     "Tentýž registr vede kryty jako prázdné.",
     "Vyhledávám původní záznamy."
   ],
   "level-four": [
-    "Posádka konvoje mluvila se svými rodinami.",
-    "Genesis drží.",
-    "Před Drelvornovým rozkazem někdo rodiny vyškrtl ze seznamů krytů.",
-    "Potvrzení o dodávkách stále obsahují původní údaje.",
-    "Položte je vedle nové pokladny.",
-    "Vidíte, kde se to změnilo.",
+    "Posádky konvoje mluvily se svými rodinami.",
+    "Genesis se drží.",
+    "Než byl Drelvornův rozkaz odeslán, někdo vyškrtl jména členů rodin ze seznamů obyvatel krytů.",
+    "Potvrzení posádek o dodávkách stále obsahují původní údaje.",
+    "Polož je vedle nového registru.",
+    "Vidíš, kde se změnil.",
     "Sleduj stopu první pozměněné kopie, pilote."
   ],
   "talvrek": [
@@ -109,7 +109,7 @@
   ],
   "talvrek-outro": [
     "Talvrekův vysílač utichl.",
-    "Dvě kolonie ověřily původní potvrzení a obnovily seznamy krytů.",
+    "Dvě kolonie ověřily původní potvrzení a obnovily seznamy obyvatel krytů.",
     "První loď s léky má povolení zakotvit.",
     "Jedna stanice stále neodpovídá.",
     "Přílet k ní blokuje opravárenská plošina Zeraveth.",
@@ -543,10 +543,10 @@
     "Místo určení obdrželo podepsanou doručovací stvrzenku, zatímco nákladní loď byla stále v letu."
   ],
   "level-25": [
-    "Pilot nákladní lodi otevřel kameru na nákladním prostoru plném zásob.",
-    "Příjímací stanice má účtenku za každou bednu.",
-    "Požádali jsme oba konce, aby si nechali vzkazy.",
-    "Vystopujte stvrzenku k odesílateli a my otočíme nákladní loď směrem k stanici."
+    "Pilot nákladní lodi nám kamerou ukázal nákladový prostor plný zásob.",
+    "Cílová stanice má potvrzení o převzetí každé bedny.",
+    "Požádali jsme obě strany, aby si uchovaly své zprávy.",
+    "Zjisti, kdo poslal potvrzení, a my otočíme nákladní loď zpět ke stanici."
   ],
   "thervoss": [
     "Tady je Thervoss, zlodějíček potvrzení.",
@@ -639,9 +639,9 @@
   ],
   "varnokh-outro": [
     "Stanice slyší varování, která se nikdy nedostala skrz.",
-    "Několik zpráv, že se na objednávky nákladu objevili nepřítomní osadníci poté, co se jejich jména objevila na aukci.",
+    "Několik stanic hlásí, že jména nepřítomných osadníků se z aukce dostala na přepravní příkazy.",
     "Osadníci přišli s původními záznamy.",
-    "Chtějí vědět, kdo je uvedl na prodej."
+    "Chtějí vědět, kdo je nabídl k prodeji."
   ],
   "level-30": [
     "Osadníci si pamatují, že se podepsali na palubu flotily, která je vzala do jejich nových domovů.",
@@ -1025,67 +1025,67 @@
     "Zajistěte zbývající originály, než Zhavrek skočí."
   ],
   "zhavrek-outro": [
-    "Loděnice ověřila originály podle svých pracovních rozkazů.",
-    "Posádka opět vlastní svůj náklad na obou stranách hranice.",
+    "Loděnice porovnala originály se svými pracovními příkazy.",
+    "Na obou stranách hranice náklad zas patří posádkám vezoucím pomoc.",
     "Záznamy o zásilce ukazují útočiště za posledním provozním relé.",
-    "Stínová flotila ji posílala pouze záznamy útoků."
+    "Stínová flotila tam přeposílala jen nahrávky útoků."
   ],
   "level-49": [
-    "Útočiště zvedlo naši starou nouzovou frekvenci.",
-    "Jeho rezidentům bylo řečeno, že se na ně obrátila celá síť.",
-    "Nabídli jsme jim, že je dáme na linku s stanicí, kterou si zvolí.",
-    "Chtěli opraváře na vnějším kruhu Genesis.",
-    "Udržujte tu cestu volnou."
+    "Z útočiště odpověděli na naší staré tísňové frekvenci.",
+    "Obyvatelům řekli, že se proti nim obrátila celá síť.",
+    "Nabídli jsme jim spojení se stanicí podle jejich výběru.",
+    "Požádali o spojení s opraváři na vnějším prstenci Genesis.",
+    "Udržuj tu trasu volnou."
   ],
   "vorthaz": [
     "Kontakt potvrzen.",
-    "Vortaz, Finální izolátor.",
+    "Vorthaz, Poslední izolátor.",
     "Kdysi hlídal útočiště po dlouhé válce.",
-    "Nyní zablokuje okna do sítě a naplní je zvoleným vysíláním.",
-    "Obyvatelé chtějí slyšet za zdí.",
-    "Vytvořte prostor pro jejich vlastní anténu, aby se mohla připojit."
+    "Teď blokuje okna útočiště do sítě a zaplňuje je vybranými přenosy.",
+    "Obyvatelé chtějí slyšet, co se děje za zdí.",
+    "Uvolni prostor, aby mohli zapojit vlastní anténu."
   ],
   "vorthaz-outro": [
-    "Útočiště si umístilo vlastní anténu do rádia.",
-    "Posádka z venku odpovídá jménem.",
-    "Pak obě stanice viděly stejný příkaz, který se objevil v jejich místních knihách.",
-    "Loď v jádru chce, aby každý volný uzel přijal jeden hlavní registr.",
-    "Útočiště nám poslalo velení původu."
+    "Z útočiště začali vysílat vlastní anténou.",
+    "Tým z vnějšího prstence se ohlásil jménem.",
+    "Pak obě stanice ve svých místních registrech spatřily stejný příkaz.",
+    "Loď v jádru chce, aby každý nezávislý uzel přijal jeden hlavní registr.",
+    "Z útočiště nám poslali údaj o původu příkazu."
   ],
   "level-50": [
     "Stanice si vedou vlastní záznamy.",
     "Genesis má první hovor opravářské posádky.",
     "Útočiště má svůj vlastní záznam odpovědi.",
-    "Drazevorn je žádá, aby se oba odevzdali do jeho registru.",
-    "Otevřeli si nezávislé linie.",
+    "Drazevorn žádá, aby oba záznamy odevzdali do jeho registru.",
+    "Navázali mezi sebou nezávislá spojení.",
     "Leť do jádra, Pilote.",
-    "Držte ty čáry na dosah."
+    "Udržuj tato spojení v dosahu."
   ],
   "drazevorn": [
     "Kontakt potvrzen.",
     "Drazevorn, Pán falešné pravdy.",
-    "Jeho paluby nesou ukradená jména, falešné kroniky a důkazy ukryté u lodí, které jsme zastavili.",
-    "Právě označil relé Genesis potichu.",
+    "Na jeho palubách jsou ukradená jména, falešné kroniky a důkazy, které ukryly lodě, jež jsme zastavili.",
+    "Právě zapsal, že retranslátor Genesis nevysílá.",
     "Slyším opraváře na druhé lince.",
     "Nech je mluvit, Pilote.",
-    "Narazil na Drazevornův reaktor."
+    "Zasáhni Drazevornův reaktor."
   ],
   "drazevorn-outro": [
-    "Registr Drazevorn 's přestal odpovídat.",
+    "Drazevornův registr přestal odpovídat.",
     "Kolonie kontrolují původní záznamy společně.",
-    "Genesis našla opraváře, kteří volali z vnějšího kruhu.",
-    "Útočiště má vlastní záznam odpovědi.",
-    "Poslouchej mě.",
+    "Na Genesis našli první volání opravářů z vnějšího prstence.",
+    "Útočiště má vlastní nahrávku odpovědi.",
+    "Chvíli poslouchej.",
     "Stanice přehrávají obě nahrávky přes otevřený kanál.",
     "Stále existují rozdíly, které musíme překonat.",
     "Každá stanice teď může mluvit sama za sebe.",
     "Právě přišel hlas ze Země.",
-    "Genesis relé, tady Země.",
+    "Retranslátore Genesis, tady Země.",
     "Slyšíme tě jasně.",
     "Opraváři už odpovídají.",
-    "Žádají Zemi, aby udržovala kanál pro stanice dál.",
+    "Žádají Zemi, aby nechala kanál otevřený pro vzdálenější stanice.",
     "Nech kanál volný, pilote.",
     "Další lodě žádají o povolení k odletu na průzkumné mise.",
-    "Až první loď projde prstenem, chci slyšet, kam její posádka míří."
+    "Až první loď mine prstenec, chci slyšet, kam její posádka míří."
   ]
 }

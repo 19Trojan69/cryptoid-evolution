@@ -61,6 +61,33 @@ test('changing an active scene audio reference requires a new exact-file review'
   assert.deepEqual(error.removed, [{ scene: audio.scene, file: audio.path }]);
 });
 
+test('the reviewed Slate 068 PCM WAV is bound to its exact scene, path and bytes', () => {
+  const entry = contract.entries.find(entry => entry.kind === 'audio' && entry.scene === 'valdrek-outro');
+  assert.equal(entry.path, 'frontend/public/story/suno-block05-20261217/level-23-outro.wav');
+  const report = check();
+  assert.ok(report.files.some(file => file.path === entry.path && file.verified));
+  assert.deepEqual(report.errors, []);
+});
+
+for (const [scene, file] of [
+  ['valdrek-outro', 'frontend/public/story/suno-block05-20261217/level-23-intro.wav'],
+  ['valdrek-outro', 'frontend/public/story/suno-block04-20261216/level-23-outro.wav'],
+  ['valdrek', 'frontend/public/story/suno-block05-20261217/level-23-outro.wav'],
+]) {
+  test(`the Slate 068 WAV exception does not extend to ${scene}: ${file}`, () => {
+    const edited = structuredClone(contract);
+    edited.entries.push({ ...audio, scene, path: file }); edited.expectedCounts.audio++;
+    let unreviewedRead = false;
+    const reader = withFile(originalMediaContractPath, () => JSON.stringify(edited));
+    const report = check({ readFile: (absolute, encoding) => {
+      if (path.relative(root, absolute).split(path.sep).join('/') === file) unreviewedRead = true;
+      return reader(absolute, encoding);
+    } });
+    requiresReview(report, 'original-media-outside-reviewed-scope', file);
+    if (scene === 'valdrek-outro') assert.equal(unreviewedRead, false);
+  });
+}
+
 test('original narration cannot retain its exception after losing a localized alternative', () => {
   const changed = domainMedia.map(item => item.id === `original-cinematic:${audio.scene}`
     ? { ...item, localizedCrawl: item.localizedCrawl.filter(locale => locale !== 'th') } : item);

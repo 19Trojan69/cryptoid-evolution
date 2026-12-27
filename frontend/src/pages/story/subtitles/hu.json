@@ -33,8 +33,8 @@
     "…valaki ott választ fog hallani."
   ],
   "level-two": [
-    "Varneth meghalt.",
-    "A Genesis relék megint vészhívásokat szállítanak.",
+    "Varneth harcképtelenné vált.",
+    "Genesis átjátszói ismét segélyhívásokat továbbítanak.",
     "Egy utánpótlás-konvoj épp most módosította útvonalát egy határállomás parancsára.",
     "Az állomás állítja, hogy sosem küldött ilyen parancsot.",
     "A konvoj még mindig odakint van.",
@@ -43,26 +43,26 @@
   ],
   "korvessa": [
     "Pilóta, bemértük a jelet. Korvessától érkezik.",
-    "Egyszer volt diplomáciai kirendelése.",
-    "A határnál minden állomás ismerte a rádióazonosítóját.",
+    "Egykor diplomáciai üzeneteket szállított.",
+    "A határ minden állomása ismerte a hívójelét.",
     "Most minden csatornán más hívójelet használ.",
-    "A konvoj követte őt egy csapdába.",
+    "Az a konvoj követte őt, egyenesen a csapdába.",
     "A hajója pont előttünk van.",
-    "Fegyverek szabadon, Pilóta.",
-    "Nyisson egy utat hazafelé."
+    "Szabad tűz, pilóta.",
+    "Nyiss utat hazafelé."
   ],
   "korvessa-outro": [
     "Pilóta, Korvessa átjátszója leállt.",
     "Az élen haladó teherhajó felkapcsolta a rakodófényeit.",
     "A legénysége átjárót jelöl ki a roncsok között.",
-    "Egyszerre egy hajón hívom a konvojt.",
+    "Egyenként hívom be a konvoj hajóit.",
     "Már kettő válaszolt.",
     "Tartsd szabadon az útvonalat a többieknek, pilóta.",
     "Hallani akarom, ahogy az utolsó legénység is bejelentkezik."
   ],
   "level-three": [
-    "Pilóta, Korvessa halott.",
-    "Minden konvoj kijutott.",
+    "Pilóta, Korvessa harcképtelenné vált.",
+    "A konvoj összes legénysége kijutott.",
     "Az utolsó teherhajó elhozta a rajtaütés felvételét.",
     "Amíg Korvessával harcoltunk, egy második hajó átsiklott a törmeléken, és Genesis felé vette az irányt.",
     "A legénység családjai ott várnak az óvóhelyeken.",
@@ -74,27 +74,27 @@
     "A hajó, amelyet követtél, Drelvorn, a Pecsétlopó.",
     "Az őrzője a felkelés idején ellopta a flottaparancsnokok pecsétjeit.",
     "Genesis most kapott egy kiürítési parancsot az egyik ellopott pecséttel.",
-    "A menedékajtók kinyílnak.",
-    "A konvoj legénységi családjai még mindig bent vannak.",
+    "Az óvóhelyek ajtói kinyílnak.",
+    "A konvoj legénységeinek családjai még mindig odabent vannak.",
     "Figyelmeztetem őket.",
-    "- A Drelvorn reaktorba."
+    "Találd el Drelvorn reaktorát."
   ],
   "drelvorn-outro": [
     "Genesis, vonják vissza a kiürítést.",
     "Drelvorn adója elhallgatott.",
     "Az óvóhelyek őrei biztosították az ajtókat.",
-    "A konvoj legénységének családtagjai odabent vannak. Mindenki biztonságban van.",
+    "A konvoj legénységeinek családjai odabent vannak. Senki sem hiányzik.",
     "A lopott pecsétet érvénytelenítették.",
     "Egy gyarmati nyilvántartás miatt a hamis parancs minden ellenőrzésen átment.",
     "Ugyanaz a nyilvántartás üresnek jelzi az óvóhelyeket.",
     "Előkeresem az eredeti bejegyzéseket."
   ],
   "level-four": [
-    "A konvoj legénysége beszélt a családjukkal.",
-    "A Genezis kitart.",
-    "Valaki már Drelvorn parancsa előtt kitörölte a családokat az óvóhelyi névsorból.",
-    "A szállítási bizonylatokon még ott vannak az eredeti bejegyzések.",
-    "Rakd őket az új kasszához.",
+    "A konvoj legénységei beszéltek a családjaikkal.",
+    "Genesis kitart.",
+    "Valaki még Drelvorn parancsának kiküldése előtt kihúzta a családtagok nevét az óvóhelyi névsorokból.",
+    "A legénységek szállítási bizonylatain még ott vannak az eredeti bejegyzések.",
+    "Tedd őket az új nyilvántartás mellé.",
     "Láthatod, hol változott meg.",
     "Kövesd az első meghamisított másolat nyomát, pilóta."
   ],
@@ -177,7 +177,7 @@
     "Keldrava…",
     "az Árnyhíd.",
     "Régen a kolóniák legénysége a zsilipjeiben adta át a rakományt.",
-    "Most az egyik rekesz lepecsételi a bizonylatot, a másik elviszi a ládát.",
+    "Az egyik rekeszben pecsétes elismervényt kapnak, a másik elviszi a ládát.",
     "A szerelőnyíláson át látjuk az eltűnt konténereket.",
     "Tedd szabaddá az utat…",
     "a rakomány visszaszerzéséhez."
@@ -543,10 +543,10 @@
     "A célállomás kapott egy aláírt szállítási elismervényt, amíg a teherhajó még mindig repült."
   ],
   "level-25": [
-    "A teherszállító pilóta egy raktérben nyitotta ki a kameráját.",
-    "A fogadó állomásnak van egy nyugtája minden ládáról.",
-    "Megkértük mindkét végét, hogy tartsák meg az üzeneteiket.",
-    "Kövesse a blokkot a feladójához, és visszafordítjuk a teherhajót az állomás felé."
+    "A teherhajó pilótája bekapcsolta a kamerát, és megmutatta az ellátmánnyal teli rakteret.",
+    "A fogadóállomásnak minden ládáról van átvételi elismervénye.",
+    "Mindkét felet megkértük, hogy őrizze meg az üzeneteit.",
+    "Derítsd ki, ki küldte az elismervényt, és visszafordítjuk a teherhajót az állomás felé."
   ],
   "thervoss": [
     "Thervoss, a visszaigazoló tolvaj.",
@@ -639,9 +639,9 @@
   ],
   "varnokh-outro": [
     "Az állomások olyan figyelmeztetéseket hallanak, amik nem jutottak át.",
-    "Több jelentés szerint a hiányzó telepesek a szállítmányozási megrendelések után jelentek meg, miután a nevük megjelent egy árverésen.",
+    "Több állomás szerint távol levő telepesek neve előbb egy árverésen, majd fuvarmegbízásokon tűnt fel.",
     "A telepesek előjöttek az eredeti feljegyzéseikkel.",
-    "Látni akarják, ki adta el őket."
+    "Tudni akarják, ki kínálta őket eladásra."
   ],
   "level-30": [
     "A telepesek emlékeznek, hogy a flotta fedélzetén vannak, ami az új otthonaikba vitte őket.",
@@ -1025,67 +1025,67 @@
     "Biztosítsd a megmaradt eredetit, mielőtt Zhavrek leugrik."
   ],
   "zhavrek-outro": [
-    "A hajógyár ellenőrizte az eredetit a megrendelések alapján.",
-    "A mentőcsapatok ismét a határnál vannak.",
+    "A hajógyár összevetette az eredetiket a munkalapjaival.",
+    "A határ mindkét oldalán újra a segélycsapatoké a rakomány.",
     "A szállítási napló szerint az utolsó működő relé mögött van egy menedék.",
-    "Az árnyflotta csak támadásokról készített felvételeket továbbít."
+    "Az árnyflotta csak támadásokról készült felvételeket továbbított a menedéknek."
   ],
   "level-49": [
-    "A menedékhely válaszolt a régi vészfrekvenciánkra.",
-    "A lakói azt mondták, hogy az egész hálózat ellenük fordult.",
+    "A menedék a régi vészfrekvenciánkon válaszolt.",
+    "A lakóknak azt mondták, hogy az egész hálózat ellenük fordult.",
     "Felajánlottuk, hogy egy olyan állomással kapcsoljuk őket, amit ők választanak.",
     "A Genesis külső gyűrűjén lévő javítószemélyzetet kérték.",
-    "Tartsd az utat távol."
+    "Tartsd szabadon azt az útvonalat."
   ],
   "vorthaz": [
     "Kontaktus megerősítve.",
-    "Vorthaz, a Végső Izolátor.",
+    "Vorthaz, az utolsó elszigetelő.",
     "Egyszer egy hosszú háború után őrizte a menedéket.",
-    "Most már a hálózatba zárja az ablakokat, és megtölti őket kiválasztott adásokkal.",
-    "A lakók a falon túl akarnak hallani.",
-    "Helyet kell teremteni a saját antennájuknak."
+    "Most elzárja a menedéket a hálózattól, és csak válogatott adásokat enged át.",
+    "A lakók hallani akarják, mi van a falon túl.",
+    "Adj helyet, hogy üzembe helyezhessék a saját antennájukat."
   ],
   "vorthaz-outro": [
-    "A menedékhely saját antennát tett a rádióra.",
-    "A gyűrűs csapat név szerint válaszolt.",
+    "A menedék a saját antennáján kezdett sugározni.",
+    "A külső gyűrű csapata név szerint jelentkezett.",
     "Aztán mindkét állomás látta ugyanazt a parancsot megjelenni a helyi főkönyvben.",
-    "Egy hajó a központban minden szabad csomópontot el akar fogadni egy mester regisztert.",
-    "A menedékhely küldte a parancsnoki eredetét."
+    "Egy hajó a magban minden szabad csomóponttal egyetlen főnyilvántartást akar elfogadtatni.",
+    "A menedék elküldte nekünk a parancs forrását."
   ],
   "level-50": [
     "Az állomások saját nyilvántartást vezetnek.",
-    "A Genesis a javítókat hívta először.",
+    "Genesis őrzi a javítócsapat első hívását.",
     "A menedéknek saját naplója van a válaszról.",
     "Drazevorn arra kéri őket, hogy adják át mindkettőt a nyilvántartásának.",
     "Független vonalakat nyitottak meg egymásnak.",
     "Repülj a magba, Pilóta.",
-    "Tartsd a vonalakat a közelben."
+    "Ügyelj rá, hogy elérd ezeket a vonalakat."
   ],
   "drazevorn": [
     "Kontaktus megerősítve.",
     "Drazevorn, a Hamis Igazság Ura.",
-    "A fedélzete lopott neveket, hamis krónikákat és bizonyítékokat rejt el a hajók, amiket megállítottunk.",
-    "Most jelölte meg a Genesis-relét.",
+    "A fedélzetén lopott nevek, hamis krónikák és az általunk megállított hajók elrejtett bizonyítékai vannak.",
+    "Most némának jelölte a Genesis átjátszóját.",
     "Hallom a szerelőket a másik vonalon.",
     "Hadd beszéljenek, Pilóta.",
-    "- A Drazevorn reaktorba."
+    "Találd el Drazevorn reaktorát."
   ],
   "drazevorn-outro": [
-    "A Drazevorn Register nem válaszol.",
+    "Drazevorn nyilvántartása már nem válaszol.",
     "A kolóniák közösen ellenőrzik az eredeti feljegyzéseket.",
-    "A Genesis megtalálta a javítókat, a külső gyűrűből hívták őket.",
+    "Genesis megtalálta a javítócsapat első hívását a külső gyűrűről.",
     "A menedéknek megvan a saját felvétele a válaszról.",
     "Figyelj egy pillanatra.",
-    "A állomások mindkét felvételt lejátszják a nyílt csatornán.",
+    "Az állomások mindkét felvételt lejátsszák a nyílt csatornán.",
     "Még mindig vannak különbségek, amiket meg kell oldani.",
     "Minden állomás tud beszélni a saját nevében.",
     "Most jött egy hang a Földről.",
-    "Genesis relé, itt a Föld.",
+    "Genesis-átjátszó, itt a Föld.",
     "Tisztán halljuk.",
     "A javítószemélyzet most válaszol.",
-    "Megkérik a Földet, hogy távolabbra is tartsa nyitva a csatornát.",
+    "Arra kérik a Földet, hogy a távolabbi állomásoknak is tartsa nyitva a csatornát.",
     "Hagyd szabadon a csatornát, pilóta.",
     "A következő hajók engedélyt kérnek, hogy elinduljanak a felderítő küldetésekre.",
-    "Amikor az első hajó áthalad a ringen, hallani akarom, hogy hova megy a legénysége."
+    "Ha az első hajó elhagyja a gyűrűt, hallani akarom, merre tart a legénysége."
   ]
 }

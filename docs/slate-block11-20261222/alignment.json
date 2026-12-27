@@ -1,0 +1,3692 @@
+[
+  {
+    "scene": "level-49",
+    "slate": 144,
+    "level": 49,
+    "kind": "briefing",
+    "words": [
+      {
+        "expected": "The",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "The",
+        "start": 1.8200000000000012,
+        "end": 2.38,
+        "probability": 0.439700722694397
+      },
+      {
+        "expected": "refuge",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Refuge",
+        "start": 2.38,
+        "end": 2.8,
+        "probability": 0.5071597695350647
+      },
+      {
+        "expected": "answered",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "answered",
+        "start": 2.8,
+        "end": 3.26,
+        "probability": 0.9832430481910706
+      },
+      {
+        "expected": "our",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "our",
+        "start": 3.26,
+        "end": 3.5,
+        "probability": 0.9882838726043701
+      },
+      {
+        "expected": "old",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "old",
+        "start": 3.5,
+        "end": 3.74,
+        "probability": 0.9457370042800903
+      },
+      {
+        "expected": "distress",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "distress",
+        "start": 3.74,
+        "end": 4.22,
+        "probability": 0.9460617899894714
+      },
+      {
+        "expected": "frequency.",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "frequency.",
+        "start": 4.22,
+        "end": 4.9,
+        "probability": 0.9856299757957458
+      },
+      {
+        "expected": "Its",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Its",
+        "start": 6.28,
+        "end": 6.34,
+        "probability": 0.837942898273468
+      },
+      {
+        "expected": "residents",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "residents",
+        "start": 6.34,
+        "end": 6.74,
+        "probability": 0.9858433604240417
+      },
+      {
+        "expected": "were",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "were",
+        "start": 6.74,
+        "end": 7.08,
+        "probability": 0.9942498207092285
+      },
+      {
+        "expected": "told",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "told",
+        "start": 7.08,
+        "end": 7.3,
+        "probability": 0.9991914629936218
+      },
+      {
+        "expected": "the",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 7.3,
+        "end": 7.54,
+        "probability": 0.974563717842102
+      },
+      {
+        "expected": "whole",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "whole",
+        "start": 7.54,
+        "end": 7.78,
+        "probability": 0.9798596501350403
+      },
+      {
+        "expected": "network",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "network",
+        "start": 7.78,
+        "end": 8.22,
+        "probability": 0.9827866554260254
+      },
+      {
+        "expected": "had",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "had",
+        "start": 8.22,
+        "end": 8.5,
+        "probability": 0.990544319152832
+      },
+      {
+        "expected": "turned",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "turned",
+        "start": 8.5,
+        "end": 8.76,
+        "probability": 0.998884379863739
+      },
+      {
+        "expected": "on",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "on",
+        "start": 8.76,
+        "end": 9.0,
+        "probability": 0.997051477432251
+      },
+      {
+        "expected": "them.",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "them.",
+        "start": 9.0,
+        "end": 9.32,
+        "probability": 0.9979131817817688
+      },
+      {
+        "expected": "We",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "We",
+        "start": 10.8,
+        "end": 11.06,
+        "probability": 0.9911054968833923
+      },
+      {
+        "expected": "offered",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "offered",
+        "start": 11.06,
+        "end": 11.34,
+        "probability": 0.9943464398384094
+      },
+      {
+        "expected": "to",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "to",
+        "start": 11.34,
+        "end": 11.56,
+        "probability": 0.9834781289100647
+      },
+      {
+        "expected": "put",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "put",
+        "start": 11.56,
+        "end": 11.72,
+        "probability": 0.9978188276290894
+      },
+      {
+        "expected": "them",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "them",
+        "start": 11.72,
+        "end": 11.88,
+        "probability": 0.9979249238967896
+      },
+      {
+        "expected": "on",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "on",
+        "start": 11.88,
+        "end": 12.02,
+        "probability": 0.9956425428390503
+      },
+      {
+        "expected": "a",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "a",
+        "start": 12.02,
+        "end": 12.14,
+        "probability": 0.9702330827713013
+      },
+      {
+        "expected": "line",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "line",
+        "start": 12.14,
+        "end": 12.42,
+        "probability": 0.9961609840393066
+      },
+      {
+        "expected": "with",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "with",
+        "start": 12.42,
+        "end": 12.64,
+        "probability": 0.9832277297973633
+      },
+      {
+        "expected": "a",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "a",
+        "start": 12.64,
+        "end": 12.84,
+        "probability": 0.6496703624725342
+      },
+      {
+        "expected": "station",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "station",
+        "start": 12.84,
+        "end": 13.08,
+        "probability": 0.9965711832046509
+      },
+      {
+        "expected": "they",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "they",
+        "start": 13.08,
+        "end": 13.4,
+        "probability": 0.9904595613479614
+      },
+      {
+        "expected": "choose.",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "choose.",
+        "start": 13.4,
+        "end": 13.78,
+        "probability": 0.9259262084960938
+      },
+      {
+        "expected": "They",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "They",
+        "start": 14.64,
+        "end": 14.9,
+        "probability": 0.9917379021644592
+      },
+      {
+        "expected": "asked",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "asked",
+        "start": 14.9,
+        "end": 15.1,
+        "probability": 0.9819799661636353
+      },
+      {
+        "expected": "for",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "for",
+        "start": 15.1,
+        "end": 15.3,
+        "probability": 0.9954326152801514
+      },
+      {
+        "expected": "the",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 15.3,
+        "end": 15.44,
+        "probability": 0.9941164255142212
+      },
+      {
+        "expected": "repair",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "repair",
+        "start": 15.44,
+        "end": 15.78,
+        "probability": 0.9684791564941406
+      },
+      {
+        "expected": "crew",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "crew",
+        "start": 15.78,
+        "end": 16.12,
+        "probability": 0.9994327425956726
+      },
+      {
+        "expected": "on",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "on",
+        "start": 16.12,
+        "end": 16.34,
+        "probability": 0.9946674108505249
+      },
+      {
+        "expected": "the",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 16.34,
+        "end": 16.48,
+        "probability": 0.9912202954292297
+      },
+      {
+        "expected": "Genesis",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Genesis",
+        "start": 16.48,
+        "end": 16.92,
+        "probability": 0.9546810984611511
+      },
+      {
+        "expected": "outer",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "outer",
+        "start": 16.92,
+        "end": 17.2,
+        "probability": 0.6929962038993835
+      },
+      {
+        "expected": "ring.",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "ring.",
+        "start": 17.2,
+        "end": 17.58,
+        "probability": 0.989690899848938
+      },
+      {
+        "expected": "Keep",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Keep",
+        "start": 18.86,
+        "end": 19.12,
+        "probability": 0.9876318573951721
+      },
+      {
+        "expected": "that",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "that",
+        "start": 19.12,
+        "end": 19.36,
+        "probability": 0.9952164888381958
+      },
+      {
+        "expected": "route",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "route",
+        "start": 19.36,
+        "end": 19.6,
+        "probability": 0.8966174125671387
+      },
+      {
+        "expected": "clear.",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "clear.",
+        "start": 19.6,
+        "end": 20.06,
+        "probability": 0.9981016516685486
+      }
+    ],
+    "first": 1.8200000000000012,
+    "last": 20.06
+  },
+  {
+    "scene": "vorthaz",
+    "slate": 145,
+    "level": 49,
+    "kind": "intro",
+    "words": [
+      {
+        "expected": "Contact",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Contact",
+        "start": 22.24,
+        "end": 22.52,
+        "probability": 0.9856746792793274
+      },
+      {
+        "expected": "confirmed.",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "confirmed.",
+        "start": 22.52,
+        "end": 23.18,
+        "probability": 0.9528435468673706
+      },
+      {
+        "expected": "Vorthaz,",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "substitution",
+        "word": "Vorthos,",
+        "start": 24.62,
+        "end": 25.04,
+        "probability": 0.7324458460013071
+      },
+      {
+        "expected": "the",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 25.66,
+        "end": 25.78,
+        "probability": 0.9754182696342468
+      },
+      {
+        "expected": "Final",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "final",
+        "start": 25.78,
+        "end": 26.08,
+        "probability": 0.8922541737556458
+      },
+      {
+        "expected": "Isolator.",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "isolator.",
+        "start": 26.08,
+        "end": 27.0,
+        "probability": 0.4975329954177141
+      },
+      {
+        "expected": "It",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "It",
+        "start": 27.7,
+        "end": 28.12,
+        "probability": 0.9657274484634399
+      },
+      {
+        "expected": "once",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "once",
+        "start": 28.12,
+        "end": 28.34,
+        "probability": 0.9947138428688049
+      },
+      {
+        "expected": "guarded",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "guarded",
+        "start": 28.34,
+        "end": 28.76,
+        "probability": 0.9970830082893372
+      },
+      {
+        "expected": "the",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 28.76,
+        "end": 28.98,
+        "probability": 0.9925873875617981
+      },
+      {
+        "expected": "refuge",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "refuge",
+        "start": 28.98,
+        "end": 29.38,
+        "probability": 0.8714112043380737
+      },
+      {
+        "expected": "after",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "after",
+        "start": 29.38,
+        "end": 29.74,
+        "probability": 0.9925535321235657
+      },
+      {
+        "expected": "a",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "a",
+        "start": 29.74,
+        "end": 30.0,
+        "probability": 0.9982522130012512
+      },
+      {
+        "expected": "long",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "long",
+        "start": 30.0,
+        "end": 30.24,
+        "probability": 0.9969103932380676
+      },
+      {
+        "expected": "war.",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "war.",
+        "start": 30.24,
+        "end": 30.68,
+        "probability": 0.9935426712036133
+      },
+      {
+        "expected": "Now",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Now",
+        "start": 31.76,
+        "end": 32.16,
+        "probability": 0.9894070029258728
+      },
+      {
+        "expected": "it",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "it",
+        "start": 32.16,
+        "end": 32.32,
+        "probability": 0.9200080037117004
+      },
+      {
+        "expected": "blocks",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "blocks",
+        "start": 32.32,
+        "end": 32.58,
+        "probability": 0.9931979179382324
+      },
+      {
+        "expected": "its",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "its",
+        "start": 32.58,
+        "end": 32.82,
+        "probability": 0.9781975150108337
+      },
+      {
+        "expected": "windows",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "windows",
+        "start": 32.82,
+        "end": 33.2,
+        "probability": 0.9930065870285034
+      },
+      {
+        "expected": "onto",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "onto",
+        "start": 33.2,
+        "end": 33.46,
+        "probability": 0.8383971452713013
+      },
+      {
+        "expected": "the",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 33.46,
+        "end": 33.68,
+        "probability": 0.9973215460777283
+      },
+      {
+        "expected": "network",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "network",
+        "start": 33.68,
+        "end": 34.06,
+        "probability": 0.9953933954238892
+      },
+      {
+        "expected": "and",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "and",
+        "start": 34.06,
+        "end": 34.3,
+        "probability": 0.9652015566825867
+      },
+      {
+        "expected": "fills",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "fills",
+        "start": 34.3,
+        "end": 34.64,
+        "probability": 0.9970439076423645
+      },
+      {
+        "expected": "them",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "them",
+        "start": 34.64,
+        "end": 34.9,
+        "probability": 0.9986577033996582
+      },
+      {
+        "expected": "with",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "with",
+        "start": 34.9,
+        "end": 35.16,
+        "probability": 0.9993009567260742
+      },
+      {
+        "expected": "chosen",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "chosen",
+        "start": 35.16,
+        "end": 35.4,
+        "probability": 0.9843270182609558
+      },
+      {
+        "expected": "broadcasts.",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "broadcasts.",
+        "start": 35.4,
+        "end": 36.14,
+        "probability": 0.9918654561042786
+      },
+      {
+        "expected": "The",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "The",
+        "start": 37.22,
+        "end": 37.84,
+        "probability": 0.9945762157440186
+      },
+      {
+        "expected": "residents",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "residents",
+        "start": 37.84,
+        "end": 38.16,
+        "probability": 0.9748527407646179
+      },
+      {
+        "expected": "want",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "want",
+        "start": 38.16,
+        "end": 38.48,
+        "probability": 0.9303807616233826
+      },
+      {
+        "expected": "to",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "to",
+        "start": 38.48,
+        "end": 38.58,
+        "probability": 0.995622456073761
+      },
+      {
+        "expected": "hear",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "hear",
+        "start": 38.58,
+        "end": 38.78,
+        "probability": 0.9970244765281677
+      },
+      {
+        "expected": "beyond",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "beyond",
+        "start": 38.78,
+        "end": 39.14,
+        "probability": 0.9930791258811951
+      },
+      {
+        "expected": "the",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 39.14,
+        "end": 39.34,
+        "probability": 0.9983401298522949
+      },
+      {
+        "expected": "wall.",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "wall.",
+        "start": 39.34,
+        "end": 39.62,
+        "probability": 0.9873629808425903
+      },
+      {
+        "expected": "Make",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Make",
+        "start": 40.54,
+        "end": 40.82,
+        "probability": 0.9775524139404297
+      },
+      {
+        "expected": "space",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "space",
+        "start": 40.82,
+        "end": 41.18,
+        "probability": 0.9983994364738464
+      },
+      {
+        "expected": "for",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "for",
+        "start": 41.18,
+        "end": 41.46,
+        "probability": 0.9987694621086121
+      },
+      {
+        "expected": "their",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "their",
+        "start": 41.46,
+        "end": 41.62,
+        "probability": 0.9978456497192383
+      },
+      {
+        "expected": "own",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "own",
+        "start": 41.62,
+        "end": 41.82,
+        "probability": 0.9950520396232605
+      },
+      {
+        "expected": "antenna",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "antenna",
+        "start": 41.82,
+        "end": 42.24,
+        "probability": 0.9965251088142395
+      },
+      {
+        "expected": "to",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "to",
+        "start": 42.24,
+        "end": 42.62,
+        "probability": 0.9805620312690735
+      },
+      {
+        "expected": "come",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "come",
+        "start": 42.62,
+        "end": 42.82,
+        "probability": 0.9987063407897949
+      },
+      {
+        "expected": "online.",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "online.",
+        "start": 42.82,
+        "end": 43.28,
+        "probability": 0.884001612663269
+      }
+    ],
+    "first": 22.24,
+    "last": 43.28
+  },
+  {
+    "scene": "vorthaz-outro",
+    "slate": 146,
+    "level": 49,
+    "kind": "outro",
+    "words": [
+      {
+        "expected": "The",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "The",
+        "start": 45.16,
+        "end": 45.78,
+        "probability": 0.9903490543365479
+      },
+      {
+        "expected": "refuge",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "refuge",
+        "start": 45.78,
+        "end": 46.2,
+        "probability": 0.9562870264053345
+      },
+      {
+        "expected": "put",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "put",
+        "start": 46.2,
+        "end": 46.6,
+        "probability": 0.9911914467811584
+      },
+      {
+        "expected": "its",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "its",
+        "start": 46.6,
+        "end": 46.78,
+        "probability": 0.9906410574913025
+      },
+      {
+        "expected": "own",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "own",
+        "start": 46.78,
+        "end": 46.98,
+        "probability": 0.996044397354126
+      },
+      {
+        "expected": "antenna",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "antenna",
+        "start": 46.98,
+        "end": 47.4,
+        "probability": 0.9980132579803467
+      },
+      {
+        "expected": "on",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "on",
+        "start": 47.4,
+        "end": 47.66,
+        "probability": 0.9913402199745178
+      },
+      {
+        "expected": "the",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 47.66,
+        "end": 47.8,
+        "probability": 0.9980744123458862
+      },
+      {
+        "expected": "air.",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "air.",
+        "start": 47.8,
+        "end": 48.02,
+        "probability": 0.9983238577842712
+      },
+      {
+        "expected": "The",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "The",
+        "start": 49.06,
+        "end": 49.36,
+        "probability": 0.9954653382301331
+      },
+      {
+        "expected": "outer-ring",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "merged-asr-words",
+        "word": "outer ring",
+        "start": 49.36,
+        "end": 49.8,
+        "probability": 0.7527180314064026
+      },
+      {
+        "expected": "crew",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "crew",
+        "start": 49.8,
+        "end": 50.1,
+        "probability": 0.9913889765739441
+      },
+      {
+        "expected": "answered",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "answered",
+        "start": 50.1,
+        "end": 50.48,
+        "probability": 0.9988148212432861
+      },
+      {
+        "expected": "by",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "by",
+        "start": 50.48,
+        "end": 50.72,
+        "probability": 0.998444139957428
+      },
+      {
+        "expected": "name.",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "name.",
+        "start": 50.72,
+        "end": 51.06,
+        "probability": 0.9989334940910339
+      },
+      {
+        "expected": "Then",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "Then",
+        "start": 51.92,
+        "end": 52.52,
+        "probability": 0.10335300862789154
+      },
+      {
+        "expected": "both",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "both",
+        "start": 52.52,
+        "end": 52.7,
+        "probability": 0.9392587542533875
+      },
+      {
+        "expected": "stations",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "stations",
+        "start": 52.7,
+        "end": 53.06,
+        "probability": 0.9586186408996582
+      },
+      {
+        "expected": "saw",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "saw",
+        "start": 53.06,
+        "end": 53.54,
+        "probability": 0.9932768940925598
+      },
+      {
+        "expected": "the",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 53.54,
+        "end": 53.68,
+        "probability": 0.9851555228233337
+      },
+      {
+        "expected": "same",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "same",
+        "start": 53.68,
+        "end": 53.94,
+        "probability": 0.9983903169631958
+      },
+      {
+        "expected": "command",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "command",
+        "start": 53.94,
+        "end": 54.28,
+        "probability": 0.9856824278831482
+      },
+      {
+        "expected": "appear",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "appear",
+        "start": 54.28,
+        "end": 54.76,
+        "probability": 0.9939419627189636
+      },
+      {
+        "expected": "in",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "in",
+        "start": 54.76,
+        "end": 55.04,
+        "probability": 0.9935659766197205
+      },
+      {
+        "expected": "their",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "their",
+        "start": 55.04,
+        "end": 55.18,
+        "probability": 0.9925301671028137
+      },
+      {
+        "expected": "local",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "local",
+        "start": 55.18,
+        "end": 55.46,
+        "probability": 0.9948645234107971
+      },
+      {
+        "expected": "ledgers.",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "ledgers.",
+        "start": 55.46,
+        "end": 55.98,
+        "probability": 0.7309004068374634
+      },
+      {
+        "expected": "A",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "A",
+        "start": 57.14,
+        "end": 57.38,
+        "probability": 0.980797290802002
+      },
+      {
+        "expected": "ship",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "ship",
+        "start": 57.38,
+        "end": 57.56,
+        "probability": 0.9949081540107727
+      },
+      {
+        "expected": "at",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "at",
+        "start": 57.56,
+        "end": 57.74,
+        "probability": 0.9915441274642944
+      },
+      {
+        "expected": "the",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 57.74,
+        "end": 58.06,
+        "probability": 0.9978469610214233
+      },
+      {
+        "expected": "core",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "core",
+        "start": 58.06,
+        "end": 58.14,
+        "probability": 0.9443309307098389
+      },
+      {
+        "expected": "wants",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "wants",
+        "start": 58.14,
+        "end": 58.44,
+        "probability": 0.9937280416488647
+      },
+      {
+        "expected": "every",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "every",
+        "start": 58.44,
+        "end": 58.82,
+        "probability": 0.9978567957878113
+      },
+      {
+        "expected": "free",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "free",
+        "start": 58.82,
+        "end": 59.18,
+        "probability": 0.9406853914260864
+      },
+      {
+        "expected": "node",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "node",
+        "start": 59.18,
+        "end": 59.5,
+        "probability": 0.9277566075325012
+      },
+      {
+        "expected": "to",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "to",
+        "start": 59.5,
+        "end": 59.8,
+        "probability": 0.9921185970306396
+      },
+      {
+        "expected": "accept",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "accept",
+        "start": 59.8,
+        "end": 60.14,
+        "probability": 0.9970616698265076
+      },
+      {
+        "expected": "one",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "one",
+        "start": 60.14,
+        "end": 60.42,
+        "probability": 0.9901506900787354
+      },
+      {
+        "expected": "master",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "master",
+        "start": 60.42,
+        "end": 60.8,
+        "probability": 0.7031989693641663
+      },
+      {
+        "expected": "register.",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "register.",
+        "start": 60.8,
+        "end": 61.28,
+        "probability": 0.9905926585197449
+      },
+      {
+        "expected": "The",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "The",
+        "start": 62.82,
+        "end": 63.18,
+        "probability": 0.9946512579917908
+      },
+      {
+        "expected": "refuge",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "refuge",
+        "start": 63.18,
+        "end": 63.54,
+        "probability": 0.591802179813385
+      },
+      {
+        "expected": "sent",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "sent",
+        "start": 63.54,
+        "end": 63.94,
+        "probability": 0.996265709400177
+      },
+      {
+        "expected": "us",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "us",
+        "start": 63.94,
+        "end": 64.14,
+        "probability": 0.9973356127738953
+      },
+      {
+        "expected": "the",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 64.14,
+        "end": 64.34,
+        "probability": 0.9959178566932678
+      },
+      {
+        "expected": "command’s",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "command's",
+        "start": 64.34,
+        "end": 64.84,
+        "probability": 0.9682764112949371
+      },
+      {
+        "expected": "origin.",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "origin.",
+        "start": 64.84,
+        "end": 65.16,
+        "probability": 0.9885013103485107
+      }
+    ],
+    "first": 45.16,
+    "last": 65.16
+  },
+  {
+    "scene": "level-50",
+    "slate": 147,
+    "level": 50,
+    "kind": "briefing",
+    "words": [
+      {
+        "expected": "The",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "The",
+        "start": 66.94,
+        "end": 67.24,
+        "probability": 0.996669590473175
+      },
+      {
+        "expected": "stations",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "stations",
+        "start": 67.24,
+        "end": 67.58,
+        "probability": 0.9838681221008301
+      },
+      {
+        "expected": "are",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "are",
+        "start": 67.58,
+        "end": 67.84,
+        "probability": 0.9985846281051636
+      },
+      {
+        "expected": "keeping",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "keeping",
+        "start": 67.84,
+        "end": 68.06,
+        "probability": 0.999064028263092
+      },
+      {
+        "expected": "their",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "their",
+        "start": 68.06,
+        "end": 68.32,
+        "probability": 0.9974309802055359
+      },
+      {
+        "expected": "own",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "own",
+        "start": 68.32,
+        "end": 68.52,
+        "probability": 0.9984480142593384
+      },
+      {
+        "expected": "records.",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "records.",
+        "start": 68.52,
+        "end": 68.92,
+        "probability": 0.9982820749282837
+      },
+      {
+        "expected": "Genesis",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Genesis",
+        "start": 70.2,
+        "end": 70.22,
+        "probability": 0.9222308397293091
+      },
+      {
+        "expected": "has",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "has",
+        "start": 70.22,
+        "end": 70.58,
+        "probability": 0.9978063702583313
+      },
+      {
+        "expected": "the",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 70.58,
+        "end": 70.78,
+        "probability": 0.9959510564804077
+      },
+      {
+        "expected": "repair",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "repair",
+        "start": 70.78,
+        "end": 71.06,
+        "probability": 0.9231683015823364
+      },
+      {
+        "expected": "crew’s",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "crew's",
+        "start": 71.06,
+        "end": 71.58,
+        "probability": 0.917778730392456
+      },
+      {
+        "expected": "first",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "first",
+        "start": 71.58,
+        "end": 71.82,
+        "probability": 0.997121274471283
+      },
+      {
+        "expected": "call.",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "call.",
+        "start": 71.82,
+        "end": 72.22,
+        "probability": 0.9970731735229492
+      },
+      {
+        "expected": "The",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "The",
+        "start": 73.6,
+        "end": 74.0,
+        "probability": 0.9976562261581421
+      },
+      {
+        "expected": "refuge",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "refuge",
+        "start": 74.0,
+        "end": 74.36,
+        "probability": 0.9657337665557861
+      },
+      {
+        "expected": "has",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "has",
+        "start": 74.36,
+        "end": 74.68,
+        "probability": 0.9983859062194824
+      },
+      {
+        "expected": "its",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "its",
+        "start": 74.68,
+        "end": 74.84,
+        "probability": 0.9793936014175415
+      },
+      {
+        "expected": "own",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "own",
+        "start": 74.84,
+        "end": 75.12,
+        "probability": 0.9960896968841553
+      },
+      {
+        "expected": "log",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "log",
+        "start": 75.12,
+        "end": 75.38,
+        "probability": 0.9946326017379761
+      },
+      {
+        "expected": "of",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "of",
+        "start": 75.38,
+        "end": 75.6,
+        "probability": 0.9974084496498108
+      },
+      {
+        "expected": "the",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 75.6,
+        "end": 75.91999999999999,
+        "probability": 0.9981721639633179
+      },
+      {
+        "expected": "answer.",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "answer.",
+        "start": 75.92,
+        "end": 76.08,
+        "probability": 0.00021269876742735505
+      },
+      {
+        "expected": "Drazevorn",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Drazevorn",
+        "start": 77.38,
+        "end": 77.74,
+        "probability": 0.6206044107675552
+      },
+      {
+        "expected": "is",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "is",
+        "start": 77.74,
+        "end": 77.9,
+        "probability": 0.9834204316139221
+      },
+      {
+        "expected": "asking",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "asking",
+        "start": 77.9,
+        "end": 78.24,
+        "probability": 0.9976750016212463
+      },
+      {
+        "expected": "them",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "them",
+        "start": 78.24,
+        "end": 78.48,
+        "probability": 0.9963409304618835
+      },
+      {
+        "expected": "to",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "to",
+        "start": 78.48,
+        "end": 78.66,
+        "probability": 0.9948211908340454
+      },
+      {
+        "expected": "surrender",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "surrender",
+        "start": 78.66,
+        "end": 78.96,
+        "probability": 0.9974766373634338
+      },
+      {
+        "expected": "both",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "both",
+        "start": 78.96,
+        "end": 79.36,
+        "probability": 0.9899260997772217
+      },
+      {
+        "expected": "to",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "to",
+        "start": 79.36,
+        "end": 79.66,
+        "probability": 0.9956158399581909
+      },
+      {
+        "expected": "his",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "his",
+        "start": 79.66,
+        "end": 79.8,
+        "probability": 0.9951074123382568
+      },
+      {
+        "expected": "register.",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "register.",
+        "start": 79.8,
+        "end": 80.24,
+        "probability": 0.9836259484291077
+      },
+      {
+        "expected": "They’ve",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "They've",
+        "start": 81.54,
+        "end": 81.74,
+        "probability": 0.8754707872867584
+      },
+      {
+        "expected": "opened",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "opened",
+        "start": 81.74,
+        "end": 81.98,
+        "probability": 0.9960254430770874
+      },
+      {
+        "expected": "independent",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "independent",
+        "start": 81.98,
+        "end": 82.5,
+        "probability": 0.9262269735336304
+      },
+      {
+        "expected": "lines",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "lines",
+        "start": 82.5,
+        "end": 82.86,
+        "probability": 0.9349825382232666
+      },
+      {
+        "expected": "to",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "to",
+        "start": 82.86,
+        "end": 83.16,
+        "probability": 0.9959163069725037
+      },
+      {
+        "expected": "one",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "one",
+        "start": 83.16,
+        "end": 83.34,
+        "probability": 0.9954415559768677
+      },
+      {
+        "expected": "another.",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "another.",
+        "start": 83.34,
+        "end": 83.7,
+        "probability": 0.9946630001068115
+      },
+      {
+        "expected": "Fly",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Fly",
+        "start": 84.68,
+        "end": 84.88,
+        "probability": 0.98008793592453
+      },
+      {
+        "expected": "into",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "into",
+        "start": 84.88,
+        "end": 85.12,
+        "probability": 0.9880216121673584
+      },
+      {
+        "expected": "the",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 85.12,
+        "end": 85.4,
+        "probability": 0.9970370531082153
+      },
+      {
+        "expected": "core,",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "core,",
+        "start": 85.4,
+        "end": 85.54,
+        "probability": 0.7210593819618225
+      },
+      {
+        "expected": "Pilot.",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "substitution",
+        "word": "Pilate.",
+        "start": 85.84,
+        "end": 86.04,
+        "probability": 0.5541810393333435
+      },
+      {
+        "expected": "Keep",
+        "groupIndex": 6,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Keep",
+        "start": 87.16,
+        "end": 87.36,
+        "probability": 0.9947065711021423
+      },
+      {
+        "expected": "those",
+        "groupIndex": 6,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "those",
+        "start": 87.36,
+        "end": 87.66,
+        "probability": 0.993180513381958
+      },
+      {
+        "expected": "lines",
+        "groupIndex": 6,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "lines",
+        "start": 87.66,
+        "end": 88.0,
+        "probability": 0.9614567160606384
+      },
+      {
+        "expected": "within",
+        "groupIndex": 6,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "within",
+        "start": 88.0,
+        "end": 88.4,
+        "probability": 0.992212176322937
+      },
+      {
+        "expected": "reach.",
+        "groupIndex": 6,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "reach.",
+        "start": 88.4,
+        "end": 88.82,
+        "probability": 0.9975283741950989
+      }
+    ],
+    "first": 66.94,
+    "last": 88.82
+  },
+  {
+    "scene": "drazevorn",
+    "slate": 148,
+    "level": 50,
+    "kind": "intro",
+    "words": [
+      {
+        "expected": "Contact",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Contact",
+        "start": 91.98,
+        "end": 92.54,
+        "probability": 0.9739086031913757
+      },
+      {
+        "expected": "confirmed.",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "confirmed.",
+        "start": 92.54,
+        "end": 93.38,
+        "probability": 0.9147638082504272
+      },
+      {
+        "expected": "Drazevorn,",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Drazevorn,",
+        "start": 94.72,
+        "end": 95.32,
+        "probability": 0.9851137697696686
+      },
+      {
+        "expected": "the",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 96.32,
+        "end": 96.44,
+        "probability": 0.8800868988037109
+      },
+      {
+        "expected": "Lord",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "lord",
+        "start": 96.44,
+        "end": 96.66,
+        "probability": 0.18277110159397125
+      },
+      {
+        "expected": "of",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "of",
+        "start": 96.66,
+        "end": 96.86,
+        "probability": 0.998547375202179
+      },
+      {
+        "expected": "False",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "false",
+        "start": 96.86,
+        "end": 97.16,
+        "probability": 0.7388246059417725
+      },
+      {
+        "expected": "Truth.",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "truth.",
+        "start": 97.16,
+        "end": 97.58,
+        "probability": 0.9899610280990601
+      },
+      {
+        "expected": "His",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "His",
+        "start": 98.88,
+        "end": 99.06,
+        "probability": 0.9919376969337463
+      },
+      {
+        "expected": "decks",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "decks",
+        "start": 99.06,
+        "end": 99.3,
+        "probability": 0.9337016344070435
+      },
+      {
+        "expected": "carry",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "carry",
+        "start": 99.3,
+        "end": 99.68,
+        "probability": 0.9930504560470581
+      },
+      {
+        "expected": "stolen",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "stolen",
+        "start": 99.68,
+        "end": 100.12,
+        "probability": 0.9914770722389221
+      },
+      {
+        "expected": "names,",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "names,",
+        "start": 100.12,
+        "end": 100.64,
+        "probability": 0.9964163303375244
+      },
+      {
+        "expected": "false",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "false",
+        "start": 100.88,
+        "end": 101.08,
+        "probability": 0.9947081804275513
+      },
+      {
+        "expected": "chronicles,",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "chronicles,",
+        "start": 101.08,
+        "end": 101.7,
+        "probability": 0.9959207475185394
+      },
+      {
+        "expected": "and",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "and",
+        "start": 101.86,
+        "end": 101.96,
+        "probability": 0.992997407913208
+      },
+      {
+        "expected": "evidence",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "evidence",
+        "start": 101.96,
+        "end": 102.34,
+        "probability": 0.9956270456314087
+      },
+      {
+        "expected": "hidden",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "hidden",
+        "start": 102.34,
+        "end": 102.62,
+        "probability": 0.9975959658622742
+      },
+      {
+        "expected": "by",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "by",
+        "start": 102.62,
+        "end": 102.86,
+        "probability": 0.9974820017814636
+      },
+      {
+        "expected": "the",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 102.86,
+        "end": 103.16,
+        "probability": 0.994046688079834
+      },
+      {
+        "expected": "ships",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "ships",
+        "start": 103.16,
+        "end": 103.3,
+        "probability": 0.011196834035217762
+      },
+      {
+        "expected": "we",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "we",
+        "start": 103.3,
+        "end": 103.46,
+        "probability": 0.9274351000785828
+      },
+      {
+        "expected": "stopped.",
+        "groupIndex": 2,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "stopped.",
+        "start": 103.46,
+        "end": 103.82,
+        "probability": 0.8922089338302612
+      },
+      {
+        "expected": "He",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "He",
+        "start": 105.18,
+        "end": 105.36,
+        "probability": 0.9864363074302673
+      },
+      {
+        "expected": "just",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "just",
+        "start": 105.36,
+        "end": 105.56,
+        "probability": 0.9888450503349304
+      },
+      {
+        "expected": "marked",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "marked",
+        "start": 105.56,
+        "end": 105.86,
+        "probability": 0.9851644039154053
+      },
+      {
+        "expected": "the",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 105.86,
+        "end": 106.06,
+        "probability": 0.9861576557159424
+      },
+      {
+        "expected": "Genesis",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Genesis",
+        "start": 106.06,
+        "end": 106.46,
+        "probability": 0.8280277848243713
+      },
+      {
+        "expected": "relay",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "relay",
+        "start": 106.46,
+        "end": 106.76,
+        "probability": 0.8058629631996155
+      },
+      {
+        "expected": "silent.",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "silent.",
+        "start": 106.76,
+        "end": 107.26,
+        "probability": 0.8817819952964783
+      },
+      {
+        "expected": "I",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "I",
+        "start": 108.66,
+        "end": 108.86,
+        "probability": 0.9831901788711548
+      },
+      {
+        "expected": "can",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "can",
+        "start": 108.86,
+        "end": 108.98,
+        "probability": 0.9883449077606201
+      },
+      {
+        "expected": "hear",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "hear",
+        "start": 108.98,
+        "end": 109.14,
+        "probability": 0.9915570020675659
+      },
+      {
+        "expected": "the",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 109.14,
+        "end": 109.46,
+        "probability": 0.9966256618499756
+      },
+      {
+        "expected": "repair",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "repair",
+        "start": 109.46,
+        "end": 109.56,
+        "probability": 0.9066094756126404
+      },
+      {
+        "expected": "crew",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "crew",
+        "start": 109.56,
+        "end": 109.86,
+        "probability": 0.999039351940155
+      },
+      {
+        "expected": "on",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "on",
+        "start": 109.86,
+        "end": 110.04,
+        "probability": 0.9966908693313599
+      },
+      {
+        "expected": "the",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 110.04,
+        "end": 110.16,
+        "probability": 0.9984152317047119
+      },
+      {
+        "expected": "other",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "other",
+        "start": 110.16,
+        "end": 110.3,
+        "probability": 0.9961328506469727
+      },
+      {
+        "expected": "line.",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "line.",
+        "start": 110.3,
+        "end": 110.62,
+        "probability": 0.9966452717781067
+      },
+      {
+        "expected": "Let",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Let",
+        "start": 111.7,
+        "end": 111.88,
+        "probability": 0.9847235679626465
+      },
+      {
+        "expected": "them",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "them",
+        "start": 111.88,
+        "end": 112.02,
+        "probability": 0.9983627200126648
+      },
+      {
+        "expected": "keep",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "keep",
+        "start": 112.02,
+        "end": 112.22,
+        "probability": 0.99788898229599
+      },
+      {
+        "expected": "talking,",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "talking,",
+        "start": 112.22,
+        "end": 112.68,
+        "probability": 0.9976275563240051
+      },
+      {
+        "expected": "Pilot.",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "substitution",
+        "word": "Pilate.",
+        "start": 112.82,
+        "end": 113.1,
+        "probability": 0.38769833953119814
+      },
+      {
+        "expected": "Hit",
+        "groupIndex": 6,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Hit",
+        "start": 114.06,
+        "end": 114.26,
+        "probability": 0.9822220802307129
+      },
+      {
+        "expected": "Drazevorn’s",
+        "groupIndex": 6,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Drazevorn's",
+        "start": 114.26,
+        "end": 114.96,
+        "probability": 0.5902637302875519
+      },
+      {
+        "expected": "reactor.",
+        "groupIndex": 6,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "reactor.",
+        "start": 114.96,
+        "end": 115.26,
+        "probability": 0.9806493520736694
+      }
+    ],
+    "first": 91.98,
+    "last": 115.26
+  },
+  {
+    "scene": "drazevorn-outro",
+    "slate": 149,
+    "level": 50,
+    "kind": "outro",
+    "words": [
+      {
+        "expected": "Drazevorn’s",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Drazevorn's",
+        "start": 117.78,
+        "end": 118.36,
+        "probability": 0.9857833743095398
+      },
+      {
+        "expected": "register",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "register",
+        "start": 118.36,
+        "end": 118.72,
+        "probability": 0.9892269372940063
+      },
+      {
+        "expected": "has",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "has",
+        "start": 118.72,
+        "end": 118.94,
+        "probability": 0.9949125051498413
+      },
+      {
+        "expected": "stopped",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "stopped",
+        "start": 118.94,
+        "end": 119.22,
+        "probability": 0.997340977191925
+      },
+      {
+        "expected": "answering.",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "answering.",
+        "start": 119.22,
+        "end": 119.66,
+        "probability": 0.9963513612747192
+      },
+      {
+        "expected": "The",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "The",
+        "start": 120.86,
+        "end": 121.0,
+        "probability": 0.9964984655380249
+      },
+      {
+        "expected": "colonies",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "colonies",
+        "start": 121.0,
+        "end": 121.28,
+        "probability": 0.9427886605262756
+      },
+      {
+        "expected": "are",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "are",
+        "start": 121.28,
+        "end": 121.62,
+        "probability": 0.9985276460647583
+      },
+      {
+        "expected": "checking",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "checking",
+        "start": 121.62,
+        "end": 121.9,
+        "probability": 0.9961627721786499
+      },
+      {
+        "expected": "the",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 121.9,
+        "end": 122.12,
+        "probability": 0.9966030120849609
+      },
+      {
+        "expected": "original",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "original",
+        "start": 122.12,
+        "end": 122.44,
+        "probability": 0.9983172416687012
+      },
+      {
+        "expected": "records",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "records",
+        "start": 122.44,
+        "end": 122.82,
+        "probability": 0.9974284768104553
+      },
+      {
+        "expected": "together.",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "together.",
+        "start": 122.82,
+        "end": 123.3,
+        "probability": 0.9955998659133911
+      },
+      {
+        "expected": "Genesis",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "Genesis",
+        "start": 124.38,
+        "end": 124.78,
+        "probability": 0.9477713108062744
+      },
+      {
+        "expected": "found",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "found",
+        "start": 124.78,
+        "end": 125.18,
+        "probability": 0.9967547059059143
+      },
+      {
+        "expected": "the",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 125.18,
+        "end": 125.4,
+        "probability": 0.9962749481201172
+      },
+      {
+        "expected": "repair",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "repair",
+        "start": 125.4,
+        "end": 125.6,
+        "probability": 0.9777438640594482
+      },
+      {
+        "expected": "crew’s",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "crew's",
+        "start": 125.6,
+        "end": 126.14,
+        "probability": 0.931709498167038
+      },
+      {
+        "expected": "first",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "first",
+        "start": 126.14,
+        "end": 126.4,
+        "probability": 0.9975752234458923
+      },
+      {
+        "expected": "call",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "call",
+        "start": 126.4,
+        "end": 126.72,
+        "probability": 0.9943702816963196
+      },
+      {
+        "expected": "from",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "from",
+        "start": 126.72,
+        "end": 127.04,
+        "probability": 0.9927720427513123
+      },
+      {
+        "expected": "the",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 127.04,
+        "end": 127.16,
+        "probability": 0.9959189295768738
+      },
+      {
+        "expected": "outer",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "outer",
+        "start": 127.16,
+        "end": 127.3,
+        "probability": 0.5240538716316223
+      },
+      {
+        "expected": "ring.",
+        "groupIndex": 2,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "ring.",
+        "start": 127.3,
+        "end": 127.58,
+        "probability": 0.982177734375
+      },
+      {
+        "expected": "The",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "The",
+        "start": 128.91,
+        "end": 129.33,
+        "probability": 0.952265739440918
+      },
+      {
+        "expected": "refuge",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "refuge",
+        "start": 129.33,
+        "end": 129.67,
+        "probability": 0.7100918889045715
+      },
+      {
+        "expected": "has",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "has",
+        "start": 129.67,
+        "end": 129.95,
+        "probability": 0.9939914345741272
+      },
+      {
+        "expected": "its",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "its",
+        "start": 129.95,
+        "end": 130.11,
+        "probability": 0.9114993810653687
+      },
+      {
+        "expected": "own",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "own",
+        "start": 130.11,
+        "end": 130.33,
+        "probability": 0.996020495891571
+      },
+      {
+        "expected": "recording",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "recording",
+        "start": 130.33,
+        "end": 130.75,
+        "probability": 0.9962916374206543
+      },
+      {
+        "expected": "of",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "of",
+        "start": 130.75,
+        "end": 130.95,
+        "probability": 0.9944015145301819
+      },
+      {
+        "expected": "the",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 130.95,
+        "end": 131.09,
+        "probability": 0.9976122379302979
+      },
+      {
+        "expected": "answer.",
+        "groupIndex": 3,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "answer.",
+        "start": 131.09,
+        "end": 131.41,
+        "probability": 0.9853532910346985
+      },
+      {
+        "expected": "Listen",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Listen",
+        "start": 133.25,
+        "end": 133.39,
+        "probability": 0.9827299118041992
+      },
+      {
+        "expected": "for",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "for",
+        "start": 133.39,
+        "end": 133.69,
+        "probability": 0.9927173852920532
+      },
+      {
+        "expected": "a",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "a",
+        "start": 133.69,
+        "end": 133.79,
+        "probability": 0.9931789636611938
+      },
+      {
+        "expected": "moment.",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "moment.",
+        "start": 133.79,
+        "end": 134.03,
+        "probability": 0.9987577199935913
+      },
+      {
+        "expected": "The",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "The",
+        "start": 135.61,
+        "end": 135.75,
+        "probability": 0.9866673350334167
+      },
+      {
+        "expected": "stations",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "stations",
+        "start": 135.75,
+        "end": 136.05,
+        "probability": 0.9652877449989319
+      },
+      {
+        "expected": "are",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "are",
+        "start": 136.05,
+        "end": 136.33,
+        "probability": 0.9969814419746399
+      },
+      {
+        "expected": "playing",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "playing",
+        "start": 136.33,
+        "end": 136.55,
+        "probability": 0.9908570647239685
+      },
+      {
+        "expected": "both",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "both",
+        "start": 136.55,
+        "end": 136.85,
+        "probability": 0.9952985644340515
+      },
+      {
+        "expected": "recordings",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "recordings",
+        "start": 136.85,
+        "end": 137.37,
+        "probability": 0.9925616383552551
+      },
+      {
+        "expected": "over",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "over",
+        "start": 137.37,
+        "end": 137.67,
+        "probability": 0.9881932139396667
+      },
+      {
+        "expected": "the",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 137.67,
+        "end": 137.83,
+        "probability": 0.991187572479248
+      },
+      {
+        "expected": "open",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "open",
+        "start": 137.83,
+        "end": 138.01,
+        "probability": 0.9099053144454956
+      },
+      {
+        "expected": "channel.",
+        "groupIndex": 5,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "channel.",
+        "start": 138.01,
+        "end": 138.39,
+        "probability": 0.9868519902229309
+      },
+      {
+        "expected": "There",
+        "groupIndex": 6,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "There",
+        "start": 139.67,
+        "end": 139.89,
+        "probability": 0.9927849769592285
+      },
+      {
+        "expected": "are",
+        "groupIndex": 6,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "are",
+        "start": 139.89,
+        "end": 140.01,
+        "probability": 0.970592200756073
+      },
+      {
+        "expected": "still",
+        "groupIndex": 6,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "still",
+        "start": 140.01,
+        "end": 140.19,
+        "probability": 0.9978818297386169
+      },
+      {
+        "expected": "differences",
+        "groupIndex": 6,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "differences",
+        "start": 140.19,
+        "end": 140.67,
+        "probability": 0.9951958060264587
+      },
+      {
+        "expected": "to",
+        "groupIndex": 6,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "to",
+        "start": 140.67,
+        "end": 140.95,
+        "probability": 0.9984233379364014
+      },
+      {
+        "expected": "work",
+        "groupIndex": 6,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "work",
+        "start": 140.95,
+        "end": 141.17,
+        "probability": 0.9965223073959351
+      },
+      {
+        "expected": "through.",
+        "groupIndex": 6,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "through.",
+        "start": 141.17,
+        "end": 141.47,
+        "probability": 0.9884336590766907
+      },
+      {
+        "expected": "Every",
+        "groupIndex": 7,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Every",
+        "start": 142.85,
+        "end": 143.07,
+        "probability": 0.9943568110466003
+      },
+      {
+        "expected": "station",
+        "groupIndex": 7,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "station",
+        "start": 143.07,
+        "end": 143.45,
+        "probability": 0.9939826130867004
+      },
+      {
+        "expected": "can",
+        "groupIndex": 7,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "can",
+        "start": 143.45,
+        "end": 143.75,
+        "probability": 0.9972752928733826
+      },
+      {
+        "expected": "speak",
+        "groupIndex": 7,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "speak",
+        "start": 143.75,
+        "end": 143.99,
+        "probability": 0.9986569881439209
+      },
+      {
+        "expected": "for",
+        "groupIndex": 7,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "for",
+        "start": 143.99,
+        "end": 144.23,
+        "probability": 0.9981312155723572
+      },
+      {
+        "expected": "itself",
+        "groupIndex": 7,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "itself",
+        "start": 144.23,
+        "end": 144.51,
+        "probability": 0.9871129393577576
+      },
+      {
+        "expected": "now.",
+        "groupIndex": 7,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "now.",
+        "start": 144.51,
+        "end": 145.05,
+        "probability": 0.9696890115737915
+      },
+      {
+        "expected": "A",
+        "groupIndex": 8,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "A",
+        "start": 146.27,
+        "end": 146.83,
+        "probability": 0.981727123260498
+      },
+      {
+        "expected": "voice",
+        "groupIndex": 8,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "voice",
+        "start": 146.83,
+        "end": 147.07,
+        "probability": 0.9924498796463013
+      },
+      {
+        "expected": "just",
+        "groupIndex": 8,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "just",
+        "start": 147.07,
+        "end": 147.35,
+        "probability": 0.9884244203567505
+      },
+      {
+        "expected": "came",
+        "groupIndex": 8,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "came",
+        "start": 147.35,
+        "end": 147.61,
+        "probability": 0.997624933719635
+      },
+      {
+        "expected": "in",
+        "groupIndex": 8,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "in",
+        "start": 147.61,
+        "end": 147.81,
+        "probability": 0.9959176182746887
+      },
+      {
+        "expected": "from",
+        "groupIndex": 8,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "from",
+        "start": 147.81,
+        "end": 148.01,
+        "probability": 0.9985172152519226
+      },
+      {
+        "expected": "Earth.",
+        "groupIndex": 8,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Earth.",
+        "start": 148.01,
+        "end": 148.29,
+        "probability": 0.7568088173866272
+      },
+      {
+        "expected": "Genesis",
+        "groupIndex": 9,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "Genesis",
+        "start": 149.74,
+        "end": 150.12,
+        "probability": 0.8455632328987122
+      },
+      {
+        "expected": "relay,",
+        "groupIndex": 9,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "relay.",
+        "start": 150.12,
+        "end": 150.46,
+        "probability": 0.39781662821769714
+      },
+      {
+        "expected": "this",
+        "groupIndex": 9,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "This",
+        "start": 151.82,
+        "end": 152.08,
+        "probability": 0.9390020966529846
+      },
+      {
+        "expected": "is",
+        "groupIndex": 9,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "is",
+        "start": 152.08,
+        "end": 152.2,
+        "probability": 0.9969694018363953
+      },
+      {
+        "expected": "Earth.",
+        "groupIndex": 9,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "Earth.",
+        "start": 152.2,
+        "end": 152.4,
+        "probability": 0.945911169052124
+      },
+      {
+        "expected": "We",
+        "groupIndex": 10,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "We",
+        "start": 153.85,
+        "end": 154.33,
+        "probability": 0.9953451752662659
+      },
+      {
+        "expected": "read",
+        "groupIndex": 10,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "read",
+        "start": 154.33,
+        "end": 154.55,
+        "probability": 0.9971531629562378
+      },
+      {
+        "expected": "you.",
+        "groupIndex": 10,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "you.",
+        "start": 154.55,
+        "end": 154.79,
+        "probability": 0.9978126287460327
+      },
+      {
+        "expected": "The",
+        "groupIndex": 11,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "The",
+        "start": 156.0,
+        "end": 156.12,
+        "probability": 0.9850031733512878
+      },
+      {
+        "expected": "repair",
+        "groupIndex": 11,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "repair",
+        "start": 156.12,
+        "end": 156.32,
+        "probability": 0.9238331317901611
+      },
+      {
+        "expected": "crew",
+        "groupIndex": 11,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "crew",
+        "start": 156.32,
+        "end": 156.62,
+        "probability": 0.9973813891410828
+      },
+      {
+        "expected": "is",
+        "groupIndex": 11,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "is",
+        "start": 156.62,
+        "end": 156.88,
+        "probability": 0.9984683394432068
+      },
+      {
+        "expected": "answering",
+        "groupIndex": 11,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "answering",
+        "start": 156.88,
+        "end": 157.22,
+        "probability": 0.9987775683403015
+      },
+      {
+        "expected": "now.",
+        "groupIndex": 11,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "now.",
+        "start": 157.22,
+        "end": 157.54,
+        "probability": 0.9959366321563721
+      },
+      {
+        "expected": "They’re",
+        "groupIndex": 12,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "They're",
+        "start": 158.62,
+        "end": 159.1,
+        "probability": 0.6510546207427979
+      },
+      {
+        "expected": "asking",
+        "groupIndex": 12,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "asking",
+        "start": 159.1,
+        "end": 159.36,
+        "probability": 0.9980571866035461
+      },
+      {
+        "expected": "Earth",
+        "groupIndex": 12,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "Earth",
+        "start": 159.36,
+        "end": 159.64,
+        "probability": 0.7374315857887268
+      },
+      {
+        "expected": "to",
+        "groupIndex": 12,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "to",
+        "start": 159.64,
+        "end": 159.88,
+        "probability": 0.9954565763473511
+      },
+      {
+        "expected": "keep",
+        "groupIndex": 12,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "keep",
+        "start": 159.88,
+        "end": 160.06,
+        "probability": 0.9933347702026367
+      },
+      {
+        "expected": "the",
+        "groupIndex": 12,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 160.06,
+        "end": 160.22,
+        "probability": 0.9915153980255127
+      },
+      {
+        "expected": "channel",
+        "groupIndex": 12,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "channel",
+        "start": 160.22,
+        "end": 160.48,
+        "probability": 0.7963932752609253
+      },
+      {
+        "expected": "open",
+        "groupIndex": 12,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "open",
+        "start": 160.48,
+        "end": 160.82,
+        "probability": 0.9973983764648438
+      },
+      {
+        "expected": "for",
+        "groupIndex": 12,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "for",
+        "start": 160.82,
+        "end": 161.02,
+        "probability": 0.9808104634284973
+      },
+      {
+        "expected": "the",
+        "groupIndex": 12,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 161.02,
+        "end": 161.1,
+        "probability": 0.9927311539649963
+      },
+      {
+        "expected": "stations",
+        "groupIndex": 12,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "station's",
+        "start": 161.1,
+        "end": 161.68,
+        "probability": 0.8513146936893463
+      },
+      {
+        "expected": "farther",
+        "groupIndex": 12,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "farther",
+        "start": 161.68,
+        "end": 161.9,
+        "probability": 0.9355911016464233
+      },
+      {
+        "expected": "out.",
+        "groupIndex": 12,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "out.",
+        "start": 161.9,
+        "end": 162.22,
+        "probability": 0.992591381072998
+      },
+      {
+        "expected": "Keep",
+        "groupIndex": 13,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Keep",
+        "start": 163.91,
+        "end": 163.99,
+        "probability": 0.9518866539001465
+      },
+      {
+        "expected": "the",
+        "groupIndex": 13,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 163.99,
+        "end": 164.17,
+        "probability": 0.9980904459953308
+      },
+      {
+        "expected": "channel",
+        "groupIndex": 13,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "channel",
+        "start": 164.17,
+        "end": 164.45,
+        "probability": 0.9896658658981323
+      },
+      {
+        "expected": "clear,",
+        "groupIndex": 13,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "clear,",
+        "start": 164.45,
+        "end": 164.81,
+        "probability": 0.9845069050788879
+      },
+      {
+        "expected": "Pilot.",
+        "groupIndex": 13,
+        "model": "small.en",
+        "mapping": "substitution",
+        "word": "Pilate.",
+        "start": 164.97,
+        "end": 165.25,
+        "probability": 0.4345715884119272
+      },
+      {
+        "expected": "The",
+        "groupIndex": 14,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "The",
+        "start": 166.85,
+        "end": 167.05,
+        "probability": 0.9853711128234863
+      },
+      {
+        "expected": "next",
+        "groupIndex": 14,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "next",
+        "start": 167.05,
+        "end": 167.21,
+        "probability": 0.9966475367546082
+      },
+      {
+        "expected": "ships",
+        "groupIndex": 14,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "ships",
+        "start": 167.21,
+        "end": 167.47,
+        "probability": 0.9934914708137512
+      },
+      {
+        "expected": "are",
+        "groupIndex": 14,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "are",
+        "start": 167.47,
+        "end": 167.73,
+        "probability": 0.9950165152549744
+      },
+      {
+        "expected": "asking",
+        "groupIndex": 14,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "asking",
+        "start": 167.73,
+        "end": 168.01,
+        "probability": 0.9970773458480835
+      },
+      {
+        "expected": "for",
+        "groupIndex": 14,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "for",
+        "start": 168.01,
+        "end": 168.25,
+        "probability": 0.997563362121582
+      },
+      {
+        "expected": "clearance",
+        "groupIndex": 14,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "clearance",
+        "start": 168.25,
+        "end": 168.59,
+        "probability": 0.9939237236976624
+      },
+      {
+        "expected": "to",
+        "groupIndex": 14,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "to",
+        "start": 168.59,
+        "end": 168.83,
+        "probability": 0.9985503554344177
+      },
+      {
+        "expected": "explore.",
+        "groupIndex": 14,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "explore.",
+        "start": 168.83,
+        "end": 169.27,
+        "probability": 0.9972555041313171
+      },
+      {
+        "expected": "When",
+        "groupIndex": 15,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "When",
+        "start": 170.61,
+        "end": 171.13,
+        "probability": 0.9898092746734619
+      },
+      {
+        "expected": "the",
+        "groupIndex": 15,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 171.13,
+        "end": 171.25,
+        "probability": 0.9968032836914062
+      },
+      {
+        "expected": "first",
+        "groupIndex": 15,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "first",
+        "start": 171.25,
+        "end": 171.47,
+        "probability": 0.9930048584938049
+      },
+      {
+        "expected": "one",
+        "groupIndex": 15,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "one",
+        "start": 171.47,
+        "end": 171.73,
+        "probability": 0.9955201148986816
+      },
+      {
+        "expected": "clears",
+        "groupIndex": 15,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "clears",
+        "start": 171.73,
+        "end": 172.03,
+        "probability": 0.9905679821968079
+      },
+      {
+        "expected": "the",
+        "groupIndex": 15,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "the",
+        "start": 172.03,
+        "end": 172.29,
+        "probability": 0.9967477321624756
+      },
+      {
+        "expected": "ring,",
+        "groupIndex": 15,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "ring,",
+        "start": 172.29,
+        "end": 172.49,
+        "probability": 0.985885500907898
+      },
+      {
+        "expected": "I",
+        "groupIndex": 15,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "I",
+        "start": 173.97,
+        "end": 174.43,
+        "probability": 0.992544949054718
+      },
+      {
+        "expected": "want",
+        "groupIndex": 15,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "want",
+        "start": 174.43,
+        "end": 174.53,
+        "probability": 0.801521897315979
+      },
+      {
+        "expected": "to",
+        "groupIndex": 15,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "to",
+        "start": 174.53,
+        "end": 174.67,
+        "probability": 0.9983495473861694
+      },
+      {
+        "expected": "hear",
+        "groupIndex": 15,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "hear",
+        "start": 174.67,
+        "end": 174.87,
+        "probability": 0.9955520033836365
+      },
+      {
+        "expected": "where",
+        "groupIndex": 15,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "where",
+        "start": 174.87,
+        "end": 175.11,
+        "probability": 0.9935970306396484
+      },
+      {
+        "expected": "its",
+        "groupIndex": 15,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "its",
+        "start": 175.11,
+        "end": 175.31,
+        "probability": 0.9300014972686768
+      },
+      {
+        "expected": "crew",
+        "groupIndex": 15,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "crew",
+        "start": 175.31,
+        "end": 175.55,
+        "probability": 0.9991231560707092
+      },
+      {
+        "expected": "is",
+        "groupIndex": 15,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "is",
+        "start": 175.55,
+        "end": 175.71,
+        "probability": 0.9947376847267151
+      },
+      {
+        "expected": "going.",
+        "groupIndex": 15,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "going.",
+        "start": 175.71,
+        "end": 175.99,
+        "probability": 0.9985910058021545
+      }
+    ],
+    "first": 117.78,
+    "last": 175.99
+  }
+]

@@ -27,42 +27,42 @@
     "J’entends une voix sur le relais de Genesis.",
     "Une équipe de réparation de l’anneau extérieur appelle depuis l’aube.",
     "J’ai leurs coordonnées.",
-    "Les secours sont en route.",
+    "Les équipes médicales sont en route.",
     "Garde le canal libre, pilote.",
     "Pour la première fois aujourd’hui…",
     "…quelqu’un là-bas va entendre une réponse."
   ],
   "level-two": [
-    "Varneth est à terre.",
-    "Les relais de la Genèse transportent de nouveau des appels de détresse.",
+    "Varneth est hors de combat.",
+    "Les relais de Genesis transmettent de nouveau les appels de détresse.",
     "Un convoi de ravitaillement vient de changer de cap sur ordre d’une station frontalière.",
     "La station jure n’avoir jamais donné cet ordre.",
     "Le convoi est toujours là-bas.",
-    "Pilote, suivez sa dernière transmission.",
+    "Pilote, suis sa dernière transmission.",
     "Ramenons ces équipages chez eux."
   ],
   "korvessa": [
     "Pilote, nous avons remonté le signal jusqu’à Korvessa.",
-    "Elle a une fois transporté des dépêches diplomatiques.",
+    "Elle transportait autrefois des dépêches diplomatiques.",
     "Chaque station de la frontière connaissait son identifiant radio.",
     "Elle en utilise désormais un différent sur chaque canal.",
     "Ce convoi l'a suivie directement dans une embuscade.",
-    "Son vaisseau est mort devant.",
-    "Sans armes, Pilote.",
+    "Son vaisseau est droit devant.",
+    "Feu à volonté, pilote.",
     "Ouvre un chemin pour rentrer."
   ],
   "korvessa-outro": [
     "Pilote, le relais de Korvessa est hors service.",
     "Le cargo de tête a allumé ses feux de chargement.",
     "Son équipage balise un passage à travers les débris.",
-    "J'appelle le convoi dans un vaisseau à la fois.",
+    "Je rappelle les vaisseaux du convoi un à un.",
     "Deux ont déjà répondu.",
     "Dégage la voie pour les autres, pilote.",
     "Je veux entendre le dernier équipage se signaler."
   ],
   "level-three": [
-    "Pilote, Korvessa est à terre.",
-    "Chaque équipage de convois a réussi.",
+    "Pilote, Korvessa est hors de combat.",
+    "Tous les équipages du convoi s’en sont sortis.",
     "Le dernier cargo a rapporté un enregistrement de l’embuscade.",
     "Pendant le combat contre Korvessa, un second vaisseau s’est faufilé parmi les débris et a mis le cap sur Genesis.",
     "Leurs familles attendent dans les abris là-bas.",
@@ -74,8 +74,8 @@
     "Le vaisseau que tu as suivi est Drelvorn, le voleur de sceaux.",
     "Son gardien a volé les sceaux des commandants de flotte pendant le soulèvement.",
     "Genesis vient de recevoir un ordre d’évacuation signé avec l’un de ces sceaux.",
-    "Les portes du refuge s'ouvrent.",
-    "Les familles des équipages sont toujours à l'intérieur.",
+    "Les portes des abris s’ouvrent.",
+    "Les familles des équipages du convoi sont toujours à l’intérieur.",
     "Je vais les prévenir.",
     "Frappe le réacteur de Drelvorn."
   ],
@@ -83,7 +83,7 @@
     "Genesis, annulez l’évacuation.",
     "L’émetteur de Drelvorn est hors service.",
     "Les responsables des abris ont sécurisé les portes.",
-    "Les familles des équipages sont à l’intérieur et en sécurité.",
+    "Les familles des équipages du convoi sont à l’intérieur, et personne ne manque à l’appel.",
     "Le sceau volé a été révoqué.",
     "Un registre colonial a permis au faux ordre de passer tous les contrôles.",
     "Ce même registre indique que les abris sont vides.",
@@ -91,11 +91,11 @@
   ],
   "level-four": [
     "Les équipages du convoi ont parlé à leurs familles.",
-    "La Genèse tient.",
-    "Avant l’ordre de Drelvorn, quelqu’un a rayé les familles des listes des abris.",
-    "Les reçus de livraison contiennent encore les données d’origine.",
-    "Mettez-les à côté du nouveau registre.",
-    "Vous pouvez voir où ça a changé.",
+    "Genesis tient bon.",
+    "Avant que l’ordre de Drelvorn soit transmis, quelqu’un a rayé les noms des familles des listes des abris.",
+    "Les reçus de livraison des équipages portent encore les inscriptions d’origine.",
+    "Pose-les à côté du nouveau registre.",
+    "Tu peux voir où il a été modifié.",
     "Remonte à cette première copie falsifiée, pilote."
   ],
   "talvrek": [
@@ -176,8 +176,8 @@
     "Contact confirmé.",
     "Keldrava…",
     "le Pont des ombres.",
-    "Les colonies se remettaient autrefois le fret dans ses sas.",
-    "Une baie tamponne le reçu, l’autre emporte la caisse.",
+    "Les équipages des colonies se passaient autrefois le fret dans ses sas.",
+    "Un quai délivre un reçu tamponné, tandis qu’un autre prend la caisse.",
     "Nous voyons les conteneurs disparus par sa trappe de maintenance.",
     "Dégage le passage…",
     "pour récupérer le fret."
@@ -543,10 +543,10 @@
     "La destination a reçu un reçu de livraison signé alors que le cargo était toujours en vol."
   ],
   "level-25": [
-    "Le pilote du cargo a ouvert sa caméra sur une cale pleine de provisions.",
+    "Le pilote du cargo nous a montré à la caméra une cale pleine de provisions.",
     "La station de réception a un reçu pour chaque caisse.",
-    "Nous avons demandé aux deux bouts de garder leurs messages.",
-    "Suivez le reçu jusqu'à son expéditeur et nous retournons le cargo vers la station."
+    "On a demandé aux deux parties de garder leurs messages.",
+    "Remonte jusqu’à l’expéditeur du reçu. Nous redirigerons le cargo vers la station."
   ],
   "thervoss": [
     "Voilà Thervoss, le voleur de confirmation.",
@@ -638,8 +638,8 @@
     "Désactivez les filtres de Varnokh pour que les stations puissent les entendre aussi."
   ],
   "varnokh-outro": [
-    "Les stations entendent des avertissements qui n'ont jamais réussi.",
-    "Plusieurs rapports indiquent que des colons absents ont reçu des ordres de transport après que leur nom ait été donné à une vente aux enchères.",
+    "Les stations entendent enfin les alertes restées bloquées.",
+    "Des stations signalent des noms de colons absents mis aux enchères puis inscrits sur des ordres de fret.",
     "Les colons ont présenté leurs dossiers originaux.",
     "Ils veulent voir qui les a listés à vendre."
   ],
@@ -1028,44 +1028,44 @@
     "Le chantier naval a vérifié les originaux en fonction de ses ordres de travail.",
     "Les équipes de secours possèdent de nouveau leur cargaison des deux côtés de la frontière.",
     "Le journal des expéditions montre un refuge après le dernier relais opérationnel.",
-    "La flotte d'ombre ne l'a transmis que des enregistrements d'attaques."
+    "La flotte de l’ombre ne lui a transmis que des enregistrements d’attaques."
   ],
   "level-49": [
-    "Le refuge a répondu à notre ancienne fréquence de détresse.",
-    "On a dit à ses habitants que tout le réseau les avait mis en marche.",
-    "Nous leur avons proposé de les mettre sur une ligne avec une station qu'ils choisissent.",
+    "Le refuge a répondu sur notre ancienne fréquence de détresse.",
+    "On a dit aux habitants que tout le réseau s’était retourné contre eux.",
+    "On leur a proposé de les relier à la station de leur choix.",
     "Ils ont demandé l'équipe de réparation sur l'anneau extérieur de Genesis.",
-    "Gardez cette route libre."
+    "Garde cette voie libre."
   ],
   "vorthaz": [
     "Contact confirmé.",
-    "Vorthaz, l'isolant final.",
+    "Vorthaz, l’Isolateur ultime.",
     "Il a gardé le refuge après une longue guerre.",
     "Maintenant, il bloque ses fenêtres sur le réseau et les remplit de diffusions choisies.",
     "Les résidents veulent entendre au-delà du mur.",
-    "Faites de l'espace pour que leur propre antenne vienne en ligne."
+    "Dégage le passage pour qu’ils activent leur propre antenne."
   ],
   "vorthaz-outro": [
-    "Le refuge a mis sa propre antenne sur la radio.",
-    "L'équipage de la bande extérieure a répondu par son nom.",
+    "Le refuge a commencé à émettre avec sa propre antenne.",
+    "L’équipe de l’anneau extérieur a donné son nom.",
     "Les deux stations ont alors vu la même commande apparaître dans leur registre local.",
     "Un vaisseau au cœur veut que chaque nœud libre accepte un seul registre principal.",
-    "Le refuge nous a envoyé l'origine du commandement."
+    "Le refuge nous a transmis l’origine de l’ordre."
   ],
   "level-50": [
     "Les stations gardent leurs propres dossiers.",
     "Genesis a le premier appel de l'équipe de réparation.",
     "Le refuge a son propre journal de la réponse.",
-    "Drazevorn leur demande de les remettre à son registre.",
-    "Ils ont ouvert des lignes indépendantes les uns pour les autres.",
-    "Volez dans le noyau, Pilote.",
-    "Gardez ces lignes à portée de main."
+    "Drazevorn réclame les deux pour son registre.",
+    "Elles ont ouvert des lignes indépendantes entre elles.",
+    "Vole jusqu’au cœur du réseau, pilote.",
+    "Garde ces liaisons à portée."
   ],
   "drazevorn": [
     "Contact confirmé.",
     "Drazevorn, le Seigneur de la fausse vérité.",
     "Ses ponts portent des noms volés, de fausses chroniques, et des preuves cachées par les navires que nous avons arrêtés.",
-    "Il vient de marquer le silence du relais Genesis.",
+    "Il vient de marquer le relais de Genesis comme muet.",
     "Je peux entendre l'équipe de réparation sur l'autre ligne.",
     "Laisse-les parler, Pilote.",
     "Frappe le réacteur de Drazevorn."
@@ -1078,12 +1078,12 @@
     "Écoute un moment.",
     "Les stations jouent les deux enregistrements sur le canal ouvert.",
     "Il y a encore des différences à surmonter.",
-    "Chaque station peut parler d'elle-même maintenant.",
+    "Chaque station peut désormais parler en son propre nom.",
     "Une voix vient d'arriver de la Terre.",
-    "Release Genesis, ici la Terre.",
+    "Relais de Genesis, ici la Terre.",
     "Nous vous entendons clairement.",
     "L'équipe de réparation répond maintenant.",
-    "Ils demandent à la Terre de garder le canal ouvert pour les stations plus loin.",
+    "Elle demande à la Terre de garder le canal ouvert pour les stations plus éloignées.",
     "Garde le canal libre, pilote.",
     "Les prochains navires demandent l'autorisation de partir en mission d'exploration.",
     "Quand le premier vaisseau aura franchi l’anneau, je veux entendre où va son équipage."

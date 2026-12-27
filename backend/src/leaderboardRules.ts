@@ -26,3 +26,21 @@ export function validResumedBonusScore(score: number, run: { id: string; started
   const bonus = remaining * 150 + Math.ceil(remaining / 2) * 50 + 3_000;
   return validRunScore(Math.max(0, earned - bonus), run.startedAt, now);
 }
+
+// A resumed finale has a fixed number of targets. Waiting must not unlock extra
+// points. An unpaired hit can carry over, so allow one double on an odd delta.
+// A medal is only paid with the completed bonus, never at a combat checkpoint.
+export function validResumedFinalBonus(score: number, run: { id: string; startedAt: number; scoreBase?: number },
+  player: PlayerSave | undefined, now: number, hits: number | undefined, completed: boolean, spawned = 12) {
+  if (!player || player.lastStart?.startSector !== 500 || player.mission?.sector !== 500 || player.mission.phase !== "bonus"
+    || typeof hits !== "number" || !Number.isInteger(hits) || hits < 0 || hits > 12
+    || !Number.isInteger(spawned) || spawned > 12 || hits > spawned
+    || !validResumedBonusScore(score, run, player, now)) return false;
+  const previous = player.lastStart.combat?.state?.bonusHits ?? 0;
+  const saved = player.mission.combat?.state.bonusHits ?? previous;
+  if (!Number.isInteger(saved) || saved < previous || hits < saved) return false;
+  const payout = !completed ? 0 : hits === 12 ? 3000 : hits >= 9 ? 1500 : hits >= 5 ? 750 : 0;
+  const allowance = (delta: number) => delta * 150 + Math.ceil(delta / 2) * 50 + payout;
+  return score - (run.scoreBase ?? 0) <= allowance(hits - previous)
+    && score - player.mission.snapshot.score <= allowance(hits - saved);
+}

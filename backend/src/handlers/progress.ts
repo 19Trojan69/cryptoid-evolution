@@ -4,7 +4,7 @@ import { ownedShipStage, selectedShipStage } from "../shipLoadout";
 import { blockFlights } from "../blockFlights";
 import { BOSS_INTERMISSION_MIN_MS, bossIntermissionPending } from '../bossIntermission';
 import { readCombatCheckpoint } from "../combatCheckpoint";
-import { validResumedBonusScore, validRunScore } from "../leaderboardRules";
+import { validResumedBonusScore, validResumedFinalBonus, validRunScore } from "../leaderboardRules";
 import { restoreScoreRun } from "../restoreScoreRun";
 import { Router } from "express";
 import { rewardNetwork } from "../rewardNetwork";
@@ -119,7 +119,8 @@ export default function mountProgressEndpoints(router: Router) {
   });
   router.post("/checkpoint", async (req, res) => {
     try {
-      const run = await restoreScoreRun(req);
+      const finalBonus = req.body?.combat?.stage === 500 && req.body.combat.encounter === "bonus";
+      const run = await restoreScoreRun(req, finalBonus);
       if (!run || req.body?.runId !== run.id) return res.status(403).json({ error: "no_active_run" });
       const combat = readCombatCheckpoint(req.body.combat), snapshot = readSnapshot(req.body.save);
       const now = Date.now();
@@ -127,7 +128,7 @@ export default function mountProgressEndpoints(router: Router) {
         || snapshot.shards < (run.shardsBase || 0) || snapshot.shards - (run.shardsBase || 0) > 100 + (now - run.startedAt) / 1000 * 100
         || (run.unlockedWeaponLevels && !run.unlockedWeaponLevels.includes(snapshot.paidWeaponLevel))) return res.status(400).json({ error: "invalid_checkpoint" });
       const scoreWithinTime = validRunScore(snapshot.score - (run.scoreBase || 0), run.startedAt, now);
-      if (!scoreWithinTime && !req.testnetSave) return res.status(400).json({ error: "invalid_checkpoint", reason: "score_budget" });
+      if (!scoreWithinTime && !req.testnetSave && !finalBonus) return res.status(400).json({ error: "invalid_checkpoint", reason: "score_budget" });
       if (combat.encounter === "normal") {
         const plan = blockFlights(combat.stage, run.rulesVersion ?? 1), group = combat.refs.flight;
         if (!Number.isInteger(group) || !plan[group] || !Number.isInteger(combat.refs.formationIndex)
@@ -139,9 +140,13 @@ export default function mountProgressEndpoints(router: Router) {
       for (let attempt = 0; attempt < 5; attempt++) {
         const save = await loadPlayerSave(users, uid, network);
         if (save.activeRunId !== run.id) return res.status(409).json({ error: "run_replaced" });
-        if (!scoreWithinTime && !validResumedBonusScore(snapshot.score, run, save, now)) return res.status(400).json({ error: "invalid_checkpoint", reason: "score_budget" });
         if (bossIntermissionPending(save.mission?.bossIntermission)) return res.status(409).json({ error: 'boss_summary_pending' });
         if (combat.sequence <= ((save as any).combatSequence || 0)) return res.json({ saved: true, stale: true });
+        const resumedFinal = finalBonus && save.lastStart?.startSector === 500 && save.lastStart.startPhase === 'bonus';
+        const scoreAllowed = resumedFinal
+          ? validResumedFinalBonus(snapshot.score, run, save, now, combat.state.bonusHits, false, combat.refs.bonusIndex)
+          : scoreWithinTime || req.testnetSave && validResumedBonusScore(snapshot.score, run, save, now);
+        if (!scoreAllowed) return res.status(400).json({ error: "invalid_checkpoint", reason: "score_budget" });
         const phase = combat.encounter === "normal" ? "normal" : combat.encounter === "bonus" ? "bonus" : "boss";
         // Completed events are authoritative for the next stage. A late request
         // may not rewind a block whose rewards were already committed.
