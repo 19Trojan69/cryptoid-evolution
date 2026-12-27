@@ -4,6 +4,9 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { default: mountRewards } = require('../build/handlers/rewards.js');
+const { default: mountProgress } = require('../build/handlers/progress.js');
+const { validResumedFinalBonus } = require('../build/leaderboardRules.js');
+const { COMBAT_REF_KEYS } = require('../build/combatCheckpoint.js');
 const { default: mountScores } = require('../build/handlers/leaderboard.js');
 const { emptyPlayerSave, firstMissionSnapshot } = require('../build/playerSave.js');
 
@@ -19,9 +22,10 @@ function fixture({ prior = 120000, score = 80000, network = 'testnet' } = {}) {
     rewardRunId: { [network]: runId }, rewardEventKeys: { [network]: ['boss:50'] },
     bestScoreV2: { [network]: 120000 }, bestRunByNetwork: { [network]: { score: 120000, level: 50 } } };
   const writes = [], handlers = {};
-  const router = { get() {}, post(path, handler) { handlers[path] = handler; } };
+  const router = { get() {}, use() {}, post(path, handler) { handlers[path] = handler; } };
   mountRewards(router);
   mountScores(router);
+  mountProgress(router);
   const collection = {
     async findOne({ uid: owner }) { return owner === uid ? structuredClone(user) : null; },
     async updateOne(filter, ops) {
@@ -111,4 +115,65 @@ test('a missing snapshot cannot consume bonus 50 or prevent a valid retry', asyn
   assert.equal((await call('/event', event)).data.awarded, true);
   assert.equal(writes.length, 1);
   assert.equal(user.careerScoreByNetwork.testnet, 200000);
+});
+
+for (const age of [1900, 5000, 60000]) {
+const network = 'testnet';
+test(network + ' resumed finale keeps the same hit and payout limits after ' + age + ' ms', async () => {
+  const { call, event, final, player, writes, user } = fixture({ network });
+  player.lastStart.runMeta.startedAt = Date.now() - age;
+  player.lastStart.runMeta.scoreBase += 600;
+  player.lastStart.checkpoint.score += 600;
+  player.lastStart.combat = { state: { bonusHits: 4 } };
+  const save = { ...player.lastStart.checkpoint, score: player.lastStart.checkpoint.score + 150,
+    destroyed: 79, shards: 61 };
+  const combat = { version: 1, clock: 1500, sequence: 2, stage: 500, encounter: 'bonus',
+    width: 390, height: 844, formationStarted: false, slots: null, escortSlots: null,
+    refs: { ...Object.fromEntries(COMBAT_REF_KEYS.map(k => [k, 0])), bonusIndex: 5 },
+    state: { phase: 'ENTRY', bonusHits: 5, asteroids: [], bonusTargets: [], shots: [],
+      enemyShots: [], powerUps: [], player: { x: .5, y: .8 }, combo: { remainingMs: 0 },
+      projectileGuard: 0, chainBlocks: 9, pendingStartPower: null } };
+  const checkpoint = { runId: event.runId, save, combat };
+  for (const [hits, points] of [[5, 3150], [5, 700], [4, 150], [3, 0], [5.5, 150], [6, 300], [13, 150]]) {
+    const reply = await call('/checkpoint', { ...checkpoint,
+      save: { ...save, score: player.lastStart.checkpoint.score + points },
+      combat: { ...combat, state: { ...combat.state, bonusHits: hits } } });
+    assert.equal(reply.status, 400);
+    assert.equal(reply.data.reason, 'score_budget');
+  }
+  assert.equal(writes.length, 0);
+  assert.equal((await call('/checkpoint', checkpoint)).data.saved, true);
+  assert.equal(player.mission.combat.state.bonusHits, 5);
+  assert.equal(user.careerScoreByNetwork[network], 120000);
+  const late = { ...combat, sequence: 1, state: { ...combat.state, bonusHits: 4 } };
+  assert.equal((await call('/checkpoint', { ...checkpoint, combat: late })).data.stale, true);
+  assert.equal((await call('/checkpoint', { ...checkpoint, combat: { ...late, sequence: 3 } })).status, 400);
+  assert.equal((await call('/event', { ...event, hits: 4, save })).status, 400);
+  assert.equal((await call('/event', { ...event, save: { ...event.save, score: 80201 } })).status, 400);
+  assert.equal(writes.length, 1);
+  assert.equal((await call('/event', event)).data.awarded, true);
+  assert.equal((await call('/score', final)).data.careerScore, 200000);
+  assert.equal(writes.length, 2);
+});
+}
+
+test('resumed bonus 50 allows carried doubles and the correct medal at all 91 hit combinations', () => {
+  const medals = [0, 0, 0, 0, 0, 750, 750, 750, 750, 1500, 1500, 1500, 3000];
+  for (let previous = 0; previous <= 12; previous++) {
+    const { player } = fixture();
+    const run = player.lastStart.runMeta;
+    player.lastStart.combat = { state: { bonusHits: previous } };
+    for (let hits = previous; hits <= 12; hits++) {
+      const delta = hits - previous;
+      const base = run.scoreBase + delta * 150;
+      const max = base + Math.ceil(delta / 2) * 50;
+      for (const completed of [false, true]) {
+        const medal = completed ? medals[hits] : 0;
+        const valid = score => validResumedFinalBonus(score, run, player, run.startedAt + 60000, hits, completed);
+        assert.equal(valid(base + medal), true);
+        assert.equal(valid(max + medal), true);
+        assert.equal(valid(max + medal + 1), false);
+      }
+    }
+  }
 });

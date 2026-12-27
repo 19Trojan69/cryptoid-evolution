@@ -772,3 +772,40 @@ for (const preview of [undefined, {}]) {
     } finally { story.unmount(); }
   });
 }
+
+// Tiny movements of the native media clock were observed after a single retry.
+// Exercise that trace separately from successful full-length browser playback.
+for (const preview of [false, true]) {
+  test((preview ? 'preview' : 'game') + ' a second frozen WebKit sample offers a manual retry without looping', async () => {
+    for (const [first, second] of [[.00285726, .004153098], [.003568504, .00474155], [.000985097, .002048962]]) {
+      const story = setup({ preview });
+      try {
+        if (!preview) story.tick(storyFadeMs.gameOut);
+        await story.flush();
+        story.audio.currentTime = first;
+        story.tick(16);
+        story.tick(1200);
+        await story.flush();
+        assert.deepEqual(story.starts, [0, first]);
+        story.audio.currentTime = second;
+        story.tick(16);
+        story.tick(1200);
+        story.tick(2000);
+        assert.equal(story.phase(), 'briefing');
+        assert.ok(story.retry());
+        assert.equal(story.player.playing, false);
+        assert.equal(story.starts.length, 2);
+        story.retry().onClick();
+        await story.flush();
+        assert.equal(story.player.playing, true);
+        assert.equal(story.audio.playbackRate, 1);
+        assert.equal(story.starts.length, 3);
+        assert.deepEqual(story.preparations, [source]);
+        story.audio.currentTime = 1.2;
+        story.tick(1200);
+        assert.equal(story.retry(), undefined);
+        assert.equal(story.starts.length, 3);
+      } finally { story.unmount(); }
+    }
+  });
+}
