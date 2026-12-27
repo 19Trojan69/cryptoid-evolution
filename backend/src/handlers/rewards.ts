@@ -78,9 +78,13 @@ export default function mountRewardEndpoints(router: Router) {
         const player = user.playerByNetwork?.[network];
         if (replay(player)) return res.json({ network, progress, awarded: false, save: publicSave(player) });
         if (snapshot && player?.activeRunId !== run.id) return res.status(409).json({ error: "run_replaced" });
-        if (snapshot && !scoreWithinTime && !(req.testnetSave
-          ? validResumedBonusScore(snapshot.score, run, player, now)
-          : validResumedFinalBonus(snapshot.score, run, player, now, event.hits, true))) return res.status(400).json({ error: "invalid_save", reason: "score_budget" });
+        if (snapshot) {
+          const resumedFinal = finalBonus && player.lastStart?.startSector === 500 && player.lastStart.startPhase === 'bonus';
+          const scoreAllowed = resumedFinal
+            ? validResumedFinalBonus(snapshot.score, run, player, now, event.hits, true)
+            : scoreWithinTime || req.testnetSave && validResumedBonusScore(snapshot.score, run, player, now);
+          if (!scoreAllowed) return res.status(400).json({ error: "invalid_save", reason: "score_budget" });
+        }
         if (completed.includes(key)) return res.json({ progress, awarded: false, ...(player ? { save: publicSave(player) } : {}) });
         if (event.kind === 'bonus' && bossIntermissionPending(player?.mission?.bossIntermission)) return res.status(409).json({ error: 'boss_summary_pending' });
         const prerequisite = event.kind === "block" ? event.stage % 10 === 1 ? event.level > 1 ? `bonus:${event.level - 1}` : null : `block:${event.stage - 1}`

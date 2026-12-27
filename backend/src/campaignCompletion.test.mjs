@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { default: mountRewards } = require('../build/handlers/rewards.js');
 const { default: mountProgress } = require('../build/handlers/progress.js');
+const { validResumedFinalBonus } = require('../build/leaderboardRules.js');
 const { COMBAT_REF_KEYS } = require('../build/combatCheckpoint.js');
 const { default: mountScores } = require('../build/handlers/leaderboard.js');
 const { emptyPlayerSave, firstMissionSnapshot } = require('../build/playerSave.js');
@@ -162,9 +163,10 @@ test('Mainnet keeps the score budget for ordinary and mismatched starts and caps
   assert.equal(session.scoreRun, null);
 });
 
-test('Mainnet can pause again after hit five without prematurely claiming the completion payout', async () => {
-  const { call, event, final, player, writes, user } = fixture({ network: 'mainnet' });
-  player.lastStart.runMeta.startedAt = Date.now() - 1900;
+for (const network of ['testnet', 'mainnet']) for (const age of [1900, 5000, 60000]) {
+test(network + ' resumed finale keeps the same hit and payout limits after ' + age + ' ms', async () => {
+  const { call, event, final, player, writes, user } = fixture({ network });
+  player.lastStart.runMeta.startedAt = Date.now() - age;
   player.lastStart.runMeta.scoreBase += 600;
   player.lastStart.checkpoint.score += 600;
   player.lastStart.combat = { state: { bonusHits: 4 } };
@@ -177,14 +179,49 @@ test('Mainnet can pause again after hit five without prematurely claiming the co
       enemyShots: [], powerUps: [], player: { x: .5, y: .8 }, combo: { remainingMs: 0 },
       projectileGuard: 0, chainBlocks: 9, pendingStartPower: null } };
   const checkpoint = { runId: event.runId, save, combat };
-  const inflated = await call('/checkpoint', { ...checkpoint, save: { ...save, score: save.score + 3000 } });
-  assert.equal(inflated.status, 400);
-  assert.equal(inflated.data.reason, 'score_budget');
+  for (const [hits, points] of [[5, 3150], [5, 700], [4, 150], [3, 0], [5.5, 150], [6, 300], [13, 150]]) {
+    const reply = await call('/checkpoint', { ...checkpoint,
+      save: { ...save, score: player.lastStart.checkpoint.score + points },
+      combat: { ...combat, state: { ...combat.state, bonusHits: hits } } });
+    assert.equal(reply.status, 400);
+    assert.equal(reply.data.reason, 'score_budget');
+  }
   assert.equal(writes.length, 0);
-  assert.equal((await call('/checkpoint', checkpoint)).data.saved, true);
+  const session = { currentUser: { uid: user.uid }, scoreRun: { id: 'previous-run' } };
+  const saved = await call('/checkpoint', checkpoint, user.uid, network, session);
+  assert.equal(saved.data.saved, true);
+  assert.equal(session.scoreRun.id, event.runId);
   assert.equal(player.mission.combat.state.bonusHits, 5);
-  assert.equal(user.careerScoreByNetwork.mainnet, 120000);
+  assert.equal(user.careerScoreByNetwork[network], 120000);
+  const late = { ...combat, sequence: 1, state: { ...combat.state, bonusHits: 4 } };
+  assert.equal((await call('/checkpoint', { ...checkpoint, combat: late })).data.stale, true);
+  assert.equal((await call('/checkpoint', { ...checkpoint, combat: { ...late, sequence: 3 } })).status, 400);
+  assert.equal((await call('/event', { ...event, hits: 4, save })).status, 400);
+  assert.equal((await call('/event', { ...event, save: { ...event.save, score: 80201 } })).status, 400);
+  assert.equal(writes.length, 1);
   assert.equal((await call('/event', event)).data.awarded, true);
   assert.equal((await call('/score', final)).data.careerScore, 200000);
   assert.equal(writes.length, 2);
+});
+}
+
+test('resumed bonus 50 allows carried doubles and the correct medal at all 91 hit combinations', () => {
+  const medals = [0, 0, 0, 0, 0, 750, 750, 750, 750, 1500, 1500, 1500, 3000];
+  for (let previous = 0; previous <= 12; previous++) {
+    const { player } = fixture();
+    const run = player.lastStart.runMeta;
+    player.lastStart.combat = { state: { bonusHits: previous } };
+    for (let hits = previous; hits <= 12; hits++) {
+      const delta = hits - previous;
+      const base = run.scoreBase + delta * 150;
+      const max = base + Math.ceil(delta / 2) * 50;
+      for (const completed of [false, true]) {
+        const medal = completed ? medals[hits] : 0;
+        const valid = score => validResumedFinalBonus(score, run, player, run.startedAt + 60000, hits, completed);
+        assert.equal(valid(base + medal), true);
+        assert.equal(valid(max + medal), true);
+        assert.equal(valid(max + medal + 1), false);
+      }
+    }
+  }
 });

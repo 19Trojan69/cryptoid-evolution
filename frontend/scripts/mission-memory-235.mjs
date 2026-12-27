@@ -12,7 +12,7 @@ const result = {
   sourceCommit: process.env.GITHUB_SHA ?? null, run: process.env.GITHUB_RUN_ID ?? null,
   viewport, locale: 'hu-HU', fixture: 'local guest, mainnet UI, no remote webfonts',
   background: 'synthetic pagehide/pageshow', units: 'bytes and milliseconds',
-  warmup: 2, measured: 12, samples: [], violations: [], errors: [], passed: false,
+  warmup: 2, measured: 60, samples: [], violations: [], errors: [], passed: false,
 };
 const save = () => writeFileSync('mission-memory-235.json', JSON.stringify(result, null, 2) + '\n');
 let server, browser;
