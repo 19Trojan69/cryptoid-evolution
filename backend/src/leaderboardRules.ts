@@ -26,3 +26,17 @@ export function validResumedBonusScore(score: number, run: { id: string; started
   const bonus = remaining * 150 + Math.ceil(remaining / 2) * 50 + 3_000;
   return validRunScore(Math.max(0, earned - bonus), run.startedAt, now);
 }
+
+// Mainnet can resume in the last bonus and pause again within five seconds.
+// Allow only actual remaining hits, possible doubles and (at completion only)
+// the medal payout. Keep both the server checkpoint and the existing run cap.
+export function validResumedFinalBonus(score: number, run: { id: string; startedAt: number; scoreBase?: number },
+  player: PlayerSave | undefined, now: number, hits: number | undefined, completed: boolean) {
+  if (!player || player.lastStart?.startSector !== 500 || player.mission?.sector !== 500 || player.mission.phase !== "bonus"
+    || typeof hits !== "number" || !Number.isInteger(hits) || hits < 0 || hits > 12
+    || !validResumedBonusScore(score, run, player, now)) return false;
+  const previous = player.lastStart.combat?.state?.bonusHits ?? 0;
+  const delta = hits - previous;
+  const payout = !completed ? 0 : hits === 12 ? 3000 : hits >= 9 ? 1500 : hits >= 5 ? 750 : 0;
+  return delta >= 0 && score - (run.scoreBase ?? 0) <= delta * 150 + Math.ceil(delta / 2) * 50 + payout;
+}

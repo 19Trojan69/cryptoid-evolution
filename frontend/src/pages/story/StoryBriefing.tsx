@@ -157,6 +157,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     let lastAudioMs = 0, lastAdvanceAt = silentStart, fadeInAt = 0;
     let audioPositionMs = 0, audioPositionAt = silentStart, audioClockStarted = false;
     let audioLevel = 0, exitVolume = 0;
+    let retriedFrozenStart = false;
 
     const mediaDurationMs = () => {
       const duration = player?.audio.duration;
@@ -258,6 +259,18 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
         const reportedMs = (player?.audio.currentTime ?? NaN) * 1000;
         if (player?.playing && Number.isFinite(reportedMs) && reportedMs !== lastAudioMs) { lastAudioMs = reportedMs; lastAdvanceAt = now; }
         else if (!player?.audio.ended && now - lastAdvanceAt >= (preview && playPending ? 8000 : 3200)) { continueSilently(); return; }
+        // A native player may report playing yet stay on the first few ms.
+        // Nudge only a confirmed, frozen cold start, once, on the same element.
+        // Never seek or extend the existing silent fallback deadline.
+        if (!retriedFrozenStart && !playPending && player?.playing && player.currentSource === source
+          && !player.audio.ended && !player.audio.error && reportedMs > 0 && reportedMs < 10
+          && ms < 70 && silentMs === 0 && now - lastAdvanceAt >= 1200) {
+          retriedFrozenStart = true;
+          pauseAudio();
+          // Only observed progress can confirm recovery. A rejected request,
+          // another pause or a source switch cannot take over a later scene.
+          void player.play().catch(() => {});
+        }
         setAudioLevel(volumeRef.current * Math.min(1, Math.max(0, ms - fadeInAt) / 240));
       }
       // Producer EOS can precede the queued output tail. Keep its full normal-

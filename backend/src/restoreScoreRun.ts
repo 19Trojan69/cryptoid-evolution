@@ -4,9 +4,9 @@ import { rewardNetwork } from "./rewardNetwork";
 
 // Pi's proxy may drop cookies between requests. Only server-stored metadata
 // for this authenticated user's current run can restore a missing session.
-export async function restoreScoreRun(req: Request) {
+export async function restoreScoreRun(req: Request, requireStored = false) {
   // Local Testnet saves and proxied mission starts use separate sessions.
-  if (req.session.scoreRun && !req.testnetSave) return req.session.scoreRun;
+  if (!requireStored && req.session.scoreRun && !req.testnetSave) return req.session.scoreRun;
   const uid = req.session.currentUser?.uid;
   const runId = req.body?.runId;
   if (!uid || typeof runId !== "string") return null;
