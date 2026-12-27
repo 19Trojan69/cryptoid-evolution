@@ -15,4 +15,6 @@
 .mainnet-preview-notice summary:focus-visible { outline:2px solid #42d4e9; outline-offset:4px; border-radius:3px; }
 .mainnet-preview-notice .mainnet-preview-progress { color:#b9ccd7; font-size:.875rem; }
 .cinematic-launch-actions > .mainnet-preview-notice { grid-column:1 / -1; margin:0; }
+.cinematic-launch-actions .mainnet-preview-title > span { background:#f5c86d; }
+.cinematic-launch-actions .mainnet-preview-retention { color:#b5f3ed; font-weight:600; }
 @media (max-width:480px) { .mainnet-preview-notice { padding:.875rem; } }

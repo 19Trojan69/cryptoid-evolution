@@ -19574,6 +19574,32 @@
         "vi": "fa7289203b425bd3c64a527d41e0990d20e26c81e710967be913c951b82e6ee4"
       }
     },
+    "c636a39dca6b952ce742": {
+      "source": "CRYPTOID EVOLUTION is still in development. You can play this preview now, but not all features are available yet. More features, ships and NFTs will be unlocked gradually.",
+      "language": "en",
+      "sourceHash": "1334e0fbab4a525378fbd337504b871876ca453b88d1e2af46841aaa10ac3c93",
+      "translations": {
+        "en": "76675853c3830d0140def828f09e54f5406cff6e937207e885b9e5cfcdd6f960",
+        "de": "9168608b9aa4527f9b2dd9d2dc3615493b13e957ddf38b3b61caaae9282b4134",
+        "es": "2500242d9b9d1c4ece2410125cbe5d8633b8db65d39147f9d2a27528ed87b9fa",
+        "fr": "5e57cd6e9dd7b8d01063effd620ff8f1909e1a742ceaf87a95a7028d522be5c3",
+        "pt": "be79fba8f4a9610b9f589c704f6fb1720dabb9be30c6cbb0435cdc4c36b75a7c",
+        "it": "3a1dee16f0eec35981cec39a3e88e98bec869578323249f7ab1b81112f2bd070",
+        "pl": "83229d142d2fbcc9a37014a8991840b5d501758d5173c30e30c85cdc18846b87",
+        "tr": "a186bb4106c9926efde77388cebd589d6b38393ff1b64a8f52b9682bd6f006be",
+        "ru": "15bf2ac66ac4d8215c95566aab3982775009dd82e31118f44bfb87174658dc8c",
+        "hr": "483e07a97b1bf0b10136c391f4a24065b280bf1e3ba5970ced243ef17161e651",
+        "cs": "ef8ddc8d6b305ad2b59c85dea14511157204827235a558cf54695473724e9791",
+        "sk": "d80c3a2286932e223cc154b0d1388fa042e843b5b95705b42b6af81dd768764a",
+        "hu": "d5202970f9429878aaaae784e21b27765ede85b52e3f2a2486a0cd1f0f2d4b29",
+        "ro": "a3d4f3f7acfb49f95ce413ef154cc9483b6e27092687f204e4961183227468d4",
+        "sr": "93567532ee28770b3c33b08547034806520ddc575570a2023418dd940438634b",
+        "uk": "ef3f7729701a5303e6f4c16a69928b704c9579e535e96b48d459733bb03b4299",
+        "th": "49b694f2c67faeaeb92b406ed953e03d2c0e5796cbc0209876a8373e6f97650b",
+        "zh": "9114bfd1ed786c551b80164b8e4e270cc30493cf55f0b7b8cfcd57c9f916ef88",
+        "vi": "40b2814f9f88462b91b06c1bf58c3c7b4a6a0468b8a103943b76bc2357aa2f84"
+      }
+    },
     "8f46654b798f22fa8833": {
       "source": "Cryptoid mobile test view",
       "language": "en",
@@ -45156,6 +45182,32 @@
         "th": "1976758c0ee3771132775c66ea9b943f059234e640b76c1da9372ee86ab3a4fa",
         "zh": "f1d3b8503c8c4cb16452bca44f827ffb8ef1865b285c56a77dc35d4e29202e4d",
         "vi": "32df05640b0f0da03cee740c1efe2963662da85fad12c4118b07f216c8631bfb"
+      }
+    },
+    "70de2ad3056482fa7868": {
+      "source": "You’ll keep your progress.",
+      "language": "en",
+      "sourceHash": "ece3115acd8c345ba63122568946e5f3da9210daa0448e5c4e5168a27dec5ff0",
+      "translations": {
+        "en": "7fde0e2db7ccb0f1b11ee645c0ad01d0d8e3fa0944fc84a8d08e73db8dd8c623",
+        "de": "d4288e6ca6f1239af2d70a99075d9cb54ce8acb04d109c9ae4ad90eec4fa969c",
+        "es": "380c9e2dceb29f32f0b15a4182963e8f9cd79b8424549915b67e6055cd0327bc",
+        "fr": "7456d1125ab9f316bbaa9e60f148752059589d869c1f83308f6503486e4619fd",
+        "pt": "2933a3707d67197f8e852b1aceb101e870931ba2ebec5130ab3e35112e043cec",
+        "it": "a7e61e63997456b660df42078e8347efa740376e75c88a8c83f3a59ec5eb3af2",
+        "pl": "3cefb97d007f9ca67e7476e7148861be82256502057dd2f54d8c34ddc278ad50",
+        "tr": "d80ff792359875afe88a6553a1fa915e2c44382a4e9f5692b87fa745f5a31e86",
+        "ru": "f55fbf1ce83d23d06860a952d799b5a6614cb03adb806fc5b77250fdd3134021",
+        "hr": "7a246ef5c75f44a4e2caf3846155351703031e4f6b01651694434cbc6e7a20fb",
+        "cs": "7de366fea7732cf273da1a97992c2ef86659465aba77615c3ff314c63fad93d9",
+        "sk": "e7f70fc4f0315c617f58441690da4abd35843f8096927c1d0971e2264c4eeb94",
+        "hu": "fa7b212cc594e2d2afea510e5e09d52dc3b843baa21051a48d672c596acf85bd",
+        "ro": "031f61196ab3405c5c426e986ca89da63b7ec6e0cd654cca8af02e8d3fff9981",
+        "sr": "15628835c65e8bc510941651d4c31157a7c8e2d2c201f15a903a6cab3668063b",
+        "uk": "3c8c0afeed062dba2e7f9550418bee14b1a04be667fbc050fc2f4bdd77697e5e",
+        "th": "dd95b1740ab1b24b9fbd0251053c3ac3d960d195f359c2c9971f9ee19fbbd526",
+        "zh": "d398f3e54b1f1e60b8312ed62639a2ffe8964881aad2e3e68223053771719e9d",
+        "vi": "095d4a5dfd530f9a445f0090d8d62a6b95bf5901470ee1180d400fd9aa3952cd"
       }
     },
     "281fb538e4197d82b72d": {
