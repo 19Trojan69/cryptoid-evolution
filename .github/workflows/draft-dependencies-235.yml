@@ -1,0 +1,65 @@
+name: Draft 235 dependency review
+
+on:
+  pull_request:
+    branches: [codex/story-subtitles-mainnet-20261211]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: draft-235-dependencies
+  cancel-in-progress: true
+
+jobs:
+  package-report:
+    if: github.event.pull_request.number == 235 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/prep-story-career-mainnet-20261227'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Compare published advisories on clean copies of the package manifests
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/package-review"
+          mkdir -p "$out"
+          npm --version > "$out/npm-version.txt"
+          echo "$GITHUB_SHA" > "$out/source.txt"
+          for part in frontend backend; do
+            mkdir -p "$RUNNER_TEMP/sample-$part"
+            for f in package.json yarn.lock package-lock.json; do
+              if [ -f "$part/$f" ]; then cp "$part/$f" "$RUNNER_TEMP/sample-$part/"; fi
+            done
+            (
+              cd "$RUNNER_TEMP/sample-$part"
+              npm install --package-lock-only --include=optional --ignore-scripts --no-audit --no-fund
+              for stage in original patched; do
+                if [ "$stage" = patched ]; then
+                  npm audit fix --package-lock-only --ignore-scripts --no-fund > "$RUNNER_TEMP/$part-fix.txt" || test "$?" -eq 1
+                fi
+                cp package-lock.json "$out/$part-$stage-lock.json"
+                for scope in all runtime; do
+                  opts=()
+                  if [ "$scope" = runtime ]; then opts+=(--omit=dev); fi
+                  report="$out/$part-$stage-$scope.json"
+                  npm audit --json --ignore-scripts "${opts[@]}" > "$report" || test "$?" -eq 1
+                  node -e 'const r=require(process.argv[1]); if (!r.metadata?.vulnerabilities || r.error) throw Error("Incomplete npm audit response"); console.log(process.argv[2],r.metadata.vulnerabilities)' "$report" "$part-$stage-$scope"
+                done
+              done
+            )
+            cmp "$part/package.json" "$RUNNER_TEMP/sample-$part/package.json"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: draft-235-dependency-review
+          path: ${{ runner.temp }}/package-review
+          if-no-files-found: error
+          retention-days: 7
