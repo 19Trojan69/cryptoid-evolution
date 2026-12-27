@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "block": 11,
+  "model": "base.en",
+  "startedAt": "2026-12-22T14:27:51.322366+00:00",
+  "completedAt": "2026-12-22T14:28:07.246030+00:00",
+  "durationSeconds": 15.921960805000026,
+  "childExitCode": 0,
+  "passed": true,
+  "validationErrorType": null,
+  "recognizerSha256": "7ee1240e0c253ef5f71ee823d3f30a9f5df6dd7822bb1edbaa4b41917a41ae18",
+  "executionWrapperSha256": "dabd0152ce002fa87ada13b8f5e73841661e31542e1dc5eb50c87959e8262bdc",
+  "sourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+  "originalAsrExecutions": 1,
+  "canonicalTextSupplied": false,
+  "modelDownloadAllowed": false,
+  "transcriptSha256": "a47997a1a7a896dbfc85676046f132764551309db8dd859cc587872b9a8bc97e",
+  "logSha256": "804e33962f0c92ff755999eee6aba20941f2c6d236afa906c1c6a3e1a28e9241",
+  "segments": 47,
+  "words": 364
+}

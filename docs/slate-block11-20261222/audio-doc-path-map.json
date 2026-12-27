@@ -1,0 +1,675 @@
+{
+  "sourceAudioArtifactsSha256": "b13fba59b437e3a003806bd306dea7519668f35e5812a791f8f58832dbacf033",
+  "files": [
+    {
+      "source": "AUDIO-PREPARATION.md",
+      "destination": "AUDIO-PREPARATION.md",
+      "bytes": 3605,
+      "sha256": "ecfd0449e25ad29c78fd20e1716e7b2686d2d2d01069a033dcbad7096ebeeaeb"
+    },
+    {
+      "source": "additional-asr-context-review.json",
+      "destination": "additional-asr-context-review.json",
+      "bytes": 528,
+      "sha256": "28f04071115bc03d496c765655d1dc15a0412058361a95474bfc139b5ffd0a98"
+    },
+    {
+      "source": "alignment/alignment-report.json",
+      "destination": "alignment/alignment-report.json",
+      "bytes": 7387,
+      "sha256": "0f56fb485d0e8515f70a008a52e4fa8c247322d324a34a93ce7f26b560fb115b"
+    },
+    {
+      "source": "alignment/alignment.json",
+      "destination": "alignment/alignment.json",
+      "bytes": 88484,
+      "sha256": "6b489880dd05b29a235ea98ba447e9fca24b0851b25a7d5f1398ae08b52fcb32"
+    },
+    {
+      "source": "alignment/asr-comparison.json",
+      "destination": "alignment/asr-comparison.json",
+      "bytes": 11331,
+      "sha256": "50da504551c4b537d052f4785a6af84cc9d99b7bfd0602fa9a7f7c346652d8c3"
+    },
+    {
+      "source": "alignment/mapped-models.json",
+      "destination": "alignment/mapped-models.json",
+      "bytes": 248633,
+      "sha256": "56305f3dd30a06a4899f05fdefbf12d0eaa8598e56a84a42c9b0c6f8ffe76496"
+    },
+    {
+      "source": "audio/alignment-original-execution.json",
+      "destination": "audio/alignment-original-execution.json",
+      "bytes": 824,
+      "sha256": "b420db104b252eb3dd72f433f07a9fdd1ae958a733801c9639e62fb495778ba5"
+    },
+    {
+      "source": "audio/alignment-original.log",
+      "destination": "audio/alignment-original.log",
+      "bytes": 1023,
+      "sha256": "58ffcd0a73414a488d3f85676da8e1cc639e238e9bf2530addf28c800f990671"
+    },
+    {
+      "source": "audio/analysis-stage-verification.json",
+      "destination": "audio/analysis-stage-verification.json",
+      "bytes": 1704,
+      "sha256": "1f3e92069939231ece32a4f5aa6f465932b95aa9e98e31b62bdb986fc87e499e"
+    },
+    {
+      "source": "audio/analysis-workspace-stage-manifest.json",
+      "destination": "audio/analysis-workspace-stage-manifest.json",
+      "bytes": 1793,
+      "sha256": "3be872a744a6fe321b3065294d7a31db2bbb521113771a9a301900116a4f48b9"
+    },
+    {
+      "source": "audio/artifact-inventory-builder-adaptation.diff",
+      "destination": "audio/artifact-inventory-builder-adaptation.diff",
+      "bytes": 8138,
+      "sha256": "7cc8a24fd882ba67a04617dbf3363360c723db254ce75aadfc13598445d8bd37"
+    },
+    {
+      "source": "audio/asr-base.en-execution.json",
+      "destination": "audio/asr-base.en-execution.json",
+      "bytes": 854,
+      "sha256": "bb8f0971980b1c92595c7d95272f9792f0ca80355075962ac3478a379ed017d4"
+    },
+    {
+      "source": "audio/asr-base.en-native-launch.json",
+      "destination": "audio/asr-base.en-native-launch.json",
+      "bytes": 327,
+      "sha256": "3839ecf7e3ffd5c938c41f44ee7f5ed52ff0a5ba29c4fff6dad7402d13f213bd"
+    },
+    {
+      "source": "audio/asr-base.en-native-terminal.json",
+      "destination": "audio/asr-base.en-native-terminal.json",
+      "bytes": 349,
+      "sha256": "d1644c5dcb775d566d13ccdb3ceba6fbe6cc4f973717bcad93b25fadbfeff341"
+    },
+    {
+      "source": "audio/asr-base.en-transfer-receipt.json",
+      "destination": "audio/asr-base.en-transfer-receipt.json",
+      "bytes": 1165,
+      "sha256": "ecc5f6822e560feed0baddbc8d4b5c4dc98266a16731efa25b31fc68fdbc609e"
+    },
+    {
+      "source": "audio/asr-base.en.log",
+      "destination": "audio/asr-base.en.log",
+      "bytes": 3005,
+      "sha256": "804e33962f0c92ff755999eee6aba20941f2c6d236afa906c1c6a3e1a28e9241"
+    },
+    {
+      "source": "audio/asr-native-precondition.json",
+      "destination": "audio/asr-native-precondition.json",
+      "bytes": 3511,
+      "sha256": "df6c06bb6f480743a33e067489e6c1d2055bf01a7b4b7ee3f2190f98a0a16239"
+    },
+    {
+      "source": "audio/asr-small.en-execution.json",
+      "destination": "audio/asr-small.en-execution.json",
+      "bytes": 855,
+      "sha256": "c6a3cb8b9cedc81d6a5433663b6c92c9c05e5c19e372af35e1a65c8610d9bef2"
+    },
+    {
+      "source": "audio/asr-small.en-native-launch.json",
+      "destination": "audio/asr-small.en-native-launch.json",
+      "bytes": 328,
+      "sha256": "b9c8067f8fcb8d41aee11f703b662d97839e3f50f350a9cb9954c0ed031c403a"
+    },
+    {
+      "source": "audio/asr-small.en-native-terminal.json",
+      "destination": "audio/asr-small.en-native-terminal.json",
+      "bytes": 350,
+      "sha256": "4542076bbfb9f0ba97d5b5fed88e74c3893307449049d5961d081f0b31fc118f"
+    },
+    {
+      "source": "audio/asr-small.en-transfer-receipt.json",
+      "destination": "audio/asr-small.en-transfer-receipt.json",
+      "bytes": 1168,
+      "sha256": "b0af7d676732d466a8a27a5b2c0ab80056ed4d2bd5437616eb14adbe5f7501f1"
+    },
+    {
+      "source": "audio/asr-small.en.log",
+      "destination": "audio/asr-small.en.log",
+      "bytes": 2678,
+      "sha256": "13702f038bc392d0a5e4c78fa16b5f9bde75241da1ebf87aa07f8d3c15b49c62"
+    },
+    {
+      "source": "audio/build_artifact_inventory.py",
+      "destination": "audio/build_artifact_inventory.py",
+      "bytes": 5272,
+      "sha256": "1fdb428d9c58f9c9bcfaa0e3f2b88e5150a8a57b4e3d5c94baf29d62612bdd27"
+    },
+    {
+      "source": "audio/collect_encoded_small_docs.py",
+      "destination": "audio/collect_encoded_small_docs.py",
+      "bytes": 2013,
+      "sha256": "52ad137f0fec1d472b7633181cf72d291d7ffbd165ad7b0c70de5bbbbfa651a5"
+    },
+    {
+      "source": "audio/core-tool-adaptation.diff",
+      "destination": "audio/core-tool-adaptation.diff",
+      "bytes": 16947,
+      "sha256": "3222efb4eb57f8348ff03e4c1dabd9517ee778dcaf06b4a34299cf6fb867eba3"
+    },
+    {
+      "source": "audio/core-tool-adaptation.json",
+      "destination": "audio/core-tool-adaptation.json",
+      "bytes": 2624,
+      "sha256": "d399e409f4e29e9ce83c0ad7871b6b95d946b795eb5e7c975335ee0bb2b68110"
+    },
+    {
+      "source": "audio/derive-original.log",
+      "destination": "audio/derive-original.log",
+      "bytes": 630,
+      "sha256": "ba38c0c4d936a89be4cb545794d344e2791bb703d5f5e73391b294a4d91b37a5"
+    },
+    {
+      "source": "audio/derive_hearing_evidence.py",
+      "destination": "audio/derive_hearing_evidence.py",
+      "bytes": 5646,
+      "sha256": "c8c8f27999d3a313898bd9f92420505150159745e20c16ad990563250632c217"
+    },
+    {
+      "source": "audio/encoded-media-native-identity-summary.json",
+      "destination": "audio/encoded-media-native-identity-summary.json",
+      "bytes": 1400,
+      "sha256": "01801ffa87bffef46e237601f227d6325767c4815f830370bca35d50c223e7ec"
+    },
+    {
+      "source": "audio/encoded-media-small-docs-export-native.json",
+      "destination": "audio/encoded-media-small-docs-export-native.json",
+      "bytes": 4847,
+      "sha256": "e188344d47cf693596d3fe17a09714f83e1c96f02ea0f3f256252db8b552174c"
+    },
+    {
+      "source": "audio/encoded-media-small-docs-transfer-receipt.json",
+      "destination": "audio/encoded-media-small-docs-transfer-receipt.json",
+      "bytes": 2190,
+      "sha256": "402049fb76f8bf38d83b2f33a4e5760c5137be6e7881c7b54bb1cf4f0bd071ca"
+    },
+    {
+      "source": "audio/hearing-helper-adaptation.diff",
+      "destination": "audio/hearing-helper-adaptation.diff",
+      "bytes": 9729,
+      "sha256": "bebc1430a276c6b04f1e608d119347d19dfa21eecdd325bc9e6caef7bd2d9223"
+    },
+    {
+      "source": "audio/hearing-helper-adaptation.json",
+      "destination": "audio/hearing-helper-adaptation.json",
+      "bytes": 742,
+      "sha256": "0835c7071ceb7cda364587bc77a9b38f922157608c17f134af362270585fc040"
+    },
+    {
+      "source": "audio/hearing-original.log",
+      "destination": "audio/hearing-original.log",
+      "bytes": 240,
+      "sha256": "bedbd133616cb57d0751b096ce399f86cf17c09289ecabc14580e7812ee46393"
+    },
+    {
+      "source": "audio/inspect_native_source.py",
+      "destination": "audio/inspect_native_source.py",
+      "bytes": 5201,
+      "sha256": "bb26db761787ab0d97e034781c091275b2364fab014632b71ff76d7e6471baf2"
+    },
+    {
+      "source": "audio/local-intake-execution.json",
+      "destination": "audio/local-intake-execution.json",
+      "bytes": 1883,
+      "sha256": "2f4a11431f0af4617e9e41f8d7e23472a08918912ba6de29ae62b14f8f51dc39"
+    },
+    {
+      "source": "audio/native-intake/identity.json",
+      "destination": "audio/native-intake/identity.json",
+      "bytes": 631,
+      "sha256": "edea0508de2b5bfb558e777efb71d8b0557cbe171986c8d26855076a62f09c0b"
+    },
+    {
+      "source": "audio/native-intake/source-native-continuity.json",
+      "destination": "audio/native-intake/source-native-continuity.json",
+      "bytes": 1771,
+      "sha256": "36fc879a01bc891a40b011796d4cd4d1448b2c9ae34b9a37b5d1f4581dedfec8"
+    },
+    {
+      "source": "audio/native-intake/source-probe.json",
+      "destination": "audio/native-intake/source-probe.json",
+      "bytes": 6173,
+      "sha256": "3e7f6de0c776d04918dc47b4d5c3105537174757ba78ed6cee4ecd2e05749e2a"
+    },
+    {
+      "source": "audio/original-alignment-native-command-logs.json",
+      "destination": "audio/original-alignment-native-command-logs.json",
+      "bytes": 1002,
+      "sha256": "7c2aff07bb6eba67595713fdece1934c621ada7e2256837cbe6c3060e82c9f66"
+    },
+    {
+      "source": "audio/original-alignment-native-command.json",
+      "destination": "audio/original-alignment-native-command.json",
+      "bytes": 7577,
+      "sha256": "1e868ad716af01dfcbf1603c6ea38a10f4755d42d19c457dcab1961afcf99641"
+    },
+    {
+      "source": "audio/plan-original.log",
+      "destination": "audio/plan-original.log",
+      "bytes": 144,
+      "sha256": "e249972050dd85fbd61eb6b7249816fd51bf736a5be4d1d6b35af6dabae83e59"
+    },
+    {
+      "source": "audio/pre-render-proposal-execution.json",
+      "destination": "audio/pre-render-proposal-execution.json",
+      "bytes": 1820,
+      "sha256": "1ffb8baaf36d1d355674e76bdb19c82c2d09b61cdfeb936a1ffa6583232839ba"
+    },
+    {
+      "source": "audio/pre-render-proposal-native-command-logs.json",
+      "destination": "audio/pre-render-proposal-native-command-logs.json",
+      "bytes": 1898,
+      "sha256": "499f8d6eb1fa99e25536578ed9e6dca7bed31eb482051a666e90d49ea236ebd2"
+    },
+    {
+      "source": "audio/pre-render-proposal-native-command.json",
+      "destination": "audio/pre-render-proposal-native-command.json",
+      "bytes": 4842,
+      "sha256": "affd0ab7ca75d36105d3cf7effaef35be708c238d6262972b83377888d3aa7f1"
+    },
+    {
+      "source": "audio/pre-render-proposal-transfer-receipt.json",
+      "destination": "audio/pre-render-proposal-transfer-receipt.json",
+      "bytes": 4247,
+      "sha256": "0808200aa96a14c776088d4a7b02d23c1c87e4acc923c9923564e2303a18a008"
+    },
+    {
+      "source": "audio/prior-helpers-archive-comparison.json",
+      "destination": "audio/prior-helpers-archive-comparison.json",
+      "bytes": 1608,
+      "sha256": "2d9b15389824125839f95b4684c97440bba27fb44026688039fa1d17c20eead9"
+    },
+    {
+      "source": "audio/recognize_block11.py",
+      "destination": "audio/recognize_block11.py",
+      "bytes": 2801,
+      "sha256": "7ee1240e0c253ef5f71ee823d3f30a9f5df6dd7822bb1edbaa4b41917a41ae18"
+    },
+    {
+      "source": "audio/render-original.log",
+      "destination": "audio/render-original.log",
+      "bytes": 311,
+      "sha256": "701564201d3800ddc87647661deeb8afe03b8b41c7c2eb0dd977734f06ad465c"
+    },
+    {
+      "source": "audio/render-verification-execution.json",
+      "destination": "audio/render-verification-execution.json",
+      "bytes": 4188,
+      "sha256": "a55cc3ac1f2697002ef6c00e9b838e47f46ef68b7585c76a4a28bbb531257e4e"
+    },
+    {
+      "source": "audio/render-verification-native-launch.json",
+      "destination": "audio/render-verification-native-launch.json",
+      "bytes": 3381,
+      "sha256": "0fe51e56f37f407085d9e2d3b704e8fad3a1ec66e899ea1f9bffe618af5cb863"
+    },
+    {
+      "source": "audio/render-verification-native-terminal-logs.json",
+      "destination": "audio/render-verification-native-terminal-logs.json",
+      "bytes": 2288,
+      "sha256": "2e6fadbae67523ed41f8c5c79ffa3d7251047351c26bf69a2efa9917c7dbced7"
+    },
+    {
+      "source": "audio/render-verification-native-terminal.json",
+      "destination": "audio/render-verification-native-terminal.json",
+      "bytes": 3403,
+      "sha256": "3403c5d1dde20ec080dc60db9da3748506b3224dc8ddf0a210f8717b1e757b11"
+    },
+    {
+      "source": "audio/run_original_asr.py",
+      "destination": "audio/run_original_asr.py",
+      "bytes": 3336,
+      "sha256": "dabd0152ce002fa87ada13b8f5e73841661e31542e1dc5eb50c87959e8262bdc"
+    },
+    {
+      "source": "audio/source-identity.json",
+      "destination": "audio/source-identity.json",
+      "bytes": 914,
+      "sha256": "91421653485283d753ffcfc519a85245c5777a1b20a2b92f905ab50960838966"
+    },
+    {
+      "source": "audio/source-lyrics-metadata-comparison.json",
+      "destination": "audio/source-lyrics-metadata-comparison.json",
+      "bytes": 460,
+      "sha256": "cb1e480a3d0fea8f9f042377c3b1ad527766a5fad83a4c0cf4e71560d83d6b49"
+    },
+    {
+      "source": "audio/source-lyrics-metadata.txt",
+      "destination": "audio/source-lyrics-metadata.txt",
+      "bytes": 2110,
+      "sha256": "a9a0889f2063d9053e3f762a770ab41d51b7caad4b9e8f6be25aa6cda3c41005"
+    },
+    {
+      "source": "audio/source-native-continuity-transfer-receipt.json",
+      "destination": "audio/source-native-continuity-transfer-receipt.json",
+      "bytes": 887,
+      "sha256": "dd135c739e6331c8ab6035a9ab2725a9924bca4921c98d3d0097fcf748583732"
+    },
+    {
+      "source": "audio/source-native-intake-launch.json",
+      "destination": "audio/source-native-intake-launch.json",
+      "bytes": 2358,
+      "sha256": "e349a8553bf9c2a8e7a66af0374e033cfbb46caa1f462ddec140fdae9d7c1e47"
+    },
+    {
+      "source": "audio/source-native-intake-logs.json",
+      "destination": "audio/source-native-intake-logs.json",
+      "bytes": 572,
+      "sha256": "fe03cdda3d2a4d7bc86016900f9e28a60183002d789e7f15ad8cbdd67d5a9934"
+    },
+    {
+      "source": "audio/source-native-intake-terminal.json",
+      "destination": "audio/source-native-intake-terminal.json",
+      "bytes": 2380,
+      "sha256": "3f0fe132815eaea6f1e3133e2d55b67cbd4118cd315a9f631718a4ce9a8d027a"
+    },
+    {
+      "source": "audio/source-native-precondition.json",
+      "destination": "audio/source-native-precondition.json",
+      "bytes": 1309,
+      "sha256": "0b34783dab60a5731d351d32dc3c3cc4b0497a83d5a5b9c029a6435bf6668f89"
+    },
+    {
+      "source": "audio/source-native-transfer-intent.json",
+      "destination": "audio/source-native-transfer-intent.json",
+      "bytes": 377,
+      "sha256": "46c50f5e1a9a8b6aa3a68a25e384267733185531a37b64b1e4ab098098dd5105"
+    },
+    {
+      "source": "audio/source-native-write-receipt.json",
+      "destination": "audio/source-native-write-receipt.json",
+      "bytes": 617,
+      "sha256": "c09aa1a8a30b7fc8e7207a327a7f324565939b45ce8b58eeb006cbe1c11919d7"
+    },
+    {
+      "source": "audio/source-probe.json",
+      "destination": "audio/source-probe.json",
+      "bytes": 6284,
+      "sha256": "23d3e50f1f803b90bef4063733740d0cc2ed57b4aab3ff7dcc0ad2f8548a4f03"
+    },
+    {
+      "source": "audio/source-signal-analysis-prealignment.json",
+      "destination": "audio/source-signal-analysis-prealignment.json",
+      "bytes": 1245163,
+      "sha256": "6323999538c68fbcef5139d2e458f4b9ecc4a5ba0b4ef902034394cbd063629d"
+    },
+    {
+      "source": "audio/verify-original.log",
+      "destination": "audio/verify-original.log",
+      "bytes": 68,
+      "sha256": "02848b60970bddba8625f93a7e65bf06070bce7db467b61d62b03c7281c81ad9"
+    },
+    {
+      "source": "boundary-envelopes.json",
+      "destination": "boundary-envelopes.json",
+      "bytes": 18348,
+      "sha256": "acb6071eae694d79b0e1055758318b2c9cf550d91d9f51ff9b4bf70ee8df6795"
+    },
+    {
+      "source": "canonical-map.json",
+      "destination": "canonical-map.json",
+      "bytes": 53647,
+      "sha256": "4ba574fb359241f6d099d60aaf741477ea9db6d804ccc6d0e425ef2e52f31de1"
+    },
+    {
+      "source": "canonical-source-binding.json",
+      "destination": "canonical-source-binding.json",
+      "bytes": 1795,
+      "sha256": "3af268796301ceabcc4143fbaa045e582d2610565f61a9da95f4864daa53ee1e"
+    },
+    {
+      "source": "ending-review.json",
+      "destination": "ending-review.json",
+      "bytes": 6450,
+      "sha256": "ee53767d86228a036a97144252810e25fe121562111a97dd7bff8e43f2d8dded"
+    },
+    {
+      "source": "hearing-flags.json",
+      "destination": "hearing-flags.json",
+      "bytes": 15234,
+      "sha256": "cca7fc012df9063178f8319bede4c50812aa05cd865b41d792f377f686c7ccb1"
+    },
+    {
+      "source": "identity.json",
+      "destination": "identity.json",
+      "bytes": 631,
+      "sha256": "edea0508de2b5bfb558e777efb71d8b0557cbe171986c8d26855076a62f09c0b"
+    },
+    {
+      "source": "interval-plan.json",
+      "destination": "interval-plan.json",
+      "bytes": 5175,
+      "sha256": "56218c959b44b2c97fa845fe67e3ea5a9e9a414797a5788c68d1fd45af8ac1aa"
+    },
+    {
+      "source": "raw-asr-scene-assignments.json",
+      "destination": "raw-asr-scene-assignments.json",
+      "bytes": 208314,
+      "sha256": "14cc91c61869e8e833654daca4aae0af798b1efe4c7c50119008adde590cac40"
+    },
+    {
+      "source": "rendered/media-manifest.json",
+      "destination": "media-manifest.json",
+      "bytes": 6445,
+      "sha256": "f4c11e83d6b20258e26c7a3e32a294becbe5c511348735495a3bd6d335f177a6"
+    },
+    {
+      "source": "rendered/media-verification.json",
+      "destination": "media-verification.json",
+      "bytes": 235175,
+      "sha256": "e79bddea95ad4445b0c554e5ad4af139176640d0273c93c5deb610d31bd5a568"
+    },
+    {
+      "source": "rendered/runtime-campaign-updates.json",
+      "destination": "runtime-campaign-updates.json",
+      "bytes": 46709,
+      "sha256": "89bf6b698e9fd223cdd61b66f802f53e27ac23c6f3a547bf3e2b717979470fe1"
+    },
+    {
+      "source": "review/actual-pre-render-audio-independent-review-correction.json",
+      "destination": "review/actual-pre-render-audio-independent-review-correction.json",
+      "bytes": 8269,
+      "sha256": "372de289de8bfc2d69f063bd6220b798f809ffb4b63d1a804070ac2ff198d064"
+    },
+    {
+      "source": "review/actual-pre-render-audio-independent-review.json",
+      "destination": "review/actual-pre-render-audio-independent-review.json",
+      "bytes": 7333,
+      "sha256": "362b229362ae41b3dbd2bc64ac0d7742f4a2dfb4a4aa307aeb8f4d03b5cbdb92"
+    },
+    {
+      "source": "review/audio-inventory-builder-root-prospective-review.json",
+      "destination": "review/audio-inventory-builder-root-prospective-review.json",
+      "bytes": 599,
+      "sha256": "291089ee74e821e1fd777a7fe519de208230ea540369cd2880b4b60eef0f2ea6"
+    },
+    {
+      "source": "review/core-audio-tools-prospective-independent-review.json",
+      "destination": "review/core-audio-tools-prospective-independent-review.json",
+      "bytes": 2935,
+      "sha256": "4f04ff6ef76781b0f6985e5cb8ae65656097433ae3ac83780b168780b179b98b"
+    },
+    {
+      "source": "review/final-rendered-audio-independent-review.json",
+      "destination": "review/final-rendered-audio-independent-review.json",
+      "bytes": 5793,
+      "sha256": "8f922069788f07c625b8df206a1935026fcf3bf79f1ae922406e6fa9d26c5e51"
+    },
+    {
+      "source": "review/final-rendered-audio-review-execution.json",
+      "destination": "review/final-rendered-audio-review-execution.json",
+      "bytes": 1042,
+      "sha256": "975a0bc399548b6eb255d784b0467634d618b0ff7ed605e80a9911135ca512b7"
+    },
+    {
+      "source": "review/hearing-helper-prospective-independent-review.json",
+      "destination": "review/hearing-helper-prospective-independent-review.json",
+      "bytes": 1345,
+      "sha256": "18968aba983b410f9ce6844da4e0e016a42aaa8e35d54643b4670ab403d6f599"
+    },
+    {
+      "source": "review/recognizer-prospective-independent-review.json",
+      "destination": "review/recognizer-prospective-independent-review.json",
+      "bytes": 972,
+      "sha256": "ca8b90189f20458395c89a9295d3a41922e74f38b5a7f1eaaff1f19aa002e738"
+    },
+    {
+      "source": "source-review/build_canonical_text.py",
+      "destination": "source-review/build_canonical_text.py",
+      "bytes": 9497,
+      "sha256": "263d59a8efaeaff39bcfcd75733fa47d367bbcf7452916da80faa607b9c9f437"
+    },
+    {
+      "source": "source-review/campaign-baseline-copy-proof.json",
+      "destination": "source-review/campaign-baseline-copy-proof.json",
+      "bytes": 598,
+      "sha256": "135ad76821cb75cb74a7052d4398b0f12aa41567ac8c31223c746e11c0731e82"
+    },
+    {
+      "source": "source-review/canonical-helper-preparation.json",
+      "destination": "source-review/canonical-helper-preparation.json",
+      "bytes": 409,
+      "sha256": "bd0ff0dfa8ba67e376ce8144ad6f4096f0b6534bf05d1e816ff8009bbb0ae309"
+    },
+    {
+      "source": "source-review/canonical-user-text-source-comparison.json",
+      "destination": "source-review/canonical-user-text-source-comparison.json",
+      "bytes": 7319,
+      "sha256": "50f4e6a61ab565e93d25407208cdd29f7418d6a59c7bbbcd3bac71e51f47cc10"
+    },
+    {
+      "source": "source-review/prior-build_canonical_text.py",
+      "destination": "source-review/prior-build_canonical_text.py",
+      "bytes": 8475,
+      "sha256": "7b770d3e743de6c8cc74f835f481bb2e87f01aae35a01195c644841fbcfeff00"
+    },
+    {
+      "source": "source-review/prior-canonical-map.json",
+      "destination": "source-review/prior-canonical-map.json",
+      "bytes": 78103,
+      "sha256": "5101afd4a5b6a4027456d0ae57b341b8c5a4770c000b70d0c056ef77f406e214"
+    },
+    {
+      "source": "source-review/prior-gate-reference-recovery.json",
+      "destination": "source-review/prior-gate-reference-recovery.json",
+      "bytes": 3942,
+      "sha256": "3f3978312fd56d66f7076e9852a027dae66c6ff3e417db240d365537910af31c"
+    },
+    {
+      "source": "source-review/published-campaign-response.json",
+      "destination": "source-review/published-campaign-response.json",
+      "bytes": 416157,
+      "sha256": "e5b18697d6ed373bb30146f919a7f0e914bafb5cd633e32bc47df5513a0a5eac"
+    },
+    {
+      "source": "source-review/published-campaign.json",
+      "destination": "source-review/published-campaign.json",
+      "bytes": 351074,
+      "sha256": "6b8ab1dfea2aad4fd77f8ad95ac0d1a4a07040af5464400863c7ff5c0fc332e5"
+    },
+    {
+      "source": "source-review/user-text-intake.json",
+      "destination": "source-review/user-text-intake.json",
+      "bytes": 7081,
+      "sha256": "cfcc77566be2ccae0ff862b217204b3bf6287aec0a3f940ebd70e1756c475172"
+    },
+    {
+      "source": "source-review/user-text-source-comparison.json",
+      "destination": "source-review/user-text-source-comparison.json",
+      "bytes": 5177,
+      "sha256": "6b79129a6c24c60f2cb347bc1bdfa1ce09d8ef6155326661c42c4aba1176862c"
+    },
+    {
+      "source": "tools/align_source.py",
+      "destination": "tools/align_source.py",
+      "bytes": 15921,
+      "sha256": "078cda1782af689dc5f4a5209064274bf64e3a8e3da255af6668bc703f31d3da"
+    },
+    {
+      "source": "tools/derive_evidence.py",
+      "destination": "tools/derive_evidence.py",
+      "bytes": 9098,
+      "sha256": "88c00988a3c86d730318622254f3c7e7d1ade12b665e2f4b80ed5f9117055c2c"
+    },
+    {
+      "source": "tools/plan_intervals.py",
+      "destination": "tools/plan_intervals.py",
+      "bytes": 9897,
+      "sha256": "744f72345c211ef0578858f3ac14010919e45444f191743f876310533d07356e"
+    },
+    {
+      "source": "tools/render_media.py",
+      "destination": "tools/render_media.py",
+      "bytes": 10358,
+      "sha256": "adee1ed8a64c2b280c15dce5f030931611c433ddddbaf9894c47ddf95871cfcb"
+    },
+    {
+      "source": "tools/verify_media.py",
+      "destination": "tools/verify_media.py",
+      "bytes": 22217,
+      "sha256": "5225f8f4c916698a41fd9e95d8f16baf007fb528e3256f6f9bd6fb4f2f5539d6"
+    },
+    {
+      "source": "transcript-base.en.json",
+      "destination": "transcript-base.en.json",
+      "bytes": 80549,
+      "sha256": "a47997a1a7a896dbfc85676046f132764551309db8dd859cc587872b9a8bc97e"
+    },
+    {
+      "source": "transcript-small.en.json",
+      "destination": "transcript-small.en.json",
+      "bytes": 72682,
+      "sha256": "d7bd4b832701f42511110684c020bde1186b34a1b0195805fcee93e4b6c04fdf"
+    },
+    {
+      "source": "user-supplied-text.txt",
+      "destination": "user-supplied-text.txt",
+      "bytes": 2121,
+      "sha256": "7897c6ed49c793f579f1c67139bd84598c128ce1aac994d76cb30c7f116fe9a5"
+    },
+    {
+      "source": "user-text-map-proof.json",
+      "destination": "user-text-map-proof.json",
+      "bytes": 400,
+      "sha256": "39e58f93c59fbd5a5eb1ea052b6f174dcba6ec5afe79e7e54dd891397760823f"
+    },
+    {
+      "source": "audio-artifacts.json",
+      "destination": "audio-artifacts.json",
+      "bytes": 19756,
+      "sha256": "b13fba59b437e3a003806bd306dea7519668f35e5812a791f8f58832dbacf033"
+    },
+    {
+      "source": "repo/README.md",
+      "destination": "README.md",
+      "bytes": 2129,
+      "sha256": "fd7c41a33820e03292c6e0e1113d9a4de7e0493e864a3939ca37ea9f9f2fada3"
+    },
+    {
+      "source": "repo/integrate_block11.py",
+      "destination": "tools/integrate_block11.py",
+      "bytes": 25930,
+      "sha256": "ddbe3a21d4ba7f2f56cb9cbcc3e8e8bea01d9ee29346194097434be44cefe11b"
+    },
+    {
+      "source": "repo/verify_candidate_scope.py",
+      "destination": "tools/verify_candidate_scope.py",
+      "bytes": 7161,
+      "sha256": "073cfad75a7ccb9fcabec29d9cc0b6b728d6d8e8781489e51dc11678d571a94d"
+    }
+  ],
+  "rawSourcePcmModelsOrOldMp3sIncluded": false,
+  "preparedQaFiles": [
+    ".github/workflows/slate-block11-playback.yml",
+    "docs/slate-block11-20261222/browser-fixture.tsx",
+    "docs/slate-block11-20261222/decode_source_durations.py",
+    "docs/slate-block11-20261222/qa-derivation.json",
+    "docs/slate-block11-20261222/qa-playback-policy.json",
+    "docs/slate-block11-20261222/qaPlaybackHost.mjs",
+    "docs/slate-block11-20261222/verify_browser_playback.mjs"
+  ]
+}

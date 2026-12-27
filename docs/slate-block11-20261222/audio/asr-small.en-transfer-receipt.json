@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "model": "small.en",
+  "nativeCommandId": "cmd_9f18296bfc544267b5b6e5b2a3c5",
+  "originalAsrExecutions": 1,
+  "completeOriginalJsonAndLogAndExecutionRetained": true,
+  "allPartAndTarGzipShaAndCrcVerified": true,
+  "fullSummarySha256": "8cc21530b0c92697f1c6cfc2a85d513533d8ece7f0821173b86245b8de113806",
+  "fullTarSha256": "9c271e5a56e21512a5570f86bfa14b7f9c8bec94bfa828b4d91c9601f234c6fa",
+  "files": [
+    {
+      "name": "asr-small.en.log",
+      "bytes": 2678,
+      "sha256": "13702f038bc392d0a5e4c78fa16b5f9bde75241da1ebf87aa07f8d3c15b49c62"
+    },
+    {
+      "name": "asr-small.en-execution.json",
+      "bytes": 855,
+      "sha256": "c6a3cb8b9cedc81d6a5433663b6c92c9c05e5c19e372af35e1a65c8610d9bef2"
+    },
+    {
+      "name": "transcript-small.en.json",
+      "bytes": 72682,
+      "sha256": "d7bd4b832701f42511110684c020bde1186b34a1b0195805fcee93e4b6c04fdf"
+    }
+  ],
+  "cachedModelFilesMatchPreviouslyQualified": true,
+  "revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+  "segments": 27,
+  "words": 359,
+  "actualRecognitionElapsedSeconds": 43.27533483505249,
+  "canonicalTextSupplied": false,
+  "humanListeningClaim": false
+}

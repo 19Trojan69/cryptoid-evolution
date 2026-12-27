@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "reviewedHelperSha256": "1fdb428d9c58f9c9bcfaa0e3f2b88e5150a8a57b4e3d5c94baf29d62612bdd27",
+  "fullSourceAndDiffRead": true,
+  "actualCurrentCounts": [
+    6,
+    363,
+    46,
+    719,
+    4
+  ],
+  "actualAdditionalAssistedGroups": 0,
+  "wholeSourceFrames": 8793600,
+  "requiresActualEncodedMediaAndIndependentReviewBeforeExecution": true,
+  "dynamicHintValuesFromActualReports": true,
+  "fullSourceRawGuardsAnd35dBSnrRequired": true,
+  "laterFinalInputReviewExcludedToAvoidCircularity": true,
+  "oldEveryAndSpecificFailureNotInherited": true,
+  "executionByReviewer": false
+}

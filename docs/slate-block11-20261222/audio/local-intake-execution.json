@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "block": 11,
+  "recordedAt": "2026-12-22T14:14:39.204934+00:00",
+  "intakeExecutedOnceInline": true,
+  "exitCode": 0,
+  "localFfmpegVersion": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "localFfprobeVersion": "ffprobe version 7.1.6-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers",
+  "sourceProbeArguments": [
+    "-v",
+    "error",
+    "-show_format",
+    "-show_streams",
+    "-of",
+    "json",
+    "/workspace/scratch/38dd3bdf8bb6/upload/Block 11 - Level 49-50 - Slates 144-149.mp3"
+  ],
+  "completePcmDecodeArguments": [
+    "-v",
+    "error",
+    "-i",
+    "/workspace/scratch/38dd3bdf8bb6/upload/Block 11 - Level 49-50 - Slates 144-149.mp3",
+    "-f",
+    "f32le",
+    "-acodec",
+    "pcm_f32le",
+    "pipe:1"
+  ],
+  "sourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+  "decodedFloat32leSha256": "d3bedd9a8ef9974cc7a5d05bc79c2cd5686f96ab7f90361327816e827cc7095f",
+  "decodedFrames": 8793600,
+  "decodedSeconds": 183.2,
+  "peakAbs": 0.7319962382316589,
+  "rmsDbfs": -17.60785450840849,
+  "signalBlockCount": 9160,
+  "signalOnlyNoSpeechMusicClassification": true,
+  "completeEndingMustBeRetained": true,
+  "sourceEndSeconds": 183.2,
+  "tailNonzeroInFinal20ms": true,
+  "nativeDecoderContinuityStillRequired": true,
+  "noAsrRenderOrNativeCommands": true,
+  "files": [
+    {
+      "path": "audio/source-identity.json",
+      "bytes": 914,
+      "sha256": "91421653485283d753ffcfc519a85245c5777a1b20a2b92f905ab50960838966"
+    },
+    {
+      "path": "audio/source-probe.json",
+      "bytes": 6284,
+      "sha256": "23d3e50f1f803b90bef4063733740d0cc2ed57b4aab3ff7dcc0ad2f8548a4f03"
+    },
+    {
+      "path": "audio/source-signal-analysis-prealignment.json",
+      "bytes": 1245163,
+      "sha256": "6323999538c68fbcef5139d2e458f4b9ecc4a5ba0b4ef902034394cbd063629d"
+    }
+  ]
+}

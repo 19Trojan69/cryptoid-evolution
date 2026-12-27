@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "nativeSourceWorkspace": "/vercel/block11-rendered",
+  "fullSummarySha256": "72f6ae496ba80d40eb4c52e0f877844d12b8992ad17df5172681273cccef7d2c",
+  "gzipSha256": "502d333de756fd419bfc8820238c45c2e3680ee8d3a90cac5bb2b16504b2029e",
+  "tarSha256": "156b5ae9bfabdf02e944e036fe9f2f5b14a9cb38973af98cf0f35bec26537d89",
+  "allPartDigestAndGzipCrcVerified": true,
+  "allNativeDocumentsByteExact": true,
+  "files": [
+    {
+      "nativeName": "additional-asr-context-review.json",
+      "localPath": "additional-asr-context-review.json",
+      "sha256": "28f04071115bc03d496c765655d1dc15a0412058361a95474bfc139b5ffd0a98",
+      "bytes": 528
+    },
+    {
+      "nativeName": "alignment-original-execution.json",
+      "localPath": "audio/alignment-original-execution.json",
+      "sha256": "b420db104b252eb3dd72f433f07a9fdd1ae958a733801c9639e62fb495778ba5",
+      "bytes": 824
+    },
+    {
+      "nativeName": "alignment-original.log",
+      "localPath": "audio/alignment-original.log",
+      "sha256": "58ffcd0a73414a488d3f85676da8e1cc639e238e9bf2530addf28c800f990671",
+      "bytes": 1023
+    },
+    {
+      "nativeName": "alignment/alignment-report.json",
+      "localPath": "alignment/alignment-report.json",
+      "sha256": "0f56fb485d0e8515f70a008a52e4fa8c247322d324a34a93ce7f26b560fb115b",
+      "bytes": 7387
+    },
+    {
+      "nativeName": "alignment/alignment.json",
+      "localPath": "alignment/alignment.json",
+      "sha256": "6b489880dd05b29a235ea98ba447e9fca24b0851b25a7d5f1398ae08b52fcb32",
+      "bytes": 88484
+    },
+    {
+      "nativeName": "alignment/asr-comparison.json",
+      "localPath": "alignment/asr-comparison.json",
+      "sha256": "50da504551c4b537d052f4785a6af84cc9d99b7bfd0602fa9a7f7c346652d8c3",
+      "bytes": 11331
+    },
+    {
+      "nativeName": "alignment/mapped-models.json",
+      "localPath": "alignment/mapped-models.json",
+      "sha256": "56305f3dd30a06a4899f05fdefbf12d0eaa8598e56a84a42c9b0c6f8ffe76496",
+      "bytes": 248633
+    },
+    {
+      "nativeName": "analysis-stage-verification.json",
+      "localPath": "audio/analysis-stage-verification.json",
+      "sha256": "1f3e92069939231ece32a4f5aa6f465932b95aa9e98e31b62bdb986fc87e499e",
+      "bytes": 1704
+    },
+    {
+      "nativeName": "boundary-envelopes.json",
+      "localPath": "boundary-envelopes.json",
+      "sha256": "acb6071eae694d79b0e1055758318b2c9cf550d91d9f51ff9b4bf70ee8df6795",
+      "bytes": 18348
+    },
+    {
+      "nativeName": "derive-original.log",
+      "localPath": "audio/derive-original.log",
+      "sha256": "ba38c0c4d936a89be4cb545794d344e2791bb703d5f5e73391b294a4d91b37a5",
+      "bytes": 630
+    },
+    {
+      "nativeName": "ending-review.json",
+      "localPath": "ending-review.json",
+      "sha256": "ee53767d86228a036a97144252810e25fe121562111a97dd7bff8e43f2d8dded",
+      "bytes": 6450
+    },
+    {
+      "nativeName": "hearing-flags.json",
+      "localPath": "hearing-flags.json",
+      "sha256": "cca7fc012df9063178f8319bede4c50812aa05cd865b41d792f377f686c7ccb1",
+      "bytes": 15234
+    },
+    {
+      "nativeName": "hearing-original.log",
+      "localPath": "audio/hearing-original.log",
+      "sha256": "bedbd133616cb57d0751b096ce399f86cf17c09289ecabc14580e7812ee46393",
+      "bytes": 240
+    },
+    {
+      "nativeName": "interval-plan.json",
+      "localPath": "interval-plan.json",
+      "sha256": "56218c959b44b2c97fa845fe67e3ea5a9e9a414797a5788c68d1fd45af8ac1aa",
+      "bytes": 5175
+    },
+    {
+      "nativeName": "plan-original.log",
+      "localPath": "audio/plan-original.log",
+      "sha256": "e249972050dd85fbd61eb6b7249816fd51bf736a5be4d1d6b35af6dabae83e59",
+      "bytes": 144
+    },
+    {
+      "nativeName": "pre-render-proposal-execution.json",
+      "localPath": "audio/pre-render-proposal-execution.json",
+      "sha256": "1ffb8baaf36d1d355674e76bdb19c82c2d09b61cdfeb936a1ffa6583232839ba",
+      "bytes": 1820
+    },
+    {
+      "nativeName": "raw-asr-scene-assignments.json",
+      "localPath": "raw-asr-scene-assignments.json",
+      "sha256": "14cc91c61869e8e833654daca4aae0af798b1efe4c7c50119008adde590cac40",
+      "bytes": 208314
+    }
+  ],
+  "sourceIdentitySha256": "edea0508de2b5bfb558e777efb71d8b0557cbe171986c8d26855076a62f09c0b",
+  "renderExecuted": false
+}

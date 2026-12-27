@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "reviewedAtUtc": "2026-12-22T14:22:17.345747+00:00",
+  "scope": "recognizer-only prospective source/model/settings review; no execution",
+  "sourceHelperSha256": "1186bfba154229411374d94b39f18c72241acb91662ecd282f3aaa85bbda2a64",
+  "helperPath": "audio/recognize_block11.py",
+  "helperSha256": "7ee1240e0c253ef5f71ee823d3f30a9f5df6dd7822bb1edbaa4b41917a41ae18",
+  "sourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+  "exactPriorProgramExceptSourcePathAndSha": true,
+  "canonicalTextProvided": false,
+  "initialPrompt": null,
+  "hotwords": null,
+  "fixedCachedModelRevisionsUnchanged": true,
+  "nativeSourceAndFullDecodedPcmContinuityRequiredBeforeExecution": true,
+  "freshAbsentOriginalTranscriptPathsRequired": true,
+  "rootExecutionGoStillRequired": true,
+  "recognitionAlignmentRenderOrTestRunsPerformed": 0,
+  "humanHearingOrWordEqualityClaim": false,
+  "coreRenderChainGoGranted": false
+}

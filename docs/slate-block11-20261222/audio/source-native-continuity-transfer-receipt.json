@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "nativeSourceAndPcmContinuityPassed": true,
+  "all4PartsVerified": true,
+  "gzipCrcShaAndFullTarShaVerified": true,
+  "files": [
+    {
+      "name": "identity.json",
+      "bytes": 631,
+      "sha256": "edea0508de2b5bfb558e777efb71d8b0557cbe171986c8d26855076a62f09c0b"
+    },
+    {
+      "name": "source-probe.json",
+      "bytes": 6173,
+      "sha256": "3e7f6de0c776d04918dc47b4d5c3105537174757ba78ed6cee4ecd2e05749e2a"
+    },
+    {
+      "name": "source-native-continuity.json",
+      "bytes": 1771,
+      "sha256": "36fc879a01bc891a40b011796d4cd4d1448b2c9ae34b9a37b5d1f4581dedfec8"
+    }
+  ],
+  "asrExecuted": false,
+  "renderExecuted": false,
+  "nativeCommandArgsProjectionTruncated": true,
+  "completeActualRecipeLocalPath": "audio/inspect_native_source.py",
+  "completeActualRecipeSha256": "bb26db761787ab0d97e034781c091275b2364fab014632b71ff76d7e6471baf2"
+}

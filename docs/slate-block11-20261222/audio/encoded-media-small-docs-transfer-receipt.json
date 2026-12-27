@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "source": "/vercel/block11-rendered/.media-docs-transfer",
+  "transport": "900-byte native reads; full summary/part/gzip/CRC/tar/member validation",
+  "header": {
+    "bytes": 4114,
+    "sha256": "86cdc3655b215495e46cdb636da3938747cece3cbe13f7f689f47da40d295f9a",
+    "parts": 5,
+    "chunkBytes": 900
+  },
+  "tarBytes": 307200,
+  "tarSha256": "9782754321ab1bc29a27abf4c1ac7c4e967d3f3ee4d16eba5ab59a29781d0055",
+  "gzipBytes": 27603,
+  "gzipSha256": "3d5b3a5cbe3251e29bba94fa995e113134041fd0f20c736c1bc3d707d5956d74",
+  "members": [
+    {
+      "nativeRelativePath": "rendered/media-manifest.json",
+      "localPath": "/workspace/scratch/38dd3bdf8bb6/block11/rendered/media-manifest.json",
+      "bytes": 6445,
+      "sha256": "f4c11e83d6b20258e26c7a3e32a294becbe5c511348735495a3bd6d335f177a6"
+    },
+    {
+      "nativeRelativePath": "rendered/media-verification.json",
+      "localPath": "/workspace/scratch/38dd3bdf8bb6/block11/rendered/media-verification.json",
+      "bytes": 235175,
+      "sha256": "e79bddea95ad4445b0c554e5ad4af139176640d0273c93c5deb610d31bd5a568"
+    },
+    {
+      "nativeRelativePath": "rendered/runtime-campaign-updates.json",
+      "localPath": "/workspace/scratch/38dd3bdf8bb6/block11/rendered/runtime-campaign-updates.json",
+      "bytes": 46709,
+      "sha256": "89bf6b698e9fd223cdd61b66f802f53e27ac23c6f3a547bf3e2b717979470fe1"
+    },
+    {
+      "nativeRelativePath": "render-verification-execution.json",
+      "localPath": "/workspace/scratch/38dd3bdf8bb6/block11/audio/render-verification-execution.json",
+      "bytes": 4188,
+      "sha256": "a55cc3ac1f2697002ef6c00e9b838e47f46ef68b7585c76a4a28bbb531257e4e"
+    },
+    {
+      "nativeRelativePath": "render-original.log",
+      "localPath": "/workspace/scratch/38dd3bdf8bb6/block11/audio/render-original.log",
+      "bytes": 311,
+      "sha256": "701564201d3800ddc87647661deeb8afe03b8b41c7c2eb0dd977734f06ad465c"
+    },
+    {
+      "nativeRelativePath": "verify-original.log",
+      "localPath": "/workspace/scratch/38dd3bdf8bb6/block11/audio/verify-original.log",
+      "bytes": 68,
+      "sha256": "02848b60970bddba8625f93a7e65bf06070bce7db467b61d62b03c7281c81ad9"
+    }
+  ]
+}

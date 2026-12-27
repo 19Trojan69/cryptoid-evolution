@@ -1,0 +1,68 @@
+{
+  "preparedOnly": true,
+  "sourceArchiveComparisonPassed": true,
+  "scope": "Block/source/count/asset/path constants only; actual bounds/model settings/transcribe arguments unchanged. No old assisted group or tail decision inherited.",
+  "files": [
+    {
+      "source": "recognize_block10.py",
+      "sourceSha256": "1186bfba154229411374d94b39f18c72241acb91662ecd282f3aaa85bbda2a64",
+      "path": "audio/recognize_block11.py",
+      "sha256": "7ee1240e0c253ef5f71ee823d3f30a9f5df6dd7822bb1edbaa4b41917a41ae18",
+      "bytes": 2801,
+      "astParsed": true
+    },
+    {
+      "source": "tools/align_source.py",
+      "sourceSha256": "54359de9bacd3647fccf440d0589961aea4577ffedcfa4605ef02ff8e9b970db",
+      "path": "tools/align_source.py",
+      "sha256": "078cda1782af689dc5f4a5209064274bf64e3a8e3da255af6668bc703f31d3da",
+      "bytes": 15921,
+      "astParsed": true
+    },
+    {
+      "source": "tools/derive_evidence.py",
+      "sourceSha256": "716c26d21bcef6a5e5fd87d51036c5558e9ceb1852ff36c055d011b2ad12e118",
+      "path": "tools/derive_evidence.py",
+      "sha256": "88c00988a3c86d730318622254f3c7e7d1ade12b665e2f4b80ed5f9117055c2c",
+      "bytes": 9098,
+      "astParsed": true
+    },
+    {
+      "source": "tools/plan_intervals.py",
+      "sourceSha256": "7caa74e0edb023e11283067e66188fb116af1272c56ae130c0b4b30d58b69c0f",
+      "path": "tools/plan_intervals.py",
+      "sha256": "744f72345c211ef0578858f3ac14010919e45444f191743f876310533d07356e",
+      "bytes": 9897,
+      "astParsed": true
+    },
+    {
+      "source": "tools/render_media.py",
+      "sourceSha256": "5bb2c5de269d279b1057a327ca9d1f6ce62eabbe76c1fe0b276a86b695e05294",
+      "path": "tools/render_media.py",
+      "sha256": "adee1ed8a64c2b280c15dce5f030931611c433ddddbaf9894c47ddf95871cfcb",
+      "bytes": 10358,
+      "astParsed": true
+    },
+    {
+      "source": "tools/verify_media.py",
+      "sourceSha256": "0c820f81cf64fb4f5f6f55bc1c3bd442ec38dcf308311cbb4dec18ec9d248059",
+      "path": "tools/verify_media.py",
+      "sha256": "5225f8f4c916698a41fd9e95d8f16baf007fb528e3256f6f9bd6fb4f2f5539d6",
+      "bytes": 22217,
+      "astParsed": true
+    }
+  ],
+  "asrOrAlignmentOrRenderExecuted": false,
+  "retainedBounds": {
+    "snrDb": 35,
+    "fadeGuardMs": 350,
+    "minFadeSamples": 14400,
+    "minOverlapSpeechGuardSamples": 2400,
+    "minLeadSamples": 28800,
+    "minTailSamples": 86400
+  },
+  "prospectiveIndependentReviewCorrections": [
+    "Level/kind ordering scope range45,49 corrected to49,51 before any use; every predicate preserved.",
+    "Verify output-count error label12 corrected to6; numeric predicate already6."
+  ]
+}

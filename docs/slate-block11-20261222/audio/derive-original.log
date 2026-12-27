@@ -1,0 +1,34 @@
+{
+  "scenes": 6,
+  "endingTreatment": "guarded-fade",
+  "lastSpeech": 175.99,
+  "uncertainEnd": 175.99,
+  "sourceEnd": 183.2,
+  "gaps": [
+    {
+      "previous": "level-49",
+      "next": "vorthaz",
+      "gapSeconds": 1.92
+    },
+    {
+      "previous": "vorthaz",
+      "next": "vorthaz-outro",
+      "gapSeconds": 1.88
+    },
+    {
+      "previous": "vorthaz-outro",
+      "next": "level-50",
+      "gapSeconds": 1.78
+    },
+    {
+      "previous": "level-50",
+      "next": "drazevorn",
+      "gapSeconds": 2.98
+    },
+    {
+      "previous": "drazevorn",
+      "next": "drazevorn-outro",
+      "gapSeconds": 2.42
+    }
+  ]
+}
