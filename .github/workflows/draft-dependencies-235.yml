@@ -40,9 +40,16 @@ jobs:
             (
               cd "$RUNNER_TEMP/sample-$part"
               npm install --package-lock-only --include=optional --ignore-scripts --no-audit --no-fund
-              for stage in original patched; do
+              for stage in original patched candidate; do
                 if [ "$stage" = patched ]; then
                   npm audit fix --package-lock-only --ignore-scripts --no-fund > "$RUNNER_TEMP/$part-fix.txt" || test "$?" -eq 1
+                fi
+                if [ "$stage" = candidate ]; then
+                  if [ "$part" = backend ]; then
+                    npm pkg set dependencies.connect-mongo=6.0.0 'dependencies.mongodb=^7.9.0' dependencies.sharp=0.35.6
+                    npm install --package-lock-only --include=optional --ignore-scripts --no-audit --no-fund
+                  fi
+                  cp package.json "$out/$part-candidate-manifest.json"
                 fi
                 cp package-lock.json "$out/$part-$stage-lock.json"
                 for scope in all runtime; do
@@ -54,7 +61,7 @@ jobs:
                 done
               done
             )
-            cmp "$part/package.json" "$RUNNER_TEMP/sample-$part/package.json"
+
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
