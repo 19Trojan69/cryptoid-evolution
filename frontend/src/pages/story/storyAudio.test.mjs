@@ -720,3 +720,55 @@ for (const preview of [undefined, {}]) {
     } finally { story.unmount(); }
   });
 }
+
+for (const preview of [undefined, {}]) {
+  const mode = preview ? 'preview' : 'game';
+  test(`${mode} a confirmed first-frame stall retries once without seeking or skipping narration`, async () => {
+    for (const frozen of [.000804, .001701425, .001739, .003419, .006305]) {
+      const story = setup({ preview, artwork: true });
+      try {
+        if (!preview) story.tick(storyFadeMs.gameOut);
+        await story.flush();
+        story.audio.duration = 10;
+        story.audio.currentTime = frozen;
+        story.tick(16);
+        story.tick(1199);
+        assert.deepEqual(story.starts, [0]);
+        story.tick(1);
+        await story.flush();
+        assert.deepEqual(story.starts, [0, frozen]);
+        assert.deepEqual(story.preparations, [source]);
+        assert.equal(story.audio.playbackRate, 1);
+        assert.equal(story.retry(), undefined);
+        assert.ok(story.drawings.at(-1) <= .070);
+        story.audio.currentTime = 1;
+        story.tick(1000);
+        assert.equal(story.phase(), 'briefing');
+        story.audio.currentTime = 10;
+        story.audio.ended = true;
+        story.player.playing = false;
+        story.tick(9000);
+        assert.equal(story.phase(), 'leaving');
+        assert.equal(story.starts.length, 2);
+      } finally { story.unmount(); }
+    }
+  });
+
+  test(`${mode} a persistent stall keeps the original fallback and never loops`, async () => {
+    const story = setup({ preview });
+    try {
+      if (!preview) story.tick(storyFadeMs.gameOut);
+      await story.flush();
+      story.audio.currentTime = .003;
+      story.tick(16);
+      story.tick(1200);
+      await story.flush();
+      story.tick(1200);
+      assert.deepEqual(story.starts, [0, .003]);
+      story.tick(800);
+      assert.ok(story.retry());
+      story.tick(500);
+      assert.equal(story.starts.length, 2);
+    } finally { story.unmount(); }
+  });
+}
