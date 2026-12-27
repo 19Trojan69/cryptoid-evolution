@@ -84,6 +84,16 @@ test('preview notice describes both release prerequisites and retained progress 
  for (const locale of Object.keys(languages)) {
    const Notice = component('./MainnetPreviewNotice.tsx', {'./mainnetPreviewNotice.css':{}, '../i18n':{useLocale:()=>({t:source=>translate(locale,source)})}});
    const compact = renderToStaticMarkup(jsx.jsx(Notice, {}));
+   for (const commerceReleased of [undefined, false, true]) {
+     const tree = nodes(Notice({commerceReleased}));
+     const details = tree.findIndex(node => node.type === 'details');
+     assert.ok(details > 0, locale);
+     const visible = tree.slice(0, details).filter(node => node.type === 'p').map(node => node.props.children);
+     assert.deepEqual(visible, [
+       translate(locale, "CRYPTOID EVOLUTION is still in development. You can play this preview now, but not all features are available yet. More features, ships and NFTs will be unlocked gradually."),
+       translate(locale, "You’ll keep your progress."),
+     ], locale);
+   }
    const expanded = renderToStaticMarkup(jsx.jsx(Notice, {expanded:true}));
    assert.ok(compact.includes(translate(locale,'Mainnet preview')), locale);
    assert.ok(compact.includes('Nova Wing') && compact.includes('Solar Lance'), locale);
