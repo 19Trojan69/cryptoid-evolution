@@ -157,7 +157,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     let lastAudioMs = 0, lastAdvanceAt = silentStart, fadeInAt = 0;
     let audioPositionMs = 0, audioPositionAt = silentStart, audioClockStarted = false;
     let audioLevel = 0, exitVolume = 0;
-    let retriedFrozenStart = false, restartFrames = 0;
+    let retriedFrozenStart = false;
 
     const mediaDurationMs = () => {
       const duration = player?.audio.duration;
@@ -193,7 +193,6 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       try { player.setVolume(level); audioLevel = level; } catch { /* The host may manage volume itself. */ }
     };
     const pauseAudio = () => {
-      restartFrames = 0;
       ++playGeneration;
       playPending = false;
       if (player?.currentSource === source) player.pause();
@@ -258,10 +257,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       const ms = position(now);
       if (followsAudio) {
         const reportedMs = (player?.audio.currentTime ?? NaN) * 1000;
-        // A second playing event at e.g. 4 ms instead of 3 ms is still a
-        // frozen start. Do not grant a fresh grace period for that jitter.
-        if (player?.playing && Number.isFinite(reportedMs) && reportedMs > lastAudioMs
-          && (!retriedFrozenStart || reportedMs >= 10)) { lastAudioMs = reportedMs; lastAdvanceAt = now; }
+        if (player?.playing && Number.isFinite(reportedMs) && reportedMs !== lastAudioMs) { lastAudioMs = reportedMs; lastAdvanceAt = now; }
         else if (!player?.audio.ended && now - lastAdvanceAt >= (preview && playPending ? 8000 : 3200)) { continueSilently(); return; }
         // A native player may report playing yet stay on the first few ms.
         // Nudge only a confirmed, frozen cold start, once, on the same element.
@@ -271,13 +267,8 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
           && ms < 70 && silentMs === 0 && now - lastAdvanceAt >= 1200) {
           retriedFrozenStart = true;
           pauseAudio();
-          // Let WebKit process the native pause before retrying. Keep this
-          // within the existing frame loop so hiding or leaving cancels it.
-          restartFrames = 2;
-        } else if (restartFrames > 0 && --restartFrames === 0 && player?.currentSource === source
-          && !player.playing && !player.audio.ended && !player.audio.error) {
-          // A load or seek would rewind the shared player. Only observed
-          // progress confirms recovery, never a resolved play promise.
+          // Only observed progress can confirm recovery. A rejected request,
+          // another pause or a source switch cannot take over a later scene.
           void player.play().catch(() => {});
         }
         setAudioLevel(volumeRef.current * Math.min(1, Math.max(0, ms - fadeInAt) / 240));
@@ -333,7 +324,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     };
     const play = (now: number, fromGesture = false) => {
       schedule();
-      if (!withAudio || restartFrames > 0 || suspended || document.hidden || disposed || finished || transition.phase !== 'briefing'
+      if (!withAudio || suspended || document.hidden || disposed || finished || transition.phase !== 'briefing'
         || playPending || (followsAudio && player?.playing)) return;
       if (!player) {
         player = prepareAudio(source);

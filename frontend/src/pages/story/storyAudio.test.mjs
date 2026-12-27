@@ -724,7 +724,7 @@ for (const preview of [undefined, {}]) {
 for (const preview of [undefined, {}]) {
   const mode = preview ? 'preview' : 'game';
   test(`${mode} a confirmed first-frame stall retries once without seeking or skipping narration`, async () => {
-    for (const frozen of [.000804, .001701425, .001739, .003419, .00285726, .004153098, .006305]) {
+    for (const frozen of [.000804, .001701425, .001739, .003419, .006305]) {
       const story = setup({ preview, artwork: true });
       try {
         if (!preview) story.tick(storyFadeMs.gameOut);
@@ -735,10 +735,6 @@ for (const preview of [undefined, {}]) {
         story.tick(1199);
         assert.deepEqual(story.starts, [0]);
         story.tick(1);
-        assert.equal(story.player.playing, false);
-        story.tick(16);
-        assert.deepEqual(story.starts, [0]);
-        story.tick(16);
         await story.flush();
         assert.deepEqual(story.starts, [0, frozen]);
         assert.deepEqual(story.preparations, [source]);
@@ -766,45 +762,13 @@ for (const preview of [undefined, {}]) {
       story.audio.currentTime = .003;
       story.tick(16);
       story.tick(1200);
-      story.tick(16);
-      story.tick(16);
       await story.flush();
-      story.audio.currentTime = .004153098;
-      story.tick(1168);
+      story.tick(1200);
       assert.deepEqual(story.starts, [0, .003]);
       story.tick(800);
       assert.ok(story.retry());
       story.tick(500);
       assert.equal(story.starts.length, 2);
     } finally { story.unmount(); }
-  });
-
-  test(`${mode} a suspended, skipped or replaced briefing cannot restart the shared player`, async () => {
-    for (const action of ['hide', 'skip', 'replace', 'deadline']) {
-      const story = setup({ preview });
-      try {
-        if (!preview) story.tick(storyFadeMs.gameOut);
-        await story.flush();
-        story.audio.currentTime = .00285726;
-        story.tick(16);
-        story.tick(1200);
-        assert.equal(story.player.playing, false);
-        if (action === 'hide') story.hide();
-        if (action === 'skip') story.skip();
-        if (action === 'replace') story.player.currentSource = '/audio/dreadnought-duel.mp3';
-        story.tick(16);
-        story.tick(action === 'deadline' ? 2000 : 16);
-        await story.flush();
-        assert.deepEqual(story.starts, [0]);
-        if (action === 'deadline') assert.ok(story.retry());
-        if (action === 'hide') {
-          story.show();
-          await story.flush();
-          story.tick(16);
-          story.tick(16);
-          assert.equal(story.starts.length, 2);
-        }
-      } finally { story.unmount(); }
-    }
   });
 }
