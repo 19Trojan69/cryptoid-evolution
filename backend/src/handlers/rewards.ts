@@ -1,3 +1,4 @@
+import { bestRunField, bestRunValue, careerField, careerValue, scoreField } from "../scoreRules";
 import { verifiedBlockBadges } from "../pilotRules";
 import { Router } from "express";
 import { awardBlock, awardBonusMedal, awardBossSticker, awardChain, emptyRewardProgress, reachLevel, readRewardProgress, rewardRank } from "../rewardRules";
@@ -34,6 +35,21 @@ export default function mountRewardEndpoints(router: Router) {
     const network = rewardNetwork(req);
     const event = req.body as RewardEvent;
     const now = Date.now();
+    const finalBonus = network === "testnet" && event?.kind === "bonus" && event.level === 50 && event.stage === 500;
+    // The final reward and its score are committed in the same versioned write.
+    // A lost response can be acknowledged even after that write closed the run.
+    const replay = (player: any) => finalBonus && event.summaryPlacement === undefined && typeof event.runId === 'string'
+      && player?.lastFinishedRunId === event.runId && player.lastCampaignCredit?.runId === event.runId
+      && player.lastCampaignCredit.hits === event.hits && player.lastCampaignCredit.score === readSnapshot(event.save)?.score;
+    if (uid && !run && finalBonus && typeof event.runId === 'string') {
+      try {
+        const saved = await req.app.locals.userCollection.findOne({ uid }, {
+          projection: { [`playerByNetwork.${network}`]: 1, [`rewardsByNetwork.${network}`]: 1 },
+        });
+        const player = saved?.playerByNetwork?.[network];
+        if (replay(player)) return res.json({ network, progress: saved?.rewardsByNetwork?.[network], awarded: false, save: publicSave(player) });
+      } catch { return res.status(503).json({ error: "Could not verify completed campaign" }); }
+    }
     if (event?.summaryPlacement !== undefined && (event.kind !== 'boss' || event.summaryPlacement !== 'level-end')) return res.status(400).json({ error: 'Invalid reward event' });
     if (!uid || !run || event?.runId !== run.id || now - run.startedAt > 8 * 60 * 60 * 1000) return res.status(403).json({ error: "No active signed-in run" });
     if (!Number.isInteger(event.level) || event.level < 1 || event.level > 50 || !["block", "chain", "boss", "bonus"].includes(event.kind) ||
@@ -52,12 +68,14 @@ export default function mountRewardEndpoints(router: Router) {
       // The run-scoped event key and version keep retries and concurrent updates idempotent.
       for (let attempt = 0; attempt < 5; attempt++) {
         const playerKey = `playerByNetwork.${network}`;
-        const user = await users.findOne({ uid }, { projection: { [`rewardsByNetwork.${network}`]: 1, [`rewardVersion.${network}`]: 1, [`rewardRunId.${network}`]: 1, [`rewardEventKeys.${network}`]: 1, [playerKey]: 1, [`badgeEvidenceByNetwork.${network}`]:1 } });
+        const user = await users.findOne({ uid }, { projection: { [`rewardsByNetwork.${network}`]: 1, [`rewardVersion.${network}`]: 1, [`rewardRunId.${network}`]: 1, [`rewardEventKeys.${network}`]: 1, [playerKey]: 1, [`badgeEvidenceByNetwork.${network}`]:1,
+          ...(finalBonus ? { [careerField(network)]: 1, [bestRunField(network)]: 1, [`bestScoreV2.${network}`]: 1 } : {}) } });
         if (user?.rewardRunId?.[network] !== run.id) return res.status(403).json({ error: "Run has been replaced" });
         const stored = user.rewardsByNetwork?.[network];
         const progress = stored ? readRewardProgress(JSON.stringify(stored)) : emptyRewardProgress();
         const completed: string[] = Array.isArray(user.rewardEventKeys?.[network]) ? user.rewardEventKeys[network] : [];
         const player = user.playerByNetwork?.[network];
+        if (replay(player)) return res.json({ network, progress, awarded: false, save: publicSave(player) });
         if (snapshot && player?.activeRunId !== run.id) return res.status(409).json({ error: "run_replaced" });
         if (snapshot && !scoreWithinTime && !validResumedBonusScore(snapshot.score, run, player, now)) return res.status(400).json({ error: "invalid_save", reason: "score_budget" });
         if (completed.includes(key)) return res.json({ progress, awarded: false, ...(player ? { save: publicSave(player) } : {}) });
@@ -88,12 +106,28 @@ export default function mountRewardEndpoints(router: Router) {
         const mission = snapshot ? missionAfter(event, snapshot) : null;
         const badgeEvidence = verifiedBlockBadges(player,event,snapshot);
         if (mission) mission.rulesVersion = run.rulesVersion ?? 1;
+        // A final bonus clears mission. Waiting for the victory dialog's /score
+        // would lose the entire run if the app closed before the pilot confirmed.
+        const finish = finalBonus && snapshot;
+        const finishFields: Record<string, unknown> = {};
+        if (finish) {
+          if (!Number.isSafeInteger(careerValue(user, network) + finish.score))
+            return res.status(400).json({ error: "Career score limit reached" });
+          const previous = bestRunValue(user, network);
+          finishFields[`${playerKey}.activeRunId`] = null;
+          finishFields[`${playerKey}.lastFinishedRunId`] = run.id;
+          finishFields[`${playerKey}.lastCampaignCredit`] = { runId: run.id, score: finish.score, hits: event.hits, rules: run.rulesVersion ?? 1 };
+          if (finish.score > previous.score || finish.score === previous.score && previous.level === null && finish.score > 0)
+            finishFields[bestRunField(network)] = { score: finish.score, level: 50 };
+        }
         const result = await users.updateOne({ uid, [`rewardRunId.${network}`]: run.id, [`rewardEventKeys.${network}`]: { $ne: key },
           [`rewardVersion.${network}`]: version === undefined ? { $exists: false } : version,
           ...(snapshot ? { [`${playerKey}.activeRunId`]: run.id, [`${playerKey}.version`]: player.version } : {}) },
-        { ...appliedPower, $set: { ...(event.kind === "boss" ? { [`badgeEvidenceByNetwork.${network}.bossDefeats`]: Math.max(user.badgeEvidenceByNetwork?.[network]?.bossDefeats || 0, Object.values(progress.bossWins).reduce((sum,n)=>sum+n,0)) + 1 } : {}), ...Object.fromEntries(Object.keys(badgeEvidence).map(id=>[`badgeEvidenceByNetwork.${network}.${id}`,true])), [`rewardsByNetwork.${network}`]: next, [`rewardVersion.${network}`]: (version ?? 0) + 1,
+        { ...appliedPower, $set: { ...finishFields, ...(event.kind === "boss" ? { [`badgeEvidenceByNetwork.${network}.bossDefeats`]: Math.max(user.badgeEvidenceByNetwork?.[network]?.bossDefeats || 0, Object.values(progress.bossWins).reduce((sum,n)=>sum+n,0)) + 1 } : {}), ...Object.fromEntries(Object.keys(badgeEvidence).map(id=>[`badgeEvidenceByNetwork.${network}.${id}`,true])), [`rewardsByNetwork.${network}`]: next, [`rewardVersion.${network}`]: (version ?? 0) + 1,
           ...(snapshot ? { [`${playerKey}.mission`]: mission, [`${playerKey}.creditedShards`]: snapshot.shards, [`${playerKey}.creditedDestroyed`]: snapshot.destroyed, [`${playerKey}.updatedAt`]: new Date().toISOString() } : {}) },
-          ...(snapshot ? { $max: { [`${playerKey}.highestSector`]: mission?.sector || event.stage }, $inc: { [`${playerKey}.balance`]: deltaShards, [`${playerKey}.totalShardsEarned`]: deltaShards, [`${playerKey}.totalDestroyed`]: deltaDestroyed, [`${playerKey}.version`]: 1 } } : {}), $addToSet: { [`rewardEventKeys.${network}`]: closesChain ? { $each: [key, `chain:${event.level}`] } : key } });
+          ...(snapshot ? { $max: { [`${playerKey}.highestSector`]: mission?.sector || event.stage,
+            ...(finish ? { [scoreField(run.rulesVersion ?? 1, network)]: finish.score } : {}) },
+            $inc: { ...(finish ? { [careerField(network)]: finish.score } : {}), [`${playerKey}.balance`]: deltaShards, [`${playerKey}.totalShardsEarned`]: deltaShards, [`${playerKey}.totalDestroyed`]: deltaDestroyed, [`${playerKey}.version`]: 1 } } : {}), $addToSet: { [`rewardEventKeys.${network}`]: closesChain ? { $each: [key, `chain:${event.level}`] } : key } });
         if (result.modifiedCount) return res.json({ network, progress: next, awarded: true, rank: rewardRank(next), ...(snapshot ? { save: publicSave({ ...player, balance: player.balance + deltaShards, totalShardsEarned: (player.totalShardsEarned || 0) + deltaShards, totalDestroyed: (player.totalDestroyed || 0) + deltaDestroyed, highestSector: Math.max(player.highestSector || 1, mission?.sector || event.stage), version: player.version + 1, mission }) } : {}) });
       }
       return res.status(409).json({ error: "Reward update busy; retry" });

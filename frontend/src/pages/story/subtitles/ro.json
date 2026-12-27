@@ -177,7 +177,7 @@
     "Keldrava…",
     "Podul Umbrelor.",
     "Echipajele coloniilor predau cândva marfa în ecluzele ei.",
-    "Un compartiment ștampilează chitanța, celălalt ia lada.",
+    "Acum un compartiment eliberează o chitanță ștampilată, iar altul preia lada.",
     "Vedem containerele dispărute prin trapa de întreținere.",
     "Eliberează calea…",
     "pentru recuperarea mărfii."
@@ -543,10 +543,10 @@
     "Destinaţia a primit o chitanţă semnată de livrare în timp ce cargobotul era încă în zbor."
   ],
   "level-25": [
-    "Pilotul cargobotului şi-a deschis camera într-o cală plină de provizii.",
+    "Pilotul cargoului ne-a arătat prin cameră cala plină de provizii.",
     "Staţia de primire are o chitanţă pentru fiecare ladă.",
-    "Am cerut ambelor capete să păstreze mesajele lor.",
-    "Urmăreşte chitanţa către expeditor şi vom întoarce cargobotul spre staţie."
+    "Am rugat ambele părți să-și păstreze mesajele.",
+    "Află cine a trimis chitanța și vom îndruma cargoul înapoi spre stație."
   ],
   "thervoss": [
     "Thervoss, hoţul de confirmare.",
@@ -639,9 +639,9 @@
   ],
   "varnokh-outro": [
     "Staţiile aud avertismente care nu au reuşit să treacă.",
-    "Mai multe rapoarte conform cărora coloniştii absenţi au dat ordine de marfă după ce numele lor au apărut la o licitaţie.",
+    "Mai multe stații au văzut numele coloniștilor absenți întâi la licitație, apoi pe ordine de transport.",
     "Coloniştii au venit cu înregistrările lor originale.",
-    "Vor să vadă cine le-a pus la vânzare."
+    "Vor să știe cine i-a scos la vânzare."
   ],
   "level-30": [
     "Coloniştii îşi amintesc că au semnat la bordul flotei care i-a dus la noile lor case.",
@@ -1027,27 +1027,27 @@
   "zhavrek-outro": [
     "Şantierul naval a verificat originalele în raport cu ordinele de muncă.",
     "Echipajele de salvare deţin din nou încărcătura de ambele părţi ale graniţei.",
-    "Jurnalul de transport arată un refugiu trecut de ultimul releu funcţional.",
-    "Flota Umbrelor a trimis-o doar cu înregistrări ale atacurilor."
+    "Jurnalul de transport arată un refugiu dincolo de ultimul releu activ.",
+    "Flota Umbrelor a transmis refugiului doar înregistrări ale atacurilor."
   ],
   "level-49": [
-    "Refugiul a răspuns la vechea noastră frecvenţă de primejdie.",
-    "Locuitorii săi au fost spuse întreaga rețea a pornit pe ei.",
-    "Ne-am oferit să le punem pe o linie cu o stație pe care o aleg.",
+    "Refugiul a răspuns pe vechea noastră frecvență de urgență.",
+    "Locuitorilor li s-a spus că întreaga rețea s-a întors împotriva lor.",
+    "Ne-am oferit să-i punem în legătură cu o stație la alegerea lor.",
     "Au cerut echipa de reparaţii de pe inelul exterior Genesis.",
-    "Păstrați că ruta clar."
+    "Ține ruta aceea liberă."
   ],
   "vorthaz": [
     "Contact confirmat.",
-    "Vorthaz, Isolatorul Final.",
+    "Vorthaz, Izolatorul Suprem.",
     "Odată a păzit refugiul după un război lung.",
     "Acum blochează ferestrele pe reţea şi le umple cu emisiuni alese.",
     "Locuitorii vor să audă dincolo de zid.",
-    "Face spațiu pentru propria lor antenă să vină on-line."
+    "Fă loc ca să-și poată pune în funcțiune propria antenă."
   ],
   "vorthaz-outro": [
-    "Refugiul şi-a pus propria antenă la radio.",
-    "Echipajul de la exterior a răspuns pe nume.",
+    "Refugiul a început să emită cu propria antenă.",
+    "Cei de pe inelul exterior au răspuns cu numele lor.",
     "Apoi ambele staţii au văzut aceeaşi comandă în registrele lor locale.",
     "O navă din centru vrea ca fiecare nod liber să accepte un registru master.",
     "Refugiul ne-a trimis originea comenzii."
@@ -1056,29 +1056,29 @@
     "Staţiile îşi ţin propriile înregistrări.",
     "Genesis are primul apel al echipajului de reparaţii.",
     "Refugiul are propriul jurnal al răspunsului.",
-    "Drazevorn le cere să se predea la casa lui.",
-    "Au deschis linii independente unul altuia.",
+    "Drazevorn le cere să predea ambele înregistrări pentru registrul său.",
+    "Stațiile au deschis linii independente între ele.",
     "Zboară în miez, Pilot.",
-    "Ţineţi liniile la îndemână."
+    "Ține liniile acelea în raza de comunicație."
   ],
   "drazevorn": [
     "Contact confirmat.",
     "Drazevorn, Domnul Adevărului Fals.",
     "Punţile lui poartă nume furate, cronici false şi dovezi ascunse de navele pe care le-am oprit.",
-    "Tocmai a marcat semnalul Genesis silenţios.",
+    "Tocmai a notat că releul Genesis nu mai răspunde.",
     "Aud echipa de reparaţii pe cealaltă linie.",
     "Lasă-i să vorbească, Pilot.",
     "Loveşte reactorul lui Drazevorn."
   ],
   "drazevorn-outro": [
-    "Registrul Drazevorn a încetat să mai răspundă.",
+    "Registrul lui Drazevorn nu mai răspunde.",
     "Coloniile verifică înregistrările originale împreună.",
-    "Geneza a găsit primul apel al echipajului de reparaţii de la inelul exterior.",
+    "Genesis a găsit primul apel al echipei de reparații de pe inelul exterior.",
     "Refugiul are propria înregistrare a răspunsului.",
-    "Ascultă-mă un moment.",
-    "Posturile cântă ambele înregistrări pe canalul deschis.",
+    "Ascultă o clipă.",
+    "Stațiile redau ambele înregistrări pe canalul deschis.",
     "Mai sunt încă diferenţe de rezolvat.",
-    "Fiecare post poate vorbi de la sine acum.",
+    "Acum fiecare stație poate vorbi în nume propriu.",
     "O voce tocmai a venit de pe Pământ.",
     "Releu Genesis, aici e Pământul.",
     "Te auzim clar.",
@@ -1086,6 +1086,6 @@
     "Cer Pământului să păstreze canalul deschis pentru staţiile mai îndepărtate.",
     "Ține canalul liber, pilot.",
     "Următoarele nave cer permisiunea de a pleca în misiuni de explorare.",
-    "Când prima navă trece prin ring, vreau să aud unde se duce echipajul."
+    "Când prima navă trece de inel, vreau să aud încotro se îndreaptă echipajul ei."
   ]
 }

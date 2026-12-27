@@ -543,10 +543,10 @@
     "Odredište je dobilo potpisani prijem isporuke dok je teretnik još uvijek bio u letu."
   ],
   "level-25": [
-    "Piloti su otvarali kameru na kutiji punoj opskrbe.",
-    "Prijemna postaja ima prijem za svaku cratu.",
-    "Zatražili smo od oba kraja da zadrže svoje poruke.",
-    "Slijedite prijem prema njegovom pošiljatelju i mi ćemo vratiti teretnik nazad prema stanici."
+    "Pilot teretnog broda pokazao nam je kamerom teretni prostor pun zaliha.",
+    "Odredišna postaja ima potvrdu o primitku svakog sanduka.",
+    "Zamolili smo obje strane da sačuvaju svoje poruke.",
+    "Otkrij tko je poslao potvrdu, a mi ćemo teretni brod opet usmjeriti prema postaji."
   ],
   "thervoss": [
     "Tamo je Thervoss, lopov potvrde.",
@@ -638,10 +638,10 @@
     "Izbjegavajte Varnokhove filtre tako da ih i stanice mogu čuti."
   ],
   "varnokh-outro": [
-    "Staništa slušaju upozorenja koje nikada nisu prošli.",
-    "Nekoliko izvješća da su odsutni naseljenci ustali na narudžbama za teret nakon što su se njihova imena pojavila na aukciji.",
-    "Osnivači su došli dalje sa svojim originalnim zapisima.",
-    "Oni žele vidjeti tko ih je popisao za prodaju."
+    "Postaje sada čuju upozorenja koja prije nisu stigla do njih.",
+    "Više postaja javlja da su se imena odsutnih doseljenika s dražbe našla na nalozima za prijevoz tereta.",
+    "Doseljenici su se javili s izvornim dokumentima.",
+    "Žele znati tko ih je ponudio na prodaju."
   ],
   "level-30": [
     "Osaditelji se sjećaju potpisivanja na brodu koji ih je odvezao u svoje nove domove.",
@@ -1025,65 +1025,65 @@
     "Osigurajte preostale originalne prije nego što Zhavrek skoči."
   ],
   "zhavrek-outro": [
-    "Zrakoplov je provjerio original protiv svojih radnih zapovijedi.",
-    "Zrakoplovna posada ponovno posjeduje teret na obje strane granice.",
-    "Zapis pošiljke prikazuje utočište preko posljednjeg funkcionirajućeg relja.",
-    "Sjenica flota je poslala samo snimke napada."
+    "Brodogradilište je usporedilo izvornike s radnim nalozima.",
+    "Teret s obje strane granice opet pripada posadama koje nose pomoć.",
+    "Zapisnik o pošiljci pokazuje utočište iza posljednjeg ispravnog releja.",
+    "Flota iz sjene slala mu je samo snimke napada."
   ],
   "level-49": [
-    "Pristojnica je odgovorila na našu staru frekvenciju tjeskobe.",
-    "Njegovi stanovnici su rekli da je cijela mreža okrenula na njih.",
-    "Nudili smo da ih stavimo na liniju sa stanicom koju odabiru.",
-    "Zatražili su za popravak posade na Genesis vanjskom prstenu.",
-    "Držite taj put jasnim."
+    "Iz utočišta su se javili na našoj staroj frekvenciji za pozive u pomoć.",
+    "Stanovnicima su rekli da se cijela mreža okrenula protiv njih.",
+    "Ponudili smo im vezu s postajom po njihovu izboru.",
+    "Zatražili su ekipu za popravke na vanjskom prstenu Genesisa.",
+    "Drži taj put slobodnim."
   ],
   "vorthaz": [
     "Kontakt potvrđen.",
     "Vorthaz, posljednji izolator.",
-    "Jednom je čuvala utočište nakon dugog rata.",
-    "Sada blokira svoje prozore na mreži i ispunjava ih odabranim emisijama.",
-    "Ljudi žele čuti izvan zida.",
-    "Napravite prostor za vlastitu antenu da dođe online."
+    "Nekoć je nakon dugog rata čuvao utočište.",
+    "Sada blokira prozore utočišta prema mreži i kroz njih pušta samo odabrane emisije.",
+    "Stanovnici žele čuti što se događa iza zida.",
+    "Oslobodi prostor da mogu uključiti vlastitu antenu."
   ],
   "vorthaz-outro": [
-    "Uhićenik je stavio vlastitu antenu na radio.",
-    "Posada je odgovarala po imenu.",
-    "Tada su obje stanice vidjele istu zapovijed koja se pojavljuje u njihovim lokalnim ledgerima.",
-    "Brod u središtu želi da svaki besplatan čvor prihvati jedan glavni registar.",
-    "Uhićenik nam je poslao izvor zapovijedi."
+    "Utočište je počelo emitirati vlastitom antenom.",
+    "Ekipa s vanjskog prstena javila se imenom.",
+    "Tada su obje postaje u svojim lokalnim registrima uočile istu zapovijed.",
+    "Brod u jezgri želi da svaki slobodni čvor prihvati jedan glavni registar.",
+    "Iz utočišta su nam javili odakle je stigla zapovijed."
   ],
   "level-50": [
-    "Staništa čuvaju svoje zapise.",
-    "Genesis ima prvi poziv za posadu popravka.",
-    "Uhićenik ima svoj log odgovora.",
-    "Drazevorn traži od njih da se predaju obojima u njegovu registraciju.",
-    "Oni su otvorili neovisne linije jedni drugima.",
-    "Izađite u središte, pilot.",
-    "Držite te linije u dosegu."
+    "Postaje vode vlastite zapise.",
+    "Genesis ima prvi poziv ekipe za popravke.",
+    "U utočištu su zasebno zabilježili odgovor.",
+    "Drazevorn traži da mu predaju oba zapisa za njegov registar.",
+    "Uspostavili su neovisne međusobne veze.",
+    "Uleti u jezgru, pilote.",
+    "Drži te veze u dosegu."
   ],
   "drazevorn": [
     "Kontakt potvrđen.",
     "Drazevorn, Gospodar lažne istine.",
-    "Njegove ploče nose ukradene imena, lažne kronike i dokaze skrivene brodovima koje smo zaustavili.",
-    "On je tek označio Genesis relay tiho.",
-    "Slušam posadu za popravak na drugoj liniji.",
-    "Nastavite razgovarati, pilot.",
-    "Napad na Drazevornov reaktor."
+    "Na njegovim su palubama ukradena imena, lažne kronike i dokazi koje su skrili brodovi koje smo zaustavili.",
+    "Upravo je označio da relej Genesisa šuti.",
+    "Čujem ekipu za popravke na drugoj vezi.",
+    "Pusti ih da govore, pilote.",
+    "Pogodi Drazevornov reaktor."
   ],
   "drazevorn-outro": [
-    "Drazevornov registar prestao je odgovoriti.",
+    "Drazevornov registar više ne odgovara.",
     "Kolonije provjeravaju originalne zapise zajedno.",
-    "Genesis je pronašao prvi poziv posade za popravak iz vanjskog prstenja.",
-    "Uhićenik ima vlastitu evidenciju odgovora.",
-    "Poslušajte na trenutak.",
-    "Obje postaje igraju snimke preko otvorenog kanala.",
-    "Još uvijek postoje razlike koje treba proći kroz.",
+    "Genesis je pronašao prvi poziv ekipe za popravke s vanjskog prstena.",
+    "Utočište ima vlastitu snimku odgovora.",
+    "Poslušaj na trenutak.",
+    "Postaje puštaju obje snimke na otvorenom kanalu.",
+    "Još ima razlika koje treba razjasniti.",
     "Svaka stanica sada može govoriti za sebe.",
-    "Jedan glas je tek došao s Zemlje.",
-    "Genesis relay, ovo je Zemlja.",
+    "Upravo se začuo glas sa Zemlje.",
+    "Releju Genesisa, ovdje Zemlja.",
     "Čujemo te jasno.",
-    "Reparativni posada sada odgovara.",
-    "Oni traže od Zemlje da čuva kanal otvoren za stanice dalje.",
+    "Ekipa za popravke sada odgovara.",
+    "Traže od Zemlje da ostavi kanal otvoren za udaljenije postaje.",
     "Ostavi kanal slobodnim, pilote.",
     "Sljedeći brodovi traže dopuštenje za odlazak na istraživačke misije.",
     "Kada prvi brod prođe kroz prsten, želim čuti gdje njegova posada ide."

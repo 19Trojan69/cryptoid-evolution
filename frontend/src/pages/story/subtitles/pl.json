@@ -92,8 +92,8 @@
   "level-four": [
     "Załogi konwoju rozmawiały ze swoimi rodzinami.",
     "Genesis się trzyma.",
-    "Zanim wysłano rozkaz Drelvorna, ktoś wykreślił nazwiska rodzin z list schronów.",
-    "Potwierdzenia dostaw załóg nadal zawierają oryginalne wpisy.",
+    "Zanim wysłano rozkaz Drelvorna, ktoś wykreślił nazwiska członków rodzin z list osób w schronach.",
+    "Na dowodach dostawy, które mają załogi, wciąż widnieją pierwotne wpisy.",
     "Połóż je obok nowego rejestru.",
     "Widać, gdzie zmieniono rejestr.",
     "Podążaj tropem pierwszej zmienionej kopii, pilocie."
@@ -109,7 +109,7 @@
   ],
   "talvrek-outro": [
     "Nadajnik Talvreka zamilkł.",
-    "Dwie kolonie sprawdziły oryginalne potwierdzenia i przywróciły listy schronów.",
+    "Dwie kolonie sprawdziły pierwotne potwierdzenia i przywróciły listy osób w schronach.",
     "Pierwszy transport leków ma zgodę na dokowanie.",
     "Jedna stacja nadal nie odpowiada.",
     "Drogę do niej blokuje platforma naprawcza Zeraveth.",
@@ -543,10 +543,10 @@
     "Miejsce przeznaczenia otrzymało podpisany pokwitowanie dostawy, podczas gdy frachtowiec był nadal w locie."
   ],
   "level-25": [
-    "Pilot frachtowca otworzył kamerę na ładowni pełnej zapasów.",
-    "Stacja odbiorcza ma paragon na każdą skrzynię.",
-    "Poprosiliśmy obie strony, by zachowały ich wiadomości.",
-    "Namierz paragon do nadawcy, a my zwrócimy frachtowiec w kierunku stacji."
+    "Pilot frachtowca pokazał nam przez kamerę ładownię pełną zapasów.",
+    "Stacja docelowa ma potwierdzenie odbioru każdej skrzyni.",
+    "Poprosiliśmy obie strony, by zachowały swoje wiadomości.",
+    "Ustal, kto wysłał potwierdzenie, a my zawrócimy frachtowiec w stronę stacji."
   ],
   "thervoss": [
     "Tam jest Thervoss, złodziej bierzmowania.",
@@ -638,8 +638,8 @@
     "Wyłącz filtry Varnokh 'a, żeby stacje też je słyszały."
   ],
   "varnokh-outro": [
-    "Stacje słyszą ostrzeżenia, które nigdy nie przetrwały.",
-    "Kilka raportów, że nieobecni osadnicy pojawili się na rozkazach ładunku po tym, jak ich nazwiska pojawiły się na aukcji.",
+    "Stacje słyszą ostrzeżenia, które dotąd do nich nie dotarły.",
+    "Kilka stacji zgłasza, że nazwiska nieobecnych osadników trafiły z aukcji na zlecenia przewozowe.",
     "Osadnicy ujawnili swoje oryginalne akta.",
     "Chcą zobaczyć, kto ich wystawił na sprzedaż."
   ],
@@ -1025,39 +1025,39 @@
     "Zabezpieczyć pozostałe oryginały zanim Zhavrek skoczy."
   ],
   "zhavrek-outro": [
-    "Stocznia sprawdziła oryginały z zamówieniami.",
-    "Załogi pomocy znów posiadają swój ładunek po obu stronach granicy.",
+    "Stocznia porównała oryginały ze swoimi zleceniami.",
+    "Po obu stronach granicy ładunki znów należą do załóg niosących pomoc.",
     "Dziennik dostawy pokazuje schronienie za ostatnim działającym przekaźnikiem.",
-    "Flota Shadow przesyła jej tylko nagrania ataków."
+    "Flota Cieni przekazywała tam tylko nagrania ataków."
   ],
   "level-49": [
-    "Schronisko odpowiedziało na naszą starą częstotliwość.",
-    "Jej mieszkańcy powiedzieli, że cała sieć się od nich odwróciła.",
-    "Zaoferowaliśmy, że podłączymy ich do stacji, którą wybiorą.",
+    "Ze schronienia odpowiedzieli na naszej dawnej częstotliwości alarmowej.",
+    "Mieszkańcom powiedziano, że cała sieć zwróciła się przeciwko nim.",
+    "Zaproponowaliśmy im połączenie z wybraną przez nich stacją.",
     "Poprosili o ekipę naprawczą na pierścieniu zewnętrznym Genesis.",
-    "Nie wchodźcie w drogę."
+    "Utrzymaj tę trasę wolną."
   ],
   "vorthaz": [
     "Kontakt potwierdzony.",
-    "Vortaz, Ostateczny Izolator.",
+    "Vorthaz, Ostateczny Izolator.",
     "Kiedyś po długiej wojnie strzegł schronienia.",
-    "Teraz blokuje okna w sieci i wypełnia je wybranymi transmitami.",
+    "Teraz blokuje okna schronienia na sieć i wypełnia je wybranymi transmisjami.",
     "Mieszkańcy chcą usłyszeć coś poza murem.",
-    "Zróbcie miejsce dla ich własnej anteny, aby się włączyć."
+    "Zrób miejsce, by mogli uruchomić własną antenę."
   ],
   "vorthaz-outro": [
-    "Schronisko umieściło własną antenę w radiu.",
-    "Załoga z zewnątrz odpowiedziała na wezwanie.",
-    "Wtedy obie stacje zobaczyły to samo dowództwo w ich lokalnych księgach.",
-    "Statek na rdzeniu chce, by każdy wolny węzeł zaakceptował jeden rejestr.",
-    "Schronisko wysłało nam rozkaz, który został uznany za źródło."
+    "Ze schronienia zaczęli nadawać przez własną antenę.",
+    "Ekipa z zewnętrznego pierścienia podała imiona.",
+    "Wtedy obie stacje dostrzegły ten sam rozkaz w swoich lokalnych rejestrach.",
+    "Statek w rdzeniu chce, by każdy wolny węzeł przyjął jeden główny rejestr.",
+    "Ze schronienia przesłano nam źródło rozkazu."
   ],
   "level-50": [
     "Stacje prowadzą własne rejestry.",
-    "Genesis ma ekipę naprawczą, która wzywa po raz pierwszy.",
-    "Schronisko ma własny dziennik odpowiedzi.",
-    "Drazevorn prosi ich, by oddali się do jego kasy.",
-    "Oni otwierają sobie niezależne linie.",
+    "Genesis ma pierwsze wezwanie ekipy naprawczej.",
+    "W schronieniu mają własny zapis odpowiedzi.",
+    "Drazevorn żąda, by przekazali oba zapisy do jego rejestru.",
+    "Nawiązali ze sobą niezależne połączenia.",
     "Leć do rdzenia, Pilocie.",
     "Trzymaj te linie w zasięgu."
   ],
@@ -1065,27 +1065,27 @@
     "Kontakt potwierdzony.",
     "Drazevorn, Pan Prawdy Fałszywej.",
     "Jego pokłady noszą skradzione nazwiska, fałszywe kroniki i dowody ukryte przez statki, które zatrzymaliśmy.",
-    "Właśnie oznaczył przekaźnik Genesis.",
+    "Właśnie oznaczył przekaźnik Genesis jako milczący.",
     "Słyszę ekipę naprawczą na drugiej linii.",
     "Niech mówią dalej, Pilocie.",
     "Uderz w reaktor Drazevorna."
   ],
   "drazevorn-outro": [
-    "Rejestr Drazevorn 'a przestał odpowiadać.",
-    "Kolonie sprawdzają wszystkie oryginalne płyty razem.",
-    "Genesis znalazła ekipę naprawczą, która zadzwoniła z zewnątrz.",
-    "Schronisko ma własne nagranie odpowiedzi.",
-    "Posłuchaj mnie przez chwilę.",
+    "Rejestr Drazevorna przestał odpowiadać.",
+    "Kolonie wspólnie sprawdzają oryginalne zapisy.",
+    "Genesis odkryło pierwszy sygnał ekipy naprawczej z zewnętrznego pierścienia.",
+    "W schronieniu mają własne nagranie odpowiedzi.",
+    "Posłuchaj przez chwilę.",
     "Stacje grają oba nagrania przez otwarty kanał.",
     "Nadal istnieją różnice, które należy przepracować.",
-    "Każda stacja może mówić za siebie.",
+    "Teraz każda stacja może mówić za siebie.",
     "Właśnie przyszedł głos z Ziemi.",
-    "/ Przekaźnik Genesis, tu Ziemia.",
+    "Przekaźniku Genesis, tu Ziemia.",
     "Słyszymy cię wyraźnie.",
-    "Ekipa naprawcza właśnie odbiera.",
-    "Oni proszą Ziemię, by kanał był otwarty dla stacji dalej.",
-    "Nie zajmuj kanału, pilocie.",
-    "Kolejne statki proszą o pozwolenie na wyjazd na misje poszukiwawcze.",
-    "Kiedy pierwszy statek przejdzie przez ring, chcę usłyszeć dokąd zmierza jego załoga."
+    "Ekipa naprawcza właśnie odpowiada.",
+    "Proszą Ziemię, by zostawiła otwarty kanał dla dalszych stacji.",
+    "Pilnuj, żeby kanał był wolny, pilocie.",
+    "Kolejne statki proszą o zgodę na lot badawczy.",
+    "Gdy pierwszy statek minie pierścień, chcę usłyszeć, dokąd zmierza jego załoga."
   ]
 }

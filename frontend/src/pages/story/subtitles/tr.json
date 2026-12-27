@@ -177,7 +177,7 @@
     "Keldrava…",
     "Gölge Köprü.",
     "Koloni ekipleri eskiden yükü onun geçiş bölmelerinde teslim ederdi.",
-    "Şimdi bir bölme makbuzu mühürlüyor, diğeri kasayı alıyor.",
+    "Şimdi bir bölme onlara mühürlü makbuz veriyor, diğeri kasayı alıyor.",
     "Kayıp konteynerleri bakım kapağından görüyoruz.",
     "Yolu aç…",
     "yükü geri alabilelim."
@@ -543,10 +543,10 @@
     "Hedef, nakliyeci hala uçuştayken imzalanmış bir teslimat makbuz aldı."
   ],
   "level-25": [
-    "Yükleyici pilot kamerasını bir malzeme dolu bir şekilde açtı.",
-    "Alıcı istasyonu her bir crate için bir makbuz vardır.",
-    "Her iki mesajının tutulmasını istedik.",
-    "Alıcıyı gönderip, yolcuyu istasyona geri döndüreceğiz."
+    "Yük gemisinin pilotu kamerayı açıp erzak dolu ambarı gösterdi.",
+    "Varış istasyonunda her sandık için bir teslim belgesi var.",
+    "Her iki taraftan da mesajlarını saklamalarını istedik.",
+    "Belgeyi kimin gönderdiğini bul, biz de yük gemisini istasyona geri yönlendirelim."
   ],
   "thervoss": [
     "Thervos, Onay Hırsızı var.",
@@ -638,10 +638,10 @@
     "Engelli Varnokh'ın filtreleri bu yüzden istasyonlar da duyabilir."
   ],
   "varnokh-outro": [
-    "İstasyonlar bunu asla yapmadığı uyarıları duyuyor.",
-    "Kaç yerleşim yeri olmayan yerleşimciler, isimlerini açık bir şekilde ortaya koyduktan sonra kargo siparişlerine dönüştü.",
+    "İstasyonlar daha önce ulaşmayan uyarıları şimdi duyuyor.",
+    "Bazı istasyonlara göre uzaktaki yerleşimcilerin adları önce açık artırmada, sonra yük emirlerinde belirdi.",
     "Yerleşimciler orijinal kayıtları ile öne çıkıyorlar.",
-    "Onları satış için kim listeleyen görmek istiyorlar."
+    "Kendilerini kimin satışa çıkardığını öğrenmek istiyorlar."
   ],
   "level-30": [
     "Yerleşimciler onları yeni evlerine götüren filosu imzaladılar.",
@@ -1025,67 +1025,67 @@
     "Zhavrek atlamalarından önce kalan orijinalleri güvenli bir şekilde."
   ],
   "zhavrek-outro": [
-    "Gemi bahçesi, orijinalleri iş emirlerine karşı kontrol etti.",
-    "Yemek ekiplerinin her iki tarafında da sınırda kargolarını tekrar kullanıyor.",
-    "Kargo girişi son işleyen röleyi geçmiş bir sığınak gösteriyor.",
-    "Gölge filosu sadece saldırı kayıtlarına yol açıyor."
+    "Tersane asıl belgeleri iş emirleriyle karşılaştırdı.",
+    "Sınırın iki yanında da yükler yine yardım ekiplerine ait.",
+    "Sevkiyat kaydı son çalışan aktarıcının ötesinde bir sığınak gösteriyor.",
+    "Gölge Filo sığınağa yalnızca saldırı kayıtlarını iletiyordu."
   ],
   "level-49": [
-    "sığınak eski sıkıntı frekansımızı yanıtladı.",
-    "sakinleri tüm ağ onlara döndükleri söylendi.",
-    "Onları seçtikleri bir istasyonla bir çizgiye koyduk.",
-    "Genesis dış ringdeki onarım ekibini istediler.",
-    "Bu rotayı açık tutun."
+    "Sığınak eski acil çağrı frekansımızdan yanıt verdi.",
+    "Sığınak sakinlerine tüm ağın onlara düşman olduğu söylendi.",
+    "Onları seçtikleri bir istasyona bağlamayı teklif ettik.",
+    "Genesis’in dış halkasındaki onarım ekibiyle görüşmek istediler.",
+    "Bu rotayı açık tut."
   ],
   "vorthaz": [
     "Temas doğrulandı.",
-    "Vorthaz, Final Isolator.",
-    "Bir zamanlar uzun bir savaştan sonra sığınaktan korudu.",
-    "Şimdi pencerelerini ağa taşır ve seçilmiş yayınlarla doldurur.",
-    "sakinleri duvarın ötesine duymak istiyor.",
-    "Kendi antenleri için online gelmek için yer yapın."
+    "Vorthaz, Son Tecritçi.",
+    "Vaktiyle uzun bir savaşın ardından bu sığınağı korurdu.",
+    "Şimdi sığınağın ağa açılan pencerelerini kapatıp yalnızca seçtiği yayınları gösteriyor.",
+    "Sığınak sakinleri duvarın ötesindeki sesleri duymak istiyor.",
+    "Kendi antenlerini devreye alabilmeleri için yer aç."
   ],
   "vorthaz-outro": [
-    "sığınak kendi antenini radyoya koydu.",
-    "Dış bölme ekibi isim tarafından cevap verdi.",
-    "Sonra her iki istasyon da aynı komutun yerel liderliklerinde göründüğünü gördü.",
-    "Anadaki bir gemi, bir usta kaydı kabul etmek için her ücretsiz düğüm istiyor.",
-    "sığınak bize komutun kökenini gönderdi."
+    "Sığınak kendi anteniyle yayına başladı.",
+    "Dış halkadaki ekip adını söyleyerek yanıt verdi.",
+    "Sonra iki istasyon da aynı komutun kendi yerel defterlerinde belirdiğini gördü.",
+    "Çekirdekteki bir gemi tüm özgür ağ düğümlerinin tek bir ana sicili kabul etmesini istiyor.",
+    "Sığınak bize komutun kaynağını gönderdi."
   ],
   "level-50": [
     "İstasyonlar kendi kayıtlarını tutuyor.",
     "Genesis, onarım ekibinin ilk çağrısına sahiptir.",
-    "Karanlığın cevabının kendi loguna sahiptir.",
-    "Drazevorn, hem kayıtlarını teslim etmesini istiyor.",
-    "Birbirine bağımsız hatları açtılar.",
-    "Çekirdeke uç, Pilot.",
-    "Bu hatların içinde tutun."
+    "Sığınağın yanıtla ilgili kendi kaydı var.",
+    "Drazevorn iki kaydı da kendi siciline teslim etmelerini istiyor.",
+    "Birbirlerine bağımsız iletişim hatları açtılar.",
+    "Çekirdeğe uç, pilot.",
+    "Bu hatları erişim mesafesinde tut."
   ],
   "drazevorn": [
     "Temas doğrulandı.",
     "Drazevorn, Sahte Gerçeğin Efendisi.",
-    "Güverteleri çalınmış isimler, sahte kronikler taşır ve durduk gemiler tarafından saklı kanıtlar.",
-    "O sadece Genesis rölesini sessizdi.",
-    "onarım ekibini diğer hatdaki duyabiliyorum.",
-    "Konuşup devam edelim Pilot.",
-    "Hit Drazevorn'un reaktörü."
+    "Güvertelerinde çalınmış adlar, sahte tarihçeler ve durdurduğumuz gemilerin gizlediği kanıtlar var.",
+    "Genesis aktarıcısını az önce sessiz olarak işaretledi.",
+    "Diğer hatta onarım ekibini duyabiliyorum.",
+    "Bırak konuşmaya devam etsinler, pilot.",
+    "Drazevorn’un reaktörünü vur."
   ],
   "drazevorn-outro": [
-    "Drazevorn'un kaydı cevap vermeyi bıraktı.",
-    "koloniler, orijinal kayıtları birlikte kontrol ediyor.",
-    "Genesis, onarım ekibinin ilk çağrısını dış ringden buldu.",
-    "Karanlığın cevabının kendi kaydı vardır.",
-    "Bir an için dinleyin.",
-    "İstasyonlar hem açık kanal üzerinde kayıt yapıyor.",
-    "Çalışmak için hala farklılıklar var.",
+    "Drazevorn’un sicili artık yanıt vermiyor.",
+    "Koloniler, orijinal kayıtları birlikte kontrol ediyor.",
+    "Genesis onarım ekibinin dış halkadan yaptığı ilk çağrıyı buldu.",
+    "Sığınak da yanıtın ses kaydını almış.",
+    "Bir an dinle.",
+    "İstasyonlar iki kaydı da açık kanalda çalıyor.",
+    "Hâlâ giderilmesi gereken farklar var.",
     "Her istasyon şimdi kendisi için konuşabilir.",
-    "Bir ses sadece Dünya'dan geldi.",
-    "Genesis röle, bu Dünya.",
+    "Az önce Dünya’dan bir ses geldi.",
+    "Genesis aktarıcısı, burası Dünya.",
     "Seni açıkça duyuyoruz.",
-    "onarım ekibi şimdi cevap veriyor.",
-    "Dünya'dan istasyonlar için açık tutmak için soruyorlar.",
+    "Onarım ekibi şimdi cevap veriyor.",
+    "Dünya’dan kanalı daha uzaktaki istasyonlar için açık tutmasını istiyorlar.",
     "Kanalı açık tut, pilot.",
-    "Bir sonraki gemi keşif görevlerine devam etmek için izin talep ediyor.",
-    "İlk gemi yüzüğün üzerinden geçtiğinde, mürettebatının nereye gittiğini duymak istiyorum."
+    "Sıradaki gemiler keşfe çıkmak için izin istiyor.",
+    "İlk gemi halkayı geçince mürettebatının nereye gittiğini duymak istiyorum."
   ]
 }

@@ -55,7 +55,7 @@
     "Piloto, el repetidor de Korvessa ha caído.",
     "El carguero que va al frente ha encendido las luces de carga.",
     "Su tripulación está señalando un paso entre los restos.",
-    "Estoy haciendo regresar al convoy, una nave cada vez.",
+    "Llamo a las naves del convoy para que entren una a una.",
     "Dos ya han respondido.",
     "Mantén la ruta despejada para las demás, piloto.",
     "Quiero oír cómo se reporta la última tripulación."
@@ -176,8 +176,8 @@
     "Contacto confirmado.",
     "Keldrava…",
     "el Puente de las Sombras.",
-    "Las colonias solían entregar la carga dentro de sus esclusas.",
-    "Una bahía sella el recibo y la otra se lleva la caja.",
+    "Las tripulaciones de las colonias pasaban la carga por sus esclusas.",
+    "Ahora una bahía entrega un recibo sellado mientras otra recoge la caja.",
     "Vemos los contenedores perdidos por su escotilla de mantenimiento.",
     "Despeja el camino…",
     "para recuperar la carga."
@@ -543,10 +543,10 @@
     "El destino recibió un recibo de entrega firmado mientras el fletador seguía en vuelo."
   ],
   "level-25": [
-    "El piloto de carga abrió su cámara en un agarre lleno de suministros.",
+    "El piloto del carguero nos mostró con la cámara la bodega llena de suministros.",
     "La estación receptora tiene un recibo por cada caja.",
-    "Pedimos a ambos fines que guarden sus mensajes.",
-    "Rastrea el recibo a su remitente y voltearemos el carguero hacia la estación."
+    "Pedimos a ambas partes que conservaran sus mensajes.",
+    "Rastrea el recibo hasta su remitente y guiaremos el carguero de vuelta a la estación."
   ],
   "thervoss": [
     "Hay Thervoss, el Jefe de Confirmación.",
@@ -638,8 +638,8 @@
     "Desactivar los filtros de Varnokh para que las estaciones también puedan oírlos."
   ],
   "varnokh-outro": [
-    "Las estaciones están escuchando advertencias que nunca lo hicieron.",
-    "Varios reportan que los colonos ausentes recurrieron a órdenes de carga después de que sus nombres aparecieran en una subasta.",
+    "Las estaciones oyen avisos que nunca les habían llegado.",
+    "Varias estaciones ven nombres de colonos ausentes en órdenes de carga tras aparecer en una subasta.",
     "Los colonos han presentado sus registros originales.",
     "Quieren ver quién los ha anunciado para la venta."
   ],
@@ -1028,62 +1028,62 @@
     "El astillero ha comprobado los originales contra sus órdenes de trabajo.",
     "Los equipos de socorro tienen su carga de nuevo a ambos lados de la frontera.",
     "El registro de envío muestra un refugio pasado el último relé en funcionamiento.",
-    "La flota de sombras ha estado reenviando sólo grabaciones de ataques."
+    "La flota de las sombras solo ha enviado al refugio grabaciones de ataques."
   ],
   "level-49": [
-    "El refugio respondió a nuestra vieja frecuencia de socorro.",
-    "A sus residentes se les dijo que toda la red los había encendido.",
-    "Nos ofrecimos ponerlos en una línea con una estación que elijan.",
-    "Pidieron a la tripulación de reparación del anillo exterior del Génesis.",
-    "Mantenga la ruta clara."
+    "El refugio respondió en nuestra antigua frecuencia de socorro.",
+    "Les dijeron a los habitantes que toda la red estaba en su contra.",
+    "Nos ofrecimos a ponerlos en contacto con una estación de su elección.",
+    "Pidieron al equipo de reparaciones del anillo exterior de Génesis.",
+    "Mantén despejada esa ruta."
   ],
   "vorthaz": [
     "Contacto confirmado.",
-    "Vorthaz, el consolador final.",
+    "Vorthaz, el Aislador Definitivo.",
     "Una vez guardó el refugio después de una larga guerra.",
     "Ahora bloquea sus ventanas en la red y las llena con las transmisiones elegidas.",
     "Los residentes quieren oír más allá de la pared.",
-    "Haga espacio para que su propia antena venga en línea."
+    "Haz sitio para que puedan activar su propia antena."
   ],
   "vorthaz-outro": [
-    "El refugio puso su propia antena en la radio.",
-    "El equipo de la banda exterior respondió por nombre.",
-    "Entonces ambas estaciones vieron el mismo comando aparecer en sus libros locales.",
-    "Un barco en el núcleo quiere que cada nodo libre acepte un registro maestro.",
+    "El refugio empezó a transmitir con su propia antena.",
+    "El equipo del anillo exterior dio sus nombres.",
+    "Luego ambas estaciones vieron aparecer la misma orden en sus registros locales.",
+    "Una nave en el núcleo quiere que cada nodo libre acepte un único registro maestro.",
     "El refugio nos envió el origen del comando."
   ],
   "level-50": [
     "Las estaciones están guardando sus propios registros.",
     "Génesis tiene la primera llamada del equipo de reparación.",
     "El refugio tiene su propio registro de la respuesta.",
-    "Drazevorn les pide que se rindan a su registro.",
+    "Drazevorn les pide que entreguen ambas grabaciones a su registro.",
     "Han abierto líneas independientes entre sí.",
-    "Volar al núcleo, Piloto.",
-    "Mantengan esas líneas al alcance."
+    "Vuela hacia el núcleo, piloto.",
+    "Mantén esas líneas a tu alcance."
   ],
   "drazevorn": [
     "Contacto confirmado.",
     "Drazevorn, el Señor de la Verdad Falsa.",
     "Sus cubiertas llevan nombres robados, crónicas falsas y evidencia oculta por los barcos que detuvimos.",
-    "Acaba de marcar el relé de Génesis en silencio.",
+    "Marcó el repetidor de Génesis como silenciado.",
     "Puedo oír al equipo de reparación en la otra línea.",
     "Deja que sigan hablando, Piloto.",
     "Golpea el reactor de Drazevorn."
   ],
   "drazevorn-outro": [
     "El registro de Drazevorn ha dejado de responder.",
-    "Las colonias están comprobando los registros originales juntos.",
+    "Las colonias revisan juntas los registros originales.",
     "Génesis encontró la primera llamada del equipo de reparación del anillo exterior.",
     "El refugio tiene su propia grabación de la respuesta.",
     "Escucha un momento.",
-    "Las estaciones están tocando ambas grabaciones en el canal abierto.",
-    "Todavía hay diferencias por las que trabajar.",
+    "Las estaciones emiten ambas grabaciones por el canal abierto.",
+    "Aún quedan diferencias por resolver.",
     "Cada estación puede hablar por sí misma ahora.",
     "Una voz acaba de llegar de la Tierra.",
-    "Génesis relé, aquí la Tierra.",
+    "Repetidor de Génesis, aquí la Tierra.",
     "Te escuchamos claramente.",
     "El equipo de reparación está respondiendo ahora.",
-    "Están pidiendo a la Tierra que mantenga el canal abierto para las estaciones más lejos.",
+    "Piden a la Tierra que mantenga abierto el canal para las estaciones más lejanas.",
     "Mantén el canal libre, piloto.",
     "Los próximos buques solicitan permiso para partir en misiones de exploración.",
     "Cuando el primer barco atraviese el anillo, quiero oír adónde va su tripulación."
