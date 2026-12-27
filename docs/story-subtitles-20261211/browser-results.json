@@ -1,0 +1,102 @@
+[
+  {
+    "engine": "chromium",
+    "locale": "de",
+    "defaultOff": true,
+    "toggle": true,
+    "persistsAfterReload": true,
+    "settings": true,
+    "noOverflow": true,
+    "label": "Untertitel"
+  },
+  {
+    "engine": "chromium",
+    "locale": "en",
+    "defaultOff": true,
+    "toggle": true,
+    "persistsAfterReload": true,
+    "settings": true,
+    "noOverflow": true,
+    "label": "Subtitles"
+  },
+  {
+    "engine": "chromium",
+    "locale": "th",
+    "defaultOff": true,
+    "toggle": true,
+    "persistsAfterReload": true,
+    "settings": true,
+    "noOverflow": true,
+    "label": "คำบรรยาย"
+  },
+  {
+    "engine": "chromium",
+    "locale": "zh",
+    "defaultOff": true,
+    "toggle": true,
+    "persistsAfterReload": true,
+    "settings": true,
+    "noOverflow": true,
+    "label": "字幕"
+  },
+  {
+    "engine": "chromium",
+    "locale": "vi",
+    "defaultOff": true,
+    "toggle": true,
+    "persistsAfterReload": true,
+    "settings": true,
+    "noOverflow": true,
+    "label": "Phụ đề"
+  },
+  {
+    "engine": "webkit",
+    "locale": "de",
+    "defaultOff": true,
+    "toggle": true,
+    "persistsAfterReload": true,
+    "settings": true,
+    "noOverflow": true,
+    "label": "Untertitel"
+  },
+  {
+    "engine": "webkit",
+    "locale": "en",
+    "defaultOff": true,
+    "toggle": true,
+    "persistsAfterReload": true,
+    "settings": true,
+    "noOverflow": true,
+    "label": "Subtitles"
+  },
+  {
+    "engine": "webkit",
+    "locale": "th",
+    "defaultOff": true,
+    "toggle": true,
+    "persistsAfterReload": true,
+    "settings": true,
+    "noOverflow": true,
+    "label": "คำบรรยาย"
+  },
+  {
+    "engine": "webkit",
+    "locale": "zh",
+    "defaultOff": true,
+    "toggle": true,
+    "persistsAfterReload": true,
+    "settings": true,
+    "noOverflow": true,
+    "label": "字幕"
+  },
+  {
+    "engine": "webkit",
+    "locale": "vi",
+    "defaultOff": true,
+    "toggle": true,
+    "persistsAfterReload": true,
+    "settings": true,
+    "noOverflow": true,
+    "label": "Phụ đề"
+  }
+]

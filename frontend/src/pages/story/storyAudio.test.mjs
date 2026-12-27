@@ -11,7 +11,7 @@ const definition = { title: 'Korvessa', audio: 'korvessa-intro.mp3', timing: { d
 const cues = [{ text: 'Pilot', start: .2, end: 10 }];
 const source = '/story/' + definition.audio;
 
-function setup({ preview, withAudio = true, startAudio, artwork = false, reducedMotion = false, locale = 'de', subtitleLoader = async language => ({ korvessa: [language === 'th' ? 'นักบิน' : language === 'fr' ? 'Pilote' : 'Pilotin'] }) } = {}) {
+function setup({ preview, withAudio = true, startAudio, artwork = false, reducedMotion = false, locale = 'de', subtitlesEnabled = false, subtitleLoader = async language => ({ korvessa: [language === 'th' ? 'นักบิน' : language === 'fr' ? 'Pilote' : 'Pilotin'] }) } = {}) {
   let time = 1000;
   let activeLocale = locale;
   const presentations = [];
@@ -69,7 +69,9 @@ function setup({ preview, withAudio = true, startAudio, artwork = false, reduced
     localizedStoryTitle: () => undefined, localizedStoryHeading: () => `${activeLocale} heading`,
     useCollectionLore: () => ({ pending: false, failed: false }), bossLore: () => undefined,
     loadStorySubtitles: subtitleLoader, isValidSceneSubtitles, localizedStoryCrawl, storyFontFamily, documentLanguage,
-    reportLocalizationFailure: (language, key, reason) => localizationFailures.push({ language, key, reason }), storyCopy: () => ['Überspringen', 'Story-Vorspänne', 'Ton abspielen'],
+    reportLocalizationFailure: (language, key, reason) => localizationFailures.push({ language, key, reason }), storyCopy: () => ['Überspringen', 'Story-Vorspänne', 'Ton abspielen', 'Untertitel'],
+    storySubtitlesEnabled: () => subtitlesEnabled,
+    setStorySubtitlesEnabled: enabled => { subtitlesEnabled = enabled; },
     storyScenes: { korvessa: definition }, storyFadeMs,
     performance: { now: () => time }, window, document, sessionStorage: new Map(),
     Image: class { async decode() { if (!artwork) throw new Error('Artwork unavailable in audio fixture'); } },
@@ -98,6 +100,8 @@ function setup({ preview, withAudio = true, startAudio, artwork = false, reduced
     phase: () => find('story-briefing')['data-phase'],
     overlapping: () => find('story-briefing')['data-overlap'],
     retry: () => find('story-briefing-audio'),
+    subtitleToggle: () => find('story-briefing-subtitles'),
+    savedSubtitles: () => subtitlesEnabled,
     skip: () => find('story-briefing-skip').onClick(),
     hide() {
       document.hidden = true;
@@ -416,4 +420,64 @@ test('changing the display language updates cinematic slates without restarting 
     assert.equal(host.starts.length, starts);
     assert.equal(host.preparations.length, preparations);
   } finally { host.unmount(); }
+});
+
+for (const locale of ['de', 'en']) {
+  test(`${locale} subtitles are optional without restarting the crawl or narration`, async () => {
+    const host = setup({ preview: {}, artwork: true, locale });
+    try {
+      await host.flush();
+      host.audio.currentTime = .4;
+      host.tick(400);
+      const expected = locale === 'en' ? 'Pilot' : 'Pilotin';
+      const starts = host.starts.length, preparations = host.preparations.length;
+      const presentation = host.presentations[0]();
+      assert.equal(host.subtitleToggle()['aria-pressed'], false);
+      assert.equal(host.nodes().some(node => node.props.className === 'story-briefing-subtitle'), false);
+      assert.equal(host.nodes().find(node => node.props.className === 'story-briefing-transcript')?.props.children[0], expected);
+      host.subtitleToggle().onClick();
+      host.render();
+      assert.equal(host.subtitleToggle()['aria-pressed'], true);
+      assert.equal(host.savedSubtitles(), true);
+      assert.equal(host.nodes().find(node => node.props.className === 'story-briefing-subtitle')?.props.children[0], expected);
+      host.subtitleToggle().onClick();
+      host.render();
+      assert.equal(host.savedSubtitles(), false);
+      assert.equal(host.nodes().some(node => node.props.className === 'story-briefing-subtitle'), false);
+      assert.deepEqual(host.presentations[0](), presentation);
+      assert.equal(host.presentations.length, 1);
+      assert.equal(host.starts.length, starts);
+      assert.equal(host.preparations.length, preparations);
+      assert.equal(host.audio.currentTime, .4);
+    } finally { host.unmount(); }
+  });
+}
+
+test('a saved subtitle choice is respected on entry', async () => {
+  const host = setup({ preview: {}, artwork: true, subtitlesEnabled: true });
+  try {
+    await host.flush();
+    host.audio.currentTime = .4;
+    host.tick(400);
+    assert.equal(host.subtitleToggle()['aria-pressed'], true);
+    assert.equal(host.nodes().find(node => node.props.className === 'story-briefing-subtitle')?.props.children[0], 'Pilotin');
+  } finally { host.unmount(); }
+});
+
+test('the readable fallback remains visible with subtitles off when artwork fails or the canvas is lost', async () => {
+  for (const artwork of [false, true]) {
+    const host = setup({ preview: {}, withAudio: false, artwork });
+    try {
+      await host.flush();
+      host.tick(400);
+      if (artwork) {
+        const canvas = host.nodes().find(node => node.type === 'canvas').props.ref.current;
+        canvas.dispatchEvent(new Event('contextlost'));
+        host.render();
+      }
+      assert.equal(host.subtitleToggle()['aria-pressed'], false);
+      assert.equal(host.nodes().find(node => node.props.className === 'story-briefing-caption')?.props.children[0], 'Pilotin');
+      assert.equal(host.nodes().some(node => node.props.className === 'story-briefing-subtitle'), false);
+    } finally { host.unmount(); }
+  }
 });

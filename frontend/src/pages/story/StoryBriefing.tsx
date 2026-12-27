@@ -7,6 +7,7 @@ import { documentLanguage } from '../../locales/config';
 import { loadStorySubtitles, storyCues, type StorySubtitles } from './storyCaptions';
 import { storyScenes, type StoryScene } from './storyScenes';
 import { storyCopy } from './storyCopy';
+import { storySubtitlesEnabled, setStorySubtitlesEnabled } from './storyPreferences';
 import { storyFadeMs } from './storyFades';
 import { isValidSceneSubtitles, localizedStoryCrawl } from './storyLocalization';
 import { storyFontFamily } from './storyTextLayout.js';
@@ -73,11 +74,12 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
   const [coverBlend, setCoverBlend] = useState(false);
   const [cueIndex, setCueIndex] = useState(-1);
   const [offerAudioRetry, setOfferAudioRetry] = useState(false);
+  const [showSubtitles, setShowSubtitles] = useState(storySubtitlesEnabled);
   const [subtitles, setSubtitles] = useState<{ locale: typeof locale; scene: StoryScene; captions: StorySubtitles }>();
   const [subtitleError, setSubtitleError] = useState<string>();
   const [subtitleAttempt, setSubtitleAttempt] = useState(0);
   const [textLayoutVersion, setTextLayoutVersion] = useState(0);
-  const [skipLabel, briefingLabel, retryLabel] = storyCopy(locale);
+  const [skipLabel, briefingLabel, retryLabel, subtitlesLabel] = storyCopy(locale);
   const definition = storyScenes[scene];
   const titles = useStoryTitles(locale);
   const cardLanguage = useCollectionLore(locale, Boolean(definition.boss));
@@ -96,7 +98,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
   };
   const translation = selectedSubtitles?.[cueIndex];
   // Original audio remains unchanged; both the crawl and DOM captions use the selected locale.
-  const caption = translation ?? (locale === 'en' && !artReady ? cues[cueIndex]?.text : undefined);
+  const caption = translation ?? (locale === 'en' ? cues[cueIndex]?.text : undefined);
   const subtitleKey = `${locale}/${scene}`;
 
   useEffect(() => {
@@ -403,7 +405,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     <div className="story-briefing-content">
       <div className="story-briefing-frame" data-ready={artReady || undefined}>
         <canvas ref={canvasRef} aria-hidden="true" lang={documentLanguage(locale)} data-crawl-language={documentLanguage(locale)} />
-        {caption && <p className={artReady ? 'story-briefing-subtitle' : 'story-briefing-caption'}
+        {caption && <p className={!artReady ? 'story-briefing-caption' : showSubtitles ? 'story-briefing-subtitle' : 'story-briefing-transcript'}
           data-translated={Boolean(translation) || undefined}
           lang={translation ? documentLanguage(locale) : 'en'}>{caption}</p>}
       </div>
@@ -415,9 +417,18 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
           if (cardLanguage.failed) cardLanguage.retry();
         }}>{t('Retry')}</button>
       </div>}
-      {withAudio && offerAudioRetry && phase === 'briefing' &&
-        <button className="story-briefing-audio" type="button" onClick={() => retryAudioRef.current()}>{retryLabel}</button>}
-      <button className="story-briefing-skip" type="button" disabled={phase !== 'briefing'} onClick={() => exitRef.current()}>{skipLabel}</button>
+      <div className="story-briefing-actions">
+        <button className="story-briefing-subtitles" type="button" aria-label={subtitlesLabel} title={subtitlesLabel}
+          aria-pressed={showSubtitles} disabled={phase !== 'briefing'} onClick={() => {
+            setStorySubtitlesEnabled(!showSubtitles); setShowSubtitles(!showSubtitles);
+          }}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <rect x="1.5" y="4" width="21" height="16" rx="2" />
+            <path d="M10 9.4a3.5 3.5 0 1 0 0 5.2M19 9.4a3.5 3.5 0 1 0 0 5.2" />
+          </svg></button>
+        {withAudio && offerAudioRetry && phase === 'briefing' &&
+          <button className="story-briefing-audio" type="button" onClick={() => retryAudioRef.current()}>{retryLabel}</button>}
+        <button className="story-briefing-skip" type="button" disabled={phase !== 'briefing'} onClick={() => exitRef.current()}>{skipLabel}</button>
+      </div>
     </div>
   </section>;
 }
