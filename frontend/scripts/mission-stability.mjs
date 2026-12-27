@@ -7,7 +7,7 @@ export async function inspectMission({ context, boot, engine, phase }) {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  const stats = { engine, locale: 'hu', viewport: page.viewportSize(), heap: [], mapPassesMs: [] };
+  const stats = { engine, locale: 'hu', viewport: page.viewportSize(), heap: [], mapPassesMs: [], regions: [] };
   const cdp = engine === 'chromium' ? await context.newCDPSession(page) : null;
   const sample = async view => {
     if (!cdp) return;
@@ -43,10 +43,31 @@ export async function inspectMission({ context, boot, engine, phase }) {
     for (let step = 0; step < 10; step++) {
       const index = pass % 2 ? 9 - step : step;
       phase('hu-map-' + pass + '-' + index);
-      await page.locator('#galaxy-region-' + index).scrollIntoViewIfNeeded();
-      await page.waitForFunction(i => document.querySelector('#galaxy-region-' + i)
-        .closest('.galaxy-sector').dataset.visible === 'true', index);
+      // A section can still be skipped by content-visibility when the scan
+      // changes direction. Scroll the real map by section offset, then verify
+      // the heading itself is in the viewport AND the observer acknowledged it.
+      const target = await page.evaluate(i => {
+        const scroller = document.querySelector('.galaxy-scroll');
+        const sector = document.querySelector('.galaxy-sector[data-region="' + (i + 1) + '"]');
+        const top = sector.offsetTop;
+        scroller.scrollTo({ top, behavior: 'instant' });
+        return top;
+      }, index);
+      await page.evaluate(() => new Promise(resolve =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+      const region = await page.waitForFunction(({ index, target }) => {
+        const scroller = document.querySelector('.galaxy-scroll');
+        const heading = document.querySelector('#galaxy-region-' + index);
+        const box = heading.getBoundingClientRect();
+        const view = scroller.getBoundingClientRect();
+        if (Math.abs(scroller.scrollTop - target) > 1 || !box.height || box.top < view.top - 1
+          || box.bottom > view.bottom + 1 || heading.closest('.galaxy-sector').dataset.visible !== 'true') return false;
+        return { index, target, actual: scroller.scrollTop, top: Math.round(box.top), bottom: Math.round(box.bottom) };
+      }, { index, target });
+      stats.regions.push({ pass, ...await region.jsonValue() });
+      await region.dispose();
     }
+    assert.equal(stats.regions.length, (pass + 1) * 10);
     stats.mapPassesMs.push(Date.now() - start);
     await sample('map-' + pass);
   }
