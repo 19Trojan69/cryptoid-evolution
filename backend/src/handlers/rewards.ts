@@ -6,7 +6,7 @@ import { isAdminMode } from "../adminAccess";
 import { rewardNetwork } from "../rewardNetwork";
 import "../types/session";
 import { missionAfter, publicSave, readSnapshot } from "../playerSave";
-import { validResumedBonusScore, validRunScore } from "../leaderboardRules";
+import { validResumedBonusScore, validResumedFinalBonus, validRunScore } from "../leaderboardRules";
 import { restoreScoreRun } from "../restoreScoreRun";
 import { maxMissionHearts } from "../lifeRules";
 import { bossIntermissionPending } from '../bossIntermission';
@@ -60,7 +60,7 @@ export default function mountRewardEndpoints(router: Router) {
     const snapshot = event.save === undefined ? null : readSnapshot(event.save);
     if ((finalBonus || event.save !== undefined) && !snapshot) return res.status(400).json({ error: "invalid_save", reason: "schema" });
     const scoreWithinTime = !snapshot || validRunScore(snapshot.score - (run.scoreBase || 0), run.startedAt, now);
-    if (!scoreWithinTime && !req.testnetSave) return res.status(400).json({ error: "invalid_save", reason: "score_budget" });
+    if (!scoreWithinTime && !req.testnetSave && !finalBonus) return res.status(400).json({ error: "invalid_save", reason: "score_budget" });
     if (snapshot && (snapshot.shards < (run.shardsBase || 0) || snapshot.shards - (run.shardsBase || 0) > 100 + (now - run.startedAt) / 1000 * 100)) return res.status(400).json({ error: "invalid_save" });
     if (snapshot && run.unlockedWeaponLevels && !run.unlockedWeaponLevels.includes(snapshot.paidWeaponLevel)) return res.status(400).json({ error: "weapon_not_owned" });
     try {
@@ -77,7 +77,13 @@ export default function mountRewardEndpoints(router: Router) {
         const player = user.playerByNetwork?.[network];
         if (replay(player)) return res.json({ network, progress, awarded: false, save: publicSave(player) });
         if (snapshot && player?.activeRunId !== run.id) return res.status(409).json({ error: "run_replaced" });
-        if (snapshot && !scoreWithinTime && !validResumedBonusScore(snapshot.score, run, player, now)) return res.status(400).json({ error: "invalid_save", reason: "score_budget" });
+        if (snapshot) {
+          const resumedFinal = finalBonus && player.lastStart?.startSector === 500 && player.lastStart.startPhase === 'bonus';
+          const scoreAllowed = resumedFinal
+            ? validResumedFinalBonus(snapshot.score, run, player, now, event.hits, true)
+            : scoreWithinTime || req.testnetSave && validResumedBonusScore(snapshot.score, run, player, now);
+          if (!scoreAllowed) return res.status(400).json({ error: "invalid_save", reason: "score_budget" });
+        }
         if (completed.includes(key)) return res.json({ progress, awarded: false, ...(player ? { save: publicSave(player) } : {}) });
         if (event.kind === 'bonus' && bossIntermissionPending(player?.mission?.bossIntermission)) return res.status(409).json({ error: 'boss_summary_pending' });
         const prerequisite = event.kind === "block" ? event.stage % 10 === 1 ? event.level > 1 ? `bonus:${event.level - 1}` : null : `block:${event.stage - 1}`
