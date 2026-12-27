@@ -86,8 +86,11 @@ export function buildOriginalMediaInventory({ root = defaultRoot, domainMedia, r
   const seen = new Set();
   for (const entry of entries) {
     const file = entry.path;
+    // Only reviewed Slate 068 uses PCM16 WAV to retain the existing quality gate.
+    // Every other scene still requires its exact reviewed MP3 path and bytes.
     const safePath = typeof file === 'string' && file === path.posix.normalize(file) && !file.includes('\\')
-      && (entry.kind === 'audio' ? /^frontend\/public\/story\/(?:[\w-]+\/)*[\w-]+\.mp3$/.test(file)
+      && (entry.kind === 'audio' ? (/^frontend\/public\/story\/(?:[\w-]+\/)*[\w-]+\.mp3$/.test(file)
+        || (entry.scene === 'valdrek-outro' && file === 'frontend/public/story/suno-block05-20261217/level-23-outro.wav'))
         : entry.kind === 'raster' && Object.values(originalRasterRoots).some(directory => file.startsWith(`${directory}/`)) && rasterExtension.test(file));
     if (!safePath) { fail('original-media-outside-reviewed-scope', file); continue; }
     if (seen.has(file)) { fail('original-media-duplicate-contract-path', file); continue; }

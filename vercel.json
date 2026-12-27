@@ -67,6 +67,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/prep-story-career-mainnet-20261227": false,
       "codex/story-subtitles-mainnet-20261211": false,
       "codex/story-subtitles-testnet-20261211": false,
       "codex/mainnet-signin-return-guide-20261207": false,
