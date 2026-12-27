@@ -1,0 +1,43 @@
+name: Draft 235 guest memory diagnostic
+
+on:
+  pull_request:
+    branches: [codex/story-subtitles-mainnet-20261211]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: draft-235-memory
+  cancel-in-progress: true
+
+jobs:
+  guest-memory:
+    if: github.event.pull_request.number == 235 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/prep-story-career-mainnet-20261227'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Install declared dependencies and Chromium
+        working-directory: frontend
+        run: |
+          npm install --include=optional --ignore-scripts --no-audit --no-fund
+          node --test scripts/prepare-browser-apt.test.mjs
+          sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT "$(command -v node)" scripts/prepare-browser-apt.mjs --sources-directory /etc/apt/sources.list.d
+          npx playwright install --with-deps chromium
+          npm run prepare:hulls
+      - name: Measure one isolated page across repeated missions
+        run: node --experimental-strip-types frontend/scripts/mission-memory-235.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: draft-235-guest-memory
+          path: mission-memory-235.json
+          if-no-files-found: error
+          retention-days: 30
