@@ -1,3 +1,4 @@
+import { restoreCareerDisplay } from './careerDisplayReviewedChanges.mjs';
 // Exactly 11 localized presentation fragments. Every other controller byte stays pinned.
 export const localizationPresentationChanges = [
   {
@@ -50,6 +51,7 @@ export const localizationPresentationChanges = [
 ];
 
 export function restoreLocalizationPresentationChanges(source) {
+  source = restoreCareerDisplay(source);
   for (const {before, after, restoredStoryBefore} of localizationPresentationChanges) {
     if (restoredStoryBefore && source.includes(restoredStoryBefore)) {
       if (source.split(restoredStoryBefore).length !== 2 || source.includes(before) || source.includes(after)) {

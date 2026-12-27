@@ -1,4 +1,5 @@
 import test from 'node:test';
+import './careerDisplay.test.mjs';
 import { restoreControlCenterGameChanges } from './controlCenterReviewedChanges.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
