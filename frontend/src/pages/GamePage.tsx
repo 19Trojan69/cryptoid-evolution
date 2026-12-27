@@ -74,6 +74,7 @@ import { playerSkins, enemyAppearance, selectedShip, shardBalance, ADMIN_MODE_KE
 import PaintedShip from "./PaintedShip";
 import GameShipVisual from "./GameShipVisual";
 import GameHudStats from "./GameHudStats";
+import { careerTotal, readCareerBase } from "./careerScore";
 import { useInitialRef } from "./useInitialRef";
 import { useShipVisualOffset, paintedShipResourceStats, useHullSourceReady } from "./paintedShip";
 import { usePreparedGameHulls } from './usePreparedGameHulls';
@@ -586,6 +587,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
   const pauseLeaveRef = useRef(false);
   const homePromptWasPlayingRef = useRef(false);
   const [accountRun, setAccountRun] = useState(false);
+  const [careerBase, setCareerBase] = useState<number | null>(null);
   const [recoveryError, setRecoveryError] = useState(false);
   const saveChoiceRef = useRef<"new" | "resume" | null>(null);
   const startKeyRef = useInitialRef(() => crypto.randomUUID());
@@ -1048,10 +1050,26 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
       }
       rewardProgressRef.current = emptyRewardProgress();
       if (!adminRunRef.current && data.scoreRunId) {
+        // The previous run and any durable saves have settled before this start.
+        // Keep the baseline outside GameState, snapshots and submitted scores.
+        const startingState = stateRef.current, startKey = startKeyRef.current;
+        const stillCurrent = () => weaponMountedRef.current && stateRef.current === startingState &&
+          startKeyRef.current === startKey && scoreRunRef.current === data.scoreRunId;
+        const readBase = () => readCareerBase(shipSaveNetwork, () =>
+          axiosClient.get<unknown>("/leaderboard/me", { timeout: 3500 }));
+        const baseline = readBase();
         try {
           const rewards = await axiosClient.get<{ progress: RewardProgress }>("/rewards/me");
           rewardProgressRef.current = rewards.data.progress;
         } catch (error) { console.warn("Could not load account rewards", error); }
+        const banked = await baseline;
+        if (!stillCurrent()) return;
+        setCareerBase(banked);
+        if (banked === null) {
+          void readBase().then(value => {
+            if (value !== null && stillCurrent()) setCareerBase(value);
+          });
+        }
       }
       if (adminRunRef.current || data.checkpoint) {
         stateRef.current.sector = data.startSector;
@@ -2721,6 +2739,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
     setResumeOffer(null);
     setSaveNotice("");
     setAccountRun(false);
+    setCareerBase(null);
     setRecoveryError(false);
     clearControls();
     setTechnicalPause(false);
@@ -2795,6 +2814,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
   };
 
   const totalShards = missionShardTotal(game.shardBase, game.shards);
+  const careerScore = accountRun && careerBase !== null && careerBase > 0 ? careerTotal(careerBase, game.score) : null;
   const levelLabel = String(campaignLevel(game.sector));
   const sectorLabel = sectorInChapter(game.sector);
   // Show the active block during formations and the numbered boss during its encounter.
@@ -2899,7 +2919,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
         <header ref={hudRef} className="game-hud">
           <div className="hud-actions"><button className="game-control home-control" type="button" disabled={weaponBusy || rewardCards.length > 0 || weaponMenuOpen || weaponCountdown !== null || game.status === "loading" || game.status === "destroying"} onClick={() => { if (game.status === "game-over" || game.status === "victory") { goHome(); return; } homePromptWasPlayingRef.current = stateRef.current.status === "playing"; stateRef.current.status = "paused"; clearControls();
         musicRef.current?.pause(); void saveCombat().catch(() => setSaveNotice("Save not confirmed. Pending data will be retried.")); setGame({ ...stateRef.current }); setHomePrompt(true); }} aria-label={t("Go home")}><CockpitIcon kind="home" /></button></div>
-          <GameHudStats hearts={game.hearts} heartsHit={game.effects.some(effect => effect.target === "player" && effect.kind === "player-crash")} levelLabel={levelLabel} shards={totalShards} score={game.score} block={hudBlock} bossNumber={hudBoss} locale={locale}/>
+          <GameHudStats hearts={game.hearts} heartsHit={game.effects.some(effect => effect.target === "player" && effect.kind === "player-crash")} levelLabel={levelLabel} shards={totalShards} score={game.score} careerScore={careerScore} block={hudBlock} bossNumber={hudBoss} locale={locale}/>
           <button className="game-control pause-control" type="button" disabled={Boolean(bossSummary) || weaponBusy || rewardCards.length > 0 || weaponMenuOpen || weaponCountdown !== null || pauseLeaving || game.status === "loading" || game.status === "destroying" || game.status === "game-over" || game.status === "victory"} onClick={() => { if (pauseLeaveRef.current) return; if (game.status === "paused") { resumeWeaponSelection(); return; } stateRef.current.status = "paused"; clearControls(); musicRef.current?.pause(); void saveCombat().catch(() => setSaveNotice("Save not confirmed. Pending data will be retried.")); setGame({ ...stateRef.current }); }} aria-label={t(game.status === "paused" ? "Resume" : "Pause")}><CockpitIcon kind={game.status === "paused" ? "play" : "pause"} /></button>
         </header>
         <div className="game-label">{adminRunRef.current && <strong>{t("Admin center")} · </strong>}{t("LEVEL")} {levelLabel} <span>· <strong className="game-region-name">{localizedSectorName(locale, game.sector)}</strong> · {game.encounter === "normal" ? `${t("Block")} ${sectorLabel}/${BLOCKS_PER_CHAIN}` : game.encounter === "bonus" ? t("BONUS CHALLENGE") : t("CORE WARDEN")}</span></div>
@@ -2998,6 +3018,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
           <header className="mission-pause-heading">
             <p className="eyebrow">{t('Your mission')}</p>
             <h1 id="pause-settings-title">{t('MISSION PAUSED')}</h1>
+            {careerScore !== null && <p className="mission-pause-sector">{t("Career score")} {careerScore.toLocaleString(locale)} · {t("Score")} {game.score.toLocaleString(locale)}</p>}
             <p className="mission-pause-sector">{localizedSectorName(locale, game.sector)} <span>· {t("Level")} {levelLabel} · {game.encounter === "normal" ? `${t("Block")} ${sectorLabel}/${BLOCKS_PER_CHAIN}` : game.encounter === "bonus" ? t("Bonus round") : t("Boss")}</span></p>
           </header>
           {technicalPause && <p role="alert">{t("The mission was paused after a technical interruption. Try Resume to continue.")}</p>}
@@ -3023,6 +3044,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
             </header>
             <div className="game-over-details">
               <dl className="game-outcome-stats">
+                {careerScore !== null && <div style={{ gridColumn: "1 / -1" }}><dt>{t("Career score")}</dt><dd>{careerScore.toLocaleString(locale)}</dd></div>}
                 <div><dt>{t("Score")}</dt><dd>{game.score.toLocaleString(locale)}</dd></div>
                 <div><dt>{t("Destroyed")}</dt><dd>{game.destroyed.toLocaleString(locale)}</dd></div>
                 <div><dt>{t("Sector")}</dt><dd>{game.sector.toLocaleString(locale)}</dd></div>
