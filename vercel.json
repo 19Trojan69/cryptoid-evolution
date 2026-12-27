@@ -67,6 +67,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/guest-return-check-testnet-20261227": false,
       "codex/bonus-resume-dependencies-testnet-20261227": false,
       "codex/mission-finale-qa-testnet-20261227": false,
       "codex/career-hud-testnet-20261227": false,

@@ -1,0 +1,39 @@
+name: Isolated Testnet guest return timing
+on:
+  push:
+    branches: [codex/guest-return-check-testnet-20261227]
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [original, layout]
+    env:
+      PROBE: ${{ matrix.variant }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Install pinned Chromium in disposable runner
+        working-directory: frontend
+        run: |
+          npm ci --include=optional --ignore-scripts --no-audit --no-fund
+          node --test scripts/prepare-browser-apt.test.mjs
+          sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT "$(command -v node)" scripts/prepare-browser-apt.mjs --sources-directory /etc/apt/sources.list.d
+          npx playwright install --with-deps chromium
+      - name: Observe guest pause timing on loopback
+        run: node --experimental-strip-types frontend/scripts/return-probe.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: guest-return-${{ matrix.variant }}
+          path: return-probe.json
+          if-no-files-found: error
+          retention-days: 7
