@@ -99,3 +99,16 @@ test('Mainnet fixture keeps its existing separate score submission', async () =>
   assert.equal((await f.call('/score', f.final)).status, 200);
   assert.equal(f.user.careerScoreByNetwork.mainnet, 200000);
 });
+
+test('a missing snapshot cannot consume bonus 50 or prevent a valid retry', async () => {
+  const { call, event, writes, user } = fixture();
+  for (const save of [undefined, null, { score: event.save.score }]) {
+    const incomplete = await call('/event', { ...event, save });
+    assert.equal(incomplete.status, 400);
+    assert.equal(incomplete.data.reason, 'schema');
+  }
+  assert.equal(writes.length, 0);
+  assert.equal((await call('/event', event)).data.awarded, true);
+  assert.equal(writes.length, 1);
+  assert.equal(user.careerScoreByNetwork.testnet, 200000);
+});

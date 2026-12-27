@@ -58,7 +58,7 @@ export default function mountRewardEndpoints(router: Router) {
 
     const key = event.kind === "block" ? `block:${event.stage}` : `${event.kind}:${event.level}`;
     const snapshot = event.save === undefined ? null : readSnapshot(event.save);
-    if (event.save !== undefined && !snapshot) return res.status(400).json({ error: "invalid_save", reason: "schema" });
+    if ((finalBonus || event.save !== undefined) && !snapshot) return res.status(400).json({ error: "invalid_save", reason: "schema" });
     const scoreWithinTime = !snapshot || validRunScore(snapshot.score - (run.scoreBase || 0), run.startedAt, now);
     if (!scoreWithinTime && !req.testnetSave) return res.status(400).json({ error: "invalid_save", reason: "score_budget" });
     if (snapshot && (snapshot.shards < (run.shardsBase || 0) || snapshot.shards - (run.shardsBase || 0) > 100 + (now - run.startedAt) / 1000 * 100)) return res.status(400).json({ error: "invalid_save" });
