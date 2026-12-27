@@ -83,7 +83,7 @@
     "Genesis, hủy lệnh sơ tán.",
     "Máy phát của Drelvorn đã ngừng hoạt động.",
     "Nhân viên trực đã khóa cửa các hầm trú ẩn.",
-    "Gia đình các thủy thủ đoàn đều ở bên trong và đã được kiểm đếm đầy đủ.",
+    "Gia đình các thủy thủ trong đoàn tàu đều ở bên trong, không thiếu ai.",
     "Ấn tín bị đánh cắp đã bị vô hiệu hóa.",
     "Một sổ đăng ký thuộc địa khiến lệnh giả vượt qua mọi khâu kiểm tra.",
     "Chính sổ đó ghi rằng các hầm trú ẩn trống.",
@@ -176,8 +176,8 @@
     "Xác nhận tiếp xúc.",
     "Keldrava…",
     "Cây Cầu Bóng Tối.",
-    "Trước kia các thuộc địa giao hàng trong khoang điều áp của nó.",
-    "Giờ một khoang đóng dấu biên nhận, khoang kia lấy thùng hàng.",
+    "Trước kia, các đội của thuộc địa giao hàng trong khoang điều áp của nó.",
+    "Giờ một khoang cấp biên nhận đã đóng dấu, khoang kia lấy thùng hàng.",
     "Chúng ta thấy các công-ten-nơ mất tích qua cửa bảo trì.",
     "Mở đường…",
     "để thu hồi hàng."
@@ -543,10 +543,10 @@
     "Địa điểm đến nhận được một biên nhận giao hàng có chữ ký trong khi con tàu vẫn còn đang bay."
   ],
   "level-25": [
-    "Phi công chở hàng mở máy quay của mình trên một kho đầy hàng.",
-    "Trạm nhận có biên lai cho mỗi thùng.",
+    "Phi công tàu hàng bật máy quay cho thấy khoang chứa đầy nhu yếu phẩm.",
+    "Trạm nhận có phiếu nhận hàng cho từng thùng.",
     "Chúng tôi yêu cầu cả hai đầu giữ lại tin nhắn.",
-    "Theo dõi hóa đơn gửi đến người gửi nó và chúng ta sẽ chuyển con tàu về đồn."
+    "Hãy truy tìm người gửi phiếu nhận hàng, rồi chúng tôi sẽ cho tàu hàng quay lại trạm."
   ],
   "thervoss": [
     "Có Thevros, kẻ trộm xác nhận.",
@@ -639,9 +639,9 @@
   ],
   "varnokh-outro": [
     "Các trạm nghe được những lời cảnh báo không bao giờ qua được.",
-    "Một số báo cáo cho biết những người không có định cư đã nhận lệnh hàng hóa sau khi tên của họ xuất hiện tại một cuộc đấu giá.",
+    "Vài trạm báo tên những người định cư vắng mặt xuất hiện ở một cuộc đấu giá, rồi trên lệnh vận chuyển hàng.",
     "Những người định cư đã đưa ra những ghi chép ban đầu.",
-    "Họ muốn xem ai đã liệt kê chúng để bán."
+    "Họ muốn biết ai đã rao bán họ."
   ],
   "level-30": [
     "Những người định cư còn nhớ đã ký tên lên hạm đội đã đưa họ về nhà mới.",
@@ -1025,47 +1025,47 @@
     "Bảo vệ những bản gốc còn lại trước khi Zhavrek nhảy."
   ],
   "zhavrek-outro": [
-    "Xưởng đóng tàu đã kiểm tra bản gốc trái với lệnh làm việc của nó.",
+    "Xưởng đóng tàu đã đối chiếu bản gốc với các lệnh công việc.",
     "Đội cứu trợ lại sở hữu hàng hóa của họ ở hai bên biên giới.",
-    "Bản ghi chuyến hàng cho thấy có một nơi ẩn náu ở cuối cùng.",
-    "Hạm đội Bóng tối đã chuyển nó chỉ là ghi âm tấn công."
+    "Nhật ký ghi nơi trú ẩn sau trạm chuyển tiếp cuối còn hoạt động.",
+    "Hạm đội Bóng tối chỉ chuyển cho nơi trú ẩn ấy các bản ghi về những cuộc tấn công."
   ],
   "level-49": [
-    "Nơi ẩn náu đã trả lời tần số cấp cứu cũ của chúng tôi.",
-    "Người dân ở đó được báo là toàn bộ mạng lưới đã bật lên.",
+    "Nơi trú ẩn đã hồi đáp trên tần số cấp cứu cũ của chúng tôi.",
+    "Cư dân ở đó được báo rằng cả mạng lưới đã quay sang chống lại họ.",
     "Chúng tôi đề nghị nối máy với trạm mà họ chọn.",
-    "Họ yêu cầu đội sửa chữa ở vòng ngoài Genesis.",
+    "Họ muốn nói chuyện với đội sửa chữa trên vành đai ngoài của Genesis.",
     "Giữ đường đó trống."
   ],
   "vorthaz": [
     "Đã xác nhận tiếp xúc.",
-    "Vorthaz, người tháo gỡ cuối cùng.",
+    "Vorthaz, Kẻ Cô Lập Cuối Cùng.",
     "Nó từng bảo vệ nơi ẩn náu sau một cuộc chiến tranh kéo dài.",
     "Bây giờ nó chặn cửa sổ vào mạng lưới và lấp đầy chúng bằng những bản phát sóng đã được chọn.",
-    "Dân làng muốn nghe bên kia bức tường.",
-    "Tạo khoảng trống cho ăng ten của chúng để hoạt động."
+    "Cư dân muốn nghe âm thanh từ bên kia bức tường.",
+    "Hãy dọn chỗ để họ kích hoạt ăng-ten riêng."
   ],
   "vorthaz-outro": [
-    "Nơi ẩn náu đặt ăng ten của riêng mình lên radio.",
-    "Phi hành đoàn ngoài vòng pháp luật đã trả lời bằng tên.",
-    "Rồi cả hai trạm đều thấy cùng một lệnh trong sổ địa phương.",
-    "Một con tàu ở trung tâm muốn mọi người có quyền tự do để nhận một bộ sưu tập.",
-    "Nơi ẩn náu đã gửi cho chúng ta nguồn gốc của chỉ huy."
+    "Nơi trú ẩn đã bắt đầu phát sóng bằng ăng-ten riêng.",
+    "Đội ở vành đai ngoài đã đáp lời và xưng tên.",
+    "Rồi cả hai trạm đều thấy cùng một lệnh xuất hiện trong sổ cái cục bộ của mình.",
+    "Một tàu ở vùng lõi muốn mọi nút tự do cùng chấp nhận một sổ đăng ký chính duy nhất.",
+    "Nơi trú ẩn đã gửi cho chúng ta thông tin về nơi phát lệnh."
   ],
   "level-50": [
     "Các trạm đang giữ hồ sơ của riêng họ.",
-    "Genesis đã nhận cuộc gọi đầu tiên của đội sửa chữa.",
-    "Nơi ẩn náu có nhật ký riêng của nó.",
-    "Drazevorn yêu cầu họ đầu hàng cả hai vào sổ ghi danh của ông ta.",
+    "Genesis lưu lại cuộc gọi đầu tiên của đội sửa chữa.",
+    "Nơi trú ẩn có nhật ký riêng ghi lại lời đáp.",
+    "Drazevorn đòi họ nộp cả hai bản ghi vào sổ đăng ký của hắn.",
     "Họ đã mở đường dây độc lập cho nhau.",
     "Bay vào lõi, phi công.",
-    "Giữ những đường đó trong tầm tay."
+    "Giữ các đường dây đó trong tầm liên lạc."
   ],
   "drazevorn": [
     "Đã xác nhận tiếp xúc.",
     "Drazevorn, Chúa tể của sự thật giả.",
-    "Những cỗ tàu của ông mang theo tên trộm, sử ký giả, và bằng chứng được giấu trong những chiếc tàu chúng tôi đã dừng lại.",
-    "Ông ta vừa đánh dấu hệ thống tiếp âm Genesis.",
+    "Trên boong tàu hắn có những cái tên bị đánh cắp, sử liệu giả và bằng chứng do các tàu ta chặn lại cất giấu.",
+    "Hắn vừa ghi trạm tiếp sóng Genesis đã im tiếng.",
     "Tôi có thể nghe thấy tiếng đoàn sửa chữa ở đường dây bên kia.",
     "Cứ để họ nói tiếp đi, phi công.",
     "Hãy tấn công lò phản ứng của Drazevorn."

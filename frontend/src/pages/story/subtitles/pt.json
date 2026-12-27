@@ -55,7 +55,7 @@
     "Piloto, o retransmissor de Korvessa caiu.",
     "O cargueiro da frente acendeu as luzes de carga.",
     "A tripulação está a assinalar uma passagem entre os destroços.",
-    "Estou a orientar a entrada do comboio, uma nave de cada vez.",
+    "Chamo as naves do comboio a entrar, uma de cada vez.",
     "Duas já responderam.",
     "Mantém a rota livre para as restantes, piloto.",
     "Quero ouvir a última tripulação responder."
@@ -176,8 +176,8 @@
     "Contato confirmado.",
     "Keldrava…",
     "a Ponte das Sombras.",
-    "As colônias trocavam cargas dentro de suas eclusas.",
-    "Um compartimento carimba o recibo, o outro leva o caixote.",
+    "As tripulações das colônias transferiam a carga nas eclusas da nave.",
+    "Agora um compartimento emite um recibo carimbado e outro recolhe a caixa.",
     "Vemos os contêineres perdidos pela escotilha de manutenção.",
     "Abra caminho…",
     "para recuperar a carga."
@@ -543,10 +543,10 @@
     "O destino recebeu um recibo de entrega assinado enquanto o cargueiro ainda estava em voo."
   ],
   "level-25": [
-    "O piloto do cargueiro abriu a câmara num porão cheio de mantimentos.",
+    "O piloto do cargueiro mostrou pela câmera o porão cheio de mantimentos.",
     "A estação receptora tem um recibo de cada caixa.",
-    "Pedimos a ambas as extremidades para guardarem as mensagens.",
-    "Rastreie o recibo até ao remetente e voltamos ao cargueiro em direcção à estação."
+    "Pedimos às duas partes que guardassem as mensagens.",
+    "Rastreie o recibo até o remetente. Vamos redirecionar o cargueiro para a estação."
   ],
   "thervoss": [
     "Há o Thervoss, o Ladrão da Confirmação.",
@@ -639,7 +639,7 @@
   ],
   "varnokh-outro": [
     "As estações estão a ouvir avisos que nunca conseguiram passar.",
-    "Vários relatos de que os colonos ausentes apareceram em encomendas de carga depois de seus nomes aparecerem em um leilão.",
+    "Várias estações viram nomes de colonos ausentes em ordens de carga após o leilão desses nomes.",
     "Os colonos apresentaram os seus registos originais.",
     "Querem ver quem os listou à venda."
   ],
@@ -1028,14 +1028,14 @@
     "O estaleiro verificou os originais com base nas suas ordens de trabalho.",
     "As tripulações de socorro possuem novamente a sua carga em ambos os lados da fronteira.",
     "O registo de embarque mostra um refúgio depois do último relé em funcionamento.",
-    "A frota das sombras tem estado a reencaminhá-la apenas com gravações de ataques."
+    "A frota das sombras só encaminhou gravações de ataques ao refúgio."
   ],
   "level-49": [
-    "O refúgio respondeu à nossa antiga frequência de socorro.",
-    "Disseram aos seus residentes que toda a rede os tinha ligado.",
-    "Oferecêmo-nos a colocá-los numa linha com uma estação que eles escolheram.",
+    "O refúgio respondeu na nossa antiga frequência de socorro.",
+    "Disseram aos habitantes que toda a rede se tinha virado contra eles.",
+    "Oferecemo-nos para os pôr em contacto com uma estação à sua escolha.",
     "Eles pediram a equipe de reparos no anel externo de Gênesis.",
-    "Mantenham o caminho livre."
+    "Mantém essa rota livre."
   ],
   "vorthaz": [
     "Contato confirmado.",
@@ -1043,11 +1043,11 @@
     "Uma vez guardou o refúgio depois de uma longa guerra.",
     "Agora bloqueia as janelas para a rede e enche-as com transmissões escolhidas.",
     "Os residentes querem ouvir além da parede.",
-    "Abram espaço para a sua própria antena para se ligarem."
+    "Abre espaço para poderem ativar a sua própria antena."
   ],
   "vorthaz-outro": [
-    "O refúgio colocou sua própria antena no rádio.",
-    "A tripulação do ringue respondeu pelo nome.",
+    "O refúgio começou a transmitir com a sua própria antena.",
+    "A equipa do anel exterior identificou-se pelo nome.",
     "Então ambas as estações viram o mesmo comando aparecer em seus livros de contabilidade locais.",
     "Uma nave no núcleo quer que cada nó livre aceite um registro mestre.",
     "O refúgio enviou-nos a origem do comando."
@@ -1055,24 +1055,24 @@
   "level-50": [
     "As estações estão a manter os seus próprios registos.",
     "O Genesis tem a primeira chamada da equipa de reparação.",
-    "O refúgio tem o seu próprio diário de respostas.",
-    "Drazevorn pede-lhes que se rendam ao registo.",
+    "O refúgio tem o seu próprio registo da resposta.",
+    "Drazevorn exige as duas gravações para o seu registo.",
     "Abriram linhas independentes umas para as outras.",
-    "Voa para o núcleo, Pilot.",
-    "Mantenha essas linhas ao alcance."
+    "Voa para o núcleo, piloto.",
+    "Mantém essas linhas ao alcance."
   ],
   "drazevorn": [
     "Contato confirmado.",
     "Drazevorn, o Senhor da Verdade Falsa.",
-    "Os seus baralhos têm nomes roubados, falsas crônicas e provas escondidas pelas naves que parámos.",
-    "Ele acabou de marcar o relé Genesis em silêncio.",
+    "Nos seus conveses há nomes roubados, crónicas falsas e provas escondidas pelas naves que detivemos.",
+    "Marcou o retransmissor de Genesis como silencioso.",
     "Consigo ouvir a equipa de reparação na outra linha.",
-    "Deixa-os continuar a falar, Pilot.",
-    "Acerte no reactor do Drazevorn."
+    "Deixa-os continuar a falar, piloto.",
+    "Atinge o reator de Drazevorn."
   ],
   "drazevorn-outro": [
     "O registo do Drazevorn parou de responder.",
-    "As colónias estão a verificar os registos originais juntos.",
+    "As colónias conferem juntas os registos originais.",
     "O Genesis encontrou a primeira chamada da equipa de reparação do anel exterior.",
     "O refúgio tem sua própria gravação da resposta.",
     "Ouve um momento.",
@@ -1080,12 +1080,12 @@
     "Ainda há diferenças para resolver.",
     "Cada estação pode falar por si mesma agora.",
     "Uma voz acabou de chegar da Terra.",
-    "Genesis retransmissão, aqui é a Terra.",
+    "Retransmissor de Genesis, aqui é a Terra.",
     "Ouvimos-te claramente.",
     "A equipa de reparação está a responder.",
     "Estão a pedir à Terra para manter o canal aberto para as estações mais distantes.",
-    "Deixe o canal livre, piloto.",
+    "Mantém o canal livre, piloto.",
     "As naves seguintes estão a pedir permissão para partir em missões de exploração.",
-    "Quando a primeira nave passar pelo ringue, quero saber para onde vai a tripulação."
+    "Quando a primeira nave passar o anel, quero ouvir para onde vai a tripulação."
   ]
 }

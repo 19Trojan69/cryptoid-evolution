@@ -177,7 +177,7 @@
     "Keldrava …",
     "die Schattenbrücke.",
     "Früher übergaben die Koloniecrews Fracht in ihren Schleusen.",
-    "Eine Bucht stempelt die Quittung, die andere nimmt die Kiste.",
+    "Eine Bucht gibt die gestempelte Quittung aus, die andere nimmt die Kiste.",
     "Durch die Wartungsluke sehen wir die vermissten Container.",
     "Mach den Weg frei …",
     "für die Bergung."
@@ -543,7 +543,7 @@
     "Am Ziel ging eine unterschriebene Empfangsbestätigung ein, während der Frachter noch unterwegs war."
   ],
   "level-25": [
-    "Der Frachterpilot hat seinen vollen Laderaum per Kamera gezeigt.",
+    "Der Frachterpilot hat uns per Kamera den Laderaum voller Vorräte gezeigt.",
     "Die Zielstation hat eine Quittung für jede Kiste.",
     "Wir haben beide Seiten gebeten, ihre Nachrichten zu behalten.",
     "Verfolge die Quittung zu ihrem Absender, während wir den Frachter zurück zur Station leiten."
@@ -639,7 +639,7 @@
   ],
   "varnokh-outro": [
     "Die Stationen hören Warnungen, die bisher nie ankamen.",
-    "Mehrere melden Frachtaufträge auf die Namen abgereister Siedler, nachdem diese Namen in einer Auktion aufgetaucht waren.",
+    "Mehrere Stationen melden Namen abwesender Siedler erst bei einer Auktion, dann auf Frachtaufträgen.",
     "Die Siedler haben ihre Originalunterlagen vorgelegt.",
     "Sie wollen wissen, wer sie zum Verkauf gestellt hat."
   ],
@@ -1043,11 +1043,11 @@
     "Er bewachte den Zufluchtsort nach einem langen Krieg.",
     "Jetzt schließt er die Fenster zum Netzwerk und lässt nur ausgewählte Meldungen durch.",
     "Die Bewohner wollen hören, was jenseits der Mauer geschieht.",
-    "Gib ihrer eigenen Antenne Raum, auf Sendung zu gehen."
+    "Mach den Weg frei, damit ihre eigene Antenne auf Sendung geht."
   ],
   "vorthaz-outro": [
     "Der Zufluchtsort ist mit seiner eigenen Antenne auf Sendung.",
-    "Der Trupp vom Außenring antwortete mit seinem Namen.",
+    "Die Leute vom Außenring meldeten sich mit Namen.",
     "Dann erschien auf beiden Stationen derselbe Befehl in den lokalen Registern.",
     "Ein Schiff im Kern verlangt, dass alle freien Knoten ein einziges Hauptregister akzeptieren.",
     "Der Zufluchtsort hat uns die Quelle des Befehls geschickt."
@@ -1067,7 +1067,7 @@
     "Auf seinen Decks liegen gestohlene Namen, gefälschte Chroniken und die Beweise, die die besiegten Schiffe verbargen.",
     "Er hat das Genesis-Relais gerade als stumm eingetragen.",
     "Auf der anderen Leitung höre ich den Reparaturtrupp.",
-    "Lass ihn weiterreden, Pilot.",
+    "Lass den Trupp weiterreden, Pilot.",
     "Triff Drazevorns Reaktor."
   ],
   "drazevorn-outro": [

@@ -543,10 +543,10 @@
     "Cieľ dostal podpísaný dodací list, kým nákladná loď bola ešte v lete."
   ],
   "level-25": [
-    "Pilot lode otvoril svoju kameru na sklade plnom zásob.",
+    "Pilot nákladnej lode nám cez kameru ukázal nákladný priestor plný zásob.",
     "Prijímacia stanica má potvrdenku pre každú debnu.",
-    "Požiadali sme o oba konce, aby sme si nechali ich odkazy.",
-    "Vystopujte potvrdenku odosielateľovi a otočíme nákladnú loď späť na stanicu."
+    "Požiadali sme obe strany, aby si uchovali svoje správy.",
+    "Zisti, kto poslal potvrdenku, a my otočíme nákladnú loď späť k stanici."
   ],
   "thervoss": [
     "Je tu Thervoss, zlodej potvrdenia.",
@@ -639,9 +639,9 @@
   ],
   "varnokh-outro": [
     "Stanice počujú varovania, ktoré nikdy neprešli.",
-    "Niekoľko správ, že neprítomní osadníci sa objavili na objednávke nákladu po tom, čo sa ich mená objavili na aukcii.",
+    "Viac staníc hlási, že mená neprítomných osadníkov sa z aukcie dostali na prepravné príkazy.",
     "Osadníci prišli s pôvodnými záznamami.",
-    "Chcú vidieť, kto ich napísal na predaj."
+    "Chcú vedieť, kto ich ponúkol na predaj."
   ],
   "level-30": [
     "Osadníci si pamätajú, že sa prihlásili na palubu flotily, ktorá ich odviezla do svojich nových domovov.",
@@ -1025,67 +1025,67 @@
     "Zabezpečte zvyšné originály pred Žavrekom."
   ],
   "zhavrek-outro": [
-    "Lodenica skontrolovala originály proti svojim pracovným príkazom.",
+    "Lodenica porovnala originály so svojimi pracovnými príkazmi.",
     "Posádky núdzovej pomoci opäť vlastnia svoj náklad na oboch stranách hranice.",
-    "Záznam o zásielke ukazuje útočisko za posledným funkčným štaftom.",
-    "Tieňová flotila ho posielala len nahrávky útokov."
+    "Záznam o zásielke ukazuje útočisko za posledným funkčným retranslátorom.",
+    "Tieňová flotila tam preposielala iba nahrávky útokov."
   ],
   "level-49": [
-    "Útočisko reagovalo na našu starú tieseň.",
+    "Z útočiska odpovedali na našej starej tiesňovej frekvencii.",
     "Jeho obyvatelia boli informovaní, že celá sieť sa obrátila proti nim.",
-    "Ponúkli sme im, že ich dáme do radu so stanicou, ktorú si vyberú.",
-    "Požiadali o opravu posádky na vonkajšom prsteni Genezis.",
-    "Udržujte tú cestu čistú."
+    "Ponúkli sme im spojenie so stanicou podľa ich výberu.",
+    "Požiadali o spojenie s opravárskym tímom na vonkajšom prstenci Genesis.",
+    "Udržuj tú trasu voľnú."
   ],
   "vorthaz": [
     "Kontakt potvrdený.",
-    "Vorthaz, posledný izolator.",
-    "Raz strážila útočisko po dlhej vojne.",
-    "Teraz zablokuje okná na sieť a naplní ich vybranými vysielaním.",
-    "Obyvatelia chcú počuť za múrom.",
-    "Urobiť priestor pre ich vlastné antény prísť online."
+    "Vorthaz, posledný izolátor.",
+    "Kedysi po dlhej vojne strážil útočisko.",
+    "Teraz blokuje okná útočiska do siete a zapĺňa ich vybranými prenosmi.",
+    "Obyvatelia chcú počuť, čo sa deje za múrom.",
+    "Uvoľni priestor, aby mohli zapojiť vlastnú anténu."
   ],
   "vorthaz-outro": [
-    "Útočisko dalo svoju vlastnú anténu do rádia.",
-    "Posádka zvonka odpovedala menom.",
+    "Z útočiska začali vysielať vlastnou anténou.",
+    "Tím z vonkajšieho prstenca sa ohlásil menom.",
     "Potom obe stanice videli, že sa v ich miestnych účtovných knihách objavil rovnaký príkaz.",
-    "Loď v jadre chce každý voľný uzol prijať jeden hlavný register.",
-    "Útočisko nám poslalo pôvod velenia."
+    "Loď v jadre chce, aby každý nezávislý uzol prijal jeden hlavný register.",
+    "Z útočiska nám poslali údaj o pôvode príkazu."
   ],
   "level-50": [
     "Stanice si vedú svoje vlastné záznamy.",
     "Genesis má prvý hovor opravárov.",
     "Útočisko má svoj vlastný záznam odpovede.",
-    "Drazevorn ich žiada, aby sa vzdali jeho pokladne.",
+    "Drazevorn žiada, aby oba záznamy odovzdali do jeho registra.",
     "Otvorili si navzájom nezávislé linky.",
-    "Let do jadra, Pilot.",
-    "Držte tie čiary na dosah."
+    "Vleť do jadra, pilot.",
+    "Udržuj tieto spojenia v dosahu."
   ],
   "drazevorn": [
     "Kontakt potvrdený.",
-    "Drazivorn, Pán falošnej pravdy.",
+    "Drazevorn, Pán falošnej pravdy.",
     "Jeho paluby nesú ukradnuté mená, falošné kroniky a dôkazy skryté loďami, ktoré sme zastavili.",
-    "Práve označil Genezis za mlčanlivú.",
+    "Práve zapísal, že retranslátor Genesis nevysiela.",
     "Počujem opravársku posádku na druhej linke.",
     "Nech hovoria ďalej, Pilot.",
-    "Zrazil Drazevornov reaktor."
+    "Zasiahni Drazevornov reaktor."
   ],
   "drazevorn-outro": [
     "Drazevornov register prestal odpovedať.",
     "Kolónie spolu kontrolujú pôvodné záznamy.",
-    "Genesis našla prvý hovor opravárenskej posádky z vonkajšieho kruhu.",
-    "Útočisko má svoj vlastný záznam odpovede.",
-    "Počúvaj na chvíľu.",
+    "Na Genesis našli prvé volanie opravárskeho tímu z vonkajšieho prstenca.",
+    "Útočisko má vlastnú nahrávku odpovede.",
+    "Chvíľu počúvaj.",
     "Stanice hrajú obe nahrávky cez otvorený kanál.",
-    "Stále je tu ešte veľa rozdielov, ktoré treba vyriešiť.",
-    "Každá stanica môže hovoriť sama za seba.",
+    "Ešte sú tu rozdiely, ktoré treba vyriešiť.",
+    "Teraz môže každá stanica hovoriť sama za seba.",
     "Práve prišiel hlas zo Zeme.",
-    "Genesis relé, tu Zem.",
+    "Retranslátor Genesis, tu Zem.",
     "Počujeme ťa jasne.",
     "Opravárska posádka už odpovedá.",
-    "Žiadajú Zem, aby udržala kanál otvorený pre stanice ďalej.",
+    "Žiadajú Zem, aby nechala kanál otvorený pre vzdialenejšie stanice.",
     "Nechaj kanál voľný, pilot.",
     "Ďalšie lode žiadajú povolenie na odchod na prieskumné misie.",
-    "Keď prvá loď prejde prsteňom, chcem počuť kam jej posádka ide."
+    "Keď prvá loď minie prstenec, chcem počuť, kam smeruje jej posádka."
   ]
 }

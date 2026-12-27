@@ -46,6 +46,22 @@ export default function mountLeaderboardEndpoints(router: Router) {
     let run;
     try { run = await restoreScoreRun(req); }
     catch { return res.status(503).json({ error: "Could not restore active run" }); }
+    // Current clients still submit /score after the victory dialog. The final
+    // Testnet bonus already banked that run. Only acknowledge its exact receipt.
+    if (uid && final && req.body?.finished === true && typeof req.body.runId === "string" && rewardNetwork(req) === "testnet") {
+      const network = "testnet";
+      try {
+        const saved = await req.app.locals.userCollection.findOne({ uid }, { projection: {
+          [`playerByNetwork.${network}.lastFinishedRunId`]: 1, [`playerByNetwork.${network}.lastCampaignCredit`]: 1,
+          bestScore: 1, bestScoreV2: 1, [careerField(network)]: 1, [bestRunField(network)]: 1,
+        } });
+        const player = saved?.playerByNetwork?.[network], receipt = player?.lastCampaignCredit;
+        if (player?.lastFinishedRunId === req.body.runId && receipt?.runId === req.body.runId
+            && receipt.score === req.body.score && readSnapshot(req.body.save)?.score === receipt.score) {
+          return res.json({ bestScore: scoreValue(saved, receipt.rules, network), careerScore: careerValue(saved, network), bestRun: bestRunValue(saved, network) });
+        }
+      } catch { return res.status(503).json({ error: "Could not verify completed campaign" }); }
+    }
     if (!uid || !run || req.body?.runId !== run.id) return res.status(403).json({ error: "No active signed-in run" });
     const now = Date.now();
     const scoreWithinTime = validRunScore(req.body?.score - (run.scoreBase || 0), run.startedAt, now);

@@ -659,6 +659,19 @@ try {
       }) }));
     } finally { await closeContext(context); }
   });
+  if (!smoke && network === 'testnet' && profileFilter === 'portrait') {
+    const { inspectMission, inspectStarts } = await import('./mission-stability.mjs');
+    const { viewport, isMobile, hasTouch } = selectedProfiles[0];
+    const inspect = async (name, check) => browserScope(name, null, async scope => {
+      const context = await contextFor('hu-HU', { viewport, isMobile, hasTouch });
+      try {
+        report[name] = await check({ context, boot, engine, origin, phase: value => scope.setPhase(value) });
+        save();
+      } finally { await closeContext(context); }
+    });
+    await inspect('guestMission', inspectMission);
+    if (engine === 'webkit') await inspect('nativeAudioStarts', inspectStarts);
+  }
   for (const profile of selectedProfiles) for (const locale of selectedLocales) {
     const caseStarted = Date.now();
     const entry = { locale, profile: profile.name, startedAt: new Date(caseStarted).toISOString(), elapsedMs: null,
