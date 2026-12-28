@@ -17,7 +17,7 @@ export async function withBrowserHostDeadline(task, timeoutMs, label) {
 }
 
 /** One complete locale (or negative-control group), with its own browser. */
-export async function runBrowserLifecycle({ launch, run, cleanup, diagnose, onFailure, onPhase,
+export async function runBrowserLifecycle({ launch, run, cleanup, diagnose, onFailure, onPhase, flushFailure,
   timeoutMs = 180000, closeTimeoutMs = 10000, diagnosticTimeoutMs = 5000 }) {
   let browser, phase = 'browser-launch', closing = false, closeTask, termination, finished = false;
   const started = Date.now(), failures = [], watched = new WeakSet();
@@ -29,10 +29,21 @@ export async function runBrowserLifecycle({ launch, run, cleanup, diagnose, onFa
     // This callback must persist the failure before any request to a failed page.
     onFailure(error, evidence);
   };
-  const closeBrowser = () => {
+  const closeBrowser = (afterFailure = false) => {
     if (!closeTask) {
-      closing = true; setPhase('browser-close');
-      closeTask = withBrowserHostDeadline(() => browser?.close(), closeTimeoutMs, 'Browser close');
+      closing = true;
+      // The verdict has already been saved. A native trace needs the browser
+      // process until its stream closes. Share the existing teardown deadline,
+      // reserving at least one fifth for browser.close even if the stream hangs.
+      closeTask = withBrowserHostDeadline(async () => {
+        if (afterFailure && flushFailure && browser) {
+          try {
+            await withBrowserHostDeadline(flushFailure, Math.min(8000, Math.floor(closeTimeoutMs * .8)), 'Failure evidence');
+          } catch (error) { fail(error, 'diagnostic-error'); }
+        }
+        setPhase('browser-close');
+        await browser?.close();
+      }, closeTimeoutMs, 'Browser close');
     }
     return closeTask;
   };
@@ -40,7 +51,7 @@ export async function runBrowserLifecycle({ launch, run, cleanup, diagnose, onFa
     if (termination) return termination;
     fail(error, kind);
     termination = (async () => {
-      try { await closeBrowser(); }
+      try { await closeBrowser(true); }
       catch (closeError) { fail(closeError, 'browser-close-error'); }
       finally {
         // Never resume another locale with an abandoned evaluate/cleanup task.

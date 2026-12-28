@@ -97,6 +97,12 @@ async function browserScope(name, entry, run, { cleanup, diagnose } = {}) {
       fs.writeFileSync(path.join(output, 'progress.json.tmp'), JSON.stringify(progress) + '\n');
       fs.renameSync(path.join(output, 'progress.json.tmp'), path.join(output, 'progress.json'));
     },
+    flushFailure: async () => {
+      const diagnostic = activeLocaleDiagnostic;
+      if (!diagnostic?.evidence.trace.started) return;
+      await diagnostic.finish();
+      save();
+    },
     onFailure: (error, evidence) => {
       activeLocaleDiagnostic?.noteFailure(error);
       report.passed = report.profileMatrixPassed = report.all19LanguageMatrixPassed = false;
