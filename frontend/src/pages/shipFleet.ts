@@ -24,7 +24,8 @@ export const migrateLegacyTestnetShipSave = (storage: Pick<Storage, "getItem" | 
 export const shipStorageReady = (() => {
   if (typeof window === "undefined") return true;
   try {
-    window.localStorage.getItem("cryptoid_ship_fleet_v2");
+    // A denied balance read must never be treated as an empty guest inventory.
+    for (const key of legacyShipKeys) window.localStorage.getItem(shipSaveKey(key, shipSaveNetwork));
     window.sessionStorage.getItem("cryptoid_admin_preview");
     if (shipSaveNetwork === "testnet") migrateLegacyTestnetShipSave(window.localStorage);
     return true;

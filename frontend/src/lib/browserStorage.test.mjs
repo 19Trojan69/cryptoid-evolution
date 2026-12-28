@@ -52,3 +52,30 @@ test('dismissing the storage notice keeps the warning in the leave prompt withou
   assert.equal(hasStorageWarning(), false);
   assert.equal(storageLimited(), true);
 });
+
+test('unreadable inventory or interrupted legacy migration never opens a false empty Testnet profile', async t => {
+  const prior = globalThis.window;
+  t.after(() => { if (prior === undefined) delete globalThis.window; else globalThis.window = prior; });
+  const values = new Map([['cryptoid_shard_balance', '37'], ['cryptoid_shard_balance_mainnet', '18']]);
+  let deny = true, full = false;
+  globalThis.window = {
+    location: { hostname: 'isolated-testnet.example' },
+    sessionStorage: { getItem: () => null },
+    localStorage: {
+      getItem(key) {
+        if (deny && key === 'cryptoid_shard_balance_testnet') throw Error('denied');
+        return values.get(key) ?? null;
+      },
+      setItem(key, value) { if (full) throw Error('full'); values.set(key, value); },
+    },
+  };
+  assert.equal((await import('../pages/shipFleet.ts?denied')).shipStorageReady, false);
+  deny = false; full = true;
+  assert.equal((await import('../pages/shipFleet.ts?quota')).shipStorageReady, false);
+  assert.equal(values.get('cryptoid_shard_balance'), '37');
+  assert.equal(values.has('cryptoid_shard_balance_testnet'), false);
+  full = false;
+  assert.equal((await import('../pages/shipFleet.ts?retry')).shipStorageReady, true);
+  assert.equal(values.get('cryptoid_shard_balance_testnet'), '37');
+  assert.equal(values.get('cryptoid_shard_balance_mainnet'), '18');
+});
