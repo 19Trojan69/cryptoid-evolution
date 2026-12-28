@@ -145,6 +145,7 @@ test('home actions reach the existing game, ship shop, career, cards, feedback a
   const componentTypes=['./CinematicHome','./FeedbackHub','./PilotProfile','./Collection','../components/Header','../components/TermsDialog','./CareerDashboard','../components/QuickAccessMenu'];
   for(const name of componentTypes)imports[name]={default:Object.assign(()=>null,{displayName:name})};
   const storageApi={getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)};
+  imports['../lib/browserStorage.ts']={readPreference:storageApi.getItem,savePreference:storageApi.setItem};
   const Shop=component('./Shop.tsx',imports,{window:{location:{hostname:'testnet.local'}},localStorage:storageApi,sessionStorage:storageApi,document:{activeElement:null},HTMLElement:class{}});
   const render=()=>{cursor=0;return elements(Shop());};
   const find=(nodes,name)=>nodes.find(node=>node.type===imports[name].default);
