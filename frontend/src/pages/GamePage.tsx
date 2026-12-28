@@ -1,3 +1,4 @@
+import { readPreference, reportStorageFailure, savePreference, storageLimited } from "../lib/browserStorage.ts";
 import { combatCryptoid, combatTiming, combatEntryStage, combatAttackPattern, createCombatVariety, readCombatVariety, type CombatVarietyRuntime } from './combatVariety';
 import type { BonusRock, RockEffect } from './bonusRocks';
 import {CanvasEffectLayer,CanvasImpact,canvasEffectResources,releaseIdleCanvasEffects} from './CanvasEffects';
@@ -262,11 +263,12 @@ const TimedRing = ({ remainingMs, durationMs }: { remainingMs: number; durationM
 const createInitialState = (authenticated = false): GameState => ({ rocks: [], rockEffects: [], damageCount: 0, comboTotal: 0, bossHullLight: 0, combo: createDoubleKillCombo(), asteroids: [], bonusTargets: [], bonusHits: 0, bonusResult: "", chainBlocks: 0, chainResult: "", rewardNotice: "", boss: null, encounter: "normal", shots: [], enemyShots: [], player: { x: .5, y: shipStartHeight[readShipStart()] }, thrust: 0, effects: [], powerUps: [], powerUpTypes: [], pickupNotice: null, score: 0, shardBase: shardBalance(localStorage.getItem(SHARD_BALANCE_KEY)), shards: 0, hearts: 3, maxHearts: 3, projectileGuard: 0, shieldCharges: 0, shieldMs: 0, purchasedShieldMs: 0, shieldActive: true, overdriveMs: 0, overdriveTotalMs: POWER_UP_DURATION_MS, rapidFireMs: 0, rapidFireTotalMs: POWER_UP_DURATION_MS, empMs: 0, pendingStartPower: null, weaponLevel: 1, weaponSource: "standard", weaponCap: 1, paidWeaponLevel: 1, paidWeaponMs: 0, pickupWeaponLevel: 1, pickupWeaponMs: 0, unlockedWeapons: [1], weaponTimers: [0, 0, 0, 0, 0, 0], destroyed: 0, sector: 1, section: 1, phase: "SECTOR_INTRO", status: authenticated || sessionStorage.getItem(ADMIN_MODE_KEY) === "1" ? "loading" : "playing" });
 
 const readRecord = (key: string) => Number(window.localStorage.getItem(key) || 0);
-
 const saveRecords = (state: GameState) => {
-  window.localStorage.setItem(BEST_SCORE_KEY, String(Math.max(readRecord(BEST_SCORE_KEY), state.score)));
-  window.localStorage.setItem(HIGHEST_SECTOR_KEY, String(Math.max(readRecord(HIGHEST_SECTOR_KEY), state.sector)));
-  window.localStorage.setItem(TOTAL_DESTROYED_KEY, String(readRecord(TOTAL_DESTROYED_KEY) + state.destroyed));
+  try {
+    window.localStorage.setItem(BEST_SCORE_KEY, String(Math.max(readRecord(BEST_SCORE_KEY), state.score)));
+    window.localStorage.setItem(HIGHEST_SECTOR_KEY, String(Math.max(readRecord(HIGHEST_SECTOR_KEY), state.sector)));
+    window.localStorage.setItem(TOTAL_DESTROYED_KEY, String(readRecord(TOTAL_DESTROYED_KEY) + state.destroyed));
+  } catch { reportStorageFailure(); }
   // Shards are credited incrementally; records must never credit them again.
 };
 
@@ -604,20 +606,21 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
   const persistGuestShards = () => {
     const earned = stateRef.current.shards;
     const delta = uncreditedGuestShards(earned, guestCreditedShardsRef.current);
-    if (!delta || adminRunRef.current || scoreRunRef.current || stateRef.current.status === 'loading' || localStorage.getItem('cryptoid_pi_session')) return;
+    if (!delta || authenticated || adminRunRef.current || scoreRunRef.current || stateRef.current.status === 'loading') return;
     try {
+      if (localStorage.getItem('cryptoid_pi_session')) return;
       const total = shardBalance(localStorage.getItem(SHARD_BALANCE_KEY)) + delta;
       localStorage.setItem(SHARD_BALANCE_KEY, String(total));
       guestCreditedShardsRef.current = earned;
       stateRef.current.shardBase = missionShardBase(total, earned);
-    } catch { setSaveNotice('Save failed. Please retry.'); }
+    } catch { reportStorageFailure(); setSaveNotice('Save failed. Please retry.'); }
   };
   const pendingScoreRef = useRef<Promise<unknown> | null>(null);
-  const bestThisDeviceRef = useInitialRef(() => readRecord(BEST_SCORE_KEY));
+  const bestThisDeviceRef = useInitialRef(() => Number(readPreference(BEST_SCORE_KEY) || 0));
   const checkpointAtRef = useRef(0);
   const checkpointScoreRef = useRef(0);
   const [scoreSync, setScoreSync] = useState<"idle" | "saving" | "saved" | "failed">("idle");
-  const [musicEnabled] = useState(() => localStorage.getItem(MUSIC_STORAGE_KEY) !== "off");
+  const [musicEnabled] = useState(() => readPreference(MUSIC_STORAGE_KEY) !== "off");
   const [musicVolume, setMusicVolume] = useState(readMusicVolume);
   const [effectsVolume, setEffectsVolume] = useState(readEffectsVolume);
   useEffect(() => { resetAudioVolumeDefaults(); }, []);
@@ -696,7 +699,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
   const weaponMountedRef = useRef(true);
   useEffect(() => { weaponMountedRef.current = true; return () => { weaponMountedRef.current = false; }; }, []);
   useEffect(() => {
-    setAutoReload(parseAutoReload(localStorage.getItem(autoReloadKey(shipSaveNetwork, cardOwnerRef.current))));
+    setAutoReload(parseAutoReload(readPreference(autoReloadKey(shipSaveNetwork, cardOwnerRef.current))));
   }, [accountRun]);
   const changeAutoReload = (level: number, enabled: boolean) => {
     automaticStartRunRef.current = null;
@@ -1042,7 +1045,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
       combatSequenceRef.current = 0;
       stateRef.current.shardBase = adminRunRef.current ? 0 : missionShardBase(data.profile?.balance ?? profile?.balance ?? 0, data.checkpoint?.shards ?? 0);
       setAccountRun(!adminRunRef.current && Boolean(data.scoreRunId));
-      const reloadPreferences = parseAutoReload(localStorage.getItem(autoReloadKey(shipSaveNetwork, cardOwnerRef.current)));
+      const reloadPreferences = parseAutoReload(readPreference(autoReloadKey(shipSaveNetwork, cardOwnerRef.current)));
       autoReloadRef.current = reloadPreferences; setAutoReload(reloadPreferences);
       if (!adminRunRef.current && data.scoreRunId) {
         const inventory = refreshWeaponInventory().catch(() => false);
@@ -1246,8 +1249,8 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
     setScoreSync("saving");
     const body = { runId, score: state.score, finished: state.hearts <= 0 || state.sector === 500 && state.encounter === "bonus" && state.phase === "SECTOR_CLEAR", save: snapshotOf(state), powerActivationId: powerActivationId.current };
     pendingScoreRef.current = (saveQueueRef.current ? saveQueueRef.current.enqueue({ path: "/leaderboard/score", body }) : retrySave(() => axiosClient.post("/leaderboard/score", body)))
-      .then(() => setScoreSync("saved"))
-      .catch(() => setScoreSync("failed"));
+      .then(() => { if (stateRef.current === state) setScoreSync("saved"); })
+      .catch(() => { if (stateRef.current === state) setScoreSync("failed"); });
   };
 
   useEffect(() => {
@@ -1434,12 +1437,12 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
   const destroyBossRef = useRef(destroyBoss);
   destroyBossRef.current = destroyBoss;
   const changeEffectsVolume = (value: number) => {
-    localStorage.setItem(EFFECTS_VOLUME_KEY, String(value));
+    savePreference(EFFECTS_VOLUME_KEY, String(value));
     setEffectsVolume(value);
     soundRef.current?.setEffectsVolume(value);
   };
   const changeMusicVolume = (value: typeof musicVolume) => {
-    localStorage.setItem(MUSIC_VOLUME_KEY, String(value));
+    savePreference(MUSIC_VOLUME_KEY, String(value));
     setMusicVolume(value);
   };
 
@@ -2358,9 +2361,11 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
             return { progress: result.progress, notice: result.improved && result.medal ? `Bonus medals · ${result.medal}` : "" };
           }, { kind: "bonus", level: campaignLevel(state.sector), stage: state.sector, hits: state.bonusHits });
         }
-        if (!adminRunRef.current && !scoreRunRef.current && state.score > bestThisDeviceRef.current) {
+        if (!authenticated && !adminRunRef.current && !scoreRunRef.current && state.score > bestThisDeviceRef.current) {
           bestThisDeviceRef.current = state.score;
-          window.localStorage.setItem(BEST_SCORE_KEY, String(state.score));
+          try {
+            if (state.score > readRecord(BEST_SCORE_KEY)) window.localStorage.setItem(BEST_SCORE_KEY, String(state.score));
+          } catch { reportStorageFailure(); }
         }
         if (scoreRunRef.current && state.score > checkpointScoreRef.current && elapsedRef.current - checkpointAtRef.current >= 30_000) {
           const runId = scoreRunRef.current;
@@ -2565,7 +2570,12 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
     if (homePromptWasPlayingRef.current) resumeWeaponSelection();
   };
   const pauseVisible = game.status === "paused" && !bossSummary && !rewardCards.length && !weaponMenuOpen && weaponCountdown === null;
-  useModalNavigation(homePrompt ? "leave" : weaponMenuOpen ? "weapons" : pauseVisible ? "pause" : null, () => {
+  // A failed server submission can only survive navigation if this exact
+  // score is still backed up. Otherwise keep the retry and its queue alive.
+  const holdResult = accountRun && (scoreSync === "saving" || scoreSync === "failed")
+    && !saveQueueRef.current?.hasDurableScore();
+  useModalNavigation(holdResult ? "unsaved-result" : homePrompt ? "leave" : weaponMenuOpen ? "weapons" : pauseVisible ? "pause" : null, () => {
+    if (holdResult) return;
     if (pauseLeaving || saveRetrying || weaponBusy || weaponShopPaymentBusy || activationRef.current) return;
     if (homePrompt) closeHomePrompt();
     else resumeWeaponSelection();
@@ -2758,7 +2768,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
   const goHome = () => {
     persistGuestShards();
     if (!recordsSavedRef.current) {
-      if (!adminRunRef.current && !scoreRunRef.current) saveRecords(stateRef.current);
+      if (!authenticated && !adminRunRef.current && !scoreRunRef.current) saveRecords(stateRef.current);
       recordsSavedRef.current = true;
       submitScore(stateRef.current);
     }
@@ -2868,11 +2878,13 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
     } finally { setSaveRetrying(false); }
   };
   const scoreSyncStatus = scoreSync !== "idle" && <p role="status">{accountRun
-    ? scoreSync === "saving" ? t("Saving game…") : scoreSync === "saved" ? t("Game saved.") : t("Save not confirmed. Pending data will be retried.")
+    ? scoreSync === "saving" ? t("Saving game…") : scoreSync === "saved" ? t("Game saved.") : holdResult ? t("Save not confirmed. Check your connection and sign-in.") : t("Save not confirmed. Pending data will be retried.")
     : t(scoreSync === "saving" ? "Saving personal best…" : scoreSync === "saved" ? "Personal best saved." : "Could not sync personal best. Local best is saved.")}
     {accountRun && scoreSync === "failed" && <button className="text-button" type="button" onClick={() => {
       setScoreSync("saving");
-      void saveQueueRef.current?.recover().then(() => { setScoreSync("saved"); setSaveNotice("Game saved."); }).catch(() => setScoreSync("failed"));
+      pendingScoreRef.current = saveQueueRef.current?.recover().then(() => {
+        setScoreSync("saved"); setSaveNotice("Game saved.");
+      }).catch(() => setScoreSync("failed")) ?? null;
     }}>{t("Retry save")}</button>}</p>;
 
   const briefingBoss = story ? storyScenes[story].boss : undefined;
@@ -2917,7 +2929,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
         <Starfield sector={game.sector} player={game.player} paused={briefingVisible || game.status !== "playing"} showNebula={game.encounter === "boss-fight"} />
         <SectorBackdrop sector={game.sector} player={game.player} paused={briefingVisible || game.status !== "playing"} />
         <header ref={hudRef} className="game-hud">
-          <div className="hud-actions"><button className="game-control home-control" type="button" disabled={weaponBusy || rewardCards.length > 0 || weaponMenuOpen || weaponCountdown !== null || game.status === "loading" || game.status === "destroying"} onClick={() => { if (game.status === "game-over" || game.status === "victory") { goHome(); return; } homePromptWasPlayingRef.current = stateRef.current.status === "playing"; stateRef.current.status = "paused"; clearControls();
+          <div className="hud-actions"><button className="game-control home-control" type="button" disabled={holdResult || weaponBusy || rewardCards.length > 0 || weaponMenuOpen || weaponCountdown !== null || game.status === "loading" || game.status === "destroying"} onClick={() => { if (game.status === "game-over" || game.status === "victory") { goHome(); return; } homePromptWasPlayingRef.current = stateRef.current.status === "playing"; stateRef.current.status = "paused"; clearControls();
         musicRef.current?.pause(); void saveCombat().catch(() => setSaveNotice("Save not confirmed. Pending data will be retried.")); setGame({ ...stateRef.current }); setHomePrompt(true); }} aria-label={t("Go home")}><CockpitIcon kind="home" /></button></div>
           <GameHudStats hearts={game.hearts} heartsHit={game.effects.some(effect => effect.target === "player" && effect.kind === "player-crash")} levelLabel={levelLabel} shards={totalShards} score={game.score} careerScore={careerScore} block={hudBlock} bossNumber={hudBoss} locale={locale}/>
           <button className="game-control pause-control" type="button" disabled={Boolean(bossSummary) || weaponBusy || rewardCards.length > 0 || weaponMenuOpen || weaponCountdown !== null || pauseLeaving || game.status === "loading" || game.status === "destroying" || game.status === "game-over" || game.status === "victory"} onClick={() => { if (pauseLeaveRef.current) return; if (game.status === "paused") { resumeWeaponSelection(); return; } stateRef.current.status = "paused"; clearControls(); musicRef.current?.pause(); void saveCombat().catch(() => setSaveNotice("Save not confirmed. Pending data will be retried.")); setGame({ ...stateRef.current }); }} aria-label={t(game.status === "paused" ? "Resume" : "Pause")}><CockpitIcon kind={game.status === "paused" ? "play" : "pause"} /></button>
@@ -2945,7 +2957,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
             </div>
           </>}
           {resumeOffer && confirmNewRun && <div className="new-run-confirmation"><p>{t("Your current mission will be replaced. Your balance and owned ships remain available.")}</p><div className="modal-actions"><button type="button" className="button button-primary" onClick={() => { setConfirmNewRun(false); saveChoiceRef.current = "new"; setResumeOffer(null); void activateLoadout(); }}>{t("Start new game")}</button><button type="button" className="button button-secondary" onClick={() => setConfirmNewRun(false)}>{t("Keep current mission")}</button></div></div>}
-          {startError && <div className="modal-actions"><button className="button button-primary" type="button" onClick={() => { setStartError(""); setRecoveryError(false); void activateLoadout(); }}>{t("Try again")}</button>{recoveryError && <button className="button button-secondary" type="button" onClick={() => { saveQueueRef.current?.archive(); saveQueueReadyRef.current = true; setRecoveryError(false); setStartError(""); setSaveNotice("Pending data set aside. Using the confirmed account save."); void activateLoadout(); }}>{t("Use confirmed save")}</button>}</div>}
+          {startError && <div className="modal-actions"><button className="button button-primary" type="button" onClick={() => { setStartError(""); setRecoveryError(false); void activateLoadout(); }}>{t("Try again")}</button>{recoveryError && <button className="button button-secondary" type="button" onClick={() => { if (!saveQueueRef.current?.archive()) { reportStorageFailure(); setStartError("Save failed. Please retry."); return; } saveQueueReadyRef.current = true; setRecoveryError(false); setStartError(""); setSaveNotice("Pending data set aside. Using the confirmed account save."); void activateLoadout(); }}>{t("Use confirmed save")}</button>}</div>}
           {(startError || resumeOffer) && <button className="button button-secondary mission-back-button" type="button" onClick={() => { leaveGameFullscreen(); navigate(sessionStorage.getItem(ADMIN_MODE_KEY) === "1" ? "/admin" : "/"); }}>{t("Back")}</button>}
         </div></div>}
         {!briefingVisible && (game.status === "playing" || game.status === "paused") && !levelComplete && !blockExplosionActive && !extraLifeVisible && !bossDestructionActive && !reinforcementIntro && (game.phase === "SECTOR_INTRO" || game.phase === "SECTOR_CLEAR") && <div key={`${game.section}:${game.encounter}:${game.phase}`} data-encounter={game.encounter} style={{ "--transition-duration": `${transitionDurationMs}ms` } as CSSProperties} className={`sector-banner readable-transition${game.phase === "SECTOR_INTRO" ? " sector-transition" : " sector-clear-message"}${game.encounter === "boss-intro" ? " boss-intro-banner" : ""}${levelIntro ? " level-intro-banner" : ""}${levelComplete ? " level-complete-banner" : ""}`} aria-live="polite">
@@ -3052,11 +3064,11 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
               </dl>
               {game.combo.total > 0 && <p className="combo-summary">{t("Combo bonus")}: {game.combo.total} × · +{game.combo.total * DOUBLE_KILL_SCORE} {t("Score")} · +{game.combo.total * DOUBLE_KILL_SHARDS} {t("Shards")}</p>}
               {scoreSyncStatus}
-              <div className="modal-actions"><button className="button button-primary" type="button" onClick={restart}>{t("Play Again")} <span className="resume-icon"><CockpitIcon kind="play" /></span></button><button className="button button-secondary" type="button" onClick={goHome}>{t('Home')}</button></div>
+              <div className="modal-actions"><button className="button button-primary" type="button" disabled={holdResult} onClick={restart}>{t("Play Again")} <span className="resume-icon"><CockpitIcon kind="play" /></span></button><button className="button button-secondary" type="button" disabled={holdResult} onClick={goHome}>{t('Home')}</button></div>
             </div>
           </div>
         </div>}
-        {homePrompt && <div className="game-overlay" role="dialog" aria-modal="true" aria-labelledby="leave-mission-title"><div className="game-modal"><p className="eyebrow">{t('LEAVE MISSION?')}</p><h2 id="leave-mission-title">{t('Return to base?')}</h2><p>{accountRun ? localExitAvailable ? t("Server save not confirmed. Pending data stays on this device and will be retried at the next game start.") : t("Your enemies, remaining groups, lives, weapons and earned rewards are saved so you can continue this fight.") : t('Your current mission will end. Your records will be saved locally.')}</p>{accountRun && !localExitAvailable && <p role="status">{t(saveNotice)}</p>}<div className="modal-actions"><button className="button button-primary" type="button" disabled={pauseLeaving || saveRetrying} onClick={() => { if (localExitAvailable) leaveWithLocalBackup(); else if (accountRun) void leaveSavedMission(); else goHome(); }}>{pauseLeaving ? t("Saving game…") : localExitAvailable ? t('Return home with local backup') : t('Leave game')}</button><button className="button button-secondary" type="button" disabled={pauseLeaving} onClick={closeHomePrompt}>{t('Keep playing')}</button>{accountRun && localExitAvailable && <button className="button button-secondary" type="button" disabled={pauseLeaving || saveRetrying} onClick={() => { void leaveSavedMission(); }}>{t('Retry save')}</button>}</div></div></div>}
+        {homePrompt && <div className="game-overlay" role="dialog" aria-modal="true" aria-labelledby="leave-mission-title"><div className="game-modal"><p className="eyebrow">{t('LEAVE MISSION?')}</p><h2 id="leave-mission-title">{t('Return to base?')}</h2><p>{accountRun ? localExitAvailable ? t("Server save not confirmed. Pending data stays on this device and will be retried at the next game start.") : t("Your enemies, remaining groups, lives, weapons and earned rewards are saved so you can continue this fight.") : storageLimited() ? t("Local saving is limited. Allow site storage or free up space without deleting game data.") : t('Your current mission will end. Your records will be saved locally.')}</p>{accountRun && !localExitAvailable && <p role="status">{t(saveNotice)}</p>}<div className="modal-actions"><button className="button button-primary" type="button" disabled={pauseLeaving || saveRetrying} onClick={() => { if (localExitAvailable) leaveWithLocalBackup(); else if (accountRun) void leaveSavedMission(); else goHome(); }}>{pauseLeaving ? t("Saving game…") : localExitAvailable ? t('Return home with local backup') : t('Leave game')}</button><button className="button button-secondary" type="button" disabled={pauseLeaving} onClick={closeHomePrompt}>{t('Keep playing')}</button>{accountRun && localExitAvailable && <button className="button button-secondary" type="button" disabled={pauseLeaving || saveRetrying} onClick={() => { void leaveSavedMission(); }}>{t('Retry save')}</button>}</div></div></div>}
         </GameSceneBoundary>
       </div>
     </main>

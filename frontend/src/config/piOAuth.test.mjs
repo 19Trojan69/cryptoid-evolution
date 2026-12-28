@@ -117,3 +117,12 @@ test('callback rejects a superseded attempt while mounted and survives StrictMod
   const strict = callbackHost(); const firstCleanup = strict.start(); firstCleanup(); strict.start(); await flush();
   assert.equal(strict.posts.length, 1); assert.deepEqual(strict.navigations, ['/admin']);
 });
+
+test('a missing optional hint does not interrupt an already verified callback', async () => {
+  const h = callbackHost();
+  h.localStorage.setItem = () => { throw Error('quota'); };
+  h.start(); await flush();
+  assert.equal(h.sessionStorage.getItem('token'), 'oauth-token');
+  assert.equal(h.posts.length, 1);
+  assert.deepEqual(h.navigations, ['/admin']);
+});

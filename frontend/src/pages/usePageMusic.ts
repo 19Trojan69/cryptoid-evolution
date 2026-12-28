@@ -1,3 +1,4 @@
+import { readPreference, savePreference } from "../lib/browserStorage.ts";
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MusicPlayer } from './musicPlayback';
 import { DEFAULT_MUSIC_VOLUME, MUSIC_STORAGE_KEY, readMusicVolume } from './musicPreferences';
@@ -11,8 +12,7 @@ function readVolume() {
 
 export function usePageMusic(source: string, active: boolean) {
   const [enabled, setEnabled] = useState(() => {
-    try { return localStorage.getItem(MUSIC_STORAGE_KEY) !== 'off'; }
-    catch { return true; }
+    return readPreference(MUSIC_STORAGE_KEY) !== 'off';
   });
   const [playing, setPlaying] = useState(false);
   const enabledRef = useRef(enabled);
@@ -71,7 +71,7 @@ export function usePageMusic(source: string, active: boolean) {
     const next = !player.current?.playing;
     enabledRef.current = next;
     setEnabled(next);
-    try { localStorage.setItem(MUSIC_STORAGE_KEY, next ? 'on' : 'off'); } catch { /* Session only. */ }
+    savePreference(MUSIC_STORAGE_KEY, next ? 'on' : 'off');
     if (next) start(true);
     else stop();
   };

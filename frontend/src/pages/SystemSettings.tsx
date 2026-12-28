@@ -1,3 +1,4 @@
+import { savePreference } from "../lib/browserStorage.ts";
 import "./controlCenter.css";
 import { requestGameFrame, cancelGameFrame } from '../lib/frameScheduler';
 import { useEffect, useState } from "react";
@@ -69,16 +70,16 @@ export default function SystemSettings({ musicVolume, effectsVolume, changeMusic
             <button className="system-setting" type="button" aria-pressed={controlHand === "left"} onClick={() => { saveControlHand("left"); setControlHand("left"); onChange?.(); }}><span aria-hidden="true">▷</span><b>{t('Left-handed controls')}</b></button>
             <div className="control-choice-group" role="group" aria-label={t('Touch sensitivity')}>
               <strong>{t('Touch sensitivity')}</strong>
-              {(["gentle", "normal", "fast"] as const).map(value => <button key={value} className="system-setting" type="button" aria-pressed={controlSensitivity === value} onClick={() => { localStorage.setItem(CONTROL_SENSITIVITY_KEY, value); setControlSensitivity(value); onChange?.(); }}><b>{t(value === "gentle" ? "Gentle" : value === "normal" ? "Normal" : "Fast")}</b></button>)}
+              {(["gentle", "normal", "fast"] as const).map(value => <button key={value} className="system-setting" type="button" aria-pressed={controlSensitivity === value} onClick={() => { savePreference(CONTROL_SENSITIVITY_KEY, value); setControlSensitivity(value); onChange?.(); }}><b>{t(value === "gentle" ? "Gentle" : value === "normal" ? "Normal" : "Fast")}</b></button>)}
             </div>
             <div className="control-choice-group" role="group" aria-label={t('Control area')}>
               <strong>{t('Control area')}</strong>
               <p>{t("The control area changes vertical reach. Steering is available across its full width.")}</p>
-              {(["compact", "normal", "wide"] as const).map(value => <button key={value} className="system-setting" type="button" aria-pressed={controlZone === value} onClick={() => { localStorage.setItem(CONTROL_ZONE_KEY, value); setControlZone(value); onChange?.(); }}><b>{t(value === "compact" ? "Compact" : value === "normal" ? "Normal" : "Wide")}</b></button>)}
+              {(["compact", "normal", "wide"] as const).map(value => <button key={value} className="system-setting" type="button" aria-pressed={controlZone === value} onClick={() => { savePreference(CONTROL_ZONE_KEY, value); setControlZone(value); onChange?.(); }}><b>{t(value === "compact" ? "Compact" : value === "normal" ? "Normal" : "Wide")}</b></button>)}
             </div>
             <div className="control-choice-group ship-start-choice-group" role="group" aria-label={t('Ship start position')}>
               <strong>{t('Ship start position')}</strong>
-              {(["higher", "touch"] as const).map(value => <button key={value} className="system-setting" type="button" aria-pressed={shipStart === value} onClick={() => { localStorage.setItem(SHIP_START_KEY, value); setShipStart(value); onChange?.(); }}><b>{t(value === "higher" ? "Above finger" : "Under finger")}</b></button>)}
+              {(["higher", "touch"] as const).map(value => <button key={value} className="system-setting" type="button" aria-pressed={shipStart === value} onClick={() => { savePreference(SHIP_START_KEY, value); setShipStart(value); onChange?.(); }}><b>{t(value === "higher" ? "Above finger" : "Under finger")}</b></button>)}
             </div>
           </div>
           <div className={`system-menu-section system-quick-settings${compactMobile ? " mobile-settings-section" : ""}`} hidden={mobileSection !== "audio"} data-mobile-active={mobileSection === "audio"} id={`${idPrefix}-settings-audio`} tabIndex={-1}>
@@ -90,14 +91,14 @@ export default function SystemSettings({ musicVolume, effectsVolume, changeMusic
             <div className="system-menu-heading"><strong>{t('Display')}</strong></div>
             <button className="system-setting phone-fullscreen-setting" type="button" onClick={fullScreen}><span aria-hidden="true">⛶</span><b>{t('Full screen')}</b></button>
             {fullscreenStatus && <p role="status" className="fullscreen-status phone-fullscreen-setting">{t(fullscreenStatus)}</p>}
-            <button className="system-setting" type="button" disabled={!supportsVibration()} aria-pressed={vibrationEnabled && supportsVibration()} onClick={() => { const enabled = !vibrationEnabled; localStorage.setItem(VIBRATION_KEY, enabled ? "on" : "off"); setVibrationEnabled(enabled); onChange?.(); if (!enabled) gameHaptics.stop(); }}><span aria-hidden="true">≋</span><b>{t(!supportsVibration() ? "Vibration unavailable" : vibrationEnabled ? "Vibration on" : "Vibration off")}</b></button>
+            <button className="system-setting" type="button" disabled={!supportsVibration()} aria-pressed={vibrationEnabled && supportsVibration()} onClick={() => { const enabled = !vibrationEnabled; savePreference(VIBRATION_KEY, enabled ? "on" : "off"); setVibrationEnabled(enabled); onChange?.(); if (!enabled) gameHaptics.stop(); }}><span aria-hidden="true">≋</span><b>{t(!supportsVibration() ? "Vibration unavailable" : vibrationEnabled ? "Vibration on" : "Vibration off")}</b></button>
             <button className="system-setting" type="button" aria-pressed={briefings} onClick={() => {
               setStoryBriefingsEnabled(!briefings); setBriefings(!briefings);
             }}><span aria-hidden="true">▤</span><b>{storyCopy(locale)[1]}</b></button>
             <button className="system-setting" type="button" aria-pressed={subtitles} onClick={() => {
               setStorySubtitlesEnabled(!subtitles); setSubtitles(!subtitles);
             }}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="1.5" y="4" width="21" height="16" rx="2" /><path d="M10 9.4a3.5 3.5 0 1 0 0 5.2M19 9.4a3.5 3.5 0 1 0 0 5.2" /></svg><b>{storyCopy(locale)[3]}</b></button>
-            <button className="system-setting" type="button" aria-pressed={reducedEffects} onClick={() => { const reduced = !reducedEffects; localStorage.setItem(MOTION_STORAGE_KEY, reduced ? "1" : "0"); applySavedDisplaySettings(); setReducedEffects(readReducedEffects()); if (reduced) gameHaptics.stop(); onChange?.(); }}><span aria-hidden="true">◌</span><b>{t(reducedEffects ? 'Reduced effects' : 'Standard effects')}</b></button>
+            <button className="system-setting" type="button" aria-pressed={reducedEffects} onClick={() => { const reduced = !reducedEffects; savePreference(MOTION_STORAGE_KEY, reduced ? "1" : "0"); applySavedDisplaySettings(); setReducedEffects(readReducedEffects()); if (reduced) gameHaptics.stop(); onChange?.(); }}><span aria-hidden="true">◌</span><b>{t(reducedEffects ? 'Reduced effects' : 'Standard effects')}</b></button>
           </div>
   </div>;
 }

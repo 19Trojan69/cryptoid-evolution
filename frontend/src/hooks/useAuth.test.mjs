@@ -286,3 +286,28 @@ test('signout retires a pending native sign-in without touching guest progress o
   assert.equal(h.localStorage.getItem('cryptoid_guest_save_mainnet'), 'guest-progress');
   assert.equal(h.localStorage.getItem('cryptoid_owned_ship_skins_mainnet'), 'existing-purchases');
 });
+
+test('a full local store does not turn a verified Pi tab session into a guest', async () => {
+  const h = harness(async () => authResult('synthetic'));
+  h.localStorage.setItem = () => { throw Error('full'); };
+  h.boot(); await flush();
+  assert.equal(h.render().isAuthenticated, true);
+  assert.equal(h.sessionStorage.getItem('token'), 'synthetic');
+  assert.equal(h.render().authError, '');
+  assert.equal(h.posts.length, 1);
+});
+
+test('a blocked hint read cannot bypass verification of an existing tab or cookie', async () => {
+  for (const token of [null, 'synthetic']) {
+    let calls = 0;
+    const h = harness(async () => { throw Error('unexpected SDK'); }, undefined, {
+      authOptions: { autoSignIn: false },
+      get: async path => { assert.equal(path, '/user/me'); calls++; return { data: { user: { uid: 'pilot' } } }; },
+    });
+    h.localStorage.getItem = () => { throw Error('blocked'); };
+    if (token) h.sessionStorage.setItem('token', token);
+    h.boot(); await flush();
+    assert.equal(h.render().user.uid, 'pilot');
+    assert.equal(calls, 1);
+  }
+});

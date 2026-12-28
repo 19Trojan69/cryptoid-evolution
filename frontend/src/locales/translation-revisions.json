@@ -26594,6 +26594,32 @@
         "vi": "8bdb5e74900d168890fa0b1a209eaeaca28eef1d6b837d7e745c246bc8695905"
       }
     },
+    "ef433e636ef6bb8f5858": {
+      "source": "Local saving is limited. Allow site storage or free up space without deleting game data.",
+      "language": "en",
+      "sourceHash": "73501994fa362cdc4b300307ad49de7c08a08177ae70c9f1a2e761b341090772",
+      "translations": {
+        "en": "736380eae757e77a7f1f3658912a09524c4df7cf3a1e314463a608a8a205dca8",
+        "de": "1bad5b7f93c260de0821f2dd0bdde416d58063553244c7ca8091e7a393bd60a4",
+        "es": "661195d89b37725e6c17ff594b8ca617188d8c3ae75ac4b23b98a8412f4d1f27",
+        "fr": "ed57cc57f716b143fb285b0876d3d6752520510a397c50d6e93b0d68e4f24688",
+        "pt": "29825656d3da7a0e8ec0a50a4913397c3aa998a799a4f8e37c1e88f4330c3f2a",
+        "it": "1b7003987da8c47098f45a0c11bffd809e203a0e47df118689e56b5c1adcc126",
+        "pl": "435dc6d2fcb1ff7a4bb9dff14300c252f73a842ba276805ca9b1c4c932c0e4de",
+        "tr": "cddddb05f0873eae0bb56df23d831789b3cf22edfde347fe4d3e1c4dbd212331",
+        "ru": "f045d7dc8a708c9220e9f8599f3433890266095d7b6210289df394164522a61d",
+        "hr": "e5534bce14c490cb8cd40783953273637e25884775936882b51a202b7d0e7189",
+        "cs": "7b0fdeeb4fd326e34f8e9482210d7b8312827b4155fbef746ac25a1cb5a748e6",
+        "sk": "07d6924187e17ce91cf9f8aa8745abf8928281526ea61ea19603654774b6b588",
+        "hu": "7c48ea14e756eb8b0ab5ec24697ddee1140e878302b2d63625c8d479557209bc",
+        "ro": "66b84721327bf8ef11f02901f40796bad5887bd87199fac84a54967d38eb0a6e",
+        "sr": "11faac34c9cf79796e8d8bbf8786bd67d628c3460f08e31a914beec2dce312ca",
+        "uk": "90d9f906938d6ba16043b4526d34a2d907a43f965fec3391f36a72ae54368d33",
+        "th": "8392c163618fd7cde4e6524470b0df5f30c797b464455c0a444814701574c233",
+        "zh": "9e974df1a6d65b23269a8b3870e70ea5eded45683b0868564965d918ac4ec437",
+        "vi": "9ad11614bb79ec00e17d8be380b1354d6c1fe453d4a8fe05504f45e9fe72d228"
+      }
+    },
     "88ffb712241c59b5b3cb": {
       "source": "Locked",
       "language": "en",

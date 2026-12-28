@@ -19,7 +19,17 @@ export const migrateLegacyTestnetShipSave = (storage: Pick<Storage, "getItem" | 
     if (previous !== null && storage.getItem(scoped) === null) storage.setItem(scoped, previous);
   }
 };
-if (shipSaveNetwork === "testnet" && typeof window !== "undefined") migrateLegacyTestnetShipSave(window.localStorage);
+// Do not open an apparently empty hangar after a blocked read or partial
+// migration. Existing keys are left intact and a reload retries missing keys.
+export const shipStorageReady = (() => {
+  if (typeof window === "undefined") return true;
+  try {
+    window.localStorage.getItem("cryptoid_ship_fleet_v2");
+    window.sessionStorage.getItem("cryptoid_admin_preview");
+    if (shipSaveNetwork === "testnet") migrateLegacyTestnetShipSave(window.localStorage);
+    return true;
+  } catch { return false; }
+})();
 export const SHIP_SKIN_KEY = shipSaveKey("cryptoid_player_ship_skin", shipSaveNetwork);
 export const SHIP_COLOR_KEY = shipSaveKey("cryptoid_player_ship_color", shipSaveNetwork);
 export const SHIP_COLORS_KEY = shipSaveKey("cryptoid_player_ship_colors", shipSaveNetwork);
