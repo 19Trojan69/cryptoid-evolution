@@ -154,7 +154,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     let player: MusicPlayer | null = null;
     let previewPlayback = preview?.playback;
     let followsAudio = false, playPending = false, playGeneration = 0, suspended = false;
-    let lastAudioMs = 0, lastAdvanceAt = silentStart, fadeInAt = 0;
+    let lastAudioMs = 0, lastAdvanceAt = silentStart;
     let audioPositionMs = 0, audioPositionAt = silentStart, audioClockStarted = false;
     let audioLevel = 0, exitVolume = 0;
     let retriedFrozenStart = false;
@@ -188,9 +188,9 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       if (Number.isFinite(upper)) audioPositionMs = Math.max(audioPositionMs, Math.min(audioPositionMs + delta, upper));
       return audioPositionMs;
     };
-    const setAudioLevel = (level: number) => {
+    const setAudioLevel = (level: number, timeConstant?: number) => {
       if (player?.currentSource !== source || Math.abs(audioLevel - level) < .25) return;
-      try { player.setVolume(level); audioLevel = level; } catch { /* The host may manage volume itself. */ }
+      try { player.setVolume(level, timeConstant); audioLevel = level; } catch { /* The host may manage volume itself. */ }
     };
     const pauseAudio = () => {
       ++playGeneration;
@@ -271,7 +271,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
           // another pause or a source switch cannot take over a later scene.
           void player.play().catch(() => {});
         }
-        setAudioLevel(volumeRef.current * Math.min(1, Math.max(0, ms - fadeInAt) / 240));
+        setAudioLevel(volumeRef.current);
       }
       // Producer EOS can precede the queued output tail. Keep its full normal-
       // speed duration before starting the scene fade or retiring the player.
@@ -334,7 +334,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       if (!player) { continueSilently(); return; }
       silentMs = position(now);
       silentStart = lastAdvanceAt = now;
-      fadeInAt = lastAudioMs = silentMs;
+      lastAudioMs = silentMs;
       audioPositionMs = silentMs; audioPositionAt = now; audioClockStarted = false;
       followsAudio = true;
       playPending = true;
@@ -357,6 +357,10 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
         if (fromGesture) void player.unlock(true);
         const playback = previewPlayback ?? player.play();
         previewPlayback = undefined;
+        // Native playback can advance while rendering is stalled. Start the
+        // gain envelope on the audio clock as soon as play lifts pause mute.
+        // Four time constants reach 98% of the requested level in 240 ms.
+        if (generation === playGeneration && !suspended && !disposed) setAudioLevel(volumeRef.current, .06);
         void playback.then(played, () => played(false));
       } catch { played(false); }
     };

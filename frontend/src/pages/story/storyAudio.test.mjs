@@ -850,3 +850,24 @@ test('admin hearing check honours a muted tab when browser preferences are read-
   assert.equal(scene.props.preview.volume, 0);
   preview.unmount();
 });
+
+test('narration starts its gain envelope without waiting for a frame, also on resume and preview', async () => {
+  for (const preview of [undefined, { playback: Promise.resolve(true) }]) {
+    const story = setup({ preview });
+    if (!preview) story.tick(storyFadeMs.gameOut);
+    await story.flush();
+    const starts = story.starts.length;
+    story.elapseWithoutFrame(3100);
+    assert.equal(story.player.volume, 60, 'the audio must not play silently while frames are delayed');
+    assert.equal(story.audio.playbackRate, 1);
+    assert.equal(story.starts.length, starts);
+    story.audio.currentTime = 3.1;
+    story.hide();
+    assert.equal(story.player.playing, false);
+    story.show();
+    await story.flush();
+    assert.equal(story.player.volume, 60);
+    assert.equal(story.starts.length, starts + 1);
+    story.unmount();
+  }
+});
