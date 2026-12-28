@@ -163,3 +163,32 @@ test('remaining lives use the correct singular and plural forms', () => {
 test('player components contain no unwrapped static UI copy', () => {
   assert.deepEqual(rawUiTexts, []);
 });
+
+test('reward instructions, charge duration, replacement warning and perfect rounds are distinct in every locale', () => {
+  const shield = hangarCatalog.find(item => item.id === 'start_shield').description;
+  for (const locale of completeLanguages) {
+    const tr = source => translate(locale, source);
+    assert.notEqual(tr('New game – replace saved run'), tr('New game'), locale);
+    assert.match(tr(shield), /45/, locale);
+    assert.match(tr('Testnet: Twin Laser and Rapid Twin can be bought with Test-Pi. Triple Laser and Plasma purchases are locked.'), /45/, locale);
+    assert.notEqual(tr('Perfect bonus rounds'), tr('BONUS COMPLETE'), locale);
+    assert.notEqual(tr('PERFECT CRYPTO HUNT'), tr('BONUS COMPLETE'), locale);
+    assert.notEqual(tr('Pi account ID:'), tr('Pi'), locale);
+    for (const message of ['Awards are saved to your Pi account immediately. Admin test runs do not count.',
+      'Sign in to save rewards to your Pi account. Earlier local awards remain on this device.',
+      'Local awards on this device. Sign in for account rewards.',
+      'Testnet Rewards are for testing only and will not transfer to Mainnet. Mainnet Rewards start from zero and then stay saved permanently to your account.',
+      'Testnet Shards and Standard ship purchases are also for testing and do not transfer to Mainnet. Your Mainnet balance and purchased fleet start from zero.']) {
+      assert.doesNotMatch(tr(message), /(?:rules|notice)$/i, locale);
+    }
+  }
+});
+
+test('story text contains no repeated translation loops, private-use glyphs or replacement characters', () => {
+  for (const locale of completeLanguages.filter(code => code !== 'en')) {
+    const scenes = JSON.parse(fs.readFileSync(path.join(sourceRoot, 'pages/story/subtitles', locale + '.json'), 'utf8'));
+    for (const [scene, groups] of Object.entries(scenes)) for (const [index, group] of groups.entries()) {
+      assert.doesNotMatch(group.normalize('NFC'), /[\p{Co}\uFFFD]|(.{5,75}?)\1\1/iu, locale + ' ' + scene + ' ' + index);
+    }
+  }
+});

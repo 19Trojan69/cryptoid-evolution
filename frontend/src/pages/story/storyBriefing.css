@@ -188,3 +188,15 @@ html[data-motion="reduced"] .story-briefing { --story-motion: 0; }
 }
 .story-briefing-subtitle-error p { margin: 0 0 .4rem; }
 .story-briefing-subtitle-error button { min-height: 44px; padding: .3rem .8rem; }
+
+@media (max-height: 600px) {
+  .story-briefing-subtitle {
+    top: auto;
+    bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+    translate: -50% 0;
+  }
+  .story-briefing-caption {
+    top: 46%;
+    font-size: clamp(1.15rem, 4.6vw, 1.35rem);
+  }
+}

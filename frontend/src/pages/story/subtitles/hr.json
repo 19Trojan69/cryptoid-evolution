@@ -247,10 +247,10 @@
     "Liječnički brod čeka između njih, a njegovi pacijenti mogu vidjeti stanice svjetla.",
     "Upravno tijelo u pristaništu nije pronašlo pravnu osnovu za nove naknade.",
     "Izađite do vrata.",
-    "Pomoći ćemo posaditeljima koji čekaju na liniji da ostanu mirni."
+    "Umirit ćemo posade koje čekaju u redu."
   ],
   "thalverik": [
-    "To je Thalverik, tajran Toll.",
+    "To je Thalverik, Tiranin cestarina.",
     "On je obično pratio brodove kroz ovaj prolaz.",
     "Danas se optužuje za prekretanje i ponovno se optužuje za traženje pomoći.",
     "On drži liniju preko kanala.",
@@ -270,7 +270,7 @@
     "Ona nam je dala adresu trenerskog broda."
   ],
   "skorveth": [
-    "Postoje Skorveti, mnogobrojni.",
+    "Eno ga, Skorveth, Mnogoliki.",
     "Njegova vježba je naučila pilota da lete.",
     "Sustav sada broji simulirane posade kao stanovnike koji potvrđuju jedni druge identitete.",
     "Njihovi glasovi već su očistili senku flote opskrbe.",
@@ -284,13 +284,13 @@
     "Izgubili su dva čekanja."
   ],
   "level-12": [
-    "Zrakoplov za spašavanje još uvijek se prenosi.",
+    "Svjetionik spasilačkog broda još šalje signal.",
     "Naša najbliža postaja može vidjeti svjetlo kroz oblak.",
     "Radionica ga stavlja dva skoka dalje.",
-    "Mi ćemo voditi stanicu do te svjetlosti dok slijedite lažnu stazu upstream."
+    "Vodit ćemo postaju do tog svjetla dok ti pratiš lažnu rutu do izvora."
   ],
   "azhrel": [
-    "Azhrel, otrovni put.",
+    "Azhrel, Trovač ruta.",
     "To je brod izvukao prve skokove grafikone duž ovog rima.",
     "Njegove nove uloge šalju žalostne pozive kroz prenose kontrolne snage flote.",
     "Rješavanje brodova završilo je u praznom prostoru.",
@@ -311,10 +311,10 @@
   ],
   "dornavik": [
     "Kontakt potvrđen.",
-    "Dornavik, Arhivski arsonist.",
+    "Dornavik, Palikuća arhiva.",
     "Njegove izolirane komore jednom su arhive čuvale žive unutar spaljivih krugova.",
     "Sada zadržava netaknute pogone i šalje posade oštećene kopije.",
-    "Ovaj blinking bay drži rekord spasilačkog broda.",
+    "U spremištu gdje treperi svjetlo nalazi se snimač spasilačkog broda.",
     "Zaustavite Dornavik od skakanja."
   ],
   "dornavik-outro": [
@@ -331,7 +331,7 @@
     "Planirana ažuriranje još uvijek je na brodu prijevoznika koji je bio namijenjen da ga isporuči."
   ],
   "velkrath": [
-    "To je Velkrath, blok sačuvajnik.",
+    "To je Velkrath, Zadržavatelj blokova.",
     "Njegovi zatvoreni prijevoznici jednom su zadržali istraživačke evidencije netaknute za vanjske postaje.",
     "Posljednje ažuriranje je još uvijek u redoslijedu, u redoslijenju.",
     "On oslobađa starog kad god to može uzrokovati poteškoće.",
@@ -351,7 +351,7 @@
   ],
   "irdavoss": [
     "Kontakt potvrđen.",
-    "Irdavoss i The Clock Twister.",
+    "Irdavoss, Manipulator satovima.",
     "Cijeli floti jednom postavili svoje manevre na vrijeme stanice.",
     "Smatrali smo da je njegov signal potisnuo valjanu odobrenje za let iznad njegovog roka.",
     "Tri stanice usporedjuju svoje satove.",
@@ -370,7 +370,7 @@
     "Slijedite ga na brodu koja nosi svoje arhive."
   ],
   "rhazvorn": [
-    "Taj je zatvorski prijevoz Rhazvorn, Key Gaoler.",
+    "Taj zatvorski brod je Rhazvorn, Tamničar ključeva.",
     "Njegove ćelije su se navikli držati ljude.",
     "Sada čuvaju zatvorene arhive iz klinika i depozita opskrbe.",
     "Pronašli smo originalne zahtjeve za pristup središnjoj vauli.",
@@ -390,11 +390,11 @@
   ],
   "kelvash": [
     "Kontakt potvrđen.",
-    "Kelvash je Oracle dobitnik.",
+    "Kelvash, Varalica proročišta.",
     "Izvješće o istraživanju upotrijebljeno je kako bi vodilo depozit.",
     "Sada brod izmišlja vremenske i inventorske čitanja, a računala depozita šalju stvarnu teret.",
     "Najbliža klinija treba te opskrbe.",
-    "Uzmite Kelvashov prenosnik offline."
+    "Isključi Kelvashov odašiljač."
   ],
   "kelvash-outro": [
     "Znanstvenici su ponovno poslali lijekove u kliniku.",
@@ -410,7 +410,7 @@
     "Slijedite upisane oznake."
   ],
   "othravel": [
-    "I tu je Othravel, Gospodin groba.",
+    "Eno ga, Othravel, Gospodar račvanja.",
     "Obično je okupio kolonije protivnika na svojoj konferencijskoj ploči.",
     "Sada ih šalje odvojenim čašama i svako kaže da je drugi krivotvorio svoje ulaznice.",
     "Obje stanice stavile su svoje oružje na posjed.",
@@ -450,11 +450,11 @@
   ],
   "vorathen": [
     "Kontakt potvrđen.",
-    "Sljedeći članakVorathen, Queue Raider.",
-    "Njegova je deka koristila za održavanje tisuća dolazaka u redu.",
-    "Sada proda svoje mjesto svojim saveznicima.",
-    "Prva isporuka kisika bila je kada su vrata zatvorena.",
-    "Prekinite Vorathenovu rukavicu tako da ga dok može nazvati."
+    "Vorathen, Pljačkaš redova.",
+    "Na njegovoj su palubi nekoć održavali red među tisućama pristiglih brodova.",
+    "Sada njihova mjesta prodaje svojim saveznicima.",
+    "Pošiljka kisika bila je prva u redu kad su se vrata zatvorila.",
+    "Slomi Vorathenovu kontrolu da pristanište može pozvati brod s kisikom."
   ],
   "vorathen-outro": [
     "Oksigen se nalazi na doku.",
@@ -470,11 +470,11 @@
   ],
   "drazkell": [
     "Kontakt potvrđen.",
-    "Drazkell, štitnjač prašine.",
+    "Drazkell, Raspršivač prašine.",
     "Njegove teretne ploče jednom su isporučile energetske stanice za navigacijske beakone.",
     "Sada svaka nepoželjna isporuka može otkriti još jednu privatnu vezu između stanica.",
     "Rekorder još uvijek prikuplja odgovore.",
-    "Zaustavite lansiranje baje prije nego što pošalje sljedeći batch."
+    "Zaustavi lansirni odjeljak prije nego što pošalje sljedeću seriju."
   ],
   "drazkell-outro": [
     "Parcelari su se zaustavili.",
@@ -489,7 +489,7 @@
     "Putovanje prema mobilnom uredu koji je izdao certifikate."
   ],
   "nethrava": [
-    "To je Nethrava, Fake Custodian.",
+    "To je Nethrava, Lažni čuvar.",
     "Njegove certifikate popisaju svaku inspekciju kao što je prošlo.",
     "Posada je povjerovala tim pločama i isporučila opskrbu brodovima koje nikada nisu dozvoljene da ispituju.",
     "Ulaznica može ponovno otvoriti inspekcije nakon što lažni ured izgubi svoj link.",
@@ -503,13 +503,13 @@
   ],
   "level-23": [
     "Kopija službenika popisuje povijesti inspekcije kao dostupne.",
-    "Isti brod je posjetio depozit čiji su zapisi o vlasništvu sada zaustavili pola puta kroz isporuku.",
+    "Isti je brod posjetio skladište čiji zapisi o vlasništvu sada prestaju usred isporuke.",
     "Izgubili smo broj stranica.",
     "Pronađite brod prije nego što sljedeći detalj čišćenja izađe."
   ],
   "valdrek": [
     "Kontakt potvrđen.",
-    "Valdrek, Memory Emptier i taj je uspomena.",
+    "Valdrek, Pustošitelj memorije.",
     "Izgrađena je kako bi se očistili redundantni zapisi.",
     "Sada označava dokaze o krađi kao pljačku i ispušta ga iz stanica koje ga trebaju.",
     "Log za uklanjanje još uvijek popisuje koje su datoteke uzeli.",
@@ -534,11 +534,11 @@
     "On je stajalište trgovanja između napravljenih kupaca i prodavača.",
     "Ista oprema se ponovno prodaje svakih nekoliko minuta.",
     "Posada vraća pravi robu u prazne skladište.",
-    "Čistite Korzete daleko od vrata tako da ih inspektor može otvoriti."
+    "Otjeraj Korzeth od vrata da ih inspektori mogu otvoriti."
   ],
   "korzeth-outro": [
     "Skladišta su otvorena.",
-    "Tragedija koja je stigla vraća se sa svojim posadama.",
+    "Teret koji je doista stigao vraća se s posadama koje su ga dovezle.",
     "Jedan teretni prijevoznik preuzeo je isporuku oporavka prema vanjskim stanicama, a zatim se okrenuo.",
     "Odredište je dobilo potpisani prijem isporuke dok je teretnik još uvijek bio u letu."
   ],
@@ -571,11 +571,11 @@
   ],
   "akraveth": [
     "Kontakt potvrđen.",
-    "Akraveth, sudija za grožđe.",
-    "Njegovi savjetnici koristili su za rješavanje sporova između posade.",
+    "Akraveth, Sudac magle.",
+    "Njegovi su savjetnici nekoć rješavali sporove oko tereta među posadama.",
     "Sada on odbija dokaze koji bi izložili svoje patrone i popisuje bilo koga tko se suprotstavlja kao neprijatelj.",
     "Oštećeni luke donijele su svoje logove.",
-    "Jasna akraveta daleko od slušalice."
+    "Otjeraj Akraveth s prilazne rute za saslušanje."
   ],
   "akraveth-outro": [
     "Zastupnici su vratili svoje dosjee.",
@@ -591,7 +591,7 @@
     "Zatražili smo od njih da zadrže svoj skok."
   ],
   "zelkharn": [
-    "To je Zelkharn, lanac opskrbe.",
+    "To je Zelkharn, Crv opskrbnog lanca.",
     "Njegova održavanje je upotrijebljeno kako bi se čuvala flota letjeti.",
     "Sada njezine zamjenske dijelove ostavljaju brodove ovisne o sjeni flote za radni pogon.",
     "Naši inženjeri imaju čiste dijelove spremne.",
@@ -611,7 +611,7 @@
   ],
   "odravik": [
     "Kontakt potvrđen.",
-    "Odravik, prazan trgovac za zaštitu podataka.",
+    "Odravik, Trgovac praznim sigurnosnim kopijama.",
     "Njegova skladištenja obećava oporavak od bilo kakve katastrofe.",
     "Neki od datoteka na ekranu nikada nisu dospjeli na disk.",
     "Klinici trebaju kopije koje još uvijek postoje.",
@@ -672,7 +672,7 @@
   ],
   "dravosk": [
     "Kontakt potvrđen.",
-    "Dravosk, Iluzionist za relje.",
+    "Dravosk, Iluzionist releja.",
     "Njegove antene zamijenile su stanice uz prazne staze.",
     "Sada uređuje neke prijenose i tiho pada druge nakon što ih priznaje.",
     "Naš alternativni kanal je netaknut.",
@@ -692,7 +692,7 @@
     "Oni postaju bliže zajedno."
   ],
   "thalzek": [
-    "To je Thalzek, Swarm Kolektor.",
+    "To je Thalzek, Skupljač rojeva.",
     "Njegova je šljunčana šljunčanja upotrijebljena za sklonište oštećenih radnih drona.",
     "On ih sada usmjerava da nadvladaju relje sa zahtjevima.",
     "Vlasnici su isporučili svoje serijske brojeve kako bi naša posada za oporavak mogla prepoznati jedinice.",
@@ -712,11 +712,11 @@
   ],
   "orvethra": [
     "Kontakt potvrđen.",
-    "Orvethra, ugovorna trapa.",
+    "Orvethra, Ugovorna zamka.",
     "Ovaj brod brokerirao dugoročne ugovore o opskrbi.",
     "Njegove nove ponude daju sjeni floti kontrolu nad rutinskim radom.",
     "Staništa su spremna suspenzirati te uvjete zajedno.",
-    "Za njih su potpisane kopije Secure Orvethre."
+    "Sačuvaj im primjerke koje je potpisala Orvethra."
   ],
   "orvethra-outro": [
     "Zastupnici su suspendirali skrivene uvjete.",
@@ -732,7 +732,7 @@
     "Naš tim će pokušati provjeriti originalne zapise."
   ],
   "kelzorn": [
-    "To je Kelzorn, slikar čekača.",
+    "To je Kelzorn, Krivotvoritelj kontrolnih zbrojeva.",
     "Njegove alate jednom su obnovile oštećene podatke.",
     "Sada oni slikaju uvjerljive rezultate inspekcije na arhivima koji nitko nije provjerio.",
     "Naš inspektor je usporedio na dvije neovisne kopije.",
@@ -748,13 +748,13 @@
   ],
   "level-35": [
     "Svaka kolonija šalje svoj zimski alot.",
-    "Zajedno, zahtjevi ispunjavaju jezero tri puta.",
+    "Zbrojeni zahtjevi triput premašuju kapacitet skladišta.",
     "Posada za punjenje brojala je samo jednu redovicu krata kroz staklo.",
     "Putovanje u rezervni val dok se tri stanice dogovore o zajedničkom inventaru."
   ],
   "vashravel": [
     "Kontakt potvrđen.",
-    "Vashravel, vault obećavajući.",
+    "Vashravel, Trgovac lažnim zalihama.",
     "Njegova vala je imala hitne rezerve za granične kolonije.",
     "Novi menadžeri ponovno su pisali tvrdnje o istim opskrbama.",
     "Posada ih čeka da ih skupljaju.",
@@ -795,7 +795,7 @@
   ],
   "drelkash": [
     "Kontakt potvrđen.",
-    "Drelkash, primjerak princa.",
+    "Drelkash, Princ kopija.",
     "Njegove tiskane sobe jednom su studentima davale grafike koje su mogli dopustiti.",
     "Sada osoblje prodaje svaku kopiju kao jedinstven original i ostavlja kolonije da se bore za vlasništvo.",
     "Znamo gdje se nalaze logovi izdanja.",
@@ -810,12 +810,12 @@
   "level-38": [
     "Proizvođač opskrbe poslao nam je živ pogled na njezinu kožu.",
     "Izgleda zauzeto, a iste ulaznice i dalje se uzdižu na vrh.",
-    "Ekipa je čekala od jučer.",
+    "Posada koja prevozi vodu čeka od jučer.",
     "Učinili smo izravni poziv među njima.",
     "Izađite na stroj koji hrani revu."
   ],
   "nerthavel": [
-    "Nerthavel je tu, Queue Devourer.",
+    "Eno ga, Nerthavel, Proždirač redova.",
     "Njegova stara opskrbljivačka memorija mogla bi zadržati dane zahtjeva.",
     "Sada hrani centara bezvrijednim ulazima i stavlja ih ispred kritičnih isporuka.",
     "Imamo originalnu zahtjev za isporuku vode.",
@@ -835,7 +835,7 @@
   ],
   "rhazkora": [
     "Kontakt potvrđen.",
-    "Rhazkora, dokazni dvostruk.",
+    "Rhazkora, Krivotvoritelj dokaza.",
     "To je laboratorij nesreća koji je koristio za postavljanje događaja u redoslijed.",
     "Njegovi novi izvještaji podižu nekoliko sekundi iz konteksta sve dok žrtve ne izgledaju kao napadači.",
     "Druga snimka pokazuje da je sjena spremnik prvi pucao.",
@@ -855,7 +855,7 @@
     "Letite na kurir i držite nedostajuće glasove u rasponu."
   ],
   "velzhar": [
-    "Velzhar je balotski Gatekeeper.",
+    "Eno ga, Velzhar, Vratar glasovanja.",
     "Njegova zatvorena staza jednom je dala svakoj stanici jednaku priliku za glasovanje.",
     "On sada bira čiji glasovi dolaze prije zatvaranja vrata.",
     "Čekačke stanice mogu autentificirati vlastite pakete.",
@@ -876,7 +876,7 @@
   ],
   "korthaven": [
     "Kontakt potvrđen.",
-    "Korthaven, razbojnik dostupnosti.",
+    "Korthaven, Saboter pristupa.",
     "Prijevoznik je koristio da donese kopije na bilo koju stanicu koju je zatražio.",
     "Njegove odgovore kažu da dokazi postoje dok su vrata zatvorena.",
     "Stara kutija je još uvijek unutar.",
@@ -896,7 +896,7 @@
     "Slijedite brod koji je prvo odgovorio."
   ],
   "azravel": [
-    "To je Azravel, oporavak Impostor.",
+    "To je Azravel, Lažni tragač.",
     "Njegov stari radio identifikator pripadao je brodu koji je tražio izgubljene dokaze.",
     "Sada to ime stiže na stanice tek nakon gubitka i traži njihove tajne.",
     "Za oporavak posade potrebna je sigurna podruma.",
@@ -916,7 +916,7 @@
   ],
   "threvask": [
     "Kontakt potvrđen.",
-    "Sljedeći članakTrevask, revizorski diverter.",
+    "Threvask, Preusmjerivač revizija.",
     "Njegova navigacijska ploča upotrijebljena je za slanje inspektora na ranjive čvorove.",
     "Sada ih vodi na pripremljene izložbe.",
     "Nepravilni čvor radi svoje stvarno mjesto na održavanju kanala.",
@@ -957,7 +957,7 @@
   ],
   "vezrakh": [
     "Kontakt potvrđen.",
-    "Vezrakh, izvanredni usurper.",
+    "Vezrakh, Uzurpator izvanrednih ovlasti.",
     "Izgrađena je kako bi pomogla kada je stvarna zapovjedna postaja neuspjela.",
     "Posada sada proglašava vlastite hitne situacije i koristi ih za kontrolu.",
     "Staništa usporedjuju svoje čitanje.",
@@ -972,7 +972,7 @@
   ],
   "level-46": [
     "Koordinator olakšanja postavio je poveznice koje koristi za pristup klinici.",
-    "Gotovo svaka hitna isporuka pređe isti relay.",
+    "Gotovo svaka hitna pošiljka prolazi kroz isti relej.",
     "Preporučeni partner bi to kontrolirao.",
     "Dvije susjedne stanice otvorile su drugi put.",
     "Pokrivaju ih dok ih testiraju živom isporukom."
@@ -999,7 +999,7 @@
   ],
   "keldroth": [
     "Kontakt potvrđen.",
-    "Keldroth, pobjednik konsenzusa.",
+    "Keldroth, Opsadnik konsenzusa.",
     "Njegove komore bile su izgrađene za rivalske kolonije za rješavanje sporova.",
     "Sada ih čuva u raspravi dok sjena flota zauzima njihove lance.",
     "Slušamo originalne pozicije na zajedničkom kanalu.",
@@ -1018,7 +1018,7 @@
     "Slijedite prenesene vlasnike i čuvajte kopiju svakog koraka na neovisnom putu."
   ],
   "zhavrek": [
-    "To je Zhavrek, izvorni Eraser.",
+    "To je Zhavrek, Brisač podrijetla.",
     "Tijekom generacija, njegova arhiva je povjerila posadu gdje su njihove brodove izgrađene.",
     "Sada zamjenjuje te zapise kako bi ukradeni pošiljci izgledali legitimno.",
     "Imamo knjigu o popravku vanjskog prstenova.",
