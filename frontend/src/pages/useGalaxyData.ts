@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { axiosClient } from '../lib/axiosClient';
+import { axiosClient, PI_ACCESS_TOKEN_KEY } from '../lib/axiosClient';
 import { loadGalaxySnapshot, emptyGalaxySnapshot, readGalaxyGuestProgress } from './galaxyData';
 import { selectedShip, shipSaveNetwork, shipSaveNetworkForHost } from './shipFleet';
 
@@ -17,7 +17,10 @@ export default function useGalaxyData(expectedOwner?: string) {
   const refresh = useCallback(() => { setStatus('loading'); setRequest(value => value + 1); }, []);
   useEffect(() => {
     let active = true;
-    const rememberedAccount = expectedOwner || previousOwner.current || (localStorage.getItem('cryptoid_pi_session') === '1' ? '__signed_in__' : undefined);
+    let sessionHint = true;
+    try { sessionHint = Boolean(sessionStorage.getItem(PI_ACCESS_TOKEN_KEY)) || localStorage.getItem('cryptoid_pi_session') === '1'; }
+    catch { /* Require server confirmation before showing guest data. */ }
+    const rememberedAccount = expectedOwner || previousOwner.current || (sessionHint ? '__signed_in__' : undefined);
     // The marker only forbids falling back to guest data; it is not a user identity.
     void loadGalaxySnapshot((path, config) => axiosClient.get(path, config), shipSaveNetwork, guestSnapshot, rememberedAccount === '__signed_in__' ? undefined : rememberedAccount)
       .then(data => {

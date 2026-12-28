@@ -1,3 +1,4 @@
+import { readPreference } from '../lib/browserStorage';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useAdminLocale } from '../adminLocale';
 import { documentLanguage } from '../locales/config';
@@ -36,7 +37,7 @@ export default function AdminStoryScenes({ onStartPreview }: { onStartPreview: (
 
   const start = (scene: StoryScene, unlocked = false) => {
     onStartPreview();
-    const volume = localStorage.getItem(MUSIC_STORAGE_KEY) === 'off' ? 0 : readMusicVolume();
+    const volume = readPreference(MUSIC_STORAGE_KEY) === 'off' ? 0 : readMusicVolume();
     playerRef.current?.close();
     const player = volume > 0 ? new MusicPlayer('/story/' + storyScenes[scene].audio, 0) : null;
     playerRef.current = player;

@@ -16,10 +16,10 @@ function compile(source, requireModule, extras = {}) {
 }
 const rules = compile(rulesSource, () => { throw Error('Unexpected dependency'); });
 const plain = value => JSON.parse(JSON.stringify(value));
-function fixture(entries, limit, rejectedRun) {
+function fixture(entries, limit, rejectedRun, fault = {}) {
   const key = 'cryptoid_save_outbox_v1_testnet_pilot-a';
   const stored = new Map([[key, JSON.stringify(entries)]]), writes = [], sent = [];
-  const localStorage = { getItem: key => stored.get(key), setItem: (key, value) => { stored.set(key, value); writes.push({key,value}); } };
+  const localStorage = { getItem: key => { if (fault.read) throw Error("denied"); return stored.get(key); }, setItem: (key, value) => { stored.set(key, value); writes.push({key,value}); } };
   const axiosClient = { async post(path, body) {
     sent.push({path,body:plain(body)});
     if (path === '/progress/recover') return { data: { recovered:true, maxHearts:limit } };
@@ -94,4 +94,39 @@ test('a failed durable write cannot authorize leaving a retained bonus', async (
   await assert.rejects(h.queue.enqueue(entry));
   assert.equal(h.queue.durable,false);
   assert.equal(h.queue.hasDurableReward('old-run',30,entry.body.save),false);
+});
+
+test('failed opening read cannot authorize writing an empty queue', () => {
+  assert.throws(() => fixture([pending()], 3, undefined, { read:true }), /denied/);
+});
+
+test('invalid backups must be preserved before switching to the confirmed save', async () => {
+  const h = fixture([pending(), {path:'unknown'}], 3);
+  const old = h.stored.get(h.key);
+  await assert.rejects(h.queue.recover());
+  await assert.rejects(h.queue.enqueue(pending()));
+  assert.equal(h.writes.length,0);
+  assert.equal(h.sent.length,0);
+  const set = h.stored.set;
+  h.stored.set = () => { throw Error('full'); };
+  assert.equal(h.queue.archive(),false);
+  assert.equal(h.stored.get(h.key),old);
+  h.stored.set = set;
+  assert.equal(h.queue.archive(),true);
+  assert.equal(h.stored.get(h.key+'_unconfirmed'),old);
+  assert.equal(h.stored.get(h.key),'[]');
+  await h.queue.recover();
+});
+
+test('the result is safe to leave only with an exact copy of the pending score', async () => {
+  const h = fixture([], 3, 'old-run');
+  assert.equal(h.queue.hasDurableScore(),false);
+  await assert.rejects(h.queue.enqueue(pending('/leaderboard/score')));
+  assert.equal(h.queue.hasDurableScore(),true);
+  h.stored.set(h.key, '[]');
+  assert.equal(h.queue.hasDurableScore(),false);
+  const full = fixture([], 3, 'old-run');
+  full.stored.set = () => { throw Error('full'); };
+  await assert.rejects(full.queue.enqueue(pending('/leaderboard/score')));
+  assert.equal(full.queue.hasDurableScore(), false);
 });

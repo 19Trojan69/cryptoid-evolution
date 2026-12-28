@@ -1,3 +1,4 @@
+import { readPreference, savePreference } from "../lib/browserStorage.ts";
 import { requestGameFrame, cancelGameFrame } from '../lib/frameScheduler';
 import ServiceBadge from "../components/ServiceBadge";
 import useModalNavigation from "../hooks/useModalNavigation";
@@ -119,7 +120,7 @@ const Shop = () => {
   const [personalBest, setPersonalBest] = useState<number | null>(null);
   const [personalScores, setPersonalScores] = useState<PersonalScores | null>(null);
   const leaderboardUserId = user?.uid;
-  const [musicEnabled, setMusicEnabled] = useState(() => localStorage.getItem(MUSIC_STORAGE_KEY) !== "off");
+  const [musicEnabled, setMusicEnabled] = useState(() => readPreference(MUSIC_STORAGE_KEY) !== "off");
   const [musicNeedsTap, setMusicNeedsTap] = useState(false);
   const musicEnabledRef = useRef(musicEnabled);
   const [musicVolume, setMusicVolume] = useState(readMusicVolume);
@@ -161,11 +162,11 @@ const Shop = () => {
   }, []);
   useEffect(() => { if (homeMusicRef.current) homeMusicRef.current.setVolume(musicVolume); }, [musicVolume]);
   const changeEffectsVolume = (value: number) => {
-    localStorage.setItem(EFFECTS_VOLUME_KEY, String(value));
+    savePreference(EFFECTS_VOLUME_KEY, String(value));
     setEffectsVolume(value);
   };
   const changeMusicVolume = (value: number) => {
-    localStorage.setItem(MUSIC_VOLUME_KEY, String(value));
+    savePreference(MUSIC_VOLUME_KEY, String(value));
     setMusicVolume(value);
   };
   const toggleHomeMusic = () => {
@@ -175,7 +176,7 @@ const Shop = () => {
     }
     const next = !musicEnabledRef.current;
     musicEnabledRef.current = next;
-    localStorage.setItem(MUSIC_STORAGE_KEY, next ? "on" : "off");
+    savePreference(MUSIC_STORAGE_KEY, next ? "on" : "off");
     setMusicEnabled(next);
     if (next) void homeMusicRef.current?.play().then(ok => setMusicNeedsTap(!ok));
     else { homeMusicRef.current?.pause(); setMusicNeedsTap(false); }
@@ -215,7 +216,7 @@ const Shop = () => {
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [shopView, leaderRules]);
-  const [records] = useState(() => ({ bestScore: Number(localStorage.getItem(BEST_SCORE_KEY) || 0), highestSector: Number(localStorage.getItem(HIGHEST_SECTOR_KEY) || 0), totalDestroyed: Number(localStorage.getItem(TOTAL_DESTROYED_KEY) || 0) }));
+  const [records] = useState(() => ({ bestScore: Number(readPreference(BEST_SCORE_KEY) || 0), highestSector: Number(readPreference(HIGHEST_SECTOR_KEY) || 0), totalDestroyed: Number(readPreference(TOTAL_DESTROYED_KEY) || 0) }));
   const [rewardProgress, setRewardProgress] = useState<RewardProgress>(emptyRewardProgress);
   const [rewardStatus, setRewardStatus] = useState<"loading" | "ready" | "error">("loading");
   const [rewardOwner, setRewardOwner] = useState<string | null>(null);
@@ -227,7 +228,7 @@ const Shop = () => {
   const rewardsVisible = shopView === 'rewards';
   useEffect(() => {
     if (!rewardUserId) {
-      setRewardProgress(readRewardProgress(localStorage.getItem(REWARD_PROGRESS_KEY)));
+      setRewardProgress(readRewardProgress(readPreference(REWARD_PROGRESS_KEY)));
       setRewardOwner(null);
       setRewardStatus("ready");
       return;
@@ -397,7 +398,8 @@ const Shop = () => {
       if (!account) { setAccountError("Account save is loading or unavailable."); return; }
       void accountCommand({ action: "select", skin: skin.id, color: inventoryColor, shipStage: stage }); return;
     }
-    localStorage.setItem(SHIP_SKIN_KEY, skin.id);
+    try { localStorage.setItem(SHIP_SKIN_KEY, skin.id); }
+    catch { setHangarMessage("Could not save loadout. Please retry."); return; }
     setSelected({ skin, color });
     setHangarMessage({ ship: skin.name, status: "EQUIPPED" });
   };
@@ -674,7 +676,11 @@ const Shop = () => {
       {shopView === "leaders" && <section className="leaderboard-section" aria-labelledby="leaders-heading">
         <p className="eyebrow">{t("GLOBAL RECORDS")}</p>
         <h2 id="leaders-heading">{t("Top 100")}</h2>
-        <div className="leaderboard-tabs" role="group" aria-label={t("Top 100")}>{(["career", 2, 1] as const).map(rule => <button className="button button-secondary" type="button" key={rule} aria-pressed={leaderRules === rule} onClick={() => { setLeadersStatus("loading"); setLeaderRules(rule); }}>{t(rule === "career" ? "Career Score" : rule === 2 ? "Mission high scores" : "Earlier record archive")}</button>)}</div>
+        <div className="leaderboard-tabs" role="group" aria-label={t("Top 100")}>{(["career", 2, 1] as const).map(rule => <button className="button button-secondary" type="button" key={rule} aria-pressed={leaderRules === rule} onClick={() => {
+          if (leaderRules === rule) return;
+          setLeadersStatus("loading");
+          setLeaderRules(rule);
+        }}>{t(rule === "career" ? "Career Score" : rule === 2 ? "Mission high scores" : "Earlier record archive")}</button>)}</div>
         <p className="leaderboard-explanation" key={leaderRules}>{t(leaderRules === "career" ? "Sum of verified completed missions, sorted by total career points." : leaderRules === 2 ? "Highest saved mission score under the current rules, including saved checkpoints. Sorted by score." : "Earlier high scores under the old rules, sorted by score. Their network and run level were not recorded.")}</p>
         {leaderRules === 1 && <p className="leaderboard-archive-notice">{t("Historical archive · preserved original records")}</p>}
         <details className="leaderboard-glossary"><summary>{t("Ranking explained")}</summary><dl>

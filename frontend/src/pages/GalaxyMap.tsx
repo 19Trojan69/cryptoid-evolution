@@ -17,7 +17,7 @@ import { prepareArcadeFlightShip } from './galaxyArcadeEquipment';
 import { arcadeStickerAlbumName, claimArcadeResult, markArcadeLaunch, readArcadeRecord, retroMiniGameName, retroMiniGamesName, type PublicArcade } from './galaxyArcadeRecords';
 import { syncArcadeStickerAlbum } from './galaxyArcadeStickers';
 import { emptyGalaxyProgress, galaxyPoint, galaxyShipPoint, galaxyRegions, type GalaxySelection } from './galaxyModel';
-import { MOTION_STORAGE_KEY } from './displaySettings';
+import { readReducedEffects } from './displaySettings';
 import { readControlHand } from './controlPreferences';
 import './galaxyMap.css';
 import './galaxyArt.css';
@@ -165,7 +165,7 @@ export default function GalaxyMap() {
   const skin = playerSkins.find(entry => entry.id === snapshot.skin) ?? playerSkins[0];
   const color = shipFactoryPaint(skin.id);
   const stage = selectedShipStage(skin.sprite, snapshot.upgrades, snapshot.shipStage);
-  const reduced = () => document.documentElement.dataset.motion === 'reduced' || localStorage.getItem(MOTION_STORAGE_KEY) === '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = () => document.documentElement.dataset.motion === 'reduced' || readReducedEffects();
   const goTo = (level: number, smooth = true) => {
     const element = scroll.current;
     if (!element) return;
@@ -196,7 +196,7 @@ export default function GalaxyMap() {
     const before = previousLevel.current;
     previousLevel.current = progress.currentLevel;
     if (before === null || before >= progress.currentLevel || !ship.current) return;
-    if (document.documentElement.dataset.motion === 'reduced' || localStorage.getItem(MOTION_STORAGE_KEY) === '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.documentElement.dataset.motion === 'reduced' || readReducedEffects()) return;
     const a = galaxyShipPoint(before), b = galaxyShipPoint(progress.currentLevel);
     // Animate only a newly confirmed adjacent stage; never replay an entire career.
     if (progress.currentLevel - before !== 1) return;

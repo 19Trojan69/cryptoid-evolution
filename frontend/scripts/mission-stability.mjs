@@ -7,6 +7,13 @@ export async function inspectMission({ context, boot, engine, phase }) {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  // The UI can become interactive before the initial document finishes
+  // loading. Its native pageshow would end a simulated absence prematurely.
+  await page.addInitScript(() => {
+    window.addEventListener('pageshow', event => {
+      if (event.isTrusted) window.__missionInitialShow = performance.now();
+    }, { once: true });
+  });
   const stats = { engine, locale: 'hu', viewport: page.viewportSize(), heap: [], mapPassesMs: [], regions: [] };
   const cdp = engine === 'chromium' ? await context.newCDPSession(page) : null;
   const sample = async view => {
@@ -20,15 +27,26 @@ export async function inspectMission({ context, boot, engine, phase }) {
   stats.bootWithFontsMs = Date.now() - start;
   assert.equal(await page.evaluate(() => window.localizationQA.locale), 'hu');
   await sample('home');
+  phase('guest-initial-pageshow');
+  await page.waitForFunction(() => Number.isFinite(window.__missionInitialShow));
+  stats.initialPageShowMs = await page.evaluate(() => window.__missionInitialShow);
   phase('guest-play');
   await page.evaluate(() => window.localizationQA.setView('game'));
   await page.locator('.mission-shop-access:enabled').waitFor();
   await sample('game');
   phase('guest-pagehide');
-  await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  const hiddenAt = await page.evaluate(() => {
+    window.dispatchEvent(new Event('pagehide'));
+    return performance.now();
+  });
   // The actual return handler pauses after an absence exceeding 1 s.
   await page.waitForTimeout(1200);
-  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+  stats.syntheticAbsenceMs = await page.evaluate(start => {
+    const elapsed = performance.now() - start;
+    window.dispatchEvent(new Event('pageshow'));
+    return elapsed;
+  }, hiddenAt);
+  assert.ok(stats.syntheticAbsenceMs > 1000, 'Return must exceed the one-second threshold');
   await page.locator('.pause-resume-button:enabled').click();
   await page.locator('.pause-settings-overlay').waitFor({ state: 'hidden' });
   await page.locator('.weapon-resume-countdown').waitFor({ state: 'hidden' });

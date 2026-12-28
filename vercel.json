@@ -67,6 +67,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/testnet-leaderboard-resume-20261228": false,
       "codex/bonus-resume-dependencies-testnet-20261227": false,
       "codex/mission-finale-qa-testnet-20261227": false,
       "codex/career-hud-testnet-20261227": false,

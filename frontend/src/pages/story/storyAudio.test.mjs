@@ -448,7 +448,7 @@ test('admin preview starts narration on the tap without muting the media element
       campaign: { chapterTitle: 'Campaign', timing: { duration: 70 } },
       [scene]: { audio: 'korvessa-outro.mp3', chapterTitle: 'Clear the Route', timing: { duration: 28.44 } },
     },
-    localStorage: { getItem: () => null },
+    readPreference: () => null,
     MUSIC_STORAGE_KEY: 'music',
     readMusicVolume: () => 50,
     MusicPlayer: PreviewPlayer,
@@ -809,3 +809,65 @@ for (const preview of [false, true]) {
     }
   });
 }
+
+test('a read-only browser can re-enable briefings and independently toggle the extra subtitles in this tab', async t => {
+  const prior = globalThis.localStorage;
+  t.after(() => { globalThis.localStorage = prior; });
+  globalThis.localStorage = {
+    getItem: () => 'off',
+    setItem() { throw Error('full'); },
+  };
+  const prefs = await import('./storyPreferences.ts?readonly');
+  assert.equal(prefs.storyBriefingsEnabled(), false);
+  prefs.setStoryBriefingsEnabled(true);
+  assert.equal(prefs.storyBriefingsEnabled(), true);
+  assert.equal(prefs.storySubtitlesEnabled(), false);
+  prefs.setStorySubtitlesEnabled(true);
+  prefs.setStoryBriefingsEnabled(false);
+  assert.equal(prefs.storyBriefingsEnabled(), false);
+  assert.equal(prefs.storySubtitlesEnabled(), true);
+});
+
+test('admin hearing check honours a muted tab when browser preferences are read-only', async t => {
+  const prior = globalThis.localStorage;
+  t.after(() => { globalThis.localStorage = prior; });
+  const storage = { getItem: () => 'on', setItem() { throw Error('full'); } };
+  globalThis.localStorage = storage;
+  const { readPreference, savePreference } = await import('../../lib/browserStorage.ts?muted');
+  savePreference('music', 'off');
+  const preview = componentHost('src/pages/AdminStoryScenes.tsx', 'AdminStoryScenes', { onStartPreview() {} }, {
+    useAdminLocale: () => ({t: key => key, locale:'en'}), documentLanguage,
+    useStoryTitles: () => ({}), localizedStoryTitle: () => 'Campaign', BOSS_NAMES: [],
+    storyScenes: { campaign: { audio: 'intro.mp3', timing: { duration: 74 } } },
+    localStorage: storage, readPreference, MUSIC_STORAGE_KEY: 'music', readMusicVolume: () => 50,
+    MusicPlayer: class { constructor() { throw Error('muted preview must stay quiet'); } },
+    StoryBriefing: Symbol('StoryBriefing'), useCallback: handler => handler, useLayoutEffect() {},
+  });
+  preview.nodes().find(node => node.type === 'button').props.onClick();
+  preview.render();
+  const scene = preview.nodes().find(node => node.type === preview.env.StoryBriefing);
+  assert.equal(scene.props.withAudio, false);
+  assert.equal(scene.props.preview.volume, 0);
+  preview.unmount();
+});
+
+test('narration starts its gain envelope without waiting for a frame, also on resume and preview', async () => {
+  for (const preview of [undefined, { playback: Promise.resolve(true) }]) {
+    const story = setup({ preview });
+    if (!preview) story.tick(storyFadeMs.gameOut);
+    await story.flush();
+    const starts = story.starts.length;
+    story.elapseWithoutFrame(3100);
+    assert.equal(story.player.volume, 60, 'the audio must not play silently while frames are delayed');
+    assert.equal(story.audio.playbackRate, 1);
+    assert.equal(story.starts.length, starts);
+    story.audio.currentTime = 3.1;
+    story.hide();
+    assert.equal(story.player.playing, false);
+    story.show();
+    await story.flush();
+    assert.equal(story.player.volume, 60);
+    assert.equal(story.starts.length, starts + 1);
+    story.unmount();
+  }
+});

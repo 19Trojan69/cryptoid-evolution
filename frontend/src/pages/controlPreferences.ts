@@ -1,3 +1,4 @@
+import { readPreference } from "../lib/browserStorage.ts";
 export const CONTROL_HAND_KEY = "cryptoid_control_hand";
 export type ControlHand = "right" | "left";
 export const CONTROL_SENSITIVITY_KEY = "cryptoid_control_sensitivity";
@@ -20,15 +21,15 @@ export const saveControlHand = (hand: ControlHand) => {
   catch { handMemoryOnly = true; }
 };
 export const readControlSensitivity = (): ControlSensitivity => {
-  const value = localStorage.getItem(CONTROL_SENSITIVITY_KEY);
+  const value = readPreference(CONTROL_SENSITIVITY_KEY);
   return value === "gentle" || value === "fast" ? value : "normal";
 };
 export const readControlZone = (): ControlZone => {
-  const value = localStorage.getItem(CONTROL_ZONE_KEY);
+  const value = readPreference(CONTROL_ZONE_KEY);
   return value === "compact" || value === "wide" ? value : "normal";
 };
 export const readShipStart = (): ShipStart => {
-  const value = localStorage.getItem(SHIP_START_KEY);
+  const value = readPreference(SHIP_START_KEY);
   // Only an explicit under-finger choice overrides the visible default.
   return value === "touch" ? "touch" : "higher";
 };

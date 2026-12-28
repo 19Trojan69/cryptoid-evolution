@@ -250,12 +250,12 @@
     "Chúng tôi sẽ giúp các thủy thủ đang chờ giữ bình tĩnh."
   ],
   "thalverik": [
-    "Đó là Thalverik, Toll Tyrant.",
+    "Đó là Thalverik, Bạo Chúa Thu Phí.",
     "Hắn thường hộ tống tàu qua lối này.",
-    "Hôm nay hắn lại đòi hỏi sự giúp đỡ.",
+    "Giờ hắn thu phí qua đường, rồi lại thu phí khi có người cầu cứu.",
     "Hắn đang giữ đường dây bên kia kênh.",
     "Máy cắt có thể rời đi ngay khi đường dây bị đứt.",
-    "Nhắm vào lò phản ứng của Thiverik."
+    "Nhắm vào lò phản ứng của Thalverik."
   ],
   "thalverik-outro": [
     "Tàu y tế đã qua được lối đi.",
@@ -270,7 +270,7 @@
     "Cô ấy cho chúng tôi địa chỉ của tàu huấn luyện."
   ],
   "skorveth": [
-    "Đó là Skorveth, băng \"Nhiều khuôn mặt\".",
+    "Kia là Skorveth, Kẻ Muôn Mặt.",
     "Những nhân viên huấn luyện của ông ấy đã dạy phi công bay.",
     "Hệ thống này giờ đã tính toán các nhóm giả lập như những cư dân xác nhận danh tính của nhau.",
     "Họ đã bỏ phiếu cho việc cách ly đội quân cung cấp hàng hóa.",
@@ -331,7 +331,7 @@
     "Việc cập nhật theo lịch vẫn còn trên tàu có nhiệm vụ giao hàng."
   ],
   "velkrath": [
-    "Đó là Velkrath, dãy nhà Withhold.",
+    "Đó là Velkrath, Kẻ Giữ Lại Khối.",
     "Những tàu hộ tống của ông ta từng giữ lại những ghi chép nghiên cứu nguyên vẹn cho các trạm ngoài.",
     "Các cập nhật vẫn còn bên trong, theo thứ tự thời gian.",
     "Hắn thả một người già bất cứ khi nào nó gây ra rắc rối.",
@@ -346,16 +346,16 @@
   "level-15": [
     "Đồng hồ cơ khí đồng ý với thời gian sử dụng của đội cung cấp.",
     "Đồng hồ tiền đồn đã di chuyển.",
-    "Hai chuyến bay bảo trì được bảo trì được bảo dùng cùng một khoang không khí vào giờ khác nhau, và cả hai đều đang tiến đến gần.",
+    "Hai tàu bảo trì được lệnh dùng chung một khoang khí vào hai giờ khác nhau, nhưng cả hai đều đang đến.",
     "Sĩ quan bến tàu đã chặn họ ở chỗ đèn hiệu."
   ],
   "irdavoss": [
     "Đã xác nhận tiếp xúc.",
-    "Bọn Irdavos, bọn đồng hồ biến hình.",
+    "Irdavoss, Kẻ Bẻ Cong Đồng Hồ.",
     "Toàn bộ hạm đội một lần đã đặt chiến thuật vào thời điểm của hắn.",
     "Chúng tôi đã theo dõi tín hiệu của anh ta đẩy một lệnh cho phép bay qua thời hạn.",
     "Ba trạm đang so sánh đồng hồ của họ.",
-    "Hãy tấn công lò phản ứng của lrdavos trong khi họ hoàn thành việc kiểm tra."
+    "Hãy đánh vào lò phản ứng của Irdavoss trong lúc họ kiểm tra nốt."
   ],
   "irdavoss-outro": [
     "Cả hai đội bảo trì đều đã cập bến an toàn với giấy phép bay riêng biệt.",
@@ -370,7 +370,7 @@
     "Theo nó lên tàu mang theo tài liệu lưu trữ của họ."
   ],
   "rhazvorn": [
-    "Chuyến đi tù đó là Rhazvorn, chiếc Key Gaoler.",
+    "Tàu chở tù nhân đó là Rhazvorn, Cai Ngục Chìa Khóa.",
     "Các tế bào của nó từng giữ người.",
     "Giờ họ giữ kho lưu trữ được niêm phong từ các phòng khám và kho cung cấp.",
     "Chúng tôi đã theo dõi yêu cầu truy cập gốc tới hầm trung tâm.",
@@ -390,7 +390,7 @@
   ],
   "kelvash": [
     "Đã xác nhận tiếp xúc.",
-    "Kelvash, Kẻ tri thức tiên tri.",
+    "Kelvash, Kẻ Giả Danh Nhà Tiên Tri.",
     "Các báo cáo khảo sát của nó được dùng để hướng dẫn kho hàng.",
     "Giờ thì con tàu phát minh ra thời tiết và hàng hóa, và máy tính của kho hàng sẽ gửi hàng hóa đi.",
     "Phòng khám gần nhất cần những thứ đó.",
@@ -410,7 +410,7 @@
     "Theo dấu ghi chép."
   ],
   "othravel": [
-    "Có Othravel, Lãnh chúa xứ Fort.",
+    "Kia là Othravel, Chúa Tể Phân Nhánh.",
     "Ông ấy từng tập hợp các thuộc địa đối địch lại trên boong tàu hội nghị của mình.",
     "Giờ đây ông ta gửi cho họ những cuốn sổ tay riêng biệt và nói với nhau rằng người kia đã làm sai lệch mục nhập của nó.",
     "Cả hai trạm đã đặt vũ khí vào vị trí chờ.",
@@ -430,11 +430,11 @@
     "Sĩ quan cảng đang ở trên kênh của chúng tôi trong khi anh tiếp cận."
   ],
   "zarnvek": [
-    "Pháo sáng đó thuộc về ông ấy, người cứu hộ giả.",
+    "Pháo hiệu đó là của Zarnvek, Kẻ Cứu Hộ Giả.",
     "Tín hiệu cũ của tàu cứu hộ vẫn như cũ.",
     "Khu cảng có thiết bị theo dõi chỉ vào cửa sập, và yêu cầu cấp phép bay vẫn còn hiệu lực.",
     "Đánh dấu kênh cứu hộ thực sự.",
-    "Vậy thì hạ máy phát của ông ấy đi."
+    "Sau đó, vô hiệu hóa máy phát của Zarnvek."
   ],
   "zarnvek-outro": [
     "Một tàu cứu hộ đã xác nhận đã đón được những người đang chờ.",
@@ -450,7 +450,7 @@
   ],
   "vorathen": [
     "Đã xác nhận tiếp xúc.",
-    "Vorathen, tên cướp hàng loạt.",
+    "Vorathen, Kẻ Cướp Hàng Đợi.",
     "Bộ bài của ông ấy từng giữ hàng ngàn người đến nơi đúng trật tự.",
     "Giờ hắn bán chỗ của họ cho đồng minh của hắn.",
     "Chuyến hàng oxy đầu tiên được vận chuyển khi cổng đóng.",
@@ -489,7 +489,7 @@
     "Bay về phía văn phòng di động đã cấp giấy chứng nhận."
   ],
   "nethrava": [
-    "Đó là Nethrava, người điều trị giả mạo.",
+    "Đó là Nethrava, Kẻ Giữ Kho Giả.",
     "Chứng chỉ của nó liệt kê mọi cuộc kiểm tra đã được thông qua.",
     "Thủy thủ đoàn tin cậy những con tem và vật liệu cho những con tàu mà họ chưa bao giờ được phép xem xét.",
     "Cảng có thể mở lại cuộc kiểm tra khi văn phòng sai lệch mất liên lạc.",
@@ -509,7 +509,7 @@
   ],
   "valdrek": [
     "Đã xác nhận tiếp xúc.",
-    "Valdrek, người rửa tội.",
+    "Valdrek, Kẻ Xóa Trống Ký Ức.",
     "Ông được xây để làm sáng tỏ các hồ sơ thừa kế.",
     "Giờ hắn đánh dấu bằng chứng trộm cắp là bừa bộn và xóa nó khỏi các trạm cần nó.",
     "Bản ghi xóa vẫn liệt kê những tập tin ông ta lấy.",
@@ -549,12 +549,12 @@
     "Hãy truy tìm người gửi phiếu nhận hàng, rồi chúng tôi sẽ cho tàu hàng quay lại trạm."
   ],
   "thervoss": [
-    "Có Thevros, kẻ trộm xác nhận.",
+    "Kia là Thervoss, Kẻ Đánh Cắp Xác Nhận.",
     "Ông ấy gửi hóa đơn trước khi chuyến hàng hạ cánh.",
     "Tàu này nghe nói nó đã hoàn thành công việc và về nhà.",
     "Nhà ga cứ chờ hàng hóa mà người ta cho là đã nhận được.",
     "Chúng tôi có một kênh trực tiếp cho cả hai thủy thủ đoàn.",
-    "Lấy máy phát của Thevros ra."
+    "Phá hủy máy phát của Thervoss."
   ],
   "thervoss-outro": [
     "Thùng đầu tiên đã bị hạ.",
@@ -571,16 +571,16 @@
   ],
   "akraveth": [
     "Đã xác nhận tiếp xúc.",
-    "Akraveth, thẩm phán Fog.",
+    "Akraveth, Thẩm Phán Sương Mù.",
     "Các cố vấn của ông ấy thường giải quyết các cuộc tranh chấp hàng hóa giữa các thủy thủ đoàn.",
     "Giờ đây, ông bác bỏ bằng chứng cho thấy người thân của mình là ai và liệt kê bất cứ ai phản đối như kẻ thù.",
     "Các cảng bị ảnh hưởng đã mang nhật ký của họ tới.",
-    "Dọn đường tàu ngầm cách xa tuyến tai."
+    "Đẩy Akraveth ra khỏi tuyến đường đến phiên điều trần."
   ],
   "akraveth-outro": [
     "Các trạm đã lấy lại hồ sơ vụ án.",
     "Một ban điều tra đã đồng ý nghe hai thủy thủ đoàn từ mỗi lần giao hàng.",
-    "Mỗi chiếc tàu được Akraveth chấp thuận đều có gói bảo trì gần đây.",
+    "Tất cả tàu được Akraveth ưu ái gần đây đều nhận cùng một gói bảo trì.",
     "Một phi công báo cáo rằng động cơ của anh ta đã hỏng trong lần nhảy đầu tiên sau khi anh ta lắp đặt nó."
   ],
   "level-27": [
@@ -591,7 +591,7 @@
     "Chúng ta đang bảo họ đừng có nhảy."
   ],
   "zelkharn": [
-    "Đó là Zekharn, nguồn cung cấp nước cho Worm.",
+    "Đó là Zelkharn, Sâu Chuỗi Cung Ứng.",
     "Các khoang bảo trì của nó dùng để giữ cho hạm đội bay.",
     "Giờ thì những bộ phận thay thế của nó để lại những con tàu phụ thuộc vào những con tàu bóng tối để lái một chuyến đi làm việc.",
     "Các kỹ sư của chúng tôi đã sẵn sàng.",
@@ -611,7 +611,7 @@
   ],
   "odravik": [
     "Đã xác nhận tiếp xúc.",
-    "Odravik, thương gia hỗ trợ rỗng.",
+    "Odravik, Kẻ Bán Bản Sao Lưu Rỗng.",
     "Nó hứa hẹn sẽ hồi phục sau bất cứ thảm họa nào.",
     "Một số tập tin trong bộ trình bày của nó chưa bao giờ tới đĩa.",
     "Các phòng khám cần những bản sao vẫn còn tồn tại.",
@@ -631,11 +631,11 @@
   ],
   "varnokh": [
     "Đã xác nhận tiếp xúc.",
-    "Varnkh, Bộ lọc im lặng.",
+    "Varnokh, Bộ Lọc Im Lặng.",
     "Có lần nó tách các cuộc gọi cấp cứu ra khỏi tiếng ồn ở cảng đông đúc.",
     "Danh sách mới của nó coi các thanh tra độc lập như là sự can thiệp.",
     "Chúng ta có thể nghe thấy một nhóm thứ hai trên kênh mở.",
-    "Tắt bộ lọc của Varnoth để các trạm nghe thấy."
+    "Vô hiệu hóa bộ lọc của Varnokh để các trạm cũng nghe được họ."
   ],
   "varnokh-outro": [
     "Các trạm nghe được những lời cảnh báo không bao giờ qua được.",
@@ -650,7 +650,7 @@
     "Cô ấy đã sao chép danh sách bán hàng cho chúng ta."
   ],
   "kezravel": [
-    "Đó là Kezravel, người thu hút danh tính.",
+    "Đó là Kezravel, Kẻ Đấu Giá Danh Tính.",
     "Hiện nay, danh sách của những người định cư cũ của nó cung cấp những cái tên để bán.",
     "Người mua có thể đặt hàng dưới danh tính người dân đã xây dựng cả đời.",
     "Chúng tôi đã kiểm tra nguồn tin.",
@@ -672,7 +672,7 @@
   ],
   "dravosk": [
     "Đã xác nhận tiếp xúc.",
-    "Dravosk, nhà cải cách.",
+    "Dravosk, Kẻ Tạo Ảo Ảnh Tiếp Sóng.",
     "ăng ten của nó thay thế các trạm dọc theo những con đường trống rỗng.",
     "Giờ đây nó chỉnh sửa một số thông tin và lặng lẽ thả xuống những người khác sau khi nhận ra chúng.",
     "Kênh thay thế của chúng tôi vẫn còn nguyên vẹn.",
@@ -692,7 +692,7 @@
     "Họ đang đến gần nhau."
   ],
   "thalzek": [
-    "Đó là Talzek, nhà Swarm Collector.",
+    "Đó là Thalzek, Kẻ Thu Gom Bầy Đàn.",
     "Thân tàu dùng để che những máy bay không người lái bị hư hại.",
     "Giờ đây nó hướng dẫn họ làm cho các rơ-le bị tràn ngập bởi yêu cầu.",
     "Chủ sở hữu đã cung cấp số xê-ri để đội thu hồi của chúng ta có thể nhận ra các đơn vị.",
@@ -712,11 +712,11 @@
   ],
   "orvethra": [
     "Đã xác nhận tiếp xúc.",
-    "Orvethra, móc áo.",
+    "Orvethra, Cạm Bẫy Hợp Đồng.",
     "Con tàu này đã ký hợp đồng cung cấp lâu dài.",
     "Những đề nghị mới của nó cho đội quân bóng tối kiểm soát công việc thường lệ.",
     "Các trạm đã sẵn sàng để giữ các điều khoản đó lại với nhau.",
-    "Bảo đảm đã ký sẵn giấy tờ cho bọn chúng."
+    "Giữ an toàn cho họ những bản sao có chữ ký của Orvethra."
   ],
   "orvethra-outro": [
     "Các trạm đã ngưng các điều khoản ẩn.",
@@ -732,7 +732,7 @@
     "Đội của chúng ta sẽ thử kiểm tra các hồ sơ gốc."
   ],
   "kelzorn": [
-    "Đó là Kelzorn, thợ sơn Checksum.",
+    "Đó là Kelzorn, Kẻ Tô Vẽ Tổng Kiểm.",
     "Những công cụ của nó từng phục hồi các hệ thống cứu trợ dữ liệu bị hư hại.",
     "Giờ họ đã vẽ kết quả kiểm tra thuyết phục trên các tài liệu lưu trữ mà không ai kiểm tra.",
     "Ông thanh tra của chúng tôi đã so sánh hai bản sao độc lập.",
@@ -754,7 +754,7 @@
   ],
   "vashravel": [
     "Đã xác nhận tiếp xúc.",
-    "Vashravel, Người hứa hẹn cánh cổng.",
+    "Vashravel, Kẻ Hứa Hẹn Hầm Lưu Trữ.",
     "Kho dự trữ khẩn cấp của nó cho các thuộc địa biên giới.",
     "Những người quản lý mới đã viết những lời tuyên bố về cùng một nguồn cung cấp.",
     "Các thủy thủ đang chờ đếm chúng với nhau.",
@@ -773,11 +773,11 @@
     "Bay về phía vị trí của tàu."
   ],
   "zorveth": [
-    "Đó là Zoveth, nhà tù biên giới.",
+    "Đó là Zorveth, Kẻ Chặn Biên Giới.",
     "Nó được dùng để làm cho việc giao hàng có thể theo dõi trong cả hai danh sách.",
     "Giờ nó từ chối bằng chứng của một bên và rời khỏi mọi ngã tư tranh cãi.",
     "Chuyến hàng mùa đông đang chờ đợi một làn đường trống.",
-    "Phá rào chắn của Zoveth."
+    "Phá bỏ rào chắn của Zorveth."
   ],
   "zorveth-outro": [
     "Chuyến hàng mùa đông đã cập bến.",
@@ -808,14 +808,14 @@
     "Một chuyến hàng nước khẩn cấp vẫn chưa chuyển đi."
   ],
   "level-38": [
-    "Một nhân viên cung cấp cung cấp đã gửi cho chúng tôi một cái nhìn trực tiếp về hàng đợi của cô ấy.",
+    "Một điều phối viên tiếp tế đã gửi cho chúng ta hình ảnh trực tiếp về hàng đợi của cô ấy.",
     "Nó trông bận rộn, và những mục cứ tăng lên đến đỉnh.",
     "Đội thủy thủ đã chờ từ hôm qua.",
     "Chúng tôi đã thiết lập một cuộc gọi trực tiếp giữa họ.",
     "Bay đến máy móc cho hàng đợi."
   ],
   "nerthavel": [
-    "Đó là Nerthavel, người hàng xóm Devuler.",
+    "Kia là Nerthavel, Kẻ Nuốt Hàng Đợi.",
     "Bộ nhớ cung cấp cũ của nó có thể giữ ngày yêu cầu.",
     "Giờ nó cung cấp cho trung tâm những mục vô giá trị và đặt chúng lên trên việc giao hàng quan trọng.",
     "Chúng tôi đã có yêu cầu hàng nước.",
@@ -835,7 +835,7 @@
   ],
   "rhazkora": [
     "Đã xác nhận tiếp xúc.",
-    "Rhazkora, vật chứng biến dạng.",
+    "Rhazkora, Kẻ Bóp Méo Chứng Cứ.",
     "Phòng thí nghiệm tai nạn đó từng sắp xếp các sự kiện theo thứ tự.",
     "Báo cáo mới của nó làm mất vài giây cho đến khi nạn nhân trông như những kẻ tấn công.",
     "Đoạn thứ hai cho thấy có một cái bóng hộ tống bắn trước.",
@@ -855,7 +855,7 @@
     "Bay đến chỗ người đưa thư và giữ phiếu bầu bị mất trong tầm."
   ],
   "velzhar": [
-    "Đó là Velzhar, người giữ cổng Ballot.",
+    "Kia là Velzhar, Kẻ Gác Cửa Bỏ Phiếu.",
     "Con đường phong tỏa của hắn từng cho mỗi trạm có cơ hội bầu cử ngang nhau.",
     "Giờ đây ông chọn ai là người bỏ phiếu trước khi cánh cửa đóng lại.",
     "Các trạm chờ đợi có thể xác nhận gói hàng của riêng họ.",
@@ -876,7 +876,7 @@
   ],
   "korthaven": [
     "Đã xác nhận tiếp xúc.",
-    "Korthaven, Kẻ Phá hoại sức mạnh.",
+    "Korthaven, Kẻ Phá Khả Dụng.",
     "Người chở hàng thường mang bản sao đến bất cứ trạm nào hỏi.",
     "Bây giờ câu trả lời cho biết bằng chứng có thật trong khi cửa vẫn đóng.",
     "Chỗ trú ẩn cũ vẫn còn ở trong đó.",
@@ -896,7 +896,7 @@
     "Đi theo con tàu trả lời trước."
   ],
   "azravel": [
-    "Đó là Azravel, nhà khảo cổ hồi sinh.",
+    "Đó là Azravel, Kẻ Mạo Danh Khôi Phục.",
     "Bộ nhận dạng radio cũ của anh ta thuộc về một con tàu đang tìm kiếm những máy dò bị mất.",
     "Giờ cái tên đó được đặt vào những trạm sau khi mất và yêu cầu những bí mật của họ.",
     "Đội thu hồi cần một bến an toàn.",
@@ -916,7 +916,7 @@
   ],
   "threvask": [
     "Đã xác nhận tiếp xúc.",
-    "Thrivask, thợ lặn Audit.",
+    "Threvask, Kẻ Đánh Lạc Hướng Kiểm Toán.",
     "Bộ định vị của anh ta từng gửi thanh tra đến các nút yếu.",
     "Giờ nó dẫn họ đến những triển lãm đã sẵn sàng.",
     "Nút không sửa được đang phát sóng vị trí thật của nó trên kênh bảo trì.",
@@ -957,7 +957,7 @@
   ],
   "vezrakh": [
     "Đã xác nhận tiếp xúc.",
-    "Vezrakh, tàu cứu thương.",
+    "Vezrakh, Kẻ Cướp Quyền Khẩn Cấp.",
     "Nó được xây dựng để hỗ trợ khi trạm chỉ huy thật sự thất bại.",
     "Phi hành đoàn giờ đã tuyên bố tình trạng khẩn cấp của chính mình và dùng chúng để chiếm quyền điều khiển.",
     "Các trạm đang so sánh các số liệu của họ.",
@@ -978,11 +978,11 @@
     "Che lại trong khi họ thử nghiệm bằng một chuyến hàng trực tiếp."
   ],
   "orzhaven": [
-    "Đó là Orzhaven, nhà vẽ bản đồ Trust.",
+    "Đó là Orzhaven, Kẻ Vẽ Bản Đồ Lòng Tin.",
     "Bản đồ từng giúp các nhóm cứu trợ đến những trạm từ xa.",
     "Nó dùng cùng một bản đồ để đặt đồng minh trên con đường mà mọi người trông đợi.",
     "Chúng tôi có một tàu chở thuốc vượt qua đường dẫn phụ.",
-    "Giữ cho Orz tránh xa nó."
+    "Giữ Orzhaven tránh xa nó."
   ],
   "orzhaven-outro": [
     "Cả hai phòng khám đều nghe thấy tiếng tàu chở thuốc.",
@@ -999,7 +999,7 @@
   ],
   "keldroth": [
     "Đã xác nhận tiếp xúc.",
-    "Keldroth, Consensus Bsiger.",
+    "Keldroth, Kẻ Vây Hãm Đồng Thuận.",
     "Các phòng của nó được xây để các thuộc địa đối địch giải quyết các cuộc tranh chấp.",
     "Giờ thì họ tranh cãi trong khi hạm đội bóng đêm chiếm lấy tuyến đường của họ.",
     "Chúng tôi nghe vị trí ban đầu trên kênh chung.",

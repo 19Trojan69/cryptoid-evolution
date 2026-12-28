@@ -1,5 +1,5 @@
 import { requestGameFrame, cancelGameFrame } from '../lib/frameScheduler';
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useBlocker, useLocation, useNavigate } from "react-router-dom";
 
 // One same-page history entry protects all nested overlays on this route.
@@ -25,11 +25,24 @@ export default function useModalNavigation(layer: string | null, onBack: () => v
     }
     return active && historyAction === "POP";
   });
+  const [closing, setClosing] = useState<typeof blocker | null>(null);
   useEffect(() => {
     if (blocker.state !== "blocked") return;
-    closeTop();
-    blocker.reset();
-  }, [blocker, closeTop]);
+    if (closing !== blocker) {
+      // Let the top layer close first. A nested or busy dialog may keep the guard.
+      setClosing(blocker);
+      closeTop();
+      return;
+    }
+    setClosing(null);
+    const target = blocker.location;
+    if (!active && location.state?.cryptoidModalGuard && !target.state?.cryptoidModalGuard &&
+        target.pathname === location.pathname && target.search === location.search && target.hash === location.hash) {
+      // React Router first reverses a blocked POP. Its proceed() waits for that
+      // traversal. A competing navigate(-1) can skip the game entirely in WebKit.
+      blocker.proceed();
+    } else blocker.reset();
+  }, [active, blocker, closeTop, closing, location]);
   useEffect(() => {
     if (blocker.state !== "unblocked") return;
     // Closing the menu and starting a route transition can happen together.

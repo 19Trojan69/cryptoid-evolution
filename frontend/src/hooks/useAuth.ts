@@ -68,7 +68,7 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
       if (!current()) return;
       updateOwnerLifecycleAccess(false);
       if (axios.isAxiosError(error) && error.response?.status === 401) {
-        localStorage.removeItem("cryptoid_pi_session");
+        try { localStorage.removeItem("cryptoid_pi_session"); } catch { /* A stale hint grants no access. */ }
         sessionStorage.removeItem(PI_ACCESS_TOKEN_KEY);
         sessionStorage.removeItem(ADMIN_MODE_KEY);
         setUser(null); setCanAdmin(false); updateOwnerLifecycleAccess(false); setAdminMode(false);
@@ -90,7 +90,7 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
       const { data } = await axiosClient.post<SessionUser>("/user/signin", { authResult }, { headers: { Authorization: `Bearer ${authResult.accessToken}` } });
       if (!current()) return;
       sessionStorage.setItem(PI_ACCESS_TOKEN_KEY, authResult.accessToken);
-      localStorage.setItem("cryptoid_pi_session", "1");
+      try { localStorage.setItem("cryptoid_pi_session", "1"); } catch { /* Optional hint. The verified tab token is already stored. */ }
       sessionStorage.removeItem("cryptoid_pi_auto_signed_out");
       setUser(data.user);
       setCanAdmin(data.canAdmin);
@@ -177,7 +177,14 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
       const authAttempt = sessionStorage.getItem(PI_AUTH_ATTEMPT_KEY);
       const current = () => active && sessionStorage.getItem(PI_AUTH_ATTEMPT_KEY) === authAttempt && sessionStorage.getItem(PI_ACCESS_TOKEN_KEY) === tokenBefore;
       try {
-        if (localStorage.getItem("cryptoid_pi_session") || sessionStorage.getItem(PI_ACCESS_TOKEN_KEY)) {
+        // Prefer the verified tab session. If the cookie hint cannot be read,
+        // verify with the server instead of silently starting a guest run.
+        let checkSession = Boolean(tokenBefore);
+        if (!checkSession) {
+          try { checkSession = Boolean(localStorage.getItem("cryptoid_pi_session")); }
+          catch { checkSession = true; }
+        }
+        if (checkSession) {
           try {
             const { data } = await axiosClient.get<SessionUser>("/user/me");
             if (!current()) return;
@@ -192,7 +199,7 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
               setAuthError("Could not verify the Pi session. Please retry.");
               return;
             }
-            localStorage.removeItem("cryptoid_pi_session");
+            try { localStorage.removeItem("cryptoid_pi_session"); } catch { /* A stale hint grants no access. */ }
             sessionStorage.removeItem(PI_ACCESS_TOKEN_KEY);
             if (!autoSignIn) setAuthError("Pi session expired. Sign in again.");
           }
@@ -228,7 +235,7 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
       setAdminMode(false);
       sessionStorage.removeItem(ADMIN_MODE_KEY);
       sessionStorage.removeItem(PI_ACCESS_TOKEN_KEY);
-      localStorage.removeItem("cryptoid_pi_session");
+      try { localStorage.removeItem("cryptoid_pi_session"); } catch { /* A stale hint grants no access. */ }
     } catch (err) {
       console.error("Error signing out:", err);
     } finally {

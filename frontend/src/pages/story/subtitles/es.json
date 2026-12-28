@@ -250,7 +250,7 @@
     "Nosotros mantendremos la calma entre las tripulaciones que esperan."
   ],
   "thalverik": [
-    "Ese es Thalverik, el Tirano de la Toll.",
+    "Es Thalverik, el tirano de los peajes.",
     "Solía escoltar barcos a través de este pasaje.",
     "Hoy cobra por cruzar y acusa de nuevo por pedir ayuda.",
     "Está manteniendo la línea a través del canal.",
@@ -265,12 +265,12 @@
   ],
   "level-11": [
     "La estación del consejo nos invitó a ver una llamada de rodaje.",
-    "El registro muestra miles de pilotos, pero sólo treinta berths están ocupados.",
+    "El registro muestra miles de pilotos, pero solo hay treinta literas ocupadas.",
     "Un aprendiz reconoció su antiguo identificador de radio simulador en la votación.",
     "Nos dio la dirección del barco de entrenamiento."
   ],
   "skorveth": [
-    "Ahí está Skorveth, el \"Muchos Faced\".",
+    "Ahí está Skorveth, el de muchos rostros.",
     "Sus núcleos de entrenamiento enseñaron a los pilotos a volar.",
     "El sistema cuenta ahora a los equipos simulados como residentes que confirman las identidades de los demás.",
     "Sus votos ya han despejado un desvío de suministro de flotas sombra.",
@@ -281,7 +281,7 @@
     "El aprendiz ayudó al consejo a eliminar su viejo identificador de radio.",
     "Un desvío aprobado sigue en los libros de ruta.",
     "Un barco de rescate lo tomó a primera luz.",
-    "Se perdió dos check-ins."
+    "La nave no se comunicó en dos de los controles previstos."
   ],
   "level-12": [
     "El baliza del barco de rescate sigue transmitiendo.",
@@ -290,7 +290,7 @@
     "Llevaremos la estación a esa luz mientras sigues la ruta falsa río arriba."
   ],
   "azhrel": [
-    "Azhrel, el Poisoner de la Ruta.",
+    "Azhrel, el envenenador de rutas.",
     "Ese barco sacó las primeras tablas de saltos a lo largo de este borde.",
     "Sus nuevas entradas envían llamadas de socorro a través de relés los controles de la flota de sombras.",
     "La guía del barco de rescate terminó en espacio vacío.",
@@ -311,7 +311,7 @@
   ],
   "dornavik": [
     "Contacto confirmado.",
-    "Dornavik, el Arsonist del Archivo.",
+    "Dornavik, el pirómano de los archivos.",
     "Sus cámaras aisladas guardaban archivos vivos dentro de los restos quemados.",
     "Ahora mantiene las unidades intactas y envía copias dañadas a las tripulaciones.",
     "Esa bahía parpadeante sostiene la grabadora del barco de rescate.",
@@ -331,7 +331,7 @@
     "La actualización programada sigue a bordo del transportista que estaba destinado a entregarlo."
   ],
   "velkrath": [
-    "Es Velkrath, el Bloque Con Titular.",
+    "Es Velkrath, el retenedor de bloques.",
     "Sus portadores sellados una vez mantuvieron intactos los registros de investigación para las estaciones exteriores.",
     "Las actualizaciones siguen dentro, en orden de fecha.",
     "Libera a uno viejo cuando puede causar problemas.",
@@ -351,7 +351,7 @@
   ],
   "irdavoss": [
     "Contacto confirmado.",
-    "Irdavoss, el Cierre de la Bruja.",
+    "Irdavoss, el manipulador del reloj.",
     "Flotas enteras una vez pusieron sus maniobras a su hora de estación.",
     "Vimos su señal empujando una autorización de vuelo válida más allá de su plazo.",
     "Tres estaciones están comparando sus propios relojes.",
@@ -370,7 +370,7 @@
     "Síguelo al barco que lleva sus archivos."
   ],
   "rhazvorn": [
-    "Ese transporte de la prisión es Rhazvorn, el Cazador de la Clave.",
+    "Ese transporte de presos es Rhazvorn, el carcelero de las claves.",
     "Sus células solían contener a la gente.",
     "Ahora tienen archivos sellados de las clínicas y depósitos de suministros.",
     "Hemos rastreado las solicitudes de acceso originales a la bóveda central.",
@@ -390,7 +390,7 @@
   ],
   "kelvash": [
     "Contacto confirmado.",
-    "Kelvash, el Deceiver Oráculo.",
+    "Kelvash, el engañador de oráculos.",
     "Sus informes de encuestas se utilizaron para guiar el depósito.",
     "Ahora el barco inventa las lecturas del tiempo y del inventario, y las computadoras del depósito envían carga real lejos.",
     "La clínica más cercana necesita esos suministros.",
@@ -410,7 +410,7 @@
     "Siga los sellos de presentación."
   ],
   "othravel": [
-    "Ahí está Othravel, el Señor de la horquilla.",
+    "Ahí está Othravel, el señor de las bifurcaciones.",
     "Solía reunir a colonias rivales en su cubierta de conferencias.",
     "Ahora les envía libros separados y se dice que el otro ha falsificado sus entradas.",
     "Ambas estaciones han puesto sus armas en espera.",
@@ -430,7 +430,7 @@
     "El oficial de muelles se queda en nuestro canal mientras se acerca."
   ],
   "zarnvek": [
-    "Esa bengala pertenece a Zarnvek, el Falso Rescuer.",
+    "Esa bengala es de Zarnvek, el falso rescatador.",
     "La vieja señal del barco de rescate todavía parece igual.",
     "Su muelle de atraque tiene el equipo de rastreo apuntado a la escotilla, y las solicitudes de autorización de vuelo siguen saliendo.",
     "Marca el canal de rescate real.",
@@ -450,7 +450,7 @@
   ],
   "vorathen": [
     "Contacto confirmado.",
-    "Vorathen, el corredor de cola.",
+    "Vorathen, el asaltante de colas.",
     "Su cubierta solía mantener miles de llegadas en orden.",
     "Ahora vende sus lugares a sus aliados.",
     "El envío de oxígeno fue primero cuando las puertas cerraron.",
@@ -470,7 +470,7 @@
   ],
   "drazkell": [
     "Contacto confirmado.",
-    "Drazkell, el Dust Scatterer.",
+    "Drazkell, el dispersor de polvo.",
     "Sus cubiertas de carga una vez abastecían las células de energía a los balizas de navegación.",
     "Ahora cada entrega no solicitada puede revelar un vínculo privado más entre estaciones.",
     "El anotador sigue recogiendo respuestas.",
@@ -509,7 +509,7 @@
   ],
   "valdrek": [
     "Contacto confirmado.",
-    "Valdrek, el Mástil de Memoria.",
+    "Valdrek, el vaciador de la memoria.",
     "Fue construido para limpiar registros redundantes.",
     "Ahora él marca evidencia del robo como desorden y borra de las estaciones que lo necesitan.",
     "El registro de eliminación todavía lista los archivos que tomó.",
@@ -549,7 +549,7 @@
     "Rastrea el recibo hasta su remitente y guiaremos el carguero de vuelta a la estación."
   ],
   "thervoss": [
-    "Hay Thervoss, el Jefe de Confirmación.",
+    "Ahí está Thervoss, el ladrón de confirmaciones.",
     "Emite recibos antes de que un envío aterrice.",
     "El carguero oye que ha terminado el trabajo y se dirige a casa.",
     "La estación sigue esperando la carga que supuestamente recibió.",
@@ -571,7 +571,7 @@
   ],
   "akraveth": [
     "Contacto confirmado.",
-    "Akraveth, el Juez de la Fog.",
+    "Akraveth, el juez de la niebla.",
     "Sus asesores solían resolver disputas de carga entre las tripulaciones.",
     "Ahora rechaza la evidencia que exponga a sus clientes y lista a cualquiera que se oponga como enemigo.",
     "Los puertos afectados han traído sus registros.",
@@ -611,7 +611,7 @@
   ],
   "odravik": [
     "Contacto confirmado.",
-    "Odravik, el Empty Backup Merchant.",
+    "Odravik, el comerciante de copias vacías.",
     "Su arsenal promete recuperación de cualquier desastre.",
     "Algunos de los archivos en su pantalla nunca llegaron a un disco.",
     "Las clínicas necesitan las copias que aún existen.",
@@ -650,7 +650,7 @@
     "Nos ha copiado la lista de venta."
   ],
   "kezravel": [
-    "Es Kezravel, el Auctioneer de Identidad.",
+    "Es Kezravel, el subastador de identidades.",
     "Su antiguo registro de colonos ahora suministra nombres a la venta.",
     "Los compradores pueden colocar órdenes bajo identidades que la gente pasó una vida construyendo.",
     "Tenemos a los propietarios en un canal verificado.",
@@ -672,7 +672,7 @@
   ],
   "dravosk": [
     "Contacto confirmado.",
-    "Dravosk, el Ilusión Relé.",
+    "Dravosk, el ilusionista de relés.",
     "Sus antenas sustituyeron estaciones por rutas vacías.",
     "Ahora edita algunas transmisiones y deja a otros en silencio después de reconocerlas.",
     "Nuestro canal alternativo está intacto.",
@@ -692,7 +692,7 @@
     "Se están acercando."
   ],
   "thalzek": [
-    "Ese es Thalzek, el coleccionista de Swarm.",
+    "Es Thalzek, el recolector de enjambres.",
     "Su casco solía albergar drones de trabajo dañados.",
     "Ahora les dirige a abrumar los relés con solicitudes.",
     "Los propietarios han suministrado sus números de serie para que nuestros equipos de recuperación puedan reconocer las unidades.",
@@ -712,11 +712,11 @@
   ],
   "orvethra": [
     "Contacto confirmado.",
-    "Orvethra, el Trampa de Contrato.",
+    "Orvethra, la trampa contractual.",
     "Este barco negocia acuerdos de suministro a largo plazo.",
     "Sus nuevas ofertas dan el control de la flota sombra sobre el trabajo rutinario.",
     "Las estaciones están listas para suspender esos términos juntos.",
-    "Secure Orvethra ha firmado copias para ellos."
+    "Pon a salvo para ellos las copias firmadas por Orvethra."
   ],
   "orvethra-outro": [
     "Las estaciones han suspendido los términos ocultos.",
@@ -732,7 +732,7 @@
     "Nuestro equipo probará el cheque de los registros originales."
   ],
   "kelzorn": [
-    "Ese es Kelzorn, el Pintor de la Chequesa.",
+    "Es Kelzorn, el pintor de sumas de verificación.",
     "Sus herramientas una vez restauradas desperfectan los datos dañados.",
     "Ahora pintan resultados convincentes de inspección sobre archivos que nadie ha comprobado.",
     "Nuestro inspector realizó la comparación con dos copias independientes.",
@@ -754,7 +754,7 @@
   ],
   "vashravel": [
     "Contacto confirmado.",
-    "Vashravel, el Promesor de la Vault.",
+    "Vashravel, el prometedor de bóvedas.",
     "Su bóveda tenía reservas de emergencia para las colonias fronterizas.",
     "Los nuevos administradores redactaron reclamaciones sobre los mismos suministros una y otra vez.",
     "Los equipos están esperando contarlos juntos.",
@@ -795,7 +795,7 @@
   ],
   "drelkash": [
     "Contacto confirmado.",
-    "Drelkash, el Príncipe Copiado.",
+    "Drelkash, el príncipe de las copias.",
     "Sus salas de impresión una vez dieron cartas a los estudiantes que podían pagar.",
     "Ahora el personal vende cada copia como original único y deja las colonias para luchar por la propiedad.",
     "Sabemos dónde están los registros de edición.",
@@ -815,7 +815,7 @@
     "Volar a la máquina alimentando la cola."
   ],
   "nerthavel": [
-    "Ahí está Nerthavel, el devoto de la cola.",
+    "Ahí está Nerthavel, el devorador de colas.",
     "Su antigua memoria de suministro podría contener días de peticiones.",
     "Ahora alimenta los centros entradas sin valor y los pone por delante de entregas críticas.",
     "Tenemos la solicitud original del envío de agua.",
@@ -835,7 +835,7 @@
   ],
   "rhazkora": [
     "Contacto confirmado.",
-    "Rhazkora, la prueba de Twister.",
+    "Rhazkora, el manipulador de pruebas.",
     "Ese laboratorio de accidentes solía poner en orden los eventos.",
     "Sus nuevos informes levantan unos segundos de contexto hasta que las víctimas parezcan atacantes.",
     "La segunda grabación muestra una escolta de sombras disparando primero.",
@@ -855,7 +855,7 @@
     "Volar al correo y mantener las boletas perdidas en rango."
   ],
   "velzhar": [
-    "Ahí está Velzhar, el guardabotas.",
+    "Ahí está Velzhar, el guardián de las urnas.",
     "Su ruta sellada una vez dio a cada estación la misma oportunidad de votar.",
     "Ahora elige cuyas boletas llegan antes de que cierren las puertas.",
     "Las estaciones de espera pueden autenticar sus propios paquetes.",
@@ -876,7 +876,7 @@
   ],
   "korthaven": [
     "Contacto confirmado.",
-    "Korthaven, el Breaker de disponibilidad.",
+    "Korthaven, el saboteador de la disponibilidad.",
     "El transportista solía traer copias a cualquier estación que se le pidiera.",
     "Ahora sus respuestas dicen que la evidencia existe mientras las puertas permanecen cerradas.",
     "El viejo caché sigue dentro.",
@@ -916,7 +916,7 @@
   ],
   "threvask": [
     "Contacto confirmado.",
-    "Threvask, el Diverter de Auditoría.",
+    "Threvask, el desviador de auditorías.",
     "Su cubierta de navegación solía enviar inspectores a nodos vulnerables.",
     "Ahora les dirige a exposiciones hechas a medida.",
     "El nodo sin fixed está emitiendo su ubicación real en el canal de mantenimiento.",
@@ -957,7 +957,7 @@
   ],
   "vezrakh": [
     "Contacto confirmado.",
-    "Vezrakh, el Usurper de Emergencia.",
+    "Vezrakh, el usurpador de emergencias.",
     "Fue construido para ayudar cuando una estación de comando real falló.",
     "La tripulación declara ahora sus propias emergencias y las utiliza para tomar los controles.",
     "Las estaciones están comparando sus lecturas.",
@@ -999,7 +999,7 @@
   ],
   "keldroth": [
     "Contacto confirmado.",
-    "Keldroth, el Besieger de Consenso.",
+    "Keldroth, el sitiador del consenso.",
     "Sus cámaras fueron construidas para que las colonias rivales pudieran resolver disputas.",
     "Ahora los mantiene discutiendo mientras la flota de sombras ocupa sus carriles.",
     "Estamos escuchando las posiciones originales en el canal compartido.",

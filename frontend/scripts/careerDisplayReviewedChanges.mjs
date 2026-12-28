@@ -1,3 +1,4 @@
+import { restoreStorageChanges } from './storageReviewedChanges.mjs';
 // Only invert the reviewed display fragments. All prior gameplay fingerprints
 // and their mutation checks still run against the exact published controller.
 const edits = [
@@ -37,6 +38,7 @@ const edits = [
 
 export function restoreCareerDisplay(source) {
   if (!source.includes('from "./careerScore"')) return source;
+  source = restoreStorageChanges(source, 'src/pages/GamePage.tsx');
   for (const {before, after} of edits) {
     if (source.split(after).length !== 2) throw Error('Expected one exact career display change');
     source = source.replace(after, () => before);

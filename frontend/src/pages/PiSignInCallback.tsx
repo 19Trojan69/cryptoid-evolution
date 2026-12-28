@@ -44,7 +44,7 @@ const PiSignInCallback = () => {
       });
       if (!current() || sessionStorage.getItem(PI_ACCESS_TOKEN_KEY) !== tokenBefore) return;
       sessionStorage.setItem(PI_ACCESS_TOKEN_KEY, accessToken);
-      localStorage.setItem("cryptoid_pi_session", "1");
+      try { localStorage.setItem("cryptoid_pi_session", "1"); } catch { /* Optional hint. The verified tab token is already stored. */ }
       sessionStorage.removeItem("cryptoid_pi_auto_signed_out");
       sessionStorage.removeItem(ADMIN_MODE_KEY);
       sessionStorage.removeItem("cryptoid_pi_return_to");

@@ -1,3 +1,4 @@
+import { readPreference } from '../lib/browserStorage';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
@@ -472,7 +473,7 @@ export default function AdminPage() {
     if (busy) return;
     primeGameAudio();
     primeCardSound();
-    const preparedMusic = localStorage.getItem(MUSIC_STORAGE_KEY) === 'off' ? null : primeGameMusic(readMusicVolume());
+    const preparedMusic = readPreference(MUSIC_STORAGE_KEY) === 'off' ? null : primeGameMusic(readMusicVolume());
     pendingGameMusicRef.current = preparedMusic;
     const configuration = {
       sector: phase === "normal" ? (chosenLevel - 1) * 10 + block : chosenLevel * 10,

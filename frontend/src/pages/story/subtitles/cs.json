@@ -270,7 +270,7 @@
     "Dala nám adresu té tréninkové lodi."
   ],
   "skorveth": [
-    "Tam je Skorveth, Many-Faced.",
+    "Tam je Skorveth, Mnohotvářný.",
     "Jeho tréninkové jádro učilo piloty létat.",
     "Systém nyní počítá simulované posádky jako obyvatele, kteří se navzájem potvrzují.",
     "Jejich hlasy už vyčistily zajížďku stínových lodí.",
@@ -290,12 +290,12 @@
     "Vedeme stanici k tomu světlu, zatímco vy budete sledovat falešnou cestu proti proudu."
   ],
   "azhrel": [
-    "Azhrl, Trasa Poisoner.",
+    "Azhrel, Travič tras.",
     "Ta loď nakreslila první skokové grafy podél tohoto okraje.",
     "Jeho nové vstupy vysílají nouzové volání přes vysílání kontroly stínových lodí.",
     "Záchranná loď skončila v prázdném prostoru.",
     "Máme staré karty.",
-    "Vykliďte Azhrla od křižovatky."
+    "Zažeňte Azhrela od křižovatky."
   ],
   "azhrel-outro": [
     "Záchranná četa je opět v dosahu stanice.",
@@ -311,7 +311,7 @@
   ],
   "dornavik": [
     "Kontakt potvrzen.",
-    "Dornavik, archív žhář.",
+    "Dornavik, Žhář archivů.",
     "Jeho izolované komory kdysi udržovaly archivy naživu uvnitř hořících vraků.",
     "Teď si nechává neporušené pohony a posílá poškozené kopie posádky.",
     "Ten blikající zátoka drží záznamník záchrany lodi.",
@@ -331,7 +331,7 @@
     "Plánované aktualizace jsou stále na palubě lodi, která je měla doručit."
   ],
   "velkrath": [
-    "To je Velkrath, blokový strážce.",
+    "To je Velkrath, Zadržovatel bloků.",
     "Jeho zapečetěné lodě kdysi udržovaly záznamy o výzkumu nedotčené pro vnější stanice.",
     "Aktualizace jsou stále uvnitř, v pořadí podle data.",
     "Vypustí starou, kdykoliv to může způsobit potíže.",
@@ -351,7 +351,7 @@
   ],
   "irdavoss": [
     "Kontakt potvrzen.",
-    "Irdavoss, Hodinový Twister.",
+    "Irdavoss, Manipulátor hodin.",
     "Celá flotila jednou nastavila manévry na jeho stanici.",
     "Sledovali jsme jeho signál, jak po termínu vydává platné povolení k letu.",
     "Tři stanice porovnávají své hodiny.",
@@ -370,7 +370,7 @@
     "Sledujte ji na loď, která nese jejich archivy."
   ],
   "rhazvorn": [
-    "Ten vězeňský transport je Rhazvorn, Key Gaoler.",
+    "Ten vězeňský transport je Rhazvorn, Žalářník klíčů.",
     "Jeho buňky zadržovaly lidi.",
     "Teď mají zapečetěné archivy z kliniky a zásobovacích skladů.",
     "Vystopovali jsme původní žádosti o přístup do centrálního trezoru.",
@@ -390,7 +390,7 @@
   ],
   "kelvash": [
     "Kontakt potvrzen.",
-    "Kelvash, Oracle Deceiver.",
+    "Kelvash, Podvodník věštíren.",
     "Jeho průzkumné zprávy se používaly k vedení skladu.",
     "Nyní loď vynalezne údaje o počasí a inventuře a počítače depa posílají skutečný náklad pryč.",
     "Nejbližší klinika potřebuje ty zásoby.",
@@ -410,7 +410,7 @@
     "Sledujte známky."
   ],
   "othravel": [
-    "Tam je Otravel, lord vidliček.",
+    "Tam je Othravel, Pán větvení.",
     "Svázal si na své konferenční palubě konkurenční kolonie.",
     "Teď jim posílá oddělené účetní knihy a říká si, že ten druhý falšoval své záznamy.",
     "Obě stanice pozdržely zbraně.",
@@ -450,7 +450,7 @@
   ],
   "vorathen": [
     "Kontakt potvrzen.",
-    "Vorathen, Queue Raider.",
+    "Vorathen, Nájezdník na fronty.",
     "Jeho paluba udržovala tisíce příchozích v pořádku.",
     "Teď prodává jejich místa svým spojencům.",
     "Zásilka kyslíku byla první, když se brány zavřely.",
@@ -470,7 +470,7 @@
   ],
   "drazkell": [
     "Kontakt potvrzen.",
-    "Drazkell, Drtič prachu.",
+    "Drazkell, Rozsévač prachu.",
     "Jeho nákladní paluby kdysi dodávaly energetické články k navigačním majákům.",
     "Každá nevyžádaná dodávka může odhalit další soukromé spojení mezi stanicemi.",
     "Reproduktor stále sbírá odpovědi.",
@@ -493,7 +493,7 @@
     "Jeho osvědčení uvádějí všechny kontroly, které byly provedeny.",
     "Posádka věřila těm známkám a předávala zásoby lodím, které nikdy nesměli prozkoumat.",
     "Přístav může znovu otevřít inspekce, jakmile falešná kancelář ztratí spojení.",
-    "Sundej to."
+    "Přerušte to spojení."
   ],
   "nethrava-outro": [
     "Důstojníci přístavu osobně zkontrolovali konvoj.",
@@ -509,7 +509,7 @@
   ],
   "valdrek": [
     "Kontakt potvrzen.",
-    "Valdrek, Paměťový žoldák.",
+    "Valdrek, Vyprazdňovač pamětí.",
     "Byl postaven, aby vymazal nadbytečné záznamy.",
     "Teď označuje krádež za nepořádnost a vymaže ji ze stanic, které ji potřebují.",
     "V seznamu pořád je, které složky vzal.",
@@ -591,7 +591,7 @@
     "Říkáme jim, ať neskáčou."
   ],
   "zelkharn": [
-    "Ten Zelkharn, ten červ z Supply- Chain.",
+    "To je Zelkharn, Červ dodavatelského řetězce.",
     "Jeho údržbářské zátoky udržovaly flotilu v pohybu.",
     "Nyní jeho náhradní díly opouštějí lodě závislé na stínové flotile pro pracovní pohon.",
     "Naši inženýři mají čisté části připravené.",
@@ -611,7 +611,7 @@
   ],
   "odravik": [
     "Kontakt potvrzen.",
-    "Odravik, Prázdný záložní obchodník.",
+    "Odravik, Kupec s prázdnými zálohami.",
     "Jeho skladovací zařízení slibuje zotavení se z jakékoli katastrofy.",
     "Některé soubory na displeji se nikdy nedostaly na disk.",
     "Kliniky potřebují kopie, které stále existují.",
@@ -650,7 +650,7 @@
     "Okopírovala nám výpis z prodeje."
   ],
   "kezravel": [
-    "To je Kezravel, aukční znalec identity.",
+    "To je Kezravel, Dražitel identit.",
     "Jeho staré osadníky registr nyní dodává jména na prodej.",
     "Kupující si mohou objednat pod identitami, které lidé strávili celý život.",
     "Máme majitele na ověřeném kanálu.",
@@ -672,7 +672,7 @@
   ],
   "dravosk": [
     "Kontakt potvrzen.",
-    "Dravosk, relay iluzionista.",
+    "Dravosk, Iluzionista retranslačních stanic.",
     "Jeho antény nahradily stanice podél prázdných cest.",
     "Nyní se regeneruje některé přenosy a tiše upouští ostatní poté, co je uzná.",
     "Náš alternativní kanál je neporušený.",
@@ -692,7 +692,7 @@
     "Přibližují se k sobě."
   ],
   "thalzek": [
-    "Ten Thalzek, Sběratel rosy.",
+    "To je Thalzek, Sběrač rojů.",
     "Jeho trup slouží k ukrytí poškozených pracovních dronů.",
     "Nyní je to vede k přemožení relé požadavky.",
     "Majitelé dodali sériová čísla, aby naše posádky mohly rozpoznat jednotky.",
@@ -712,7 +712,7 @@
   ],
   "orvethra": [
     "Kontakt potvrzen.",
-    "Orvethra, Contract Trap.",
+    "Orvethra, Smluvní past.",
     "Tato loď zprostředkovala dlouhodobé dohody o dodávkách.",
     "Jeho nové nabídky dávají stínové flotile kontrolu nad rutinní prací.",
     "Stanice jsou připraveny tyto podmínky pozastavit společně.",
@@ -732,7 +732,7 @@
     "Náš tým vyzkouší původní záznamy."
   ],
   "kelzorn": [
-    "Ten Kelzorn, ten malíř Checksum.",
+    "To je Kelzorn, Padělatel kontrolních součtů.",
     "Jeho nástroje kdysi obnovovaly poškozené reliéfy dat.",
     "Teď malují přesvědčivé výsledky inspekce nad archivy, které nikdo nekontroloval.",
     "Náš inspektor porovnal dvě nezávislé kopie.",
@@ -754,7 +754,7 @@
   ],
   "vashravel": [
     "Kontakt potvrzen.",
-    "Vashravel, zaslíbenec.",
+    "Vashravel, Kupec s falešnými zásobami.",
     "Její trezor měl nouzové rezervy pro hraniční kolonie.",
     "Noví manažeři psali pořád dokola tvrzení o stejných zásobách.",
     "Posádka čeká, aby je spočítala.",
@@ -773,8 +773,8 @@
     "Leťte k pozici nákladní lodi."
   ],
   "zorveth": [
-    "To je Zorveth, Hraniční blokáda.",
-    "Dodával je v obou registrech.",
+    "To je Zorveth, Blokátor hranic.",
+    "Dřív díky němu šlo zásilky sledovat v obou registrech.",
     "Teď odmítá jednu stranu a nechává každý přechod ve sporu.",
     "Zimní zásilka čeká na volnou cestu.",
     "Zorveth se zhroutí."
@@ -795,7 +795,7 @@
   ],
   "drelkash": [
     "Kontakt potvrzen.",
-    "Dračí, Kopírovacího prince.",
+    "Drelkash, Princ kopií.",
     "Jeho tiskárny kdysi studentům daly tabulky, které si mohli dovolit.",
     "Nyní zaměstnanci prodávají každou kopii jako unikátní originál a opustit kolonie bojovat o vlastnictví.",
     "Víme, kde jsou záznamy z vydání.",
@@ -815,7 +815,7 @@
     "Leťte ke stroji a nasměrujte frontu."
   ],
   "nerthavel": [
-    "Tam je Nerthavel, Queue Devourer.",
+    "Tam je Nerthavel, Požírač front.",
     "Jeho stará zásobovací paměť by mohla trvat několik dní.",
     "Teď krmí centra bezcennými vstupy a staví je před kritické dodávky.",
     "Máme původní žádost o dodávku vody.",
@@ -835,7 +835,7 @@
   ],
   "rhazkora": [
     "Kontakt potvrzen.",
-    "Rhazkora, Důkazní Twister.",
+    "Rhazkora, Překrucovač důkazů.",
     "Ta laboratoř dělala události v pořádku.",
     "Jeho nové zprávy zvednou pár vteřin z kontextu, dokud oběti nebudou vypadat jako útočníci.",
     "Druhá nahrávka ukazuje, že stínový doprovod střílel první.",
@@ -855,7 +855,7 @@
     "Leťte k kurýrovi a udržujte chybějící hlasovací lístky v dosahu."
   ],
   "velzhar": [
-    "Tam je Velzhar, Ballotský strážce.",
+    "Tam je Velzhar, Strážce hlasovacích uren.",
     "Jeho uzavřená trasa jednou dala každé stanici stejnou šanci hlasovat.",
     "Nyní si vybere, čí hlasovací lístky dorazí, než se zavřou dveře.",
     "Čekací stanice si mohou ověřit své vlastní balíčky.",
@@ -876,7 +876,7 @@
   ],
   "korthaven": [
     "Kontakt potvrzen.",
-    "Korthaven, Dostupnost Breaker.",
+    "Korthaven, Sabotér přístupu.",
     "Nosič nosil kopie na každou stanici, která se ptala.",
     "Teď jeho odpovědi říkají, že důkazy existují, zatímco dveře zůstanou zavřené.",
     "Stará skrýš je pořád uvnitř.",
@@ -896,7 +896,7 @@
     "Sledujte loď, která odpověděla jako první."
   ],
   "azravel": [
-    "Ten Azravel, ten podvodník z zotavení.",
+    "To je Azravel, Podvodník při pátrání.",
     "Jeho starý rádiový identifikátor patřil lodi, která hledala ztracené sondy.",
     "Teď se to jméno dostane na stanici těsně po ztrátě a žádá o jejich tajemství.",
     "Posádka potřebuje bezpečné lůžko.",
@@ -916,7 +916,7 @@
   ],
   "threvask": [
     "Kontakt potvrzen.",
-    "Threvask, auditní divertor.",
+    "Threvask, Odkláněč auditů.",
     "Jeho navigační paluba posílala inspektory do zranitelných uzlů.",
     "Teď je nutí, aby si přečetli exponáty.",
     "Nepevný uzel vysílá svou skutečnou polohu na údržbovém kanálu.",
@@ -933,10 +933,10 @@
     "Odesílatel ji použil, aby změnila kontrolní záznamy.",
     "Její rodina má stále původní záznam.",
     "Máme jejich povolení vysledovat, kdo získal kopii.",
-    "Sledujte cestu z recovery."
+    "Sledujte trasu záchranné lodi."
   ],
   "dorzheva": [
-    "To je Borzheva, lovec vzpomínek.",
+    "To je Dorzheva, Lovec vzpomínek.",
     "Jeho držení používalo k přinesení osobních záznamů domů rodinám.",
     "Teď si posádka půjčuje známé detaily, aby se cizí lidé zdáli důvěryhodní.",
     "Podobná sdělení obdržela i jiná operátorka.",
@@ -957,7 +957,7 @@
   ],
   "vezrakh": [
     "Kontakt potvrzen.",
-    "Vezrakh, pohotovostní vetřelec.",
+    "Vezrakh, Uchvatitel nouzových pravomocí.",
     "Byl postaven, aby pomohl, když skutečná velitelská stanice selhala.",
     "Posádka nyní vyhlásí své vlastní nouzové situace a využívá je k tomu, aby se chopila kontroly.",
     "Stanice porovnávají údaje.",
@@ -978,11 +978,11 @@
     "Kryjte je, než to otestují živou dodávkou."
   ],
   "orzhaven": [
-    "Ten Orzaven, kartograf důvěry.",
+    "To je Orzhaven, Kartograf důvěry.",
     "Jeho mapy kdysi pomohly skupinám na vzdálených stanicích.",
     "Používá stejnou mapu, aby umístil své spojence na cestu, na které jsou všichni závislí.",
     "Máme tu nosiče léků, které teď přecházejí přes alternativní linku.",
-    "Držte Orzaven od něj dál."
+    "Držte Orzhavena od něj dál."
   ],
   "orzhaven-outro": [
     "Obě kliniky slyšely dok pro přepravu léků.",
@@ -999,7 +999,7 @@
   ],
   "keldroth": [
     "Kontakt potvrzen.",
-    "Keldroth, Konsensus Besieger.",
+    "Keldroth, Obléhatel konsenzu.",
     "Jeho komnaty byly postaveny pro konkurenční kolonie, aby urovnaly spory.",
     "Teď se hádají, zatímco stínová flotila zabírá své dráhy.",
     "Slyšíme původní pozice na sdíleném kanálu.",
@@ -1018,7 +1018,7 @@
     "Sledujte převedené majitele a ponechte si kopii každého kroku na nezávislé trase."
   ],
   "zhavrek": [
-    "Ten Zhavrek, Vymazávač Původ.",
+    "To je Zhavrek, Mazač původu.",
     "Po generace jeho archiv řekl posádce, kde byly jejich lodě postaveny.",
     "Teď to vyměňuje ty záznamy, aby to vypadalo, že kradené zásilky jsou legitimní.",
     "Máme tu knihu o opravách vnějších prstenců.",

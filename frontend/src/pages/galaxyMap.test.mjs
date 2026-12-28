@@ -323,7 +323,7 @@ test('actual ship flight only reflects a new adjacent confirmed stage and never 
     './galaxyArcadeRecords':arcadeRecords,
     './galaxyArcadeStickers':{syncArcadeStickerAlbum:async()=>{}},
     '../lib/axiosClient':{axiosClient:{get:async()=>({data:undefined})}},
-    './useGalaxyData':{default:()=>data},'./galaxyModel':model,'./displaySettings':{MOTION_STORAGE_KEY:'motion'},
+    './useGalaxyData':{default:()=>data},'./galaxyModel':model,'./displaySettings':{readReducedEffects:()=>false},
     './controlPreferences':{readControlHand:()=> 'right'},
     './shipFleet':{shipSaveNetwork:'testnet',playerSkins:[{id:'grey-scout',name:'Grey Scout',sprite:1}],shipFactoryPaint:()=>({id:'original'})},
     './shipEvolution':{selectedShipStage:()=>1,shipEvolutionAsset:()=>'/existing.png'},

@@ -250,7 +250,7 @@
     "Vom ajuta echipele să aştepte la rând să rămână calme."
   ],
   "thalverik": [
-    "E Thalverik, Tiranul Toll.",
+    "E Thalverik, Tiranul taxelor de trecere.",
     "Obişnuia să escorteze navele prin acest pasaj.",
     "Astăzi el taxează pentru trecere și taxe din nou pentru a cere ajutor.",
     "El ține linia peste canal.",
@@ -266,11 +266,11 @@
   "level-11": [
     "Secţia de consiliu ne-a invitat să vedem un apel.",
     "Registrul arată mii de piloţi, dar doar 30 de dane sunt ocupate.",
-    "Un stagiar a recunoscut vechiul ei identificator radio simulator în vot.",
+    "O cursantă și-a recunoscut vechiul indicativ din simulator printre voturi.",
     "Ne-a dat adresa navei de antrenament."
   ],
   "skorveth": [
-    "Există Skorveth, Multe-Faced.",
+    "Iată-l pe Skorveth, Cel cu multe fețe.",
     "Nucleele sale de antrenament i-au învăţat pe piloţi să zboare.",
     "Sistemul numără acum echipajele simulate ca rezidenţi care confirmă identitatea celuilalt.",
     "Voturile lor au eliberat deja un ocol al flotei.",
@@ -281,7 +281,7 @@
     "Stagiarul a ajutat consiliul să-şi scoată vechiul identificator radio.",
     "Un ocol aprobat este încă în cărțile de traseu.",
     "O navă de salvare a luat-o la prima oră.",
-    "A ratat două check-in-uri."
+    "A ratat două raportări programate."
   ],
   "level-12": [
     "Semnalul navei de salvare încă transmite.",
@@ -311,7 +311,7 @@
   ],
   "dornavik": [
     "Contact confirmat.",
-    "Dornavik, piromanul arhivă.",
+    "Dornavik, Incendiatorul arhivelor.",
     "Camerele sale izolate au păstrat cândva arhivele în viaţă în interiorul epavelor arzătoare.",
     "Acum păstrează unităţile intacte şi trimite echipajelor copii deteriorate.",
     "Acel golf clipeşte şi ţine recorderul navei de salvare.",
@@ -331,7 +331,7 @@
     "Actualizarea programată este încă la bordul transportatorului care a fost menit să-l livreze."
   ],
   "velkrath": [
-    "E Velkrath, Block Withholder.",
+    "E Velkrath, Cel care ascunde blocurile.",
     "Portavioanele sale sigilate au păstrat odată înregistrările de cercetare intacte pentru staţiile exterioare.",
     "Actualizările sunt încă în interior, în ordinea datei.",
     "El eliberează unul vechi ori de câte ori poate provoca probleme.",
@@ -351,7 +351,7 @@
   ],
   "irdavoss": [
     "Contact confirmat.",
-    "Irdavoss, Ceasul Twister.",
+    "Irdavoss, Manipulatorul ceasurilor.",
     "Flotele întregi îşi pun manevrele la locul lui.",
     "Am văzut semnalul său împingând o autorizație de zbor valabilă trecut termenul limită.",
     "Trei staţii îşi compară ceasurile.",
@@ -370,7 +370,7 @@
     "Urmăreşte-l până la nava care le transportă arhivele."
   ],
   "rhazvorn": [
-    "Transportorul acela e Rhazvorn, Key Gaoler.",
+    "Transportorul de deținuți e Rhazvorn, Temnicerul cheilor.",
     "Celulele sale folosite pentru a ține oamenii.",
     "Acum au arhive sigilate de la clinici şi depozite de aprovizionare.",
     "Am urmărit cererile de acces originale la seiful central.",
@@ -390,11 +390,11 @@
   ],
   "kelvash": [
     "Contact confirmat.",
-    "Kelvash, Înşelătorul Oracol.",
+    "Kelvash, Înșelătorul oracolelor.",
     "Rapoartele sale de studiu folosite pentru a ghida depozitul.",
     "Acum nava inventează datele despre vreme şi inventar, iar computerele depozitului trimit marfa reală departe.",
     "Cea mai apropiată clinică are nevoie de provizii.",
-    "Ia transmiţătorul lui Kelvash offline."
+    "Dezactivează emițătorul lui Kelvash."
   ],
   "kelvash-outro": [
     "Depozitul a trimis medicamente la clinică din nou.",
@@ -410,11 +410,11 @@
     "Urmează timbrele de depunere."
   ],
   "othravel": [
-    "Uite-l pe Otravel, Lordul Furculiţelor.",
+    "Iată-l pe Othravel, Stăpânul bifurcațiilor.",
     "Obişnuia să adune colonii rivale pe puntea de conferinţă.",
     "Acum le trimite registre separate şi îşi spune că celălalt şi-a falsificat intrările.",
     "Ambele posturi şi-au pus armele în aşteptare.",
-    "Nu-l băga pe Otravel în discuţiile lor."
+    "Nu-l lăsa pe Othravel să se amestece în discuțiile lor."
   ],
   "othravel-outro": [
     "Cele două registre sunt de acord acum cu ultima lor pagină verificată.",
@@ -450,7 +450,7 @@
   ],
   "vorathen": [
     "Contact confirmat.",
-    "Vorathen, Raider Queue.",
+    "Vorathen, Prădătorul cozilor.",
     "Puntea lui obişnuia să ţină mii de sosiri în ordine.",
     "Acum le vinde locul aliaţilor lui.",
     "Transportul de oxigen a fost primul când porţile s-au închis.",
@@ -464,13 +464,13 @@
   ],
   "level-21": [
     "Echipajele portuare nu mai recunosc parcelele nesolicitate.",
-    "Am găsit aceeaşi livrare mică în dane private peste tot în jurul benzi comerciale.",
+    "Am găsit același pachet minuscul la dane private de-a lungul rutelor comerciale.",
     "Cel care trimite e pe urmele celui care răspunde şi care dă un pachet.",
     "Urmează-l pe următorul înapoi în golful de lansare."
   ],
   "drazkell": [
     "Contact confirmat.",
-    "Drazkell, Scatterul de praf.",
+    "Drazkell, Împrăștietorul de praf.",
     "Punţile sale de marfă au furnizat cândva celule energetice unor balize de navigaţie.",
     "Acum fiecare livrare nesolicitată poate dezvălui încă o legătură privată între staţii.",
     "Înregistratorul încă mai colectează răspunsuri.",
@@ -489,7 +489,7 @@
     "Zboară spre biroul mobil care a eliberat certificatele."
   ],
   "nethrava": [
-    "E Nethrava, Falsul Custodian.",
+    "E Nethrava, Falsul custode.",
     "Certificatele sale listează fiecare inspecţie ca fiind aprobată.",
     "Crews a avut încredere în timbrele alea şi le-a dat provizii navelor pe care nu le-au putut examina niciodată.",
     "Portul poate redeschide inspecţiile după ce falsul birou îşi pierde legătura.",
@@ -509,7 +509,7 @@
   ],
   "valdrek": [
     "Contact confirmat.",
-    "Valdrek, Emptier Memory.",
+    "Valdrek, Pustiitorul memoriei.",
     "A fost construit pentru a şterge înregistrările redundante.",
     "Acum el marchează dovezi de furt ca dezordine și șterge-l de la stațiile care au nevoie de ea.",
     "Jurnalul de eliminare încă liste pe care fișiere a luat.",
@@ -572,7 +572,7 @@
   "akraveth": [
     "Contact confirmat.",
     "Akraveth, judecătorul ceţurilor.",
-    "Consilierii lui rezolvau disputele dintre echipaje.",
+    "Consilierii lui rezolvau cândva disputele dintre echipaje legate de marfă.",
     "Acum respinge dovezile care ar expune patronii săi și enumeră pe oricine care obiectează ca un dușman.",
     "Porturile afectate au adus jurnalele lor.",
     "Eliberaţi Akraveth departe de banda auditivă."
@@ -611,7 +611,7 @@
   ],
   "odravik": [
     "Contact confirmat.",
-    "Odravik, negustorul gol de rezervă.",
+    "Odravik, Negustorul de copii de rezervă goale.",
     "Garajul de stocare promite recuperarea de la orice dezastru.",
     "Unele dintre fișierele de pe ecranul său nu a ajuns la un disc.",
     "Clinicile au nevoie de copiile care încă mai există.",
@@ -672,7 +672,7 @@
   ],
   "dravosk": [
     "Contact confirmat.",
-    "Dravosk, Iluzionistul Relay.",
+    "Dravosk, Iluzionistul stațiilor de retransmisie.",
     "Antena sa a înlocuit staţiile de pe rutele goale.",
     "Acum editează câteva transmisii şi îi lasă pe alţii în linişte după ce le recunoaşte.",
     "Canalul nostru alternativ e intact.",
@@ -692,7 +692,7 @@
     "Se apropie."
   ],
   "thalzek": [
-    "E Thalzek, colecţionarul de arme.",
+    "E Thalzek, Colecționarul de roiuri.",
     "Fuzelajul său folosit pentru a adăposti drone de lucru deteriorate.",
     "Acum îi face să copleşească releele cu cereri.",
     "Proprietarii au furnizat numerele lor de serie astfel încât echipele noastre de recuperare pot recunoaște unitățile.",
@@ -700,7 +700,7 @@
   ],
   "thalzek-outro": [
     "Proprietarii îşi primesc drone înapoi.",
-    "O navă de recuperare a vrut să semneze un contract de servicii înainte de a-şi face livrarea.",
+    "O navă de recuperare le-a cerut să semneze un contract de servicii înainte de a prelua livrarea.",
     "Un inginer a găsit o clauză care preda controlul fiecărei unităţi reparate.",
     "Aceeaşi ofertă a ajuns deja la jumătate din staţiile de pe acest traseu."
   ],
@@ -716,7 +716,7 @@
     "Această navă a intermediat acorduri de aprovizionare pe termen lung.",
     "Noile sale oferte oferă controlul flotei de umbră asupra muncii de rutină.",
     "Posturile sunt pregătite să suspende aceste condiţii împreună.",
-    "Secure Orvethra semnat copii pentru ei."
+    "Pune la adăpost pentru ei copiile semnate de Orvethra."
   ],
   "orvethra-outro": [
     "Posturile au suspendat termenii ascunşi.",
@@ -732,15 +732,15 @@
     "Echipa noastră va încerca verificarea înregistrărilor originale."
   ],
   "kelzorn": [
-    "E Kelzorn, Pictorul de Checksum.",
-    "Instrumentele sale au fost restaurate odată cu ajutorul unor reliefuri de date deteriorate.",
+    "E Kelzorn, Falsificatorul sumelor de control.",
+    "Uneltele sale reparau cândva reliefurile de date deteriorate.",
     "Acum pictează rezultate convingătoare ale inspecţiei peste arhivele pe care nu le-a verificat nimeni.",
     "Inspectorul nostru a făcut comparaţia pe două copii independente.",
     "Semnele nu se potrivesc.",
     "Deschideţi traseul către arhivă."
   ],
   "kelzorn-outro": [
-    "Adevăratul cec e acum public.",
+    "Rezultatul verificării reale este acum public.",
     "Inspectorii au găsit un sigiliu pe cererile de rezervă din trei colonii.",
     "Toate cele trei cereri indică acelaşi depozit.",
     "Primul convoi de iarnă se încarcă la poartă.",
@@ -754,11 +754,11 @@
   ],
   "vashravel": [
     "Contact confirmat.",
-    "Vasmarvel, Promisiunea Vault.",
+    "Vashravel, Negustorul de rezerve iluzorii.",
     "Seiful său a ţinut rezerve de urgenţă pentru coloniile de frontieră.",
     "Noii manageri au scris cereri pe aceleaşi provizii din nou şi din nou.",
     "Echipajul aşteaptă să le numere împreună.",
-    "Dezarmează garda lui Vashrave la cală."
+    "Dezarmează garda lui Vashravel de la cală."
   ],
   "vashravel-outro": [
     "Toate cele trei colonii au fost martore la numărătoare.",
@@ -773,7 +773,7 @@
     "Zboară spre poziţia cargobotului."
   ],
   "zorveth": [
-    "E Zorveth, Blocker-ul de Frontieră.",
+    "E Zorveth, Blocatorul frontierelor.",
     "Se folosea pentru a face livrări de urmărire în ambele registre.",
     "Acum respinge dovezile unei părţi şi lasă fiecare trecere în conflict.",
     "Transportul de iarnă aşteaptă o pistă liberă.",
@@ -795,7 +795,7 @@
   ],
   "drelkash": [
     "Contact confirmat.",
-    "Drelkash, Prinţul Copie.",
+    "Drelkash, Prințul copiilor.",
     "Camerele de imprimare au dat studenţilor fişe pe care şi le-ar permite.",
     "Acum personalul vinde fiecare copie ca fiind un original unic şi părăseşte coloniile pentru a lupta pentru proprietate.",
     "Ştim unde sunt jurnalele ediţiei.",
@@ -815,7 +815,7 @@
     "Zboară la maşină, hrăneşte coada."
   ],
   "nerthavel": [
-    "Uite-l pe Nerthavel, Queue Devoratorul.",
+    "Iată-l pe Nerthavel, Devoratorul cozilor.",
     "Vechea memorie de aprovizionare ar putea ţine zile întregi de cereri.",
     "Acum hrăneşte centrele cu intrări fără valoare şi le pune înaintea livrărilor critice.",
     "Avem cererea originală a transportului de apă.",
@@ -835,7 +835,7 @@
   ],
   "rhazkora": [
     "Contact confirmat.",
-    "Rhazkora, The Proba Twister.",
+    "Rhazkora, Manipulatorul probelor.",
     "Laboratorul de accidente obişnuia să pună evenimentele în ordine.",
     "Noile rapoarte ridică câteva secunde din context până când victimele arată ca atacatorii.",
     "A doua înregistrare arată că o escortă umbră trage prima.",
@@ -855,7 +855,7 @@
     "Zboară la curier şi ţine buletinele de vot lipsă în raza de acţiune."
   ],
   "velzhar": [
-    "Uite-l pe Velzhar, paznicul de la Poarta Ballot.",
+    "Iată-l pe Velzhar, Paznicul urnelor.",
     "Ruta lui sigilată a dat odată fiecărei staţii şansa egală de a vota.",
     "Acum alege ale cui voturi ajung înainte să se închidă uşile.",
     "Staţiile de aşteptare îşi pot autentifica propriile pachete.",
@@ -876,7 +876,7 @@
   ],
   "korthaven": [
     "Contact confirmat.",
-    "Korthaven, Spargerea Disponibilitatea.",
+    "Korthaven, Sabotorul accesului.",
     "Transportatorul a adus copii la orice post care a cerut.",
     "Acum răspunsurile sale spun că dovezile există în timp ce uşile rămân închise.",
     "Vechea cache e încă înăuntru.",
@@ -900,7 +900,7 @@
     "Vechiul lui identificator radio aparţinea unei nave care căuta sonde pierdute.",
     "Acum, acest nume ajunge la posturi imediat după o pierdere și cere secretele lor.",
     "Echipa de recuperare are nevoie de o dană sigură.",
-    "Eliberează-l pe Azravle de la apropiere."
+    "Îndepărtează-l pe Azravel de pe ruta lor de apropiere."
   ],
   "azravel-outro": [
     "Echipa reală a restaurat accesul arhivei.",
@@ -916,7 +916,7 @@
   ],
   "threvask": [
     "Contact confirmat.",
-    "Threvask, Divertorul Audit.",
+    "Threvask, Deviatorul inspecțiilor.",
     "Puntea lui de navigaţie obişnuia să trimită inspectori în nodurile vulnerabile.",
     "Acum îi conduce la exponate gata făcute.",
     "Nodul nefixat transmite locaţia reală pe canalul de întreţinere.",
@@ -937,10 +937,10 @@
   ],
   "dorzheva": [
     "Asta e Dorzheva, Vânătorul de Memorie.",
-    "Are o casă de familie.",
+    "În calele sale erau aduse acasă, familiilor, jurnalele personale.",
     "Acum echipajul împrumută detalii familiare pentru a face străinii să pară de încredere.",
     "Alți operatori au primit mesaje similare.",
-    "Asiguraţi arhiva înainte ca Dorjeva să o împrăştie."
+    "Pune arhiva la adăpost înainte ca Dorzheva să o împrăștie."
   ],
   "dorzheva-outro": [
     "Familia a primit copia prin staţia aleasă.",
@@ -957,7 +957,7 @@
   ],
   "vezrakh": [
     "Contact confirmat.",
-    "Vezrakh, Usurperul de Urgenţă.",
+    "Vezrakh, Uzurpatorul puterilor de urgență.",
     "A fost construit pentru a ajuta atunci când o stație de comandă reală a eșuat.",
     "Echipajul îşi declară propriile urgenţe şi le foloseşte pentru a prelua controlul.",
     "Staţiile compară datele.",
@@ -978,7 +978,7 @@
     "Acoperă-i cât timp îl testează cu un transport în direct."
   ],
   "orzhaven": [
-    "E Orzhaven, Cartograful Trust.",
+    "E Orzhaven, Cartograful încrederii.",
     "Graficele sale au ajutat odată grupurile de ajutorare să ajungă la staţii îndepărtate.",
     "Foloseşte aceeaşi hartă pentru a-şi pune aliaţii pe ruta de care depinde toată lumea.",
     "Avem un purtător de medicamente care traversează legătura alternativă acum.",
@@ -999,7 +999,7 @@
   ],
   "keldroth": [
     "Contact confirmat.",
-    "Keldroth, Consensul Bessieger.",
+    "Keldroth, Asediatorul consensului.",
     "Camerele sale au fost construite pentru colonii rivale pentru a rezolva disputele.",
     "Acum îi ţine pe ei certându-se în timp ce flota-umbrei ocupă drumurile lor.",
     "Auzim poziţiile originale pe canalul comun.",
@@ -1018,7 +1018,7 @@
     "Urmăriți proprietarii transferați și păstrați o copie a fiecărui pas pe o rută independentă."
   ],
   "zhavrek": [
-    "E Zhavrek, Eraser-ul Originii.",
+    "E Zhavrek, Ștergătorul originilor.",
     "Pentru generaţii arhiva sa a spus echipajelor unde au fost construite navele lor.",
     "Acum schimbă înregistrările ca transporturile furate să pară legale.",
     "Avem cartea de reparaţii a inelului exterior.",

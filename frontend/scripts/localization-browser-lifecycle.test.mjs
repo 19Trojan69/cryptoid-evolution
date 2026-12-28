@@ -174,3 +174,45 @@ for (const [mode, expectedPhase, expectedKind] of [
     assert.ok(report.failures.every(failure => typeof failure.error === 'string'));
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
+
+for (const mode of ['complete', 'stalled', 'rejected']) test('fatal timeout preserves verdict while flushing ' + mode + ' evidence within close budget', () => {
+  const script = `
+    import { EventEmitter } from 'node:events';
+    import { writeSync } from 'node:fs';
+    import { runBrowserLifecycle } from ${JSON.stringify(new URL('./localization-browser-lifecycle.mjs', import.meta.url).href)};
+    const browser = new EventEmitter(), events = [], mode = ${JSON.stringify(mode)};
+    const never = () => new Promise(() => {});
+    browser.close = async () => {
+      events.push('close');
+      writeSync(1, JSON.stringify(events));
+      browser.emit('disconnected');
+    };
+    await runBrowserLifecycle({
+      launch: async () => browser, timeoutMs: 65, closeTimeoutMs: 400,
+      onFailure: (_, evidence) => events.push(evidence.kind + '/' + evidence.phase),
+      flushFailure: async () => {
+        events.push('flush');
+        if (mode === 'stalled') await never();
+        if (mode === 'rejected') throw Error('diagnostic stream unavailable');
+        await new Promise(resolve => setTimeout(resolve, 20));
+        events.push('saved');
+      },
+      run: async scope => { scope.setPhase('layout'); await never(); },
+    });
+    writeSync(1, 'UNEXPECTED_RETURN');
+  `;
+  const child = spawnSync(process.execPath, ['--input-type=module', '--eval', script], { encoding: 'utf8', timeout: 3000 });
+  assert.equal(child.error, undefined);
+  assert.equal(child.signal, null);
+  assert.equal(child.status, 1, child.stderr);
+  assert.deepEqual(JSON.parse(child.stdout), ['scope-timeout/layout', 'flush',
+    mode === 'complete' ? 'saved' : 'diagnostic-error/layout', 'close']);
+});
+
+test('passing scopes never invoke failure evidence collection', async () => {
+  let flushes = 0;
+  const result = await runBrowserLifecycle({ launch: async () => new FakeBrowser(),
+    run: async () => {}, onFailure: assert.fail, flushFailure: () => { flushes++; } });
+  assert.equal(result.passed, true);
+  assert.equal(flushes, 0);
+});
