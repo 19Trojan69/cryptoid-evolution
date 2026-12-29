@@ -19,6 +19,24 @@
 .admin-shell :is(button, a.admin-button, select, input:not([type="checkbox"])) {
   min-height: 48px;
 }
+.admin-shell .admin-usage-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.admin-shell .admin-usage-summary > div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 8px 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.admin-usage-summary dd { font-weight: 700; }
+.admin-usage-pan { display: none; }
+@media (max-width: 638px) {
+  .admin-usage-pan { display: inline; }
+}
+.admin-usage-scroll:focus-visible { outline: 2px solid #a7f4ff; outline-offset: 2px; }
 .admin-usage-scroll { overflow-x: auto; margin: 14px 0 24px; }
 .admin-usage-scroll table { border-collapse: collapse; width: 100%; min-width: 540px; }
 .admin-usage-scroll th, .admin-usage-scroll td { text-align: left; padding: 10px; border-bottom: 1px solid #264752; }

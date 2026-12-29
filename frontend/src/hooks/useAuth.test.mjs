@@ -30,7 +30,7 @@ function harness(authenticate, restore, options = {}) {
   const localStorage = storage(), sessionStorage = storage();
   const user = { uid: 'auth-test', username: 'auth-test', roles: [] };
   const axiosClient = {
-    get: async url => options.get ? options.get(url) : restore ?? { data: { user, canAdmin: false, adminMode: false } },
+    get: async (url, config) => options.get ? options.get(url, config) : restore ?? { data: { user, canAdmin: false, adminMode: false } },
     post: async (url, body) => { posts.push({ url, body }); return options.post ? options.post(url, body) : { data: { user, canAdmin: false, adminMode: false } }; },
   };
   const react = {
@@ -40,7 +40,7 @@ function harness(authenticate, restore, options = {}) {
     useEffect: fn => { if (!mounted) effects.push(fn); },
   };
   const globals = {
-    setTimeout, clearTimeout, localStorage, sessionStorage, crypto: webcrypto, URL,
+    setTimeout, clearTimeout, localStorage, sessionStorage, crypto: webcrypto, URL, performance: { now: options.now ?? (() => 0) },
     navigator: { userAgent: options.userAgent ?? 'Mozilla PiBrowser Android Tablet' },
     window: { Pi: { authenticate, ...options.sdk }, setTimeout, clearTimeout, location: { pathname: '/', origin: 'https://cryptoid-evolution.vercel.app', hostname: 'cryptoid-evolution.vercel.app', assign: url => navigations.push(url) } },
     console: { error() {} },
@@ -310,4 +310,100 @@ test('a blocked hint read cannot bypass verification of an existing tab or cooki
     assert.equal(h.render().user.uid, 'pilot');
     assert.equal(calls, 1);
   }
+});
+
+const sessionFailure = (code, response) => Object.assign(new Error('isolated read failure'), { isAxiosError: true, code, response });
+const restoredSession = { data: { user: { uid: 'pilot', username: 'pilot', roles: [] }, canAdmin: true, adminMode: false } };
+
+test('Testnet startup shares the 20 s verification deadline and recovers by reading the same session once', async () => {
+  for (const [failure, elapsed] of [
+    [sessionFailure('ECONNABORTED'), 10_000],
+    [sessionFailure('ETIMEDOUT'), 10_507.2],
+    [sessionFailure('ERR_NETWORK'), 850],
+    ...[502, 503, 504].map(status => [sessionFailure('ERR_BAD_RESPONSE', { status }), 450]),
+  ]) {
+    const reads = [];
+    let sdk = 0, clock = 0;
+    const h = harness(() => { sdk++; }, undefined, {
+      network: 'testnet', now: () => clock,
+      get: async (url, config) => {
+        reads.push([url, config.timeout]);
+        if (reads.length === 1) { clock = elapsed; throw failure; }
+        return restoredSession;
+      },
+    });
+    h.localStorage.setItem('cryptoid_pi_session', '1');
+    h.boot(); await flush();
+    assert.deepEqual(reads, [['/user/me', 10_000], ['/user/me', Math.floor(20_000 - elapsed)]]);
+    assert.equal(h.render().authReady, true);
+    assert.equal(h.render().authError, '');
+    assert.equal(h.render().user.uid, 'pilot');
+    assert.equal(h.render().canAdmin, true);
+    assert.deepEqual(h.accessUpdates, [true]);
+    assert.equal(sdk, 0); assert.equal(h.posts.length, 0);
+  }
+});
+
+test('a session retry never loops, repeats a denial, bypasses a retry-after header or replays Pi sign-in', async () => {
+  for (const [network, first, second] of [
+    ['mainnet', sessionFailure('ECONNABORTED')],
+    ['testnet', sessionFailure('ERR_CANCELED')],
+    ['testnet', sessionFailure('ERR_BAD_RESPONSE', { status: 503, headers: { 'retry-after': '60' } })],
+    ...[400, 403, 410, 429, 500].map(status => ['testnet', sessionFailure('ERR_BAD_REQUEST', { status })]),
+    ['testnet', sessionFailure('ERR_NETWORK'), sessionFailure('ETIMEDOUT')],
+    ['testnet', sessionFailure('ERR_NETWORK'), sessionFailure('ERR_BAD_REQUEST', { status: 401 })],
+    ['testnet', { data: { canAdmin: true } }],
+  ]) {
+    let calls = 0, sdk = 0;
+    const h = harness(() => { sdk++; }, undefined, { network, get: async () => {
+      const result = calls++ === 0 ? first : second;
+      if (result instanceof Error) throw result;
+      return result;
+    } });
+    h.sessionStorage.setItem('token', 'synthetic');
+    h.boot(); await flush();
+    const expired = second?.response?.status === 401;
+    assert.equal(h.render().authReady, true);
+    assert.equal(h.render().authError, expired ? 'Pi session expired. Sign in again.' : 'Could not verify the Pi session. Please retry.');
+    assert.equal(h.sessionStorage.getItem('token'), expired ? null : 'synthetic');
+    assert.equal(h.render().canAdmin, false); assert.equal(h.render().isAuthenticated, false);
+    assert.equal(calls, second ? 2 : 1);
+    assert.equal(sdk, 0); assert.equal(h.posts.length, 0);
+  }
+});
+
+test('no startup retry after deadline, unmount, a newer token or a new sign-in attempt', async () => {
+  for (const reason of ['deadline', 'unmount', 'token', 'attempt']) {
+    let calls = 0, clock = 0;
+    const h = harness(() => {}, undefined, {
+      network: 'testnet', now: () => clock,
+      get: async () => { calls++; throw sessionFailure('ERR_NETWORK'); },
+    });
+    h.sessionStorage.setItem('token', 'first');
+    h.boot();
+    if (reason === 'deadline') clock = 20_000;
+    if (reason === 'unmount') h.unmount();
+    if (reason === 'token') h.sessionStorage.setItem('token', 'second');
+    if (reason === 'attempt') h.sessionStorage.setItem('cryptoid_pi_auth_attempt_v1', 'new');
+    await flush();
+    assert.equal(calls, 1); assert.equal(h.posts.length, 0);
+    assert.deepEqual(h.accessUpdates, reason === 'deadline' ? [false] : []);
+    assert.equal(h.render().authError, reason === 'deadline' ? 'Could not verify the Pi session. Please retry.' : '');
+  }
+});
+
+test('a delayed retry cannot overwrite a newer tab session or grant owner access', async () => {
+  let calls = 0;
+  const reply = deferred();
+  const h = harness(() => {}, undefined, { network: 'testnet', get: async () => {
+    if (++calls === 1) throw sessionFailure('ERR_NETWORK');
+    return reply.promise;
+  } });
+  h.sessionStorage.setItem('token', 'first'); h.boot(); await flush();
+  assert.equal(calls, 2); assert.equal(h.render().authReady, false);
+  h.sessionStorage.setItem('token', 'other');
+  reply.resolve(restoredSession); await flush();
+  assert.equal(h.render().user, null); assert.equal(h.render().canAdmin, false);
+  assert.deepEqual(h.accessUpdates, []); assert.equal(h.posts.length, 0);
+  assert.equal(h.sessionStorage.getItem('token'), 'other');
 });

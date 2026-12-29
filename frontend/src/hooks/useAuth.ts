@@ -8,6 +8,14 @@ import { withPiAuthTimeout } from "../lib/piAuthTimeout";
 
 import { updateOwnerLifecycleAccess } from '../lib/ownerLifecycle';
 
+const transientSessionFailure = (error: unknown) => {
+  if (!axios.isAxiosError(error)) return false;
+  if (error.response) {
+    return [502, 503, 504].includes(error.response.status) && error.response.headers?.["retry-after"] == null;
+  }
+  return error.code === "ECONNABORTED" || error.code === "ETIMEDOUT" || error.code === "ERR_NETWORK";
+};
+
 const detectPiBrowser = async () => {
   const ua = navigator.userAgent.toLowerCase();
   // Native identification should not wait for a potentially slow SDK host query.
@@ -185,9 +193,25 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
           catch { checkSession = true; }
         }
         if (checkSession) {
+          let retried = false;
           try {
-            const { data } = await axiosClient.get<SessionUser>("/user/me");
+            // Share the existing 20 s startup budget across at most two Testnet
+            // session reads. Never retry a Pi SDK call, sign-in or other write.
+            const testnet = shipSaveNetwork === "testnet";
+            const deadline = testnet ? performance.now() + 20_000 : 0;
+            const { data } = await axiosClient.get<SessionUser>("/user/me", testnet ? { timeout: 10_000 } : undefined)
+              .catch((error: unknown) => {
+                if (!testnet || !current() || !transientSessionFailure(error)) throw error;
+                const timeout = Math.floor(deadline - performance.now());
+                if (timeout <= 0) throw error;
+                retried = true;
+                return axiosClient.get<SessionUser>("/user/me", { timeout });
+              });
             if (!current()) return;
+            if (testnet && (typeof data?.user?.uid !== "string" || !data.user.uid ||
+                typeof data.canAdmin !== "boolean" || typeof data.adminMode !== "boolean")) {
+              throw new Error("invalid_session_response");
+            }
             setUser(data.user); setCanAdmin(data.canAdmin); setAdminMode(data.adminMode);
             updateOwnerLifecycleAccess(data.canAdmin === true);
             sessionStorage.setItem(ADMIN_MODE_KEY, data.adminMode ? "1" : "0");
@@ -201,7 +225,11 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
             }
             try { localStorage.removeItem("cryptoid_pi_session"); } catch { /* A stale hint grants no access. */ }
             sessionStorage.removeItem(PI_ACCESS_TOKEN_KEY);
-            if (!autoSignIn) setAuthError("Pi session expired. Sign in again.");
+            if (!autoSignIn || retried) {
+              sessionStorage.removeItem(ADMIN_MODE_KEY);
+              setAuthError("Pi session expired. Sign in again.");
+              return;
+            }
           }
         }
         sessionStorage.removeItem(ADMIN_MODE_KEY);
