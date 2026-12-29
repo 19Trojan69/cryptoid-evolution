@@ -128,12 +128,18 @@ jobs:
             localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/${{ matrix.profile }}/*/standalone-galaxy-initial.png
           if-no-files-found: warn
           retention-days: 30
+      - name: Bind the compact Testnet result to its original bytes
+        if: always()
+        working-directory: localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full
+        run: sha256sum results.json > results.sha256
       - name: Upload compact profile result for exact aggregation
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: localization-browser-profile-result-${{ matrix.engine }}-${{ matrix.profile }}
-          path: localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/results.json
+          name: localization-browser-profile-result-${{ matrix.engine }}-${{ matrix.profile }}-run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: |
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/results.json
+            localization-results/browser/${{ matrix.engine }}/${{ matrix.profile }}/full/results.sha256
           if-no-files-found: error
           retention-days: 30
 
@@ -154,15 +160,19 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           pattern: localization-browser-profile-result-*
-          path: localization-results/profile-reports
+          path: localization-results/profile-attempts
           merge-multiple: false
+      - name: Select the newest attempt per Testnet profile without discarding failed results
+        run: node frontend/scripts/testnet-browser-reports.mjs localization-results/profile-attempts localization-results/profile-reports localization-results/attempts.json
       - name: Require exactly all 19 languages in all three viewports and both engines
         if: always()
         run: node --experimental-strip-types frontend/scripts/localization-browser-aggregate.mjs localization-results/profile-reports localization-results/browser-aggregate.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: localization-browser-complete-matrix
-          path: localization-results/browser-aggregate.json
+          name: localization-browser-complete-matrix-run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: |
+            localization-results/browser-aggregate.json
+            localization-results/attempts.json
           if-no-files-found: error
           retention-days: 30
