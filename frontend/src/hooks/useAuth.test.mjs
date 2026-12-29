@@ -445,3 +445,67 @@ test('a delayed retry cannot overwrite a newer tab session or grant owner access
   assert.deepEqual(h.accessUpdates, []); assert.equal(h.posts.length, 0);
   assert.equal(h.sessionStorage.getItem('token'), 'other');
 });
+
+test('Testnet resumes each distinct open payment once and checks any UID against the verified session', async () => {
+  const h = harness(async (_, found) => {
+    for (const p of [
+      { identifier: 'one', user_uid: 'verified' }, { identifier: 'one', user_uid: 'verified' },
+      { identifier: 'other', user_uid: 'auth-test' }, { identifier: 'two' }, { identifier: '  ' }, { identifier: 'bad id' }, { identifier: 'x'.repeat(101) }, {},
+    ]) await found(p);
+    return authResult('synthetic');
+  }, undefined, { network: 'testnet', authOptions: { autoSignIn: false }, post: async () => ({ data: { user: { uid: 'verified' }, canAdmin: false, adminMode: false } }) });
+  h.boot(); await h.render().signIn();
+  assert.equal(h.render().isAuthenticated, true);
+  assert.deepEqual(h.posts.map(p => p.url), ['/user/signin', '/payments/incomplete', '/payments/incomplete']);
+  assert.deepEqual(h.posts.slice(1).map(p => p.body.payment.identifier), ['one', 'two']);
+});
+
+test('Testnet drops cancelled, timed-out, rejected and late discoveries before the next login', async () => {
+  for (const reason of ['cancel', 'timeout', '503']) {
+    let calls = 0, old;
+    const h = harness(async (_, found) => {
+      if (++calls === 1) {
+        old = found;
+        await found({ identifier: 'abandoned' });
+        await found({ identifier: 'repeated' });
+        if (reason === 'cancel') throw new Error('cancelled');
+        if (reason === 'timeout') return new Promise(() => {});
+      } else {
+        await old({ identifier: 'late' });
+        await found({ identifier: 'repeated' });
+      }
+      return authResult('synthetic');
+    }, undefined, { network: 'testnet', post: async () => {
+      if (calls === 1) throw sessionFailure('ERR_BAD_RESPONSE', { status: 503 });
+      return restoredSession;
+    } });
+    h.boot(); await flush();
+    if (reason === 'timeout') { h.timeout(); await flush(); }
+    assert.equal(h.render().isAuthenticated, false);
+    assert.equal(h.posts.length, reason === '503' ? 1 : 0);
+    await h.render().signIn();
+    assert.equal(calls, 2);
+    assert.deepEqual(h.posts.filter(p => p.url === '/payments/incomplete').map(p => p.body.payment.identifier), ['repeated']);
+    assert.equal(h.render().isAuthenticated, true);
+  }
+});
+
+test('Testnet ignores a replaced session during sign-in or between two pending confirmations', async () => {
+  for (const pending of ['/user/signin', '/payments/incomplete']) {
+    const reply = deferred();
+    const h = harness(async (_, found) => {
+      await found({ identifier: 'first' }); await found({ identifier: 'second' });
+      return authResult('synthetic');
+    }, undefined, { network: 'testnet', post: async url => url === pending ? reply.promise : restoredSession });
+    h.boot(); await flush();
+    assert.equal(h.posts.at(-1).url, pending);
+    h.sessionStorage.setItem('token', 'replacement');
+    reply.resolve(restoredSession); await flush();
+    assert.equal(h.sessionStorage.getItem('token'), 'replacement');
+    assert.equal(h.posts.length, pending === '/user/signin' ? 1 : 2);
+    if (pending === '/user/signin') {
+      assert.equal(h.render().isAuthenticated, false);
+      assert.deepEqual(h.accessUpdates, []);
+    }
+  }
+});

@@ -92,11 +92,12 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
     pendingPayments.current.push(payment);
   }, []);
 
-  const signInUser = useCallback(async (authResult: AuthResult, current: () => boolean) => {
+  const signInUser = useCallback(async (authResult: AuthResult, current: () => boolean, discoveries?: Map<string, PaymentDTO>) => {
     if (!current()) return;
+    const tokenBefore = discoveries ? sessionStorage.getItem(PI_ACCESS_TOKEN_KEY) : null;
     try {
       const { data } = await axiosClient.post<SessionUser>("/user/signin", { authResult }, { headers: { Authorization: `Bearer ${authResult.accessToken}` } });
-      if (!current()) return;
+      if (!current() || (discoveries && sessionStorage.getItem(PI_ACCESS_TOKEN_KEY) !== tokenBefore)) return;
       sessionStorage.setItem(PI_ACCESS_TOKEN_KEY, authResult.accessToken);
       try { localStorage.setItem("cryptoid_pi_session", "1"); } catch { /* Optional hint. The verified tab token is already stored. */ }
       sessionStorage.removeItem("cryptoid_pi_auto_signed_out");
@@ -108,8 +109,10 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
       setShowSignIn(false);
       setAuthError("");
       setAuthReady(true);
-      for (const payment of pendingPayments.current.splice(0)) {
-        if (!current()) break;
+      const payments = discoveries ? [...discoveries.values()] : pendingPayments.current.splice(0);
+      for (const payment of payments) {
+        if (!current() || (discoveries && sessionStorage.getItem(PI_ACCESS_TOKEN_KEY) !== authResult.accessToken)) break;
+        if (discoveries && payment.user_uid != null && payment.user_uid !== data.user.uid) continue;
         try { await axiosClient.post("/payments/incomplete", { payment }); }
         catch (err) { console.error("Could not resume incomplete payment", err); }
       }
@@ -143,12 +146,19 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
         }
         if (!current()) return;
         if (typeof window.Pi?.authenticate !== 'function') throw new Error('Pi SDK unavailable');
+        // The SDK can repeat a discovery or call back after cancellation.
+        // On Testnet only this login may deliver its own distinct payment IDs.
+        const discoveries = shipSaveNetwork === "testnet" ? new Map<string, PaymentDTO>() : undefined;
+        const receive = discoveries ? async (payment: PaymentDTO) => {
+          if (!current() || typeof payment?.identifier !== "string" || !/^[a-zA-Z0-9_-]{1,100}$/.test(payment.identifier)) return;
+          discoveries.set(payment.identifier, payment);
+        } : onIncompletePaymentFound;
         const authResult = await withPiAuthTimeout(() => window.Pi.authenticate(
           ["username", "payments", "wallet_address"],
-          onIncompletePaymentFound,
+          receive,
         ));
         if (!current()) return;
-        await signInUser(authResult, () => lifecycleCurrent() && sessionStorage.getItem(PI_AUTH_ATTEMPT_KEY) === attempt);
+        await signInUser(authResult, () => lifecycleCurrent() && sessionStorage.getItem(PI_AUTH_ATTEMPT_KEY) === attempt, discoveries);
         return;
       }
 

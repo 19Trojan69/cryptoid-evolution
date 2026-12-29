@@ -47,11 +47,18 @@ let browser;const evidence={runtime:'Chromium headless',fixturesOnly:true,realPi
 try{
  browser=await playwright.chromium.launch({headless:true,...process.env.CRYPTOID_CHROMIUM_EXECUTABLE?{executablePath:process.env.CRYPTOID_CHROMIUM_EXECUTABLE}:{},args:['--no-sandbox']});
  const context=await browser.newContext({viewport:{width:430,height:825},locale:'de-AT'}),page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
- await page.route('https://**',route=>route.abort());await page.clock.install();await page.goto(origin+'/boss-test');await page.getByTestId('prepared').filter({hasText:'true'}).waitFor();
+ await page.route('https://**',route=>route.abort());
+ // The real clock used to advance while waiting for the saved marker and
+ // screenshot. Freeze before navigation so the two assertions measure
+ // exactly 9,750 and 10,000 ms of prepared, visible dialog time.
+ await page.clock.install({time:new Date('2026-01-01T00:00:00Z')});
+ await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'));
+ await page.goto(origin+'/boss-test');await page.getByTestId('prepared').filter({hasText:'true'}).waitFor();
  await page.clock.runFor(9750);assert.equal(await page.getByRole('button',{name:'Spiel fortsetzen',exact:true}).count(),0);
  await page.screenshot({path:directory+'/boss-statistics.png',fullPage:true});
  await page.clock.runFor(250);await page.getByRole('button',{name:'Spiel fortsetzen',exact:true}).waitFor();
  assert.equal(await page.getByTestId('status').textContent(),'paused');assert.ok(h.profile().mission.bossIntermission);
+ await page.clock.resume();
  await page.request.post(origin+'/api/_fixture/age',{data:{}});await page.getByRole('button',{name:'Spiel fortsetzen',exact:true}).click();await page.getByTestId('status').filter({hasText:'playing'}).waitFor();assert.equal(h.profile().mission.bossIntermission,undefined);
  evidence.checks.push('Actual React boss modal: no Continue before ten seconds, no automatic continuation, explicit click reaches backend and clears saved marker.');
  await page.goto(origin+'/admin-test');await page.getByLabel('Vollständiger Pi-Name').fill('BrowserPlayer');await page.getByRole('button',{name:'Spieler suchen',exact:true}).click();await page.getByRole('button',{name:'Highscores löschen',exact:true}).click();

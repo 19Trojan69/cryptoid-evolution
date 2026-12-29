@@ -67,6 +67,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/testnet-signin-isolation-20261229": false,
       "codex/testnet-session-report-20261229": false,
       "codex/testnet-leaderboard-resume-20261228": false,
       "codex/bonus-resume-dependencies-testnet-20261227": false,
