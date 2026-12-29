@@ -2,13 +2,13 @@ import { memo, type CSSProperties } from 'react';
 import ShipPreview from './ShipPreview';
 import { fireInterval, volleyOffsets } from './playerCombat';
 import type { PlayerColorId } from './shipFleet';
-import type { ShipStage } from './shipEvolution';
+import { stageWeaponLevel, type ShipStage } from './shipEvolution';
 import { useLocale } from '../i18n';
 import './weaponPreview.css';
 
 const WeaponPreview = memo(function WeaponPreview({ offerId, sprite, color, stage = 1 }: { offerId: string; sprite: number; color: PlayerColorId; stage?: ShipStage }) {
   const { t } = useLocale();
-  const level = offerId.includes('plasma') ? 5 : offerId.includes('triple') ? 4 : offerId.includes('rapid') ? 3 : offerId === 'standard' ? 1 : 2;
+  const level = offerId.includes('plasma') ? 5 : offerId.includes('triple') ? 4 : offerId.includes('rapid') ? 3 : offerId === 'standard' ? stageWeaponLevel(stage, 1) : 2;
   const interval = fireInterval(level, 0);
   return <div className={`weapon-fire-preview weapon-fire-preview-level-${level}`} role="img" aria-label={t('Live fire test')} style={{ '--burst-cycle': `${interval * 4}ms` } as CSSProperties}>
     <span className="weapon-fire-preview-ship"><ShipPreview sprite={sprite} color={color} stage={stage} /></span>
