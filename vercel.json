@@ -67,6 +67,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/testnet-galaxy-preload-20261229": false,
       "codex/testnet-base-weapon-display-20261229": false,
       "codex/testnet-signin-isolation-20261229": false,
       "codex/testnet-session-report-20261229": false,

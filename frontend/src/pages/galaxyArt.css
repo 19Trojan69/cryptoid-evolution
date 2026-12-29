@@ -12,6 +12,9 @@
 .galaxy-sector {
   background: #050918; border: 0;
 }
+/* Let WebKit observe the next scenery strip before the sector enters the map.
+   Distant sectors retain content-visibility: auto. */
+.galaxy-sector[data-visible="true"] { content-visibility: visible; }
 .galaxy-sector::after {
   z-index: -1;
   background: linear-gradient(90deg, #02061620, transparent 28%, #0308191c 50%, transparent 72%, #02061620);

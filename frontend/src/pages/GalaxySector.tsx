@@ -19,7 +19,10 @@ export default memo(function GalaxySector({ region, progress, retroLevels, unloc
       const frame = requestGameFrame(() => setVisible(true));
       return () => cancelGameFrame(frame);
     }
-    const observer = new IntersectionObserver(entries => setVisible(entries.some(entry => entry.isIntersecting)), { rootMargin: '500px' });
+    // The map scrolls inside its own clipping container. Apply the preload margin there.
+    const observer = new IntersectionObserver(entries => setVisible(entries.some(entry => entry.isIntersecting)), {
+      root: root.current.closest('.galaxy-scroll'), rootMargin: '500px',
+    });
     observer.observe(root.current);
     return () => observer.disconnect();
   }, []);
