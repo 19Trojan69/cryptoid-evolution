@@ -315,6 +315,44 @@ test('a blocked hint read cannot bypass verification of an existing tab or cooki
 const sessionFailure = (code, response) => Object.assign(new Error('isolated read failure'), { isAxiosError: true, code, response });
 const restoredSession = { data: { user: { uid: 'pilot', username: 'pilot', roles: [] }, canAdmin: true, adminMode: false } };
 
+test('a late Testnet host check cannot replay an explicit Pi sign-in from the shop link', async () => {
+  for (const cancelled of [false, true]) {
+    let queries = 0, calls = 0;
+    const startup = deferred();
+    const h = harness(async () => {
+      calls++;
+      if (cancelled) throw new Error('cancelled by user');
+      return authResult('explicit');
+    }, undefined, {
+      network: 'testnet', userAgent: 'generic',
+      sdk: { getPiHostAppInfo: async () => ++queries === 1 ? startup.promise : { hostApp: 'pi-browser' } },
+    });
+    h.boot();
+    // Shop invokes signIn for ?pi_signin=1 before the startup probe resolves.
+    await h.render().signIn();
+    assert.equal(queries, 2);
+    startup.resolve({ hostApp: 'pi-browser' }); await flush();
+    assert.equal(calls, 1);
+    assert.equal(h.posts.length, cancelled ? 0 : 1);
+    assert.equal(h.render().isAuthenticated, !cancelled);
+    assert.equal(h.render().authReady, true);
+    assert.equal(h.timers.size, 0);
+  }
+});
+
+test('a first 401 on Testnet still allows one normal automatic Pi login after clearing the old token', async () => {
+  let calls = 0;
+  const h = harness(async () => { calls++; return authResult('new-token'); }, undefined, {
+    network: 'testnet', get: async () => { throw sessionFailure('ERR_BAD_REQUEST', { status: 401 }); },
+  });
+  h.sessionStorage.setItem('token', 'expired');
+  h.boot(); await flush();
+  assert.equal(calls, 1);
+  assert.equal(h.posts.length, 1);
+  assert.equal(h.sessionStorage.getItem('token'), 'new-token');
+  assert.equal(h.render().isAuthenticated, true);
+});
+
 test('Testnet startup shares the 20 s verification deadline and recovers by reading the same session once', async () => {
   for (const [failure, elapsed] of [
     [sessionFailure('ECONNABORTED'), 10_000],

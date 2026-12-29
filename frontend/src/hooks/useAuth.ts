@@ -236,6 +236,9 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
         if (!autoSignIn) return;
         const inPiBrowser = await detectPiBrowser();
         if (!active || autoAttempted.current || sessionStorage.getItem("cryptoid_pi_auto_signed_out")) return;
+        // A shop deep link can finish (or cancel) its explicit sign-in while
+        // the startup host probe is pending. Never replay that newer attempt.
+        if (shipSaveNetwork === "testnet" && sessionStorage.getItem(PI_AUTH_ATTEMPT_KEY) !== authAttempt) return;
         autoAttempted.current = true;
         if (inPiBrowser) { confirmedPiBrowser.current = true; await signIn(); }
       } finally {
