@@ -16922,6 +16922,32 @@
         "vi": "d69b06866cdaf4342623a3d7c0e04f78fb3c2fb52c44c11f6c629ac14b6b1fc9"
       }
     },
+    "d3ad5e4e2a2bd16162bd": {
+      "source": "Charge paused",
+      "language": "en",
+      "sourceHash": "65fb082324123caaa411efa547c62c77f759584e39711550b6b4ba6802dfe0a4",
+      "translations": {
+        "en": "054c87572e9fd942d637611ebb7721815a666cc49e94effb3ac118dc529a35d5",
+        "de": "f6faa9acb0b9c4119e47ee7a0ac2b007849b568d8adaea7bbd022a4909863ab0",
+        "es": "eb79d07aa87186eebc1a026d013ead96a162de1db741982bf16ac727eb7fc96f",
+        "fr": "0cac24026814ad46966b1c38707c6116a5475ab5b4bb537fea3ace8b412bc6df",
+        "pt": "701bd3478e6cc96cd21c688518c8b2860c31dbc04663c85904303434c8a556d0",
+        "it": "38d47d7a9599fd00ae99090b60bd8e63669b7ac15ece34b4156d2c70800b813f",
+        "pl": "f3f041cf206cee0d21feafd151eed06b764972a5b435d92aef6602a9b0392d2d",
+        "tr": "7343768cf96e9997b88ee6927016d8e5098d48aa811d16e5bfa250188d6d956c",
+        "ru": "52a711bb394b9a2a7adafd9bfba5195d699cd9ddb2dd6b8fac39be647c3c9860",
+        "hr": "8375d21bb115c1cba865970512a24cabedba282203fc8f404bb237c38274e29c",
+        "cs": "878d4a82d6e4717f16586c76ecb232a924aa8c48e103b4458d2a28ded061ce7d",
+        "sk": "b7372ca2eb5237cd2f048ac84475031b8d15ee70daeb283d497a6dacaba88352",
+        "hu": "03dcdecbdce7d17c9d138989ade6ce7e63b42aef8f064b52906705eaf7601510",
+        "ro": "9564e8113452bbeb951d6c8dddf3ee9baa30f99b91d6067f998d5bcbb26950a9",
+        "sr": "87738ff1d22cb14e56392ed1c1ca20abc0973fcf4b2d55fd96df983c35a58259",
+        "uk": "287c5298a4f2375f6338fef7c5b53335a466670f4715fef4f4118d2966ba967d",
+        "th": "cfa59a029fdc0bcc4cf8ff2614387055275aa92bfff0b67322634f6229df0ac6",
+        "zh": "6c02a72fbe6d3f983e3d1bd3d69711046a280a90e312f74c1922fd6813bbe9ba",
+        "vi": "f291ddeb4cbdda950efeb269a39fc5968f81da90fd4be2e73353c26d1f12a077"
+      }
+    },
     "2f70c836d28484206c89": {
       "source": "Charges",
       "language": "en",
@@ -44376,6 +44402,32 @@
         "th": "806cbfbf289d354a5be8bb77d0bb8fad677b0eef4355d6d1f72009a1d6284419",
         "zh": "4d898df8cd0eeb7aa6581272f8190af5afb93c01d52379cd4ff351b2b8771fad",
         "vi": "7c0ab6f27302f786c2828efb8357ce48ab6b797c935ed21473d6519562918205"
+      }
+    },
+    "93c259685b0e058e9885": {
+      "source": "Your ship has permanent twin fire. An active Twin Laser charge doubles the damage of each beam.",
+      "language": "en",
+      "sourceHash": "c41fbb0cbaefe84857016364a9b0a0ddc9dce6fafb9a4b816ff6877bbdef8127",
+      "translations": {
+        "en": "7daf0666e09c91ba21075dc2b950fbe3378f1891446537a1158989a245ec022e",
+        "de": "b895ebc549a3b17ee394bf359048670c8795ba04742e6117b716fe9af98f70f4",
+        "es": "df60b1152728d93058a32d1ba159d6f6cd3fe2ec81449a2769e04e05c6dd17ef",
+        "fr": "ef68035a380fbd7401cb6a1a4b228cc544ef7348adba7df9690fa4c908663ed1",
+        "pt": "14045487c0e7147b6f7ecebbb061c4568b9e4e9e71b519592eaa4fdb5a528951",
+        "it": "8cda4b8530c87256c16f2787aaf819fa36c43090eebb908ad6c03af87e8824a1",
+        "pl": "859ef4dae9c967ad773256529aeb2c3876805c158d2060d59919285a5ed910f9",
+        "tr": "3293a1100e8a4678d299313efe897a41489665aba951016de81b3ab44a36c795",
+        "ru": "d74441c5126141644a3203f8d76c5772571d86ab354b541a8b0a8c05a2c01536",
+        "hr": "26c12b9d69cd3e66b4c7f64e48ef20fb6395c84e2127b39d88168ba4679d9ba8",
+        "cs": "844808a2780c3ce62a7ddbc39c580d2b1d47e4e3dcf062c9eb8f825f516a901d",
+        "sk": "8cf61ac00411b57e24fbd4fb7ad4c6e2be58f766755bc1f75866f5b9f646d2b3",
+        "hu": "83e1d53fd704a0589e052aaaab804000d002d47032d4dac18d2f146cadbebdb5",
+        "ro": "03a3b82789073a4fa0bc5ecd26a5d52c98443820669a02564304edae40d26862",
+        "sr": "4455cb819991339faa8c313d3a0a0cc2f9d1ee615e44868669ac3a4cb955349f",
+        "uk": "d8f2c182e80973012b9e07d1fcd94b22a6852b0aaec98f2db1df88ea2d64d9ce",
+        "th": "72da0d3a07d9248cc829d6ce655dd8824387a4dd71f6d3c4af8de6fce11c3a6f",
+        "zh": "2588764c36addfb0f9d3b203bf2fe2d6d0bd0c6b0b418eb18a2b71e419475f6a",
+        "vi": "0389f63998113911fd72161e5b3386b5e301ff77b4f7bbd231c8ec508e8d93ae"
       }
     },
     "7b91f70c54f747ef68af": {
