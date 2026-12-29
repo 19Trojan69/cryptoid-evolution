@@ -220,11 +220,17 @@ test('every region has ten HD scene stretches and all shipped artwork URLs resol
 
 test('actual scenery loads images only near the viewport and releases offscreen image elements',()=>{
   let near=false,callback,observed=false,disconnected=false;
+  const scrollport = {};
+  const target = { closest: selector => selector === '.galaxy-scroll' ? scrollport : null };
   const effects=[];
   const Backdrop=component('./GalaxyBackdrop.tsx',{
     './galaxyModel':model,'./galaxyScenery':{galaxyScenery,galaxySceneryAsset},
-    react:{memo:fn=>fn,useRef:()=>({current:{}}),useEffect:effect=>effects.push(effect),useState:()=>[near,value=>{near=value;}]},
-  },{IntersectionObserver:class{constructor(fn){callback=fn;}observe(){observed=true;}disconnect(){disconnected=true;}}});
+    react:{memo:fn=>fn,useRef:()=>({current:target}),useEffect:effect=>effects.push(effect),useState:()=>[near,value=>{near=value;}]},
+  },{IntersectionObserver:class{constructor(fn,options){
+    callback=fn;
+    assert.equal(options.root,scrollport);
+    assert.equal(options.rootMargin,'300px');
+  }observe(node){observed=node===target;}disconnect(){disconnected=true;}}});
   const scene=elements(Backdrop({region:9})).find(node=>typeof node.type==='function');
   assert.equal(elements(scene.type(scene.props)).filter(node=>node.type==='img').length,0);
   const cleanup=effects[0]();assert.equal(observed,true);
@@ -234,6 +240,36 @@ test('actual scenery loads images only near the viewport and releases offscreen 
   callback([{isIntersecting:false}]);
   assert.equal(elements(scene.type(scene.props)).filter(node=>node.type==='img').length,0);
   cleanup();assert.equal(disconnected,true);
+});
+
+test('boss artwork is prepared relative to the map scrollport and released outside its margin',()=>{
+  const scrollport = {};
+  const target = { closest: selector => selector === '.galaxy-scroll' ? scrollport : null };
+  let effect,notify,disconnected=false,visible=false;
+  const Sector=component('./GalaxySector.tsx',{...locale,'./galaxyModel':model,'./galaxyArcadeRecords':arcadeRecords,
+    './GalaxyBackdrop':{default:()=>null},'./GalaxyBossArt':{default:()=>null},'../components/BlockchainIcon':{default:()=>null},
+    react:{memo:fn=>fn,useRef:()=>({current:target}),useEffect:fn=>{effect=fn;},useState:()=>[visible,value=>{visible=value;}]},
+  },{IntersectionObserver:class{
+    constructor(fn,options){
+      notify=fn;
+      assert.equal(options.root,scrollport);
+      assert.equal(options.rootMargin,'500px');
+    }
+    observe(node){assert.equal(node,target);}
+    disconnect(){disconnected=true;}
+  }});
+  Sector({region:4,progress:model.emptyGalaxyProgress(),onSelect:()=>{}});
+  const cleanup=effect();
+  notify([{isIntersecting:true}]);assert.equal(visible,true);
+  notify([{isIntersecting:false}]);assert.equal(visible,false);
+  cleanup();assert.equal(disconnected,true);
+});
+
+test('near sectors allow nested scenery observations while distant sectors retain containment',()=>{
+  const base=readFileSync(new URL('./galaxyMap.css',import.meta.url),'utf8');
+  const art=readFileSync(new URL('./galaxyArt.css',import.meta.url),'utf8');
+  assert.match(base,/\.galaxy-sector\s*\{[^}]*content-visibility:\s*auto/);
+  assert.match(art,/\.galaxy-sector\[data-visible="true"\]\s*\{[^}]*content-visibility:\s*visible/);
 });
 
 test('actual sector buttons have labels and independent level, boss, mini-game and trade callbacks',()=>{

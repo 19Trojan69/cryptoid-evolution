@@ -14,7 +14,10 @@ const Scene = memo(function Scene({ id, index, previous }: { id: string; index: 
       const frame = requestGameFrame(() => setNear(true));
       return () => cancelGameFrame(frame);
     }
-    const observer = new IntersectionObserver(entries => setNear(entries.some(entry => entry.isIntersecting)), { rootMargin: '300px' });
+    // The map scrolls inside its own clipping container. Apply the preload margin there.
+    const observer = new IntersectionObserver(entries => setNear(entries.some(entry => entry.isIntersecting)), {
+      root: node.current.closest('.galaxy-scroll'), rootMargin: '300px',
+    });
     observer.observe(node.current);
     return () => observer.disconnect();
   }, []);
