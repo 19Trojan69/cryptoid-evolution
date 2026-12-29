@@ -12,6 +12,12 @@ import { readOwnerStabilityReport } from '../src/pages/stabilityReport.mjs';
 const source = fs.readFileSync(new URL('../src/pages/AdminPage.tsx', import.meta.url), 'utf8');
 const component = source.slice(source.indexOf('async function verifyReportOwner()'), source.indexOf('export default function AdminPage()'));
 const compiled = ts.transpileModule(component + '\nmodule.exports = OwnerStabilityReport;', { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText;
+// Exercise the real translator hook. A fixed mock used to hide a request loop
+// whenever the panel rendered again with the same language.
+const localeSource = fs.readFileSync(new URL('../src/adminLocale.ts', import.meta.url), 'utf8');
+const localeCode = ts.transpileModule(localeSource, { compilerOptions: {
+  module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022,
+} }).outputText;
 const same = (a,b) => a && b && a.length === b.length && a.every((v,i)=>Object.is(v,b[i]));
 function panel(verify, clipboard = async () => {}, network = 'testnet') {
   const slots=[]; let index=0, dirty=true, output, reads=0, copies=0, selected=0, writes=0, audioMode=null, installations=0;
@@ -21,9 +27,15 @@ function panel(verify, clipboard = async () => {}, network = 'testnet') {
   const callback = (fn,deps) => { const i=index++; if(!same(slots[i]?.deps,deps)) slots[i]={fn,deps}; return slots[i].fn; };
   const effect = (fn,deps) => { const i=index++; if(!same(slots[i]?.deps,deps)) { slots[i]?.cleanup?.(); slots[i]={deps}; pending.push(()=>{slots[i].cleanup=fn();}); } };
   const jsx=(type,props)=>({type,props});
-  const t=value=>value;
+  const localeExports = {};
+  let language = 'de';
+  vm.runInNewContext(localeCode, { exports: localeExports, require(name) {
+    if (name === 'react') return { useCallback: callback };
+    assert.equal(name, './i18n.ts');
+    return { useLocale: () => ({ locale: language }), translate: (_, source) => source };
+  } });
   const sandbox={ module:{exports:{}}, exports:{}, require:()=>({jsx,jsxs:jsx}), useState:state,useRef:ref,useCallback:callback,useEffect:effect,
-    useAdminLocale:()=>({t,locale:"de"}), errorMessage:()=> 'denied', readOwnerStabilityReport, armOwnerTimingCapture, armOwnerAudioAudit, shipSaveNetwork:network,
+    useAdminLocale:localeExports.useAdminLocale, errorMessage:()=> 'denied', readOwnerStabilityReport, armOwnerTimingCapture, armOwnerAudioAudit, shipSaveNetwork:network,
     installReloadDiagnostics:()=>{installations++;}, updateOwnerLifecycleAccess:()=>{}, __CRYPTOID_BUILD__:{sourceCommit:'a'.repeat(40),sourceTree:'b'.repeat(40),workingTreeDirty:false},
     cssFramePacingStats:()=>({mode:'native-easing',targetHz:60,active:3,fallbacks:0}),
     axiosClient:{get:async path=>{assert.equal(path,'/admin/status');return {data:await verify()};}},
@@ -32,13 +44,54 @@ function panel(verify, clipboard = async () => {}, network = 'testnet') {
   };
   vm.runInNewContext(compiled,sandbox);
   const walk=(node,visit)=>{if(!node||typeof node!=='object')return;if(Array.isArray(node)){node.forEach(n=>walk(n,visit));return;}visit(node);walk(node.props?.children,visit);};
-  const render=()=>{while(dirty){dirty=false;index=0;output=sandbox.module.exports();walk(output,node=>{if(node.type==='textarea')node.props.ref.current={focus(){selected++;},select(){selected++;},setSelectionRange(){selected++;}};});while(pending.length)pending.shift()();}};
+  const render=()=>{
+    let turns=0;
+    while(dirty){
+      assert.ok(++turns <= 20, 'owner panel must settle without restarting verification on every render');
+      dirty=false;index=0;output=sandbox.module.exports();
+      walk(output,node=>{if(node.type==='textarea')node.props.ref.current={focus(){selected++;},select(){selected++;},setSelectionRange(){selected++;}};});
+      while(pending.length)pending.shift()();
+    }
+  };
+  const rerender=(locale=language)=>{language=locale;dirty=true;render();};
   const flush=async()=>{for(let i=0;i<12;i++){await Promise.resolve();render();}};
   render();
   sandbox.window.sessionStorage.setItem=(key,value)=>{if(key==='cryptoid_owner_audio_arm_v1'){audioMode=JSON.parse(value).mode;assert.ok(['original','off'].includes(audioMode));}else{assert.equal(key,'cryptoid_owner_timing_arm_v1');assert.ok(Number(value)>0);}writes++;};
   sandbox.window.sessionStorage.removeItem=key=>{assert.ok(['cryptoid_owner_audio_arm_v1','cryptoid_owner_timing_arm_v1'].includes(key));if(key==='cryptoid_owner_audio_arm_v1')audioMode=null;};
-  return {flush,unmount:()=>slots.forEach(slot=>slot.cleanup?.()),button:label=>{let found;walk(output,node=>{if(node.type==='button'&&node.props.children===label)found=node.props;});return found;},text:()=>{let value='';walk(output,node=>{if(node.type==='textarea')value=node.props.value;});return value;},get reads(){return reads;},get copies(){return copies;},get selected(){return selected;},get writes(){return writes;},get audioMode(){return audioMode;},get installations(){return installations;}};
+  return {flush,rerender,unmount:()=>slots.forEach(slot=>slot.cleanup?.()),button:label=>{let found;walk(output,node=>{if(node.type==='button'&&node.props.children===label)found=node.props;});return found;},text:()=>{let value='';walk(output,node=>{if(node.type==='textarea')value=node.props.value;});return value;},get reads(){return reads;},get copies(){return copies;},get selected(){return selected;},get writes(){return writes;},get audioMode(){return audioMode;},get installations(){return installations;}};
 }
+test('one pending owner check survives rerenders and explicit reload verifies again',async()=>{
+  let checks=0, finish;
+  const pending=new Promise(resolve=>{finish=resolve;});
+  const p=panel(()=>++checks===1 ? pending : {canAdmin:true});
+  for(let i=0;i<50;i++) p.rerender();
+  assert.equal(checks,1);
+  assert.equal(p.reads,0);
+  assert.equal(p.button('Erneut lesen').disabled,true);
+  finish({canAdmin:true});await p.flush();
+  assert.ok(p.text());
+  assert.equal(p.button('Erneut lesen').disabled,false);
+  p.rerender();assert.equal(checks,1);
+  p.button('Erneut lesen').onClick();await p.flush();
+  assert.equal(checks,2);assert.ok(p.text());
+  p.rerender('en');await p.flush();
+  assert.equal(checks,3);assert.ok(p.text());
+  p.rerender();assert.equal(checks,3);
+  p.unmount();
+});
+test('failed verification stops, leaves retry enabled and never discloses a previous report',async()=>{
+  let checks=0;
+  const p=panel(async()=>{if(++checks===2) throw Error('offline');return {canAdmin:true};});
+  await p.flush();assert.ok(p.text());
+  const reads=p.reads;
+  p.button('Erneut lesen').onClick();await p.flush();
+  assert.equal(p.reads,reads);assert.equal(p.text(),'');assert.equal(checks,2);
+  assert.equal(p.button('Bericht kopieren').disabled,true);
+  assert.equal(p.button('Erneut lesen').disabled,false);
+  p.button('Erneut lesen').onClick();await p.flush();
+  assert.ok(p.text());assert.equal(checks,3);
+  p.unmount();
+});
 test('denied owner verification renders no report and never reads local records',async()=>{
   const p=panel(async()=>({canAdmin:false}));await p.flush();assert.equal(p.reads,0);assert.equal(p.installations,0);assert.equal(p.text(),'');assert.equal(p.button('Bericht kopieren').disabled,true);
 });

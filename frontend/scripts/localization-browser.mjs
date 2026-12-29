@@ -436,6 +436,64 @@ async function settle(page) {
   return settleNativeLayoutFrames(page);
 }
 
+// Exercise the real AdminPage with the existing synthetic read-only adapter.
+// Do not invoke clipboard, download, share or any game action.
+async function verifyOwnerViews(page, entry, capture) {
+  const requests = path => page.evaluate(path =>
+    window.localizationQA.transport().filter(item => item.path === path).length, path);
+  setPhase(entry, 'admin-diagnostics');
+  const before = await requests('/admin/status');
+  await page.evaluate(() => window.localizationQA.setView('admin-diagnostics'));
+  const panel = page.locator('[data-qa-admin-view="diagnostics"] .admin-panel');
+  const ready = async () => {
+    await panel.locator('details textarea[readonly]').waitFor({ state: 'attached' });
+    await panel.locator('.admin-actions > button:enabled').last().waitFor();
+    await settle(page);
+    assert.ok(await panel.locator('details textarea[readonly]').evaluate(el => Boolean(JSON.parse(el.value).reportingRuntime)));
+    assert.equal(await panel.locator('.admin-actions > button:enabled').count(), 2);
+  };
+  await ready();
+  // One check for the route and one separate fresh check before local reads.
+  assert.equal(await requests('/admin/status') - before, 2, 'owner check repeated on render');
+  await panel.locator('.admin-actions > button').first().click();
+  await page.waitForFunction(count => window.localizationQA.transport().filter(item => item.path === '/admin/status').length > count, before + 2);
+  await ready();
+  assert.equal(await requests('/admin/status') - before, 3, 'one fresh owner check per manual refresh');
+  await panel.locator('.admin-actions > button').first().scrollIntoViewIfNeeded();
+  await capture('admin-diagnostics-report');
+
+  setPhase(entry, 'admin-usage');
+  const priorUsage = await requests('/admin/usage');
+  await page.evaluate(() => window.localizationQA.setView('admin-usage'));
+  const usage = page.locator('[data-qa-admin-view="usage"] .admin-panel');
+  await usage.locator('.admin-usage-summary').waitFor();
+  assert.equal(await usage.locator('.admin-usage-summary dd').first().innerText(), (1).toLocaleString(entry.locale));
+  assert.equal(await usage.locator('.admin-usage-summary dt').count(), 3);
+  await usage.locator('details > summary').click();
+  await settle(page);
+  const tables = await usage.locator('.admin-usage-scroll').evaluateAll(nodes => nodes.map(node => {
+    const distance = node.scrollWidth - node.clientWidth;
+    node.scrollLeft = distance;
+    const end = node.scrollLeft;
+    node.scrollLeft = 0;
+    const overflow = getComputedStyle(node).overflowX;
+    return { width: node.clientWidth, distance, end, overflow, focusable: node.tabIndex === 0 };
+  }));
+  assert.equal(tables.length, 3);
+  assert.ok(tables.every(t => t.width > 0 && t.focusable && ['auto', 'scroll'].includes(t.overflow)
+    && Math.abs(t.end - t.distance) <= 1), 'usage columns reachable');
+  if (entry.profile === 'portrait') {
+    assert.ok(tables.every(t => t.distance > 0), 'exercise horizontal scrolling on a narrow phone');
+    assert.equal(await usage.locator('.admin-usage-pan:visible').count(), 3, 'one visible scroll hint per table');
+  }
+  assert.equal(await requests('/admin/usage') - priorUsage, 1);
+  await usage.locator('.admin-usage-summary').evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await settle(page);
+  await capture('admin-usage-summary');
+  entry.ownerPanelChecks = { route: 1, initial: 1, refresh: 1, usage: 1, tables };
+  entry.checks.push('actual-admin-owner-report-refresh-and-usage-scroll');
+}
+
 async function layout(page, options) {
   const coverage = activeLocaleDiagnostic?.evidence.traceCoverage;
   if (coverage) {
@@ -903,6 +961,7 @@ try {
           await verifyAdminReceipts({ page, network, entry, capture, scanScrollAreas, phase: value => setPhase(entry, value) });
         } else if (view === 'admin-checks') {
           await verifyAdminAudio({ page, network, profile, entry, capture, scanScrollAreas, phase: value => setPhase(entry, value) });
+          await verifyOwnerViews(page, entry, capture);
         } else if (view.startsWith('story-')) {
           await page.locator('[data-story-frame-ready="true"]').waitFor();
           assert.equal(await page.locator('[data-story-language]').getAttribute('data-story-language'), documentLanguage(locale));
