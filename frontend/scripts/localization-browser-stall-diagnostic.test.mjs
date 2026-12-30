@@ -5,6 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { EventEmitter } from 'node:events';
 import { gzipSync } from 'node:zlib';
+import { measureBrowserLayout, measureLayoutDom, observeNativeLayoutFrame, readLayoutVisibility,
+  settleLayoutFonts, finishFiniteLayoutTransitions } from './localization-browser-layout.mjs';
 import { createChromiumStallDiagnostic, galaxyTraceCategories, traceCollectorPolicies, resolveTraceCollectorPolicy, summarizeBrowserTrace } from './localization-browser-stall-diagnostic.mjs';
 
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -311,3 +313,139 @@ test('an unset profile preserves legacy categories, buffer, custom flush and no 
   assert.equal(f.evidence.trace.flushBudgetMs, 70);
   assert.equal(f.evidence.trace.bufferUsage, null);
 }));
+
+const framePhase = 'galaxy/scroll-186/6/layout-settle-animation-frame-2@3078';
+const screenshotFixture = (run, config = {}) => fixture(run, { config: {
+  traceRequested: true, captureOnPending: false, stallMs: 5, ...config,
+} });
+const frameTarget = (overrides = {}) => {
+  const commands = [];
+  const session = {
+    async send(method, params) {
+      commands.push({ method, params });
+      return { data: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=' };
+    },
+    async detach() { commands.push('detach'); },
+  };
+  const page = { context: () => ({ newCDPSession: async target => {
+    assert.equal(target, page); commands.push('attach'); return session;
+  } }) };
+  const sample = { index: 6, actualTop: 3078, requestedTop: 3078, layoutChecked: false,
+    nativeFrames: [{ timestamp: 16 }], nativeFrameAttempts: [
+    { disposition: 'qualified' },
+    { disposition: 'pending', foreground: { visibilityState: 'visible', hidden: false, hasFocus: true } },
+  ] };
+  return { commands, session, network: 'testnet', engine: 'chromium', profileFilter: 'portrait',
+    smoke: false, page, view: 'galaxy', area: { id: 'scroll-186', className: 'galaxy-scroll', document: false },
+    sample, ...overrides };
+};
+
+test('a pending screenshot cannot deliver, replace or retry the second callback', () => screenshotFixture(async f => {
+  const target = frameTarget(), { page, sample } = target;
+  let frames = 0, measured = false, release;
+  const visible = { visibilityState: 'visible', hidden: false, hasFocus: true };
+  const receipt = timestamp => ({ ...visible, timeOrigin: 1, sameDocument: true, timestamp,
+    before: { ...visible, timeOrigin: 1, sameDocument: true } });
+  page.evaluateHandle = async () => ({ async dispose() {} });
+  page.evaluate = async fn => {
+    if (fn === readLayoutVisibility) return visible;
+    if (fn === settleLayoutFonts || fn === finishFiniteLayoutTransitions) return { before: true, after: true };
+    if (fn === observeNativeLayoutFrame) {
+      if (++frames === 1) return receipt(16);
+      return new Promise(resolve => { release = resolve; });
+    }
+    assert.equal(fn, measureLayoutDom); measured = true;
+    return { documentIdentity: { sameDocumentBefore: true, sameDocumentAfter: true } };
+  };
+  await f.diagnostic.start();
+  const result = measureBrowserLayout(page, { evidence: sample, onPhase: phase => {
+    f.diagnostic.setPhase(`galaxy/scroll-186/6/layout-${phase}@3078`);
+    if (phase === 'settle-animation-frame-2') f.diagnostic.watchGalaxyFrame(target);
+  } });
+  await delay(30);
+  const record = f.evidence.pendingFrameScreenshot;
+  assert.equal(record.status, 'saved');
+  assert.equal(record.phase, framePhase);
+  assert.ok(Date.parse(record.startedAt) >= Date.parse(f.evidence.pending.observedAt));
+  assert.ok(Date.parse(record.requestedAt) >= Date.parse(record.startedAt));
+  assert.equal(record.replacesNativeFrame, false); assert.equal(record.mayStimulateRendering, true);
+  assert.equal(record.originalCallbackObservedAt, undefined);
+  assert.deepEqual(target.commands, ['attach', { method: 'Page.captureScreenshot',
+    params: { format: 'png', fromSurface: true, captureBeyondViewport: false } }, 'detach']);
+  assert.ok(fs.existsSync(path.join(f.directory, record.file)));
+  assert.equal(f.commands.some(item => item.name === 'Tracing.end'), false);
+  assert.equal(measured, false); assert.equal(frames, 2); assert.equal(sample.nativeFrames.length, 1);
+  release(receipt(32));
+  assert.deepEqual((await result).nativeFrameSettlement.frames.map(frame => frame.timestamp), [16, 32]);
+  assert.equal(measured, true); assert.equal(frames, 2);
+  assert.equal(record.originalCallbackDisposition, 'qualified');
+  const repeat = frameTarget();
+  f.diagnostic.setPhase(framePhase); f.diagnostic.watchGalaxyFrame(repeat); await delay(25);
+  assert.deepEqual(repeat.commands, []); assert.equal(target.commands.length, 3);
+  await f.diagnostic.finish();
+  assert.equal(f.evidence.trace.saved, true); assert.equal(f.evidence.changesVerdict, false);
+}));
+
+test('the screenshot is scoped to an existing traced Testnet portrait Galaxy stall', async () => {
+  for (const [options, config, phase] of [
+    [{ network: 'mainnet' }], [{ engine: 'webkit' }], [{ profileFilter: 'landscape' }], [{ smoke: true }],
+    [{ view: 'admin-scenes' }], [{ area: { className: 'other' } }], [{}, { traceRequested: false }],
+    [{}, { captureOnPending: true }], [{}, {}, 'galaxy/scroll-186/6/layout-settle-animation-frame-1@3078'],
+  ]) await screenshotFixture(async f => {
+    const target = frameTarget(options);
+    await f.diagnostic.start(); f.diagnostic.setPhase(phase ?? framePhase); f.diagnostic.watchGalaxyFrame(target);
+    await delay(15);
+    assert.deepEqual(target.commands, []); assert.equal(f.evidence.pendingFrameScreenshot, undefined);
+  }, config);
+});
+
+test('phase changes before the host hint or during attach prevent late capture', () => screenshotFixture(async f => {
+  await f.diagnostic.start();
+  const target = frameTarget();
+  f.diagnostic.setPhase(framePhase); f.diagnostic.watchGalaxyFrame(target);
+  f.diagnostic.setPhase('measurement'); await delay(20);
+  assert.deepEqual(target.commands, []); assert.equal(f.evidence.pendingFrameScreenshot, undefined);
+  let attached;
+  target.page.context = () => ({ newCDPSession: () => new Promise(resolve => { attached = resolve; }) });
+  f.diagnostic.setPhase(framePhase); f.diagnostic.watchGalaxyFrame(target); await delay(20);
+  f.diagnostic.setPhase('measurement'); attached(target.session); await delay(1);
+  assert.deepEqual(target.commands, ['detach']);
+  assert.equal(f.evidence.pendingFrameScreenshot.status, 'skipped');
+}));
+
+test('only a visible matching scroll sample awaiting its second native callback is eligible', () => screenshotFixture(async f => {
+  await f.diagnostic.start();
+  for (const change of [
+    sample => { sample.actualTop = 3000; },
+    sample => { sample.nativeFrames = []; },
+    sample => { sample.nativeFrameAttempts[0].disposition = 'pending'; },
+    sample => { sample.nativeFrameAttempts[1].disposition = 'qualified'; },
+    sample => { sample.nativeFrameAttempts[1].foreground.hasFocus = false; },
+    sample => { sample.layoutChecked = true; },
+  ]) {
+    const target = frameTarget(); change(target.sample);
+    f.diagnostic.setPhase(framePhase); f.diagnostic.watchGalaxyFrame(target);
+    await delay(15);
+    assert.deepEqual(target.commands, []); assert.equal(f.evidence.pendingFrameScreenshot, undefined);
+  }
+}));
+
+for (const mode of ['blocked', 'error', 'invalid']) test(`the original failure survives a capture problem (${mode})`,
+  () => screenshotFixture(async f => {
+    const target = frameTarget();
+    target.session.send = async () => {
+      if (mode === 'blocked') return never();
+      if (mode === 'invalid') return { data: 'invalid' };
+      throw Error('diagnostic screenshot failed');
+    };
+    await f.diagnostic.start(); f.diagnostic.setPhase(framePhase); f.diagnostic.watchGalaxyFrame(target);
+    await delay(20);
+    assert.equal(f.evidence.failure, undefined);
+    f.diagnostic.noteFailure(Error('original scope deadline')); await f.diagnostic.finish();
+    assert.match(f.evidence.failure.error, /original scope deadline/);
+    assert.equal(f.evidence.trace.stopReason, 'scope-failure'); assert.equal(f.evidence.trace.saved, true);
+    assert.equal(f.evidence.pendingFrameScreenshot.file, undefined);
+    assert.equal(f.evidence.pendingFrameScreenshot.originalCallbackObservedAt, undefined);
+    if (mode === 'blocked') assert.equal(f.evidence.pendingFrameScreenshot.status, 'incomplete');
+    else assert.equal(f.evidence.errors.at(-1).stage, 'pending-frame-screenshot');
+  }));

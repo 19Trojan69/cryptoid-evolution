@@ -545,6 +545,8 @@ async function scanScrollAreas(page, view, entry, capture, { observe } = {}) {
             layoutStartedAt: timing.layoutStartedAt, layoutCompletedAt: timing.layoutCompletedAt,
             layoutElapsedMs: timing.layoutElapsedMs, layoutPhases: timing.layoutPhases };
           setPhase(entry, `${view}/${area.id}/${index}/layout-${phase}@${top}`);
+          if (phase === 'settle-animation-frame-2')
+            activeLocaleDiagnostic?.watchGalaxyFrame({ network, engine, profileFilter, smoke, page, view, area, sample });
         } });
         entry.layouts.push({ view: `${view}/${area.id}/${index}`, ...measured });
       },
