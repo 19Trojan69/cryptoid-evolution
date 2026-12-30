@@ -9,6 +9,27 @@ const closeContext = (context: AudioContext | null) => {
   catch { auditEvent('music-close-failed'); /* A retired audio host cannot interrupt cleanup. */ }
 };
 
+// A web view interruption can outlive the player that was on screen.
+// Never start any audio from a lifecycle event. Only ask for a media
+// session on the next visible, user-activated playback request on iOS.
+let interruptedPage = false;
+if (typeof window !== 'undefined') window.addEventListener?.('pagehide', () => { interruptedPage = true; });
+if (typeof document !== 'undefined') document.addEventListener?.('visibilitychange', () => {
+  if (document.hidden || document.visibilityState === 'hidden') interruptedPage = true;
+});
+
+function recoverMediaSession() {
+  if (!interruptedPage) return;
+  try {
+    if (typeof navigator === 'undefined' || typeof document === 'undefined'
+      || document.hidden || document.visibilityState === 'hidden'
+      || !navigator.userActivation?.isActive || !/iPhone|iPad|iPod/.test(navigator.userAgent)) return;
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    if (session?.type === 'auto') session.type = 'playback';
+    interruptedPage = false;
+  } catch { /* Optional host API. Keep the normal Web Audio path available. */ }
+}
+
 // A GainNode controls music on iOS, where HTMLMediaElement.volume can be ignored.
 export class MusicPlayer {
   readonly audio: HTMLAudioElement;
@@ -163,6 +184,7 @@ export class MusicPlayer {
     auditEvent('music-unlock-request');
     if (this.closed) return false;
     try {
+      if (this.volume > 0 || this.source.startsWith('/story/')) recoverMediaSession();
       if (!this.prepare()) { auditEvent('music-unlock-failed'); return false; }
       if (this.context) await this.clockHealth.resume(this.context, restartPausedGraph && this.audio.paused);
       const ready = !this.closed && (!this.context || this.context.state === "running");
@@ -194,6 +216,7 @@ export class MusicPlayer {
       if (this.closed) return false;
       const epoch = this.playbackEpoch;
       this.wantsPlayback = true;
+      if (this.volume > 0 || this.source.startsWith('/story/')) recoverMediaSession();
       if (!this.prepare()) { auditEvent('music-play-failed'); return false; }
       if (this.pauseMuted) {
         this.pauseMuted = false;

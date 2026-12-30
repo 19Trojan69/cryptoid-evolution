@@ -992,3 +992,124 @@ test('moving subtitles cannot conceal stalled output indefinitely and a tap rejo
     assert.deepEqual(story.unlocks, [true]);
   } finally { story.unmount(); }
 });
+
+test('after a completed preview and backgrounding, a tap must not reuse a dead output', async t => {
+  const { MusicPlayer } = await import('../musicPlayback.ts');
+  const doc = Object.assign(new EventTarget(), { hidden: false, visibilityState: 'visible' });
+  const win = new EventTarget();
+  const elements = [], contexts = [];
+  class Media extends EventTarget {
+    paused = true; currentTime = 0; ended = false; error = null; plays = 0;
+    constructor(src) { super(); this.src = src; elements.push(this); }
+    async play() { this.plays++; this.paused = false; }
+    pause() { this.paused = true; }
+    removeAttribute() {}
+    load() {}
+  }
+  class Context {
+    currentTime = 0; state = 'running'; destination = {};
+    constructor() { contexts.push(this); }
+    createGain() { return { gain: { value: 0, setTargetAtTime(v) { this.value = v; } }, connect() {}, disconnect() {} }; }
+    createMediaElementSource() { return { connect: n => n, disconnect() {} }; }
+    async suspend() { this.state = 'suspended'; }
+    async resume() { if (this.retired) throw Error('interrupted output'); this.state = 'running'; }
+    async close() { this.state = 'closed'; }
+  }
+  for (const [k,v] of Object.entries({ document:doc, window:win, Audio:Media, AudioContext:Context })) {
+    const saved = Object.getOwnPropertyDescriptor(globalThis, k);
+    Object.defineProperty(globalThis, k, { value:v, configurable:true });
+    t.after(() => { if (saved) Object.defineProperty(globalThis,k,saved); else delete globalThis[k]; });
+  }
+  const scene = 'level-25', src = '/story/briefing.mp3';
+  const admin = componentHost('src/pages/AdminStoryScenes.tsx', 'AdminStoryScenes', { onStartPreview() {} }, {
+    useAdminLocale: () => ({ t: x => x, locale: 'de' }), useStoryTitles: () => ({}), documentLanguage,
+    localizedStoryTitle: s => s, BOSS_NAMES: ['Thervoss'], levelStoryAtSector: () => scene,
+    bossStoryAtSector: () => undefined, bossOutroAtSector: () => undefined,
+    storyScenes: { campaign: {timing: {duration:60}}, [scene]: {audio:'briefing.mp3',timing:{duration:21.88}} },
+    readPreference: () => null, MUSIC_STORAGE_KEY:'music', readMusicVolume:()=>50,
+    MusicPlayer, StoryBriefing: Symbol('StoryBriefing'), useCallback: f=>f, useLayoutEffect() {},
+  });
+  t.after(() => admin.unmount());
+  const start = () => {
+    admin.nodes().filter(n => n.type === 'button')[1].props.onClick();
+    admin.render();
+    return admin.nodes().find(n=>n.type===admin.env.StoryBriefing).props;
+  };
+  const first = start();
+  assert.equal(await first.preview.playback, true);
+  contexts[0].currentTime = elements[0].currentTime = 21.88;
+  elements[0].ended = true;
+  first.onFinish(); admin.render();
+  doc.hidden = true; doc.visibilityState = 'hidden';
+  doc.dispatchEvent(new Event('visibilitychange')); win.dispatchEvent(new Event('pagehide'));
+  contexts[0].retired = true;
+  doc.hidden = false; doc.visibilityState = 'visible';
+  doc.dispatchEvent(new Event('visibilitychange')); win.dispatchEvent(new Event('pageshow'));
+  assert.equal(elements.length, 1);
+  assert.equal(elements[0].plays, 1);
+  const next = start();
+  assert.equal(await next.preview.playback, true);
+  assert.equal(contexts[0].state, 'closed');
+  assert.equal(elements.length, 2);
+  assert.equal(elements[0].paused, true);
+  assert.equal(elements[1].plays, 1);
+  assert.equal(elements[1].loop, false);
+  assert.equal(elements[1].currentTime, 0);
+  assert.equal(next.prepareAudio(src).audio, elements[1]);
+  next.onFinish(); admin.render();
+  const again = start();
+  assert.equal(await again.preview.playback, true);
+  assert.equal(elements.length, 2, 'ordinary replays retain the healthy graph');
+  assert.equal(elements[1].plays, 2);
+  const old = again.prepareAudio(src);
+  assert.equal(again.preview.retryPlayer(old), null, 'never replace a playing output');
+  old.pause();
+  const fresh = again.preview.retryPlayer(old);
+  assert.equal(contexts[1].state, 'closed');
+  assert.equal(again.prepareAudio(src), fresh);
+  assert.equal(fresh.audio.loop, false);
+  assert.equal(again.preview.retryPlayer(old), null, 'late callbacks cannot replace the retry');
+  assert.equal(elements.length, 3);
+});
+
+test('a manual preview retry rejoins the current caption on the new output and ignores late events', async () => {
+  const starts = [];
+  let fresh;
+  const story = setup({
+    startAudio(player) { player.playing = false; return Promise.resolve(false); },
+    preview: {
+      retryPlayer(old) {
+        fresh = {
+          ...old,
+          audio: Object.assign(new EventTarget(), { currentTime: 0, ended: false, error: null }),
+          play() { starts.push(this.audio.currentTime); this.playing = true; return Promise.resolve(true); },
+        };
+        return fresh;
+      },
+    },
+  });
+  try {
+    await story.flush();
+    story.tick(1500);
+    story.retry().onClick();
+    await story.flush();
+    assert.deepEqual(starts, [1.5]);
+    assert.equal(fresh.audio.playbackRate, 1);
+    assert.equal(fresh.volume, 60);
+    assert.equal(story.retry(), undefined);
+    story.audio.ended = true;
+    story.audio.error = new Error('retired');
+    story.audio.dispatchEvent(new Event('ended'));
+    story.audio.dispatchEvent(new Event('error'));
+    fresh.audio.currentTime = 1.8;
+    story.tick(300);
+    assert.equal(story.retry(), undefined);
+    assert.deepEqual(story.transitions, []);
+    assert.deepEqual(story.starts, [0]);
+    assert.equal(fresh.playing, true);
+    fresh.audio.error = new Error('interrupted');
+    fresh.audio.dispatchEvent(new Event('error'));
+    await story.flush();
+    assert.ok(story.retry());
+  } finally { story.unmount(); }
+});
