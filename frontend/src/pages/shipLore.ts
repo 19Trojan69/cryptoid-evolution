@@ -34,7 +34,7 @@ export function playerShipStory(id: string, stage: ShipStage, locale: boolean | 
  const resolved=typeof locale==='boolean'?(locale?'de':'en'):normalizeLocale(locale)??'en', de=resolved==='de';
  const item = shipStories[id]; if (!item) return [];
  const purpose = stage === 2 ? item.advanced[1] : item.elite[1];
- const upgrade = translate(resolved, stage === 2 ? "Advanced: permanent twin fire with 15% more total damage than Standard and a 10% larger pickup radius for normal power-ups." : "Elite: permanent twin fire with 30% more total damage than Standard and a 20% larger pickup radius for normal power-ups. Requires Advanced.");
+ const upgrade = translate(resolved, stage === 2 ? "Advanced: permanent twin fire with 15% more total damage than Standard and a 10% larger pickup radius for normal power-ups." : "Elite: permanent rapid twin fire with 30% more damage per second than Standard and a 20% larger pickup radius for normal power-ups. Requires Advanced.");
  const localized = isValidCollectionLore(resolved, pack) ? pack.ships[id] : undefined;
  if (localized) {
    const [origin, capture, advanced, elite] = localized;

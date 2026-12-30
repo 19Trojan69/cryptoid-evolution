@@ -123,7 +123,7 @@ export default function ShipSelectionPanel({
           </>}
         </div>}
         <div className="ship-version-benefits">
-          <span><b aria-hidden="true">{stage === 1 ? "Ⅰ" : stage === 2 ? "Ⅱ" : "Ⅱ+"}</b>{t(stage === 1 ? "Single laser" : "Twin Laser")}</span>
+          <span><b aria-hidden="true">{stage === 1 ? "Ⅰ" : stage === 2 ? "Ⅱ" : "Ⅱ+"}</b>{t(stage === 1 ? "Single laser" : stage === 2 ? "Twin Laser" : "Rapid Twin")}</span>
           <span><b>+{percent(stagePickupRadiusBonus(stage))}</b>{t("Power-up pickup radius")}</span>
         </div>
         <div className="ship-hull-characteristics" aria-label={t("Hull characteristics")}>

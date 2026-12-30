@@ -21004,30 +21004,30 @@
         "vi": "72f356aa101983f4c972c96ca9afad8faa86f6a7e4cd4a621404fd8a3f56aaf6"
       }
     },
-    "6a66a24c231824ebcbc9": {
-      "source": "Elite: permanent twin fire with 30% more total damage than Standard and a 20% larger pickup radius for normal power-ups. Requires Advanced.",
+    "93af26fa53d2628e4d8f": {
+      "source": "Elite: permanent rapid twin fire with 30% more damage per second than Standard and a 20% larger pickup radius for normal power-ups. Requires Advanced.",
       "language": "en",
-      "sourceHash": "a04eaf9bfc838cd2ae8bac318ebadde2a4e7e08ee3b2678516cfa4ad0bc0a089",
+      "sourceHash": "91d4fee0cc9234fa819295e65e10de6cbff20c7b6c54e163a140b619ab11ab1f",
       "translations": {
-        "en": "773abf6534c65a73b6fef18eb1d9c3783ba6867d26ffd0dfa19f9732a9747c24",
-        "de": "e6bfc5f7adc7cc92fb9237279b72745c868f3ec0c72883e61d515b9af4bac919",
-        "es": "bf7fd49fdd3cbf82acf508287d95e8efa88e332cc9f1af103c1c7181e43314e1",
-        "fr": "c253414a0e848b9aa1200be03965b6731c661abc32f7c3b5591efeac26f4b720",
-        "pt": "0f1a096b2be74758186d829494cddce90de6193ec9a82fa16e591ce7e94d4d14",
-        "it": "7723f6ab3cd9019a54d115d42d7bc100ccaac68f27a164bf156628793483fddd",
-        "pl": "eb7718c0d750704ee5869e2577bf203ef9b0b4371caa38dd0885a4a819b3d7fa",
-        "tr": "ede0ebbec4d455561bd9c98f4e1277bb2c9962185ee5d3502127042aa8cb76f8",
-        "ru": "ed704864237869150df03a2f1a009e4f365e2e230efea3ff20f32963d2a5d1f9",
-        "hr": "d71f5df0e9af4b2b38a0e2889a187bd42eb458117ebbee110c34ea724dac7773",
-        "cs": "79e553fa70711f31e67babdf9806a73f6108005c745a0c49c22e89038133c718",
-        "sk": "a4a5099a3fd4f9c06114928e431e0fa23691026ce8a3fbbb0ab8419d48fdd8b0",
-        "hu": "faa3a3c24a0c74cceebc6a433718d4ccf87a670d2d9a5c3f92fe7cd294c52e6c",
-        "ro": "330fa0df4f923b819ffd4b211d028cdcd8880f1153052638377173ccbf94a339",
-        "sr": "a7f5bb52f9f7388f81567bcb66902ec2c284e84adc68adfacffa962a6167fc9d",
-        "uk": "9cca3f1dd2863248e2200d35faa55d1e3759d2f0f71f4d61d873f2f9e8defc08",
-        "th": "4c9789f7f80cf070306282f4eb284f3dc4ea1481c3a03768ac2c58561be28364",
-        "zh": "5a75069d093befcbee086beb111964d2dc27a136a6b5dae81f9c5ced6d75189e",
-        "vi": "a8aad61f17518d179267e48b97eb9d6e7e7a4b2f06294b357839969bb0a2efc9"
+        "en": "3bc84e7ed28d4265be35c494426b48608c9aa3d2b9c6c3045c89b19e5bf5d626",
+        "de": "a0b0a0205998e9a912069def2a5c7b2802607d2f3e5ffaed114dd9bb561afaa4",
+        "es": "40bb58196660ae83013c659c649359fbdf2f73bd3f15b564d1c59d95f88866d0",
+        "fr": "a35dfc3e998e23ec8b7ab43bbb650f2d1ebc7c47afe713ce8aac172b31cdae3c",
+        "pt": "ebe82c35f9fbe4e07768fd0cb1f281fe40f909caedadeb021644a10e9bc283a3",
+        "it": "58fa297ba352a2a8eb4f1545041048d785c42a525501e7ab3796adfc7a30dc88",
+        "pl": "9c380d10914f9419a4b2c0be24b9605b453301490ef51e097455f299288bb284",
+        "tr": "59fa016ad2cc29942913a8f937e88c6dc23807274b9af35e1c0229307d66e95e",
+        "ru": "81f4c952a6f8910d891383ba84d7de5b1417ddf174a4e0b9f6c16b24cfc05e51",
+        "hr": "1f0560fc8869e20d106d6200055d7d37b5ec6ad1f8b3d1ffed5935f5b6535559",
+        "cs": "48c29d2e12e33367e77d0e1fb8ffdb30f31c6f8171599e2ced8518685fd31038",
+        "sk": "eaf8eaefe047b9f28026a16f9f8d16bc2347e08ad39db337ae935c79bd5f6b2f",
+        "hu": "be9c63ac20e3b68800ac246bfc7ce8e63663c53066f97d003bbf437f259769dc",
+        "ro": "06c0e7d24a7945bbf9d0b90432cf6aef423bba3be126fec128d3c60d7f7fb687",
+        "sr": "49765de2ad6d24f4f5a49f297f44b0a640c9d7c87df9a1fdf8c48c7a5e80cec9",
+        "uk": "8929c694bd3ad8e187320d3adcc1245661665e64790f93511d14c05e977950bc",
+        "th": "28595c114a53726299230a5f5f5f6a507b62f3741a803fe76178a2db1e1a25ae",
+        "zh": "3b5d1abe40d5e1e569db7d5798a8cbc1a10bfae5ae30e77ae33638dc2b40549a",
+        "vi": "99da833fa0eac3030d9a12fa4a1aa103076881b519fbd7938ce7f132e6225799"
       }
     },
     "e365d8471280996c704e": {
@@ -37566,32 +37566,6 @@
         "vi": "362e1ba6ea66ea37c265ce92b0d0d1f65f66a67b3c5ed885d1a828bf3c75dfdd"
       }
     },
-    "73bd847dd7dbe50d8f1a": {
-      "source": "Stronger twin laser",
-      "language": "en",
-      "sourceHash": "33e9a23d722460f7edab555b2ad3eb4e91f927f0807ac72b6f0ee4266210d8f7",
-      "translations": {
-        "en": "60e66b1f75e75087417f8300230681afbe3c297e9fc7586bf7bea757be885ec1",
-        "de": "77b15a2610a080902ccac02e3edbd1af37a3149c16d8f21163b4dfeb3048073c",
-        "es": "d05bb91a94105acd7fd51d7eef189dc7b9d3d3a04cab328208c56ba42286adbf",
-        "fr": "b124e592901a004ebd12c0d6bf7f53e619d96a2d31e787194ec4616bdd74f4cd",
-        "pt": "ee2bbef3e05f0fb93754c71adecdba5ef5d969e37af9249ecc2a6aad7198657a",
-        "it": "d363154dae89ddd153ea842dd80efd8dcfadea5377daa2c7f4672cd598e8936b",
-        "pl": "4ef21f36ae136d5df8415f0a4d9ff2217e9266e15a4215a2efe3d09d857109d4",
-        "tr": "30043d1f26c8d7d01926d094434bca59c303f4ed650be06d9871f92131b90ccd",
-        "ru": "c160da65abe5d8f4717694f91aa439b69048dd75a3756e93bbf6ef3b1c020bc0",
-        "hr": "ceb67e9c65a7a1a56b34eb32d5764f34ecc59070428ac3e79faf3bcfd60fdfe9",
-        "cs": "f147357eb07a788acc21e9e5f0ecb27ca4f26690811e18e158099eae4661ab70",
-        "sk": "a88c23d2f15972f95bd8faa3348b434f4cd835c728696908cd32ac9c0336262a",
-        "hu": "29dd91bd2195ad65a11ecb5801e70b08670cebc5543984fec1b1da857220c1d1",
-        "ro": "04731dc80b38c974dcae96764828dbb4b2b9b88a76646ea50355838de7f874ca",
-        "sr": "3ea99791221dc6eefaa01ed10692ab3c64268df0ef57afc95e39eaef8d68c447",
-        "uk": "244e80beb79cf7078fa1cfa81e51bf56ad655191ab3426e8eec89500d91a6d81",
-        "th": "918e6a71f7444db75d4a297757a9d9d79de28e19647d3c7c15c82d674b403335",
-        "zh": "4d54898e1de07007fb096cd72043fe7d9dcb009180a47d17009a6b886cc312eb",
-        "vi": "c3e643d02aa4cfd7d8018bb6217a0dcbbd8868ffb42145f96f179c6dbaf02405"
-      }
-    },
     "9491240729b0d27ff47b": {
       "source": "Submit",
       "language": "en",
@@ -44402,6 +44376,32 @@
         "th": "806cbfbf289d354a5be8bb77d0bb8fad677b0eef4355d6d1f72009a1d6284419",
         "zh": "4d898df8cd0eeb7aa6581272f8190af5afb93c01d52379cd4ff351b2b8771fad",
         "vi": "7c0ab6f27302f786c2828efb8357ce48ab6b797c935ed21473d6519562918205"
+      }
+    },
+    "5472fa2e52295735a453": {
+      "source": "Your ship has permanent rapid twin fire. Twin Laser charges double its damage. Rapid Twin charges add even more damage.",
+      "language": "en",
+      "sourceHash": "dfd5928273d2bb1db84858d0bb99ee0138463509e2884de23b74fead6c5d90b7",
+      "translations": {
+        "en": "9e53bf6b73799e5d88d1cb4ec1c79f6d6eac7460247d5aeaa5f0376c238965a0",
+        "de": "f8e50d505e1739c0f4ac87a8c3d813e9b2c8b837212ae97d079c5496707d81b1",
+        "es": "6b9ec1ae663100c1fd04c75284711d679fb8c1e1d9bd24fe48fa3e10cd033aee",
+        "fr": "adca6f5e7192dec5052adb68cc68312fe4c45b2f30e2dc5eedc8c1d1b688cb19",
+        "pt": "f54039f1ef72441af8ffe02416c4ff299e89c66a72de248e33e165e26c0cccbd",
+        "it": "144c3bbea850583a9111d5b3c954f604270f37be8c9a9e5e6d3c4ebadcc1101c",
+        "pl": "1916ff51085d09dd68bad2f6a27f938075900d3cdb228301633064f87db52afd",
+        "tr": "dcf02ab418735c82f67f298e1d6a7a5697e59b83afb59beca65c53e5a4a06598",
+        "ru": "4de86085d7a99a81066fc33b95edc17ab882572335facb1c2085b761cfd84b58",
+        "hr": "749b0c9b01c42a94aece1d108c2d20423b2b031b887b8ca94b451f3d8e3ed3f6",
+        "cs": "2b3ed2376667a51c9d6345262afb2a888363ac3ffbe5f338c96e76d02cade054",
+        "sk": "773625e55ca7a22a67cdd7987755de4f4de9c661082490e94cb041c6af2d6e0a",
+        "hu": "2b6c6a72bb9fc2c344965d0c16910d2b4ef47d5a5ec861a872bd3a1284133214",
+        "ro": "34c4dbc2870a0e267ef8c05a771e22d35cd36722ce90cfb00c5817c4bff6e8de",
+        "sr": "5c291d241a52e7f5640cfd9ae3735deb1952c4c6d795b4b0aeb6414c5b0a8559",
+        "uk": "bad0fa299395ce166e7ba8a7d070b456a942942ab3a468792ab57f50c4fbe9fa",
+        "th": "aaa1d99fc9a58e6cdba01d35648e095518de02b721e45fb86154811444efe73d",
+        "zh": "33e1a260930b300e738c266e038c76bc7384dd546cb983193f136879217f3af7",
+        "vi": "78b60a6d656591103a748ed88330910ab0c809cf509617b20a2b2c1933cbc0bc"
       }
     },
     "93c259685b0e058e9885": {

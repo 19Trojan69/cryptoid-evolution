@@ -14,7 +14,7 @@ import { restoreBalanceReloadGameChanges, restoreBalanceAccountChanges, balanceR
 
 const source = readFileSync(new URL('./GamePage.tsx', import.meta.url), 'utf8');
 const hash = text => createHash('sha256').update(text).digest('hex');
-test('all twenty hulls have bounded 100/115/130 base firepower with their original cadence and twin geometry', () => {
+test('all twenty hulls have bounded 100/115/130 base firepower with rapid Elite cadence and preserved twin geometry', () => {
   for (const skin of playerSkins) for (const stage of [1,2,3]) {
     const base = shipBaseFirepower(skin.id,1), expected = [1,1.15,1.3][stage-1];
     assert.ok(Math.abs(shipBaseFirepower(skin.id,stage)/base-expected)<1e-9, skin.id+':'+stage);
@@ -27,12 +27,14 @@ test('moderate stage damage reaches both boss turrets and the exposed reactor, w
   for(const stage of [1,2,3]){
     const boss=createSectorBoss(10,390,90,760);boss.elapsed=BOSS_ENTRY_MS;
     const shots=makeShipVolley('grey-scout',stage,1,100,200,false,()=>0);
+    // Per volley, not per second: Elite fires every 220 ms instead of 320 ms.
+    const expectedSalvo = [1, 1.15, 1.3 * 220 / 320][stage - 1];
     const before=boss.turrets[0].health;
     shots.forEach(shot=>damageBossTurret(boss,0,shot.damage));
-    assert.ok(Math.abs(before-boss.turrets[0].health-[1,1.15,1.3][stage-1])<1e-9);
+    assert.ok(Math.abs(before-boss.turrets[0].health-expectedSalvo)<1e-9);
     boss.turrets.forEach(t=>{t.health=0;});boss.health=10;
     shots.forEach(shot=>assert.equal(damageSectorBoss(boss,shot.damage,1000),true));
-    assert.ok(Math.abs(10-boss.health-2*[1,1.15,1.3][stage-1])<1e-9);
+    assert.ok(Math.abs(10-boss.health-2*expectedSalvo)<1e-9);
   }
 });
 test('the actual heart-loss handler keeps legacy hull protection retired',()=>{

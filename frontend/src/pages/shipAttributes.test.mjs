@@ -34,7 +34,7 @@ test('Standard starter retains its original damage and each upgrade is bounded a
     const shots = makeShipVolley('grey-scout', stage, level, 100, 200, overdrive, () => ++a);
     const original = makeVolley(effective, 100, 200, overdrive, () => ++b);
     const factor = stageDamageMultiplier(stage) / (stage > 1 && level === 1 ? 2 : 1);
-    assert.deepEqual(shots, original.map(shot => ({ ...shot, empowered: shot.empowered || stage === 3, damage: Math.round(shot.damage * factor * 1e6) / 1e6 })));
+    assert.deepEqual(shots, original.map(shot => ({ ...shot, empowered: shot.empowered || stage === 3, damage: Math.round(shot.damage * factor * 1e6) / 1e6 * (stage === 3 && level <= 2 ? 220 / 320 : 1) })));
     for (const rapid of [0, 10000]) assert.equal(shipFireInterval('grey-scout', effective, rapid), fireInterval(effective, rapid));
   }
 });
@@ -47,7 +47,7 @@ test('hull bonuses compose once with every permanent stage, paid/pickup weapon a
     const shots = makeShipVolley(skin.id, stage, level, 100, 200, overdrive, () => 1);
     assert.equal(shots.length, baseline.length);
     shots.forEach((shot, i) => {
-      assert.equal(shot.damage, Math.round(baseline[i].damage * (1 + attributes.damageBonus / 100) * stageDamageMultiplier(stage) / (stage > 1 && level === 1 ? 2 : 1) * 1e6) / 1e6);
+      assert.equal(shot.damage, Math.round(baseline[i].damage * (1 + attributes.damageBonus / 100) * stageDamageMultiplier(stage) / (stage > 1 && level === 1 ? 2 : 1) * 1e6) / 1e6 * (stage === 3 && level <= 2 ? 220 / 320 : 1));
       assert.equal(shot.empowered, baseline[i].empowered || stage === 3);
       assert.equal(shot.visualLevel, baseline[i].visualLevel);
       assert.equal(shot.x, baseline[i].x);
@@ -59,6 +59,22 @@ test('hull bonuses compose once with every permanent stage, paid/pickup weapon a
       const actual = shots.reduce((sum, shot) => sum + shot.damage, 0) * 1000 / shipFireInterval(skin.id, effective, 0);
       assert.ok(Math.abs(actual - shipBaseFirepower(skin.id, stage)) < 1e-10);
     }
+  }
+});
+
+test('Elite keeps rapid twin cadence after a charge expires and each charge still increases damage', () => {
+  for (const skin of playerSkins) {
+    const interval = (stage, level) => shipFireInterval(skin.id, stageWeaponLevel(stage, level), 0);
+    const volley = level => makeShipVolley(skin.id, 3, level, 0, 0, false, () => 1);
+    const damage = level => volley(level).reduce((sum, shot) => sum + shot.damage, 0);
+    assert.equal(interval(1,1), interval(2,1));
+    for (const level of [1, 2, 3, 4, 5, 1]) {
+      assert.ok(Math.abs(interval(3,level) / interval(1,1) - 220 / 320) < 1e-12);
+      if (level <= 3) assert.deepEqual(volley(level).map(shot => shot.x), [-8, 8]);
+    }
+    assert.ok(Math.abs(damage(2) / damage(1) - 2) < 1e-9);
+    assert.ok(Math.abs(damage(3) / damage(2) - 320 / 220) < 1e-9);
+    assert.ok(damage(4) > damage(3) && damage(5) > damage(4));
   }
 });
 
