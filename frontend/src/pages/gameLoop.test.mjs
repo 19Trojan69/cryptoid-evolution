@@ -127,7 +127,7 @@ test('actual GamePage recovery preserves run, lives, rewards and paid timers eve
   const h = harness(() => { if (state.status === 'playing') throw new Error('simulation failed'); }, context.interruptionRef.current);
   h.frame(); await Promise.resolve(); await Promise.resolve();
   assert.equal(state.status, 'paused'); assert.deepEqual(state, { ...original, status: 'paused' });
-  assert.equal(resets, 1); assert.deepEqual(flags, [true]); assert.equal(updates.length, 1);
+  assert.equal(resets, 1); assert.deepEqual(flags, ['frame-error']); assert.equal(updates.length, 1);
   assert.equal(saved[0].hearts, 2); assert.equal(saved[0].weaponTimers[2], 12345);
   assert.equal(reports[0].reason, 'frame-error'); assert.ok(notice.startsWith('Save not confirmed'));
   h.advance(16); h.frame(); assert.equal(h.faults.length, 1); h.stop();

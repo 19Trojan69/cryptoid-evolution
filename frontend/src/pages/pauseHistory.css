@@ -1,0 +1,29 @@
+.game-modal .pause-fault-code,
+.game-modal .pause-history code {
+  display: block;
+  margin-top: 4px;
+  color: #ffe2a6;
+  font: 600 0.875rem/1.35 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.game-modal .pause-history {
+  width: 100%;
+  min-width: 0;
+  color: #cfdfed;
+  font-size: 0.875rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.game-modal .pause-history summary {
+  padding: 12px 4px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.game-modal .pause-history ol { margin: 0; padding: 0; list-style: none; }
+.game-modal .pause-history li {
+  border-top: 1px solid #91b9d640;
+  padding: 10px 4px;
+  line-height: 1.45;
+}

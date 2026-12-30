@@ -47,12 +47,45 @@ export async function inspectMission({ context, boot, engine, phase }) {
     return elapsed;
   }, hiddenAt);
   assert.ok(stats.syntheticAbsenceMs > 1000, 'Return must exceed the one-second threshold');
+  await page.locator('.pause-resume-button:enabled').waitFor();
+  assert.equal(await page.locator('.pause-fault-code').count(), 0, 'Background pause has no fault code');
   await page.locator('.pause-resume-button:enabled').click();
   await page.locator('.pause-settings-overlay').waitFor({ state: 'hidden' });
   await page.locator('.weapon-resume-countdown').waitFor({ state: 'hidden' });
   await page.locator('.mission-shop-access:enabled').waitFor();
   stats.syntheticReturnResumed = true;
   await sample('resumed');
+
+  // Exercise the real recovery handler in this isolated guest only. A
+  // dispatched ErrorEvent does not throw an uncaught error in the runner.
+  phase('guest-technical-pause');
+  await page.evaluate(() => window.dispatchEvent(new ErrorEvent('error', {
+    error: new TypeError('private-test-message'),
+  })));
+  const code = page.locator('.pause-fault-code');
+  await code.waitFor();
+  assert.equal(await code.textContent(), 'javascript-error');
+  const summary = page.locator('.pause-history summary');
+  await summary.click();
+  const record = page.locator('.pause-history li').first();
+  await record.waitFor();
+  assert.match(await record.textContent(), /javascript-error.*TypeError/);
+  assert.doesNotMatch(await record.textContent(), /private-test-message/);
+  assert.ok(await record.evaluate(node => node.scrollWidth <= node.clientWidth + 1));
+  await summary.click();
+  await page.locator('.pause-resume-button:enabled').click();
+  await page.locator('.pause-settings-overlay').waitFor({ state: 'hidden' });
+  await page.locator('.weapon-resume-countdown').waitFor({ state: 'hidden' });
+  await page.locator('.mission-shop-access:enabled').waitFor();
+  await page.locator('.pause-control:enabled').click();
+  await page.locator('.pause-resume-button:enabled').waitFor();
+  assert.equal(await code.count(), 0, 'Manual pause does not repeat the technical alert');
+  await summary.click();
+  assert.match(await record.textContent(), /javascript-error/);
+  await summary.click();
+  await page.locator('.pause-resume-button:enabled').click();
+  await page.locator('.mission-shop-access:enabled').waitFor();
+  stats.technicalPauseRecovery = true;
   await page.evaluate(() => window.localizationQA.setView('galaxy'));
   await page.locator('.galaxy-page[data-progress-status="ready"]').waitFor();
   assert.equal(await page.locator('.galaxy-level').count(), 500);
