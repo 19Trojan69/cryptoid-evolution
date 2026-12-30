@@ -284,3 +284,34 @@ test('all 19 languages keep an absent hangar status empty without translating an
     assert.deepEqual(getLocalizationFailures(), [], `${locale}: valid status rendering must not cause a fallback`);
   }
 });
+
+test('Testnet sign-out leaves confirmed inventory intact until the owner actually leaves', () => {
+  const storedInventory = inventory('confirmed');
+  const header = nodes.find(n => ts.isJsxSelfClosingElement(n) && n.tagName.getText(parsed) === 'Header');
+  const callback = header.attributes.properties.find(n => n.name?.getText(parsed) === 'onSignOut').initializer.expression;
+  for (const shipSaveNetwork of ['testnet', 'mainnet']) {
+    const calls = [];
+    const env = {
+      shipSaveNetwork, storedInventory, user: { uid: 'pilot-a' },
+      closeQuickMenu() {}, setQuickTarget() {},
+      setInventory: next => calls.push(next), signOut: async () => calls.push('signout'),
+    };
+    if (ts.isIdentifier(callback)) env[callback.text] = evaluate(initializer(callback.text), env);
+    for (const action of [evaluate(callback.getText(parsed), env), evaluate(initializer('openQuickAction'), env)]) {
+      calls.length = 0;
+      action('signout');
+      assert.deepEqual(calls, shipSaveNetwork === 'testnet' ? ['signout'] : [null, 'signout']);
+    }
+    assert.equal(evaluate(initializer('inventory'), env), storedInventory);
+    if (shipSaveNetwork === 'testnet') assert.equal(evaluate(initializer('inventory'), { ...env, user: null }), null);
+  }
+  const key = 'Could not verify the Pi session. Please retry.';
+  resetLocalizationFailures();
+  for (const locale of Object.keys(languages)) {
+    const message = translate(locale, key);
+    assert.ok(message.trim(), locale);
+    if (locale !== 'en') assert.notEqual(message, key, locale);
+  }
+  assert.deepEqual(getLocalizationFailures(), []);
+  resetLocalizationFailures();
+});

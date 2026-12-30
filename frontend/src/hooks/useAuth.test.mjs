@@ -509,3 +509,51 @@ test('Testnet ignores a replaced session during sign-in or between two pending c
     }
   }
 });
+
+test('Testnet reports an unconfirmed sign-out and keeps the session until an explicit retry succeeds', async () => {
+  for (const token of [null, 'isolated']) {
+    const reads = [];
+    let offline = true;
+    const h = harness(async () => { throw Error('unexpected SDK'); }, undefined, {
+      network: 'testnet', authOptions: { autoSignIn: false },
+      get: async path => {
+        reads.push(path);
+        if (path === '/user/signout' && offline) throw sessionFailure('ERR_NETWORK');
+        return restoredSession;
+      },
+    });
+    if (token) h.sessionStorage.setItem('token', token);
+    else h.localStorage.setItem('cryptoid_pi_session', '1');
+    h.boot(); await flush();
+    assert.equal(h.render().isAuthenticated, true);
+    await h.render().signOut();
+    assert.equal(h.render().isLoading, false);
+    assert.equal(h.render().isAuthenticated, true);
+    assert.equal(h.sessionStorage.getItem('token'), token);
+    assert.equal(h.render().authError, 'Could not verify the Pi session. Please retry.');
+    offline = false;
+    await h.render().signOut();
+    assert.equal(h.render().isAuthenticated, false);
+    assert.equal(h.render().authError, '');
+    assert.equal(h.sessionStorage.getItem('token'), null);
+    assert.equal(h.localStorage.getItem('cryptoid_pi_session'), null);
+    assert.deepEqual(reads, ['/user/me', '/user/signout', '/user/signout']);
+  }
+});
+
+test('a late Testnet sign-out failure cannot change a newer sign-in', async () => {
+  const request = deferred();
+  const h = harness(async () => authResult('new-token'), undefined, {
+    network: 'testnet', authOptions: { autoSignIn: false },
+    get: path => path === '/user/signout' ? request.promise : Promise.resolve(restoredSession),
+  });
+  h.sessionStorage.setItem('token', 'previous');
+  h.boot(); await flush();
+  const retiring = h.render().signOut();
+  await h.render().signIn();
+  request.resolve(Promise.reject(sessionFailure('ERR_NETWORK')));
+  await retiring;
+  assert.equal(h.render().isAuthenticated, true);
+  assert.equal(h.sessionStorage.getItem('token'), 'new-token');
+  assert.equal(h.render().authError, '');
+});

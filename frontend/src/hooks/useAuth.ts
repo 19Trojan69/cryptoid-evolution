@@ -268,6 +268,7 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
     updateOwnerLifecycleAccess(false);
     setIsLoading(true);
     try {
+      if (shipSaveNetwork === "testnet") setAuthError("");
       await axiosClient.get("/user/signout");
       if (!current()) return;
       sessionStorage.setItem("cryptoid_pi_auto_signed_out", "1");
@@ -278,7 +279,8 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
       sessionStorage.removeItem(PI_ACCESS_TOKEN_KEY);
       try { localStorage.removeItem("cryptoid_pi_session"); } catch { /* A stale hint grants no access. */ }
     } catch (err) {
-      console.error("Error signing out:", err);
+      if (shipSaveNetwork !== "testnet") console.error("Error signing out:", err);
+      else if (current()) setAuthError("Could not verify the Pi session. Please retry.");
     } finally {
       if (current()) setIsLoading(false);
     }
