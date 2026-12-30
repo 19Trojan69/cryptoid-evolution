@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import ts from 'typescript';
 import { AudioClockRecovery } from './audioClockRecovery.ts';
 import { GameAudio } from './gameAudio.ts';
+import { primeCardSound, closeCardAudioForAudit } from './cardSound.ts';
 import { MusicPlayer } from './musicPlayback.ts';
 
 function host(t, recovery = 'works', gestureGated = false) {
@@ -12,7 +13,10 @@ function host(t, recovery = 'works', gestureGated = false) {
   let now = 0, frozen = gestureGated, gesture = false, finishSuspend;
   const contexts = [], sources = [], gains = [], elements = [];
   t.mock.method(performance, 'now', () => now);
-  globalThis.document = { visibilityState: 'visible' };
+  const previousWindow = globalThis.window;
+  globalThis.window = new EventTarget();
+  globalThis.document = Object.assign(new EventTarget(), { visibilityState: 'visible', hidden: false });
+  t.after(() => { globalThis.window = previousWindow; });
   const param = () => ({ value: 1, setValueAtTime(v) { this.value = v; },
     exponentialRampToValueAtTime() {}, cancelScheduledValues() {}, setTargetAtTime(v) { this.value = v; } });
   globalThis.fetch = async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(0) });
@@ -123,4 +127,157 @@ for (const state of ['interrupted', 'suspended']) test(`never-rendered ${state} 
   assert.deepEqual(context.nativeCalls, [{ kind: 'resume', gesture: true }]);
   h.tick(500); assert.equal(context.currentTime, .5); assert.equal(clock.recoveries, 0);
   clock.reset(); await context.close();
+});
+
+function leaveAndReturn(pageOnly = false) {
+  if (!pageOnly) {
+    document.visibilityState = 'hidden'; document.hidden = true;
+    document.dispatchEvent(new Event('visibilitychange'));
+  }
+  window.dispatchEvent(new Event('pagehide'));
+  document.visibilityState = 'visible'; document.hidden = false;
+  document.dispatchEvent(new Event('visibilitychange'));
+  window.dispatchEvent(new Event('pageshow'));
+}
+
+for (const state of ['running', 'interrupted', 'suspended']) {
+  test('short return repairs music and effects even when native state is ' + state, async t => {
+    const h = host(t), fx = new GameAudio(), music = new MusicPlayer('/audio/test.mp3', 40);
+    await fx.start(); await music.play(); await h.ready(); h.tick(500);
+    h.interrupt(state);
+    leaveAndReturn(state === 'running');
+    assert.ok(h.contexts.every(c => c.suspends === 0), 'visibility alone never activates audio');
+    await Promise.all([fx.start(), music.play(), fx.start(), music.play()]);
+    h.tick(250);
+    document.dispatchEvent(new Event('touchend'));
+    assert.ok(h.contexts.every(c => c.currentTime === .75 && c.suspends === 1));
+    assert.equal(music.audio.currentTime, 42);
+    fx.play('enemyHit');
+    assert.equal(fx.activeVoiceCount, 1);
+    assert.equal(h.contexts.length, 2);
+    assert.equal(h.elements.length, 1);
+    music.close(); fx.close();
+  });
+}
+
+test('first input rescues a pending foreground attempt once without waiting for a native promise', async t => {
+  const h = host(t, 'works', true), fx = new GameAudio(), music = new MusicPlayer('/story/voice.mp3', 55);
+  await h.tap(() => Promise.all([fx.start(), music.play()])); h.tick(500);
+  h.interrupt('running'); leaveAndReturn();
+  void fx.start(); void music.play(); void fx.start(); void music.play();
+  h.tick(250);
+  assert.ok(h.contexts.every(c => c.currentTime === .5));
+  h.tap(() => {
+    document.dispatchEvent(new Event('pointerup'));
+    document.dispatchEvent(new Event('touchend'));
+  });
+  await h.ready(); h.tick(100);
+  for (const c of h.contexts) {
+    assert.equal(c.currentTime, .6);
+    assert.equal(c.suspends, 2);
+    assert.deepEqual(c.nativeCalls.slice(-2), [{ kind: 'suspend', gesture: true }, { kind: 'resume', gesture: true }]);
+  }
+  assert.equal(music.audio.currentTime, 42);
+  assert.equal(music.playing, true);
+  music.close(); fx.close();
+});
+
+test('return does not revive a paused or closed player and keeps cold graphs on direct resume', async t => {
+  const h = host(t), music = new MusicPlayer('/story/voice.mp3', 30);
+  await music.play();
+  leaveAndReturn(); await music.play();
+  const c = h.contexts[0];
+  assert.equal(c.suspends, 0); assert.equal(c.resumes, 2);
+  music.pause();
+  document.dispatchEvent(new Event('keydown'));
+  assert.equal(c.resumes, 2);
+  assert.equal(music.audio.paused, true);
+  h.tick(500); leaveAndReturn(); await music.play(); music.close();
+  const count = c.nativeCalls.length;
+  leaveAndReturn(); document.dispatchEvent(new Event('touchend'));
+  assert.equal(c.nativeCalls.length, count);
+});
+
+test('a moving narration track with a frozen rendering clock gets one bounded repair', async t => {
+  const h = host(t, 'pending-running', true), music = new MusicPlayer('/story/replay.mp3', 50);
+  await h.tap(() => music.play()); h.thaw(); h.tick(500); h.freeze();
+  for (let frame = 0; frame < 42; frame++) {
+    music.audio.currentTime += .1;
+    const stalled = music.outputStalled();
+    assert.equal(stalled, frame >= 20);
+    h.tick(100);
+  }
+  assert.equal(h.contexts[0].suspends, 1);
+  h.thaw(); h.tick(100);
+  assert.equal(music.outputStalled(), false);
+  assert.equal(h.elements.length, 1);
+  music.close();
+});
+
+test('completed scene and card audio recover on the next tap after repeated app switches', async t => {
+  const h = host(t, 'works', true), music = new MusicPlayer('/story/voice.mp3', 50);
+  await h.tap(() => { primeCardSound(); return music.play(); });
+  h.tick(500);
+  for (let cycle = 1; cycle <= 3; cycle++) {
+    music.pause(); h.interrupt('running'); leaveAndReturn();
+    document.dispatchEvent(new Event('touchend'));
+    assert.equal(music.audio.paused, true);
+    assert.ok(h.contexts.every(c => c.suspends === cycle - 1));
+    music.audio.currentTime = 0;
+    await h.tap(() => { primeCardSound(); void music.unlock(true); return music.play(); });
+    h.tick(500);
+    assert.ok(h.contexts.every(c => c.currentTime === (cycle + 1) / 2 && c.suspends === cycle));
+    assert.equal(music.playing, true);
+    assert.equal(h.elements.length, 1);
+    assert.equal(h.contexts.length, 2);
+  }
+  music.close(); closeCardAudioForAudit();
+});
+
+test('hidden and repeated show events cannot bypass explicit mission Resume or its countdown', async t => {
+  const h = host(t, 'works', true), fx = new GameAudio(), music = new MusicPlayer('/audio/test.mp3', 40);
+  await h.tap(() => Promise.all([fx.start(), music.play()])); h.tick(500);
+  fx.setPaused(true); music.pause(); h.interrupt('running'); leaveAndReturn();
+  h.tap(() => document.dispatchEvent(new Event('touchend')));
+  assert.ok(h.contexts.every(c => c.suspends === 0));
+  await h.tap(() => Promise.all([fx.start(true), music.unlock(true)]));
+  h.tick(500); fx.play('enemyHit');
+  assert.equal(fx.activeVoiceCount, 0);
+  assert.equal(music.audio.paused, true);
+  assert.ok(h.contexts.every(c => c.suspends === 1 && c.currentTime === 1));
+  music.close(); fx.close();
+});
+
+test('a later preview tap supersedes a pending automatic return on the same paused player', async t => {
+  const h = host(t, 'works', true), music = new MusicPlayer('/story/voice.mp3', 50);
+  await h.tap(() => music.play()); h.tick(500);
+  h.interrupt('running'); leaveAndReturn();
+  void music.play(); h.tick(250); music.pause();
+  music.audio.currentTime = 0;
+  await h.tap(() => { void music.unlock(true); return music.play(); });
+  h.tick(500);
+  assert.equal(h.contexts[0].currentTime, 1);
+  assert.equal(h.contexts[0].suspends, 2);
+  assert.equal(music.playing, true);
+  assert.equal(h.elements.length, 1);
+  music.close();
+});
+
+test('an unfinished media start after return can also use the first gesture', async t => {
+  const h = host(t, 'works', true), music = new MusicPlayer('/story/voice.mp3', 50);
+  await h.tap(() => music.play()); h.tick(500); music.pause();
+  h.interrupt('running'); leaveAndReturn();
+  let calls = 0;
+  music.audio.play = () => ++calls === 1 ? new Promise(() => {})
+    : (music.audio.paused = false, Promise.resolve());
+  void music.play();
+  h.tap(() => {
+    document.dispatchEvent(new Event('pointerup'));
+    void music.play();
+  });
+  await h.ready(); h.tick(500);
+  assert.equal(calls, 2);
+  assert.equal(music.playing, true);
+  assert.equal(h.contexts[0].currentTime, 1);
+  music.close();
 });

@@ -38,10 +38,27 @@ export default function AdminStoryScenes({ onStartPreview }: { onStartPreview: (
   const start = (scene: StoryScene, unlocked = false) => {
     onStartPreview();
     const volume = readPreference(MUSIC_STORAGE_KEY) === 'off' ? 0 : readMusicVolume();
-    playerRef.current?.close();
-    const player = volume > 0 ? new MusicPlayer('/story/' + storyScenes[scene].audio, 0) : null;
+    // Retain one unlocked graph while the scene list is mounted. A replay
+    // starts at zero on the tap, never when the app merely becomes visible.
+    let player = playerRef.current;
+    if (volume > 0) {
+      const source = '/story/' + storyScenes[scene].audio;
+      if (player) {
+        player.pause();
+        player.setVolume(0);
+        if (player.currentSource !== source) player.setSource(source);
+        else if (player.audio.error) player.audio.load();
+        else player.audio.currentTime = 0;
+        // A previous automatic recovery might never settle. Re-arm in the
+        // new tap before starting media, including on a different scene.
+        void player.unlock(true);
+      } else player = new MusicPlayer(source, 0);
+      player.audio.loop = false;
+    } else {
+      player?.close();
+      player = null;
+    }
     playerRef.current = player;
-    if (player) player.audio.loop = false;
     // Keep the playback request made during the tap. The briefing fades in its gain.
     setPreview({ scene, volume, unlocked, playback: player?.play() });
   };
@@ -50,8 +67,7 @@ export default function AdminStoryScenes({ onStartPreview }: { onStartPreview: (
     return player?.currentSource === source ? player : null;
   }, []);
   const finish = useCallback(() => {
-    playerRef.current?.close();
-    playerRef.current = null;
+    playerRef.current?.pause();
     setPreview(null);
   }, []);
 

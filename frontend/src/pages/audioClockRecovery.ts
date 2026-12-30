@@ -1,6 +1,8 @@
 // Observe the actual rendering clock, not just AudioContext.state. Some hosts
 // report "running" after interruption while currentTime never advances.
-// Called by existing playback attempts only: no timer, RAF or listener.
+// Background signals only arm recovery. The caller still decides when the
+// graph may run (e.g. after tapping Resume, never by showing a paused game).
+const activationEvents = ['pointerup', 'touchend', 'keydown'] as const;
 export class AudioClockRecovery {
   private context: AudioContext | null = null;
   private clock = 0;
@@ -15,10 +17,38 @@ export class AudioClockRecovery {
   stalls = 0;
   recoveries = 0;
 
+  private interrupted = false;
+  private activationClock: number | null = null;
+  private readonly interrupt = () => {
+    this.interrupted = true;
+    this.pause();
+  };
+  private readonly visibility = () => {
+    if (document.hidden || document.visibilityState === 'hidden') this.interrupt();
+  };
+  private readonly activate = () => {
+    const context = this.context, clock = this.activationClock;
+    if (!context || clock === null || document.hidden || document.visibilityState === 'hidden') return;
+    this.disarm();
+    if (context.state === 'closed' || (context.state === 'running' && context.currentTime > clock)) return;
+    // The automatic call may still be pending. Retry in this input callback,
+    // without waiting for it, playing media or scheduling any new effects.
+    void this.resume(context, true).catch(() => {});
+  };
+  private disarm() {
+    if (this.activationClock === null) return;
+    this.activationClock = null;
+    for (const type of activationEvents) document.removeEventListener(type, this.activate, { capture: true });
+  }
+  get returnPending() { return this.interrupted; }
+  get frozen() { return this.stalled; }
+
   observe(context: AudioContext) {
     const now = performance.now(), clock = context.currentTime;
     if (this.context !== context) {
       this.reset(); this.context = context;
+      if (typeof document !== 'undefined') document.addEventListener?.('visibilitychange', this.visibility);
+      if (typeof window !== 'undefined') window.addEventListener?.('pagehide', this.interrupt);
     }
     const visible = typeof document === 'undefined' || document.visibilityState !== 'hidden';
     if (!Number.isFinite(clock) || !visible || context.state !== 'running') {
@@ -26,6 +56,7 @@ export class AudioClockRecovery {
       return !this.stalled && !this.pending;
     }
     if (this.observed && clock > this.clock) {
+      this.disarm();
       this.stalled = false; this.attempted = false; this.unchangedSince = now;
       // Native rendering progress proves recovery even if an old host promise
       // never settles. No later native operation is chained to that promise.
@@ -42,6 +73,17 @@ export class AudioClockRecovery {
 
   resume(context: AudioContext, restartPausedGraph = false): Promise<boolean> {
     this.observe(context);
+    if (restartPausedGraph) this.disarm();
+    if (this.interrupted && typeof document !== 'undefined' && !document.hidden && document.visibilityState !== 'hidden') {
+      this.interrupted = false;
+      if (!restartPausedGraph && typeof document.addEventListener === 'function') {
+        // Only a graph actually requested again may retry on the next tap.
+        // Clock progress, pause, close or another interruption cancels it.
+        this.activationClock = context.currentTime;
+        for (const type of activationEvents) document.addEventListener(type, this.activate, true);
+      }
+      restartPausedGraph = true;
+    }
     // Automatic repair is bounded to one attempt, but an explicit Resume is a
     // new activation opportunity. Retire its stale promise without chaining
     // native work to it; keep the frozen-queue guard until the clock advances.
@@ -99,9 +141,14 @@ export class AudioClockRecovery {
   }
 
   // Do not clear a known stall just because a menu paused playback.
-  pause() { this.observed = false; }
+  pause() { this.observed = false; this.disarm(); }
   get blocked() { return this.stalled || this.pending !== null; }
   reset() {
+    this.disarm(); this.interrupted = false;
+    if (this.context) {
+      if (typeof document !== 'undefined') document.removeEventListener?.('visibilitychange', this.visibility);
+      if (typeof window !== 'undefined') window.removeEventListener?.('pagehide', this.interrupt);
+    }
     this.generation++; this.context = null; this.observed = false;
     this.stalled = false; this.attempted = false; this.pending = null; this.resumeRequested = false;
   }

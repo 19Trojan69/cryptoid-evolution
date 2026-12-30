@@ -11,7 +11,7 @@ const definition = { title: 'Korvessa', audio: 'korvessa-intro.mp3', timing: { d
 const cues = [{ text: 'Pilot', start: .2, end: 10 }];
 const source = '/story/' + definition.audio;
 
-function setup({ preview, withAudio = true, startAudio, artwork = false, reducedMotion = false, locale = 'de', subtitlesEnabled = false, subtitleLoader = async language => ({ korvessa: [language === 'th' ? 'นักบิน' : language === 'fr' ? 'Pilote' : 'Pilotin'] }) } = {}) {
+function setup({ preview, initiallyHidden = false, withAudio = true, startAudio, artwork = false, reducedMotion = false, locale = 'de', subtitlesEnabled = false, subtitleLoader = async language => ({ korvessa: [language === 'th' ? 'นักบิน' : language === 'fr' ? 'Pilote' : 'Pilotin'] }) } = {}) {
   let time = 1000;
   let activeLocale = locale;
   const presentations = [];
@@ -26,7 +26,7 @@ function setup({ preview, withAudio = true, startAudio, artwork = false, reduced
   const drawings = [];
   const localizationFailures = [];
   const window = Object.assign(new EventTarget(), { matchMedia: () => ({ matches: reducedMotion }) });
-  const document = Object.assign(new EventTarget(), { hidden: false, documentElement: { dataset: {} },
+  const document = Object.assign(new EventTarget(), { hidden: initiallyHidden, documentElement: { dataset: {} },
     fonts: { load: async () => [] } });
   const canvas = Object.assign(new EventTarget(), { getBoundingClientRect: () => ({ width: 430, height: 932 }),
     getContext: () => ({}) });
@@ -35,6 +35,7 @@ function setup({ preview, withAudio = true, startAudio, artwork = false, reduced
     audio,
     currentSource: '/audio/battle-orbit.mp3',
     playing: true,
+    outputStalled: () => false,
     volume: 60,
     setVolume(value) { this.volume = value; },
     unlock(restart) { unlocks.push(restart); return Promise.resolve(true); },
@@ -427,12 +428,15 @@ test('admin preview starts narration on the tap without muting the media element
   class PreviewPlayer {
     audio = { muted: false, loop: true, currentTime: 0 };
     constructor(src, volume) { this.currentSource = src; this.volume = volume; }
+    pause() { this.paused = true; }
+    unlock(restart) { this.restarted = restart; }
+    setVolume(value) { this.volume = value; }
     play() {
       primed = { ...this.audio, volume: this.volume };
       this.audio.currentTime = .6;
       return playback;
     }
-    close() {}
+    close() { this.closed = true; }
   }
   const preview = componentHost('src/pages/AdminStoryScenes.tsx', 'AdminStoryScenes', {
     onStartPreview() {},
@@ -465,7 +469,20 @@ test('admin preview starts narration on the tap without muting the media element
   const player = briefing.props.prepareAudio(source);
   assert.deepEqual(player.audio, { muted: false, loop: false, currentTime: .6 });
   assert.equal(briefing.props.prepareAudio('/other.mp3'), null);
+  player.audio.currentTime = 28.44;
+  briefing.props.onFinish();
+  preview.render();
+  assert.equal(player.paused, true);
+  assert.ok(!player.closed);
+  preview.nodes().find(node => node.type === 'button' &&
+    node.props.children.some(child => child.props?.children.includes('Clear the Route'))).props.onClick();
+  preview.render();
+  const next = preview.nodes().find(node => node.type === preview.env.StoryBriefing);
+  assert.equal(next.props.prepareAudio(source), player);
+  assert.equal(primed.currentTime, 0);
+  assert.equal(player.restarted, true);
   preview.unmount();
+  assert.equal(player.closed, true);
 });
 
 test('admin preview keeps its crawl and offers audio retry when the media ends too early', async () => {
@@ -870,4 +887,34 @@ test('narration starts its gain envelope without waiting for a frame, also on re
     assert.equal(story.starts.length, starts + 1);
     story.unmount();
   }
+});
+
+test('a preview hidden before its first render drops the stale play request on return', async () => {
+  const story = setup({ preview: { playback: new Promise(() => {}) }, initiallyHidden: true });
+  try {
+    assert.equal(story.player.playing, false);
+    assert.equal(story.starts.length, 0);
+    story.show(); await story.flush();
+    assert.deepEqual(story.starts, [0]);
+    assert.equal(story.player.playing, true);
+  } finally { story.unmount(); }
+});
+
+test('moving subtitles cannot conceal stalled output indefinitely and a tap rejoins without rewinding', async () => {
+  const story = setup({ preview: {} });
+  try {
+    await story.flush();
+    story.player.outputStalled = () => true;
+    story.audio.currentTime = 2; story.tick(2000);
+    assert.equal(story.retry(), undefined);
+    story.audio.currentTime = 3.2; story.tick(1200);
+    assert.ok(story.retry());
+    assert.equal(story.player.playing, false);
+    story.tick(300);
+    story.player.outputStalled = () => false;
+    story.retry().onClick(); await story.flush();
+    assert.deepEqual(story.starts, [0, 3.5]);
+    assert.equal(story.retry(), undefined);
+    assert.deepEqual(story.unlocks, [true]);
+  } finally { story.unmount(); }
 });

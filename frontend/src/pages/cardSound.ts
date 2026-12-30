@@ -1,15 +1,17 @@
 import { effectsGain, readEffectsVolume } from './musicPreferences.ts';
 import { ownerAudioDisabled, noteAudioEvent, captureAudioAuditEvents, noteAudioVoiceStart, noteAudioVoiceEnd, noteAudioVoiceRelease, audioClockMs } from './ownerAudioAudit.ts';
+import { AudioClockRecovery } from './audioClockRecovery.ts';
+const clock = new AudioClockRecovery();
 let context:AudioContext|null=null;
 /** Prime synchronously from Play / purchase gestures for iOS audio policies. */
 export function primeCardSound(){
  if(ownerAudioDisabled()){noteAudioEvent('card-blocked');return;}
  if(typeof AudioContext==='undefined')return;
  const auditEvent=captureAudioAuditEvents();
- try{context??=new AudioContext();auditEvent('card-resume-request');void context.resume().then(()=>auditEvent('card-resume-ok')).catch(()=>auditEvent('card-resume-failed'));}catch{auditEvent('card-resume-failed');/* Sound is optional; the card must still open. */}
+ try{context??=new AudioContext();auditEvent('card-resume-request');void clock.resume(context).then(ok=>auditEvent(ok?'card-resume-ok':'card-resume-failed')).catch(()=>auditEvent('card-resume-failed'));}catch{auditEvent('card-resume-failed');/* Sound is optional; the card must still open. */}
 }
 export function cardAudioAuditSnapshot(){return {cardState:context?.state??'none',cardClockMs:audioClockMs(context)};}
-export function closeCardAudioForAudit(){const retired=context;context=null;if(!retired)return;const auditEvent=captureAudioAuditEvents();auditEvent('card-close-request');
+export function closeCardAudioForAudit(){const retired=context;context=null;clock.reset();if(!retired)return;const auditEvent=captureAudioAuditEvents();auditEvent('card-close-request');
  try{void retired.close().then(()=>auditEvent('card-close-ok')).catch(()=>auditEvent('card-close-failed'));}catch{auditEvent('card-close-failed');}}
 export function playCardSound():boolean{
  if(ownerAudioDisabled()){noteAudioEvent('card-blocked');return true;}
