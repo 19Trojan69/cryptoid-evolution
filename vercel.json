@@ -67,6 +67,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/testnet-story-first-frame-20261230": false,
       "codex/testnet-story-audio-return-20261230": false,
       "codex/testnet-elite-rapid-twin-20261230": false,
       "codex/testnet-guest-sdk-timeout-20261230": false,

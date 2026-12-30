@@ -34,6 +34,8 @@ const fadeStyle = {
   '--story-briefing-out': `${storyFadeMs.briefingOut}ms`,
   '--story-game-in': `${storyFadeMs.gameIn}ms`,
 } as CSSProperties;
+const mediaLeadMs = 56;
+const firstSampleMs = 24;
 const backdrops = ['nebula.webp', 'amber-galaxy.webp', 'ringed-world.webp'];
 const backdropKey = 'cryptoid-story-backdrop';
 let lastBackdrop: string | undefined;
@@ -185,7 +187,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       // output. Source time is an upper bound, never permission to speed up.
       // Preserve the existing small allowance between coarse media samples;
       // the independent active-time ceiling still forbids any catch-up speed.
-      const upper = player.audio.ended ? completionDurationMs() : mediaMs + 56;
+      const upper = player.audio.ended ? completionDurationMs() : mediaMs + mediaLeadMs;
       if (Number.isFinite(upper)) audioPositionMs = Math.max(audioPositionMs, Math.min(audioPositionMs + delta, upper));
       return audioPositionMs;
     };
@@ -266,12 +268,13 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
         const reportedMs = (player?.audio.currentTime ?? NaN) * 1000;
         if (player?.playing && Number.isFinite(reportedMs) && reportedMs !== lastAudioMs) { lastAudioMs = reportedMs; lastAdvanceAt = now; }
         else if (!player?.audio.ended && now - lastAdvanceAt >= (preview && playPending ? 8000 : 3200)) { continueSilently(); return; }
-        // A native player may report playing yet stay on the first few ms.
+        // WebKit can stick at 22.33 ms on the first sample. Account for
+        // normal visual interpolation without mistaking it for media progress.
         // Nudge only a confirmed, frozen cold start, once, on the same element.
         // Never seek or extend the existing silent fallback deadline.
         if (!retriedFrozenStart && !playPending && player?.playing && player.currentSource === source
-          && !player.audio.ended && !player.audio.error && reportedMs > 0 && reportedMs < 10
-          && ms < 70 && silentMs === 0 && now - lastAdvanceAt >= 1200) {
+          && !player.audio.ended && !player.audio.error && reportedMs > 0 && reportedMs <= firstSampleMs
+          && ms <= reportedMs + mediaLeadMs && silentMs === 0 && now - lastAdvanceAt >= 1200) {
           retriedFrozenStart = true;
           pauseAudio();
           // Only observed progress can confirm recovery. A rejected request,
