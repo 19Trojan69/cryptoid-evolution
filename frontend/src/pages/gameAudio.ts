@@ -116,8 +116,18 @@ export class GameAudio {
       this.sampleRequest = this.loadSamples(context, this.loadController.signal);
     }
     auditEvent('effects-resume-request');
-    try { const resumed=this.clockHealth.resume(context, restartPausedGraph && this.paused);this.prepareBossSounds(context);this.prepareEnemySound(context);await resumed; }
-    catch { auditEvent('effects-resume-failed'); return false; }
+    let resumed: Promise<boolean> | undefined;
+    try {
+      resumed = this.clockHealth.resume(context, restartPausedGraph && this.paused);
+      this.prepareBossSounds(context);
+      this.prepareEnemySound(context);
+      await resumed;
+    } catch {
+      // Buffer creation can throw synchronously while resume is still pending.
+      void resumed?.catch(() => {});
+      auditEvent('effects-resume-failed');
+      return false;
+    }
     if (this.context !== context) return false;
     const running = context.state === "running";
     auditEvent(running ? 'effects-resume-ok' : 'effects-resume-failed');

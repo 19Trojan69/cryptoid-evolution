@@ -52,6 +52,7 @@ import { createOwnerDiagnosticProbe } from './ownerFlightRecorder';
 import { createOwnerAudioAudit, ownerAudioDisabled, noteAudioEvent } from './ownerAudioAudit';
 import { renderWorkStats } from './renderWork';
 import GameSceneBoundary from './GameSceneBoundary';
+import PauseHistory, { PauseCode } from './PauseHistory';
 import { advanceShipMotion, idleShipMotion, engineFlamePercent, explosionDiameter, fragmentFlight, hullIllumination, type ShipMotion } from "./shipRealism";
 import { useLocale } from "../i18n";
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
@@ -544,7 +545,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
   useLayoutEffect(() => {
     bossBoundaryRef.current?.sceneCommitted(game.boss, game.sector);
   }, [game]);
-  const [technicalPause, setTechnicalPause] = useState(false);
+  const [technicalPause, setTechnicalPause] = useState<false | GameInterruption>(false);
   const weaponSpentRef = useRef<SpentWeaponNotice | null>(null);
   const [weaponSpent, setWeaponSpent] = useState<SpentWeaponNotice | null>(null);
   const confirmedReloadRef = useRef<{ level: number; remainingMs: number } | null>(null);
@@ -799,7 +800,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
       lastFrameRef.current = 0;
       if (state.status === 'playing') {
         state.status = 'paused';
-        setTechnicalPause(true);
+        setTechnicalPause(reason);
         setWeaponCountdown(null);
         setWeaponMenuOpen(false);
       } else if (state.status === 'destroying') state.status = 'game-over';
@@ -2925,7 +2926,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
         onRetry={() => { if (bossSummaryContinueFailed) void continueBossSummary(true); else void prepareBossSummary(true); }} onContinue={() => { void continueBossSummary(); }} />}
       {extraLifeVisible&&<div className={`boss-extra-life${game.bossHeartShards ? " boss-shard-reward" : ""}`} role="status" aria-live="polite"><strong>{t(game.bossHeartShards ? 'FULL HEARTS' : 'HEART RESTORED')}</strong><span>{game.bossHeartShards ? `+${game.bossHeartShards} ◆` : '+1 ♥'}</span></div>}
       <div ref={fieldRef} className="game-field" inert={briefingVisible} onContextMenu={event => event.preventDefault()} onDoubleClick={event => event.preventDefault()} onDragStart={event => event.preventDefault()}>
-        <GameSceneBoundary onError={error => interruptionRef.current('render-error', error)} fallback={retry => <div className="game-overlay"><div className="game-modal" role="alert"><h1>{t('MISSION PAUSED')}</h1><p>{t("The mission was paused after a technical interruption. Try Resume to continue.")}</p><button type="button" className="button button-primary" onClick={retry}>{t('Try again')}</button></div></div>}>
+        <GameSceneBoundary onError={error => interruptionRef.current('render-error', error)} fallback={retry => <div className="game-overlay"><div className="game-modal" role="alert"><h1>{t('MISSION PAUSED')}</h1><p>{t("The mission was paused after a technical interruption. Try Resume to continue.")}{shipSaveNetwork === 'testnet' && <PauseCode reason="render-error" />}</p><button type="button" className="button button-primary" onClick={retry}>{t('Try again')}</button></div></div>}>
         <Starfield sector={game.sector} player={game.player} paused={briefingVisible || game.status !== "playing"} showNebula={game.encounter === "boss-fight"} />
         <SectorBackdrop sector={game.sector} player={game.player} paused={briefingVisible || game.status !== "playing"} />
         <header ref={hudRef} className="game-hud">
@@ -3033,7 +3034,9 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
             {careerScore !== null && <p className="mission-pause-sector">{t("Career score")} {careerScore.toLocaleString(locale)} · {t("Score")} {game.score.toLocaleString(locale)}</p>}
             <p className="mission-pause-sector">{localizedSectorName(locale, game.sector)} <span>· {t("Level")} {levelLabel} · {game.encounter === "normal" ? `${t("Block")} ${sectorLabel}/${BLOCKS_PER_CHAIN}` : game.encounter === "bonus" ? t("Bonus round") : t("Boss")}</span></p>
           </header>
-          {technicalPause && <p role="alert">{t("The mission was paused after a technical interruption. Try Resume to continue.")}</p>}
+          {technicalPause && <p role="alert">{t("The mission was paused after a technical interruption. Try Resume to continue.")}
+            {shipSaveNetwork === 'testnet' && <PauseCode reason={technicalPause} />}
+          </p>}
           <button className="button button-primary pause-resume-button" type="button" disabled={pauseLeaving} onClick={() => { if (!pauseLeaveRef.current) resumeWeaponSelection(); }}>{t("Resume")} <span className="resume-icon"><CockpitIcon kind="play" /></span></button>
           <button className="button button-secondary pause-weapon-shop-button" type="button" disabled={pauseLeaving || saveRetrying} onClick={openWeaponSelection}>{t('Shop & weapons')}</button>
           <SystemSettings compactMobile idPrefix="pause" musicVolume={musicVolume} effectsVolume={effectsVolume} changeMusicVolume={changeMusicVolume} changeEffectsVolume={changeEffectsVolume} onChange={() => { clearControls(); setGame({ ...stateRef.current }); }} />
@@ -3046,6 +3049,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
           {(!accountRun || !saveNotice) && <button className="button button-secondary pause-exit-button" type="button" onClick={() => {
             homePromptWasPlayingRef.current = false; setHomePrompt(true);
           }}>{t("Go home")}</button>}
+          {shipSaveNetwork === 'testnet' && <PauseHistory />}
         </div></div>}
         {(game.status === "game-over" || game.status === "victory") && <div className="game-overlay game-over-overlay">
           <div className="game-modal game-over-modal" data-outcome={game.status} role="dialog" aria-label={t(game.status === "victory" ? "Victory" : "Game Over")}>

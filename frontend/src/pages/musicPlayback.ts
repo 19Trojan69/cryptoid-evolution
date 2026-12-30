@@ -152,8 +152,8 @@ export class MusicPlayer {
     if (ownerAudioDisabled()) { noteAudioEvent('music-blocked'); return false; }
     auditEvent('music-unlock-request');
     if (this.closed) return false;
-    if (!this.prepare()) { auditEvent('music-unlock-failed'); return false; }
     try {
+      if (!this.prepare()) { auditEvent('music-unlock-failed'); return false; }
       if (this.context) await this.clockHealth.resume(this.context, restartPausedGraph && this.audio.paused);
       const ready = !this.closed && (!this.context || this.context.state === "running");
       auditEvent(ready ? 'music-unlock-ok' : 'music-unlock-failed');
@@ -177,20 +177,21 @@ export class MusicPlayer {
 
   private async beginPlay(): Promise<boolean> {
     const auditEvent = captureAudioAuditEvents();
-    if (ownerAudioDisabled()) { this.pause(); noteAudioEvent('music-blocked'); return false; }
-    auditEvent('music-play-request');
-    if (this.closed) return false;
-    const epoch = this.playbackEpoch;
-    this.wantsPlayback = true;
-    if (!this.prepare()) { auditEvent('music-play-failed'); return false; }
-    if (this.pauseMuted) {
-      this.pauseMuted = false;
-      if (this.gain) this.gain.gain.value = musicGain(this.volume);
-      else this.audio.volume = musicGain(this.volume);
-    }
+    let resume: Promise<boolean> | undefined;
     try {
+      if (ownerAudioDisabled()) { this.pause(); noteAudioEvent('music-blocked'); return false; }
+      auditEvent('music-play-request');
+      if (this.closed) return false;
+      const epoch = this.playbackEpoch;
+      this.wantsPlayback = true;
+      if (!this.prepare()) { auditEvent('music-play-failed'); return false; }
+      if (this.pauseMuted) {
+        this.pauseMuted = false;
+        if (this.gain) this.gain.gain.value = musicGain(this.volume);
+        else this.audio.volume = musicGain(this.volume);
+      }
       // Start both while still inside the user gesture on mobile Safari.
-      const resume = this.context ? this.clockHealth.resume(this.context) : Promise.resolve();
+      if (this.context) resume = this.clockHealth.resume(this.context);
       const playback = this.audio.paused ? this.audio.play() : Promise.resolve();
       await Promise.all([resume, playback]);
       // A pending play may resolve after mute, pause, route change or a track switch.
@@ -200,6 +201,9 @@ export class MusicPlayer {
       auditEvent(playing ? 'music-play-ok' : 'music-play-failed');
       return playing;
     } catch {
+      // A synchronous media failure can precede Promise.all attaching its
+      // handlers. Do not wait for a suspended graph before allowing a retry.
+      void resume?.catch(() => {});
       auditEvent('music-play-failed');
       return false;
     }
