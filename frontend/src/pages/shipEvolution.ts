@@ -5,7 +5,8 @@ export { ownedShipStage, selectedShipStage } from '../../../backend/src/shipLoad
 
 // Keep old snapshots readable while retiring invisible stage hit protection.
 export const projectileGuardForStage: (stage: ShipStage) => number = () => 0;
-export const stageWeaponLevel = (stage: ShipStage, weaponLevel: number) => Math.max(stage >= 2 ? 2 : 1, weaponLevel);
+// Only the effective weapon has a stage floor. Owned charges and timers keep their own levels.
+export const stageWeaponLevel = (stage: ShipStage, weaponLevel: number) => Math.max(stage, weaponLevel);
 export const stageDamageMultiplier = (stage: ShipStage) => [1, 1.15, 1.3][stage - 1];
 export const stagePickupRadiusBonus = (stage: ShipStage) => [0, 10, 20][stage - 1];
 export const powerUpPickupRadius = (stage: ShipStage) => 34 * (1 + stagePickupRadiusBonus(stage) / 100);

@@ -164,7 +164,11 @@ test('base preview matches the mounted guns and a parked charge is separate from
       for (const card of cards) {
         const level = card.props['data-level'];
         const preview = nodes(card).find(n => n.type === host.WeaponPreview);
-        const volleys = nodes(preview.type(preview.props)).filter(n => n.props.className === 'weapon-fire-preview-volley');
+        const rendered = preview.type(preview.props);
+        const expectedInterval = (stage === 3 || level >= 3) ? 220 : 320;
+        assert.equal(rendered.props.style['--burst-cycle'], (expectedInterval * 4) + 'ms');
+        assert.equal(rendered.props.className, 'weapon-fire-preview weapon-fire-preview-level-' + Math.max(stage, level));
+        const volleys = nodes(rendered).filter(n => n.props.className === 'weapon-fire-preview-volley');
         const shots = attributes.makeShipVolley('grey-scout', stage, level, 0, 0, false, () => 1);
         assert.equal(volleys.length, 4);
         for (const volley of volleys) {
@@ -174,7 +178,7 @@ test('base preview matches the mounted guns and a parked charge is separate from
       }
       const baseText = textOf(cards[0]);
       assert.ok(baseText.includes(translate(locale, 'Base weapon')));
-      assert.ok(baseText.includes(translate(locale, stage === 1 ? 'Single laser' : 'Twin fire')));
+      assert.ok(baseText.includes(translate(locale, stage === 1 ? 'Single laser' : stage === 2 ? 'Twin fire' : 'Rapid Twin')));
       assert.ok(baseText.includes(translate(locale, ['Standard', 'Advanced', 'Elite'][stage - 1])));
       assert.ok(textOf(cards[1]).includes(translate(locale, 'Charge paused') + ' · 7 s'));
       for (const source of ['paid', 'pickup']) {

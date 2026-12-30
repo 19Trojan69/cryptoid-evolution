@@ -39,12 +39,15 @@ export const shipFireInterval = (id: string, level: number, rapidFireMs: number)
 
 export const makeShipVolley = (id: string, stage: ShipStage, level: number, x: number, y: number, overdrive: boolean, nextId: () => number) => {
   // Permanent twin fire shares a modest total bonus across its two barrels.
-  // A timed twin/plasma charge still supplies its full, separately earned volley.
+  // Elite fires the base and Twin Laser volleys faster. Scale damage per volley
+  // to preserve their DPS, leaving the stronger Rapid Twin charge at full strength.
+  const effective = stageWeaponLevel(stage, level);
+  const cadenceScale = fireInterval(effective, 0) / fireInterval(level, 0);
   const multiplier = (1 + attributesForHull(id).damageBonus / 100) * stageDamageMultiplier(stage)
     / (stage > 1 && level === 1 ? 2 : 1);
-  return makeVolley(stageWeaponLevel(stage, level), x, y, overdrive, nextId)
+  return makeVolley(effective, x, y, overdrive, nextId)
     .map(shot => ({ ...shot, empowered: shot.empowered || stage === 3,
-      damage: Math.round(shot.damage * multiplier * 1e6) / 1e6 }));
+      damage: Math.round(shot.damage * multiplier * 1e6) / 1e6 * cadenceScale }));
 };
 
 // Shop comparisons use the same damage, cadence and permanent stage bonuses
