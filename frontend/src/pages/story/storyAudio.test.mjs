@@ -771,6 +771,80 @@ for (const preview of [undefined, {}]) {
     }
   });
 
+  // WebKit can announce 'playing' at a partial first sample and hold that
+  // position even while its output clock advances (slates 052 and 127).
+  test(`${mode} a frozen 19–24 ms start gets one nudge with the original 3200 ms deadline`, async () => {
+    for (const frozen of [.022329695, .0198, .024]) {
+      const story = setup({ preview, artwork: true });
+      try {
+        if (!preview) story.tick(storyFadeMs.gameOut);
+        await story.flush();
+        story.audio.currentTime = frozen;
+        story.tick(386);
+        story.tick(227);
+        story.tick(972);
+        assert.deepEqual(story.starts, [0]);
+        story.tick(1);
+        await story.flush();
+        assert.deepEqual(story.starts, [0, frozen]);
+        assert.deepEqual(story.preparations, [source]);
+        assert.equal(story.audio.playbackRate, 1);
+        assert.ok(story.drawings.at(-1) <= frozen + .056 + 1e-9);
+        story.tick(1999);
+        assert.equal(story.retry(), undefined);
+        story.tick(1);
+        assert.ok(story.retry());
+        assert.deepEqual(story.starts, [0, frozen]);
+      } finally { story.unmount(); }
+    }
+  });
+
+  test(`${mode} slate 127 reaches its natural end after recovering from the first sample`, async () => {
+    const story = setup({ preview });
+    try {
+      if (!preview) story.tick(storyFadeMs.gameOut);
+      await story.flush();
+      story.audio.duration = 20.568;
+      story.audio.currentTime = .022329695;
+      story.tick(386);
+      story.tick(1200);
+      await story.flush();
+      story.audio.currentTime = 1.272;
+      story.tick(1200);
+      assert.equal(story.retry(), undefined);
+      assert.equal(story.phase(), 'briefing');
+      story.audio.currentTime = story.audio.duration;
+      story.audio.ended = true;
+      story.player.playing = false;
+      story.tick(19300);
+      assert.equal(story.phase(), 'leaving');
+      assert.deepEqual(story.starts, [0, .022329695]);
+    } finally { story.unmount(); }
+  });
+
+  test(`${mode} an advancing track, zero, later positions and a resumed track are never nudged`, async () => {
+    for (const state of ['advancing', 'zero', 'later', 'resume']) {
+      const story = setup({ preview });
+      try {
+        if (!preview) story.tick(storyFadeMs.gameOut);
+        await story.flush();
+        story.audio.currentTime = state === 'zero' ? 0 : state === 'later' ? .025 : .024;
+        story.tick(16);
+        if (state === 'advancing') {
+          story.audio.currentTime = 1.272;
+          story.tick(249);
+        }
+        if (state === 'resume') {
+          story.hide(); story.tick(5000); story.show(); await story.flush();
+        }
+        const starts = [...story.starts];
+        story.tick(1250);
+        assert.deepEqual(story.starts, starts);
+        assert.equal(story.retry(), undefined);
+      } finally { story.unmount(); }
+    }
+  });
+
   test(`${mode} a persistent stall keeps the original fallback and never loops`, async () => {
     const story = setup({ preview });
     try {
