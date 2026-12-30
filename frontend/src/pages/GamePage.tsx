@@ -41,6 +41,7 @@ import BlockchainProgress from "./BlockchainProgress";
 import { gameHaptics } from "./gameHaptics";
 import { bindGameInput } from './gameInput';
 import { startGuardedGameLoop, type GameInterruption } from './gameLoop';
+import { isPiHostTimeout } from './guestPiTimeout';
 import { simulationFrame } from './simulationFrame';
 import { createProjectilePresentation } from './projectilePresentation';
 import { requestGameFrame, cancelGameFrame } from '../lib/frameScheduler';
@@ -925,6 +926,9 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
     };
     const onRejection = (event: PromiseRejectionEvent) => {
       probe?.lifecycle('rejection', event.reason);
+      // A guest has no active Pi operation. Leave the browser event intact.
+      if (shipSaveNetwork === 'testnet' && !authenticated && !ownerDiagnostics &&
+          !adminRunRef.current && !scoreRunRef.current && isPiHostTimeout(event.reason)) return;
       if (stateRef.current.status === 'playing') interruptionRef.current('unhandled-rejection', event.reason);
     };
     update();
@@ -946,7 +950,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
       window.removeEventListener('pagehide', hidden); window.removeEventListener('pageshow', shown);
       document.removeEventListener('visibilitychange', update);
     };
-  }, [diagnosticContext, ownerDiagnostics, ownerResourceContext, recordOwnerResourceSnapshot]);
+  }, [authenticated, diagnosticContext, ownerDiagnostics, ownerResourceContext, recordOwnerResourceSnapshot]);
   const restoreCombat = (input: CombatCheckpoint) => {
     const saved = readCombatCheckpoint(input);
     if (!saved) throw new Error("Invalid saved combat checkpoint");

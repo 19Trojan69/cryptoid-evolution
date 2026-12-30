@@ -1,9 +1,54 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
+// Model a classic cross-origin script without contacting the provider. The
+// non-CORS promise may be muted by the engine. A same-origin control must be
+// delivered before interpreting that absence. Only aggregate booleans leave QA.
+async function inspectRejectionDelivery(context, origin) {
+  const page = await context.newPage();
+  const url = origin + '/guest-bridge-check.html';
+  const bridge = 'https://sdk.minepi.com/pi-sdk.js';
+  const message = 'Messaging promise with id 0 timed out after 120000ms.';
+  const unexpected = [];
+  page.on('pageerror', error => {
+    if (error.message !== message) unexpected.push(error.name);
+  });
+  try {
+    await page.route(url, route => route.fulfill({ contentType: 'text/html',
+      body: '<!doctype html><script src="' + bridge + '"></script>' }));
+    await page.route(bridge, route => route.fulfill({ contentType: 'text/javascript',
+      body: 'window.rejectFromBridge = () => setTimeout(() => { window.bridgeFailure = new Error(' +
+        JSON.stringify(message) + '); Promise.reject(window.bridgeFailure); }, 0);' }));
+    await page.goto(url);
+    const delivery = await page.evaluate(async () => {
+      const control = new Error('local positive control');
+      let external = false, local = false, visibleFrame = false;
+      window.addEventListener('unhandledrejection', event => {
+        if (event.reason === control) local = true;
+        else if (event.reason === window.bridgeFailure) {
+          external = true;
+          visibleFrame = (event.reason.stack ?? '').includes('https://sdk.minepi.com/pi-sdk.js:');
+        } else return;
+        event.preventDefault();
+      });
+      window.rejectFromBridge();
+      await new Promise(resolve => setTimeout(resolve, 50));
+      Promise.reject(control);
+      for (let i = 0; i < 50 && !local; i++) await new Promise(resolve => setTimeout(resolve, 20));
+      return { external, local, visibleFrame, executed: !!window.bridgeFailure };
+    });
+    assert.ok(delivery.local && delivery.executed, 'both rejection controls ran');
+    assert.deepEqual(unexpected, []);
+    return delivery;
+  } finally { await page.close(); }
+}
+
 // Additional Testnet checks in a fresh guest context. Keep the 114 full
 // localization cases and the natural-end media qualifications independent.
-export async function inspectMission({ context, boot, engine, phase }) {
+export async function inspectMission({ context, boot, engine, phase, origin }) {
+  phase('guest-bridge-delivery');
+  const bridgeDelivery = await inspectRejectionDelivery(context, origin);
+  console.log('BRIDGE_DELIVERY ' + JSON.stringify({engine, ...bridgeDelivery}));
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -55,6 +100,23 @@ export async function inspectMission({ context, boot, engine, phase }) {
   await page.locator('.mission-shop-access:enabled').waitFor();
   stats.syntheticReturnResumed = true;
   await sample('resumed');
+
+  phase('guest-bridge-rejection');
+  // Exercise the guest handler even on browsers that mute third-party rejections.
+  const forwarded = await page.evaluate(async () => {
+    const error = new Error('Messaging promise with id 0 timed out after 120000ms.');
+    error.stack = '@https://sdk.minepi.com/pi-sdk.js:1:42';
+    const event = new Event('unhandledrejection', {cancelable:true});
+    Object.defineProperty(event, 'reason', {value:error});
+    window.dispatchEvent(event);
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    return !event.defaultPrevented;
+  });
+  assert.equal(forwarded, true);
+  assert.equal(await page.locator('.pause-settings-overlay').count(), 0);
+  assert.equal(await page.locator('.mission-shop-access:enabled').count(), 1);
+  stats.bridgeDelivery = bridgeDelivery;
+  stats.sdkTimeoutKeptPlaying = true;
 
   // Exercise the real recovery handler in this isolated guest only. A
   // dispatched ErrorEvent does not throw an uncaught error in the runner.
