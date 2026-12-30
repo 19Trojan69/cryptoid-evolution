@@ -96,3 +96,60 @@ test('ordinary rejected autoplay and context promises are both handled', async t
   assert.equal(await attempt, false);
   await nextTurn();
 });
+
+test('iPhone recovers the default session only on a visible playback gesture after interruption', async t => {
+  const { calls, resume, Context } = audioHost(t);
+  const old = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  const doc = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  t.after(() => {
+    if (old) Object.defineProperty(globalThis, 'navigator', old); else delete globalThis.navigator;
+    if (doc) Object.defineProperty(globalThis, 'document', doc); else delete globalThis.document;
+  });
+  const session = { type: 'auto' };
+  const host = { userAgent: 'iPhone', userActivation: { isActive: true }, audioSession: session };
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: host });
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: Object.assign(new EventTarget(), { hidden: false }) });
+  const { MusicPlayer } = await import('./musicPlayback.ts?interruption');
+  const interrupt = () => {
+    document.hidden = true;
+    document.dispatchEvent(new Event('visibilitychange'));
+    document.hidden = false;
+  };
+  Context.prototype.resume = async function () {
+    calls.push(session.type);
+    this.state = 'running';
+  };
+  resume.resolve();
+  async function check(src, volume, expected) {
+    calls.length = 0;
+    const player = new MusicPlayer(src, volume);
+    try {
+      assert.equal(await player.play(), true);
+      assert.deepEqual(calls, [expected, 'play']);
+    } finally { player.close(); }
+  }
+  await check('/story/briefing.mp3', 0, 'auto');
+  interrupt();
+  assert.equal(session.type, 'auto');
+  await check('/story/briefing.mp3', 0, 'playback');
+  session.type = 'auto';
+  interrupt();
+  await check('/audio/home.mp3', 50, 'playback');
+  interrupt();
+  session.type = 'play-and-record';
+  await check('/story/briefing.mp3', 0, 'play-and-record');
+  session.type = 'auto';
+  interrupt();
+  await check('/audio/home.mp3', 0, 'auto');
+  host.userActivation.isActive = false;
+  await check('/audio/home.mp3', 50, 'auto');
+  host.userActivation.isActive = true;
+  document.hidden = true;
+  await check('/audio/home.mp3', 50, 'auto');
+  document.hidden = false;
+  host.userAgent = 'Chromium on Linux';
+  await check('/audio/home.mp3', 50, 'auto');
+  host.userAgent = 'iPhone';
+  Object.defineProperty(host, 'audioSession', { get() { throw Error('unsupported WebView'); } });
+  await check('/audio/home.mp3', 50, 'auto');
+});

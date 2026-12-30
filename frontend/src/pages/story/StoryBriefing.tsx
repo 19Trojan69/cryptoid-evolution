@@ -18,7 +18,7 @@ import './storyBriefing.css';
 
 type Props = {
   scene: StoryScene;
-  preview?: { playback?: Promise<boolean> };
+  preview?: { playback?: Promise<boolean>; retryPlayer?: (old: MusicPlayer) => MusicPlayer | null };
   withAudio: boolean;
   volume: number;
   prepareAudio: (source: string) => MusicPlayer | null;
@@ -336,6 +336,18 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       schedule();
       if (!withAudio || suspended || document.hidden || disposed || finished || transition.phase !== 'briefing'
         || playPending || (followsAudio && player?.playing)) return;
+      // Only a user-requested retry of a failed preview may replace the
+      // output. Keep the silent clock, discard stale media events and start
+      // the replacement inside this same tap. Never replace a live mission.
+      if (fromGesture && preview?.retryPlayer && player && !followsAudio) {
+        const old = player;
+        old.audio.removeEventListener('ended', ended);
+        old.audio.removeEventListener('error', audioError);
+        try { player = preview.retryPlayer(old) ?? old; }
+        catch { player = old; }
+        player.audio.addEventListener('ended', ended);
+        player.audio.addEventListener('error', audioError);
+      }
       if (!player) {
         player = prepareAudio(source);
         player?.audio.addEventListener('ended', ended);

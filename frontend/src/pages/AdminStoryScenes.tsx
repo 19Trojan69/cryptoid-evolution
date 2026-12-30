@@ -23,7 +23,7 @@ export default function AdminStoryScenes({ onStartPreview }: { onStartPreview: (
   const { t: adminText, locale } = useAdminLocale();
   const titles = useStoryTitles(locale);
   const seconds = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
-  const [preview, setPreview] = useState<{ scene: StoryScene; volume: number; unlocked: boolean; playback?: Promise<boolean> } | null>(null);
+  const [preview, setPreview] = useState<{ scene: StoryScene; volume: number; unlocked: boolean; playback?: Promise<boolean>; retryPlayer: (old: MusicPlayer) => MusicPlayer | null } | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const playerRef = useRef<MusicPlayer | null>(null);
 
@@ -35,11 +35,33 @@ export default function AdminStoryScenes({ onStartPreview }: { onStartPreview: (
     return () => dialog.close();
   }, [preview]);
 
+  // The host can strand the whole output after an app switch. An idle
+  // preview owns no playback position that must survive that interruption.
+  useEffect(() => {
+    if (preview || typeof document === 'undefined' || typeof window === 'undefined') return;
+    const release = () => {
+      const idle = playerRef.current;
+      if (!idle?.audio.paused) return;
+      playerRef.current = null;
+      idle.close();
+    };
+    const hidden = () => {
+      if (document.hidden || document.visibilityState === 'hidden') release();
+    };
+    document.addEventListener('visibilitychange', hidden);
+    window.addEventListener('pagehide', release);
+    hidden();
+    return () => {
+      document.removeEventListener('visibilitychange', hidden);
+      window.removeEventListener('pagehide', release);
+    };
+  }, [preview]);
+
   const start = (scene: StoryScene, unlocked = false) => {
     onStartPreview();
     const volume = readPreference(MUSIC_STORAGE_KEY) === 'off' ? 0 : readMusicVolume();
-    // Retain one unlocked graph while the scene list is mounted. A replay
-    // starts at zero on the tap, never when the app merely becomes visible.
+    // Healthy foreground replays reuse the unlocked graph. A new preview
+    // starts only on this tap, never when the app merely becomes visible.
     let player = playerRef.current;
     if (volume > 0) {
       const source = '/story/' + storyScenes[scene].audio;
@@ -60,7 +82,15 @@ export default function AdminStoryScenes({ onStartPreview }: { onStartPreview: (
     }
     playerRef.current = player;
     // Keep the playback request made during the tap. The briefing fades in its gain.
-    setPreview({ scene, volume, unlocked, playback: player?.play() });
+    const retryPlayer = (old: MusicPlayer) => {
+      if (volume <= 0 || playerRef.current !== old || !old.audio.paused) return null;
+      const next = new MusicPlayer(old.currentSource, 0);
+      next.audio.loop = false;
+      playerRef.current = next;
+      old.close();
+      return next;
+    };
+    setPreview({ scene, volume, unlocked, playback: player?.play(), retryPlayer });
   };
   const prepareAudio = useCallback((source: string) => {
     const player = playerRef.current;

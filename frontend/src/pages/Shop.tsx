@@ -316,7 +316,13 @@ const Shop = () => {
   const [mainnetReleased, setMainnetReleased] = useState(false);
   const [catalogFailed, setCatalogFailed] = useState(false);
   const [catalogAttempt, setCatalogAttempt] = useState(0);
-  const [inventory, setInventory] = useState<Inventory | null>(null);
+  const [storedInventory, setInventory] = useState<Inventory | null>(null);
+  const inventory = shipSaveNetwork === "testnet" && !user ? null : storedInventory;
+  const signOutFromShop = () => {
+    // Testnet clears stock on the existing account-change effect, once sign-out is confirmed.
+    if (shipSaveNetwork !== "testnet") setInventory(null);
+    void signOut();
+  };
   const previewShip = selected;
   const adminWeaponStage = adminMode && shopView === "weapons" ? Number(sessionStorage.getItem(ADMIN_SHIP_STAGE_KEY)) : 0;
   const previewStage: ShipStage = adminMode
@@ -544,7 +550,7 @@ const Shop = () => {
     if (action === "profile") { if(user)setPilotOpen("");else requireAuth(); return; }
     if (action === "play") enterGame();
     else if (action === "signin") signIn();
-    else if (action === "signout") { setInventory(null); void signOut(); }
+    else if (action === "signout") signOutFromShop();
     else if (action === "admin") navigate("/admin");
     else if (action === "exit-admin") void toggleAdmin();
     else if (action === "privacy") navigate("/privacy");
@@ -587,7 +593,7 @@ const Shop = () => {
         adminMode={adminMode}
         onToggleAdmin={() => { void toggleAdmin(); }}
         onSignIn={signIn}
-        onSignOut={() => { setInventory(null); void signOut(); }}
+        onSignOut={signOutFromShop}
         isLoading={isAuthLoading}
         authPending={!authReady}
         onOpenQuickAccess={() => setQuickGroup(current => current === null ? "mission" : null)}
