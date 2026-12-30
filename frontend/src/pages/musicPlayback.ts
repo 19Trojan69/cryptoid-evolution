@@ -80,6 +80,16 @@ export class MusicPlayer {
 
   get currentSource() { return this.source; }
   get playing() { return !this.closed && !this.audio.paused && (!this.context || (this.graphReady && this.context.state === "running")); }
+  // The narration's existing frame loop can see a moving HTML clock even
+  // when Web Audio has stopped rendering. No separate polling loop.
+  outputStalled() {
+    const context = this.context;
+    if (!context || !this.wantsPlayback || !this.playing || this.audio.ended) return false;
+    const wasFrozen = this.clockHealth.frozen;
+    this.clockHealth.observe(context);
+    if (!wasFrozen && this.clockHealth.frozen) void this.clockHealth.resume(context).catch(() => {});
+    return this.clockHealth.frozen;
+  }
   // The caller supplies active simulation time, so a menu/background pause
   // never consumes the grace period. A host can report playing forever while
   // media time is frozen; that must not hold a completed game transition open.
@@ -168,7 +178,7 @@ export class MusicPlayer {
     if (this.context && this.clockHealth.blocked) this.clockHealth.observe(this.context);
     // A later genuine gesture must still retry an initial autoplay request.
     // Coalesce only the diagnosed/pending frozen-graph recovery path.
-    if (this.playRequest && this.clockHealth.blocked) return this.playRequest;
+    if (this.playRequest && !this.audio.paused && this.clockHealth.blocked && !this.clockHealth.returnPending) return this.playRequest;
     const request = this.beginPlay();
     this.playRequest = request;
     void request.then(() => { if (this.playRequest === request) this.playRequest = null; });

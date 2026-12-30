@@ -158,6 +158,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     let audioPositionMs = 0, audioPositionAt = silentStart, audioClockStarted = false;
     let audioLevel = 0, exitVolume = 0;
     let retriedFrozenStart = false;
+    let outputStalledAt: number | undefined;
 
     const mediaDurationMs = () => {
       const duration = player?.audio.duration;
@@ -256,6 +257,12 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       }
       const ms = position(now);
       if (followsAudio) {
+        // Give a confirmed output stall one same-graph recovery, even when
+        // media time advances. Offer the existing manual retry if it persists.
+        if (player?.currentSource === source && player.outputStalled()) {
+          outputStalledAt ??= now;
+          if (now - outputStalledAt >= 1200) { continueSilently(); return; }
+        } else outputStalledAt = undefined;
         const reportedMs = (player?.audio.currentTime ?? NaN) * 1000;
         if (player?.playing && Number.isFinite(reportedMs) && reportedMs !== lastAudioMs) { lastAudioMs = reportedMs; lastAdvanceAt = now; }
         else if (!player?.audio.ended && now - lastAdvanceAt >= (preview && playPending ? 8000 : 3200)) { continueSilently(); return; }
@@ -333,6 +340,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       }
       if (!player) { continueSilently(); return; }
       silentMs = position(now);
+      outputStalledAt = undefined;
       silentStart = lastAdvanceAt = now;
       lastAudioMs = silentMs;
       audioPositionMs = silentMs; audioPositionAt = now; audioClockStarted = false;
@@ -367,6 +375,12 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     const suspend = () => {
       if (suspended) return;
       if (transition.phase === 'briefing') silentMs = position(performance.now());
+      // A preview can be hidden between its initiating tap and the first
+      // render. Pause the tapped player and discard its stale play promise.
+      if (!player && previewPlayback) {
+        previewPlayback = undefined;
+        prepareAudio(source)?.pause();
+      }
       suspended = true;
       followsAudio = false;
       stop();
