@@ -2,6 +2,18 @@
 // must match once. All earlier whole-file fingerprints still apply.
 const edits = [
   {
+    "before": "import { startGuardedGameLoop, type GameInterruption } from './gameLoop';",
+    "after": "import { startGuardedGameLoop, type GameInterruption } from './gameLoop';\nimport { isPiHostTimeout } from './guestPiTimeout';"
+  },
+  {
+    "before": "      probe?.lifecycle('rejection', event.reason);",
+    "after": "      probe?.lifecycle('rejection', event.reason);\n      // A guest has no active Pi operation. Leave the browser event intact.\n      if (shipSaveNetwork === 'testnet' && !authenticated && !ownerDiagnostics &&\n          !adminRunRef.current && !scoreRunRef.current && isPiHostTimeout(event.reason)) return;"
+  },
+  {
+    "before": "  }, [diagnosticContext, ownerDiagnostics, ownerResourceContext, recordOwnerResourceSnapshot]);",
+    "after": "  }, [authenticated, diagnosticContext, ownerDiagnostics, ownerResourceContext, recordOwnerResourceSnapshot]);"
+  },
+  {
     "before": "import GameSceneBoundary from './GameSceneBoundary';",
     "after": "import GameSceneBoundary from './GameSceneBoundary';\nimport PauseHistory, { PauseCode } from './PauseHistory';"
   },
