@@ -2329,13 +2329,13 @@
     },
     {
       "kind": "audio",
-      "path": "frontend/public/story/campaign-intro-phrased-v3.mp3",
+      "path": "frontend/public/story/campaign-intro-phrased-v4.mp3",
       "scene": "campaign",
-      "gitBlob": "729599c1b0629db2a4b4754928e5b2f853748e05",
-      "sha256": "834b94670fcb635134bec014b3a2477b0f894bb7ce187973df6486a33f5fecb5",
+      "gitBlob": "51a88d8f96822021a5d0723ff9167ef661f67ab9",
+      "sha256": "25399776fae734d792f55c27f6ee0058b0c15906fbb657df2852d444bdb140e6",
       "classification": "original-english-narration",
       "originalLanguage": "en",
-      "reason": "Existing English speaker recording is deliberately preserved. All 19 languages have localized captions and Canvas crawl using the unchanged audio timeline; recordings are not counted as translated audio.",
+      "reason": "The approved English campaign opening was replaced on 2026-12-31. The 112 words and 12 caption boundaries are preserved with new timings for the 67.92 s recording. All 19 languages use this narration.",
       "review": "docs/localization-20261209/media-inventory.json"
     },
     {

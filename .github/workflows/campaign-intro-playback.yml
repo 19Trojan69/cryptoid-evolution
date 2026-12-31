@@ -1,0 +1,55 @@
+name: Verify the full Testnet campaign opening
+
+on:
+  pull_request:
+    branches: ['codex/story-subtitles-testnet-20261211']
+    paths:
+      - '.github/workflows/campaign-intro-playback.yml'
+      - 'docs/campaign-intro/**'
+      - 'docs/slate-block01-20261212/browser-fixture.tsx'
+      - 'frontend/public/story/campaign-intro-*.mp3'
+      - 'frontend/src/pages/story/**'
+      - 'frontend/src/pages/musicPlayback.ts'
+      - 'frontend/src/pages/audioClockRecovery.ts'
+      - 'frontend/scripts/localization-browser-aggregate.mjs'
+      - 'frontend/scripts/prepare-browser-apt*'
+      - 'frontend/package.json'
+      - 'frontend/yarn.lock'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  campaign-playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Install declared dependencies
+        run: |
+          npm install --prefix frontend --include=optional --ignore-scripts --no-audit --no-fund
+          npm ci --prefix backend --include=optional --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium and WebKit
+        working-directory: frontend
+        run: |
+          node --test scripts/prepare-browser-apt.test.mjs
+          sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT "$(command -v node)" scripts/prepare-browser-apt.mjs --sources-directory /etc/apt/sources.list.d
+          npx playwright install --with-deps chromium webkit
+      - name: Check both natural endings and the German transcript
+        run: node docs/campaign-intro/verify_browser_playback.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: campaign-intro-playback-${{ github.run_attempt }}
+          path: docs/campaign-intro/browser-playback.json
+          if-no-files-found: error
+          retention-days: 30

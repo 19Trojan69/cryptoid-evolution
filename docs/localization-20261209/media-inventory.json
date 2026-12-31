@@ -5,11 +5,19 @@
   "audio": [
     {
       "scene": "campaign",
-      "path": "frontend/public/story/campaign-intro-phrased-v3.mp3",
+      "path": "frontend/public/story/campaign-intro-phrased-v4.mp3",
       "originalLanguage": "en",
-      "gitBlob": "729599c1b0629db2a4b4754928e5b2f853748e05",
+      "gitBlob": "51a88d8f96822021a5d0723ff9167ef661f67ab9",
       "translatedRecording": false,
-      "localizedCaptions": true
+      "localizedCaptions": true,
+      "replacementReview": {
+        "date": "2026-12-31",
+        "sourceSha256": "2a86d5aece1ec44f25b163368a25b2cd8422094b6729a590ccda9829c9b61144",
+        "durationSeconds": 67.92,
+        "sampleRate": 48000,
+        "decodedStereoFrames": 3260160,
+        "review": "The Cryptoids. Stream copy without cover or tags. The decoded stereo samples match the full upload. The original delivery and musical tail are intact."
+      }
     },
     {
       "scene": "varneth",
