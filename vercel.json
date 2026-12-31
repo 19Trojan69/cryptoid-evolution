@@ -67,6 +67,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/testnet-campaign-intro-20261231": false,
       "codex/testnet-repeat-audio-return-20261231": false,
       "codex/testnet-finish-cookie-bonus-20261230": false,
       "codex/testnet-recover-audio-session-20261230": false,
