@@ -153,3 +153,91 @@ test('iPhone recovers the default session only on a visible playback gesture aft
   Object.defineProperty(host, 'audioSession', { get() { throw Error('unsupported WebView'); } });
   await check('/audio/home.mp3', 50, 'auto');
 });
+
+test('repeat iPhone returns reclaim only our playback session, including a stalled preview retry', async t => {
+  const { calls, Context } = audioHost(t);
+  const writes = [];
+  let mode = 'auto';
+  const session = {
+    get type() { return mode; },
+    set type(value) { mode = value; writes.push(value); },
+  };
+  const page = Object.assign(new EventTarget(), { hidden: false });
+  const activation = { isActive: true };
+  const host = { userAgent: 'iPhone', userActivation: activation, audioSession: session };
+  for (const [key, value] of Object.entries({ navigator: host, document: page, window: new EventTarget() })) {
+    const previous = Object.getOwnPropertyDescriptor(globalThis, key);
+    Object.defineProperty(globalThis, key, { configurable: true, value });
+    t.after(() => {
+      if (previous) Object.defineProperty(globalThis, key, previous);
+      else delete globalThis[key];
+    });
+  }
+  let now = 0;
+  t.mock.method(performance, 'now', () => now);
+  Context.prototype.resume = async function () { this.state = 'running'; };
+  Context.prototype.suspend = async function () { this.state = 'suspended'; };
+  const { MusicPlayer } = await import('./musicPlayback.ts?repeat-interruption');
+  const preview = () => new MusicPlayer('/story/briefing.mp3', 0);
+  const interrupt = () => {
+    page.hidden = true;
+    page.dispatchEvent(new Event('visibilitychange'));
+    window.dispatchEvent(new Event('pagehide'));
+    page.hidden = false;
+    page.dispatchEvent(new Event('visibilitychange'));
+  };
+  const first = preview();
+  assert.equal(await first.play(), true);
+  first.pause();
+  interrupt();
+  first.close();
+  assert.deepEqual(writes, []);
+  const second = preview();
+  assert.equal(await second.play(), true);
+  assert.deepEqual(writes.splice(0), ['playback']);
+
+  // Resuming an interrupted preview without a gesture must not change the session.
+  activation.isActive = false;
+  second.pause();
+  interrupt();
+  assert.equal(await second.play(), true);
+  second.pause();
+  interrupt();
+  second.close();
+  assert.deepEqual(writes, []);
+  assert.equal(calls.length, 3);
+
+  activation.isActive = true;
+  const third = preview();
+  assert.equal(await third.play(), true);
+  assert.deepEqual(writes.splice(0), ['auto', 'playback']);
+  assert.equal(calls.length, 4);
+  // A new element may still advance over a frozen rendering clock.
+  for (now = 0; now <= 3300; now += 300) {
+    third.audio.currentTime = now / 1000;
+    assert.equal(third.outputStalled(), now >= 2000);
+  }
+  third.pause();
+  third.close();
+  assert.deepEqual(writes, []);
+  const retry = preview();
+  assert.equal(await retry.unlock(true), true);
+  assert.equal(await retry.play(), true);
+  assert.deepEqual(writes.splice(0), ['auto', 'playback']);
+  assert.equal(calls.length, 5);
+  retry.pause();
+  assert.equal(await retry.play(), true);
+  retry.close();
+  assert.deepEqual(writes, []);
+
+  // A different session that already uses playback belongs to the host.
+  interrupt();
+  host.audioSession = {
+    get type() { return 'playback'; },
+    set type(value) { writes.push(value); },
+  };
+  const other = preview();
+  assert.equal(await other.play(), true);
+  other.close();
+  assert.deepEqual(writes, []);
+});

@@ -12,21 +12,29 @@ const closeContext = (context: AudioContext | null) => {
 // A web view interruption can outlive the player that was on screen.
 // Never start any audio from a lifecycle event. Only ask for a media
 // session on the next visible, user-activated playback request on iOS.
-let interruptedPage = false;
-if (typeof window !== 'undefined') window.addEventListener?.('pagehide', () => { interruptedPage = true; });
+type MediaSessionHost = { type: string };
+let requestedSession: MediaSessionHost | undefined;
+let sessionRecoveryPending = false;
+if (typeof window !== 'undefined') window.addEventListener?.('pagehide', () => { sessionRecoveryPending = true; });
 if (typeof document !== 'undefined') document.addEventListener?.('visibilitychange', () => {
-  if (document.hidden || document.visibilityState === 'hidden') interruptedPage = true;
+  if (document.hidden || document.visibilityState === 'hidden') sessionRecoveryPending = true;
 });
 
 function recoverMediaSession() {
-  if (!interruptedPage) return;
+  if (!sessionRecoveryPending) return;
   try {
     if (typeof navigator === 'undefined' || typeof document === 'undefined'
       || document.hidden || document.visibilityState === 'hidden'
       || !navigator.userActivation?.isActive || !/iPhone|iPad|iPod/.test(navigator.userAgent)) return;
-    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
-    if (session?.type === 'auto') session.type = 'playback';
-    interruptedPage = false;
+    const session = (navigator as Navigator & { audioSession?: MediaSessionHost }).audioSession;
+    // The preference can survive another interruption even when the output
+    // doesn't. Renew only our own prior request. Leave host-selected modes alone.
+    if (session && session === requestedSession && session.type === 'playback') session.type = 'auto';
+    if (session?.type === 'auto') {
+      session.type = 'playback';
+      requestedSession = session;
+    } else requestedSession = undefined;
+    sessionRecoveryPending = false;
   } catch { /* Optional host API. Keep the normal Web Audio path available. */ }
 }
 
@@ -243,6 +251,9 @@ export class MusicPlayer {
   }
 
   pause() {
+    // A replacement player shares the page's audio session. After a confirmed
+    // clock stall, let the next visible playback gesture renew it once.
+    if (this.wantsPlayback && this.clockHealth.frozen && requestedSession) sessionRecoveryPending = true;
     this.playbackEpoch++; this.playRequest = null;
     this.endProgress = null;
     this.wantsPlayback = false; this.audio.pause(); this.clockHealth.pause();
