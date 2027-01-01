@@ -26,7 +26,7 @@ const { bossOutroAtSector, bossStoryAtSector, levelStoryAtSector, storyScenes,
 test('the campaign provides all 50 boss pairs and briefings 2 through 50 at their existing handoffs', () => {
   assert.equal(Object.keys(storyScenes).length, 150);
   assert.equal(levelStoryAtSector(1), undefined);
-  assert.equal(storyScenes.campaign.audio, 'campaign-intro-phrased-v4.mp3');
+  assert.equal(storyScenes.campaign.audio, 'campaign-intro-phrased-v5.mp3');
   const openingBriefings = ['level-two', 'level-three', 'level-four', 'level-five', 'level-six', 'level-seven', 'level-eight', 'level-nine'];
   for (const [index, name] of BOSS_NAMES.entries()) {
     const level = index + 1;
@@ -81,7 +81,7 @@ test('each recording has complete timed captions in every selectable language', 
   }
 });
 
-test('the opening follows the new delivery, including the pause after Pilot and the full musical tail', () => {
+test('the opening pauses briefly after spam and longer after Pilot, then plays the full musical tail', () => {
   const { timing } = storyScenes.campaign;
   const words = timing.groups.flatMap(group => group.words);
   assert.equal(timing.duration, 67.92);
@@ -89,12 +89,13 @@ test('the opening follows the new delivery, including the pause after Pilot and 
   assert.ok(words.every((w, i) => w.start < w.end && (!i || words[i - 1].end <= w.start)));
   const cues = storyCues('campaign', timing);
   assert.deepEqual(cues.map(c => c.start), [
-    1.14, 6.86, 16.28, 19.78, 24.60, 27.51, 31.67, 38.18, 44.80, 49.02, 54.76, 59.42,
+    1.14, 6.86, 15.81, 19.78, 24.60, 27.51, 31.67, 38.18, 44.80, 49.02, 54.76, 59.42,
   ]);
   const stop = words.findIndex((word, index) => word.text === 'spam.' && words[index + 1]?.text === 'Forged');
   assert.ok(stop >= 0, 'the two original sentences must be consecutive');
   assert.equal(words[stop + 1].start, 17.31);
-  assert.ok(words[stop + 1].start - words[stop].end < .1);
+  const pause = words[stop + 1].start - words[stop].end;
+  assert.ok(pause >= .45 && pause <= .55, 'leave about half a second after spam');
   assert.equal(cues.at(-1).text, 'Pilot, you are cleared for launch.');
   assert.ok(words.at(-5).start - words.at(-6).end > 2);
   assert.ok(timing.duration - words.at(-1).end >= 4.5);
