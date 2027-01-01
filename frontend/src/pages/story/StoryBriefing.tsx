@@ -36,6 +36,8 @@ const fadeStyle = {
 } as CSSProperties;
 const mediaLeadMs = 56;
 const firstSampleMs = 24;
+// A policy for the iOS listening preview, not a native session timeout.
+const previewTapAfterMs = 3000;
 const backdrops = ['nebula.webp', 'amber-galaxy.webp', 'ringed-world.webp'];
 const backdropKey = 'cryptoid-story-backdrop';
 let lastBackdrop: string | undefined;
@@ -156,6 +158,10 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     let player: MusicPlayer | null = null;
     let previewPlayback = preview?.playback;
     let followsAudio = false, playPending = false, playGeneration = 0, suspended = false;
+    const iosPreview = preview && withAudio && typeof navigator !== 'undefined'
+      && /iPhone|iPad|iPod/.test(navigator.userAgent);
+    let hiddenAt = 0;
+    let requirePreviewAudio = false, awaitingPreviewTap = false;
     let lastAudioMs = 0, lastAdvanceAt = silentStart;
     let audioPositionMs = 0, audioPositionAt = silentStart, audioClockStarted = false;
     let audioLevel = 0, exitVolume = 0;
@@ -174,7 +180,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
         ? finalPosition * 1000 : story.duration * 1000;
     };
     const position = (now: number) => {
-      if (suspended) return silentMs;
+      if (suspended || awaitingPreviewTap) return silentMs;
       const elapsed = silentMs + Math.max(0, now - silentStart);
       if (!followsAudio || !player) return elapsed;
       const mediaMs = player.audio.currentTime * 1000;
@@ -225,7 +231,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     };
     const tick = (now: number) => {
       frame = 0;
-      if (disposed || finished || suspended || document.hidden) return;
+      if (disposed || finished || suspended || document.hidden || (awaitingPreviewTap && transition.phase === 'briefing')) return;
       const elapsed = Math.max(0, now - transition.startedAt);
       if (transition.phase === 'covering') {
         if ((reduced() && !withAudio) || elapsed >= storyFadeMs.gameOut) {
@@ -322,6 +328,12 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
         schedule();
       }
     };
+    const holdPreview = () => {
+      // Keep Skip usable, but do not consume narration while waiting for a tap.
+      awaitingPreviewTap = true;
+      stop();
+      setOfferAudioRetry(true);
+    };
     const continueSilently = () => {
       if (disposed || suspended || document.hidden || transition.phase !== 'briefing') return;
       const now = performance.now();
@@ -329,13 +341,21 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       silentStart = now;
       followsAudio = false;
       pauseAudio();
+      if (requirePreviewAudio) { holdPreview(); return; }
       setOfferAudioRetry(withAudio);
       schedule();
     };
     const play = (now: number, fromGesture = false) => {
+      if (awaitingPreviewTap && !fromGesture) return;
       schedule();
       if (!withAudio || suspended || document.hidden || disposed || finished || transition.phase !== 'briefing'
         || playPending || (followsAudio && player?.playing)) return;
+      if (awaitingPreviewTap) {
+        awaitingPreviewTap = false;
+        silentStart = lastVisualAt = now;
+        // A preview hidden before the first render still owns a paused player.
+        if (preview?.retryPlayer && !player) player = prepareAudio(source);
+      }
       // Only a user-requested retry of a failed preview may replace the
       // output. Keep the silent clock, discard stale media events and start
       // the replacement inside this same tap. Never replace a live mission.
@@ -367,7 +387,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
         if (generation !== playGeneration || disposed || transition.phase !== 'briefing') return;
         playPending = false;
         if (ok) {
-          if (!audioClockStarted) { audioClockStarted = true; audioPositionAt = lastAdvanceAt = performance.now(); }
+          if (!audioClockStarted && !requirePreviewAudio) { audioClockStarted = true; audioPositionAt = lastAdvanceAt = performance.now(); }
           setOfferAudioRetry(false);
         }
         else continueSilently();
@@ -389,6 +409,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     };
     const suspend = () => {
       if (suspended) return;
+      if (iosPreview) hiddenAt = Date.now();
       if (transition.phase === 'briefing') silentMs = position(performance.now());
       // A preview can be hidden between its initiating tap and the first
       // render. Pause the tapped player and discard its stale play promise.
@@ -407,6 +428,14 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       if (suspended) {
         suspended = false;
         silentStart = lastVisualAt = now;
+        // WebKit can advance both clocks silently after a long app switch.
+        // Use wall time across sleep. The existing tap handler replaces the
+        // paused preview player and seeks to the saved caption in that gesture.
+        if (iosPreview && transition.phase === 'briefing' && Date.now() - hiddenAt >= previewTapAfterMs) {
+          requirePreviewAudio = true;
+          holdPreview();
+          return;
+        }
       }
       if (transition.phase === 'briefing') play(now);
       else schedule();

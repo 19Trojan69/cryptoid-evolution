@@ -11,8 +11,9 @@ const definition = { title: 'Korvessa', audio: 'korvessa-intro.mp3', timing: { d
 const cues = [{ text: 'Pilot', start: .2, end: 10 }];
 const source = '/story/' + definition.audio;
 
-function setup({ preview, initiallyHidden = false, withAudio = true, startAudio, artwork = false, reducedMotion = false, locale = 'de', subtitlesEnabled = false, subtitleLoader = async language => ({ korvessa: [language === 'th' ? 'นักบิน' : language === 'fr' ? 'Pilote' : 'Pilotin'] }) } = {}) {
+function setup({ preview, userAgent = 'desktop', initiallyHidden = false, withAudio = true, startAudio, artwork = false, reducedMotion = false, locale = 'de', subtitlesEnabled = false, subtitleLoader = async language => ({ korvessa: [language === 'th' ? 'นักบิน' : language === 'fr' ? 'Pilote' : 'Pilotin'] }) } = {}) {
   let time = 1000;
+  let sleepMs = 0;
   let activeLocale = locale;
   const presentations = [];
   let frameId = 0;
@@ -75,7 +76,8 @@ function setup({ preview, initiallyHidden = false, withAudio = true, startAudio,
     storySubtitlesEnabled: () => subtitlesEnabled,
     setStorySubtitlesEnabled: enabled => { subtitlesEnabled = enabled; },
     storyScenes: { korvessa: definition }, storyFadeMs,
-    performance: { now: () => time }, window, document, sessionStorage: new Map(),
+    performance: { now: () => time }, Date: { now: () => time + sleepMs }, navigator: { userAgent },
+    window, document, sessionStorage: new Map(),
     Image: class { async decode() { if (!artwork) throw new Error('Artwork unavailable in audio fixture'); } },
     createCinematic: (_context, _assets, _timing, _surface, _appearance, presentation) => {
       presentations.push(presentation);
@@ -100,6 +102,7 @@ function setup({ preview, initiallyHidden = false, withAudio = true, startAudio,
       host.render();
     },
     elapseWithoutFrame(ms) { time += ms; },
+    sleep(ms) { sleepMs += ms; },
     phase: () => find('story-briefing')['data-phase'],
     overlapping: () => find('story-briefing')['data-overlap'],
     retry: () => find('story-briefing-audio'),
@@ -1111,5 +1114,119 @@ test('a manual preview retry rejoins the current caption on the new output and i
     fresh.audio.dispatchEvent(new Event('error'));
     await story.flush();
     assert.ok(story.retry());
+  } finally { story.unmount(); }
+});
+
+test('long iPhone preview return holds the current line until a tap starts fresh audio at that position', async () => {
+  const starts = [];
+  let fresh;
+  const story = setup({ userAgent: 'iPhone', artwork: true, preview: {
+    retryPlayer(old) {
+      assert.equal(old.playing, false);
+      fresh = { ...old, audio: Object.assign(new EventTarget(), { currentTime: 0, ended: false, error: null }),
+        play() { starts.push(this.audio.currentTime); this.playing = true; return Promise.resolve(true); } };
+      return fresh;
+    },
+  } });
+  try {
+    await story.flush();
+    story.audio.currentTime = 1.45; story.tick(1450);
+    const before = story.drawings.at(-1);
+    assert.equal(before, 1.45);
+    story.hide();
+    story.sleep(29_500);
+    story.hide(); // late duplicate pagehide must not reset the clock
+    story.sleep(500);
+    story.show(); story.show(); await story.flush();
+    assert.ok(story.retry());
+    story.audio.currentTime = 9; // old media time cannot drive the visible text
+    story.tick(20_000);
+    assert.equal(story.drawings.at(-1), before);
+    assert.deepEqual(story.transitions, []);
+    assert.deepEqual(story.starts, [0]);
+    assert.equal(fresh, undefined);
+    story.hide(); story.sleep(200); story.show(); await story.flush();
+    const tap = story.retry().onClick;
+    tap(); tap(); await story.flush();
+    assert.deepEqual(starts, [1.45]);
+    assert.deepEqual(story.unlocks, [true]);
+    assert.equal(fresh.audio.playbackRate, 1);
+    assert.equal(fresh.volume, 60);
+    assert.equal(story.retry(), undefined);
+    story.audio.error = Error('retired'); story.audio.dispatchEvent(new Event('error'));
+    story.tick(400);
+    assert.equal(story.drawings.at(-1), before);
+    fresh.audio.currentTime = 1.65; story.tick(200);
+    assert.equal(story.drawings.at(-1), 1.65);
+    assert.deepEqual(story.transitions, []);
+  } finally { story.unmount(); }
+});
+
+test('blocked iPhone preview retries keep the saved position and leave Skip usable', async () => {
+  const story = setup({ userAgent: 'iPhone', preview: {}, startAudio(player, n) {
+    player.playing = n === 1;
+    return Promise.resolve(player.playing);
+  } });
+  try {
+    await story.flush();
+    story.audio.currentTime = 2; story.tick(2000);
+    story.hide(); story.tick(3000); story.show(); await story.flush();
+    for (let i = 0; i < 2; i++) {
+      story.tick(15_000);
+      story.retry().onClick(); await story.flush();
+      story.show(); await story.flush();
+    }
+    assert.deepEqual(story.starts, [0, 2, 2]);
+    assert.ok(story.retry());
+    story.skip(); story.tick(storyFadeMs.briefingOut); story.tick(storyFadeMs.gameIn);
+    assert.deepEqual(story.transitions, ['reveal', 'finish']);
+  } finally { story.unmount(); }
+});
+
+test('short iPhone preview switches and long in-game briefings keep automatic resume', async () => {
+  for (const preview of [{}, undefined]) {
+    const story = setup({ userAgent: 'iPhone', preview });
+    try {
+      if (!preview) story.tick(storyFadeMs.gameOut);
+      await story.flush();
+      story.audio.currentTime = 1; story.tick(1000);
+      story.hide(); story.sleep(preview ? 2999 : 45_000); story.show(); await story.flush();
+      assert.equal(story.retry(), undefined);
+      assert.deepEqual(story.starts, [0, 1]);
+    } finally { story.unmount(); }
+  }
+});
+
+test('long iPhone return cannot enable sound or block a deliberately silent preview', async () => {
+  const story = setup({ userAgent: 'iPhone', preview: {}, withAudio: false });
+  try {
+    story.tick(1000); story.hide(); story.sleep(60_000); story.show(); await story.flush();
+    assert.equal(story.retry(), undefined);
+    assert.deepEqual(story.preparations, []);
+    story.tick(9000);
+    assert.equal(story.phase(), 'leaving');
+  } finally { story.unmount(); }
+});
+
+test('a late initial preview request and a frozen retry cannot advance the held iPhone caption', async () => {
+  const first = Promise.withResolvers();
+  let replacements = 0;
+  const story = setup({ userAgent: 'iPhone', preview: {
+    playback: first.promise,
+    retryPlayer(old) { replacements++; return old; },
+  }, initiallyHidden: true, artwork: true });
+  try {
+    story.sleep(30_000); story.show(); await story.flush();
+    first.resolve(true); await story.flush();
+    assert.ok(story.retry());
+    assert.deepEqual(story.starts, []);
+    story.retry().onClick(); await story.flush();
+    assert.equal(replacements, 1);
+    story.tick(3200); await story.flush();
+    assert.ok(story.retry());
+    story.tick(20_000);
+    story.retry().onClick(); await story.flush();
+    assert.deepEqual(story.starts, [0, 0]);
+    assert.deepEqual(story.transitions, []);
   } finally { story.unmount(); }
 });
