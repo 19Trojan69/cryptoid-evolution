@@ -12,7 +12,7 @@ const require = createRequire(path.join(frontend, 'package.json'));
 const { chromium, webkit } = require('playwright');
 const { createServer, transformWithEsbuild } = await import(pathToFileURL(require.resolve('vite')));
 const fixture = await readFile(new URL('../slate-block01-20261212/browser-fixture.tsx', import.meta.url), 'utf8');
-const media = '/story/campaign-intro-phrased-v4.mp3';
+const media = '/story/campaign-intro-phrased-v5.mp3';
 const duration = 67.92;
 const expected = require('./src/pages/story/subtitles/de.json').campaign;
 assert.equal(expected.length, 12);
@@ -48,7 +48,7 @@ const server = await createServer({
 function check(entry) {
   const { events, started, captureClosed, cleanup } = entry.probe;
   assert.deepEqual(entry.errors, []);
-  assert.ok(entry.responses.some(status => status === 200 || status === 206), 'Missing v4 response');
+  assert.ok(entry.responses.some(status => status === 200 || status === 206), 'Missing campaign audio response');
   assert.equal(entry.retryOffered, false);
   assert.deepEqual(entry.cues.map(cue => cue.text), expected);
   assert.deepEqual(events.filter(e => ['start', 'ended', 'fade-start', 'return', 'finish'].includes(e.type))
