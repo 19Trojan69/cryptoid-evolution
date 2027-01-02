@@ -15,12 +15,30 @@ const closeContext = (context: AudioContext | null) => {
 type MediaSessionHost = { type: string };
 let requestedSession: MediaSessionHost | undefined;
 let sessionRecoveryPending = false;
-if (typeof window !== 'undefined') window.addEventListener?.('pagehide', () => { sessionRecoveryPending = true; });
+// Both routes share the same iOS session. A game tap may have already
+// reclaimed the session by the time the home player is mounted.
+let hiddenSince: number | null = null;
+let longReturns = 0;
+const hideAudio = () => {
+  sessionRecoveryPending = true;
+  if (typeof navigator !== 'undefined' && /iPhone|iPad|iPod/.test(navigator.userAgent)) hiddenSince ??= Date.now();
+};
+const showAudio = () => {
+  if (hiddenSince === null || typeof document === 'undefined' || document.hidden || document.visibilityState === 'hidden') return;
+  if (Date.now() - hiddenSince >= 3000) longReturns++;
+  hiddenSince = null;
+};
+export const audioReturnCount = () => longReturns;
+if (typeof window !== 'undefined') {
+  window.addEventListener?.('pagehide', hideAudio);
+  window.addEventListener?.('pageshow', showAudio);
+}
 if (typeof document !== 'undefined') document.addEventListener?.('visibilitychange', () => {
-  if (document.hidden || document.visibilityState === 'hidden') sessionRecoveryPending = true;
+  if (document.hidden || document.visibilityState === 'hidden') hideAudio();
+  else showAudio();
 });
 
-function recoverMediaSession() {
+export function recoverMediaSession() {
   if (!sessionRecoveryPending) return;
   try {
     if (typeof navigator === 'undefined' || typeof document === 'undefined'
@@ -42,6 +60,7 @@ function recoverMediaSession() {
 export class MusicPlayer {
   readonly audio: HTMLAudioElement;
   readonly directPreview: boolean;
+  private readonly createdAtReturn = longReturns;
   private context: AudioContext | null = null;
   private gain: GainNode | null = null;
   private mediaSource: MediaElementAudioSourceNode | null = null;
@@ -68,8 +87,29 @@ export class MusicPlayer {
     this.setElementGain(musicGain(volume));
   }
 
+  // After a long iOS background interval, route only home music straight
+  // to the media element. A later handoff to the game still uses its mixer.
+  private get directHome() { return this.createdAtReturn > 0 && this.source === '/audio/light-the-void.mp3'; }
+  get homeNeedsRenewal() { return this.source === '/audio/light-the-void.mp3' && this.createdAtReturn !== longReturns; }
+
+  freshPausedPlayer() {
+    if (this.closed || !this.audio.paused || ownerAudioDisabled()) return null;
+    let next: MusicPlayer | undefined;
+    try {
+      next = new MusicPlayer(this.source, this.volume);
+      next.audio.loop = this.audio.loop;
+      next.pause();
+      const position = this.audio.currentTime;
+      if (!this.audio.ended && Number.isFinite(position) && position > 0) next.audio.currentTime = position;
+      return next;
+    } catch {
+      next?.close();
+      return null;
+    }
+  }
+
   private setElementGain(gain: number) {
-    if (!this.directPreview) { this.audio.volume = gain; return; }
+    if (!this.directPreview && !this.directHome) { this.audio.volume = gain; return; }
     // On fixed-volume iPhone media hosts the device controls loudness.
     // Pause and zero volume must still be silent.
     this.audio.muted = gain === 0;
@@ -79,7 +119,7 @@ export class MusicPlayer {
   private prepare() {
     // A media element bound once to a broken Web Audio graph cannot be
     // detached. A manual preview retry owns a fresh, never-bound element.
-    if (this.directPreview) return true;
+    if (this.directPreview || this.directHome) return true;
     if (this.graphReady || typeof AudioContext === "undefined") return true;
     if (!this.context) {
       try { this.context = new AudioContext(); }
@@ -164,6 +204,7 @@ export class MusicPlayer {
     this.endProgress = null;
     this.clearMetadataListener();
     this.audio.pause();
+    if (this.directHome) this.audio.muted = false;
     this.source = src;
     this.audio.src = src;
     this.audio.load();

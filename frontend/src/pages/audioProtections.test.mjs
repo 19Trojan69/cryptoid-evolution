@@ -241,3 +241,86 @@ test('repeat iPhone returns reclaim only our playback session, including a stall
   other.close();
   assert.deepEqual(writes, []);
 });
+
+test('long iPhone returns survive game-to-home navigation, duplicate lifecycle events and a second interruption', async t => {
+  const { calls, Context } = audioHost(t);
+  const page = Object.assign(new EventTarget(), { hidden: false, visibilityState: 'visible' });
+  const host = { userAgent: 'iPhone', userActivation: { isActive: true }, audioSession: { type: 'auto' } };
+  for (const [key, value] of Object.entries({ navigator: host, document: page, window: new EventTarget() })) {
+    const previous = Object.getOwnPropertyDescriptor(globalThis, key);
+    Object.defineProperty(globalThis, key, { configurable: true, value });
+    t.after(() => previous ? Object.defineProperty(globalThis, key, previous) : delete globalThis[key]);
+  }
+  let now = 10000;
+  t.mock.method(Date, 'now', () => now);
+  Context.prototype.resume = async function () { calls.push('resume'); this.state = 'running'; };
+  const m = await import('./musicPlayback.ts?mission-and-home');
+  const cycle = ms => {
+    page.hidden = true;
+    page.visibilityState = 'hidden';
+    page.dispatchEvent(new Event('visibilitychange'));
+    now += ms - 100;
+    window.dispatchEvent(new Event('pagehide'));
+    now += 100;
+    window.dispatchEvent(new Event('pageshow'));
+    page.hidden = false;
+    page.visibilityState = 'visible';
+    page.dispatchEvent(new Event('visibilitychange'));
+    window.dispatchEvent(new Event('pageshow'));
+  };
+  const game = new m.MusicPlayer('/audio/battle-orbit.mp3', 40);
+  await game.play();
+  game.audio.currentTime = 17.45;
+  game.audio.loop = false;
+  assert.equal(game.freshPausedPlayer(), null);
+  game.pause();
+  cycle(2999);
+  assert.equal(m.audioReturnCount(), 0);
+  cycle(30000);
+  assert.equal(m.audioReturnCount(), 1);
+  m.recoverMediaSession();
+  assert.equal(host.audioSession.type, 'playback');
+  const resumed = game.freshPausedPlayer();
+  game.close();
+  calls.length = 0;
+  assert.equal(await resumed.unlock(true), true);
+  assert.equal(resumed.audio.paused, true);
+  assert.equal(resumed.audio.currentTime, 17.45);
+  assert.equal(resumed.audio.loop, false);
+  assert.deepEqual(calls, ['resume']);
+  assert.equal(await resumed.play(), true);
+  resumed.close();
+
+  // A new route has no old player and no outstanding session request.
+  const home = new m.MusicPlayer('/audio/light-the-void.mp3', 50);
+  calls.length = 0;
+  assert.equal(await home.play(), true);
+  assert.deepEqual(calls, ['play']);
+  assert.equal(home.renderTime, undefined);
+  assert.equal(home.audio.muted, false);
+  home.setVolume(0);
+  assert.equal(home.audio.muted, true);
+  home.setVolume(50);
+  home.audio.currentTime = 6.25;
+  home.pause();
+  cycle(3000);
+  assert.equal(m.audioReturnCount(), 2);
+  assert.equal(home.homeNeedsRenewal, true);
+  const next = home.freshPausedPlayer();
+  home.close();
+  assert.equal(next.homeNeedsRenewal, false);
+  assert.equal(next.audio.currentTime, 6.25);
+  assert.equal(next.audio.muted, true);
+  assert.equal(await next.play(), true);
+  assert.equal(next.audio.muted, false);
+  assert.equal(next.renderTime, undefined);
+  next.setVolume(0);
+  m.handoffGameMusic(next);
+  assert.equal(m.takeHandoffGameMusic(), next);
+  assert.equal(next.renderTime, 0);
+  assert.equal(next.audio.muted, false);
+  next.close();
+  host.userAgent = 'Chromium on Linux';
+  cycle(60000);
+  assert.equal(m.audioReturnCount(), 2);
+});

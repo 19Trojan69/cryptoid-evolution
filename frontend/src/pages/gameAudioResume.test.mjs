@@ -45,7 +45,11 @@ function host(musicEnabled = true) {
     setWeaponCountdownStep:value=>assert.equal(value,1000),
     bossSummaryRef: { current: null },
     musicEnabled,
-    startEffects: () => attempt('effects'),
+    audioReturnCount: () => 0, resumedAudioReturnRef: { current: 0 },
+    ownerAudioDisabled: () => false, readEffectsVolume: () => 35, readMusicVolume: () => 50,
+    recoverMediaSession: () => attempt('session'),
+    renewPausedMusicRef: {current: () => attempt('new track')},
+    startEffects: (restart, renew) => { assert.equal(restart, true); return attempt(renew ? 'new effects' : 'effects'); },
     musicRef: { current: { unlock: () => attempt('music') } },
     clearControls: () => events.push('controls'),
     setTechnicalPause: value => assert.equal(value, false),
@@ -64,6 +68,30 @@ test('paused mission unlocks effects and music within Resume before its delayed 
   const h = host();
   h.tap(evaluate(variables.get('resumeWeaponSelection'), h.context));
   assert.deepEqual(h.events, ['effects', 'music', 'controls', 'countdown:3']);
+});
+
+test('only the first visible Resume of each long return replaces both outputs before the countdown', () => {
+  const h = host();
+  let generation = 1;
+  h.context.audioReturnCount = () => generation;
+  const resume = evaluate(variables.get('resumeWeaponSelection'), h.context);
+  for (generation = 1; generation <= 3; generation++) {
+    h.context.document.visibilityState = 'hidden';
+    h.tap(resume);
+    assert.deepEqual(h.events.splice(0), ['controls', 'countdown:3']);
+    h.context.document.visibilityState = 'visible';
+    h.tap(resume);
+    assert.deepEqual(h.events.splice(0), ['session', 'new track', 'new effects', 'music', 'controls', 'countdown:3']);
+    h.tap(resume);
+    assert.deepEqual(h.events.splice(0), ['effects', 'music', 'controls', 'countdown:3']);
+  }
+});
+
+test('effects can renew the iPhone session independently of disabled music', () => {
+  const h = host(false);
+  h.context.audioReturnCount = () => 1;
+  h.tap(evaluate(variables.get('resumeWeaponSelection'), h.context));
+  assert.deepEqual(h.events, ['session', 'new effects', 'controls', 'countdown:3']);
 });
 
 test('a pending Pi purchase keeps the mission paused', () => {
@@ -141,4 +169,75 @@ test('losing focus only clears controls, while going into the background still p
   dispose();
   window.dispatchEvent(new Event('blur'));
   assert.equal(h.events.length, 6);
+});
+
+test('the game effects callback forwards a confirmed long return to the existing sound engine', async () => {
+  const calls = [];
+  const start = variables.get('startEffects').arguments[0];
+  const callback = evaluate(start, { soundRef: { current: { start: (...args) => calls.push(args) } } });
+  callback(true, true);
+  callback();
+  assert.deepEqual(calls, [[true, true], [false, false]]);
+});
+
+test('the actual home toggle retries a stranded player without disabling music or accepting stale playback results', async () => {
+  const source = fs.readFileSync(new URL('./Shop.tsx', import.meta.url), 'utf8');
+  const shop = ts.createSourceFile('Shop.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const vars = new Map();
+  function find(node) {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) vars.set(node.name.text, node.initializer);
+    ts.forEachChild(node, find);
+  }
+  find(shop);
+  const callback = (name, env) => {
+    const node = vars.get(name);
+    const code = ts.transpileModule('(' + node.getText(shop) + ')', {compilerOptions: {target: ts.ScriptTarget.ES2022}}).outputText;
+    return vm.runInNewContext(code, env);
+  };
+  const events = [];
+  const pending = Promise.withResolvers();
+  const next = { play: async () => { events.push('playing'); return true; } };
+  const old = { playing: true, homeNeedsRenewal: false, play: () => pending.promise,
+    pause: () => events.push('pause'), close: () => events.push('retire'), freshPausedPlayer: () => next };
+  const env = {
+    useCallback: fn => fn, document: { hidden: false }, readMusicVolume: () => 50,
+    homeMusicRef: { current: old }, musicEnabledRef: { current: true }, musicHandedOffRef: { current: false },
+    musicNeedsTap: false, setMusicNeedsTap: on => events.push(on ? 'tap' : 'ok'),
+  };
+  env.startHomeMusic = callback('startHomeMusic', env);
+  const toggle = callback('toggleHomeMusic', env);
+  env.startHomeMusic();
+  old.homeNeedsRenewal = true;
+  env.startHomeMusic();
+  assert.deepEqual(events.splice(0), ['pause', 'tap']);
+  toggle();
+  pending.resolve(false);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(events.splice(0), ['pause', 'retire', 'playing', 'ok']);
+  assert.equal(env.homeMusicRef.current, next);
+  assert.equal(env.musicEnabledRef.current, true);
+  env.musicHandedOffRef.current = true;
+  env.startHomeMusic(true);
+  env.musicHandedOffRef.current = false;
+  env.document.hidden = true;
+  env.startHomeMusic(true);
+  env.document.hidden = false;
+  env.musicEnabledRef.current = false;
+  env.startHomeMusic(true);
+  env.musicEnabledRef.current = true;
+  env.readMusicVolume = () => 0;
+  env.startHomeMusic(true);
+  assert.deepEqual(events, []);
+});
+
+test('the eight Resume edits leave the full historical game controller pinned', async () => {
+  const { assertPublishedRuntimePreserved } = await import('../../scripts/historicalRuntime.mjs');
+  const check = candidate => assertPublishedRuntimePreserved('GamePage.tsx', candidate);
+  check(source);
+  const changed = source.replace('startEffects(true, renew)', 'startEffects(true, false)');
+  assert.notEqual(changed, source);
+  assert.throws(() => check(changed), /exact audio return change/);
+  const other = source.replace('setWeaponCountdown(3)', 'setWeaponCountdown(1)');
+  assert.notEqual(other, source);
+  assert.throws(() => check(other));
 });

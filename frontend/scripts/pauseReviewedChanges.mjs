@@ -1,3 +1,4 @@
+import { restoreAudioReturnChanges } from './audioReturnReviewedChanges.mjs';
 // Reconstruct the controller before the Testnet pause display. Each edit
 // must match once. All earlier whole-file fingerprints still apply.
 const edits = [
@@ -40,6 +41,7 @@ const edits = [
 ];
 
 export function restorePauseDisplay(source) {
+  source = restoreAudioReturnChanges(source);
   for (const {before, after} of edits) {
     if (source.split(after).length !== 2) throw Error('Expected one exact pause display change');
     source = source.replace(after, () => before);

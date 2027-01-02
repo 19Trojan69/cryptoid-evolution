@@ -186,6 +186,93 @@ test("effects remain recoverable when the initial fullscreen audio resume never 
   }
 });
 
+test('long returns replace silent running effects inside Resume, keep the mix and wait for play', async t => {
+  const previous = { AudioContext: globalThis.AudioContext, fetch: globalThis.fetch };
+  t.after(() => Object.assign(globalThis, previous));
+  const graphs = [], shots = [], calls = [];
+  let decoded = 0;
+  globalThis.fetch = async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(0) });
+  globalThis.AudioContext = class {
+    state = 'running'; currentTime = 0; destination = {};
+    id = graphs.push(this);
+    async resume() { calls.push('resume' + this.id); }
+    close() { calls.push('close' + this.id); return new Promise(() => {}); }
+    async decodeAudioData() { decoded++; return { duration: .5 }; }
+    createGain() {
+      return { gain: { value: 1 }, connect: out => out, disconnect() { throw new Error('retired'); } };
+    }
+    createBufferSource() {
+      const graph = this.id;
+      return { playbackRate: { value: 1 }, connect: out => out, start() { shots.push([graph, this.buffer]); }, stop() {} };
+    }
+  };
+  const audio = new GameAudio();
+  audio.setEffectsVolume(35);
+  assert.equal(await audio.start(), true);
+  await new Promise(resolve => setImmediate(resolve));
+  audio.play('boss');
+  assert.equal(shots.length, 1);
+  assert.equal(await audio.start(true, true), true); // A live game must keep its graph.
+  assert.equal(graphs.length, 1);
+  for (let n = 1; n <= 3; n++) {
+    graphs.at(-1).currentTime = 15; // Native state and time look healthy.
+    audio.setPaused(true);
+    const request = audio.start(true, true);
+    assert.deepEqual(calls.slice(-2), ['close' + n, 'resume' + (n + 1)]);
+    assert.equal(await request, true);
+    assert.equal(audio.activeVoiceCount, 0);
+    assert.equal(audio.audioAuditSnapshot.effectsGain, .7);
+    audio.play('boss');
+    assert.equal(shots.length, n, 'no sound during the countdown');
+    audio.setPaused(false);
+    audio.play('boss');
+    assert.equal(shots.at(-1)[0], n + 1);
+    assert.equal(shots.at(-1)[1], shots[0][1]);
+  }
+  assert.equal(decoded, 20, 'recordings are not fetched again');
+  audio.setPaused(true);
+  audio.setEffectsVolume(0);
+  await audio.start(true, true);
+  audio.setPaused(false);
+  audio.play('boss');
+  assert.equal(shots.length, 4);
+  assert.equal(audio.audioAuditSnapshot.effectsGain, 0);
+  audio.close();
+  assert.equal(audio.diagnosticResourceStats.audioSampleBuffers, 0);
+});
+
+test('a late native effects request cannot undo the replacement or install obsolete sounds', async t => {
+  const previous = { AudioContext: globalThis.AudioContext, fetch: globalThis.fetch };
+  t.after(() => Object.assign(globalThis, previous));
+  const resume = Promise.withResolvers(), decoded = Promise.withResolvers(), shots = [];
+  let count = 0;
+  globalThis.fetch = async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(0) });
+  globalThis.AudioContext = class {
+    state = 'running'; currentTime = 0; destination = {};
+    id = ++count;
+    async resume() { if (this.id === 1) await resume.promise; }
+    async close() {}
+    async decodeAudioData() { if (this.id === 1) await decoded.promise; return { duration: .5, id: this.id }; }
+    createGain() { return { gain: { value: 1 }, connect: out => out }; }
+    createBufferSource() {
+      return { playbackRate: { value: 1 }, connect: out => out, start() { shots.push(this.buffer.id); }, stop() {} };
+    }
+  };
+  const audio = new GameAudio();
+  const stale = audio.start();
+  await new Promise(resolve => setImmediate(resolve));
+  audio.setPaused(true);
+  assert.equal(await audio.start(true, true), true);
+  await new Promise(resolve => setImmediate(resolve));
+  resume.resolve(); decoded.resolve();
+  assert.equal(await stale, false);
+  await new Promise(resolve => setImmediate(resolve));
+  audio.setPaused(false);
+  audio.play('laser');
+  assert.deepEqual(shots, [2]);
+  audio.close();
+});
+
 test("mobile effects decode no more than three samples concurrently", async () => {
   const previous = { AudioContext: globalThis.AudioContext, fetch: globalThis.fetch };
   let active = 0;
