@@ -1504,19 +1504,19 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
   const unlockAudioForResume = () => {
     if (document.visibilityState === "hidden") return;
     // Capture the actual Resume gesture before loading or the 3–2–1 countdown.
-    // Keep both audio players paused until the mission becomes playable again.
-    const currentReturn = audioReturnCount();
+    // Keep both outputs silent until the mission becomes playable again.
+    const currentReturn = audioReturnCount(true);
     const renew = currentReturn !== resumedAudioReturnRef.current;
     if (renew) {
       resumedAudioReturnRef.current = currentReturn;
       // Reclaim the session before creating effects, also with music off.
-      if (!ownerAudioDisabled() && (readEffectsVolume() > 0 || (musicEnabled && readMusicVolume() > 0))) recoverMediaSession();
+      if (!ownerAudioDisabled() && (readEffectsVolume() > 0 || (musicEnabled && readMusicVolume() > 0))) recoverMediaSession(true);
       if (musicEnabled) {
         try { renewPausedMusicRef.current?.(); } catch { /* Audio must never block Resume. */ }
       }
     }
     void startEffects(true, renew).catch(() => {});
-    if (musicEnabled) void musicRef.current?.unlock(true);
+    if (musicEnabled) void musicRef.current?.unlock(true, renew);
   };
   const hasLocalLevelBackup = useCallback(() => {
     const pending = bossSummaryRef.current, runId = scoreRunRef.current;

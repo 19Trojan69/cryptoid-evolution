@@ -48,10 +48,14 @@ function host(musicEnabled = true) {
     musicEnabled,
     audioReturnCount: () => 0, resumedAudioReturnRef: { current: 0 },
     ownerAudioDisabled: () => false, readEffectsVolume: () => 35, readMusicVolume: () => 50,
-    recoverMediaSession: () => attempt('session'),
+    recoverMediaSession: explicit => { assert.equal(explicit, true); return attempt('session'); },
     renewPausedMusicRef: {current: () => attempt('new track')},
     startEffects: (restart, renew) => { assert.equal(restart, true); return attempt(renew ? 'new effects' : 'effects'); },
-    musicRef: { current: { unlock: () => attempt('music') } },
+    musicRef: { current: { unlock: (restart, prime) => {
+      assert.equal(restart, true);
+      assert.equal(prime, events.includes('new track'));
+      return attempt('music');
+    } } },
     clearControls: () => events.push('controls'),
     setTechnicalPause: value => assert.equal(value, false),
     setWeaponMenuOpen: value => assert.equal(value, false),

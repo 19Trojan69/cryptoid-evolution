@@ -34,8 +34,8 @@ const edits = [
     "after": "    return soundRef.current.start(restartPausedGraph, replacePausedGraph);\n"
   },
   {
-    "before": "    void startEffects(true).catch(() => {});\n",
-    "after": "    const currentReturn = audioReturnCount();\n    const renew = currentReturn !== resumedAudioReturnRef.current;\n    if (renew) {\n      resumedAudioReturnRef.current = currentReturn;\n      // Reclaim the session before creating effects, also with music off.\n      if (!ownerAudioDisabled() && (readEffectsVolume() > 0 || (musicEnabled && readMusicVolume() > 0))) recoverMediaSession();\n      if (musicEnabled) {\n        try { renewPausedMusicRef.current?.(); } catch { /* Audio must never block Resume. */ }\n      }\n    }\n    void startEffects(true, renew).catch(() => {});\n"
+    "before": "    // Keep both audio players paused until the mission becomes playable again.\n    void startEffects(true).catch(() => {});\n    if (musicEnabled) void musicRef.current?.unlock(true);\n",
+    "after": "    // Keep both outputs silent until the mission becomes playable again.\n    const currentReturn = audioReturnCount(true);\n    const renew = currentReturn !== resumedAudioReturnRef.current;\n    if (renew) {\n      resumedAudioReturnRef.current = currentReturn;\n      // Reclaim the session before creating effects, also with music off.\n      if (!ownerAudioDisabled() && (readEffectsVolume() > 0 || (musicEnabled && readMusicVolume() > 0))) recoverMediaSession(true);\n      if (musicEnabled) {\n        try { renewPausedMusicRef.current?.(); } catch { /* Audio must never block Resume. */ }\n      }\n    }\n    void startEffects(true, renew).catch(() => {});\n    if (musicEnabled) void musicRef.current?.unlock(true, renew);\n"
   }
 ];
 

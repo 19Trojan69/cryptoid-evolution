@@ -129,6 +129,7 @@ export class GameAudio {
     let resumed: Promise<boolean> | undefined;
     try {
       resumed = this.clockHealth.resume(context, restartPausedGraph && this.paused);
+      if (replacePausedGraph && this.paused && this.effectsVolume > 0) this.primeEffectsOutput(context);
       this.prepareBossSounds(context);
       this.prepareEnemySound(context);
       await resumed;
@@ -142,6 +143,22 @@ export class GameAudio {
     const running = context.state === "running";
     auditEvent(running ? 'effects-resume-ok' : 'effects-resume-failed');
     return running;
+  }
+
+  // An iOS web view may defer starting the output device until a source
+  // actually runs. Submit one zero-filled frame inside Resume, never a shot.
+  private primeEffectsOutput(context: AudioContext) {
+    if (!this.effectsBus || typeof context.createBuffer !== 'function') return;
+    let node: AudioBufferSourceNode | undefined;
+    try {
+      const buffer = context.createBuffer(1, 1, context.sampleRate);
+      const source = context.createBufferSource();
+      node = source;
+      source.buffer = buffer;
+      source.connect(this.effectsBus);
+      source.onended = () => disconnect(source);
+      source.start();
+    } catch { if (node) disconnect(node); }
   }
 
   private prepareBossSounds(context:AudioContext) {
