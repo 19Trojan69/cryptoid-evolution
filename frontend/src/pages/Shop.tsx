@@ -201,6 +201,7 @@ const Shop = () => {
     const sync = () => {
       if (document.hidden || musicHandedOffRef.current) return;
       const music = homeMusicRef.current;
+      music?.checkHomeProgress(performance.now());
       setMusicNeedsTap(musicEnabledRef.current && readMusicVolume() > 0 && (!music?.playing || music.homeNeedsRenewal));
     };
     const timer = window.setInterval(sync, 500);

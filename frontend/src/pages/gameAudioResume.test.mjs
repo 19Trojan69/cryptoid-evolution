@@ -10,12 +10,13 @@ import ts from 'typescript';
 const source = fs.readFileSync(new URL('./GamePage.tsx', import.meta.url), 'utf8');
 const file = ts.createSourceFile('GamePage.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const variables = new Map();
-let savedResume, windowLifecycle;
+let savedResume, windowLifecycle, countdownEffect;
 function visit(node) {
   if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) variables.set(node.name.text, node.initializer);
   if (ts.isCallExpression(node) && node.expression.getText(file) === 'useEffect') {
     const effect = node.arguments[0];
     if (effect?.getText(file).includes('window.addEventListener("blur"')) windowLifecycle = effect;
+    if (effect?.getText(file).includes('if (weaponCountdown === null) return;')) countdownEffect = effect;
   }
   if (ts.isJsxAttribute(node) && node.name.getText(file) === 'onClick' && node.initializer && ts.isJsxExpression(node.initializer)) {
     const expression = node.initializer.expression;
@@ -230,13 +231,36 @@ test('the actual home toggle retries a stranded player without disabling music o
   assert.deepEqual(events, []);
 });
 
-test('the eight Resume edits leave the full historical game controller pinned', async () => {
+test('a second long iPhone switch even at countdown 1 waits for another tap before play', () => {
+  const h = host();
+  let step;
+  const state = {status: 'paused', weaponSource: 'standard'};
+  Object.assign(h.context, {
+    window: {setInterval(fn) { step = fn; }, clearInterval() {}},
+    audioReturnCount: () => 2, resumedAudioReturnRef: {current: 1},
+    stateRef: {current: state}, lastFrameRef: {current: 10}, setGame: () => {},
+    weaponCountdown: 1, weaponCountdownStep: 1000,
+  });
+  const cleanup = evaluate(countdownEffect, h.context)();
+  step();
+  assert.equal(state.status, 'paused');
+  assert.deepEqual(h.events.splice(0), ['countdown:null']);
+  h.tap(evaluate(variables.get('resumeWeaponSelection'), h.context));
+  assert.deepEqual(h.events.splice(0), ['session', 'new track', 'new effects', 'music', 'controls', 'countdown:3']);
+  step();
+  assert.equal(state.status, 'playing');
+  cleanup();
+});
+
+test('the nine Resume edits leave the full historical game controller pinned', async () => {
   const { assertPublishedRuntimePreserved } = await import('../../scripts/historicalRuntime.mjs');
   const check = candidate => assertPublishedRuntimePreserved('GamePage.tsx', candidate);
   check(source);
   const changed = source.replace('startEffects(true, renew)', 'startEffects(true, false)');
   assert.notEqual(changed, source);
   assert.throws(() => check(changed), /exact audio return change/);
+  const bypass = source.replace('audioReturnCount() !== resumedAudioReturnRef.current', 'false');
+  assert.throws(() => check(bypass), /exact audio return change/);
   const other = source.replace('setWeaponCountdown(3)', 'setWeaponCountdown(1)');
   assert.notEqual(other, source);
   assert.throws(() => check(other));
