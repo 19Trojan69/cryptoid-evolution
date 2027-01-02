@@ -388,10 +388,11 @@ test('a gesture-gated replacement gets its own inaudible request before the coun
   old.pause();
   const next = old.freshPausedPlayer();
   old.close();
+  next.audio.muted = true;
   let gesture = true, permitted = false;
   const calls = [];
   next.audio.play = () => {
-    calls.push([gesture, next.audioAuditSnapshot.musicGain]);
+    calls.push([gesture, next.audioAuditSnapshot.musicGain, next.audio.muted]);
     if (gesture) permitted = true;
     if (!permitted) return Promise.reject(Error('tap required on each new media element'));
     next.audio.paused = false;
@@ -405,8 +406,25 @@ test('a gesture-gated replacement gets its own inaudible request before the coun
   assert.equal(next.audio.paused, true);
   assert.equal(next.audio.currentTime, 17.45);
   assert.equal(await next.play(), true);
-  assert.deepEqual(calls, [[true, 0], [false, .4]]);
+  assert.deepEqual(calls, [[true, 0, false], [false, .4, false]]);
   next.close();
+});
+
+test('only enabled mission music clears an inherited element mute when starting the mixer', async t => {
+  const { Context } = audioHost(t);
+  Context.prototype.resume = async function () { this.state = 'running'; };
+  for (const [source, volume, expectedMute] of [
+    ['/audio/battle-orbit.mp3', 50, false], ['/audio/dreadnought-duel.mp3', 25, false],
+    ['/audio/battle-orbit.mp3', 0, true], ['/story/preview.mp3', 50, true],
+    ['/audio/light-the-void.mp3', 50, true], ['/audio/level-complete.mp3', 50, true],
+  ]) {
+    const track = new MusicPlayer(source, volume);
+    track.audio.muted = true;
+    assert.equal(await track.play(), true);
+    assert.equal(track.audio.muted, expectedMute, source);
+    assert.equal(track.audioAuditSnapshot.musicGain, volume / 100);
+    track.close();
+  }
 });
 
 test('a late or failed silent start cannot pause a running mission or move its position', async t => {

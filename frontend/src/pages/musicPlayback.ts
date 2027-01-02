@@ -285,18 +285,29 @@ export class MusicPlayer {
     try { this.audio.currentTime = attempt.position; } catch { /* Metadata may still be loading. */ }
   }
 
+  private get missionTrack() {
+    return this.source.startsWith('/audio/') && this.source !== '/audio/level-complete.mp3'
+      && this.source !== '/audio/light-the-void.mp3';
+  }
+
+  private playElement() {
+    // WebKit can leave the element muted even while its connected analyser
+    // reports samples. For enabled game music the mixer owns the output gain.
+    if (this.gain && this.missionTrack && this.volume > 0) this.audio.muted = false;
+    return this.audio.play();
+  }
+
   // A new element needs its own activation. A running AudioContext alone
   // doesn't grant permission for the first play() after the countdown.
   private primePausedTrack() {
-    if (this.priming || !this.pauseMuted || !this.audio.paused || !this.gain || this.volume <= 0 ||
-      !this.source.startsWith('/audio/') || this.source === '/audio/level-complete.mp3' || this.directHome) return;
+    if (this.priming || !this.pauseMuted || !this.audio.paused || !this.gain || this.volume <= 0 || !this.missionTrack) return;
     const attempt = this.priming = { position: this.audio.currentTime };
     const finish = () => this.finishPrime(attempt);
     try {
       this.gain.gain.value = 0;
       // Start inside the tap, behind the silent gain. No asynchronous
       // completion can pause a later playback, source or replacement.
-      void this.audio.play().then(finish, finish);
+      void this.playElement().then(finish, finish);
     } catch { finish(); }
   }
 
@@ -352,7 +363,7 @@ export class MusicPlayer {
       }
       // Start both while still inside the user gesture on mobile Safari.
       if (this.context) resume = this.clockHealth.resume(this.context);
-      const playback = this.audio.paused ? this.audio.play() : Promise.resolve();
+      const playback = this.audio.paused ? this.playElement() : Promise.resolve();
       await Promise.all([resume, playback]);
       // A pending play may resolve after mute, pause, route change or a track switch.
       if (this.closed || !this.wantsPlayback) { this.audio.pause(); return false; }
