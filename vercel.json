@@ -67,6 +67,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/testnet-resume-other-app-20270102": false,
       "codex/testnet-resume-countdown-audio-check-20270102": false,
       "codex/testnet-resume-effects-home-20270102": false,
       "codex/testnet-preview-native-retry-20270102": false,

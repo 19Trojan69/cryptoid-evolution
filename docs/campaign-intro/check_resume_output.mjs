@@ -34,19 +34,33 @@ function controls(file) {
 const game = controls('GamePage.tsx'), shop = controls('Shop.tsx');
 export const outputFixture = `
   import { GameAudio, takePrimedGameAudio } from '/src/pages/gameAudio';
-  import { MusicPlayer, audioReturnCount, recoverMediaSession } from '/src/pages/musicPlayback';
+  import { MusicPlayer, audioReturnCount, recoverMediaSession, takeHandoffGameMusic } from '/src/pages/musicPlayback';
   import { readEffectsVolume, readMusicVolume, MUSIC_STORAGE_KEY } from '/src/pages/musicPreferences';
   import { savePreference } from '/src/lib/browserStorage';
   import { ownerAudioDisabled } from '/src/pages/ownerAudioAudit';
   import { weaponResumeStepMs } from '/src/pages/weaponReloadTiming';
+  import { storyFadeMs } from '/src/pages/story/storyFades';
 
-  const stateRef = {current:{status:'paused', sector:1, weaponSource:'standard'}};
+  const stateRef = {current:{status:'paused', sector:1, weaponSource:'standard', encounter:'normal', effects:[]}};
   const soundRef = {current:null}, musicRef = {current:null}, bossSummaryRef = {current:null};
-  // Isolate effects with the soundtrack off. The Home test enables it separately.
-  const musicEnabled = false, weaponMenuOpen = false, weaponShopPaymentBusy = false, technicalPause = false;
+  // Keep the original effects-only case, then mount both outputs in a fresh document.
+  const musicEnabled = new URLSearchParams(location.search).has('mission');
+  const weaponMenuOpen = false, weaponShopPaymentBusy = false, technicalPause = false;
   const resumedAudioReturnRef = {current:audioReturnCount()}, lastFrameRef = {current:0};
   const useCallback = fn => fn, clearControls = () => {}, setTechnicalPause = () => {}, setWeaponMenuOpen = () => {};
-  const setGame = state => soundRef.current.setPaused(state.status !== 'playing');
+  const game = stateRef.current, storyRef = {current:null}, renewPausedMusicRef = {current:null};
+  const backgroundHiddenAtRef = {current:0}, slowFramesRef = {current:0}, saveCombatRef = {current:async () => {}};
+  const setSaveNotice = message => { throw Error(message); };
+  const completionMusicVisibleRef = {current:false}, fadeMusicAfterStoryRef = {current:false};
+  const regularMusicPositionRef = {current:0}, bossVictoryFinishedRef = {current:false}, bossVictoryPendingRef = {current:false};
+  const story = null, storyReturning = false, completionMusicVisible = false;
+  const hasCompletionMusic = false, bonusMusicEnding = false, hasBonusMusic = false;
+  const COMPLETION_MUSIC_SOURCE = '/audio/level-complete.mp3', BONUS_MUSIC_SOURCE = '/audio/bonus-orbit.mp3';
+  const applyTrack = ${game.effect('const desiredSource = game.status')};
+  const setGame = state => {
+    soundRef.current.setPaused(state.status !== 'playing');
+    if (musicEnabled) applyTrack();
+  };
   let weaponCountdown = null, weaponCountdownStep = 1000, cleanup;
   const setWeaponCountdownStep = value => weaponCountdownStep = value;
   const setWeaponCountdown = value => {
@@ -54,7 +68,9 @@ export const outputFixture = `
     weaponCountdown = value;
     cleanup = (${game.effect('if (weaponCountdown === null) return;')})();
   };
-  ${game.declarations('startEffects','unlockAudioForResume','resumeWeaponSelection')}
+  ${game.declarations('startEffects','unlockAudioForResume','resumeWeaponSelection','retryAudio')}
+  const retryAudioRef = {current:retryAudio}, startEffectsRef = {current:startEffects};
+  const rewardCardsRef = {current:[]}, keysRef = {current:new Set()};
 
   const homeMusicRef = {current:null}, musicEnabledRef = {current:true}, musicHandedOffRef = {current:false};
   let musicNeedsTap = false, closeSync;
@@ -83,16 +99,20 @@ export const outputFixture = `
     node.onclick = action;
     document.body.appendChild(node);
   };
-  let fxMeter, homeMeter, homeContext, hidden = false, previous;
+  let fxMeter, musicMeter, homeMeter, homeContext, hidden = false, previous;
   Object.defineProperties(document, {
     hidden: {get: () => hidden},
     visibilityState: {get: () => hidden ? 'hidden' : 'visible'},
   });
+  const closeMusic = musicEnabled && (${game.effect('const finishVictoryMusic =')})();
+  const closeLifecycle = musicEnabled && (${game.effect('const pauseAfterBackground =')})();
   const api = window.signals = {
     hide() {
       previous = soundRef.current.context;
-      stateRef.current.status = 'paused';
-      soundRef.current.setPaused(true);
+      if (!musicEnabled) {
+        stateRef.current.status = 'paused';
+        soundRef.current.setPaused(true);
+      }
       hidden = true;
       document.dispatchEvent(new Event('visibilitychange'));
       window.dispatchEvent(new Event('pagehide'));
@@ -107,6 +127,21 @@ export const outputFixture = `
     get renewed() { return soundRef.current.context !== previous; },
     get ready() { return soundRef.current?.running && soundRef.current.samples.has('shot-single'); },
     get silent() { return fxMeter() === 0 && !soundRef.current.activeVoiceCount; },
+    get musicSilent() { return musicMeter() === 0; },
+    async missionSignal() {
+      const player = musicRef.current, start = player.audio.currentTime, clock = player.renderTime;
+      const end = performance.now() + 7000;
+      let musicPeak = 0;
+      while (performance.now() < end) {
+        musicPeak = Math.max(musicPeak, musicMeter());
+        if (musicPeak > .00001 && player.audio.currentTime > start + .4) break;
+        await new Promise(resolve => setTimeout(resolve, 20));
+      }
+      return { musicPeak, mediaAdvance: player.audio.currentTime - start,
+        renderAdvance: player.renderTime - clock,
+        playing: player.playing && !player.audio.muted && !player.audio.error,
+        laserPeak: await this.shot() };
+    },
     get home() { return homeMusicRef.current; },
     get tap() { return musicNeedsTap; },
     async shot() {
@@ -128,11 +163,22 @@ export const outputFixture = `
       }
       return peak;
     },
-    close() { cleanup?.(); closeSync?.(); homeMusicRef.current?.close(); homeContext?.close(); }
+    close() {
+      cleanup?.(); closeSync?.(); homeMusicRef.current?.close(); homeContext?.close();
+      if (musicEnabled) { closeLifecycle(); closeMusic(); soundRef.current.close(); }
+    }
   };
+  if (musicEnabled) button('Launch', () => {
+    stateRef.current.status = 'playing';
+    void startEffects();
+    setGame(stateRef.current);
+    fxMeter = meter(soundRef.current.context, soundRef.current.effectsBus);
+    musicMeter = meter(musicRef.current.context, musicRef.current.gain);
+  });
   button('Resume', () => {
     resumeWeaponSelection();
     fxMeter = meter(soundRef.current.context, soundRef.current.effectsBus);
+    if (musicEnabled) musicMeter = meter(musicRef.current.context, musicRef.current.gain);
   });
   button('Home', () => {
     soundRef.current.close();
@@ -192,5 +238,76 @@ export async function checkResumeOutput(page, origin, engine, result) {
     assert.ok(values.homePeak > .00001, 'Missing signal in the native home media stream');
   }
   await page.evaluate(() => signals.close());
+  await checkOtherApp(page, origin, values, result.errors);
   assert.deepEqual(result.errors, []);
+}
+
+// Keep the game document alive. A separate context navigates between local
+// documents, briefly using its own audio output before navigating away.
+async function checkOtherApp(page, origin, values, errors) {
+  const probe = values.navigation = { returns: [] };
+  await page.goto(origin + '/opening?output=1&mission=1');
+  const missionUrl = page.url();
+  const resume = async () => {
+    await page.getByRole('button', { name: 'Resume', exact: true }).click();
+    // No other input to the game before checking both signals.
+    await page.waitForTimeout(500);
+    assert.ok(await page.evaluate(() => signals.state === 'paused' && signals.silent && signals.musicSilent),
+      'Unexpected signal in Resume countdown');
+    await page.waitForFunction(() => signals.state === 'playing' && signals.ready, null, {timeout: 15000});
+    return page.evaluate(() => signals.missionSignal());
+  };
+  const checkSignal = signal => {
+    assert.ok(signal.playing && signal.mediaAdvance > .4 && signal.renderAdvance > 0 && signal.musicPeak > .00001,
+      'Missing mission music after countdown: ' + JSON.stringify(signal));
+    assert.ok(signal.laserPeak > .00001, 'Missing laser with mission music enabled');
+  };
+  await page.getByRole('button', { name: 'Launch', exact: true }).click();
+  await page.waitForFunction(() => signals.ready && signals.state === 'playing', null, {timeout: 15000});
+  probe.before = await page.evaluate(() => signals.missionSignal());
+  checkSignal(probe.before);
+  const otherApp = await page.context().browser().newContext();
+  try {
+    await otherApp.route('**/*', route => {
+      const request = route.request(), url = new URL(request.url());
+      if (request.method() !== 'GET' || url.origin !== origin || !/^\/other-app\/[123]$/.test(url.pathname)) {
+        errors.push('Unexpected request in the second application');
+        return route.abort();
+      }
+      const step = Number(url.pathname.at(-1));
+      const body = '<!doctype html><title>Page ' + step + '</title><h1>Page ' + step + '</h1>' +
+        '<link rel="icon" href="data:,">' +
+        (step === 2 ? '<button onclick="const c=window.output=new AudioContext(),o=c.createOscillator(),g=c.createGain();g.gain.value=.005;o.connect(g).connect(c.destination);o.start();c.resume()">Audio</button>' : '');
+      return route.fulfill({ contentType: 'text/html', body });
+    });
+    for (let i = 0; i < 2; i++) {
+      await page.evaluate(() => signals.hide());
+      const other = await otherApp.newPage();
+      other.on('pageerror', error => errors.push(error.message));
+      await other.bringToFront();
+      for (const step of [1, 2, 3]) {
+        await other.goto(origin + '/other-app/' + step);
+        assert.equal(await other.title(), 'Page ' + step);
+        if (step === 2) {
+          await other.getByRole('button', {name:'Audio'}).click();
+          await other.waitForFunction(() => window.output?.currentTime > .4, null, {timeout: 10000});
+        }
+      }
+      await other.goBack();
+      assert.equal(await other.title(), 'Page 2');
+      await other.waitForTimeout(i === 0 ? 3500 : 30000);
+      await other.close();
+      await page.bringToFront();
+      assert.equal(page.url(), missionUrl);
+      await page.evaluate(() => signals.show());
+      assert.equal(await page.evaluate(() => signals.state), 'paused');
+      const signal = await resume();
+      probe.returns.push(signal);
+      assert.ok(await page.evaluate(() => signals.renewed));
+      checkSignal(signal);
+    }
+    await page.evaluate(() => signals.close());
+  } finally {
+    await otherApp.close();
+  }
 }

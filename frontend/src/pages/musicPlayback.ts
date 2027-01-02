@@ -19,31 +19,55 @@ let sessionRecoveryPending = false;
 // reclaimed the session by the time the home player is mounted.
 let hiddenSince: number | null = null;
 let longReturns = 0;
+// Some web views briefly report visible during an interruption. Keep short
+// hidden slices together until the next real interaction with this page.
+let pendingHiddenMs = 0;
 const hideAudio = () => {
   sessionRecoveryPending = true;
   if (typeof navigator !== 'undefined' && /iPhone|iPad|iPod/.test(navigator.userAgent)) hiddenSince ??= Date.now();
 };
 const showAudio = () => {
   if (hiddenSince === null || typeof document === 'undefined' || document.hidden || document.visibilityState === 'hidden') return;
-  if (Date.now() - hiddenSince >= 3000) longReturns++;
+  pendingHiddenMs += Math.max(0, Date.now() - hiddenSince);
+  if (pendingHiddenMs >= 3000) {
+    longReturns++;
+    pendingHiddenMs = 0;
+  }
   hiddenSince = null;
 };
-export const audioReturnCount = () => longReturns;
+const endInterruption = () => {
+  if (typeof document === 'undefined' || document.hidden || document.visibilityState === 'hidden') return;
+  // An embedded browser may never send the matching pageshow.
+  showAudio();
+  pendingHiddenMs = 0;
+};
+export const audioReturnCount = (resumeTap = false) => {
+  if (resumeTap) endInterruption();
+  return longReturns;
+};
 if (typeof window !== 'undefined') {
   window.addEventListener?.('pagehide', hideAudio);
   window.addEventListener?.('pageshow', showAudio);
+  window.addEventListener?.('focus', showAudio);
 }
-if (typeof document !== 'undefined') document.addEventListener?.('visibilitychange', () => {
-  if (document.hidden || document.visibilityState === 'hidden') hideAudio();
-  else showAudio();
-});
+if (typeof document !== 'undefined') {
+  document.addEventListener?.('visibilitychange', () => {
+    if (document.hidden || document.visibilityState === 'hidden') hideAudio();
+    else showAudio();
+  });
+  document.addEventListener?.('pointerdown', endInterruption, true);
+  document.addEventListener?.('keydown', endInterruption, true);
+}
 
-export function recoverMediaSession() {
+export function recoverMediaSession(resumeTap = false) {
   if (!sessionRecoveryPending) return;
   try {
     if (typeof navigator === 'undefined' || typeof document === 'undefined'
       || document.hidden || document.visibilityState === 'hidden'
-      || !navigator.userActivation?.isActive || !/iPhone|iPad|iPod/.test(navigator.userAgent)) return;
+      || !/iPhone|iPad|iPod/.test(navigator.userAgent)) return;
+    // The Pi web view may not expose userActivation. Only the visible
+    // Resume handler can vouch for a tap when this API is absent.
+    if (!(navigator.userActivation?.isActive ?? resumeTap)) return;
     const session = (navigator as Navigator & { audioSession?: MediaSessionHost }).audioSession;
     // The preference can survive another interruption even when the output
     // doesn't. Renew only our own prior request. Leave host-selected modes alone.
@@ -75,6 +99,7 @@ export class MusicPlayer {
   private pauseMuted = false;
   private playRequest: Promise<boolean> | null = null;
   private playbackEpoch = 0;
+  private priming: { position: number } | null = null;
   private endProgress: { position: number; atMs: number } | null = null;
 
   constructor(src: string, volume: number, options?: { directPreview: boolean }) {
@@ -175,7 +200,7 @@ export class MusicPlayer {
 
   get currentSource() { return this.source; }
   get renderTime() { return this.context?.currentTime; }
-  get playing() { return !this.closed && !this.audio.paused && (!this.context || (this.graphReady && this.context.state === "running")); }
+  get playing() { return !this.closed && !this.priming && !this.audio.paused && (!this.context || (this.graphReady && this.context.state === "running")); }
   // The narration's existing frame loop can see a moving HTML clock even
   // when Web Audio has stopped rendering. No separate polling loop.
   outputStalled() {
@@ -212,6 +237,7 @@ export class MusicPlayer {
   // and the existing AudioContext/GainNode. A new Audio() here would need a fresh gesture.
   setSource(src: string, resumeAt = 0) {
     if (this.closed || this.source === src) return;
+    this.priming = null;
     noteAudioEvent('music-source-switch');
     this.playbackEpoch++; this.playRequest = null;
     this.endProgress = null;
@@ -252,9 +278,29 @@ export class MusicPlayer {
     return this.unlock();
   }
 
-  // Resume the existing graph during the Resume gesture without starting the
-  // paused media element. The countdown/account request can finish afterwards.
-  async unlock(restartPausedGraph = false): Promise<boolean> {
+  private finishPrime(attempt = this.priming) {
+    if (!attempt || attempt !== this.priming) return;
+    this.priming = null;
+    this.audio.pause();
+    try { this.audio.currentTime = attempt.position; } catch { /* Metadata may still be loading. */ }
+  }
+
+  // A new element needs its own activation. A running AudioContext alone
+  // doesn't grant permission for the first play() after the countdown.
+  private primePausedTrack() {
+    if (this.priming || !this.pauseMuted || !this.audio.paused || !this.gain || this.volume <= 0 ||
+      !this.source.startsWith('/audio/') || this.source === '/audio/level-complete.mp3' || this.directHome) return;
+    const attempt = this.priming = { position: this.audio.currentTime };
+    const finish = () => this.finishPrime(attempt);
+    try {
+      this.gain.gain.value = 0;
+      // Start inside the tap, behind the silent gain. No asynchronous
+      // completion can pause a later playback, source or replacement.
+      void this.audio.play().then(finish, finish);
+    } catch { finish(); }
+  }
+
+  async unlock(restartPausedGraph = false, primeMission = false): Promise<boolean> {
     const auditEvent = captureAudioAuditEvents();
     if (ownerAudioDisabled()) { noteAudioEvent('music-blocked'); return false; }
     auditEvent('music-unlock-request');
@@ -262,7 +308,11 @@ export class MusicPlayer {
     try {
       if (this.volume > 0 || this.source.startsWith('/story/')) recoverMediaSession();
       if (!this.prepare()) { auditEvent('music-unlock-failed'); return false; }
-      if (this.context) await this.clockHealth.resume(this.context, restartPausedGraph && this.audio.paused);
+      if (this.context) {
+        const resume = this.clockHealth.resume(this.context, restartPausedGraph && this.audio.paused);
+        if (primeMission && restartPausedGraph) this.primePausedTrack();
+        await resume;
+      }
       const ready = !this.closed && (!this.context || this.context.state === "running");
       auditEvent(ready ? 'music-unlock-ok' : 'music-unlock-failed');
       return ready;
@@ -273,6 +323,7 @@ export class MusicPlayer {
   }
 
   play(): Promise<boolean> {
+    this.finishPrime();
     if (this.context && this.clockHealth.blocked) this.clockHealth.observe(this.context);
     // A later genuine gesture must still retry an initial autoplay request.
     // Coalesce only the diagnosed/pending frozen-graph recovery path.
@@ -319,6 +370,7 @@ export class MusicPlayer {
   }
 
   pause() {
+    this.finishPrime();
     // A replacement player shares the page's audio session. After a confirmed
     // clock stall, let the next visible playback gesture renew it once.
     if (this.wantsPlayback && this.clockHealth.frozen && requestedSession) sessionRecoveryPending = true;
@@ -336,6 +388,7 @@ export class MusicPlayer {
 
   close() {
     if (this.closed) return;
+    this.priming = null;
     this.closed = true;
     this.graphReady = false;
     this.endProgress = null;

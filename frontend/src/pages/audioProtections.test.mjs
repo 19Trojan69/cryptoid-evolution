@@ -343,3 +343,127 @@ test('long iPhone returns survive game-to-home navigation, duplicate lifecycle e
   cycle(60000);
   assert.equal(m.audioReturnCount(), 2);
 });
+
+test('one visible Resume after several interrupted pages recovers even without userActivation', async t => {
+  const page = Object.assign(new EventTarget(), { hidden: false, visibilityState: 'visible' });
+  const host = { userAgent: 'iPhone', audioSession: {type: 'auto'} };
+  for (const [key, value] of Object.entries({ navigator: host, document: page, window: new EventTarget() })) {
+    const previous = Object.getOwnPropertyDescriptor(globalThis, key);
+    Object.defineProperty(globalThis, key, { configurable: true, value });
+    t.after(() => previous ? Object.defineProperty(globalThis, key, previous) : delete globalThis[key]);
+  }
+  let now = 100;
+  t.mock.method(Date, 'now', () => now);
+  const m = await import('./musicPlayback.ts?other-app-navigation');
+  const step = (ms, lastEvent) => {
+    window.dispatchEvent(new Event('pagehide'));
+    now += ms;
+    if (lastEvent) window.dispatchEvent(new Event(lastEvent));
+  };
+  step(1900, 'pageshow');
+  page.dispatchEvent(new Event('pointerdown'));
+  step(1800, 'focus');
+  assert.equal(m.audioReturnCount(), 0, 'unrelated quick switches stay separate');
+  step(1500, 'pageshow');
+  assert.equal(m.audioReturnCount(), 1);
+  m.recoverMediaSession();
+  assert.equal(host.audioSession.type, 'auto', 'return events do not guess an activation');
+  m.recoverMediaSession(true);
+  assert.equal(host.audioSession.type, 'playback');
+  step(4500, null);
+  assert.equal(m.audioReturnCount(true), 2, 'Resume covers a missing pageshow');
+  window.dispatchEvent(new Event('pageshow'));
+  assert.equal(m.audioReturnCount(), 2);
+  host.userActivation = { isActive: false };
+  host.audioSession.type = 'auto';
+  m.recoverMediaSession(true);
+  assert.equal(host.audioSession.type, 'auto', 'do not override an explicit inactive state');
+});
+
+test('a gesture-gated replacement gets its own inaudible request before the countdown', async t => {
+  const { Context } = audioHost(t);
+  Context.prototype.resume = async function () { this.state = 'running'; };
+  const old = new MusicPlayer('/audio/battle-orbit.mp3', 40);
+  old.audio.currentTime = 17.45;
+  old.pause();
+  const next = old.freshPausedPlayer();
+  old.close();
+  let gesture = true, permitted = false;
+  const calls = [];
+  next.audio.play = () => {
+    calls.push([gesture, next.audioAuditSnapshot.musicGain]);
+    if (gesture) permitted = true;
+    if (!permitted) return Promise.reject(Error('tap required on each new media element'));
+    next.audio.paused = false;
+    next.audio.currentTime += .06;
+    return Promise.resolve();
+  };
+  const promise = next.unlock(true, true);
+  gesture = false;
+  assert.equal(next.playing, false);
+  assert.equal(await promise, true);
+  assert.equal(next.audio.paused, true);
+  assert.equal(next.audio.currentTime, 17.45);
+  assert.equal(await next.play(), true);
+  assert.deepEqual(calls, [[true, 0], [false, .4]]);
+  next.close();
+});
+
+test('a late or failed silent start cannot pause a running mission or move its position', async t => {
+  const {Context} = audioHost(t);
+  Context.prototype.resume = async function () { this.state = 'running'; };
+  for (const response of ['rejected','late','throw']) {
+    const music = new MusicPlayer('/audio/battle-orbit.mp3', 50);
+    music.pause(); music.audio.currentTime = 42;
+    const pending = Promise.withResolvers();
+    let count = 0;
+    music.audio.play = () => {
+      if (++count === 1) {
+        if (response === 'throw') throw Error('unavailable');
+        if (response === 'rejected') return Promise.reject(Error('interrupted'));
+        music.audio.paused = false;
+        return pending.promise;
+      }
+      music.audio.paused = false;
+      return Promise.resolve();
+    };
+    await music.unlock(true, true);
+    assert.equal(await music.play(), true);
+    music.audio.currentTime = 43;
+    pending.resolve();
+    await nextTurn();
+    assert.equal(music.playing, true);
+    assert.equal(music.audio.currentTime, 43);
+    music.close();
+  }
+});
+
+test('effects start their render clock on Resume with one silent frame and no game voice', async t => {
+  const { Context } = audioHost(t);
+  let inTap = false;
+  const frames = [];
+  Context.prototype.resume = async function () { this.state = 'running'; };
+  Context.prototype.createBuffer = function (channels, size) {
+    return { length:size, samples:new Float32Array(size), copyToChannel() {} };
+  };
+  Context.prototype.createBufferSource = function () {
+    return {connect() {},disconnect() {},start() {
+      frames.push([inTap,this.buffer.length,this.buffer.samples[0]]);
+      this.onended?.();
+    }};
+  };
+  const effects = new GameAudio();
+  effects.setPaused(true);
+  effects.setEffectsVolume(35);
+  inTap = true;
+  const request = effects.start(true, true);
+  inTap = false;
+  assert.equal(await request, true);
+  effects.play('laser');
+  assert.equal(effects.activeVoiceCount, 0);
+  assert.deepEqual(frames, [[true,1,0]]);
+  effects.setEffectsVolume(0);
+  await effects.start(true, true);
+  assert.equal(frames.length, 1);
+  effects.close();
+});
