@@ -61,6 +61,7 @@ export class MusicPlayer {
   readonly audio: HTMLAudioElement;
   readonly directPreview: boolean;
   private readonly createdAtReturn = longReturns;
+  private stalledHome = false;
   private context: AudioContext | null = null;
   private gain: GainNode | null = null;
   private mediaSource: MediaElementAudioSourceNode | null = null;
@@ -90,7 +91,19 @@ export class MusicPlayer {
   // After a long iOS background interval, route only home music straight
   // to the media element. A later handoff to the game still uses its mixer.
   private get directHome() { return this.createdAtReturn > 0 && this.source === '/audio/light-the-void.mp3'; }
-  get homeNeedsRenewal() { return this.source === '/audio/light-the-void.mp3' && this.createdAtReturn !== longReturns; }
+  get homeNeedsRenewal() { return this.source === '/audio/light-the-void.mp3' && (this.createdAtReturn !== longReturns || this.stalledHome); }
+
+  // Sample only from the existing home status timer. A native element can
+  // report playing forever at the same decoded sample after an interruption.
+  checkHomeProgress(now: number) {
+    if (!this.directHome || this.homeNeedsRenewal) return;
+    if (!this.playing || this.audio.ended || this.volume <= 0 || this.audio.seeking ||
+        this.audio.readyState < 2 || document.hidden) { this.endProgress = null; return; }
+    if (!this.waitingForEnd(now, 3200)) {
+      this.stalledHome = true;
+      this.pause();
+    }
+  }
 
   freshPausedPlayer() {
     if (this.closed || !this.audio.paused || ownerAudioDisabled()) return null;
@@ -176,7 +189,7 @@ export class MusicPlayer {
   // The caller supplies active simulation time, so a menu/background pause
   // never consumes the grace period. A host can report playing forever while
   // media time is frozen; that must not hold a completed game transition open.
-  waitingForEnd(activeMs: number) {
+  waitingForEnd(activeMs: number, timeoutMs = 2000) {
     if (!this.playing || this.audio.ended) { this.endProgress = null; return false; }
     const position = this.audio.currentTime;
     if (!Number.isFinite(position) || !Number.isFinite(activeMs)) return false;
@@ -184,7 +197,7 @@ export class MusicPlayer {
     else if (activeMs < this.endProgress.atMs || position !== this.endProgress.position) {
       this.endProgress.position = position; this.endProgress.atMs = activeMs;
     }
-    return activeMs - this.endProgress.atMs < 2000;
+    return activeMs - this.endProgress.atMs < timeoutMs;
   }
   get audioAuditSnapshot() {
     const musicTrack = this.source === '/audio/battle-orbit.mp3' ? 'normal' : this.source === '/audio/dreadnought-duel.mp3' ? 'boss'

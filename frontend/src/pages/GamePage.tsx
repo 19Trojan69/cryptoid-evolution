@@ -762,6 +762,9 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
     const timer = window.setInterval(() => {
       if (bossSummaryRef.current && !bossSummaryRef.current.accepted) { setWeaponCountdown(null); return; }
       if (document.visibilityState === 'hidden') { setWeaponCountdownStep(1000); setWeaponCountdown(3); return; }
+      // Another long iOS switch invalidated the tap that began this countdown.
+      // Leave the paused mission in place until the next visible Resume.
+      if (audioReturnCount() !== resumedAudioReturnRef.current) { setWeaponCountdown(null); return; }
       if (weaponCountdown > 1) setWeaponCountdown(weaponCountdown - 1);
       else { clearControls(); lastFrameRef.current = 0; setWeaponCountdown(null); stateRef.current.status = 'playing'; setGame({ ...stateRef.current }); }
     }, weaponCountdownStep);

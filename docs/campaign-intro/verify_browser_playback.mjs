@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { browserLaunchOptions } from '../../frontend/scripts/localization-browser-aggregate.mjs';
+import { outputFixture, checkResumeOutput } from './check_resume_output.mjs';
 
 const frontend = path.resolve(import.meta.dirname, '../../frontend');
 const require = createRequire(path.join(frontend, 'package.json'));
@@ -47,8 +48,11 @@ const server = await createServer({
     resolveId(id) {
       if (id === '/@opening.tsx') return '\0opening.tsx';
       if (id === '/@preview-return.tsx') return '\0preview-return.tsx';
+      if (id === '/@resume-output.tsx') return '\0resume-output.tsx';
     },
     async load(id) {
+      if (id === '\0resume-output.tsx') return (await transformWithEsbuild(outputFixture, 'resume-output.tsx',
+        { loader: 'tsx', jsx: 'automatic' })).code;
       if (id === '\0preview-return.tsx') return (await transformWithEsbuild(returnFixture, 'preview-return.tsx',
         { loader: 'tsx', jsx: 'automatic' })).code;
       if (id === '\0opening.tsx') return (await transformWithEsbuild(fixture, 'opening.tsx',
@@ -56,7 +60,7 @@ const server = await createServer({
     },
     configureServer(vite) {
       vite.middlewares.use('/opening', async (request, response) => {
-        const module = request.url.includes('retry=1') ? 'preview-return' : 'opening';
+        const module = request.url.includes('output=1') ? 'resume-output' : request.url.includes('retry=1') ? 'preview-return' : 'opening';
         response.setHeader('Content-Type', 'text/html');
         response.end(await vite.transformIndexHtml('/opening',
           '<!doctype html><html><head><meta charset="utf-8"></head><body><div id="root"></div>' +
@@ -136,10 +140,12 @@ async function play(engine, type, origin) {
     const page = await browser.newPage({ locale: 'de', viewport: { width: 390, height: 844 } });
     page.on('pageerror', error => entry.errors.push(error.message));
     page.on('response', r => { if (r.url() === origin + media) entry.responses.push(r.status()); });
+    let checkingOutput = false;
     await page.route('**/*', route => {
       const request = route.request(), url = new URL(request.url());
       if (url.origin === origin && ['GET', 'HEAD'].includes(request.method())
-        && !url.pathname.startsWith('/api/') && (!url.pathname.endsWith('.mp3') || url.pathname === media))
+        && !url.pathname.startsWith('/api/') && (!url.pathname.endsWith('.mp3') || url.pathname === media
+          || (checkingOutput && /^\/audio\/[a-z0-9-]+\.mp3$/.test(url.pathname))))
         return route.continue();
       entry.errors.push('Unexpected request outside the local preview');
       return route.abort();
@@ -168,12 +174,16 @@ async function play(engine, type, origin) {
     }
     check(entry);
     await checkReturns(page, origin, entry);
+    checkingOutput = true;
+    await page.addInitScript(() => Object.defineProperty(navigator, 'userAgent', {value: 'iPhone ' + navigator.userAgent}));
+    await checkResumeOutput(page, origin, engine, entry);
     entry.passed = true;
   } catch (error) {
     entry.failure = error.message;
+    if (entry.output) console.error(error.stack, entry.errors);
   } finally {
     await browser?.close();
-    console.log(JSON.stringify({ engine, passed: entry.passed, cues: entry.cues?.length, returns: entry.returns, failure: entry.failure }));
+    console.log(JSON.stringify({ engine, passed: entry.passed, cues: entry.cues?.length, returns: entry.returns, output: entry.output, failure: entry.failure }));
   }
 }
 

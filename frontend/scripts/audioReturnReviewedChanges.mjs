@@ -1,6 +1,10 @@
 // Reconstruct the controller at 21e0a78a before the existing whole-file
-// comparisons. Only these eight literal audio edits may be removed.
+// comparisons. Only these nine literal audio edits may be removed.
 const edits = [
+  {
+    "before": "",
+    "after": "      // Another long iOS switch invalidated the tap that began this countdown.\n      // Leave the paused mission in place until the next visible Resume.\n      if (audioReturnCount() !== resumedAudioReturnRef.current) { setWeaponCountdown(null); return; }\n"
+  },
   {
     "before": "import { MusicPlayer, takeHandoffGameMusic } from \"./musicPlayback\";\n",
     "after": "import { audioReturnCount, MusicPlayer, recoverMediaSession, takeHandoffGameMusic } from \"./musicPlayback\";\n"
