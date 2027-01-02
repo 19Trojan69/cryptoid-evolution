@@ -131,25 +131,35 @@ export const outputFixture = `
     async missionSignal() {
       const player = musicRef.current, start = player.audio.currentTime, clock = player.renderTime;
       const end = performance.now() + 7000;
-      let musicPeak = 0;
+      let musicPeak = 0, sustained = 0;
+      // The decoder can jump ahead while the output device is still starting.
+      // Require actual rendering and measure again while firing the first shot.
+      const active = () => player.playing && !player.audio.muted && !player.audio.error;
       while (performance.now() < end) {
-        musicPeak = Math.max(musicPeak, musicMeter());
-        if (musicPeak > .00001 && player.audio.currentTime > start + .4) break;
+        const level = musicMeter();
+        musicPeak = Math.max(musicPeak, level);
+        if (active() && level > .00001 && player.audio.currentTime > start + .4 &&
+            player.renderTime > clock + .4) break;
         await new Promise(resolve => setTimeout(resolve, 20));
       }
+      const playing = active(), atShot = player.renderTime;
+      const laserPeak = await this.shot(() => {
+        if (player.renderTime > atShot + .25) sustained = Math.max(sustained, musicMeter());
+      });
       return { musicPeak, mediaAdvance: player.audio.currentTime - start,
-        renderAdvance: player.renderTime - clock,
-        playing: player.playing && !player.audio.muted && !player.audio.error,
-        laserPeak: await this.shot() };
+        renderAdvance: player.renderTime - clock, sustained, laserPeak,
+        playing: playing && active(), paused:player.audio.paused, muted:player.audio.muted,
+        state:player.context?.state, mediaError:player.audio.error?.code, ready:player.audio.readyState };
     },
     get home() { return homeMusicRef.current; },
     get tap() { return musicNeedsTap; },
-    async shot() {
+    async shot(sample) {
       let peak = 0;
       soundRef.current.play('laser');
       const end = performance.now() + 700;
       while (performance.now() < end) {
         peak = Math.max(peak, fxMeter());
+        sample?.();
         await new Promise(resolve => setTimeout(resolve, 12));
       }
       return peak;
@@ -258,14 +268,13 @@ async function checkOtherApp(page, origin, values, errors) {
     return page.evaluate(() => signals.missionSignal());
   };
   const checkSignal = signal => {
-    assert.ok(signal.playing && signal.mediaAdvance > .4 && signal.renderAdvance > 0 && signal.musicPeak > .00001,
-      'Missing mission music after countdown: ' + JSON.stringify(signal));
+    assert.ok(signal.playing && signal.mediaAdvance > .4 && signal.renderAdvance > .4 &&
+      signal.musicPeak > .00001 && signal.sustained > .00001, 'Missing mission music: ' + JSON.stringify(signal));
     assert.ok(signal.laserPeak > .00001, 'Missing laser with mission music enabled');
   };
   await page.getByRole('button', { name: 'Launch', exact: true }).click();
   await page.waitForFunction(() => signals.ready && signals.state === 'playing', null, {timeout: 15000});
   probe.before = await page.evaluate(() => signals.missionSignal());
-  checkSignal(probe.before);
   const otherApp = await page.context().browser().newContext();
   try {
     await otherApp.route('**/*', route => {
@@ -304,8 +313,9 @@ async function checkOtherApp(page, origin, values, errors) {
       const signal = await resume();
       probe.returns.push(signal);
       assert.ok(await page.evaluate(() => signals.renewed));
-      checkSignal(signal);
     }
+    checkSignal(probe.before);
+    for (const signal of probe.returns) checkSignal(signal);
     await page.evaluate(() => signals.close());
   } finally {
     await otherApp.close();
