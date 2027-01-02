@@ -67,6 +67,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/testnet-preview-native-retry-20270102": false,
       "codex/testnet-ios-preview-return-20270101": false,
       "codex/testnet-intro-pause-20270101": false,
       "codex/testnet-campaign-intro-20261231": false,

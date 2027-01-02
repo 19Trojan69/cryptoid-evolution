@@ -12,6 +12,21 @@ const require = createRequire(path.join(frontend, 'package.json'));
 const { chromium, webkit } = require('playwright');
 const { createServer, transformWithEsbuild } = await import(pathToFileURL(require.resolve('vite')));
 const fixture = await readFile(new URL('../slate-block01-20261212/browser-fixture.tsx', import.meta.url), 'utf8');
+// Separate, local-only mount of the real Admin controls. Use the iPhone
+// branch with synthetic lifecycle events but real browser media and clicks.
+const returnFixture = `
+  import { createRoot } from 'react-dom/client';
+  import AdminStoryScenes from '/src/pages/AdminStoryScenes';
+  import { MusicPlayer } from '/src/pages/musicPlayback';
+  Object.defineProperty(navigator, 'userAgent', { value: 'iPhone ' + navigator.userAgent });
+  const players = window.previewPlayers = [];
+  const play = MusicPlayer.prototype.play;
+  MusicPlayer.prototype.play = function () {
+    players.push(this);
+    return play.call(this);
+  };
+  createRoot(document.getElementById('root')).render(<AdminStoryScenes onStartPreview={() => {}} />);
+`;
 const media = '/story/campaign-intro-phrased-v5.mp3';
 const duration = 67.92;
 const expected = require('./src/pages/story/subtitles/de.json').campaign;
@@ -29,17 +44,23 @@ const server = await createServer({
   server: { host: '127.0.0.1', port: 0 },
   plugins: [{
     name: 'campaign-opening-check',
-    resolveId(id) { if (id === '/@opening.tsx') return '\0opening.tsx'; },
+    resolveId(id) {
+      if (id === '/@opening.tsx') return '\0opening.tsx';
+      if (id === '/@preview-return.tsx') return '\0preview-return.tsx';
+    },
     async load(id) {
+      if (id === '\0preview-return.tsx') return (await transformWithEsbuild(returnFixture, 'preview-return.tsx',
+        { loader: 'tsx', jsx: 'automatic' })).code;
       if (id === '\0opening.tsx') return (await transformWithEsbuild(fixture, 'opening.tsx',
         { loader: 'tsx', jsx: 'automatic' })).code;
     },
     configureServer(vite) {
-      vite.middlewares.use('/opening', async (_req, response) => {
+      vite.middlewares.use('/opening', async (request, response) => {
+        const module = request.url.includes('retry=1') ? 'preview-return' : 'opening';
         response.setHeader('Content-Type', 'text/html');
         response.end(await vite.transformIndexHtml('/opening',
           '<!doctype html><html><head><meta charset="utf-8"></head><body><div id="root"></div>' +
-          '<script type="module" src="/@opening.tsx"></script></body></html>'));
+          '<script type="module" src="/@' + module + '.tsx"></script></body></html>'));
       });
     },
   }],
@@ -62,6 +83,47 @@ function check(entry) {
   const times = events.filter(e => e.type === 'timeupdate').map(e => e.mediaTime);
   assert.ok(times.length > 10 && times.every((t, i) => !i || t >= times[i - 1]));
   assert.ok(captureClosed && cleanup.unmountedObserved && cleanup.playerCloseReturned && !cleanup.error);
+}
+
+async function checkReturns(page, origin, entry) {
+  await page.goto(origin + '/opening?retry=1');
+  await page.locator('.admin-story-scene').first().click();
+  await page.waitForFunction(() => window.previewPlayers[0]?.audio.currentTime >= 4);
+  entry.returns = [];
+  const retry = page.locator('.story-briefing-audio');
+  for (let i = 1; i <= 3; i++) {
+    const held = await page.evaluate(() => {
+      window.dispatchEvent(new Event('pagehide'));
+      return window.previewPlayers.at(-1).audio.currentTime;
+    });
+    await page.waitForTimeout(3300);
+    await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+    await retry.waitFor({ state: 'visible', timeout: 5000 });
+    assert.equal(await page.evaluate(() => window.previewPlayers.length), i);
+    await retry.click();
+    await page.waitForFunction(n => window.previewPlayers[n]?.playing && window.previewPlayers[n].audio.readyState >= 2 && !window.previewPlayers[n].audio.seeking,
+      i, { timeout: 12000 });
+    const start = await page.evaluate(() => window.previewPlayers.at(-1).audio.currentTime);
+    // The pre-switch decoded buffer may lead the visible position by about one second.
+    assert.ok(start >= held - 1.6 && start <= held + 1, JSON.stringify({ held, start }));
+    await page.waitForFunction(t => window.previewPlayers.at(-1).audio.currentTime >= t + 4,
+      start, { timeout: 12000 });
+    const result = await page.evaluate(() => {
+      const p = window.previewPlayers.at(-1);
+      return { direct: p.directPreview, unbound: p.renderTime === undefined,
+        position: p.audio.currentTime, muted: p.audio.muted, rate: p.audio.playbackRate,
+        error: p.audio.error?.code, live: window.previewPlayers.filter(t => !t.audio.paused).length };
+    });
+    entry.returns.push({ held, start, ...result });
+    assert.ok(result.direct && result.unbound && !result.muted && !result.error);
+    assert.equal(result.live, 1);
+    assert.equal(result.rate, 1);
+    assert.equal(await retry.count(), 0);
+  }
+  await page.locator('.story-briefing-skip').click();
+  await page.locator('.admin-story-preview').waitFor({ state: 'detached' });
+  assert.ok(await page.evaluate(() => window.previewPlayers.every(p => p.audio.paused)));
+  assert.deepEqual(entry.errors, []);
 }
 
 async function play(engine, type, origin) {
@@ -105,12 +167,13 @@ async function play(engine, type, origin) {
       Object.assign(entry, await page.evaluate(() => ({ ...window.openingCheck, probe: window.slatePlaybackProbe })));
     }
     check(entry);
+    await checkReturns(page, origin, entry);
     entry.passed = true;
   } catch (error) {
     entry.failure = error.message;
   } finally {
     await browser?.close();
-    console.log(JSON.stringify({ engine, passed: entry.passed, cues: entry.cues?.length, failure: entry.failure }));
+    console.log(JSON.stringify({ engine, passed: entry.passed, cues: entry.cues?.length, returns: entry.returns, failure: entry.failure }));
   }
 }
 

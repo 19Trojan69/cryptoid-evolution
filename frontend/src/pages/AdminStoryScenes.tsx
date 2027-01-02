@@ -23,7 +23,7 @@ export default function AdminStoryScenes({ onStartPreview }: { onStartPreview: (
   const { t: adminText, locale } = useAdminLocale();
   const titles = useStoryTitles(locale);
   const seconds = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
-  const [preview, setPreview] = useState<{ scene: StoryScene; volume: number; unlocked: boolean; playback?: Promise<boolean>; retryPlayer: (old: MusicPlayer) => MusicPlayer | null } | null>(null);
+  const [preview, setPreview] = useState<{ scene: StoryScene; volume: number; unlocked: boolean; playback?: Promise<boolean>; retryPlayer: (old: MusicPlayer, directPreview?: boolean) => MusicPlayer | null } | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const playerRef = useRef<MusicPlayer | null>(null);
 
@@ -82,9 +82,9 @@ export default function AdminStoryScenes({ onStartPreview }: { onStartPreview: (
     }
     playerRef.current = player;
     // Keep the playback request made during the tap. The briefing fades in its gain.
-    const retryPlayer = (old: MusicPlayer) => {
+    const retryPlayer = (old: MusicPlayer, directPreview = false) => {
       if (volume <= 0 || playerRef.current !== old || !old.audio.paused) return null;
-      const next = new MusicPlayer(old.currentSource, 0);
+      const next = new MusicPlayer(old.currentSource, directPreview ? volume : 0, { directPreview });
       next.audio.loop = false;
       playerRef.current = next;
       old.close();
@@ -97,7 +97,11 @@ export default function AdminStoryScenes({ onStartPreview }: { onStartPreview: (
     return player?.currentSource === source ? player : null;
   }, []);
   const finish = useCallback(() => {
-    playerRef.current?.pause();
+    const player = playerRef.current;
+    if (player?.directPreview) {
+      playerRef.current = null;
+      player.close();
+    } else player?.pause();
     setPreview(null);
   }, []);
 
