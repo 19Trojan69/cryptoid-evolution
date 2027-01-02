@@ -87,7 +87,7 @@ import { openingKillPickup } from "./pickupOrigin";
 import { projectileGuardForStage, projectileImpact, powerUpPickupRadius, stageWeaponLevel, selectedShipStage, type ShipStage } from "./shipEvolution";
 import { GameAudio, hasPrimedGameAudio, takePrimedGameAudio } from "./gameAudio";
 import { EFFECTS_VOLUME_KEY, MUSIC_STORAGE_KEY, MUSIC_VOLUME_KEY, readEffectsVolume, readMusicVolume, resetAudioVolumeDefaults } from "./musicPreferences";
-import { MusicPlayer, takeHandoffGameMusic } from "./musicPlayback";
+import { audioReturnCount, MusicPlayer, recoverMediaSession, takeHandoffGameMusic } from "./musicPlayback";
 import SystemSettings from "./SystemSettings";
 import { applySavedDisplaySettings } from './displaySettings';
 import MissionWeaponShop from './MissionWeaponShop';
@@ -627,6 +627,8 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
   const [effectsVolume, setEffectsVolume] = useState(readEffectsVolume);
   useEffect(() => { resetAudioVolumeDefaults(); }, []);
   const musicRef = useRef<MusicPlayer | null>(null);
+  const resumedAudioReturnRef = useRef(audioReturnCount());
+  const renewPausedMusicRef = useRef<(() => void) | null>(null);
   const fadeMusicAfterStoryRef = useRef(false);
   const regularMusicPositionRef = useRef(0);
   const prepareStoryAudio = useCallback((source: string) => {
@@ -1261,7 +1263,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
   useEffect(() => {
     if (!musicEnabled || ownerAudioDisabled()) return;
     void fetch("/audio/boss-victory-v2.mp3").catch(() => {});
-    const track = takeHandoffGameMusic() ?? new MusicPlayer("/audio/battle-orbit.mp3", readMusicVolume());
+    let track = takeHandoffGameMusic() ?? new MusicPlayer("/audio/battle-orbit.mp3", readMusicVolume());
     musicRef.current = track;
     if (storyRef.current) track.pause();
     const finishVictoryMusic = () => {
@@ -1273,6 +1275,18 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
       if (stateRef.current.status === "playing") void track.play();
     };
     track.audio.addEventListener("ended", finishVictoryMusic);
+    // Keep the new player in every listener and in the unmount cleanup.
+    // Neither an active briefing nor a completion screen belongs to Resume.
+    renewPausedMusicRef.current = () => {
+      if (storyRef.current || track.currentSource === COMPLETION_MUSIC_SOURCE || track.currentSource.startsWith("/story/")) return;
+      const next = track.freshPausedPlayer();
+      if (!next) return;
+      const previous = track;
+      previous.audio.removeEventListener("ended", finishVictoryMusic);
+      track = musicRef.current = next;
+      track.audio.addEventListener("ended", finishVictoryMusic);
+      previous.close();
+    };
     const resume = () => {
       if (document.visibilityState === "hidden" || (backgroundHiddenAtRef.current && Date.now() - backgroundHiddenAtRef.current > 1_000)) return;
       if (storyRef.current) return;
@@ -1309,6 +1323,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
       window.removeEventListener("pageshow", resume);
       window.removeEventListener("focus", resume);
       track.audio.removeEventListener("ended", finishVictoryMusic);
+      renewPausedMusicRef.current = null;
       track.close();
       if (musicRef.current === track) musicRef.current = null;
     };
@@ -1468,7 +1483,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
       { letVoicesFinish });
   }, [game.sector, game.status, bossSummary, firstRewardCard]);
 
-  const startEffects = useCallback((restartPausedGraph = false) => {
+  const startEffects = useCallback((restartPausedGraph = false, replacePausedGraph = false) => {
     if (!soundRef.current) {
       const audio = takePrimedGameAudio() ?? new GameAudio();
       audio.setEffectsVolume(readEffectsVolume());
@@ -1477,7 +1492,7 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
       soundRef.current = audio;
     }
     // Retry inside each gesture: Safari can interrupt Web Audio after fullscreen.
-    return soundRef.current.start(restartPausedGraph);
+    return soundRef.current.start(restartPausedGraph, replacePausedGraph);
   }, []);
   const startEffectsRef = useRef(startEffects);
   startEffectsRef.current = startEffects;
@@ -1487,7 +1502,17 @@ const GamePage = ({ ownerDiagnostics = false, authenticated = false }: { ownerDi
     if (document.visibilityState === "hidden") return;
     // Capture the actual Resume gesture before loading or the 3–2–1 countdown.
     // Keep both audio players paused until the mission becomes playable again.
-    void startEffects(true).catch(() => {});
+    const currentReturn = audioReturnCount();
+    const renew = currentReturn !== resumedAudioReturnRef.current;
+    if (renew) {
+      resumedAudioReturnRef.current = currentReturn;
+      // Reclaim the session before creating effects, also with music off.
+      if (!ownerAudioDisabled() && (readEffectsVolume() > 0 || (musicEnabled && readMusicVolume() > 0))) recoverMediaSession();
+      if (musicEnabled) {
+        try { renewPausedMusicRef.current?.(); } catch { /* Audio must never block Resume. */ }
+      }
+    }
+    void startEffects(true, renew).catch(() => {});
     if (musicEnabled) void musicRef.current?.unlock(true);
   };
   const hasLocalLevelBackup = useCallback(() => {

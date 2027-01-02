@@ -128,38 +128,54 @@ const Shop = () => {
   useEffect(() => { resetAudioVolumeDefaults(); }, []);
   const homeMusicRef = useRef<MusicPlayer | null>(null);
   const musicHandedOffRef = useRef(false);
+  const startHomeMusic = useCallback((fromGesture = false) => {
+    let music = homeMusicRef.current;
+    if (!music || !musicEnabledRef.current || musicHandedOffRef.current || document.hidden || !readMusicVolume()) return;
+    if (music.homeNeedsRenewal) {
+      music.pause();
+      if (!fromGesture) { setMusicNeedsTap(true); return; }
+      const next = music.freshPausedPlayer();
+      if (!next) { setMusicNeedsTap(true); return; }
+      homeMusicRef.current = next;
+      music.close();
+      music = next;
+    }
+    const current = music;
+    void current.play().then(ok => {
+      if (homeMusicRef.current === current && !musicHandedOffRef.current && musicEnabledRef.current && !document.hidden)
+        setMusicNeedsTap(current.homeNeedsRenewal || (!ok && !current.playing));
+    });
+  }, []);
   useEffect(() => {
-    const music = new MusicPlayer("/audio/light-the-void.mp3", readMusicVolume());
-    homeMusicRef.current = music;
-    let active = true;
-    const start = () => {
-      if (!musicEnabledRef.current) return;
-      void music.play().then(ok => { if (active && musicEnabledRef.current) setMusicNeedsTap(!ok && !music.playing); });
-    };
+    homeMusicRef.current = new MusicPlayer("/audio/light-the-void.mp3", readMusicVolume());
     const resumeOnGesture = (event: Event) => {
       if (event.target instanceof Element && event.target.closest(".home-music-toggle")) return;
-      start();
+      startHomeMusic(true);
     };
     document.addEventListener("pointerdown", resumeOnGesture, true);
     document.addEventListener("pointerup", resumeOnGesture, true);
     document.addEventListener("touchend", resumeOnGesture, true);
     document.addEventListener("keydown", resumeOnGesture, true);
-    const resumeWhenVisible = () => { if (!document.hidden) start(); };
+    const pauseHome = () => {
+      if (!musicHandedOffRef.current && /iPhone|iPad|iPod/.test(navigator.userAgent)) homeMusicRef.current?.pause();
+    };
+    const resumeWhenVisible = () => { if (document.hidden) pauseHome(); else startHomeMusic(); };
+    window.addEventListener("pagehide", pauseHome);
     window.addEventListener("pageshow", resumeWhenVisible);
     document.addEventListener("visibilitychange", resumeWhenVisible);
-    start();
+    startHomeMusic();
     return () => {
-      active = false;
       document.removeEventListener("pointerdown", resumeOnGesture, true);
       document.removeEventListener("pointerup", resumeOnGesture, true);
       document.removeEventListener("touchend", resumeOnGesture, true);
       document.removeEventListener("keydown", resumeOnGesture, true);
       window.removeEventListener("pageshow", resumeWhenVisible);
+      window.removeEventListener("pagehide", pauseHome);
       document.removeEventListener("visibilitychange", resumeWhenVisible);
-      if (!musicHandedOffRef.current) music.close();
-      if (homeMusicRef.current === music) homeMusicRef.current = null;
+      if (!musicHandedOffRef.current) homeMusicRef.current?.close();
+      homeMusicRef.current = null;
     };
-  }, []);
+  }, [startHomeMusic]);
   useEffect(() => { if (homeMusicRef.current) homeMusicRef.current.setVolume(musicVolume); }, [musicVolume]);
   const changeEffectsVolume = (value: number) => {
     savePreference(EFFECTS_VOLUME_KEY, String(value));
@@ -170,19 +186,23 @@ const Shop = () => {
     setMusicVolume(value);
   };
   const toggleHomeMusic = () => {
-    if (musicEnabledRef.current && musicNeedsTap) {
-      void homeMusicRef.current?.play().then(ok => setMusicNeedsTap(!ok));
+    if (musicEnabledRef.current && (musicNeedsTap || homeMusicRef.current?.homeNeedsRenewal)) {
+      startHomeMusic(true);
       return;
     }
     const next = !musicEnabledRef.current;
     musicEnabledRef.current = next;
     savePreference(MUSIC_STORAGE_KEY, next ? "on" : "off");
     setMusicEnabled(next);
-    if (next) void homeMusicRef.current?.play().then(ok => setMusicNeedsTap(!ok));
+    if (next) startHomeMusic(true);
     else { homeMusicRef.current?.pause(); setMusicNeedsTap(false); }
   };
   useEffect(() => {
-    const sync = () => setMusicNeedsTap(musicEnabledRef.current && readMusicVolume() > 0 && !homeMusicRef.current?.playing);
+    const sync = () => {
+      if (document.hidden || musicHandedOffRef.current) return;
+      const music = homeMusicRef.current;
+      setMusicNeedsTap(musicEnabledRef.current && readMusicVolume() > 0 && (!music?.playing || music.homeNeedsRenewal));
+    };
     const timer = window.setInterval(sync, 500);
     return () => window.clearInterval(timer);
   }, []);
