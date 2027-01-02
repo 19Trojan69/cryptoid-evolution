@@ -27,6 +27,8 @@ test('all versions use one preview with the corresponding stage, fixed livery an
   for(const stage of [1,2,3]){
     const clicks=[],props={...defaults(),focusStage:stage,onStageChange:x=>clicks.push(x)};
     const tree=nodes(Panel(props));const tabs=tree.find(x=>x.props.className==='ship-version-tabs');
+    const benefits = tree.find(x => x.props.className === 'ship-version-benefits');
+    assert.ok(label(benefits).includes(['Single laser', 'Twin Laser', 'Rapid Twin'][stage-1]));
     const buttons=nodes(tabs).filter(x=>x.type==='button');assert.equal(buttons.length,3);
     assert.deepEqual(buttons.map(x=>x.props['aria-pressed']),[stage===1,stage===2,stage===3]);
     buttons.forEach(x=>x.props.onClick());assert.deepEqual(clicks,[1,2,3]);

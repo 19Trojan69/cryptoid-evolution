@@ -8,15 +8,37 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   aggregateBrowserReports, selectBrowserProfiles, selectBrowserLocales, browserEngines, browserProfiles,
-  browserViewportProfiles, productionFontSpecs,
+  browserViewportProfiles, productionFontSpecs, browserLaunchOptions, browserDistributions,
 } from './localization-browser-aggregate.mjs';
 import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts';
 import { requireStandaloneReachability } from './localization-browser-wrapper-scope.mjs';
 import { adminAudioSources, adminReceiptFieldSources, adminBrowserEvidenceErrors } from './localization-browser-admin.mjs';
+import { documentIdentityControlName, requireDocumentIdentityControlEvidence } from './localization-browser-document-control.mjs';
 import { contentVisibilityControlName, requireContentVisibilityEvidence } from './localization-browser-content-visibility.mjs';
 
 const expected = { network: 'testnet', sourceCommit: 'a'.repeat(40) };
 const clone = value => structuredClone(value);
+function documentIdentityControl() {
+  const identity = () => ({ method: 'retained-document-reference/current-page-context', acquired: true,
+    disposeRequested: true, disposed: true, fonts: { before: true, after: true }, transitions: { before: true, after: true } });
+  const state = () => ({ sameDocument: true, timeOrigin: 1000, visibilityState: 'visible', hidden: false, hasFocus: true });
+  const frame = timestamp => ({ before: state(), timestamp, ...state() });
+  return { name: documentIdentityControlName, passed: true, evidence: { fixture: 'retained-native-document-v1', positive: {
+    documentIdentity: { sameDocumentBefore: true, sameDocumentAfter: true },
+    settlement: { callbackBudget: 32, documentIdentity: identity(), frames: [frame(100), frame(116)] },
+  }, controls: ['navigation', 'disposed', 'wrong-context', 'identity'].map(kind => ({
+    kind, acquisitions: 1, frameEvaluations: kind === 'navigation' ? 2 : 0, measurementCalls: 0, rejected: true,
+    error: kind === 'identity' ? 'Error: Layout fonts require the retained document' : 'Actual browser handle failure',
+    ...(kind === 'navigation' ? { navigation: { before: { marker: 'navigation-before', timeOrigin: 1000 },
+      after: { marker: 'navigation-after', timeOrigin: 1001 } } } : {}),
+    ...(kind === 'disposed' ? { disposedBeforeUse: true } : {}),
+    ...(kind === 'identity' ? { identity: { sameDocument: false, heldNodeType: 9, timeOrigin: 1000 } } : {}),
+    failure: { bounded: true, truncated: false, layoutFailedAt: '2026-12-17T00:00:00.000Z', documentIdentity: { ...identity(), ...(kind === 'identity' ? { fonts: { before: false, after: false } } : {}) },
+      nativeFrames: kind === 'navigation' ? [frame(100)] : [],
+      nativeFrameAttempts: kind === 'navigation' ? [{ disposition: 'qualified', frame: frame(100) }, { disposition: 'pending' }] : [],
+      layoutPhases: [{ phase: kind === 'navigation' ? 'settle-animation-frame-2' : 'settle-fonts' }] },
+  })) } };
+}
 function contentVisibilityControl() {
   const ids = ['cv-clipped', 'cv-positive', 'cv-contents-child'];
   const sample = visible => ({ nativeVisible: Object.fromEntries(ids.map(id => [id, visible])),
@@ -138,7 +160,7 @@ function adminEvidence(locale, profile, network = 'testnet') {
 }
 function reports() {
   return browserEngines.flatMap(engine => browserViewportProfiles.map(profile => ({
-    ...expected, schemaVersion: 2, engine, profileFilter: profile.name, profiles: [clone(profile)], mode: 'profile-matrix',
+    ...expected, schemaVersion: 2, engine, browserDistribution: browserDistributions[engine], profileFilter: profile.name, profiles: [clone(profile)], mode: 'profile-matrix',
     passed: true, profileMatrixPassed: true, all19LanguageMatrixPassed: false, errors: [], expectedCases: 19,
     languages: [...supportedLocaleCodes], supportedLanguages: [...supportedLocaleCodes],
     productionWebFontMetricsVerified: true, fixtureOnly: true, productionPayments: false, productionDatabaseWrites: false,
@@ -149,8 +171,10 @@ function reports() {
       'glyph-clipping-detected-with-empty-pseudo-decoration-positive-control',
       'collection-file-unavailable-no-English-fallback-and-retry',
       'traditional-Chinese-is-not-Simplified-support',
+      documentIdentityControlName,
       contentVisibilityControlName,
-    ].map(name => name === contentVisibilityControlName ? contentVisibilityControl() : ({ name, passed: true })),
+    ].map(name => name === documentIdentityControlName ? documentIdentityControl()
+      : name === contentVisibilityControlName ? contentVisibilityControl() : ({ name, passed: true })),
     cases: supportedLocaleCodes.map(locale => ({
       locale, profile: profile.name, passed: true, failures: [], pageErrors: [],
       ...adminEvidence(locale, profile),
@@ -204,6 +228,22 @@ test('shared profiles and fonts retain exact production measurement identities',
   ]);
   assert.deepEqual(productionFontSpecs, ['400 16px "DM Mono"', '600 16px "Oxanium"', '600 16px "Rajdhani"', '400 16px "Space Grotesk"']);
   assert.ok(Object.isFrozen(browserViewportProfiles)); assert.ok(Object.isFrozen(browserViewportProfiles[0].viewport));
+});
+
+test('Chromium uses the full pinned browser in its official new headless mode; WebKit is unchanged', () => {
+  assert.deepEqual(browserLaunchOptions('chromium'), { headless: true, channel: 'chromium' });
+  assert.deepEqual(browserLaunchOptions('webkit'), { headless: true });
+  assert.throws(() => browserLaunchOptions('chrome'), /Unknown browser engine/);
+});
+
+test('complete matrix rejects missing, legacy-shell or mismatched browser distribution evidence', () => {
+  for (const [index, distribution] of [[0, undefined], [0, 'chromium-headless-shell'], [0, 'webkit'], [3, 'chromium-new-headless']]) {
+    const changed = reports();
+    changed[index].browserDistribution = distribution;
+    const result = aggregateBrowserReports(changed, expected);
+    assert.equal(result.passed, false);
+    assert.ok(result.errors.some(error => error.includes('Browser distribution')));
+  }
 });
 
 test('Mainnet receipt scope retains its two networks and excludes the unavailable audio checks view', () => {
@@ -318,6 +358,15 @@ for (const [name, mutate] of [
   ['language click changed document position', r => { r[0].cases[0].languageRoutes[0].pointer.receipt.documentAfterClick.y = 10; }],
   ['language pointer proof uses another viewport', r => { r[0].cases[0].languageRoutes[0].pointer.armed.viewport.width++; }],
   ['language pointer moves before the click', r => { const s = r[0].cases[0].languageRoutes[0].pointer.armed; s.target.left += 2; s.target.right += 2; s.point.x += 2; }],
+  ['native retained-Document control omitted', r => { r[0].negativeTests = r[0].negativeTests.filter(item => item.name !== documentIdentityControlName); }],
+  ['native retained-Document flag lacks actual observations', r => { delete r[0].negativeTests.find(item => item.name === documentIdentityControlName).evidence; }],
+  ['native positive control omits actual callback identity', r => { r[0].negativeTests.find(item => item.name === documentIdentityControlName).evidence.positive.settlement.frames[1].sameDocument = undefined; }],
+  ['native navigation accidentally reacquires the new document', r => { r[0].negativeTests.find(item => item.name === documentIdentityControlName).evidence.controls[0].acquisitions = 2; }],
+  ['native navigation still reaches measurement', r => { r[0].negativeTests.find(item => item.name === documentIdentityControlName).evidence.controls[0].measurementCalls = 1; }],
+  ['native navigation control does not actually replace its document', r => { r[0].negativeTests.find(item => item.name === documentIdentityControlName).evidence.controls[0].navigation.after.marker = 'navigation-before'; }],
+  ['native disposal is not observed', r => { r[0].negativeTests.find(item => item.name === documentIdentityControlName).evidence.controls[1].disposedBeforeUse = false; }],
+  ['native wrong-context wrapper is accepted', r => { r[0].negativeTests.find(item => item.name === documentIdentityControlName).evidence.controls[2].rejected = false; }],
+  ['native alternate actual Document is never observed', r => { r[0].negativeTests.find(item => item.name === documentIdentityControlName).evidence.controls[3].identity.sameDocument = true; }],
   ['sixth native content-visibility control missing', r => { r[0].negativeTests.pop(); }],
   ['content-visibility name and flag without measurements', r => { delete r[0].negativeTests.at(-1).evidence; }],
   ['skipped auto content was forced into element geometry', r => { r[0].negativeTests.at(-1).evidence.before.reads.elementRects = 1; }],
@@ -466,3 +515,21 @@ for (const scenario of ['complete', 'missing', 'invalid-json', 'unreadable-resul
     } finally { fs.rmSync(temp, { recursive: true, force: true }); }
   });
 }
+
+
+test('native Document control accepts finite origin drift only with actual identity and increasing native clocks', () => {
+  const evidence = documentIdentityControl().evidence;
+  evidence.positive.settlement.frames[1].timeOrigin = 1001;
+  assert.doesNotThrow(() => requireDocumentIdentityControlEvidence(evidence));
+  for (const mutate of [
+    e => { e.positive.settlement.frames[1].timestamp = 100; },
+    e => { e.positive.settlement.frames[1].before.timeOrigin = NaN; },
+    e => { e.positive.settlement.documentIdentity.disposed = false; },
+    e => { e.positive.documentIdentity.sameDocumentAfter = false; },
+    e => { e.controls[0].failure.nativeFrames.push(e.positive.settlement.frames[1]); },
+    e => { e.controls[3].identity.heldNodeType = 1; },
+  ]) {
+    const invalid = clone(evidence); mutate(invalid);
+    assert.throws(() => requireDocumentIdentityControlEvidence(invalid));
+  }
+});

@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { chromium, webkit } from 'playwright';
 import { supportedLocaleCodes, documentLanguage } from '../src/locales/config.ts';
-import { browserViewportProfiles, productionFontSpecs, selectBrowserProfiles, selectBrowserLocales } from './localization-browser-aggregate.mjs';
+import { browserViewportProfiles, productionFontSpecs, selectBrowserProfiles, selectBrowserLocales,
+  browserLaunchOptions, browserDistributions } from './localization-browser-aggregate.mjs';
 import { createOriginalFontCache, loadRegisteredProductionFonts, originalFontEvidenceErrors } from './localization-browser-fonts.mjs';
 import { nativeDialogClick } from './localization-browser-input.mjs';
 import { openProductionLanguagePicker, closeProductionLanguageSettings } from './localization-browser-language-route.mjs';
@@ -13,9 +14,11 @@ import { inspectStandaloneViewport, requireStandaloneViewportEvidence, requireSt
 import { BrowserHostTimeout, runBrowserLifecycle, withBrowserHostDeadline } from './localization-browser-lifecycle.mjs';
 import { verifyAdminReceipts, verifyAdminAudio, adminBrowserEvidenceErrors } from './localization-browser-admin.mjs';
 import { scanMarkedScrollArea } from './localization-browser-scroll.mjs';
-import { measureBrowserLayout } from './localization-browser-layout.mjs';
+import { measureBrowserLayout, settleNativeLayoutFrames } from './localization-browser-layout.mjs';
+import { layoutFailureEvidence } from './localization-browser-layout.mjs';
+import { verifyNativeDocumentIdentityControl } from './localization-browser-document-control.mjs';
 import { verifyContentVisibilityControl } from './localization-browser-content-visibility.mjs';
-import { createChromiumStallDiagnostic } from './localization-browser-stall-diagnostic.mjs';
+import { runWithLocaleTraceDiagnostic } from './localization-browser-locale-diagnostic.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const engine = process.env.CRYPTOID_BROWSER_ENGINE || 'chromium';
@@ -44,7 +47,7 @@ const profileFilter = process.env.CRYPTOID_BROWSER_PROFILE;
 const selectedProfiles = selectBrowserProfiles(profiles, profileFilter, smoke);
 const selectedLocales = selectBrowserLocales(smoke, process.env.CRYPTOID_BROWSER_SMOKE_LOCALE);
 const reportStarted = Date.now();
-const report = { schemaVersion: 2, network, engine, sourceCommit: process.env.GITHUB_SHA || null,
+const report = { schemaVersion: 2, network, engine, browserDistribution: browserDistributions[engine], sourceCommit: process.env.GITHUB_SHA || null,
   startedAt: new Date(reportStarted).toISOString(), elapsedMs: null,
   mode: smoke ? 'smoke' : profileFilter ? 'profile-matrix' : 'full-matrix',
   profileFilter: profileFilter || null, profileMatrixPassed: false, expectedCases: selectedProfiles.length * selectedLocales.length,
@@ -68,7 +71,7 @@ for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
   report.errors.push({ infrastructure: 'Browser verification interrupted before completion', signal });
   save(); process.exit(signal === 'SIGINT' ? 130 : 143);
 });
-let server, browser, origin, url, activeLifecycle, activeScanDiagnostic;
+let server, browser, origin, url, activeLifecycle, activeLocaleDiagnostic;
 const serveOriginalFont = createOriginalFontCache(report.originalFontAssets, report.originalFontFailures, report.originalFontStylesheets);
 const nativeProbeCache = new Map();
 
@@ -79,9 +82,11 @@ function setPhase(entry, phase) {
 
 async function browserScope(name, entry, run, { cleanup, diagnose } = {}) {
   const result = await runBrowserLifecycle({
-    launch: () => ({ chromium, webkit })[engine].launch({ headless: true }),
+    launch: () => ({ chromium, webkit })[engine].launch(browserLaunchOptions(engine)),
     onPhase: phase => {
-      activeScanDiagnostic?.setPhase(phase);
+      activeLocaleDiagnostic?.setPhase(phase);
+      const coverage = activeLocaleDiagnostic?.evidence.traceCoverage;
+      if (coverage) { coverage.lastPhaseAt = new Date().toISOString(); coverage.lastPhase = phase; }
       if (entry) entry.phase = phase;
       // Frequent checkpoints stay small; the complete report is saved at each
       // completed case and immediately on failure, before diagnostics/cleanup.
@@ -92,8 +97,14 @@ async function browserScope(name, entry, run, { cleanup, diagnose } = {}) {
       fs.writeFileSync(path.join(output, 'progress.json.tmp'), JSON.stringify(progress) + '\n');
       fs.renameSync(path.join(output, 'progress.json.tmp'), path.join(output, 'progress.json'));
     },
+    flushFailure: async () => {
+      const diagnostic = activeLocaleDiagnostic;
+      if (!diagnostic?.evidence.trace.started) return;
+      await diagnostic.finish();
+      save();
+    },
     onFailure: (error, evidence) => {
-      activeScanDiagnostic?.noteFailure(error);
+      activeLocaleDiagnostic?.noteFailure(error);
       report.passed = report.profileMatrixPassed = report.all19LanguageMatrixPassed = false;
       if (entry) {
         entry.passed = false;
@@ -101,13 +112,23 @@ async function browserScope(name, entry, run, { cleanup, diagnose } = {}) {
         entry.failurePhase ??= evidence.phase;
       }
       const failure = { scope: name, locale: entry?.locale ?? null, profile: entry?.profile ?? null, ...evidence };
+      const layoutEvidence = layoutFailureEvidence(error);
+      if (layoutEvidence) {
+        failure.layoutEvidence = layoutEvidence;
+        if (entry) entry.layoutFailureEvidence ??= layoutEvidence;
+      }
       report.errors.push(failure); save();
       console.error(JSON.stringify({ event: 'localization-browser-failure', mode: report.mode, ...failure }));
     },
     run: async scope => {
       browser = scope.browser; activeLifecycle = scope;
-      scope.setPhase(name);
-      await run(scope);
+      await runWithLocaleTraceDiagnostic({ scopeName: name, engine, entry, browser,
+        directory: entry ? path.join(output, entry.profile, entry.locale, 'locale-stall-diagnostic') : null,
+        traceRequested: process.env.CRYPTOID_BROWSER_GALAXY_TRACE === '1',
+        collectorProfile: 'timeline-32m-8s',
+        activate: diagnostic => { activeLocaleDiagnostic = diagnostic; },
+        failed: () => scope.failed, save,
+        operation: async () => { scope.setPhase(name); await run(scope); } });
     },
     cleanup, diagnose,
   });
@@ -412,87 +433,130 @@ async function verifyTermsInput(page, profile, locale, entry, capture) {
 }
 
 async function settle(page) {
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-    // Match Playwright screenshots: settle finite entry transitions before measuring.
-    for (const animation of document.getAnimations()) {
-      if (animation.playState === 'running' && Number.isFinite(animation.effect?.getComputedTiming().endTime)) {
-        try { animation.finish(); } catch { /* Non-finishable effects retain their normal lifecycle. */ }
-      }
-    }
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  });
+  return settleNativeLayoutFrames(page);
+}
+
+// Exercise the real AdminPage with the existing synthetic read-only adapter.
+// Do not invoke clipboard, download, share or any game action.
+async function verifyOwnerViews(page, entry, capture) {
+  const requests = path => page.evaluate(path =>
+    window.localizationQA.transport().filter(item => item.path === path).length, path);
+  setPhase(entry, 'admin-diagnostics');
+  const before = await requests('/admin/status');
+  await page.evaluate(() => window.localizationQA.setView('admin-diagnostics'));
+  const panel = page.locator('[data-qa-admin-view="diagnostics"] .admin-panel');
+  const ready = async () => {
+    await panel.locator('details textarea[readonly]').waitFor({ state: 'attached' });
+    await panel.locator('.admin-actions > button:enabled').last().waitFor();
+    await settle(page);
+    assert.ok(await panel.locator('details textarea[readonly]').evaluate(el => Boolean(JSON.parse(el.value).reportingRuntime)));
+    assert.equal(await panel.locator('.admin-actions > button:enabled').count(), 2);
+  };
+  await ready();
+  // One check for the route and one separate fresh check before local reads.
+  assert.equal(await requests('/admin/status') - before, 2, 'owner check repeated on render');
+  await panel.locator('.admin-actions > button').first().click();
+  await page.waitForFunction(count => window.localizationQA.transport().filter(item => item.path === '/admin/status').length > count, before + 2);
+  await ready();
+  assert.equal(await requests('/admin/status') - before, 3, 'one fresh owner check per manual refresh');
+  await panel.locator('.admin-actions > button').first().scrollIntoViewIfNeeded();
+  await capture('admin-diagnostics-report');
+
+  setPhase(entry, 'admin-usage');
+  const priorUsage = await requests('/admin/usage');
+  await page.evaluate(() => window.localizationQA.setView('admin-usage'));
+  const usage = page.locator('[data-qa-admin-view="usage"] .admin-panel');
+  await usage.locator('.admin-usage-summary').waitFor();
+  assert.equal(await usage.locator('.admin-usage-summary dd').first().innerText(), (1).toLocaleString(entry.locale));
+  assert.equal(await usage.locator('.admin-usage-summary dt').count(), 3);
+  await usage.locator('details > summary').click();
+  await settle(page);
+  const tables = await usage.locator('.admin-usage-scroll').evaluateAll(nodes => nodes.map(node => {
+    const distance = node.scrollWidth - node.clientWidth;
+    node.scrollLeft = distance;
+    const end = node.scrollLeft;
+    node.scrollLeft = 0;
+    const overflow = getComputedStyle(node).overflowX;
+    return { width: node.clientWidth, distance, end, overflow, focusable: node.tabIndex === 0 };
+  }));
+  assert.equal(tables.length, 3);
+  assert.ok(tables.every(t => t.width > 0 && t.focusable && ['auto', 'scroll'].includes(t.overflow)
+    && Math.abs(t.end - t.distance) <= 1), 'usage columns reachable');
+  if (entry.profile === 'portrait') {
+    assert.ok(tables.every(t => t.distance > 0), 'exercise horizontal scrolling on a narrow phone');
+    assert.equal(await usage.locator('.admin-usage-pan:visible').count(), 3, 'one visible scroll hint per table');
+  }
+  assert.equal(await requests('/admin/usage') - priorUsage, 1);
+  await usage.locator('.admin-usage-summary').evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await settle(page);
+  await capture('admin-usage-summary');
+  entry.ownerPanelChecks = { route: 1, initial: 1, refresh: 1, usage: 1, tables };
+  entry.checks.push('actual-admin-owner-report-refresh-and-usage-scroll');
 }
 
 async function layout(page, options) {
-  return measureBrowserLayout(page, options);
+  const coverage = activeLocaleDiagnostic?.evidence.traceCoverage;
+  if (coverage) {
+    const startedAt = new Date().toISOString();
+    coverage.firstLayoutAt ??= startedAt; coverage.lastLayoutAt = startedAt;
+    coverage.layoutCallsStarted++;
+  }
+  try {
+    const result = await measureBrowserLayout(page, options);
+    if (coverage) coverage.layoutCallsCompleted++;
+    return result;
+  } catch (error) {
+    if (coverage) coverage.layoutCallsFailed++;
+    throw error;
+  } finally {
+    if (coverage) coverage.lastLayoutFinishedAt = new Date().toISOString();
+  }
 }
 
 /** Visit every scroll interval, including paragraphs below the first screen and nested drawers. */
 async function scanScrollAreas(page, view, entry, capture, { observe } = {}) {
-  let diagnostic, scanFailed = false;
-  if (view === 'galaxy' && engine === 'chromium') {
-    entry.galaxyScanDiagnostic = {};
-    diagnostic = createChromiumStallDiagnostic({ browser,
-      directory: path.join(output, entry.profile, entry.locale, 'galaxy-stall-diagnostic'),
-      evidence: entry.galaxyScanDiagnostic });
-    activeScanDiagnostic = diagnostic;
-    await diagnostic.start();
-  }
-  try {
-    setPhase(entry, `${view}/scroll-discovery`);
-    const areas = await page.evaluate(() => {
-      document.querySelectorAll('[data-localization-scroll]').forEach(node => node.removeAttribute('data-localization-scroll'));
-      const dialogs = [...document.querySelectorAll('dialog[open], [role="dialog"][aria-modal="true"]')].filter(node => node.getBoundingClientRect().width > 0);
-      const root = dialogs.at(-1) || document.body;
-      const nodes = [...new Set([root === document.body ? document.scrollingElement : root, ...root.querySelectorAll('*')])].filter(Boolean);
-      return nodes.flatMap((node, index) => {
-        const style = getComputedStyle(node), box = node.getBoundingClientRect();
-        if (!box.width || !box.height || style.display === 'none' || style.visibility === 'hidden') return [];
-        if (node.scrollHeight <= node.clientHeight + 3 || node !== document.scrollingElement && !/(auto|scroll)/.test(style.overflowY)) return [];
-        const id = `scroll-${index}`; node.setAttribute('data-localization-scroll', id);
-        return [{ id, elementId: node.id, tag: node.tagName, className: String(node.className),
-          document: node === document.scrollingElement, height: node.clientHeight }];
-      });
+  setPhase(entry, `${view}/scroll-discovery`);
+  const areas = await page.evaluate(() => {
+    document.querySelectorAll('[data-localization-scroll]').forEach(node => node.removeAttribute('data-localization-scroll'));
+    const dialogs = [...document.querySelectorAll('dialog[open], [role="dialog"][aria-modal="true"]')].filter(node => node.getBoundingClientRect().width > 0);
+    const root = dialogs.at(-1) || document.body;
+    const nodes = [...new Set([root === document.body ? document.scrollingElement : root, ...root.querySelectorAll('*')])].filter(Boolean);
+    return nodes.flatMap((node, index) => {
+      const style = getComputedStyle(node), box = node.getBoundingClientRect();
+      if (!box.width || !box.height || style.display === 'none' || style.visibility === 'hidden') return [];
+      if (node.scrollHeight <= node.clientHeight + 3 || node !== document.scrollingElement && !/(auto|scroll)/.test(style.overflowY)) return [];
+      const id = `scroll-${index}`; node.setAttribute('data-localization-scroll', id);
+      return [{ id, elementId: node.id, tag: node.tagName, className: String(node.className),
+        document: node === document.scrollingElement, height: node.clientHeight }];
     });
-    for (const area of areas) {
-      const evidence = { view, ...area };
-      (entry.scrollScans ??= []).push(evidence);
-      await scanMarkedScrollArea({ page, area, evidence,
-        onStep: step => {
-          entry.activeScrollScan = { view, ...area, ...step };
-          setPhase(entry, `${view}/${area.id}/${step.index ?? 'area'}/${step.operation}${step.top === null ? '' : `@${step.top}`}`);
-        },
-        inspect: async (index, top) => {
-          const sample = evidence.samples[index];
-          const measured = await layout(page, { evidence: sample, onPhase: (phase, timing) => {
-            entry.activeScrollScan = { view, ...area, operation: 'layout', index, top, layoutPhase: phase,
-              layoutStartedAt: timing.layoutStartedAt, layoutCompletedAt: timing.layoutCompletedAt,
-              layoutElapsedMs: timing.layoutElapsedMs, layoutPhases: timing.layoutPhases };
-            setPhase(entry, `${view}/${area.id}/${index}/layout-${phase}@${top}`);
-          } });
-          entry.layouts.push({ view: `${view}/${area.id}/${index}`, ...measured });
-        },
-        captureBottom: () => capture(`${view}-${area.id}-bottom`), observe,
-      });
-    }
-    entry.activeScrollScan = null;
-    setPhase(entry, `${view}/document-scroll-reset`);
-    await page.evaluate(() => { if (!document.querySelector('dialog:modal')) window.scrollTo(0, 0); });
-    setPhase(entry, view);
-  } catch (error) {
-    scanFailed = true;
-    diagnostic?.noteFailure(error);
-    throw error;
-  } finally {
-    if (diagnostic) {
-      // Deliver an existing scan error immediately to the lifecycle reporter.
-      // Its diagnostic capture remains independently bounded in the background.
-      if (scanFailed) void diagnostic.finish();
-      else await diagnostic.finish();
-      if (activeScanDiagnostic === diagnostic) activeScanDiagnostic = undefined;
-    }
+  });
+  for (const area of areas) {
+    const evidence = { view, ...area };
+    (entry.scrollScans ??= []).push(evidence);
+    await scanMarkedScrollArea({ page, area, evidence,
+      onStep: step => {
+        entry.activeScrollScan = { view, ...area, ...step };
+        setPhase(entry, `${view}/${area.id}/${step.index ?? 'area'}/${step.operation}${step.top === null ? '' : `@${step.top}`}`);
+      },
+      inspect: async (index, top) => {
+        const sample = evidence.samples[index];
+        const measured = await layout(page, { evidence: sample, onPhase: (phase, timing) => {
+          entry.activeScrollScan = { view, ...area, operation: 'layout', index, top, layoutPhase: phase,
+            layoutStartedAt: timing.layoutStartedAt, layoutCompletedAt: timing.layoutCompletedAt,
+            layoutElapsedMs: timing.layoutElapsedMs, layoutPhases: timing.layoutPhases };
+          setPhase(entry, `${view}/${area.id}/${index}/layout-${phase}@${top}`);
+          if (phase === 'settle-animation-frame-2')
+            activeLocaleDiagnostic?.watchGalaxyFrame({ network, engine, profileFilter, smoke, page, view, area, sample });
+        } });
+        entry.layouts.push({ view: `${view}/${area.id}/${index}`, ...measured });
+      },
+      captureBottom: () => capture(`${view}-${area.id}-bottom`), observe,
+    });
   }
+  entry.activeScrollScan = null;
+  setPhase(entry, `${view}/document-scroll-reset`);
+  await page.evaluate(() => { if (!document.querySelector('dialog:modal')) window.scrollTo(0, 0); });
+  setPhase(entry, view);
 }
 
 async function verifyAncestorClippingGuard() {
@@ -643,6 +707,14 @@ try {
   await withBrowserHostDeadline(() => server.listen(), 60000, 'Vite server startup');
   origin = `http://127.0.0.1:${server.httpServer.address().port}`;
   url = `${origin}/scripts/fixtures/localization-browser.html?network=${network}`;
+  await browserScope('negative-native-document-identity', null, async () => {
+    const context = await contextFor('en-GB', { viewport: { width: 500, height: 1000 } });
+    try {
+      const page = await context.newPage();
+      report.negativeTests.push(await verifyNativeDocumentIdentityControl({ page,
+        onPhase: phase => activeLifecycle.setPhase(`native-document-identity/${phase}`) }));
+    } finally { await closeContext(context); }
+  });
   await browserScope('negative-clipping-controls', null, verifyAncestorClippingGuard);
   await browserScope('negative-content-visibility', null, async () => {
     const context = await contextFor('en-GB', { viewport: { width: 500, height: 1000 } });
@@ -653,6 +725,19 @@ try {
       }) }));
     } finally { await closeContext(context); }
   });
+  if (!smoke && network === 'testnet' && profileFilter === 'portrait') {
+    const { inspectMission, inspectStarts } = await import('./mission-stability.mjs');
+    const { viewport, isMobile, hasTouch } = selectedProfiles[0];
+    const inspect = async (name, check) => browserScope(name, null, async scope => {
+      const context = await contextFor('hu-HU', { viewport, isMobile, hasTouch });
+      try {
+        report[name] = await check({ context, boot, engine, origin, phase: value => scope.setPhase(value) });
+        save();
+      } finally { await closeContext(context); }
+    });
+    await inspect('guestMission', inspectMission);
+    if (engine === 'webkit') await inspect('nativeAudioStarts', inspectStarts);
+  }
   for (const profile of selectedProfiles) for (const locale of selectedLocales) {
     const caseStarted = Date.now();
     const entry = { locale, profile: profile.name, startedAt: new Date(caseStarted).toISOString(), elapsedMs: null,
@@ -716,7 +801,7 @@ try {
         await page.evaluate(() => window.scrollTo(0, 0));
         if (view === 'game') {
           await page.locator('.game-shell').waitFor();
-          await page.waitForFunction(() => document.querySelector('.mission-shop-access')?.disabled === false, undefined, { timeout: 60000 });
+          await page.waitForFunction(() => Boolean(document.querySelector('.mission-shop-access:enabled, .pause-weapon-shop-button:enabled')), undefined, { timeout: 60000 });
           await capture('game-hud');
           entry.gameDiagnostics = await page.evaluate(() => window.localizationQA.gameDiagnostics());
           assert.ok(entry.gameDiagnostics.every(item => ['performance', 'loop-stall'].includes(item.reason)),
@@ -878,6 +963,7 @@ try {
           await verifyAdminReceipts({ page, network, entry, capture, scanScrollAreas, phase: value => setPhase(entry, value) });
         } else if (view === 'admin-checks') {
           await verifyAdminAudio({ page, network, profile, entry, capture, scanScrollAreas, phase: value => setPhase(entry, value) });
+          await verifyOwnerViews(page, entry, capture);
         } else if (view.startsWith('story-')) {
           await page.locator('[data-story-frame-ready="true"]').waitFor();
           assert.equal(await page.locator('[data-story-language]').getAttribute('data-story-language'), documentLanguage(locale));

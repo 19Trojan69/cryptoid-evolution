@@ -1,0 +1,19 @@
+{
+  "nativeTarget": "/vercel/block11/audio/original.mp3",
+  "sourceBytes": 3940569,
+  "sourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+  "tarGzBytes": 3917570,
+  "tarGzSha256": "d438df7ca80efdcfc1b1e494db33f4429f0031f8e646e1175c23ff5a0f39c0b0",
+  "tarMembers": [
+    "block11/audio/original.mp3"
+  ],
+  "chunkBytes": 249999,
+  "chunks": 16,
+  "sessionId": "sbx_yFYjrBa1dEVnGwEh3SUIWkxT6waf",
+  "boundedReads": 16,
+  "allPartLengthsVerified": true,
+  "writeRequests": 1,
+  "nativeWriteResponse": {},
+  "nativeContentVerificationStillRequired": true,
+  "asrOrRenderExecuted": false
+}

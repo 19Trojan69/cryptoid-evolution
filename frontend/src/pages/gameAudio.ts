@@ -46,6 +46,9 @@ type WeaponVoice = { source: AudioBufferSourceNode; gain: GainNode; pan: StereoP
 type EffectVoice = { source: AudioBufferSourceNode | OscillatorNode; gain: GainNode; endsAt: number };
 const bufferDuration = (buffer: AudioBuffer) => Number.isFinite(buffer.duration) ? buffer.duration
   : Number.isFinite(buffer.length / buffer.sampleRate) ? buffer.length / buffer.sampleRate : Infinity;
+function disconnect(node: AudioNode | null) {
+  try { node?.disconnect?.(); } catch { /* An interrupted host can retire its own connections. */ }
+}
 
 // Game effects only; audio starts after a player gesture on browsers that require one.
 export class GameAudio {
@@ -74,11 +77,18 @@ export class GameAudio {
 
   get running() { return this.effectsBus !== null && this.context?.state === "running"; }
 
-  async start(restartPausedGraph = false) {
+  async start(restartPausedGraph = false, replacePausedGraph = false) {
     const auditEvent = captureAudioAuditEvents();
     if (ownerAudioDisabled()) { noteAudioEvent('effects-blocked'); return false; }
     auditEvent('effects-start-request');
     if (typeof AudioContext === "undefined") return false;
+    // Only the explicit Resume gesture after a long interruption requests
+    // replacement. An old context can claim "running" while output stays silent.
+    // Keep the pause through the countdown and never await the old close().
+    if (replacePausedGraph && restartPausedGraph && this.paused && this.context) {
+      this.releaseGraph();
+      restartPausedGraph = false;
+    }
     if (!this.effectsBus) {
       let effectsBus: GainNode | null = null;
       let limiter: DynamicsCompressorNode | null = null;
@@ -116,12 +126,39 @@ export class GameAudio {
       this.sampleRequest = this.loadSamples(context, this.loadController.signal);
     }
     auditEvent('effects-resume-request');
-    try { const resumed=this.clockHealth.resume(context, restartPausedGraph && this.paused);this.prepareBossSounds(context);this.prepareEnemySound(context);await resumed; }
-    catch { auditEvent('effects-resume-failed'); return false; }
+    let resumed: Promise<boolean> | undefined;
+    try {
+      resumed = this.clockHealth.resume(context, restartPausedGraph && this.paused);
+      if (replacePausedGraph && this.paused && this.effectsVolume > 0) this.primeEffectsOutput(context);
+      this.prepareBossSounds(context);
+      this.prepareEnemySound(context);
+      await resumed;
+    } catch {
+      // Buffer creation can throw synchronously while resume is still pending.
+      void resumed?.catch(() => {});
+      auditEvent('effects-resume-failed');
+      return false;
+    }
     if (this.context !== context) return false;
     const running = context.state === "running";
     auditEvent(running ? 'effects-resume-ok' : 'effects-resume-failed');
     return running;
+  }
+
+  // An iOS web view may defer starting the output device until a source
+  // actually runs. Submit one zero-filled frame inside Resume, never a shot.
+  private primeEffectsOutput(context: AudioContext) {
+    if (!this.effectsBus || typeof context.createBuffer !== 'function') return;
+    let node: AudioBufferSourceNode | undefined;
+    try {
+      const buffer = context.createBuffer(1, 1, context.sampleRate);
+      const source = context.createBufferSource();
+      node = source;
+      source.buffer = buffer;
+      source.connect(this.effectsBus);
+      source.onended = () => disconnect(source);
+      source.start();
+    } catch { if (node) disconnect(node); }
   }
 
   private prepareBossSounds(context:AudioContext) {
@@ -198,9 +235,9 @@ export class GameAudio {
     voice.source.onended = null;
     const index = this.bossVoices.indexOf(voice);
     if (index >= 0) this.bossVoices.splice(index, 1);
-    voice.source.disconnect?.();
-    voice.gain.disconnect?.();
-    voice.pan?.disconnect?.();
+    disconnect(voice.source);
+    disconnect(voice.gain);
+    disconnect(voice.pan);
     this.updateWeaponMix();
   }
 
@@ -250,6 +287,7 @@ export class GameAudio {
     await Promise.all(Array.from({ length: 3 }, async () => {
       while (next < sampleNames.length && this.context === context) {
         const name = sampleNames[next++];
+        if (this.samples.has(name)) continue;
         try {
           const response = await fetch(`/audio/${name}.mp3`, { signal });
           if (!response.ok) { auditEvent('effects-decode-failed'); continue; }
@@ -265,7 +303,7 @@ export class GameAudio {
     if (this.playerDestructionVoice === voice) this.playerDestructionVoice = null;
     noteAudioVoiceRelease(voice.source);
     voice.source.onended = null;
-    voice.source.disconnect?.(); voice.gain.disconnect?.();
+    disconnect(voice.source); disconnect(voice.gain);
   }
 
   private trackEffect(source: EffectVoice['source'], gain: GainNode, endsAt: number) {
@@ -458,7 +496,7 @@ export class GameAudio {
     };
   }
 
-  close() {
+  private releaseGraph() {
     this.clockHealth.reset();
     const auditEvent = captureAudioAuditEvents();
     if (this.context) auditEvent('effects-close-request');
@@ -468,19 +506,25 @@ export class GameAudio {
     this.bossVoices = [];
     try { void this.context?.close().then(() => auditEvent('effects-close-ok')).catch(() => auditEvent('effects-close-failed')); }
     catch { auditEvent('effects-close-failed'); /* Host already closed. */ }
-    this.effectsBus?.disconnect?.(); this.limiter?.disconnect?.(); this.weaponBus?.disconnect?.();
+    disconnect(this.effectsBus); disconnect(this.limiter); disconnect(this.weaponBus);
     this.context = null;
     this.effectsBus = null;
     this.limiter = null;
+    this.weaponMixVoices.clear();
+    this.weaponBus = null;
+    this.rockBuffers.clear();
+    this.rockContext = null;
+    this.rockLastAt = -1;
+  }
+
+  close() {
+    this.releaseGraph();
+    // Only final disposal drops decoded audio. AudioBuffers are reusable
+    // across contexts, unlike sources, gain nodes and the compressor.
     this.samples.clear();
     this.bossSamples.clear();
     this.enemyShotSamples.clear();
     this.enemyDoubleSamples.clear();
-    this.rockBuffers.clear();
-    this.rockContext = null;
-    this.rockLastAt = -1;
-    this.weaponMixVoices.clear();
-    this.weaponBus = null;
   }
 }
 

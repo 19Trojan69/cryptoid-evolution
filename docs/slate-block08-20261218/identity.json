@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "sourcePath": "/workspace/scratch/38dd3bdf8bb6/upload/Block 08 - Level 35-39 - Slates 102-116.mp3",
+  "originalFilename": "Block 08 - Level 35-39 - Slates 102-116.mp3",
+  "libraryFileId": "libfile_fde3_f-fe4fc460dc808191a1b6b6d2f8621851_e76b4b11a1a88191b2113517a34693a1",
+  "sha256": "988940ab959945f2bca6fad385777649a6e488487df0508bc782b0095c48f923",
+  "fileSizeBytes": 6278695,
+  "sampleRate": 48000,
+  "channels": 2,
+  "decodedFrames": 13382400,
+  "decodedDurationSeconds": 278.8,
+  "decodedFloat32leBytes": 107059200,
+  "decodedFloat32leSha256": "2eb0f544802964c22dfd138502bc0e9675acd469097681c4b759d5534923b05d",
+  "containerDurationSeconds": 278.832,
+  "codec": "mp3",
+  "rate": 1,
+  "block": 8,
+  "slateRange": [
+    102,
+    116
+  ],
+  "levelRange": [
+    35,
+    39
+  ]
+}

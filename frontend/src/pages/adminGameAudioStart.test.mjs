@@ -66,7 +66,7 @@ function launch(source = current, musicPreference = 'on') {
   const scope = {
     busy: false, level: 3, block: 5, stage: 3, weapon: 5, power: '', skinId: 'same-skin', colorId: 'same-color',
     primeGameAudio() {}, primeCardSound, primeGameMusic, cancelPrimedGameMusic, MUSIC_STORAGE_KEY: 'music',
-    localStorage: { getItem: () => musicPreference }, readMusicVolume: () => 50,
+    localStorage: { getItem: () => musicPreference }, readPreference: () => musicPreference, readMusicVolume: () => 50,
     pendingGameMusicRef: { current: null }, audioRequest: { current: 0 }, audioRef: { current: null },
     axiosClient: { post(path, configuration) { requests.push({ path, configuration }); return new Promise((a, r) => { accept = a; reject = r; }); } },
     perform(action) { pending = action().catch(error => { failure = error; }); return pending; },

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "contractId": "whole-locale-chromium-trace-v1",
+  "purpose": "Source-bound diagnostic trace coverage only; original native acceptance remains independently mandatory.",
+  "parentFailureSource": {
+    "commit": "efeb6f147bad3b38d58d9ae40f9a4d573ba890d2",
+    "tree": "71fcdd722782c5b2b3bccc2940e9691de6037d8e",
+    "runId": 50044892530,
+    "jobId": 154279332732,
+    "artifactId": 17111179471,
+    "zipSha256": "7f635dc707d884a84dc40f53c7de971a0164bf69ced9c2fc4734ac48e576d4d3",
+    "oldObserverFinishedAt": "2026-12-17T11:58:32.487Z",
+    "failedAdminLayoutStartedAt": "2026-12-17T11:58:57.889Z",
+    "unobservedGapSeconds": 25.402
+  },
+  "approvedRevision": {
+    "path": "docs/slate-block06-20261217/locale-diagnostic-revision.json",
+    "sha256": "2f5b69f57a13cb6a67b599aaeac25b8030cab4ce4d299e4360caef727d58b5c1"
+  },
+  "independentReview": {
+    "path": "docs/slate-block06-20261217/locale-diagnostic-review.json",
+    "sha256": "4afccaed5e1aee80e81e926632c20c1cc9574640d10c323028f614c57b72b158"
+  },
+  "frozenSourceFiles": {
+    "frontend/scripts/localization-browser-locale-diagnostic.mjs": "08e3af46d8817e5b4860428062009cc7f0f9a6060d0047888855f277fd94e0a1",
+    "frontend/scripts/localization-browser-locale-diagnostic.test.mjs": "a3297dec4bc54d01c58007902879f3860f13dc90fc6366b3e252d16215e29e36",
+    "frontend/scripts/localization-browser-stall-diagnostic.mjs": "c09bdd93fd71067fc5582e8a41321522d43c096b4ddb86b087e78ae738a7ed79",
+    "frontend/scripts/localization-browser-stall-diagnostic.test.mjs": "4e25af84a8b31c675503a8fb903d7fd5256b92fbe32150833029e62e6aa3f296",
+    "frontend/scripts/localization-browser.mjs": "d073e6521afd71af7ff6afd0c34cef341b1e78b629c84a787578bd6b7384a365"
+  },
+  "protectedAcceptanceHelpers": {
+    "frontend/scripts/localization-browser-layout.mjs": "52a40d96ab629d9d2f4be6a10039a4c62921278b52249110fc4987b79799e236",
+    "frontend/scripts/localization-browser-layout.test.mjs": "83d74e68dfbb0c313ea4a6833614fc8015ce5fcd0a0cf1982e8e64a3b5ee3f4c",
+    "frontend/scripts/localization-browser-document-control.mjs": "7109307674dd00f824fd586723f136b4159c0e77bc2b053b3c10f48df456a341",
+    "frontend/scripts/localization-browser-document-identity.test.mjs": "6c2f2962192d4444f828e25c1dd957b04ba7f91c17c4c7b38bfc8868941eafff",
+    "frontend/scripts/localization-browser-lifecycle.mjs": "bf3b9ab46ad4d20de508c2a8ea3f17711725ab58f9293d76d7c3e07ec9267c6b",
+    "frontend/scripts/localization-browser-input.mjs": "040683e6a72a0bcee56519d9f4a588022de4e8c46573caa8a192817395cdf164",
+    "frontend/scripts/localization-browser-aria-input.mjs": "78eccce037052f2d02f0f2e9830cf0d7cf4f93ebd73818d6ab2bbd5311038a86",
+    "frontend/scripts/localization-browser-content-visibility.mjs": "7f639164a8b8d8e8d4894ce6e04a017a3259cce2e95198fbd95a23aadb8c5b42",
+    "frontend/scripts/localization-browser-aggregate.mjs": "42c5b01dccdd77f5d71dc1a31bd4676bd610fcc32c424ec7e8ef860080b67a81"
+  },
+  "expectedNativeChromiumScopes": 57,
+  "scopeArithmetic": "19 active locales \u00d73 viewport profiles; one whole-locale native trace ownership interval per Chromium case, including its standalone document checks. WebKit and negative-control scope behavior unchanged.",
+  "receiptPath": "cases[].localeTraceDiagnostic",
+  "receiptIdentity": {
+    "kind": "chromium-whole-locale-diagnostic-v1",
+    "scope": "whole-locale",
+    "capturePolicy": "failure-or-finish",
+    "mode": "host-with-native-trace-requested",
+    "changesVerdict": false,
+    "diagnosticOnly": true
+  },
+  "nativeTraceFields": {
+    "requested": true,
+    "enabled": true,
+    "started": true,
+    "bufferKiB": 8192,
+    "categories": [
+      "devtools.timeline",
+      "disabled-by-default-devtools.timeline.stack"
+    ],
+    "startedAt": "Actual host ISO time after Tracing.start acknowledgment, before the complete locale operation."
+  },
+  "traceCoverageKeys": [
+    "clock",
+    "nativeTraceStartedAt",
+    "nativeStartSettledAt",
+    "firstLayoutAt",
+    "lastLayoutAt",
+    "lastLayoutFinishedAt",
+    "lastPhaseAt",
+    "lastPhase",
+    "layoutCallsStarted",
+    "layoutCallsCompleted",
+    "layoutCallsFailed",
+    "localeChecksCompletedAt",
+    "finishRequestedAt",
+    "finishedAt"
+  ],
+  "successfulScopeRequirements": [
+    "traceCoverage.clock equals host-ISO-diagnostic-only.",
+    "All listed timestamp fields are valid host ISO times; nativeTraceStartedAt equals trace.startedAt.",
+    "nativeTraceStartedAt<=nativeStartSettledAt<=firstLayoutAt<=lastLayoutAt<=lastLayoutFinishedAt<=localeChecksCompletedAt<=finishRequestedAt.",
+    "layoutCallsStarted=layoutCallsCompleted>0 and layoutCallsFailed=0; lastPhaseAt<=finishRequestedAt.",
+    "trace.firstCaptureRequest.at and trace.stopRequestedAt are not before finishRequestedAt; no earlier pending-phase native stop.",
+    "trace.completedAt>=trace.stopRequestedAt; observer.finishedAt>=trace.completedAt; traceCoverage.finishedAt>=observer.finishedAt.",
+    "trace.discarded=true and trace.saved=false for an ordinary successful whole-locale scope. Pending host hints may exist and do not by themselves fail or stop tracing.",
+    "Original source-bound native frame, Document, font, input, locale, surface, case-membership and lifecycle assertions must still pass independently."
+  ],
+  "unchangedBounds": {
+    "nativeCallbackBudget": 32,
+    "increasingNativeFrameTimestampsRequired": 2,
+    "localeHostDeadlineMs": 180000,
+    "pendingHostCheckpointMs": 5000,
+    "nativeTraceBufferKiB": 8192,
+    "nativeTraceCommandMs": 1000,
+    "nativeTraceFlushMs": 3000,
+    "nativeTraceMaximumCompressedBytes": 16777216
+  },
+  "failurePolicy": "Keep original failure phase/error and host deadline authoritative. Request bounded trace capture without awaiting diagnostic cleanup before failure propagation. Retain diagnostic unavailability honestly if browser teardown wins; never manufacture a second native callback or a success.",
+  "retentionScope": "The native recordContinuously buffer retains bounded recent history. Whole-locale start/stop ownership does not promise every early event remains in the8MiB buffer. Successful traces are discarded.",
+  "noCausalClaim": "This corrects proven missing diagnostic coverage. It does not establish why the original second native callback remained pending or claim the callback stall is fixed.",
+  "currentAcceptance": "Metadata contract only. Requires fresh candidate-bound actual CI receipts before any57-scope or114-case acceptance claim."
+}

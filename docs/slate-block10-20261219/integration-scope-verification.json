@@ -1,0 +1,609 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "806105fc91a718b345decdf62e9930a5712e1f42",
+  "preparedOnly": false,
+  "sceneIds": [
+    "level-45",
+    "vezrakh",
+    "vezrakh-outro",
+    "level-46",
+    "orzhaven",
+    "orzhaven-outro",
+    "level-47",
+    "keldroth",
+    "keldroth-outro",
+    "level-48",
+    "zhavrek",
+    "zhavrek-outro"
+  ],
+  "changedScenes": 12,
+  "unchangedRawCampaignScenes": 137,
+  "canonicalWords": 529,
+  "canonicalGroups": 58,
+  "contractEntries": 360,
+  "inventoryAudioEntries": 150,
+  "targetScenesOnlyAudioAndTimingScalarsChanged": true,
+  "unchangedActiveAudio": [
+    {
+      "path": "frontend/public/story/campaign-intro-phrased-v3.mp3",
+      "sha256": "834b94670fcb635134bec014b3a2477b0f894bb7ce187973df6486a33f5fecb5"
+    },
+    {
+      "path": "frontend/public/story/suno-block03-20261215/level-13-briefing.mp3",
+      "sha256": "ed5a67b77dc1ce2396b813a2e8e905778f208d5e22aad46ea46d1d8e4719e2da"
+    },
+    {
+      "path": "frontend/public/story/suno-block03-20261215/level-13-intro.mp3",
+      "sha256": "915ac27fa225cb26857f08134c0ddf09863c1e1ec1c80d3712ea44b9671b8a03"
+    },
+    {
+      "path": "frontend/public/story/suno-block03-20261215/level-13-outro.mp3",
+      "sha256": "0fddba29ca5df9d36c80af1f6d30c1c660683288f364ea31bba7da52a0a67d8a"
+    },
+    {
+      "path": "frontend/public/story/suno-block03-20261215/level-14-briefing.mp3",
+      "sha256": "0b32370de06812121d0f8ee952cb547ab4bf7e9f7b490229a7befd587d17bf50"
+    },
+    {
+      "path": "frontend/public/story/suno-block03-20261215/level-14-intro.mp3",
+      "sha256": "2e53c066b210ab04b967d5f6bc592d5032aca7b74f2c223dbb936f7ae4bd2f6f"
+    },
+    {
+      "path": "frontend/public/story/suno-block03-20261215/level-14-outro.mp3",
+      "sha256": "db6ee52e54196dd10b06390a61d4489f329e212990d580b5c93a95d0a8b3d864"
+    },
+    {
+      "path": "frontend/public/story/suno-block04-20261216/level-15-briefing.mp3",
+      "sha256": "0a9a305f86cbf3bda365e81ccf8574cea59997f6caa89cd4b91dae31291cfce8"
+    },
+    {
+      "path": "frontend/public/story/suno-block04-20261216/level-15-intro.mp3",
+      "sha256": "7211bf802fbc16c490b19d812009ce046def944dfe6c6cd8d1730093d99e530e"
+    },
+    {
+      "path": "frontend/public/story/suno-block04-20261216/level-15-outro.mp3",
+      "sha256": "9e45d0f0b423da7c01c7d0c13bb75078c706ee859d19a9831e5025ddf88147ad"
+    },
+    {
+      "path": "frontend/public/story/suno-block04-20261216/level-16-briefing.mp3",
+      "sha256": "287afa97079b5dd2861ef69705ed4dabe6c0b6a55d276d8824a683b24d694692"
+    },
+    {
+      "path": "frontend/public/story/suno-block04-20261216/level-16-intro.mp3",
+      "sha256": "c5bf212c2c9b89ddee7840e8e4af93ad20612b2280a08fbf21cf8e36644e45b5"
+    },
+    {
+      "path": "frontend/public/story/suno-block04-20261216/level-16-outro.mp3",
+      "sha256": "ea1699909fcfc265f6a4fc4db6ec0369f0c01d027309ffe2e59b2793c55dd129"
+    },
+    {
+      "path": "frontend/public/story/suno-block04-20261216/level-17-briefing.mp3",
+      "sha256": "cc48236c67ddd2daa3b461ae1acc26b20410aacb69e4bf01833639fc0281dcae"
+    },
+    {
+      "path": "frontend/public/story/suno-block04-20261216/level-17-intro.mp3",
+      "sha256": "fd67e783f9de794b07291cca5295189a8b0a81278264b24dd5895428f3446a59"
+    },
+    {
+      "path": "frontend/public/story/suno-block04-20261216/level-17-outro.mp3",
+      "sha256": "b98a8bb361ab9d3940242766a96e8f3aebd404bab069d3111d1166911b05c62d"
+    },
+    {
+      "path": "frontend/public/story/suno-block04-20261216/level-18-briefing.mp3",
+      "sha256": "d8973ddfda75a0c7716ef842c9195585be36647771245bb1904032b2ecf7ec5c"
+    },
+    {
+      "path": "frontend/public/story/suno-block04-20261216/level-18-intro.mp3",
+      "sha256": "1ba32ee21ba1b1e772f20c97d78188c3dc7d6374b2b7ad468cc7ed566f863292"
+    },
+    {
+      "path": "frontend/public/story/suno-block04-20261216/level-18-outro.mp3",
+      "sha256": "71ae1bd7864b764ebcf56dba04140d6d3d12753ee335245961af81a201163c2d"
+    },
+    {
+      "path": "frontend/public/story/suno-block04-20261216/level-19-briefing.mp3",
+      "sha256": "379e5b34e27f6f32f3b0f86e5ed41bdb80d47d7d9d48d25532717ca074dec1ac"
+    },
+    {
+      "path": "frontend/public/story/suno-block04-20261216/level-19-intro.mp3",
+      "sha256": "ae5592e86b0de7182984b4daed903f51bf3670a180b782806515cfff1d9a1d5d"
+    },
+    {
+      "path": "frontend/public/story/suno-block04-20261216/level-19-outro.mp3",
+      "sha256": "efaefc7d92c2990d9358c7dfcc18138ecd416cd2c1645f41a30aa0a2875b4d08"
+    },
+    {
+      "path": "frontend/public/story/suno-block05-20261217/level-20-briefing.mp3",
+      "sha256": "8cec2e8e12649c5153835fed8bef1e1a02c826e3a0b8b22fbd11696ff7396088"
+    },
+    {
+      "path": "frontend/public/story/suno-block05-20261217/level-20-intro.mp3",
+      "sha256": "fe5ff7bab14edabcd4fe6bbf6e372d5176ddcd119af94d925600056d66f5f1ad"
+    },
+    {
+      "path": "frontend/public/story/suno-block05-20261217/level-20-outro.mp3",
+      "sha256": "98805fefdcad052422d778bda7e73fb4fe994ffe93e259232335e324d0754253"
+    },
+    {
+      "path": "frontend/public/story/suno-block05-20261217/level-21-briefing.mp3",
+      "sha256": "49bfdf834e736b450cc52b212b55af85c885b805f9353c4cf6f5f1c93e7b3423"
+    },
+    {
+      "path": "frontend/public/story/suno-block05-20261217/level-21-intro.mp3",
+      "sha256": "c2c15179289472586b897b291e37652a4c97d7db2e59d93966ce9d4417d5236c"
+    },
+    {
+      "path": "frontend/public/story/suno-block05-20261217/level-21-outro.mp3",
+      "sha256": "fcd60ea939a80124ecb52d7c94dae020504ccb59015423ca31e9925cbcd6298b"
+    },
+    {
+      "path": "frontend/public/story/suno-block05-20261217/level-22-briefing.mp3",
+      "sha256": "456ae8fa85dd824bd992c915ae5aebb7039de0624286bb76891e7979dc29382e"
+    },
+    {
+      "path": "frontend/public/story/suno-block05-20261217/level-22-intro.mp3",
+      "sha256": "d7c86ecce187da9069f9512d16b51d0944b6b8753bc7242f812c3c336378477e"
+    },
+    {
+      "path": "frontend/public/story/suno-block05-20261217/level-22-outro.mp3",
+      "sha256": "1150e1df267516a2a37bce75e359aa0ae740749420c8340fbf0a3914357d3832"
+    },
+    {
+      "path": "frontend/public/story/suno-block05-20261217/level-23-briefing.mp3",
+      "sha256": "dc7f622799e76bdd521f873a094a5c7ac9d95600f0c75c9e00b0c61b2f0511c1"
+    },
+    {
+      "path": "frontend/public/story/suno-block05-20261217/level-23-intro.mp3",
+      "sha256": "605871e5ad99e0a81d9232b2ca62e75f6dbb255f885263078ef25699228ef112"
+    },
+    {
+      "path": "frontend/public/story/suno-block05-20261217/level-23-outro.wav",
+      "sha256": "a5b6807b884a04cbfb8694a6d5dc4772cd7277fcab3a23ec4737f2cdcfc5e2e5"
+    },
+    {
+      "path": "frontend/public/story/suno-block05-20261217/level-24-briefing.mp3",
+      "sha256": "9720d259239013ffe87f0c04d6dee7a527fa45490da7f5b0851d27d6f05afb8f"
+    },
+    {
+      "path": "frontend/public/story/suno-block05-20261217/level-24-intro.mp3",
+      "sha256": "2fa904ee04ad34ceda69cb067a2d9de6703343301e2471ea3fb5583049359100"
+    },
+    {
+      "path": "frontend/public/story/suno-block05-20261217/level-24-outro.mp3",
+      "sha256": "7f3c2130b25cb839c1d348e54a74223518a574cf1d6d5cdc9792c329c6644453"
+    },
+    {
+      "path": "frontend/public/story/suno-block06-20261217/level-25-briefing.mp3",
+      "sha256": "0f3de601a99224331411be374469cdf482ede62fb0b08993d4cbee7253e2093b"
+    },
+    {
+      "path": "frontend/public/story/suno-block06-20261217/level-25-intro.mp3",
+      "sha256": "8826eaae09776277c402854bb6659faf0e7058edfe8c6d48a2d3d720d824af55"
+    },
+    {
+      "path": "frontend/public/story/suno-block06-20261217/level-25-outro.mp3",
+      "sha256": "a87b257e9f869fb83fb53a008ab8fbcb9295cbf103674d0a9a395ff781462f7a"
+    },
+    {
+      "path": "frontend/public/story/suno-block06-20261217/level-26-briefing.mp3",
+      "sha256": "87be6891ef89a603b93daff0700999471034bb6aacc6913d86af2c4e95525ed9"
+    },
+    {
+      "path": "frontend/public/story/suno-block06-20261217/level-26-intro.mp3",
+      "sha256": "d5291be31d958291dbb6bc2d0ce82ac16d57b3530e49f0d58f3a7a4c81875fb6"
+    },
+    {
+      "path": "frontend/public/story/suno-block06-20261217/level-26-outro.mp3",
+      "sha256": "3e573b9c77897824a232f00e2812aded960223faa2b8404614b71938e8e5a8a4"
+    },
+    {
+      "path": "frontend/public/story/suno-block06-20261217/level-27-briefing.mp3",
+      "sha256": "3a809b932bc1e7063b7211c069153342d1444e6be064253a4f132e39ef90a7e6"
+    },
+    {
+      "path": "frontend/public/story/suno-block06-20261217/level-27-intro.mp3",
+      "sha256": "e74a47314191791c899df795e1de40ba1ebf4d17c8073000399cd3447d812388"
+    },
+    {
+      "path": "frontend/public/story/suno-block06-20261217/level-27-outro.mp3",
+      "sha256": "b3da919e9dbe38ea19ce4205048578631bd4d2b63c1337c15cc6e736790d7515"
+    },
+    {
+      "path": "frontend/public/story/suno-block06-20261217/level-28-briefing.mp3",
+      "sha256": "dbe101634f270bf67503450e46c15343d3dfd20d7b303abfbe7862a39c1ae249"
+    },
+    {
+      "path": "frontend/public/story/suno-block06-20261217/level-28-intro.mp3",
+      "sha256": "dc262c31949121b4158cabb75e0961c6958bb39e3bd35ee82c4cbcd59bc21705"
+    },
+    {
+      "path": "frontend/public/story/suno-block06-20261217/level-28-outro.mp3",
+      "sha256": "f88b90523313eff29df4a03aeb9f3a5d04016d0d16b3a10fd356833f69349e33"
+    },
+    {
+      "path": "frontend/public/story/suno-block06-20261217/level-29-briefing.mp3",
+      "sha256": "0441406be8b6b1fef63f49362a392737dfc63315cf8eaddab066fb6537a115c5"
+    },
+    {
+      "path": "frontend/public/story/suno-block06-20261217/level-29-intro.mp3",
+      "sha256": "73db7a70144a08205323fdf878272315e281bb0f561eba19fd7bc257eb1e039f"
+    },
+    {
+      "path": "frontend/public/story/suno-block06-20261217/level-29-outro.mp3",
+      "sha256": "8686a58cfb41e4560af0edf0ff269582c8f6e7d18ac653a81ab8a9e45eb5fa2f"
+    },
+    {
+      "path": "frontend/public/story/suno-block07-20261218/level-30-briefing.mp3",
+      "sha256": "4271ac8c531eca6af12dd2442fefd41bbcc0bc92710c2d4afbbcc339d24ea961"
+    },
+    {
+      "path": "frontend/public/story/suno-block07-20261218/level-30-intro.mp3",
+      "sha256": "7b8e24800ed0e5066ffc1376082cd9d3d88e114afb6c436216477aeee844cad9"
+    },
+    {
+      "path": "frontend/public/story/suno-block07-20261218/level-30-outro.mp3",
+      "sha256": "20500e5006828406749faee76dd06aecfa66639df15089b3cb60e8a03c8bc0b6"
+    },
+    {
+      "path": "frontend/public/story/suno-block07-20261218/level-31-briefing.mp3",
+      "sha256": "1fb3f30611025e042ec393e125e7ef7166d89ac8355613100ae150e65ea0c613"
+    },
+    {
+      "path": "frontend/public/story/suno-block07-20261218/level-31-intro.mp3",
+      "sha256": "a4797acffcbb9fc54b630d6eb5e73dc4759efa88b408c0a40986400beb18a856"
+    },
+    {
+      "path": "frontend/public/story/suno-block07-20261218/level-31-outro.mp3",
+      "sha256": "71add32f49f8dddc3e9b53927fc46aa85eb04fdaacb6b4f523d12a5bd60527ff"
+    },
+    {
+      "path": "frontend/public/story/suno-block07-20261218/level-32-briefing.mp3",
+      "sha256": "b55ffb0cf92db362b3c9d9a4d4a32259ee6580150aadea4c0023fe69de573e14"
+    },
+    {
+      "path": "frontend/public/story/suno-block07-20261218/level-32-intro.mp3",
+      "sha256": "ae885b86963dc2dc0807e6c65753bdafcd134b0359d966dcadad0a43bfde16a4"
+    },
+    {
+      "path": "frontend/public/story/suno-block07-20261218/level-32-outro.mp3",
+      "sha256": "2d72646201ae2df6b91187ebe33b2779fcf1d980cfd4ee7d5b2163528a53c889"
+    },
+    {
+      "path": "frontend/public/story/suno-block07-20261218/level-33-briefing.mp3",
+      "sha256": "58a1708721346fa03baaf7b194546a728618a8cf59104fc3e27e076a35826d4b"
+    },
+    {
+      "path": "frontend/public/story/suno-block07-20261218/level-33-intro.mp3",
+      "sha256": "449f6a342a692aa7570f99b93973c415d11eac35c5bc4a57e93ebd1c155331a1"
+    },
+    {
+      "path": "frontend/public/story/suno-block07-20261218/level-33-outro.mp3",
+      "sha256": "13f0f8d8c6f76f04dcf4b762c75ffee8b2179a74e81ca6b732b52963bf9b6f36"
+    },
+    {
+      "path": "frontend/public/story/suno-block07-20261218/level-34-briefing.mp3",
+      "sha256": "baf38b757ea06b79e72da2cd95c1efee5d98da50fb16fba428d80a1a4418de3a"
+    },
+    {
+      "path": "frontend/public/story/suno-block07-20261218/level-34-intro.mp3",
+      "sha256": "18788cc97a32c2f578a46b867d15b5d90ae138c89ae65312c6be0ab76f7475a3"
+    },
+    {
+      "path": "frontend/public/story/suno-block07-20261218/level-34-outro.mp3",
+      "sha256": "a59d1de59de6d9a4e2ba507d3cb00c2dfebe60e20693ded95ab97bbb5bc89847"
+    },
+    {
+      "path": "frontend/public/story/suno-block08-20261218/level-35-briefing.mp3",
+      "sha256": "12e278e554f470cbf18a356b340cb1a58c884d97102d9f1fb882da8325c11c26"
+    },
+    {
+      "path": "frontend/public/story/suno-block08-20261218/level-35-intro.mp3",
+      "sha256": "43ff6b1a575337655f071a73bf62e9be5748507100a72acaca364e9660a20321"
+    },
+    {
+      "path": "frontend/public/story/suno-block08-20261218/level-35-outro.mp3",
+      "sha256": "5335c651d63720878a8a5ff39bc6638fce14cbc4f11452d7d6b3028752569de5"
+    },
+    {
+      "path": "frontend/public/story/suno-block08-20261218/level-36-briefing.mp3",
+      "sha256": "87d0e375c17a93b7f3aa2f225cc233a4cafcd4d1c9ed0487a4af89f601fcfa89"
+    },
+    {
+      "path": "frontend/public/story/suno-block08-20261218/level-36-intro.mp3",
+      "sha256": "8ea5ca1da9f25181c10cf2877529e6990abc5f49eaa9b2e4fba4d02c512692bf"
+    },
+    {
+      "path": "frontend/public/story/suno-block08-20261218/level-36-outro.mp3",
+      "sha256": "70218d70fb5b92bdbfc77b81957ef9fac2933cb1007bc5c5a81d49daa3e70c25"
+    },
+    {
+      "path": "frontend/public/story/suno-block08-20261218/level-37-briefing.mp3",
+      "sha256": "2323f3b723972d3dbb10112f70bd133162eb6a4419b723dbdf471956f158bffe"
+    },
+    {
+      "path": "frontend/public/story/suno-block08-20261218/level-37-intro.mp3",
+      "sha256": "0917264f78f0b9a035c8d175574093d84aab710e9c1a95588934cf934b64f25b"
+    },
+    {
+      "path": "frontend/public/story/suno-block08-20261218/level-37-outro.mp3",
+      "sha256": "efbd774089d95639468fe755a03068e81e237ee21553876001847c3fb9923d01"
+    },
+    {
+      "path": "frontend/public/story/suno-block08-20261218/level-38-briefing.mp3",
+      "sha256": "b0a990108e1b32616905086a55dc3580f6d844ad5a6815f75191c36ae52e9f2d"
+    },
+    {
+      "path": "frontend/public/story/suno-block08-20261218/level-38-intro.mp3",
+      "sha256": "7338b75a54d129c2ca0ff795f7abfed00a1b22355000ac1cf33a71b23c6d2c30"
+    },
+    {
+      "path": "frontend/public/story/suno-block08-20261218/level-38-outro.mp3",
+      "sha256": "0f88e94dc1679a7ee88bb2d8ffd1eea614ebc358bc71eb02833c006c49090880"
+    },
+    {
+      "path": "frontend/public/story/suno-block08-20261218/level-39-briefing.mp3",
+      "sha256": "0ab1d7eb625c112b8c7a6f355deeda3e02492c9bdb67c670151db54c7fc5c22c"
+    },
+    {
+      "path": "frontend/public/story/suno-block08-20261218/level-39-intro.mp3",
+      "sha256": "1213c4070d3a6dc3df731e9e5c229769c1778bd2b70ab2b1a6060f1ed273a072"
+    },
+    {
+      "path": "frontend/public/story/suno-block08-20261218/level-39-outro.mp3",
+      "sha256": "591081b5836b3892b94fd848d2a7be7402dc5bd2103e39d38ec948038c39c6d1"
+    },
+    {
+      "path": "frontend/public/story/suno-block09-20261219/level-40-briefing.mp3",
+      "sha256": "38e8f07931e4a54840cb0246ab1b6362bb4f39daf40e8107b3374a0a95174ef3"
+    },
+    {
+      "path": "frontend/public/story/suno-block09-20261219/level-40-intro.mp3",
+      "sha256": "ff0e404cdc37acd9e2f820b9bb1c234228a6c17b6400b2fb4c333eff0109cdff"
+    },
+    {
+      "path": "frontend/public/story/suno-block09-20261219/level-40-outro.mp3",
+      "sha256": "8a9e2fe76dbe355f268b61080d1c92e8918a3e3dab18f3b68c1b64fece9377cb"
+    },
+    {
+      "path": "frontend/public/story/suno-block09-20261219/level-41-briefing.mp3",
+      "sha256": "0a3ad4de603f788ba5e3841737ffbed5e58181044dbcfa91957a578ed92dbc8a"
+    },
+    {
+      "path": "frontend/public/story/suno-block09-20261219/level-41-intro.mp3",
+      "sha256": "d8f8ca7beb34b6804d1a02149629c394e22f09a7983abefce2d372c94a3343b4"
+    },
+    {
+      "path": "frontend/public/story/suno-block09-20261219/level-41-outro.mp3",
+      "sha256": "db0cab2a21a44ce7acdf4f810ec4954fb077b61522936e2b7c44237354e45d8e"
+    },
+    {
+      "path": "frontend/public/story/suno-block09-20261219/level-42-briefing.mp3",
+      "sha256": "ae3bd8295ea3f8b27f0d93401e4647b23448584da80cbb5b936755a239773a27"
+    },
+    {
+      "path": "frontend/public/story/suno-block09-20261219/level-42-intro.mp3",
+      "sha256": "2f7a12ecae72f4ce0cf5de6b2c47ffe271ce6d3781f429cf4a742a4e2c58cb75"
+    },
+    {
+      "path": "frontend/public/story/suno-block09-20261219/level-42-outro.mp3",
+      "sha256": "d065c279bde7697cde82591e7c331f5684a379e7347fe8ed1850bf9b349fcfc5"
+    },
+    {
+      "path": "frontend/public/story/suno-block09-20261219/level-43-briefing.mp3",
+      "sha256": "de8e7249699bfbcf47aa90ed3af46a40629188388c3cffdfb9ddf9aa1cf5d0a6"
+    },
+    {
+      "path": "frontend/public/story/suno-block09-20261219/level-43-intro.mp3",
+      "sha256": "bfd75acb77c8ec052c0553a0e61d82f5ebddc94b32a2a16e64b211d9ccb27beb"
+    },
+    {
+      "path": "frontend/public/story/suno-block09-20261219/level-43-outro.mp3",
+      "sha256": "11cbe3f7a1440fa8b920ad3c15c39442cf71f0115247e076607a69247d8a079f"
+    },
+    {
+      "path": "frontend/public/story/suno-block09-20261219/level-44-briefing.mp3",
+      "sha256": "23ce0fd621def514e0c81bafedb929eba37960fb078352a85a480f9afb354e2b"
+    },
+    {
+      "path": "frontend/public/story/suno-block09-20261219/level-44-intro.mp3",
+      "sha256": "65c11e5289bee65762b9e0f9aab35f4cb77b3374b7ea5c2efc5da13bcd4bba0b"
+    },
+    {
+      "path": "frontend/public/story/suno-block09-20261219/level-44-outro.mp3",
+      "sha256": "c8c833472c529aeeec1a6540714e1733e60f4a1d85f5b6d6de6b9fda825772db"
+    },
+    {
+      "path": "frontend/public/story/recorded/level-49-briefing.mp3",
+      "sha256": "c448ec2873f8aa80868b25d7fbab6110b9bf9299ec404e9845720173e2a9915c"
+    },
+    {
+      "path": "frontend/public/story/recorded/level-49-intro.mp3",
+      "sha256": "cbbe55b4727dfe385d8ad25dc777ba8e57963346dfebc1925ce2e309e0717ef0"
+    },
+    {
+      "path": "frontend/public/story/recorded/level-49-outro.mp3",
+      "sha256": "9f76f60e95c2b0be38241fe9f5d8df654fb170966ee8c8b00ac36ccf90758057"
+    },
+    {
+      "path": "frontend/public/story/recorded/level-50-briefing.mp3",
+      "sha256": "26cc962fcd52a91ac607d752a30f364126eaec27a22ae9f8e389ce4fc8998f28"
+    },
+    {
+      "path": "frontend/public/story/recorded/level-50-intro.mp3",
+      "sha256": "f3bc1aa95e0628ca52d30c482fcd3bdf6414b563e52035bdd142850002613ff3"
+    },
+    {
+      "path": "frontend/public/story/recorded/level-50-outro.mp3",
+      "sha256": "f9ef9ad99fc1b54fad8c3020a4325fab13130f67255364d9c197c57a3d722351"
+    },
+    {
+      "path": "frontend/public/story/suno-block01-20261212/level-01-intro.mp3",
+      "sha256": "e966a787132a33d198de1b8ec310aa03c205966d322a4975c40ef27b72c7e45b"
+    },
+    {
+      "path": "frontend/public/story/suno-block01-20261212/level-01-outro.mp3",
+      "sha256": "cfd054ba69cbfeb2300033cd4f930e1b50d006243c6bab7fdad2b194d7d5d322"
+    },
+    {
+      "path": "frontend/public/story/suno-block01-20261212/level-02-briefing.mp3",
+      "sha256": "74035a183e90698f33cbfc459c4e4d62f78cddd06530280ca5d240014b2cb6c7"
+    },
+    {
+      "path": "frontend/public/story/suno-block01-20261212/level-02-intro.mp3",
+      "sha256": "2826999c78a54d49d425ef80270d5bf7ab80ce0a953be4b89a795648a4d2a5ae"
+    },
+    {
+      "path": "frontend/public/story/suno-block01-20261212/level-02-outro.mp3",
+      "sha256": "7e2fb124899504f8de7cef433dc13ad78d0f793abd594d8d2cd730e82d35dd6c"
+    },
+    {
+      "path": "frontend/public/story/suno-block01-20261212/level-03-briefing.mp3",
+      "sha256": "76aa2be7e35ce0b1a4b016d94f87df9681a86d3f9f9f0db887c088c1df388826"
+    },
+    {
+      "path": "frontend/public/story/suno-block01-20261212/level-03-intro.mp3",
+      "sha256": "25efbca9273fd0e6ebe02ef4c219d0f60cabbece6d1c204b754cc4a560b75309"
+    },
+    {
+      "path": "frontend/public/story/suno-block01-20261212/level-03-outro.mp3",
+      "sha256": "ce8c9d7ff6784dcdc885903b51a919c711f03c37bcd2f02468e083203d51e0c4"
+    },
+    {
+      "path": "frontend/public/story/suno-block01-20261212/level-04-briefing.mp3",
+      "sha256": "5841281a89016b9a6bc5b7888689d2610c9a2697c301746e607868c7696d8648"
+    },
+    {
+      "path": "frontend/public/story/suno-block01-20261212/level-04-intro.mp3",
+      "sha256": "d103eff9690eb519dd6f8f83fd8fa99afa54afebe6bd4f1e32ec688332e99d22"
+    },
+    {
+      "path": "frontend/public/story/suno-block01-20261212/level-04-outro.mp3",
+      "sha256": "2b3504af244a43e87a16443fcc308c1da49a81328faa1a842202c7f14f772d1f"
+    },
+    {
+      "path": "frontend/public/story/suno-block02-20261215/level-05-briefing.mp3",
+      "sha256": "03fb8901e126f95a4e2ae65fb3122b7ab181036aa0f808e0aa71fae76a385166"
+    },
+    {
+      "path": "frontend/public/story/suno-block02-20261215/level-05-intro.mp3",
+      "sha256": "e64657d40e025caedf08a2758b07c81e8fc267f75969941ea583d1048c03609a"
+    },
+    {
+      "path": "frontend/public/story/suno-block02-20261215/level-05-outro.mp3",
+      "sha256": "d4675d8b2fa2b95c6c089e620f55dc1341f2e66d5683e22a25d807690392bdac"
+    },
+    {
+      "path": "frontend/public/story/suno-block02-20261215/level-06-briefing.mp3",
+      "sha256": "856703594b1449aced58e7d88ebb734ba180fbe288dceed8d1789ccd626f06c9"
+    },
+    {
+      "path": "frontend/public/story/suno-block02-20261215/level-06-intro.mp3",
+      "sha256": "a43e4b960a2c1f17cb576b81032b1d62050f93d596a60a2537a8859a568bc99e"
+    },
+    {
+      "path": "frontend/public/story/suno-block02-20261215/level-06-outro.mp3",
+      "sha256": "6acd66932d23d4473b4cda4ba3dd7251db861cda02ebfd1a3c29c333464bfe44"
+    },
+    {
+      "path": "frontend/public/story/suno-block02-20261215/level-07-briefing.mp3",
+      "sha256": "47b42dded55f2a01af9d6dc5dd2a3ac2216005e8e2d309c698f7281e43d8fd28"
+    },
+    {
+      "path": "frontend/public/story/suno-block02-20261215/level-07-intro.mp3",
+      "sha256": "35838bc5c1d73c1f7d0e3a9aa697eae19fe274db75ff1dc6c52968289b6e16f7"
+    },
+    {
+      "path": "frontend/public/story/suno-block02-20261215/level-07-outro.mp3",
+      "sha256": "dea30610de42fcb3070010aa5b6c8ca80d321ceeb5113285dc2076995eac0196"
+    },
+    {
+      "path": "frontend/public/story/suno-block02-20261215/level-08-briefing.mp3",
+      "sha256": "2e84605972f09474fac270f3f0471fa7e615f2eaca0703cb2572b4b4fdaac465"
+    },
+    {
+      "path": "frontend/public/story/suno-block02-20261215/level-08-intro.mp3",
+      "sha256": "ddd92df2db29b2c0be09979a51df533672ed9d3bbdf11a51360058d3a61e7a67"
+    },
+    {
+      "path": "frontend/public/story/suno-block02-20261215/level-08-outro.mp3",
+      "sha256": "302e7c33bf5796966ac420844b80ba221c60b0660008f7f6436317bf2d1e2b56"
+    },
+    {
+      "path": "frontend/public/story/suno-block02-20261215/level-09-briefing.mp3",
+      "sha256": "4f1727e517573d58c78da3b37167a660121eb3f277b4feecc155a4ae4953b78d"
+    },
+    {
+      "path": "frontend/public/story/suno-block02-20261215/level-09-intro.mp3",
+      "sha256": "13cc29a935fad4e4bdb750f420873d6b57036afe4d4aa7defadff0a170eebbf3"
+    },
+    {
+      "path": "frontend/public/story/suno-block02-20261215/level-09-outro.mp3",
+      "sha256": "65fbbc535d9bab87030abd27e3b07fd745f1f800f6e4223df522fedde96b8749"
+    },
+    {
+      "path": "frontend/public/story/suno-block03-20261215/level-10-briefing.mp3",
+      "sha256": "d42e0e67c76fa803fadf2e950ab0c7609ce7246d5ee316d279019cc380ae7c35"
+    },
+    {
+      "path": "frontend/public/story/suno-block03-20261215/level-10-intro.mp3",
+      "sha256": "cc7fc2f97f0261b9fe8cb8654cfd0864f5848e2f5adb25743fbf40190aac0a3c"
+    },
+    {
+      "path": "frontend/public/story/suno-block03-20261215/level-10-outro.mp3",
+      "sha256": "b55a54253285e671f41d2020a01a6ce735982aafa08db4c19aa43e4ca75bbb48"
+    },
+    {
+      "path": "frontend/public/story/suno-block03-20261215/level-11-briefing.mp3",
+      "sha256": "814baab7bb515fcae62b0306170c90f8b262f88fee22d321b867999a9d576b94"
+    },
+    {
+      "path": "frontend/public/story/suno-block03-20261215/level-11-intro.mp3",
+      "sha256": "47baa6d6ca127730673fed5f7775b7936dcaae13f8c6af7fc547283c15002227"
+    },
+    {
+      "path": "frontend/public/story/suno-block03-20261215/level-11-outro.mp3",
+      "sha256": "5f5ce397a23f25e3c6a906bdfa873592722a7ad80ee5d903fdeca1093180ddab"
+    },
+    {
+      "path": "frontend/public/story/suno-block03-20261215/level-12-briefing.mp3",
+      "sha256": "29460cb81f87d4d9686faa766cf6f2e40e7944b111970305cedd438721f4b9c2"
+    },
+    {
+      "path": "frontend/public/story/suno-block03-20261215/level-12-intro.mp3",
+      "sha256": "af47e45ffdcdd8282363eb2969fc6ebfbc198e600d2b49acc7d5a8c4d0576395"
+    },
+    {
+      "path": "frontend/public/story/suno-block03-20261215/level-12-outro.mp3",
+      "sha256": "1bece5729d19891924470f0114be4e4c57fbcf7e87e1427adc2bb60765d78d6d"
+    }
+  ],
+  "productFiles": {
+    "frontend/src/pages/story/robotCampaign.json": {
+      "beforeSha256": "1ed1f4156a589da6eab88f1da6959b5edce2306d6d6a9efe81ffa6f89e3bba20",
+      "afterSha256": "6b8ab1dfea2aad4fd77f8ad95ac0d1a4a07040af5464400863c7ff5c0fc332e5"
+    },
+    "frontend/scripts/original-media-contract.json": {
+      "beforeSha256": "ceca2be57e0a17233b5a6db75362e75155567ccde47aea427f0abe37985a093f",
+      "afterSha256": "7656ec1eac78af8507bb1b119450fb24c43f9218b0c12ddc47283490ae722321"
+    },
+    "docs/localization-20261209/media-inventory.json": {
+      "beforeSha256": "940e418b2008bd1baf1e3f0010bab239f36b393e25d494d3561a0f5ca30a9fe7",
+      "afterSha256": "1214877db973d65530477890cdf9d2db2a2582f1356e83726267cdbf912e5f1b"
+    },
+    "frontend/src/pages/story/storySequence.test.mjs": {
+      "beforeSha256": "d9336c82b4556e645a9d995d2f02ca5b2827fda28a193725dddc6f102d0adb94",
+      "afterSha256": "35d537d46f2e90492c964f8fc0409a1e43a2cbc7359d88a8e27c8e7703ab91c2"
+    },
+    "docs/slate-block10-20261219/alignment.json": {
+      "beforeSha256": null,
+      "afterSha256": "dad362c5e7e085a1e52f4d8af7f04fef729e3ceecf8d50dda77fff7c6e86bca3"
+    }
+  },
+  "manifestSha256": "49ba04628c9099b29eb822dab655d9a3d47a7541c705adb4f970b2fcdf9f82d5",
+  "runtimeUpdatesSha256": "cac51816e248840c639bb6bb02223de57e0967166f42631dad7fd574873c5e8f",
+  "verificationSha256": "a17d4654baf4e097ae45a76b84970ca956d9928064d85c3c9fe660b290ba6ac9",
+  "sourceSha256": "22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb",
+  "personalHearingApproved": false,
+  "browserAcceptanceApproved": false,
+  "passed": true
+}

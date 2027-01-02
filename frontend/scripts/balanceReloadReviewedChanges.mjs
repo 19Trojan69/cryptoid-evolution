@@ -1,3 +1,4 @@
+import { restoreStorageChanges } from './storageReviewedChanges.mjs';
 import { restoreBossHudGameChanges } from './bossHudReviewedChanges.mjs';
 // Fixed, exact reviewed changes against public0868671. No generic normalization.
 export const balanceReloadChanges = [
@@ -58,4 +59,4 @@ const fixedLiveryAccountChanges = [
     after: 'export const accountSelection = (save: AccountSave) => {\n  const skin = playerSkins.find(item => item.id === save.skin) ?? playerSkins[0];\n  return { skin, color: shipFactoryPaint(skin.id) };\n};',
   },
 ];
-export const restoreBalanceAccountChanges = source => restore(source, [...balanceAccountChanges, ...fixedLiveryAccountChanges]);
+export const restoreBalanceAccountChanges = source => restore(restoreStorageChanges(source, 'src/lib/accountSave.ts'), [...balanceAccountChanges, ...fixedLiveryAccountChanges]);

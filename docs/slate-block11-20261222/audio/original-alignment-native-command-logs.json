@@ -1,0 +1,13 @@
+{
+  "logs": [
+    {
+      "data": "{\"schemaVersion\": 1, \"stage\": \"original-whole-source-independent-alignment\", \"startedAt\": \"2026-12-22T14:35:49.269360+00:00\", \"completedAt\": \"2026-12-22T14:35:52.608881+00:00\", \"durationSeconds\": 3.3395201660000566, \"childExitCode\": 0, \"alignmentExecutions\": 1, \"recognitionReruns\": 0, \"sourceSha256\": \"9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6\", \"canonicalSha256\": \"4ba574fb359241f6d099d60aaf741477ea9db6d804ccc6d0e425ef2e52f31de1\", \"alignmentScriptSha256\": \"078cda1782af689dc5f4a5209064274bf64e3a8e3da255af6668bc703f31d3da\", \"logSha256\": \"58ffcd0a73414a488d3f85676da8e1cc639e238e9bf2530addf28c800f990671\", \"passed\": true, \"alignmentReportSha256\": \"0f56fb485d0e8515f70a008a52e4fa8c247322d324a34a93ce7f26b560fb115b\", \"independentOnly\": true, \"supplementalGroups\": 0}\n",
+      "stream": "stdout"
+    }
+  ],
+  "context": {
+    "totalItems": 1,
+    "returnedItems": 1,
+    "truncated": false
+  }
+}

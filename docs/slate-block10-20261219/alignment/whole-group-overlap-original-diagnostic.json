@@ -1,0 +1,361 @@
+{
+  "groupIndex": 43,
+  "currentCanonical": [
+    {
+      "expected": "Every",
+      "scene": "keldroth-outro",
+      "slate": 140,
+      "level": 47,
+      "kind": "outro",
+      "groupIndex": 2
+    },
+    {
+      "expected": "one",
+      "scene": "keldroth-outro",
+      "slate": 140,
+      "level": 47,
+      "kind": "outro",
+      "groupIndex": 2
+    },
+    {
+      "expected": "lists",
+      "scene": "keldroth-outro",
+      "slate": 140,
+      "level": 47,
+      "kind": "outro",
+      "groupIndex": 2
+    },
+    {
+      "expected": "a",
+      "scene": "keldroth-outro",
+      "slate": 140,
+      "level": 47,
+      "kind": "outro",
+      "groupIndex": 2
+    },
+    {
+      "expected": "different",
+      "scene": "keldroth-outro",
+      "slate": 140,
+      "level": 47,
+      "kind": "outro",
+      "groupIndex": 2
+    },
+    {
+      "expected": "shipyard.",
+      "scene": "keldroth-outro",
+      "slate": 140,
+      "level": 47,
+      "kind": "outro",
+      "groupIndex": 2
+    }
+  ],
+  "previousCanonical": [
+    {
+      "expected": "Their",
+      "scene": "keldroth-outro",
+      "slate": 140,
+      "level": 47,
+      "kind": "outro",
+      "groupIndex": 1
+    },
+    {
+      "expected": "inspectors",
+      "scene": "keldroth-outro",
+      "slate": 140,
+      "level": 47,
+      "kind": "outro",
+      "groupIndex": 1
+    },
+    {
+      "expected": "found",
+      "scene": "keldroth-outro",
+      "slate": 140,
+      "level": 47,
+      "kind": "outro",
+      "groupIndex": 1
+    },
+    {
+      "expected": "shadow",
+      "scene": "keldroth-outro",
+      "slate": 140,
+      "level": 47,
+      "kind": "outro",
+      "groupIndex": 1
+    },
+    {
+      "expected": "shipments",
+      "scene": "keldroth-outro",
+      "slate": 140,
+      "level": 47,
+      "kind": "outro",
+      "groupIndex": 1
+    },
+    {
+      "expected": "marked",
+      "scene": "keldroth-outro",
+      "slate": 140,
+      "level": 47,
+      "kind": "outro",
+      "groupIndex": 1
+    },
+    {
+      "expected": "as",
+      "scene": "keldroth-outro",
+      "slate": 140,
+      "level": 47,
+      "kind": "outro",
+      "groupIndex": 1
+    },
+    {
+      "expected": "relief",
+      "scene": "keldroth-outro",
+      "slate": 140,
+      "level": 47,
+      "kind": "outro",
+      "groupIndex": 1
+    },
+    {
+      "expected": "stock.",
+      "scene": "keldroth-outro",
+      "slate": 140,
+      "level": 47,
+      "kind": "outro",
+      "groupIndex": 1
+    }
+  ],
+  "currentOptions": [
+    [
+      "base.en",
+      2.02,
+      [
+        {
+          "expected": "Every",
+          "scene": "keldroth-outro",
+          "slate": 140,
+          "level": 47,
+          "kind": "outro",
+          "groupIndex": 2,
+          "model": "base.en",
+          "mapping": "substitution",
+          "word": "stuck.",
+          "start": 173.44,
+          "end": 173.72,
+          "probability": 0.6573693752288818
+        },
+        {
+          "expected": "one",
+          "scene": "keldroth-outro",
+          "slate": 140,
+          "level": 47,
+          "kind": "outro",
+          "groupIndex": 2,
+          "model": "base.en",
+          "mapping": "substitution",
+          "word": "Everyone",
+          "start": 174.84,
+          "end": 175.04,
+          "probability": 0.9373522400856018
+        },
+        {
+          "expected": "lists",
+          "scene": "keldroth-outro",
+          "slate": 140,
+          "level": 47,
+          "kind": "outro",
+          "groupIndex": 2,
+          "model": "base.en",
+          "mapping": "equal",
+          "word": "lists",
+          "start": 175.04,
+          "end": 175.42,
+          "probability": 0.9931626319885254
+        },
+        {
+          "expected": "a",
+          "scene": "keldroth-outro",
+          "slate": 140,
+          "level": 47,
+          "kind": "outro",
+          "groupIndex": 2,
+          "model": "base.en",
+          "mapping": "equal",
+          "word": "a",
+          "start": 175.42,
+          "end": 175.72,
+          "probability": 0.997921884059906
+        },
+        {
+          "expected": "different",
+          "scene": "keldroth-outro",
+          "slate": 140,
+          "level": 47,
+          "kind": "outro",
+          "groupIndex": 2,
+          "model": "base.en",
+          "mapping": "equal",
+          "word": "different",
+          "start": 175.72,
+          "end": 175.92,
+          "probability": 0.9943572878837585
+        },
+        {
+          "expected": "shipyard.",
+          "scene": "keldroth-outro",
+          "slate": 140,
+          "level": 47,
+          "kind": "outro",
+          "groupIndex": 2,
+          "model": "base.en",
+          "mapping": "equal",
+          "word": "shipyard.",
+          "start": 175.92,
+          "end": 176.44,
+          "probability": 0.9929683208465576
+        }
+      ]
+    ]
+  ],
+  "previousOptions": [
+    [
+      "small.en",
+      0,
+      [
+        {
+          "expected": "Their",
+          "scene": "keldroth-outro",
+          "slate": 140,
+          "level": 47,
+          "kind": "outro",
+          "groupIndex": 1,
+          "model": "small.en",
+          "mapping": "equal",
+          "word": "Their",
+          "start": 170.96,
+          "end": 171.1,
+          "probability": 0.9639465808868408
+        },
+        {
+          "expected": "inspectors",
+          "scene": "keldroth-outro",
+          "slate": 140,
+          "level": 47,
+          "kind": "outro",
+          "groupIndex": 1,
+          "model": "small.en",
+          "mapping": "equal",
+          "word": "inspectors",
+          "start": 171.1,
+          "end": 171.5,
+          "probability": 0.9875643849372864
+        },
+        {
+          "expected": "found",
+          "scene": "keldroth-outro",
+          "slate": 140,
+          "level": 47,
+          "kind": "outro",
+          "groupIndex": 1,
+          "model": "small.en",
+          "mapping": "equal",
+          "word": "found",
+          "start": 171.5,
+          "end": 171.98,
+          "probability": 0.9992828965187073
+        },
+        {
+          "expected": "shadow",
+          "scene": "keldroth-outro",
+          "slate": 140,
+          "level": 47,
+          "kind": "outro",
+          "groupIndex": 1,
+          "model": "small.en",
+          "mapping": "equal",
+          "word": "shadow",
+          "start": 171.98,
+          "end": 172.28,
+          "probability": 0.6136717200279236
+        },
+        {
+          "expected": "shipments",
+          "scene": "keldroth-outro",
+          "slate": 140,
+          "level": 47,
+          "kind": "outro",
+          "groupIndex": 1,
+          "model": "small.en",
+          "mapping": "equal",
+          "word": "shipments",
+          "start": 172.28,
+          "end": 172.64,
+          "probability": 0.9937224984169006
+        },
+        {
+          "expected": "marked",
+          "scene": "keldroth-outro",
+          "slate": 140,
+          "level": 47,
+          "kind": "outro",
+          "groupIndex": 1,
+          "model": "small.en",
+          "mapping": "equal",
+          "word": "marked",
+          "start": 172.64,
+          "end": 173.0,
+          "probability": 0.9959534406661987
+        },
+        {
+          "expected": "as",
+          "scene": "keldroth-outro",
+          "slate": 140,
+          "level": 47,
+          "kind": "outro",
+          "groupIndex": 1,
+          "model": "small.en",
+          "mapping": "equal",
+          "word": "as",
+          "start": 173.0,
+          "end": 173.24,
+          "probability": 0.9976845979690552
+        },
+        {
+          "expected": "relief",
+          "scene": "keldroth-outro",
+          "slate": 140,
+          "level": 47,
+          "kind": "outro",
+          "groupIndex": 1,
+          "model": "small.en",
+          "mapping": "equal",
+          "word": "relief",
+          "start": 173.24,
+          "end": 173.5,
+          "probability": 0.9810203909873962
+        },
+        {
+          "expected": "stock.",
+          "scene": "keldroth-outro",
+          "slate": 140,
+          "level": 47,
+          "kind": "outro",
+          "groupIndex": 1,
+          "model": "small.en",
+          "mapping": "equal",
+          "word": "stock.",
+          "start": 173.5,
+          "end": 173.88,
+          "probability": 0.9803770780563354
+        }
+      ]
+    ]
+  ],
+  "previousStates": {
+    "0": [
+      5.06,
+      0
+    ]
+  },
+  "qualifyingAlignmentProduced": false,
+  "sourceSha256": "22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb"
+}

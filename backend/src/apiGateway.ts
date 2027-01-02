@@ -1,3 +1,4 @@
+import { campaignRequest, saveCookieCampaign } from "./cookieCampaign";
 import { hangarCatalog } from "./hangarCatalog";
 import { communityLocale, translateCommunity } from "./communityTranslation";
 import { testnetAccountDeletionEnabled } from './playerAdministration';
@@ -8,7 +9,7 @@ import { notificationServerNetwork } from './notificationSecurity';
 const productionBackendOrigin = "https://cryptoid-evolution.vercel.app";
 
 type Backend = {
-  app: (req: any, res: any) => unknown;
+  app: ((req: any, res: any) => unknown) & { locals?: { userCollection?: any; adminCollection?: any } };
   start: (listen: boolean) => Promise<void>;
   proxyAccountAllowed?: (req: any) => Promise<boolean>;
 };
@@ -53,6 +54,7 @@ const proxyToProduction = async (
   res: any,
   path: string,
   requestURL: URL,
+  { forwardCookies = true } = {},
 ) => {
   const target = new URL(`/api/${path}`, productionBackendOrigin);
   target.search = requestURL.searchParams.toString();
@@ -117,8 +119,8 @@ const proxyToProduction = async (
   const setCookies = (
     upstream.headers as Headers & { getSetCookie?: () => string[] }
   ).getSetCookie?.();
-  if (setCookies?.length) res.setHeader("set-cookie", setCookies);
-  else if (upstream.headers.get("set-cookie"))
+  if (forwardCookies && setCookies?.length) res.setHeader("set-cookie", setCookies);
+  else if (forwardCookies && upstream.headers.get("set-cookie"))
     res.setHeader("set-cookie", upstream.headers.get("set-cookie"));
   res.setHeader("x-cryptoid-backend", "production-proxy");
   const upstreamId = upstream.headers.get('x-vercel-id');
@@ -188,6 +190,17 @@ export const createApiGateway = (
         if (!arcadeRating && !arcadeProgress && !arcadeStickerBackup)
           return servePublicGalaxyArcade(req, res, publicArcade[1], key, env.CRYPTOID_GALAXY_ARCADE_MUSIC_KEY, url.searchParams.get("lang"));
       }
+      const campaign = campaignRequest(req, path, env);
+      if (campaign) return await saveCookieCampaign(campaign, req, res, productionBackendOrigin, async () => {
+        const attempt = ready ??= loadBackend().then(async backend => { await backend.start(false); return backend; });
+        try { return (await attempt).app.locals; }
+        catch (error) {
+          if (ready === attempt) ready = undefined;
+          throw error;
+        }
+      }, () => proxyToProduction({
+        method: 'POST', headers: { cookie: campaign.cookie, 'content-type': 'application/json' }, body: campaign.body,
+      }, res, path, url, { forwardCookies: false }));
       const powerRoute = path === "hangar/power" && req.method === "GET"
         || path === "hangar/power/activate" && req.method === "POST";
       const authenticatedLocal = localTestnet || /^Bearer\s+\S+$/i.test(req.headers?.authorization || "");

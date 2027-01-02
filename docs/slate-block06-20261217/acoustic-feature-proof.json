@@ -1,0 +1,42 @@
+{
+  "sourceSha256": "424a490960a3dda2b2ac5a7a977327562db658276114d4aa30cc091c30b5f0f4",
+  "method": "Exact source ASR-input windows and installed official feature extractor, hashes verified byte-exact against actual model-align inputs; no additional model run",
+  "files": [
+    {
+      "file": "acoustic-features-bare.npz",
+      "sha256": "4644bdc7b652e052c2b06ed797d17ea34323e05286c015eaf2a3f28d0faa3dcf",
+      "bytes": 159693,
+      "featuresSha256": "dcab4a14993468d75383f7235c96bbc1853f3da48af68829cabc611dd9fa38ad",
+      "encoderInputSha256": "4974fb69a7b4bedbcbdd9f46ba2d8401aba3c3a7742cd012e7a57b3471c54f3b",
+      "shape": [
+        80,
+        291
+      ],
+      "encoderInputShape": [
+        80,
+        3000
+      ],
+      "reconstructedWithoutModelInference": true,
+      "matchesActualAlignmentEvidence": true,
+      "evidence": "alignment-canonical-level27-g0-base.en.json"
+    },
+    {
+      "file": "acoustic-features-context.npz",
+      "sha256": "ee82b711fef94fe29eec491330bcb803cbf15300ee806432a7eb19c11a56c526",
+      "bytes": 804300,
+      "featuresSha256": "fe9586897ae70ad8668952cf19deb4cb6ecbdb70a2403c1c17ba9db91be9fe0c",
+      "encoderInputSha256": "840cec80426556537384cb96be618a1bc13995a62889392df9806d712f6febdb",
+      "shape": [
+        80,
+        1461
+      ],
+      "encoderInputShape": [
+        80,
+        3000
+      ],
+      "reconstructedWithoutModelInference": true,
+      "matchesActualAlignmentEvidence": true,
+      "evidence": "alignment-canonical-context-level27-g0-base.en.json"
+    }
+  ]
+}

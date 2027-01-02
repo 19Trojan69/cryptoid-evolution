@@ -1,3 +1,4 @@
+import { readPreference, savePreference } from "../lib/browserStorage.ts";
 import { requestGameFrame, cancelGameFrame } from '../lib/frameScheduler';
 import ServiceBadge from "../components/ServiceBadge";
 import useModalNavigation from "../hooks/useModalNavigation";
@@ -119,7 +120,7 @@ const Shop = () => {
   const [personalBest, setPersonalBest] = useState<number | null>(null);
   const [personalScores, setPersonalScores] = useState<PersonalScores | null>(null);
   const leaderboardUserId = user?.uid;
-  const [musicEnabled, setMusicEnabled] = useState(() => localStorage.getItem(MUSIC_STORAGE_KEY) !== "off");
+  const [musicEnabled, setMusicEnabled] = useState(() => readPreference(MUSIC_STORAGE_KEY) !== "off");
   const [musicNeedsTap, setMusicNeedsTap] = useState(false);
   const musicEnabledRef = useRef(musicEnabled);
   const [musicVolume, setMusicVolume] = useState(readMusicVolume);
@@ -127,61 +128,82 @@ const Shop = () => {
   useEffect(() => { resetAudioVolumeDefaults(); }, []);
   const homeMusicRef = useRef<MusicPlayer | null>(null);
   const musicHandedOffRef = useRef(false);
+  const startHomeMusic = useCallback((fromGesture = false) => {
+    let music = homeMusicRef.current;
+    if (!music || !musicEnabledRef.current || musicHandedOffRef.current || document.hidden || !readMusicVolume()) return;
+    if (music.homeNeedsRenewal) {
+      music.pause();
+      if (!fromGesture) { setMusicNeedsTap(true); return; }
+      const next = music.freshPausedPlayer();
+      if (!next) { setMusicNeedsTap(true); return; }
+      homeMusicRef.current = next;
+      music.close();
+      music = next;
+    }
+    const current = music;
+    void current.play().then(ok => {
+      if (homeMusicRef.current === current && !musicHandedOffRef.current && musicEnabledRef.current && !document.hidden)
+        setMusicNeedsTap(current.homeNeedsRenewal || (!ok && !current.playing));
+    });
+  }, []);
   useEffect(() => {
-    const music = new MusicPlayer("/audio/light-the-void.mp3", readMusicVolume());
-    homeMusicRef.current = music;
-    let active = true;
-    const start = () => {
-      if (!musicEnabledRef.current) return;
-      void music.play().then(ok => { if (active && musicEnabledRef.current) setMusicNeedsTap(!ok && !music.playing); });
-    };
+    homeMusicRef.current = new MusicPlayer("/audio/light-the-void.mp3", readMusicVolume());
     const resumeOnGesture = (event: Event) => {
       if (event.target instanceof Element && event.target.closest(".home-music-toggle")) return;
-      start();
+      startHomeMusic(true);
     };
     document.addEventListener("pointerdown", resumeOnGesture, true);
     document.addEventListener("pointerup", resumeOnGesture, true);
     document.addEventListener("touchend", resumeOnGesture, true);
     document.addEventListener("keydown", resumeOnGesture, true);
-    const resumeWhenVisible = () => { if (!document.hidden) start(); };
+    const pauseHome = () => {
+      if (!musicHandedOffRef.current && /iPhone|iPad|iPod/.test(navigator.userAgent)) homeMusicRef.current?.pause();
+    };
+    const resumeWhenVisible = () => { if (document.hidden) pauseHome(); else startHomeMusic(); };
+    window.addEventListener("pagehide", pauseHome);
     window.addEventListener("pageshow", resumeWhenVisible);
     document.addEventListener("visibilitychange", resumeWhenVisible);
-    start();
+    startHomeMusic();
     return () => {
-      active = false;
       document.removeEventListener("pointerdown", resumeOnGesture, true);
       document.removeEventListener("pointerup", resumeOnGesture, true);
       document.removeEventListener("touchend", resumeOnGesture, true);
       document.removeEventListener("keydown", resumeOnGesture, true);
       window.removeEventListener("pageshow", resumeWhenVisible);
+      window.removeEventListener("pagehide", pauseHome);
       document.removeEventListener("visibilitychange", resumeWhenVisible);
-      if (!musicHandedOffRef.current) music.close();
-      if (homeMusicRef.current === music) homeMusicRef.current = null;
+      if (!musicHandedOffRef.current) homeMusicRef.current?.close();
+      homeMusicRef.current = null;
     };
-  }, []);
+  }, [startHomeMusic]);
   useEffect(() => { if (homeMusicRef.current) homeMusicRef.current.setVolume(musicVolume); }, [musicVolume]);
   const changeEffectsVolume = (value: number) => {
-    localStorage.setItem(EFFECTS_VOLUME_KEY, String(value));
+    savePreference(EFFECTS_VOLUME_KEY, String(value));
     setEffectsVolume(value);
   };
   const changeMusicVolume = (value: number) => {
-    localStorage.setItem(MUSIC_VOLUME_KEY, String(value));
+    savePreference(MUSIC_VOLUME_KEY, String(value));
     setMusicVolume(value);
   };
   const toggleHomeMusic = () => {
-    if (musicEnabledRef.current && musicNeedsTap) {
-      void homeMusicRef.current?.play().then(ok => setMusicNeedsTap(!ok));
+    if (musicEnabledRef.current && (musicNeedsTap || homeMusicRef.current?.homeNeedsRenewal)) {
+      startHomeMusic(true);
       return;
     }
     const next = !musicEnabledRef.current;
     musicEnabledRef.current = next;
-    localStorage.setItem(MUSIC_STORAGE_KEY, next ? "on" : "off");
+    savePreference(MUSIC_STORAGE_KEY, next ? "on" : "off");
     setMusicEnabled(next);
-    if (next) void homeMusicRef.current?.play().then(ok => setMusicNeedsTap(!ok));
+    if (next) startHomeMusic(true);
     else { homeMusicRef.current?.pause(); setMusicNeedsTap(false); }
   };
   useEffect(() => {
-    const sync = () => setMusicNeedsTap(musicEnabledRef.current && readMusicVolume() > 0 && !homeMusicRef.current?.playing);
+    const sync = () => {
+      if (document.hidden || musicHandedOffRef.current) return;
+      const music = homeMusicRef.current;
+      music?.checkHomeProgress(performance.now());
+      setMusicNeedsTap(musicEnabledRef.current && readMusicVolume() > 0 && (!music?.playing || music.homeNeedsRenewal));
+    };
     const timer = window.setInterval(sync, 500);
     return () => window.clearInterval(timer);
   }, []);
@@ -215,7 +237,7 @@ const Shop = () => {
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [shopView, leaderRules]);
-  const [records] = useState(() => ({ bestScore: Number(localStorage.getItem(BEST_SCORE_KEY) || 0), highestSector: Number(localStorage.getItem(HIGHEST_SECTOR_KEY) || 0), totalDestroyed: Number(localStorage.getItem(TOTAL_DESTROYED_KEY) || 0) }));
+  const [records] = useState(() => ({ bestScore: Number(readPreference(BEST_SCORE_KEY) || 0), highestSector: Number(readPreference(HIGHEST_SECTOR_KEY) || 0), totalDestroyed: Number(readPreference(TOTAL_DESTROYED_KEY) || 0) }));
   const [rewardProgress, setRewardProgress] = useState<RewardProgress>(emptyRewardProgress);
   const [rewardStatus, setRewardStatus] = useState<"loading" | "ready" | "error">("loading");
   const [rewardOwner, setRewardOwner] = useState<string | null>(null);
@@ -227,7 +249,7 @@ const Shop = () => {
   const rewardsVisible = shopView === 'rewards';
   useEffect(() => {
     if (!rewardUserId) {
-      setRewardProgress(readRewardProgress(localStorage.getItem(REWARD_PROGRESS_KEY)));
+      setRewardProgress(readRewardProgress(readPreference(REWARD_PROGRESS_KEY)));
       setRewardOwner(null);
       setRewardStatus("ready");
       return;
@@ -315,7 +337,18 @@ const Shop = () => {
   const [mainnetReleased, setMainnetReleased] = useState(false);
   const [catalogFailed, setCatalogFailed] = useState(false);
   const [catalogAttempt, setCatalogAttempt] = useState(0);
-  const [inventory, setInventory] = useState<Inventory | null>(null);
+  const [storedInventory, setInventory] = useState<Inventory | null>(null);
+  const inventory = shipSaveNetwork === "testnet" && !user ? null : storedInventory;
+  const signOutFromShop = () => {
+    // Testnet clears stock on the existing account-change effect, once sign-out is confirmed.
+    if (shipSaveNetwork !== "testnet") setInventory(null);
+    void signOut();
+  };
+  const previewShip = selected;
+  const adminWeaponStage = adminMode && shopView === "weapons" ? Number(sessionStorage.getItem(ADMIN_SHIP_STAGE_KEY)) : 0;
+  const previewStage: ShipStage = adminMode
+    ? (adminWeaponStage === 2 || adminWeaponStage === 3 ? adminWeaponStage : 1)
+    : selectedShipStage(previewShip.skin.sprite, inventory?.ownedShipUpgrades, account?.shipStage);
   const [loadoutMessage, setLoadoutMessage] = useState("");
   const [shipQuery, setShipQuery] = useState("");
   const [shipFilter, setShipFilter] = useState<"all" | "owned" | "available">("all");
@@ -397,7 +430,8 @@ const Shop = () => {
       if (!account) { setAccountError("Account save is loading or unavailable."); return; }
       void accountCommand({ action: "select", skin: skin.id, color: inventoryColor, shipStage: stage }); return;
     }
-    localStorage.setItem(SHIP_SKIN_KEY, skin.id);
+    try { localStorage.setItem(SHIP_SKIN_KEY, skin.id); }
+    catch { setHangarMessage("Could not save loadout. Please retry."); return; }
     setSelected({ skin, color });
     setHangarMessage({ ship: skin.name, status: "EQUIPPED" });
   };
@@ -537,7 +571,7 @@ const Shop = () => {
     if (action === "profile") { if(user)setPilotOpen("");else requireAuth(); return; }
     if (action === "play") enterGame();
     else if (action === "signin") signIn();
-    else if (action === "signout") { setInventory(null); void signOut(); }
+    else if (action === "signout") signOutFromShop();
     else if (action === "admin") navigate("/admin");
     else if (action === "exit-admin") void toggleAdmin();
     else if (action === "privacy") navigate("/privacy");
@@ -580,7 +614,7 @@ const Shop = () => {
         adminMode={adminMode}
         onToggleAdmin={() => { void toggleAdmin(); }}
         onSignIn={signIn}
-        onSignOut={() => { setInventory(null); void signOut(); }}
+        onSignOut={signOutFromShop}
         isLoading={isAuthLoading}
         authPending={!authReady}
         onOpenQuickAccess={() => setQuickGroup(current => current === null ? "mission" : null)}
@@ -674,7 +708,11 @@ const Shop = () => {
       {shopView === "leaders" && <section className="leaderboard-section" aria-labelledby="leaders-heading">
         <p className="eyebrow">{t("GLOBAL RECORDS")}</p>
         <h2 id="leaders-heading">{t("Top 100")}</h2>
-        <div className="leaderboard-tabs" role="group" aria-label={t("Top 100")}>{(["career", 2, 1] as const).map(rule => <button className="button button-secondary" type="button" key={rule} aria-pressed={leaderRules === rule} onClick={() => { setLeadersStatus("loading"); setLeaderRules(rule); }}>{t(rule === "career" ? "Career Score" : rule === 2 ? "Mission high scores" : "Earlier record archive")}</button>)}</div>
+        <div className="leaderboard-tabs" role="group" aria-label={t("Top 100")}>{(["career", 2, 1] as const).map(rule => <button className="button button-secondary" type="button" key={rule} aria-pressed={leaderRules === rule} onClick={() => {
+          if (leaderRules === rule) return;
+          setLeadersStatus("loading");
+          setLeaderRules(rule);
+        }}>{t(rule === "career" ? "Career Score" : rule === 2 ? "Mission high scores" : "Earlier record archive")}</button>)}</div>
         <p className="leaderboard-explanation" key={leaderRules}>{t(leaderRules === "career" ? "Sum of verified completed missions, sorted by total career points." : leaderRules === 2 ? "Highest saved mission score under the current rules, including saved checkpoints. Sorted by score." : "Earlier high scores under the old rules, sorted by score. Their network and run level were not recorded.")}</p>
         {leaderRules === 1 && <p className="leaderboard-archive-notice">{t("Historical archive · preserved original records")}</p>}
         <details className="leaderboard-glossary"><summary>{t("Ranking explained")}</summary><dl>
@@ -754,7 +792,7 @@ const Shop = () => {
             const selected = kind === "weapon" ? false : inventory?.selectedPower === offer.id;
             const lockedWeapon = kind === "weapon" && !testnetWeaponEnabled;
             const powerPurchasable = kind === "power" && piPurchaseAllowed(offer, shipSaveNetwork === "mainnet" ? "Pi Network" : "Pi Testnet", { ownerTestnet, mainnetReleased });
-            return <article key={offer.id} className={`hangar-offer hangar-offer-${kind}${selected ? " hangar-offer-selected" : ""}`}>{kind === "weapon" ? <WeaponPreview offerId={offer.id} sprite={selectedShip().skin.sprite} color={selectedShip().color.id} /> : <PowerPreview offerId={offer.id} />}<h4>{t(offer.name)}</h4><p>{t(offer.description)}</p><span className="offer-purchase-price">{lockedWeapon || kind === "power" && !powerPurchasable ? <>{t("Planned price")}: {piPrice(offer.pricePi)}</> : piPrice(offer.pricePi, shipSaveNetwork === "testnet")}</span><span className={lockedWeapon || kind === "power" && !powerPurchasable ? "mainnet-ready-badge" : undefined}>{lockedWeapon ? t("MAINNET READY") : kind === "weapon" ? t("45 seconds per charge") : powerPurchasable ? t(shipSaveNetwork === "testnet" ? "Buy with Test-Pi" : "Buy with Pi") : t("MAINNET READY")}</span><strong>{kind === "weapon" && owned ? t("Owned — activate in game") : lockedWeapon ? t("Locked") : selected ? t("EQUIPPED") : owned ? kind === "power" ? `${count} ${t("AVAILABLE")}` : t("Owned — activate in game") : kind === "power" && !powerPurchasable ? t("Locked") : t("NOT OWNED")}</strong>{lockedWeapon && !owned && <p className="testnet-shop-notice">{shipSaveNetwork === "testnet" ? t("Available only as a weapon pickup on Testnet.") : t("Available only as a weapon pickup.")}</p>}<div>
+            return <article key={offer.id} className={`hangar-offer hangar-offer-${kind}${selected ? " hangar-offer-selected" : ""}`}>{kind === "weapon" ? <WeaponPreview offerId={offer.id} sprite={previewShip.skin.sprite} color={previewShip.color.id} stage={previewStage} /> : <PowerPreview offerId={offer.id} />}<h4>{t(offer.name)}</h4><p>{t(offer.description)}</p><span className="offer-purchase-price">{lockedWeapon || kind === "power" && !powerPurchasable ? <>{t("Planned price")}: {piPrice(offer.pricePi)}</> : piPrice(offer.pricePi, shipSaveNetwork === "testnet")}</span><span className={lockedWeapon || kind === "power" && !powerPurchasable ? "mainnet-ready-badge" : undefined}>{lockedWeapon ? t("MAINNET READY") : kind === "weapon" ? t("45 seconds per charge") : powerPurchasable ? t(shipSaveNetwork === "testnet" ? "Buy with Test-Pi" : "Buy with Pi") : t("MAINNET READY")}</span><strong>{kind === "weapon" && owned ? t("Owned — activate in game") : lockedWeapon ? t("Locked") : selected ? t("EQUIPPED") : owned ? kind === "power" ? `${count} ${t("AVAILABLE")}` : t("Owned — activate in game") : kind === "power" && !powerPurchasable ? t("Locked") : t("NOT OWNED")}</strong>{lockedWeapon && !owned && <p className="testnet-shop-notice">{shipSaveNetwork === "testnet" ? t("Available only as a weapon pickup on Testnet.") : t("Available only as a weapon pickup.")}</p>}<div>
               {kind === "weapon" && lockedWeapon && owned && <p className="weapon-stock-count">{t("Charges")}: <strong>{inventory?.weaponStock?.[offer.id]}</strong></p>}
               {powerPurchasable && <WeaponPurchase network={shipSaveNetwork} id={offer.id} price={offer.pricePi} count={count} disabled={isLoading || !catalogReady || adminMode}
                 pending={isLoading && activeProductId === offer.id} status={activeProductId === offer.id ? paymentStatus : undefined}

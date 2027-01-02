@@ -1,3 +1,4 @@
+import { readPreference } from '../lib/browserStorage';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useAdminLocale } from '../adminLocale';
 import { documentLanguage } from '../locales/config';
@@ -22,7 +23,7 @@ export default function AdminStoryScenes({ onStartPreview }: { onStartPreview: (
   const { t: adminText, locale } = useAdminLocale();
   const titles = useStoryTitles(locale);
   const seconds = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
-  const [preview, setPreview] = useState<{ scene: StoryScene; volume: number; unlocked: boolean; playback?: Promise<boolean> } | null>(null);
+  const [preview, setPreview] = useState<{ scene: StoryScene; volume: number; unlocked: boolean; playback?: Promise<boolean>; retryPlayer: (old: MusicPlayer, directPreview?: boolean) => MusicPlayer | null } | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const playerRef = useRef<MusicPlayer | null>(null);
 
@@ -34,23 +35,73 @@ export default function AdminStoryScenes({ onStartPreview }: { onStartPreview: (
     return () => dialog.close();
   }, [preview]);
 
+  // The host can strand the whole output after an app switch. An idle
+  // preview owns no playback position that must survive that interruption.
+  useEffect(() => {
+    if (preview || typeof document === 'undefined' || typeof window === 'undefined') return;
+    const release = () => {
+      const idle = playerRef.current;
+      if (!idle?.audio.paused) return;
+      playerRef.current = null;
+      idle.close();
+    };
+    const hidden = () => {
+      if (document.hidden || document.visibilityState === 'hidden') release();
+    };
+    document.addEventListener('visibilitychange', hidden);
+    window.addEventListener('pagehide', release);
+    hidden();
+    return () => {
+      document.removeEventListener('visibilitychange', hidden);
+      window.removeEventListener('pagehide', release);
+    };
+  }, [preview]);
+
   const start = (scene: StoryScene, unlocked = false) => {
     onStartPreview();
-    const volume = localStorage.getItem(MUSIC_STORAGE_KEY) === 'off' ? 0 : readMusicVolume();
-    playerRef.current?.close();
-    const player = volume > 0 ? new MusicPlayer('/story/' + storyScenes[scene].audio, 0) : null;
+    const volume = readPreference(MUSIC_STORAGE_KEY) === 'off' ? 0 : readMusicVolume();
+    // Healthy foreground replays reuse the unlocked graph. A new preview
+    // starts only on this tap, never when the app merely becomes visible.
+    let player = playerRef.current;
+    if (volume > 0) {
+      const source = '/story/' + storyScenes[scene].audio;
+      if (player) {
+        player.pause();
+        player.setVolume(0);
+        if (player.currentSource !== source) player.setSource(source);
+        else if (player.audio.error) player.audio.load();
+        else player.audio.currentTime = 0;
+        // A previous automatic recovery might never settle. Re-arm in the
+        // new tap before starting media, including on a different scene.
+        void player.unlock(true);
+      } else player = new MusicPlayer(source, 0);
+      player.audio.loop = false;
+    } else {
+      player?.close();
+      player = null;
+    }
     playerRef.current = player;
-    if (player) player.audio.loop = false;
     // Keep the playback request made during the tap. The briefing fades in its gain.
-    setPreview({ scene, volume, unlocked, playback: player?.play() });
+    const retryPlayer = (old: MusicPlayer, directPreview = false) => {
+      if (volume <= 0 || playerRef.current !== old || !old.audio.paused) return null;
+      const next = new MusicPlayer(old.currentSource, directPreview ? volume : 0, { directPreview });
+      next.audio.loop = false;
+      playerRef.current = next;
+      old.close();
+      return next;
+    };
+    setPreview({ scene, volume, unlocked, playback: player?.play(), retryPlayer });
   };
   const prepareAudio = useCallback((source: string) => {
     const player = playerRef.current;
     return player?.currentSource === source ? player : null;
   }, []);
   const finish = useCallback(() => {
-    playerRef.current?.close();
-    playerRef.current = null;
+    const player = playerRef.current;
+    if (player?.directPreview) {
+      playerRef.current = null;
+      player.close();
+    } else player?.pause();
     setPreview(null);
   }, []);
 

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/38dd3bdf8bb6/block10/audio/diagnose_existing_alignment.py", line 265, in <module>
+    main()
+  File "/workspace/scratch/38dd3bdf8bb6/block10/audio/diagnose_existing_alignment.py", line 213, in main
+    assert current, ('Whole-group times overlap', gi)
+           ^^^^^^^
+AssertionError: ('Whole-group times overlap', 43)

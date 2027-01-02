@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "files": [
+    {
+      "file": "recognize_block10.py",
+      "recoveryPath": "recovery/block10/recognize_block10.py",
+      "sha256": "1186bfba154229411374d94b39f18c72241acb91662ecd282f3aaa85bbda2a64",
+      "equal": true
+    },
+    {
+      "file": "tools/align_source.py",
+      "recoveryPath": "recovery/block10/tools/align_source.py",
+      "sha256": "54359de9bacd3647fccf440d0589961aea4577ffedcfa4605ef02ff8e9b970db",
+      "equal": true
+    },
+    {
+      "file": "tools/derive_evidence.py",
+      "recoveryPath": "recovery/block10/tools/derive_evidence.py",
+      "sha256": "716c26d21bcef6a5e5fd87d51036c5558e9ceb1852ff36c055d011b2ad12e118",
+      "equal": true
+    },
+    {
+      "file": "tools/plan_intervals.py",
+      "recoveryPath": "recovery/block10/tools/plan_intervals.py",
+      "sha256": "7caa74e0edb023e11283067e66188fb116af1272c56ae130c0b4b30d58b69c0f",
+      "equal": true
+    },
+    {
+      "file": "tools/render_media.py",
+      "recoveryPath": "recovery/block10/tools/render_media.py",
+      "sha256": "5bb2c5de269d279b1057a327ca9d1f6ce62eabbe76c1fe0b276a86b695e05294",
+      "equal": true
+    },
+    {
+      "file": "tools/verify_media.py",
+      "recoveryPath": "recovery/block10/tools/verify_media.py",
+      "sha256": "0c820f81cf64fb4f5f6f55bc1c3bd442ec38dcf308311cbb4dec18ec9d248059",
+      "equal": true
+    },
+    {
+      "file": "audio/derive_hearing_evidence.py",
+      "recoveryPath": "recovery/block10/audio/derive_hearing_evidence.py",
+      "sha256": "673e9e3bc6fb9d9729e968ca1e059b4b2f7e51a0602660a74feb69188df7e2b9",
+      "equal": true
+    }
+  ]
+}

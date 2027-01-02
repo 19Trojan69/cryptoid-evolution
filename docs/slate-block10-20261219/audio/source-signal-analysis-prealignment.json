@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb",
+  "decodedSourceFrames": 11616000,
+  "sourceDurationSeconds": 242.0,
+  "allSamplesFinite": true,
+  "models": {
+    "small.en": {
+      "originalTranscriptSha256": "e48d980c26b5df5c7ae04ca04e66fc44b92aaac55621b6c89fd896aee89f4336",
+      "rawWords": 531,
+      "positiveIntervals": 528,
+      "zeroDurationEntries": [
+        {
+          "start": 31.28,
+          "end": 31.28,
+          "word": " It",
+          "probability": 0.887712299823761
+        },
+        {
+          "start": 146.86,
+          "end": 146.86,
+          "word": " Kel",
+          "probability": 0.5790947079658508
+        },
+        {
+          "start": 166.0,
+          "end": 166.0,
+          "word": " The",
+          "probability": 0.981667160987854
+        }
+      ],
+      "lastPositiveWords": [
+        {
+          "start": 232.78,
+          "end": 232.94,
+          "word": " been",
+          "probability": 0.9995046854019165
+        },
+        {
+          "start": 232.94,
+          "end": 233.3,
+          "word": " forwarding.",
+          "probability": 0.9555367231369019
+        },
+        {
+          "start": 234.6,
+          "end": 235.06,
+          "word": " It",
+          "probability": 0.9212256669998169
+        },
+        {
+          "start": 235.06,
+          "end": 235.26,
+          "word": " only",
+          "probability": 0.9809820652008057
+        },
+        {
+          "start": 235.26,
+          "end": 235.74,
+          "word": " recordings",
+          "probability": 0.9234192967414856
+        },
+        {
+          "start": 235.74,
+          "end": 235.96,
+          "word": " of",
+          "probability": 0.9918729662895203
+        },
+        {
+          "start": 235.96,
+          "end": 236.3,
+          "word": " attacks.",
+          "probability": 0.9798921942710876
+        }
+      ],
+      "lastRawSpeechEndSeconds": 236.3
+    },
+    "base.en": {
+      "originalTranscriptSha256": "3117204f35041eb99b4b454b9fb7989437ce319fd298d4a502b48c00cfc97310",
+      "rawWords": 529,
+      "positiveIntervals": 529,
+      "zeroDurationEntries": [],
+      "lastPositiveWords": [
+        {
+          "start": 232.74,
+          "end": 232.88,
+          "word": " been",
+          "probability": 0.9994001388549805
+        },
+        {
+          "start": 232.88,
+          "end": 233.24,
+          "word": " forwarding.",
+          "probability": 0.9392814636230469
+        },
+        {
+          "start": 234.5,
+          "end": 235.02,
+          "word": " It",
+          "probability": 0.8649672269821167
+        },
+        {
+          "start": 235.02,
+          "end": 235.16,
+          "word": " only",
+          "probability": 0.9663851857185364
+        },
+        {
+          "start": 235.16,
+          "end": 235.56,
+          "word": " recordings",
+          "probability": 0.9552194476127625
+        },
+        {
+          "start": 235.56,
+          "end": 235.94,
+          "word": " of",
+          "probability": 0.9954167604446411
+        },
+        {
+          "start": 235.94,
+          "end": 236.14,
+          "word": " attacks.",
+          "probability": 0.9291031956672668
+        }
+      ],
+      "lastRawSpeechEndSeconds": 236.14
+    }
+  },
+  "allRawPositiveIntervals": 1057,
+  "rawOnlyConservativeLastSpeechSeconds": 236.3,
+  "rawOnlyTailSeconds": 5.699999999999989,
+  "last600msSpeechGuardSeconds": 5.099999999999994,
+  "rawOnlyProvisionalTailStatistics": {
+    "durationSeconds": 5.7,
+    "peak": 0.45257049798965454,
+    "rms": 0.07758075160117942,
+    "float32leSha256": "19d190d64e471681e73b4499e29d33e1a8aeffd66c56d5eb736edc6f55062709"
+  },
+  "alignmentNotYetAccepted": true,
+  "notAnEndingDecision": true,
+  "humanListeningClaim": false
+}

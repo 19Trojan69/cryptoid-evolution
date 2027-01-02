@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "branch": "codex/slate-block07-testnet-20261218",
+  "automaticDeploymentEnabled": false,
+  "onlyDeploymentFlagAdded": true,
+  "vercelBeforeSha256": "2b702af4a06f027fd3b813571037c51899002ce0d6c504281bdac03327eb6a24",
+  "vercelAfterSha256": "497734791d6cac7e21e558df2c42942e6fdf5de9ab801768e0cfb9fc40e24c8f",
+  "newBlock07MediaTrigger": true,
+  "priorBlock06MediaTriggerRetained": true,
+  "newWorkflowSha256": "f83e24d126c3292ac8a5b8698f6c247574c1e280fda841dfc976a03e884463c8"
+}

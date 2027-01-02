@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { axiosClient } from '../lib/axiosClient';
 import { usePayments } from '../hooks/usePayments';
 import { useLocale } from '../i18n';
-import type { ShipStage } from './shipEvolution';
+import { stageWeaponLevel, type ShipStage } from './shipEvolution';
 import WeaponPurchase from './WeaponPurchase';
 import { paymentDiagnosticCodes } from './paymentDiagnosticCodes';
 import PowerPreview from './PowerPreview';
@@ -93,6 +93,10 @@ export default function MissionWeaponShop({ reloadLevel, autoReload = {}, onAuto
   }, [refresh]);
   const busy = isLoading || selectionBusy;
   const stockUnknown = authenticated && stock === undefined;
+  // The permanent guns and a charged Twin Laser have separate selection states.
+  const baseLevel = stageWeaponLevel(stage, 1);
+  const twinBase = baseLevel >= 2;
+  const stageName = t(stage === 1 ? 'Standard' : stage === 2 ? 'Advanced' : 'Elite');
   const standard: Offer = { id: 'standard', kind: 'weapon', name: 'Standard', description: '', pricePi: 0, level: 1 };
   const items = [standard, ...offers].map(offer => {
     const level = offer.level ?? 1;
@@ -115,7 +119,10 @@ export default function MissionWeaponShop({ reloadLevel, autoReload = {}, onAuto
     </header>
     <div ref={scrollRef} className="mission-shop-scroll" data-game-scroll>
     {tab === 'weapons' ? <>
-    <p className="testnet-shop-notice">{ownerTestnet ? t('Admin Testnet: earn Shards for all 20 ships. Paid items use Test-Pi only.') : shipSaveNetwork === 'testnet' ? t('Testnet: Twin Laser and Rapid Twin can be bought with Test-Pi. Triple Laser and Plasma purchases are locked.') : mainnetReleased ? t('45 seconds per charge') : t('Pi purchases are currently locked. Collect weapon upgrades in game.')}</p>
+    {twinBase && <p className="testnet-shop-notice">{baseLevel === 3
+      ? t('Your ship has permanent rapid twin fire. Twin Laser charges double its damage. Rapid Twin charges add even more damage.')
+      : t('Your ship has permanent twin fire. An active Twin Laser charge doubles the damage of each beam.')}</p>}
+    {(!twinBase || ownerTestnet || shipSaveNetwork !== 'testnet') && <p className="testnet-shop-notice">{ownerTestnet ? t('Admin Testnet: earn Shards for all 20 ships. Paid items use Test-Pi only.') : shipSaveNetwork === 'testnet' ? t('Testnet: Twin Laser and Rapid Twin can be bought with Test-Pi. Triple Laser and Plasma purchases are locked.') : mainnetReleased ? t('45 seconds per charge') : t('Pi purchases are currently locked. Collect weapon upgrades in game.')}</p>}
     {admin && <p>{t('Admin test mode: purchases and records are not saved.')}</p>}
     <details className="mission-reload-explanation"><summary>{t('Auto-reload')}</summary><p>{t('When a timed weapon expires, the strongest enabled weapon takes over; otherwise the standard laser. Auto-reload uses owned charges without pausing.')}</p></details>
     <div className="mission-weapon-offers">{items.map(({ offer, level, count, timer, pickup, available }) => {
@@ -126,10 +133,10 @@ export default function MissionWeaponShop({ reloadLevel, autoReload = {}, onAuto
       return <article className="hangar-offer mission-weapon-card" data-level={level} data-owned={available} data-active={selected} key={offer.id}>
         <WeaponPreview offerId={offer.id} sprite={ship.skin.sprite} color={ship.color.id} stage={stage} />
         <div className="mission-weapon-details">
-          <h3><span aria-hidden="true">{weaponSymbols[level]}</span> {t(offer.name)}</h3>
+          <h3>{level === 1 ? <>{t('Base weapon')} · {t(baseLevel === 3 ? 'Rapid Twin' : twinBase ? 'Twin fire' : 'Single laser')}</> : <><span aria-hidden="true">{weaponSymbols[level]}</span> {t(offer.name)}</>}</h3>
           <p className="mission-stock">{level === 1 ? t('Unlimited') : <>{t('Charges')}: <b>{stockUnknown ? '…' : count}</b></>}</p>
-          <p className="mission-duration">{level > 1 ? t('45 seconds per charge') : t('Base')}</p>
-          <div className="mission-timers">{timer > 0 && <p className="mission-time">{t('Remaining time')}: {Math.ceil(timer / 1000)} s</p>}
+          <p className="mission-duration">{level > 1 ? t('45 seconds per charge') : stageName}</p>
+          <div className="mission-timers">{timer > 0 && <p className="mission-time">{source === 'paid' && selected ? <>{t('Remaining time')}: </> : <>{t('Charge paused')} · </>}{Math.ceil(timer / 1000)} s</p>}
           {pickup && <p className="mission-time">{t('Weapon pickup')}: {Math.ceil(pickupMs / 1000)} s</p>}
           </div>
           {level > 1 && onAutoReload && <div className="mission-reload-setting">

@@ -1,0 +1,16 @@
+{
+  "sourceSha256": "424a490960a3dda2b2ac5a7a977327562db658276114d4aa30cc091c30b5f0f4",
+  "libraryFileId": "libfile_fde3_f-10409311f2888191919a53257ac376a3_e76b4b11a1a88191b2113517a34693a1",
+  "libraryVersion": 0,
+  "sourceDecodedFrameCount": 13440000,
+  "decodedDurationSeconds": 280.0,
+  "embeddedTagName": "lyrics-eng",
+  "embeddedLyricsSha256": "23ca4c4960bdcb54ab86f5c3f6fd588ef6509ea20816e7360dbf95e38be2b143",
+  "whitespaceNormalizedLyricsEqualsCanonical": true,
+  "canonicalMapSha256": "05f5b27a4b5830edac865ce54f0426bef321d9d95f19dad2fb06d81750060e3f",
+  "canonicalWords": 655,
+  "canonicalGroups": 71,
+  "canonicalScenes": 15,
+  "actualPronunciationConfirmed": false,
+  "note": "Embedded metadata confirms supplied text only, not audible pronunciation. Audio end timing uses decoded frames, not padded MP3 container duration."
+}

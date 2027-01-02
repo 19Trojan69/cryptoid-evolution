@@ -1,0 +1,74 @@
+[1797506370.023153] [102df77915a1:6    :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+Beginning independent small.en on SHA256 424a490960a3dda2b2ac5a7a977327562db658276114d4aa30cc091c30b5f0f4
+1.82-6.08:  The freighter pilot opened his camera on a hold full of supplies.
+7.98-10.58:  The receiving station has a receipt for every crate.
+11.92-18.34:  We ask both ends to keep their messages, track the receipt to its sender, and we'll turn
+18.34-20.08:  the freighter back toward the station.
+22.12-24.62:  There's Thervos, the confirmation thief.
+25.50-27.94:  He issues receipts before a shipment lands.
+28.88-32.40:  The freighter hears that it has finished the job and heads home.
+33.76-36.96:  The station keeps waiting for cargo it supposedly received.
+38.06-40.14:  We have a direct channel to both crews.
+41.18-42.92:  Take out Thervos's transmitter.
+45.06-46.54:  The first crate is down.
+47.70-50.54:  The station's own crew sent the receipt from the loading deck.
+51.38-54.56:  Their appeal against the older receipt just came back rejected.
+55.20-59.46:  A tribunal ship ruled for the same carrier in every case we checked.
+61.24-64.70:  The receiving crew sent the tribunal a video of its empty dock.
+65.68-68.00:  The reply called the video a network offense.
+68.92-70.88:  Three other stations got the same ruling.
+71.92-74.82:  We have asked their officers to keep the complete case files.
+75.82-77.92:  You have the tribunal ship's coordinates.
+80.06-80.92:  Contact confirmed.
+81.84-83.90:  Akravith, the fog judge.
+84.92-87.94:  His advisors used to settle cargo disputes between crews.
+89.16-94.08:  Now he rejects evidence that would expose his patrons and lists anyone who objects as an enemy.
+95.42-97.26:  The affected ports have brought their logs.
+98.20-100.08:  Clear Akravith away from the hearing lane.
+101.60-103.70:  The stations have taken back their case files.
+104.54-107.58:  A joint panel agreed to hear both crews from each delivery.
+108.32-112.20:  Every ship favored by Akravith had the same recent maintenance package.
+113.22-117.98:  One pilot reports that his engines failed on the first jump after he installed it.
+118.98-120.70:  The pilot is safe in Atobe.
+121.80-126.54:  Engineers found that the new service package changed the engine check while leaving the display green.
+127.80-130.44:  Three more crews installed it while they waited for their hearings.
+131.34-132.56:  Keep to the repair route.
+133.52-134.96:  We're telling them to hold their jump.
+136.58-139.40:  That's Zelkarn, the supply chain worm.
+140.40-142.58:  Its maintenance bays used to keep the fleet fly.
+143.52-147.86:  Now its replacement parts leave ships dependent on the shadow fleet for a working drive.
+149.00-150.74:  Our engineers have clean parts ready.
+151.68-153.14:  Get them access to those ships.
+154.48-157.16:  Crews are testing the clean parts in the dock before they fly.
+158.24-161.08:  One clinic lost a dispatch archive during the failure.
+161.90-163.98:  It paid a storage carrier for copies.
+163.98-168.18:  The carrier just sent back a list of file names and an empty drive.
+169.60-172.20:  The clinic found its archive name in the carrier's directory.
+173.02-176.76:  The backup team requested one file and got another empty transfer.
+177.98-180.86:  The clinic still has its most recent dispatches locally.
+181.80-185.20:  Follow the directory owner while we help them preserve those copies.
+187.06-187.86:  Contact confirmed.
+188.84-190.80:  Odrovic, the empty backup merchant.
+191.38-194.68:  Its storage array promises recovery from any disaster.
+196.00-198.34:  Some of the files on its display never reached a disk.
+199.24-201.30:  The clinics need the copies that still exist.
+202.34-204.72:  Open the way for their own engineers to check the racks.
+205.84-208.58:  The engineers restored the copies that were actually on the racks.
+209.26-211.94:  They read three warnings that an inspector sent months ago.
+212.70-213.98:  No port received them.
+214.88-219.04:  One of the warnings names, the old harbor filter, is the last place the messages were seen.
+220.20-222.78:  The harbor chief says she never heard an alarm.
+223.80-226.30:  The inspector kept three copies with their sending times.
+227.12-230.44:  Each shows that the port's old radio filter acknowledged it.
+231.02-235.76:  The next inspection crew is using an open channel so we can hear it directly.
+237.42-238.24:  Contact confirmed.
+239.38-240.98:  Varnok, the silence filter.
+242.14-245.30:  It once separated distress calls from the noise and busy ports.
+245.98-249.18:  Its new list treats independent inspectors as interference.
+250.42-252.88:  We can hear a second crew on the open channel now.
+253.72-257.20:  Disable Varnok's filters so the stations can hear them too.
+258.48-260.98:  The stations are hearing warnings that never made it through.
+262.12-266.96:  Several report that absent settlers turned up on cargo orders after their names appeared at an auction.
+268.52-271.26:  The settlers have come forward with their original records.
+272.58-275.38:  They want to see who listed them for sale.
+Wrote block06-work/asr/transcript-small.en.json: 71 segments / 654 words / 38.47s

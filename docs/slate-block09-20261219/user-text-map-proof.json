@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "sourceTextSha256": "01e7db1ab9adb56572d9663bf533c3b234e6ca5f2cf6ac86f6f555ca27f5208b",
+  "canonicalSnapshotSha256": "aa22b00b71326b052859736ed1ab39cfa662e0c7da9ba666d5860772ed8bd0e8",
+  "sceneCount": 15,
+  "groupCount": 70,
+  "wordCount": 634,
+  "all15ParagraphsAndAll70SentenceGroupsExactlyMatch": true,
+  "personalHearingClaim": false
+}

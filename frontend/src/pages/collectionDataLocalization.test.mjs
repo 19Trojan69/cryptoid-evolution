@@ -69,6 +69,7 @@ for (const locale of supportedLocaleCodes) {
         completeCard(card, location, { paragraphs: stage === 1 ? 2 : 3, stats: 2, minimumEquipment: 3 }, unavailable);
         assert.equal(card.name, ship.name, `${location}: a proper name was changed`);
         assert.equal(card.tier, stage);
+        if (stage === 3) assert.equal(card.stats[0][1], translate(locale, 'Rapid Twin'));
         assert.equal(card.category, translate(locale, ['STANDARD', 'ADVANCED', 'ELITE'][stage - 1]));
         if (pack) assert.equal(card.story[0], pack.ships[ship.id][stage === 1 ? 0 : stage]);
         keys.add(card.key);

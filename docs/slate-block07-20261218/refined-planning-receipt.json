@@ -1,0 +1,73 @@
+{
+  "state": "planned-not-rendered",
+  "sourceSha256": "5c3182ad419f69c7f686172f2fc7734f9af3d79cffe6e43051f0d6e51a796ac2",
+  "plannerUnchangedSincePreparation": true,
+  "refinedBoundaryRule": "min(80.16,80.48,80.512-0.400-0.032)=80.080seconds",
+  "refinedDravoskFirstSpeechGuardSeconds": 80.08,
+  "alignmentChangedWords": [
+    {
+      "scene": "dravosk",
+      "index": 0,
+      "expected": "Contact",
+      "before": {
+        "expected": "Contact",
+        "groupIndex": 0,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "Contact",
+        "start": 79.94,
+        "end": 80.66,
+        "probability": 0.9739540815353394
+      },
+      "after": {
+        "expected": "Contact",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "Contact",
+        "start": 80.48,
+        "end": 80.76,
+        "probability": 0.979159951210022
+      }
+    },
+    {
+      "scene": "dravosk",
+      "index": 1,
+      "expected": "confirmed.",
+      "before": {
+        "expected": "confirmed.",
+        "groupIndex": 0,
+        "model": "base.en",
+        "mapping": "equal",
+        "word": "confirmed.",
+        "start": 80.66,
+        "end": 81.22,
+        "probability": 0.7245906591415405
+      },
+      "after": {
+        "expected": "confirmed.",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "equal",
+        "word": "confirmed.",
+        "start": 80.76,
+        "end": 81.42,
+        "probability": 0.9745967984199524
+      }
+    }
+  ],
+  "clips": 15,
+  "sourceFrames": 13685760,
+  "duplicatedMusicFrames": 46080,
+  "sourceEndingRetainedThroughSample": 13685760,
+  "humanListeningClaim": false,
+  "files": {
+    "alignment-refined/alignment.json": "7da2ca328ec402ba03daed117ef8ed7190250e3c53de1ab1e63855a3978be5c7",
+    "alignment-refined/alignment-report.json": "23cb823aa16e2caf306efe6dcc083d7145a323aaa4f3c2fd930996bbcf616c38",
+    "alignment-refined/mapped-models.json": "7bd56564c9ad91e4c0448513060d25197643fc9eb51e64fff23dd5cc8ceb725e",
+    "boundary-envelopes-refined.json": "b7cb1c37d539d6f0a17e9f1be955a222b2a108d22f9ea770d5eaa5de1fd8ff7e",
+    "ending-review-refined.json": "744c7d9059b10d589f4e22429e6d7975977a865ae95bbfd9cf740def3ebf1a3b",
+    "plan-refined.json": "ac65705e936b754a9c81e56bd65631a05f2f8576f786b9cd13b3b3ee4cdb50c4",
+    "derived-refined-transcripts/refinement-provenance.json": "33d9cbd654770114fb6f2959078f3c4dac386a64f2c316c96d31c1bade0642e9"
+  }
+}

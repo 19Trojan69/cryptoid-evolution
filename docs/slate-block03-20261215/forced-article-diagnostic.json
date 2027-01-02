@@ -1,0 +1,98 @@
+{
+  "method": "Acoustic DTW forced alignment with supplied canonical text; not independent recognition. Only internal missing article timing is eligible; edge timings include silence and are not accepted.",
+  "sourceStart": 219.8,
+  "sourceEnd": 225.1,
+  "text": " The outpost is trying to dock a freighter at a port closed for repairs.",
+  "words": [
+    {
+      "word": " The",
+      "start": 219.8,
+      "end": 221.08,
+      "probability": 0.8650873303413391
+    },
+    {
+      "word": " outpost",
+      "start": 221.08,
+      "end": 221.42,
+      "probability": 0.9637824296951294
+    },
+    {
+      "word": " is",
+      "start": 221.42,
+      "end": 221.68,
+      "probability": 0.9934908747673035
+    },
+    {
+      "word": " trying",
+      "start": 221.68,
+      "end": 221.92,
+      "probability": 0.9939298629760742
+    },
+    {
+      "word": " to",
+      "start": 221.92,
+      "end": 222.06,
+      "probability": 0.997995138168335
+    },
+    {
+      "word": " dock",
+      "start": 222.06,
+      "end": 222.32,
+      "probability": 0.9934542179107666
+    },
+    {
+      "word": " a",
+      "start": 222.32,
+      "end": 222.46,
+      "probability": 0.9548199772834778
+    },
+    {
+      "word": " freighter",
+      "start": 222.46,
+      "end": 222.82,
+      "probability": 0.9916675388813019
+    },
+    {
+      "word": " at",
+      "start": 222.82,
+      "end": 223.06,
+      "probability": 0.4650796353816986
+    },
+    {
+      "word": " a",
+      "start": 223.06,
+      "end": 223.08,
+      "probability": 0.0013342660386115313
+    },
+    {
+      "word": " port",
+      "start": 223.08,
+      "end": 223.3,
+      "probability": 0.9954865574836731
+    },
+    {
+      "word": " closed",
+      "start": 223.3,
+      "end": 223.68,
+      "probability": 0.7776529788970947
+    },
+    {
+      "word": " for",
+      "start": 223.68,
+      "end": 223.96,
+      "probability": 0.99382483959198
+    },
+    {
+      "word": " repairs",
+      "start": 223.96,
+      "end": 224.36,
+      "probability": 0.9842277765274048
+    },
+    {
+      "word": ".",
+      "start": 224.36,
+      "end": 225.08,
+      "probability": 0.9622477293014526
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+--- prior/recognize_block10.py
++++ block11/audio/recognize_block11.py
+@@ -3,7 +3,7 @@
+ from faster_whisper import WhisperModel
+ from huggingface_hub import snapshot_download
+ name=sys.argv[1];rev={'base.en':'3d3d5dee26484f91867d81cb899cfcf72b96be6c','small.en':'d1d751a5f8271d482d14ca55d9e2deeebbae577f'}[name]
+-root=pathlib.Path('/vercel/block10/audio');source=root/'source.mp3';sha=hashlib.sha256(source.read_bytes()).hexdigest();assert sha=='22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb'
++root=pathlib.Path('/vercel/block11/audio');source=root/'original.mp3';sha=hashlib.sha256(source.read_bytes()).hexdigest();assert sha=='9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6'
+ start=time.time();model_path=snapshot_download('Systran/faster-whisper-'+name,revision=rev,local_dir=str(pathlib.Path('/vercel/block08/models')/name),local_files_only=True,allow_patterns=['config.json','model.bin','tokenizer.json','vocabulary.txt','preprocessor_config.json'])
+ files={p.name:{'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size} for p in pathlib.Path(model_path).iterdir() if p.is_file()}
+ print('MODEL_READY',name,rev,flush=True)
+--- prior/tools/align_source.py
++++ block11/tools/align_source.py
+@@ -22,11 +22,11 @@
+     parser.add_argument('--transcripts', type=Path, required=True)
+     parser.add_argument('--output', type=Path, required=True)
+     parser.add_argument('--source-sha256', required=True)
+-    parser.add_argument('--first-level', type=int, default=45)
+-    parser.add_argument('--last-level', type=int, default=48)
+-    parser.add_argument('--first-slate', type=int, default=132)
+-    parser.add_argument('--word-count', type=int, default=529)
+-    parser.add_argument('--group-count', type=int, default=58)
++    parser.add_argument('--first-level', type=int, default=49)
++    parser.add_argument('--last-level', type=int, default=50)
++    parser.add_argument('--first-slate', type=int, default=144)
++    parser.add_argument('--word-count', type=int, default=363)
++    parser.add_argument('--group-count', type=int, default=46)
+     parser.add_argument('--group-evidence', action='append', type=Path, default=[],
+                         help='Explicit actual acoustic alignment of an otherwise blocked group')
+     args = parser.parse_args()
+@@ -38,7 +38,7 @@
+             if args.canonical_map else canonical)
+     scenes = [k for k, v in data.items()
+               if args.first_level <= v['level'] <= args.last_level]
+-    assert len(scenes) == (args.last_level-args.first_level+1)*3 == 12
++    assert len(scenes) == (args.last_level-args.first_level+1)*3 == 6
+     assert [(data[s]['level'], data[s]['kind']) for s in scenes] == [
+         (level, kind) for level in range(args.first_level, args.last_level+1)
+         for kind in ('briefing', 'intro', 'outro')]
+--- prior/tools/derive_evidence.py
++++ block11/tools/derive_evidence.py
+@@ -1,18 +1,18 @@
+ #!/usr/bin/env python3
+-"""Derive fresh Block10 model envelopes and measured full ending; no rendering."""
++"""Derive fresh Block11 model envelopes and measured full ending; no rendering."""
+ from pathlib import Path
+ import hashlib,json,math
+ import numpy as np
+ WORK=Path(__file__).resolve().parents[1]
+ SR=48000
+-SHA='22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb'
++SHA='9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6'
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def load(p):return json.loads(p.read_bytes())
+ def save(p,d):p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+ def main():
+  identity=load(WORK/'identity.json');assert identity['sha256']==SHA
+  aligned=load(WORK/'alignment/alignment.json');mapped=load(WORK/'alignment/mapped-models.json');assert mapped['sourceSha256']==SHA
+- assert [a['slate'] for a in aligned]==list(range(132,144))
++ assert [a['slate'] for a in aligned]==list(range(144,150))
+  scenes=[]
+  for a in aligned:
+   endpoints=[]
+@@ -74,6 +74,6 @@
+  stats=[]
+  for label,start in [('tail-after-outer-model-speech',end),('last-3-seconds',frames-3*SR),('last-1.8-seconds',frames-round(1.8*SR)),('proposed-600ms-fade',frames-28800),('last-100ms',frames-4800)]:
+   part=source[start:frames];peak=float(np.max(np.abs(part)));rms=float(np.sqrt(np.mean(part.astype(np.float64)**2)));stats.append({'label':label,'startSample':start,'endSample':frames,'durationSeconds':len(part)/SR,'peakLinear':peak,'peakDbfs':20*math.log10(peak) if peak>0 else None,'rmsLinear':rms,'rmsDbfs':20*math.log10(rms) if rms>0 else None,'float32leSha256':hashlib.sha256(np.ascontiguousarray(part,dtype='<f4').tobytes()).hexdigest()})
+- ending={'schemaVersion':1,'block':10,'sourceSha256':SHA,'decodedFloat32leSha256':identity['decodedFloat32leSha256'],'decodedSourceFrames':frames,'decodedSourceDurationSeconds':frames/SR,'decision':decision,'alignmentSha256':sha(WORK/'alignment/alignment.json'),'boundaryEnvelopesSha256':sha(WORK/'boundary-envelopes.json'),'transcriptSha256':envelope['transcriptSha256'],'completeSourceEndingRetained':True,'lastScene':scenes[-1]['scene'],'lastSlate':143,'conservativeLastSpeechSample':end,'uncertainTailEndSample':uncertain if uncertain>end else None,'lastSpeechByModel':scenes[-1]['modelEndpoints'],'proposedFade':{'type':'squared' if decision=='guarded-fade' else 'no-added-fade','samples':28800 if decision=='guarded-fade' else 0,'seconds':.6 if decision=='guarded-fade' else 0,'sourceStartSample':frames-28800 if decision=='guarded-fade' else None,'sourceEndSample':frames,'speechGuardSamples':frames-28800-uncertain if decision=='guarded-fade' else None,'speechGuardSeconds':(frames-28800-uncertain)/SR if decision=='guarded-fade' else None,'minimumRequiredSpeechGuardSamples':16800},'measuredSourceTail':stats,'rawIndependentEndingChecks':raw_checks,'decisionBasis':'Full original decoded source through final frame is retained; choose added600ms squared fade only if complete raw independent speech endpoints leave at least350ms separation. No prior block tail constants or guessed spoken words reused. Timings are model estimates and not a human hearing check.','humanListeningClaim':False,'spokenTextEqualityClaim':False,'sourceTailPreservedThroughEndingFrame':True};save(WORK/'ending-review.json',ending)
+- print(json.dumps({'scenes':12,'endingTreatment':decision,'lastSpeech':end/SR,'uncertainEnd':uncertain/SR,'sourceEnd':frames/SR,'gaps':[{'previous':a['scene'],'next':b['scene'],'gapSeconds':(b['firstSpeechSample']-a['lastSpeechSample'])/SR} for a,b in zip(scenes,scenes[1:])]},indent=2))
++ ending={'schemaVersion':1,'block':11,'sourceSha256':SHA,'decodedFloat32leSha256':identity['decodedFloat32leSha256'],'decodedSourceFrames':frames,'decodedSourceDurationSeconds':frames/SR,'decision':decision,'alignmentSha256':sha(WORK/'alignment/alignment.json'),'boundaryEnvelopesSha256':sha(WORK/'boundary-envelopes.json'),'transcriptSha256':envelope['transcriptSha256'],'completeSourceEndingRetained':True,'lastScene':scenes[-1]['scene'],'lastSlate':149,'conservativeLastSpeechSample':end,'uncertainTailEndSample':uncertain if uncertain>end else None,'lastSpeechByModel':scenes[-1]['modelEndpoints'],'proposedFade':{'type':'squared' if decision=='guarded-fade' else 'no-added-fade','samples':28800 if decision=='guarded-fade' else 0,'seconds':.6 if decision=='guarded-fade' else 0,'sourceStartSample':frames-28800 if decision=='guarded-fade' else None,'sourceEndSample':frames,'speechGuardSamples':frames-28800-uncertain if decision=='guarded-fade' else None,'speechGuardSeconds':(frames-28800-uncertain)/SR if decision=='guarded-fade' else None,'minimumRequiredSpeechGuardSamples':16800},'measuredSourceTail':stats,'rawIndependentEndingChecks':raw_checks,'decisionBasis':'Full original decoded source through final frame is retained; choose added600ms squared fade only if complete raw independent speech endpoints leave at least350ms separation. No prior block tail constants or guessed spoken words reused. Timings are model estimates and not a human hearing check.','humanListeningClaim':False,'spokenTextEqualityClaim':False,'sourceTailPreservedThroughEndingFrame':True};save(WORK/'ending-review.json',ending)
++ print(json.dumps({'scenes':6,'endingTreatment':decision,'lastSpeech':end/SR,'uncertainEnd':uncertain/SR,'sourceEnd':frames/SR,'gaps':[{'previous':a['scene'],'next':b['scene'],'gapSeconds':(b['firstSpeechSample']-a['lastSpeechSample'])/SR} for a,b in zip(scenes,scenes[1:])]},indent=2))
+ if __name__=='__main__':main()
+--- prior/tools/plan_intervals.py
++++ block11/tools/plan_intervals.py
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env python3
+ """Plan original-rate contiguous clips without reading or slicing audio.
+ 
+-Uses guarded midpoint/outer-gap planning with this Block10 source identity.
++Uses guarded midpoint/outer-gap planning with this Block11 source identity.
+ An explicit fresh source-bound ending-review decision is required; no earlier
+ block's tail exception or ending constant is reused.
+ """
+@@ -11,8 +11,8 @@
+ import json
+ import re
+ 
+-SOURCE_SHA = '22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb'
+-SOURCE_FRAMES = 11_616_000
++SOURCE_SHA = '9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6'
++SOURCE_FRAMES = 8_793_600
+ 
+ SR = 48_000
+ CH = 2
+@@ -34,11 +34,11 @@
+     parser.add_argument('--source-library-file-id', required=True)
+     parser.add_argument('--source-filename', required=True)
+     parser.add_argument('--output', type=Path, required=True)
+-    parser.add_argument('--asset-directory', default='suno-block10-20261219')
++    parser.add_argument('--asset-directory', default='suno-block11-20261222')
+     parser.add_argument('--ending-treatment', required=True,
+                         choices=('guarded-fade', 'preserve-natural'))
+     parser.add_argument('--ending-review', type=Path, required=True,
+-                        help='Fresh Block10 ending evidence/decision JSON, bound by SHA-256')
++                        help='Fresh Block11 ending evidence/decision JSON, bound by SHA-256')
+     parser.add_argument('--uncertain-tail-end-sample', type=int,
+                         help='Optional conservative model-only endpoint, separate from canonical text')
+     args = parser.parse_args()
+@@ -62,12 +62,12 @@
+     ending_review = json.loads(ending_review_bytes)
+     assert ending_review['sourceSha256'] == args.source_sha256
+     assert ending_review['decision'] == args.ending_treatment
+-    assert len(alignment) == 12
+-    assert [item['slate'] for item in alignment] == list(range(132, 144))
++    assert len(alignment) == 6
++    assert [item['slate'] for item in alignment] == list(range(144, 150))
+     assert [(item['level'], item['kind']) for item in alignment] == [
+-        (level, kind) for level in range(45, 49) for kind in ('briefing', 'intro', 'outro')]
+-    assert len({item['scene'] for item in alignment}) == 12
+-    assert sum(len(item['words']) for item in alignment) == 529
++        (level, kind) for level in range(49, 51) for kind in ('briefing', 'intro', 'outro')]
++    assert len({item['scene'] for item in alignment}) == 6
++    assert sum(len(item['words']) for item in alignment) == 363
+     previous_word_end = -1
+     for item in alignment:
+         words = item['words']
+--- prior/tools/render_media.py
++++ block11/tools/render_media.py
+@@ -15,8 +15,8 @@
+ 
+ import numpy as np
+ 
+-SOURCE_SHA = '22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb'
+-SOURCE_FRAMES = 11_616_000
++SOURCE_SHA = '9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6'
++SOURCE_FRAMES = 8_793_600
+ SR, CH = 48_000, 2
+ EXPECTED_CONSTRAINTS = {'minSnrDb': 35, 'minFadeSamples': 14_400,
+                         'minSpeechGuardSamples': 16_800,
+@@ -69,12 +69,12 @@
+     ending = json.loads(ending_path.read_bytes())
+     assert ending['sourceSha256'] == identity['sha256']
+     assert ending['decision'] == plan['endingReview']['decision']
+-    assert [c['slate'] for c in plan['clips']] == list(range(132, 144))
++    assert [c['slate'] for c in plan['clips']] == list(range(144, 150))
+     assert len(set(args.wav_slate)) == len(args.wav_slate)
+-    assert set(args.wav_slate) <= set(range(132, 144))
++    assert set(args.wav_slate) <= set(range(144, 150))
+     assert list(canonical) == [a['scene'] for a in alignment] == [c['scene'] for c in plan['clips']]
+-    assert canonical_map['counts']['words'] == sum(len(a['words']) for a in alignment) == 529
+-    assert canonical_map['counts']['groups'] == sum(len(c['timing']['groups']) for c in canonical.values()) == 58
++    assert canonical_map['counts']['words'] == sum(len(a['words']) for a in alignment) == 363
++    assert canonical_map['counts']['groups'] == sum(len(c['timing']['groups']) for c in canonical.values()) == 46
+     for scene in canonical:
+         expected = canonical[scene]['timing']['groups']
+         current = campaign[scene]['timing']['groups']
+--- prior/tools/verify_media.py
++++ block11/tools/verify_media.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Verify private Block10 outputs against actual source and canonical evidence.
++"""Verify private Block11 outputs against actual source and canonical evidence.
+ 
+ Read-only apart from the requested JSON report. This does not establish personal
+ hearing approval, browser playback or native-device acceptance.
+@@ -15,8 +15,8 @@
+ import numpy as np
+ 
+ SR, CH = 48_000, 2
+-SOURCE_SHA = '22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb'
+-SOURCE_FRAMES = 11_616_000
++SOURCE_SHA = '9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6'
++SOURCE_FRAMES = 8_793_600
+ CONSTRAINTS = {'minSnrDb': 35, 'minFadeSamples': 14_400,
+                'minSpeechGuardSamples': 16_800, 'minOverlapSpeechGuardSamples': 2_400,
+                'minLeadSamples': 28_800, 'minTailSamples': 86_400}
+@@ -227,14 +227,14 @@
+             ending['decision'] == manifest['endingReview']['decision'], 'Ending review source/decision differs')
+     clips = manifest['clips']
+     scenes = list(canonical)
+-    require(len(scenes) == len(clips) == len(alignment) == len(updates) == 12, 'Require12distinct scenes')
++    require(len(scenes) == len(clips) == len(alignment) == len(updates) == 6, 'Require6distinct scenes')
+     require([c['scene'] for c in clips] == [a['scene'] for a in alignment] == list(updates) == scenes,
+             'Scene membership or original order changed')
+-    require([c['slate'] for c in clips] == [a['slate'] for a in alignment] == list(range(132, 144)),
+-            'Slates132–143required')
+-    require(len({c['path'] for c in clips}) == 12, 'Distinct outputs required')
++    require([c['slate'] for c in clips] == [a['slate'] for a in alignment] == list(range(144, 150)),
++            'Slates144–149required')
++    require(len({c['path'] for c in clips}) == 6, 'Distinct outputs required')
+     require({p.name for p in args.media_directory.iterdir() if p.is_file()} ==
+-            {Path(c['path']).name for c in clips}, 'Media directory must contain exactly12finaloutputs')
++            {Path(c['path']).name for c in clips}, 'Media directory must contain exactly6finaloutputs')
+     source_path = args.source or Path(identity['sourcePath'])
+     require(sha(source_path.read_bytes()) == SOURCE_SHA, 'Original file hash differs')
+     source_probe = probe(source_path)
+@@ -307,13 +307,13 @@
+             case['passed'] = True
+         except (KeyError, OSError, ValueError, TypeError, subprocess.CalledProcessError) as error:
+             case['error'] = str(error)
+-    require(len(ordered_words) == 529 and groups == 58, 'Expected529canonical tokens/58groups')
++    require(len(ordered_words) == 363 and groups == 46, 'Expected363canonical tokens/46groups')
+     lyrics = source_probe['format'].get('tags', {}).get('lyrics-eng')
+     require(isinstance(lyrics, str) and ' '.join(lyrics.split()) == ' '.join(ordered_words),
+             'Embedded full lyrics evidence differs from unchanged canonical text')
+     result.update({'schemaVersion': 1, 'sourceSha256': SOURCE_SHA, 'sampleRate': SR, 'channels': CH,
+-                   'rate': 1, 'minimumSnrDb': 35, 'orderedRuntimeWords': 529,
+-                   'orderedSentenceGroups': 58, 'originalLyricsMetadataMatches': True,
++                   'rate': 1, 'minimumSnrDb': 35, 'orderedRuntimeWords': 363,
++                   'orderedSentenceGroups': 46, 'originalLyricsMetadataMatches': True,
+                    'allWordsWithinCompleteAudio': True,
+                    'speechEndpointsMatchSourceSampleAlignment': True,
+                    'allWordTextAndSampleTimesMatchSourceAlignment': True,
+@@ -329,7 +329,7 @@
+                    'textMetadataIsNotSpokenAudioProof': True,
+                    'allRawAsrWordIntervalsProtected': True,
+                    'rawAsrProtection': raw_protection,
+-                   'passed': len(cases) == 12 and all(c['passed'] for c in cases)})
++                   'passed': len(cases) == 6 and all(c['passed'] for c in cases)})
+     return result
+ 
+ 

@@ -6,6 +6,18 @@ export const galaxyTraceCategories = Object.freeze([
   'devtools.timeline', 'disabled-by-default-devtools.timeline.stack',
 ]);
 
+export const traceCollectorPolicies = Object.freeze({
+  'legacy-stacks-8m-3s': Object.freeze({ categories: galaxyTraceCategories, bufferKiB: 8192, flushMs: 3000 }),
+  'timeline-8m-3s': Object.freeze({ categories: Object.freeze(['devtools.timeline']), bufferKiB: 8192, flushMs: 3000 }),
+  'timeline-32m-8s': Object.freeze({ categories: Object.freeze(['devtools.timeline']), bufferKiB: 32768, flushMs: 8000 }),
+});
+
+export function resolveTraceCollectorPolicy(name) {
+  if (typeof name !== 'string' || !Object.hasOwn(traceCollectorPolicies, name))
+    throw Error('Unknown fixed diagnostic trace collector profile');
+  return traceCollectorPolicies[name];
+}
+
 const bounded = async (task, milliseconds, label) => {
   let timer;
   try {
@@ -69,16 +81,32 @@ export function summarizeBrowserTrace(buffer) {
  * Read-only observation of the existing Galaxy scan. A slow phase is a diagnostic
  * hint, never a new test verdict. The independent 180 s lifecycle remains owner
  * of failure and termination; this observer never retries or queries a stuck DOM.
+ * Native CDP tracing is explicit opt-in; standard observation remains host-only.
+ * One pending Testnet Galaxy frame can additionally request a viewport PNG.
+ * That request can stimulate rendering. Record it even if the frame returns.
  */
 export function createChromiumStallDiagnostic({ browser, directory, evidence = {},
+  traceRequested = false, captureOnPending = true, collectorProfile,
   stallMs = 5000, commandMs = 1000, flushMs = 3000, sampleMs = 1000,
   maxTraceBytes = 16 * 1024 * 1024, sampleProcesses = readBrowserProcessSamples } = {}) {
+  if (typeof traceRequested !== 'boolean') throw Error('Native Chromium tracing requires an explicit boolean request');
+  if (typeof captureOnPending !== 'boolean') throw Error('Pending trace capture policy requires an explicit boolean');
+  const policy = collectorProfile === undefined ? null : resolveTraceCollectorPolicy(collectorProfile);
+  const categories = policy?.categories ?? galaxyTraceCategories;
+  const bufferKiB = policy?.bufferKiB ?? 8192;
+  if (policy) flushMs = policy.flushMs;
   Object.assign(evidence, { kind: 'chromium-galaxy-scan-diagnostic-v1', diagnosticOnly: true,
+    mode: traceRequested ? 'host-with-native-trace-requested' : 'host-only',
     changesVerdict: false, phase: null, phases: [], processSamples: [], errors: [],
-    trace: { categories: [...galaxyTraceCategories], bufferKiB: 8192, started: false,
+    capturePolicy: captureOnPending ? 'pending-failure-or-finish' : 'failure-or-finish',
+    collectorProfile: collectorProfile ?? null,
+    trace: { requested: traceRequested, enabled: false, flushBudgetMs: flushMs, maxTraceBytes,
+      bufferUsage: policy ? { reportingIntervalMs: 1000, samples: 0, first: null, last: null, peakPercentFull: null, peakEventCount: null } : null,
+      categories: traceRequested ? [...categories] : [], bufferKiB: traceRequested ? bufferKiB : 0, started: false,
+      disabledReason: traceRequested ? null : 'Native CDP tracing is opt-in; host observations remain active',
       saved: false, discarded: false, compressedBytes: 0, summary: null } });
   let client, startTask, captureTask, finishTask, stallTimer, heartbeat, stopped = false, finished = false;
-  let keepTrace = false, logBytes = 0, tracingCompleteListener;
+  let keepTrace = false, logBytes = 0, tracingCompleteListener, bufferUsageListener;
   const filename = path.join(directory, 'diagnostic.json');
   const errorRecord = (stage, error) => {
     if (evidence.errors.length < 24) evidence.errors.push({ stage, error: String(error), at: new Date().toISOString() });
@@ -104,6 +132,9 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
       log(observation);
     } catch (error) { errorRecord('process-sample', error); }
   };
+  const startHeartbeat = () => {
+    if (!stopped) { heartbeat = setInterval(() => { sample('heartbeat'); save(); }, sampleMs); heartbeat.unref(); }
+  };
   const capture = reason => {
     if (captureTask) return captureTask;
     evidence.trace.firstCaptureRequest ??= { reason, phase: evidence.phase, at: new Date().toISOString(),
@@ -115,6 +146,7 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
     const chunks = [];
     let handle, expired = false;
     const requireCurrent = () => { if (expired) throw Error('Trace flush already ended at its host boundary'); };
+    const flushStarted = performance.now();
     captureTask = bounded(async () => {
       const complete = new Promise(resolve => {
         tracingCompleteListener = resolve;
@@ -126,6 +158,7 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
       requireCurrent();
       handle = receipt.stream;
       if (!handle) throw Error('Trace completion did not provide a stream');
+      evidence.trace.completionReceipt = { dataLossOccurred: receipt.dataLossOccurred ?? null, streamProvided: Boolean(receipt.stream) };
       evidence.trace.dataLossOccurred = receipt.dataLossOccurred === true;
       if (keepTrace) {
         for (;;) {
@@ -149,6 +182,7 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
     }, flushMs, 'Independent Chromium trace flush').catch(error => {
       expired = true; errorRecord('trace-flush', error);
     }).finally(() => {
+      evidence.trace.flushElapsedMs = performance.now() - flushStarted;
       if (tracingCompleteListener) client.off('Tracing.tracingComplete', tracingCompleteListener);
       // The bounded task may outlive a timed-out CDP request. Never wait for it
       // during lifecycle termination; the owned browser process is closed there.
@@ -157,12 +191,83 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
     });
     return captureTask;
   };
+  // This is a separate CDP session, never a Playwright screenshot or page
+  // evaluation. The layout task still awaits the same native callback. Nothing
+  // here races, resolves or cancels that task, or holds up lifecycle teardown.
+  let frameTarget;
+  const capturePendingFrame = async (target, observation) => {
+    const current = () => !stopped && !evidence.failure && frameTarget === target
+      && target.sample.nativeFrameAttempts[1].disposition === 'pending';
+    if (!current() || evidence.pendingFrameScreenshot) return;
+    keepTrace = true;
+    const record = evidence.pendingFrameScreenshot = {
+      phase: observation.phase, observedAt: observation.observedAt, thresholdMs: observation.thresholdMs,
+      startedAt: new Date().toISOString(), status: 'attaching', diagnosticOnly: true,
+      mayStimulateRendering: true, replacesNativeFrame: false,
+    };
+    save();
+    let session;
+    try {
+      session = await target.page.context().newCDPSession(target.page);
+      if (!current()) return;
+      record.requestedAt = new Date().toISOString();
+      record.status = 'requested';
+      save();
+      console.warn(JSON.stringify({ event: 'galaxy-pending-frame-screenshot', ...record }));
+      const { data } = await session.send('Page.captureScreenshot',
+        { format: 'png', fromSurface: true, captureBeyondViewport: false });
+      if (stopped || evidence.failure) return;
+      if (typeof data !== 'string' || data.length > 4 * 1024 * 1024) throw Error('Invalid or oversized viewport PNG');
+      const png = Buffer.from(data, 'base64');
+      if (png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') throw Error('Invalid viewport PNG');
+      const file = 'pending-galaxy-frame.png';
+      fs.writeFileSync(path.join(directory, file), png);
+      Object.assign(record, { status: 'saved', file, bytes: png.length,
+        receivedAt: new Date().toISOString(), stillPendingAtReceipt: current() });
+      save();
+    } catch (error) {
+      if (!stopped && !evidence.failure) {
+        record.status = 'failed'; errorRecord('pending-frame-screenshot', error); save();
+      }
+    } finally {
+      if (session) try { await session.detach(); } catch { /* The owning browser may already have closed. */ }
+    }
+  };
+  const clearFrameTarget = () => {
+    const record = evidence.pendingFrameScreenshot;
+    if (frameTarget && record) {
+      if (record.status === 'attaching') record.status = 'skipped';
+      const attempt = frameTarget.sample.nativeFrameAttempts[1];
+      if (attempt.frame) {
+        record.originalCallbackObservedAt = new Date().toISOString();
+        record.originalCallbackDisposition = attempt.disposition;
+      }
+    }
+    frameTarget = undefined;
+  };
   const api = {
     evidence,
+    watchGalaxyFrame({ network, engine, profileFilter, smoke, page, view, area, sample }) {
+      if (stopped || evidence.failure || evidence.pendingFrameScreenshot || captureOnPending
+        || !traceRequested || !evidence.trace.started || network !== 'testnet' || engine !== 'chromium'
+        || profileFilter !== 'portrait' || smoke !== false || view !== 'galaxy' || area.className !== 'galaxy-scroll'
+        || area.document !== false || !/^scroll-\d+$/.test(area.id) || sample.actualTop !== sample.requestedTop
+        || sample.layoutChecked !== false || sample.nativeFrames?.length !== 1 || sample.nativeFrameAttempts?.length !== 2
+        || evidence.phase !== `galaxy/${area.id}/${sample.index}/layout-settle-animation-frame-2@${sample.actualTop}`) return;
+      const [first, second] = sample.nativeFrameAttempts;
+      if (first?.disposition === 'qualified' && second?.disposition === 'pending'
+        && second.foreground?.visibilityState === 'visible' && second.foreground.hidden === false
+        && second.foreground.hasFocus === true) frameTarget = { page, sample };
+    },
     start() {
       if (stopped) return Promise.resolve();
       if (startTask) return startTask;
       evidence.startedAt = new Date().toISOString(); save(); sample('start');
+      if (!traceRequested) {
+        startHeartbeat();
+        startTask = Promise.resolve();
+        return startTask;
+      }
       let expired = false;
       startTask = bounded(async () => {
         client = await browser.newBrowserCDPSession();
@@ -170,32 +275,46 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
           await bounded(() => client.detach(), commandMs, 'Late trace session detach');
           return;
         }
-        await client.send('Tracing.start', { transferMode: 'ReturnAsStream', streamFormat: 'json', streamCompression: 'gzip',
-          traceConfig: { recordMode: 'recordContinuously', traceBufferSizeInKb: 8192,
-            includedCategories: [...galaxyTraceCategories] } });
+        if (policy) {
+          bufferUsageListener = receipt => {
+            const row = { at: new Date().toISOString(), percentFull: receipt.percentFull ?? null,
+              eventCount: receipt.eventCount ?? null, value: receipt.value ?? null };
+            const usage = evidence.trace.bufferUsage;
+            usage.samples++; usage.first ??= row; usage.last = row;
+            if (Number.isFinite(row.percentFull)) usage.peakPercentFull = Math.max(usage.peakPercentFull ?? 0, row.percentFull);
+            if (Number.isFinite(row.eventCount)) usage.peakEventCount = Math.max(usage.peakEventCount ?? 0, row.eventCount);
+          };
+          client.on('Tracing.bufferUsage', bufferUsageListener);
+        }
+        await client.send('Tracing.start', { ...(policy ? { bufferUsageReportingInterval: 1000 } : {}), transferMode: 'ReturnAsStream', streamFormat: 'json', streamCompression: 'gzip',
+          traceConfig: { recordMode: 'recordContinuously', traceBufferSizeInKb: bufferKiB,
+            includedCategories: [...categories] } });
         if (expired || stopped) {
           await bounded(() => client.send('Tracing.end'), commandMs, 'Late trace stop').catch(() => {});
           await bounded(() => client.detach(), commandMs, 'Late trace session detach');
           return;
         }
+        evidence.trace.enabled = true;
         evidence.trace.started = true;
+        evidence.trace.startedAt = new Date().toISOString();
       }, commandMs, 'Chromium trace start').catch(error => {
         expired = true; errorRecord('trace-start', error);
       }).finally(() => {
         save();
-        if (!stopped) { heartbeat = setInterval(() => { sample('heartbeat'); save(); }, sampleMs); heartbeat.unref(); }
+        startHeartbeat();
       });
       return startTask;
     },
     setPhase(phase) {
       if (stopped || evidence.failure) return;
+      clearFrameTarget();
       clearTimeout(stallTimer);
       const observation = { kind: 'phase', phase, at: new Date().toISOString() };
       evidence.phase = phase; evidence.phases.push(observation);
       if (evidence.phases.length > 128) evidence.phases.shift();
       log(observation); save();
       stallTimer = setTimeout(() => {
-        keepTrace = true;
+        if (captureOnPending) keepTrace = true;
         const observation = { phase, observedAt: new Date().toISOString(), thresholdMs: stallMs };
         if (!evidence.pending) evidence.pending = observation;
         else {
@@ -203,7 +322,8 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
           if (evidence.laterPending.length > 16) evidence.laterPending.shift();
         }
         sample('phase-pending'); save();
-        void capture('phase-pending');
+        if (captureOnPending) void capture('phase-pending');
+        else if (frameTarget) void capturePendingFrame(frameTarget, observation);
       }, stallMs);
       stallTimer.unref();
     },
@@ -213,15 +333,17 @@ export function createChromiumStallDiagnostic({ browser, directory, evidence = {
       evidence.failure ??= { phase: evidence.phase, error: String(error), at: new Date().toISOString(),
         duringDiagnosticFinish: stopped };
       if (evidence.trace.discarded) evidence.trace.unavailableForFailure = 'discard-started-before-this-failure';
-      clearTimeout(stallTimer); sample('scope-failure'); save();
+      clearFrameTarget(); clearTimeout(stallTimer); sample('scope-failure'); save();
       void capture('scope-failure');
     },
     finish() {
       if (finishTask) return finishTask;
-      stopped = true; clearTimeout(stallTimer); clearInterval(heartbeat);
+      stopped = true; clearFrameTarget(); clearTimeout(stallTimer); clearInterval(heartbeat);
+      if (evidence.pendingFrameScreenshot?.status === 'requested') evidence.pendingFrameScreenshot.status = 'incomplete';
       sample('finish'); evidence.observationStoppedAt = new Date().toISOString(); save();
       finishTask = (async () => {
         await capture(keepTrace ? 'scan-failed-or-slow' : 'scan-complete');
+        if (client && bufferUsageListener) client.off('Tracing.bufferUsage', bufferUsageListener);
         if (client) await bounded(() => client.detach(), commandMs, 'Trace session detach').catch(error => errorRecord('trace-detach', error));
         finished = true; evidence.finishedAt = new Date().toISOString();
         save();

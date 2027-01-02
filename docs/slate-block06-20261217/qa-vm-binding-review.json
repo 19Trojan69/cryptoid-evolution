@@ -1,0 +1,10 @@
+{
+  "path": "frontend/scripts/localization-browser-layout.test.mjs",
+  "beforeSha256": "83d74e68dfbb0c313ea4a6833614fc8015ce5fcd0a0cf1982e8e64a3b5ee3f4c",
+  "afterSha256": "7e1c9f68587e2fc43dee646b9be4b2106ecaed7942f1f74fafb2d0f40a522e34",
+  "beforeToken": "activeScanDiagnostic: undefined, name:",
+  "afterToken": "activeLocaleDiagnostic: undefined, name:",
+  "singleExactTestVmBindingRename": true,
+  "allAssertionsAndOtherBytesUnchanged": true,
+  "reason": "Actual QA entrypoint renamed its diagnostic owner; unit VM must supply the same binding."
+}

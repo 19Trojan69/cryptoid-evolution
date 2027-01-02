@@ -1,0 +1,13 @@
+{
+  "logs": [
+    {
+      "data": "{\"passed\": true, \"sourceSha256\": \"9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6\", \"decodedFrames\": 8793600, \"decodedSeconds\": 183.2, \"pcmSha256\": \"d3bedd9a8ef9974cc7a5d05bc79c2cd5686f96ab7f90361327816e827cc7095f\", \"reportSha256\": \"36fc879a01bc891a40b011796d4cd4d1448b2c9ae34b9a37b5d1f4581dedfec8\", \"asrExecuted\": false, \"renderExecuted\": false, \"transferParts\": 4}\n",
+      "stream": "stdout"
+    }
+  ],
+  "context": {
+    "totalItems": 1,
+    "returnedItems": 1,
+    "truncated": false
+  }
+}

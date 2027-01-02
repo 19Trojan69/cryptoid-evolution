@@ -1,3 +1,4 @@
+import { isPiHostTimeout } from './guestPiTimeout.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -127,7 +128,7 @@ test('actual GamePage recovery preserves run, lives, rewards and paid timers eve
   const h = harness(() => { if (state.status === 'playing') throw new Error('simulation failed'); }, context.interruptionRef.current);
   h.frame(); await Promise.resolve(); await Promise.resolve();
   assert.equal(state.status, 'paused'); assert.deepEqual(state, { ...original, status: 'paused' });
-  assert.equal(resets, 1); assert.deepEqual(flags, [true]); assert.equal(updates.length, 1);
+  assert.equal(resets, 1); assert.deepEqual(flags, ['frame-error']); assert.equal(updates.length, 1);
   assert.equal(saved[0].hearts, 2); assert.equal(saved[0].weaponTimers[2], 12345);
   assert.equal(reports[0].reason, 'frame-error'); assert.ok(notice.startsWith('Save not confirmed'));
   h.advance(16); h.frame(); assert.equal(h.faults.length, 1); h.stop();
@@ -156,6 +157,7 @@ test('denied sessionStorage cannot fail GamePage diagnostics setup or remove its
   Object.defineProperty(host,'sessionStorage',{get(){throw new Error('SecurityError: storage denied');}});
   const previousWindow = globalThis.window; globalThis.window = host;
   const context = {window:host,document:{hidden:false,addEventListener:host.addEventListener,removeEventListener:host.removeEventListener},
+    isPiHostTimeout, authenticated:false, adminRunRef:{current:false}, scoreRunRef:{current:null},
     createOwnerDiagnosticProbe, shipSaveNetwork:'testnet', __CRYPTOID_BUILD__:{sourceCommit:'test',sourceTree:'test',workingTreeDirty:true},
     performance:{getEntriesByType:()=>[]}, Date, ownerDiagnostics:false, developerProbeEnabled:()=>false, performanceProbeRef:{current:null}, diagnosticsRef:{current:null}, reloadDiagnosticsRef:{current:null}, bossBoundaryRef:{current:null},
     createBossBoundaryDiagnostics:()=>{throw new Error('non-owner reactor diagnostics must stay disabled');},
@@ -172,6 +174,21 @@ test('denied sessionStorage cannot fail GamePage diagnostics setup or remove its
     assert.doesNotThrow(()=>listeners.get('visibilitychange')());
     const error=new Error('test fault');listeners.get('error')({error});
     assert.deepEqual(faults,[{reason:'javascript-error',error}]);
+    const reject = listeners.get('unhandledrejection');
+    const sdk = new Error('Messaging promise with id 3 timed out after 120000ms.');
+    sdk.stack = '@https://sdk.minepi.com/pi-sdk.js:1:808';
+    reject({reason:sdk});
+    assert.equal(faults.length, 1, 'a precise SDK host timeout cannot pause a guest');
+    reject({reason:error});
+    assert.deepEqual(faults.pop(), {reason:'unhandled-rejection',error});
+    for (const [object, key, value] of [[context, 'authenticated', true], [context, 'ownerDiagnostics', true],
+      [context, 'shipSaveNetwork', 'mainnet'], [context.adminRunRef, 'current', true], [context.scoreRunRef, 'current', 'active']]) {
+      const previous = object[key]; object[key] = value;
+      reject({reason:sdk});
+      assert.deepEqual(faults.pop(), {reason:'unhandled-rejection',error:sdk});
+      object[key] = previous;
+    }
+    assert.equal(faults.length, 1);
     cleanup();assert.equal(listeners.size,0);assert.equal(context.diagnosticsRef.current,null);
     assert.equal(reports.length,0);
   } finally {if(previousWindow===undefined)delete globalThis.window;else globalThis.window=previousWindow;}
@@ -230,4 +247,24 @@ test('a technical fault can sleep but cannot become playing until the caller exp
   h.frame(); assert.equal(h.faults[0][0], 'frame-error'); assert.equal(h.frames.size, 0);
   h.advance(60_000); h.check(); h.stop.wake(); assert.equal(h.frames.size, 0);
   h.stop();
+});
+
+test('only the exact Pi host timeout at the first SDK frame qualifies', () => {
+  const message = 'Messaging promise with id 12 timed out after 120000ms.';
+  const location = 'https://sdk.minepi.com/pi-sdk.js:1:42';
+  const error = (stack, text = message) => Object.assign(new Error(text), { stack });
+  for (const frame of ['@' + location, 'timeout@' + location, '    at ' + location, '    at callback (' + location + ')']) {
+    assert.equal(isPiHostTimeout(error(frame)), true);
+    assert.equal(isPiHostTimeout(error('Error: ' + message + '\n' + frame)), true);
+  }
+  for (const other of [null, message, new Error(message), { name: 'Error', message, stack: '@' + location },
+    Object.assign(new TypeError(message), {stack:'@' + location}), error(undefined), error(''),
+    error('@https://another.example/pi-sdk.js:1:42'), error('@https://sdk.minepi.com/other.js:1:42'),
+    error('@https://test.invalid/game.js:1:80\n@' + location), error('@' + location, message + ' other'),
+    error('@' + location, message.replace('120000', '60000')), error('@' + location, 'Failed to save')]) {
+    assert.equal(isPiHostTimeout(other), false);
+  }
+  const hostile = new Error(message);
+  Object.defineProperty(hostile, 'stack', {get(){throw Error('access denied')}});
+  assert.equal(isPiHostTimeout(hostile), false);
 });

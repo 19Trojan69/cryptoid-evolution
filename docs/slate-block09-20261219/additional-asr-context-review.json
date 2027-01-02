@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "b902127fa7936590175f84708eead8afb6d3c968b74ae9f7addce773571b183c",
+  "additionalRawObservations": 6,
+  "additionalUniqueCanonicalHints": 0,
+  "mappedRawRecognitionRows": 34,
+  "uniqueCanonicalHintGroups": 20,
+  "bothModelsNonExactWordPositions": 13,
+  "allOriginalAdditionalRawWordsPreserved": true,
+  "rawTimesChanged": false,
+  "allRowsLinkToExistingPriorityHint": true,
+  "machineContextClassificationDoesNotProveSpokenEquality": true,
+  "humanListeningClaim": false,
+  "rows": [
+    {
+      "model": "small.en",
+      "rawWordIndex": 298,
+      "raw": {
+        "start": 136.52,
+        "end": 136.54,
+        "word": " That",
+        "probability": 0.9355082511901855
+      },
+      "rawLocalContext": [
+        {
+          "start": 133.94,
+          "end": 134.2,
+          "word": " answered",
+          "probability": 0.9951637983322144
+        },
+        {
+          "start": 134.2,
+          "end": 134.72,
+          "word": " first.",
+          "probability": 0.9965623021125793
+        },
+        {
+          "start": 136.52,
+          "end": 136.54,
+          "word": " That",
+          "probability": 0.9355082511901855
+        },
+        {
+          "start": 136.54,
+          "end": 136.7,
+          "word": " says",
+          "probability": 0.3635364770889282
+        },
+        {
+          "start": 136.7,
+          "end": 137.1,
+          "word": " Ravel,",
+          "probability": 0.6173381954431534
+        }
+      ],
+      "linkedCanonicalWordIndex": 298,
+      "scene": "azravel",
+      "slate": 124,
+      "groupIndex": 0,
+      "expected": "That’s",
+      "existingMappedRecognition": {
+        "expected": "That’s",
+        "scene": "azravel",
+        "slate": 124,
+        "level": 42,
+        "kind": "intro",
+        "groupIndex": 0,
+        "model": "small.en",
+        "mapping": "substitution",
+        "word": "says",
+        "start": 136.54,
+        "end": 136.7,
+        "probability": 0.3635364770889282
+      },
+      "existingCanonicalHintKey": [
+        "azravel",
+        0,
+        "That’s"
+      ],
+      "classification": "additional raw recognizer fragment in the context of an already flagged canonical token; retained as supplemental evidence, not a separate confirmed spoken word",
+      "confirmedSpokenError": false,
+      "humanListeningClaim": false
+    },
+    {
+      "model": "small.en",
+      "rawWordIndex": 338,
+      "raw": {
+        "start": 152.28,
+        "end": 152.48,
+        "word": " as",
+        "probability": 0.933164656162262
+      },
+      "rawLocalContext": [
+        {
+          "start": 150.66,
+          "end": 151.06,
+          "word": " berth.",
+          "probability": 0.9679990410804749
+        },
+        {
+          "start": 151.98,
+          "end": 152.28,
+          "word": " Clear",
+          "probability": 0.9698479771614075
+        },
+        {
+          "start": 152.28,
+          "end": 152.48,
+          "word": " as",
+          "probability": 0.933164656162262
+        },
+        {
+          "start": 152.48,
+          "end": 152.82,
+          "word": " Ravel",
+          "probability": 0.9795359373092651
+        },
+        {
+          "start": 152.82,
+          "end": 153.04,
+          "word": " from",
+          "probability": 0.9578870534896851
+        }
+      ],
+      "linkedCanonicalWordIndex": 337,
+      "scene": "azravel",
+      "slate": 124,
+      "groupIndex": 4,
+      "expected": "Azravel",
+      "existingMappedRecognition": {
+        "expected": "Azravel",
+        "scene": "azravel",
+        "slate": 124,
+        "level": 42,
+        "kind": "intro",
+        "groupIndex": 4,
+        "model": "small.en",
+        "mapping": "substitution",
+        "word": "Ravel",
+        "start": 152.48,
+        "end": 152.82,
+        "probability": 0.9795359373092651
+      },
+      "existingCanonicalHintKey": [
+        "azravel",
+        4,
+        "Azravel"
+      ],
+      "classification": "additional raw recognizer fragment in the context of an already flagged canonical token; retained as supplemental evidence, not a separate confirmed spoken word",
+      "confirmedSpokenError": false,
+      "humanListeningClaim": false
+    },
+    {
+      "model": "small.en",
+      "rawWordIndex": 427,
+      "raw": {
+        "start": 188.48,
+        "end": 189.04,
+        "word": " Three",
+        "probability": 0.07918258756399155
+      },
+      "rawLocalContext": [
+        {
+          "start": 187.0,
+          "end": 187.26,
+          "word": " Contact",
+          "probability": 0.9821106791496277
+        },
+        {
+          "start": 187.26,
+          "end": 187.78,
+          "word": " confirmed.",
+          "probability": 0.9781339764595032
+        },
+        {
+          "start": 188.48,
+          "end": 189.04,
+          "word": " Three",
+          "probability": 0.07918258756399155
+        },
+        {
+          "start": 189.04,
+          "end": 189.5,
+          "word": " Vasque,",
+          "probability": 0.44911377131938934
+        },
+        {
+          "start": 189.64,
+          "end": 189.66,
+          "word": " the",
+          "probability": 0.8936512470245361
+        }
+      ],
+      "linkedCanonicalWordIndex": 425,
+      "scene": "threvask",
+      "slate": 127,
+      "groupIndex": 1,
+      "expected": "Threvask,",
+      "existingMappedRecognition": {
+        "expected": "Threvask,",
+        "scene": "threvask",
+        "slate": 127,
+        "level": 43,
+        "kind": "intro",
+        "groupIndex": 1,
+        "model": "small.en",
+        "mapping": "substitution",
+        "word": "Vasque,",
+        "start": 189.04,
+        "end": 189.5,
+        "probability": 0.44911377131938934
+      },
+      "existingCanonicalHintKey": [
+        "threvask",
+        1,
+        "Threvask,"
+      ],
+      "classification": "additional raw recognizer fragment in the context of an already flagged canonical token; retained as supplemental evidence, not a separate confirmed spoken word",
+      "confirmedSpokenError": false,
+      "humanListeningClaim": false
+    },
+    {
+      "model": "base.en",
+      "rawWordIndex": 298,
+      "raw": {
+        "start": 136.4,
+        "end": 136.52,
+        "word": " That",
+        "probability": 0.8471996784210205
+      },
+      "rawLocalContext": [
+        {
+          "start": 133.92,
+          "end": 134.12,
+          "word": " answered",
+          "probability": 0.9852498173713684
+        },
+        {
+          "start": 134.12,
+          "end": 134.5,
+          "word": " first.",
+          "probability": 0.9840421676635742
+        },
+        {
+          "start": 136.4,
+          "end": 136.52,
+          "word": " That",
+          "probability": 0.8471996784210205
+        },
+        {
+          "start": 136.52,
+          "end": 136.7,
+          "word": " says",
+          "probability": 0.8736376762390137
+        },
+        {
+          "start": 136.7,
+          "end": 137.06,
+          "word": " Ravel,",
+          "probability": 0.6483978778123856
+        }
+      ],
+      "linkedCanonicalWordIndex": 298,
+      "scene": "azravel",
+      "slate": 124,
+      "groupIndex": 0,
+      "expected": "That’s",
+      "existingMappedRecognition": {
+        "expected": "That’s",
+        "scene": "azravel",
+        "slate": 124,
+        "level": 42,
+        "kind": "intro",
+        "groupIndex": 0,
+        "model": "base.en",
+        "mapping": "substitution",
+        "word": "says",
+        "start": 136.52,
+        "end": 136.7,
+        "probability": 0.8736376762390137
+      },
+      "existingCanonicalHintKey": [
+        "azravel",
+        0,
+        "That’s"
+      ],
+      "classification": "additional raw recognizer fragment in the context of an already flagged canonical token; retained as supplemental evidence, not a separate confirmed spoken word",
+      "confirmedSpokenError": false,
+      "humanListeningClaim": false
+    },
+    {
+      "model": "base.en",
+      "rawWordIndex": 338,
+      "raw": {
+        "start": 152.2,
+        "end": 152.44,
+        "word": " as",
+        "probability": 0.9938402771949768
+      },
+      "rawLocalContext": [
+        {
+          "start": 150.58,
+          "end": 150.88,
+          "word": " berth.",
+          "probability": 0.6849843859672546
+        },
+        {
+          "start": 152.06,
+          "end": 152.2,
+          "word": " Clear",
+          "probability": 0.9849590063095093
+        },
+        {
+          "start": 152.2,
+          "end": 152.44,
+          "word": " as",
+          "probability": 0.9938402771949768
+        },
+        {
+          "start": 152.44,
+          "end": 152.8,
+          "word": " Ravel",
+          "probability": 0.9912308752536774
+        },
+        {
+          "start": 152.8,
+          "end": 153.0,
+          "word": " from",
+          "probability": 0.9528489708900452
+        }
+      ],
+      "linkedCanonicalWordIndex": 337,
+      "scene": "azravel",
+      "slate": 124,
+      "groupIndex": 4,
+      "expected": "Azravel",
+      "existingMappedRecognition": {
+        "expected": "Azravel",
+        "scene": "azravel",
+        "slate": 124,
+        "level": 42,
+        "kind": "intro",
+        "groupIndex": 4,
+        "model": "base.en",
+        "mapping": "substitution",
+        "word": "Ravel",
+        "start": 152.44,
+        "end": 152.8,
+        "probability": 0.9912308752536774
+      },
+      "existingCanonicalHintKey": [
+        "azravel",
+        4,
+        "Azravel"
+      ],
+      "classification": "additional raw recognizer fragment in the context of an already flagged canonical token; retained as supplemental evidence, not a separate confirmed spoken word",
+      "confirmedSpokenError": false,
+      "humanListeningClaim": false
+    },
+    {
+      "model": "base.en",
+      "rawWordIndex": 427,
+      "raw": {
+        "start": 188.57999999999998,
+        "end": 189.14,
+        "word": " Three've",
+        "probability": 0.006347725284285843
+      },
+      "rawLocalContext": [
+        {
+          "start": 186.64,
+          "end": 187.16,
+          "word": " Contact",
+          "probability": 0.9854100942611694
+        },
+        {
+          "start": 187.16,
+          "end": 187.64,
+          "word": " confirmed.",
+          "probability": 0.3589358329772949
+        },
+        {
+          "start": 188.57999999999998,
+          "end": 189.14,
+          "word": " Three've",
+          "probability": 0.006347725284285843
+        },
+        {
+          "start": 189.14,
+          "end": 189.36,
+          "word": " asked",
+          "probability": 0.9826791286468506
+        },
+        {
+          "start": 189.36,
+          "end": 189.64,
+          "word": " the",
+          "probability": 0.8310540318489075
+        }
+      ],
+      "linkedCanonicalWordIndex": 425,
+      "scene": "threvask",
+      "slate": 127,
+      "groupIndex": 1,
+      "expected": "Threvask,",
+      "existingMappedRecognition": {
+        "expected": "Threvask,",
+        "scene": "threvask",
+        "slate": 127,
+        "level": 43,
+        "kind": "intro",
+        "groupIndex": 1,
+        "model": "base.en",
+        "mapping": "substitution",
+        "word": "asked",
+        "start": 189.14,
+        "end": 189.36,
+        "probability": 0.9826791286468506
+      },
+      "existingCanonicalHintKey": [
+        "threvask",
+        1,
+        "Threvask,"
+      ],
+      "classification": "additional raw recognizer fragment in the context of an already flagged canonical token; retained as supplemental evidence, not a separate confirmed spoken word",
+      "confirmedSpokenError": false,
+      "humanListeningClaim": false
+    }
+  ]
+}

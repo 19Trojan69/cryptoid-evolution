@@ -1,0 +1,49 @@
+{
+  "reviewType": "independent-read-only-source-and-script-review",
+  "baseCommit": "d764aea60164b3414105241f92e0c487645b96dd",
+  "currentCampaignIndependentGithubRead": true,
+  "currentCampaignJsonIdentical": true,
+  "canonicalSceneObjectsIdentical": true,
+  "scriptAdaptation": {
+    "align_source.py": {
+      "beforeSha256": "2a907d8d3c9901dd8070ff77c6632a401307544d393a90a7a26858381afd760f",
+      "afterSha256": "2a907d8d3c9901dd8070ff77c6632a401307544d393a90a7a26858381afd760f",
+      "exactExpectedIdentityCountAdaptationOnly": true,
+      "parses": true
+    },
+    "plan_intervals.py": {
+      "beforeSha256": "0ab5aeffe35c28a0923650c78a986645aef8f722d2ff4f3dc7a7053aa53ee355",
+      "afterSha256": "681312d46e7130f3eddd6526c0c332c8ccd567f986f209516d5d37f187e25518",
+      "exactExpectedIdentityCountAdaptationOnly": true,
+      "parses": true
+    },
+    "render_media.py": {
+      "beforeSha256": "d7b6e3c2f743eefd3799226acdaa1a24d1d72c59aa2880224cc2939e2a329a58",
+      "afterSha256": "3e54d24f99cfdc5c5ef035dc38c3748f3cd5864adcea51c7adf66b556300c6de",
+      "exactExpectedIdentityCountAdaptationOnly": true,
+      "parses": true
+    },
+    "verify_media.py": {
+      "beforeSha256": "eed074122d401c967843cedc46642ebf27569bd9ee0af4adb0668600469a3c0f",
+      "afterSha256": "5877a33080b9858fc20cc4794f10422b53d07260327d99d46109a6bd53c1c842",
+      "exactExpectedIdentityCountAdaptationOnly": true,
+      "parses": true
+    }
+  },
+  "allInheritedQualityPredicatesRetained": true,
+  "unchangedConstraints": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "rate": 1,
+    "minSnrDb": 35,
+    "minFadeSamples": 14400,
+    "minSpeechGuardSamples": 16800,
+    "minOverlapSpeechGuardSamples": 2400,
+    "minLeadSamples": 28800,
+    "minTailSamples": 86400
+  },
+  "planOrOutputsReviewed": false,
+  "wordMatchEstablishedByEmbeddedMetadata": false,
+  "humanListeningClaim": false,
+  "unresolvedBlockers": []
+}

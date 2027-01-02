@@ -1,0 +1,94 @@
+[1797506820.674750] [102df77915a1:5    :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+{
+  "model": "base.en",
+  "words": [
+    {
+      "expected": "The",
+      "word": "The",
+      "tokens": [
+        383
+      ],
+      "start": 119.24,
+      "end": 119.33999999999999,
+      "probability": 0.9031479358673096
+    },
+    {
+      "expected": "pilot",
+      "word": "pilot",
+      "tokens": [
+        8022
+      ],
+      "start": 119.33999999999999,
+      "end": 119.58,
+      "probability": 0.9961507320404053
+    },
+    {
+      "expected": "is",
+      "word": "is",
+      "tokens": [
+        318
+      ],
+      "start": 119.58,
+      "end": 119.8,
+      "probability": 0.9980030655860901
+    },
+    {
+      "expected": "safe",
+      "word": "safe",
+      "tokens": [
+        3338
+      ],
+      "start": 119.8,
+      "end": 120.05999999999999,
+      "probability": 0.9987254738807678
+    },
+    {
+      "expected": "in",
+      "word": "in",
+      "tokens": [
+        287
+      ],
+      "start": 120.05999999999999,
+      "end": 120.25999999999999,
+      "probability": 0.9866587519645691
+    },
+    {
+      "expected": "a",
+      "word": "a",
+      "tokens": [
+        257
+      ],
+      "start": 120.25999999999999,
+      "end": 120.33999999999999,
+      "probability": 0.7052657008171082
+    },
+    {
+      "expected": "tow",
+      "word": "tow",
+      "tokens": [
+        6094
+      ],
+      "start": 120.33999999999999,
+      "end": 120.52,
+      "probability": 0.08994865417480469
+    },
+    {
+      "expected": "bay.",
+      "word": "bay.",
+      "tokens": [
+        15489,
+        13
+      ],
+      "start": 120.52,
+      "end": 120.75999999999999,
+      "probability": 0.9560685157775879
+    }
+  ],
+  "validation": {
+    "canonicalTokenMatch": true,
+    "allDurationsPositive": true,
+    "nonoverlapping": true,
+    "withinSourceWindow": true
+  },
+  "output": "block06-work/asr/alignment-canonical-context-level27-g0-base.en.json"
+}

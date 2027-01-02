@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-19T08:24:02.646305+00:00",
+  "purpose": "Prospective root baseline metadata extension pin refresh before candidate freeze",
+  "previousBaselineReceiptSha256": "f00baa1bb177e73a64f22ff90e40bd1f11550e4f5bcd8ff0a23e207f44fbce28",
+  "currentBaselineReceiptSha256": "cdcb24cf44d712664a01e798b406dda83c9dfd7191f2aaf3fa6230455d072586",
+  "previousCanonicalBindingSha256": "b81f29cd6bfc92a6b8c38afea8ffd0928d41424a3b40d06a3b3c75c90a6d7edf",
+  "currentCanonicalBindingSha256": "966b16facee31454b990ee13273bd4e42fb739d199dce899b319e36eef52f121",
+  "previousWrittenComparisonSha256": "9dd434ffb25e9cd4fbe1352ab86874e5a84c4515a50a2cdd4d9ea701d9b23bd2",
+  "currentWrittenComparisonSha256": "f265b0364b8b953cd55a6a1b5b153585db87db4af59254c0fc243998a5602401",
+  "canonicalMapSha256Unchanged": "5101afd4a5b6a4027456d0ae57b341b8c5a4770c000b70d0c056ef77f406e214",
+  "userTextSha256Unchanged": "009dce816bdea9410fc30079a06d106d29c43ad9c8cdbbaf1a99f2ad061c3f31",
+  "canonicalOrUserTextChanged": false,
+  "rawAsrChanged": false,
+  "priorBindingAndComparisonPreserved": true
+}

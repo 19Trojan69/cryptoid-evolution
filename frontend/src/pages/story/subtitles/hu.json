@@ -33,8 +33,8 @@
     "…valaki ott választ fog hallani."
   ],
   "level-two": [
-    "Varneth meghalt.",
-    "A Genesis relék megint vészhívásokat szállítanak.",
+    "Varneth harcképtelenné vált.",
+    "Genesis átjátszói ismét segélyhívásokat továbbítanak.",
     "Egy utánpótlás-konvoj épp most módosította útvonalát egy határállomás parancsára.",
     "Az állomás állítja, hogy sosem küldött ilyen parancsot.",
     "A konvoj még mindig odakint van.",
@@ -43,26 +43,26 @@
   ],
   "korvessa": [
     "Pilóta, bemértük a jelet. Korvessától érkezik.",
-    "Egyszer volt diplomáciai kirendelése.",
-    "A határnál minden állomás ismerte a rádióazonosítóját.",
+    "Egykor diplomáciai üzeneteket szállított.",
+    "A határ minden állomása ismerte a hívójelét.",
     "Most minden csatornán más hívójelet használ.",
-    "A konvoj követte őt egy csapdába.",
+    "Az a konvoj követte őt, egyenesen a csapdába.",
     "A hajója pont előttünk van.",
-    "Fegyverek szabadon, Pilóta.",
-    "Nyisson egy utat hazafelé."
+    "Szabad tűz, pilóta.",
+    "Nyiss utat hazafelé."
   ],
   "korvessa-outro": [
     "Pilóta, Korvessa átjátszója leállt.",
     "Az élen haladó teherhajó felkapcsolta a rakodófényeit.",
     "A legénysége átjárót jelöl ki a roncsok között.",
-    "Egyszerre egy hajón hívom a konvojt.",
+    "Egyenként hívom be a konvoj hajóit.",
     "Már kettő válaszolt.",
     "Tartsd szabadon az útvonalat a többieknek, pilóta.",
     "Hallani akarom, ahogy az utolsó legénység is bejelentkezik."
   ],
   "level-three": [
-    "Pilóta, Korvessa halott.",
-    "Minden konvoj kijutott.",
+    "Pilóta, Korvessa harcképtelenné vált.",
+    "A konvoj összes legénysége kijutott.",
     "Az utolsó teherhajó elhozta a rajtaütés felvételét.",
     "Amíg Korvessával harcoltunk, egy második hajó átsiklott a törmeléken, és Genesis felé vette az irányt.",
     "A legénység családjai ott várnak az óvóhelyeken.",
@@ -74,27 +74,27 @@
     "A hajó, amelyet követtél, Drelvorn, a Pecsétlopó.",
     "Az őrzője a felkelés idején ellopta a flottaparancsnokok pecsétjeit.",
     "Genesis most kapott egy kiürítési parancsot az egyik ellopott pecséttel.",
-    "A menedékajtók kinyílnak.",
-    "A konvoj legénységi családjai még mindig bent vannak.",
+    "Az óvóhelyek ajtói kinyílnak.",
+    "A konvoj legénységeinek családjai még mindig odabent vannak.",
     "Figyelmeztetem őket.",
-    "- A Drelvorn reaktorba."
+    "Találd el Drelvorn reaktorát."
   ],
   "drelvorn-outro": [
     "Genesis, vonják vissza a kiürítést.",
     "Drelvorn adója elhallgatott.",
     "Az óvóhelyek őrei biztosították az ajtókat.",
-    "A konvoj legénységének családtagjai odabent vannak. Mindenki biztonságban van.",
+    "A konvoj legénységeinek családjai odabent vannak. Senki sem hiányzik.",
     "A lopott pecsétet érvénytelenítették.",
     "Egy gyarmati nyilvántartás miatt a hamis parancs minden ellenőrzésen átment.",
     "Ugyanaz a nyilvántartás üresnek jelzi az óvóhelyeket.",
     "Előkeresem az eredeti bejegyzéseket."
   ],
   "level-four": [
-    "A konvoj legénysége beszélt a családjukkal.",
-    "A Genezis kitart.",
-    "Valaki már Drelvorn parancsa előtt kitörölte a családokat az óvóhelyi névsorból.",
-    "A szállítási bizonylatokon még ott vannak az eredeti bejegyzések.",
-    "Rakd őket az új kasszához.",
+    "A konvoj legénységei beszéltek a családjaikkal.",
+    "Genesis kitart.",
+    "Valaki még Drelvorn parancsának kiküldése előtt kihúzta a családtagok nevét az óvóhelyi névsorokból.",
+    "A legénységek szállítási bizonylatain még ott vannak az eredeti bejegyzések.",
+    "Tedd őket az új nyilvántartás mellé.",
     "Láthatod, hol változott meg.",
     "Kövesd az első meghamisított másolat nyomát, pilóta."
   ],
@@ -177,7 +177,7 @@
     "Keldrava…",
     "az Árnyhíd.",
     "Régen a kolóniák legénysége a zsilipjeiben adta át a rakományt.",
-    "Most az egyik rekesz lepecsételi a bizonylatot, a másik elviszi a ládát.",
+    "Az egyik rekeszben pecsétes elismervényt kapnak, a másik elviszi a ládát.",
     "A szerelőnyíláson át látjuk az eltűnt konténereket.",
     "Tedd szabaddá az utat…",
     "a rakomány visszaszerzéséhez."
@@ -250,12 +250,12 @@
     "Segítünk a csapatoknak, hogy nyugodtak maradjanak."
   ],
   "thalverik": [
-    "Ez itt Thalverik, az útdíjszedés.",
+    "Ez itt Thalverik, a vámszedő zsarnok.",
     "Hajókat kísért ezen az átjárón át.",
     "Ma is felszámolja a kereszteződést, és újra felszámolja a segítséget.",
     "A csatorna túloldalán tartja a vonalat.",
     "A vágót azonnal el kell távolítani, amint a vonal elszakad.",
-    "Célozz a thalvinik reaktorra."
+    "Célozd meg Thalverik reaktorát."
   ],
   "thalverik-outro": [
     "Az orvosi hajó átjutott az átjárón.",
@@ -270,11 +270,11 @@
     "Megadta a kiképző hajó címét."
   ],
   "skorveth": [
-    "Ott van Skorveth, a Many- Faced.",
+    "Ott van Skorveth, a sokarcú.",
     "A kiképzőmagjai megtanították a pilótákat repülni.",
     "A rendszer a szimulált legénységet olyan lakosoknak számolja, akik megerősítik egymás személyazonosságát.",
     "A szavazatuk már tisztázta az árnyflotta ellátását.",
-    "Kapcsolja le a magokat."
+    "Kapcsold ki a magok adóját."
   ],
   "skorveth-outro": [
     "A harminc pilóta egy új tekercset írt alá együtt.",
@@ -290,7 +290,7 @@
     "Mi vezetjük az állomást a fényhez, amíg te követed a hamis útvonalat."
   ],
   "azhrel": [
-    "Azhrel, a Méregkeverő.",
+    "Azhrel, az útvonalmérgező.",
     "Az a hajó rajzolta az első ugrási térképet ezen a peremen.",
     "Az új bejegyzések vészjelzést küldenek az árnyflotta irányítására.",
     "A mentőhajó vezetősége üres térben ért véget.",
@@ -311,7 +311,7 @@
   ],
   "dornavik": [
     "Kontaktus megerősítve.",
-    "Dornavik, az Archive Arsonist.",
+    "Dornavik, az archívumok gyújtogatója.",
     "Szigetelt kamrái egyszer életben tartották az archívumot az égő roncsok belsejében.",
     "Most már a sértetlen meghajtókat is megőrzi, és a legénység is megrongálódott.",
     "A villogó hangárban van a mentőhajó.",
@@ -331,7 +331,7 @@
     "A tervezett frissítés még mindig a szállító fedélzetén van, ami szállította volna."
   ],
   "velkrath": [
-    "Ez a Velmrath, a blokkőr.",
+    "Ez itt Velkrath, a blokkok visszatartója.",
     "A lezárt hordozói egyszer sértetlenül tárolták a kutatási feljegyzéseket a külső állomásokon.",
     "A frissítések még mindig bent vannak, időrendben.",
     "Ha bajt okozhat, kienged egy régit.",
@@ -351,7 +351,7 @@
   ],
   "irdavoss": [
     "Kontaktus megerősítve.",
-    "Irdavoss, az Óra Twister.",
+    "Irdavoss, az órák manipulátora.",
     "Az egész flotta egyszer az állomás felé terelte a manővereit.",
     "Láttuk, ahogy a jel egy érvényes repülési engedélyt a határidő után.",
     "Három állomás hasonlítja össze a saját óráit.",
@@ -370,7 +370,7 @@
     "Kövesse a hajóhoz, ami az archívumukat szállítja."
   ],
   "rhazvorn": [
-    "Az a rabszállító Rhazvorn, a Key Gaoler.",
+    "Az a rabszállító Rhazvorn, a kulcsok börtönőre.",
     "A sejtjei embereket tartottak fogva.",
     "Most már zárt archívumokat tartanak a klinikákon és ellátják a raktárakat.",
     "Lenyomoztuk az eredeti hozzáférési kérelmeket a központi páncélterembe.",
@@ -390,11 +390,11 @@
   ],
   "kelvash": [
     "Kontaktus megerősítve.",
-    "Kelvash, az Orákulum Csaló.",
+    "Kelvash, az orákulumok megtévesztője.",
     "A felmérési jelentései a raktárat irányítják.",
     "A hajó idő- és leltáradatokat talál, és a komputerek valódi rakományt küldenek el.",
     "A legközelebbi klinikának szüksége van a felszerelésre.",
-    "Kelvash-t kikapcsolni."
+    "Kapcsold ki Kelvash adóját."
   ],
   "kelvash-outro": [
     "A raktár megint gyógyszert küldött a klinikára.",
@@ -410,7 +410,7 @@
     "Kövesse az iratbélyegzőket."
   ],
   "othravel": [
-    "Ott van Othravel, a Villa Lord.",
+    "Ott van Othravel, az elágazások ura.",
     "A konkurens kolóniákat a konferenciafedélzetére hozta.",
     "Most külön főkönyvet küld nekik, és elmondja, hogy a másik meghamisította a bejegyzéseit.",
     "Mindkét állomás letette a fegyvereit.",
@@ -434,7 +434,7 @@
     "A mentőhajó régi jele még mindig ugyanúgy néz ki.",
     "A dokkoló dokkban a nyílás felé mutató nyomkövető felszerelés van, és a repülési engedély iránti kérelmek még mindig kimennek.",
     "Jelölje meg az igazi mentőcsatornát.",
-    "Akkor Zarnvek-et le kell kapcsolni."
+    "Aztán iktasd ki Zarnvek adóját."
   ],
   "zarnvek-outro": [
     "Egy ellenőrzött mentőhajó felvette a várakozó személyzetet.",
@@ -450,7 +450,7 @@
   ],
   "vorathen": [
     "Kontaktus megerősítve.",
-    "Vorathen, a Raider-i rakpart.",
+    "Vorathen, a várólisták fosztogatója.",
     "A fedélzeten több ezer érkezőt tartottak rendben.",
     "Most pedig eladja a helyüket a szövetségeseinek.",
     "Az oxigénszállítmány volt az első, amikor a kapuk bezárultak.",
@@ -484,7 +484,7 @@
   ],
   "level-22": [
     "A kikötői felügyelő összehasonlította a bélyegeket a szolgálati beosztásával.",
-    "A rendőrök nem látogatták meg a rakteret.",
+    "A bélyegzőkön feltüntetett tisztek sosem jártak a rakterekben.",
     "Az újonnan jóváhagyott konvoj egy igazi vizsgálatra vár.",
     "Repülj a mobil iroda felé, ami a bizonyítványokat kiállította."
   ],
@@ -509,7 +509,7 @@
   ],
   "valdrek": [
     "Kontaktus megerősítve.",
-    "Valdrekben, az emlékemelő.",
+    "Valdrek, az emléktárak kifosztója.",
     "A felesleges feljegyzések tisztázására építették.",
     "Most pedig lopást mutat, ami a szükséges állomásokon történt.",
     "A kitárolási napló még mindig tartalmazza, hogy mely aktákat vitte el.",
@@ -526,7 +526,7 @@
     "Egy órán át figyelték a rakodókaput.",
     "Sosem nyílt ki.",
     "A forgalom a meghirdetett készletek felé tart.",
-    "A felügyelők a raktárnál várnak."
+    "Az ellenőrök a raktárhoz vezető utakon várnak rád."
   ],
   "korzeth": [
     "Kontaktus megerősítve.",
@@ -534,7 +534,7 @@
     "A boltokban üzletel a vásárlók és az eladók között.",
     "Úgy tűnik, ugyanaz a rakomány újra eladja a dolgokat néhány percenként.",
     "A legénység valódi árut hoz az üres raktárakba.",
-    "Tisztítsátok meg Korzetet a kaputól, hogy az ellenőrök kinyithassák."
+    "Szorítsd vissza Korzethet a kapuktól, hogy az ellenőrök kinyithassák őket."
   ],
   "korzeth-outro": [
     "A raktárak nyitva vannak.",
@@ -543,10 +543,10 @@
     "A célállomás kapott egy aláírt szállítási elismervényt, amíg a teherhajó még mindig repült."
   ],
   "level-25": [
-    "A teherszállító pilóta egy raktérben nyitotta ki a kameráját.",
-    "A fogadó állomásnak van egy nyugtája minden ládáról.",
-    "Megkértük mindkét végét, hogy tartsák meg az üzeneteiket.",
-    "Kövesse a blokkot a feladójához, és visszafordítjuk a teherhajót az állomás felé."
+    "A teherhajó pilótája bekapcsolta a kamerát, és megmutatta az ellátmánnyal teli rakteret.",
+    "A fogadóállomásnak minden ládáról van átvételi elismervénye.",
+    "Mindkét felet megkértük, hogy őrizze meg az üzeneteit.",
+    "Derítsd ki, ki küldte az elismervényt, és visszafordítjuk a teherhajót az állomás felé."
   ],
   "thervoss": [
     "Thervoss, a visszaigazoló tolvaj.",
@@ -554,7 +554,7 @@
     "A teherhajó meghallja, hogy befejezte a munkát, és hazamegy.",
     "Az állomás vár a szállítmányra, amit állítólag kapott.",
     "Mindkét legénységhez van közvetlen csatornánk.",
-    "Tervoss jeladó kilőve."
+    "Lődd ki Thervoss adóját."
   ],
   "thervoss-outro": [
     "Az első láda kilőve.",
@@ -591,7 +591,7 @@
     "Azt mondjuk nekik, hogy ne ugorjanak."
   ],
   "zelkharn": [
-    "Ez Zelkharn, a Szupply- Láncféreg.",
+    "Ez itt Zelkharn, az ellátási lánc férge.",
     "A karbantartó öblök segítségével a flotta tovább repült.",
     "A cserealkatrészek most a flottától függő hajókat hagyják egy működő meghajtásra.",
     "A mérnökeink tiszta alkatrészeket készítettek.",
@@ -611,7 +611,7 @@
   ],
   "odravik": [
     "Kontaktus megerősítve.",
-    "Odravik, az üres tartalék kereskedő.",
+    "Odravik, az üres biztonsági mentések árusa.",
     "A tárolórendszere azt ígéri, hogy minden katasztrófa után felépül.",
     "Néhány fájl a kijelzőjén nem ért el egy lemezt sem.",
     "A klinikáknak szükségük van a még létező másolatokra.",
@@ -639,9 +639,9 @@
   ],
   "varnokh-outro": [
     "Az állomások olyan figyelmeztetéseket hallanak, amik nem jutottak át.",
-    "Több jelentés szerint a hiányzó telepesek a szállítmányozási megrendelések után jelentek meg, miután a nevük megjelent egy árverésen.",
+    "Több állomás szerint távol levő telepesek neve előbb egy árverésen, majd fuvarmegbízásokon tűnt fel.",
     "A telepesek előjöttek az eredeti feljegyzéseikkel.",
-    "Látni akarják, ki adta el őket."
+    "Tudni akarják, ki kínálta őket eladásra."
   ],
   "level-30": [
     "A telepesek emlékeznek, hogy a flotta fedélzetén vannak, ami az új otthonaikba vitte őket.",
@@ -650,7 +650,7 @@
     "Lemásolta a eladási listát."
   ],
   "kezravel": [
-    "Ez itt a Kezravel, a személyazonosság árverés.",
+    "Ez itt Kezravel, az identitások árverezője.",
     "A régi telepesek regisztere már értékesítésre is ad ki neveket.",
     "A vásárlók a rendeléseket olyan személyazonosság alá helyezhetik, amit az emberek egy életen át építettek.",
     "A tulajdonosok egy ellenőrzött csatornán vannak.",
@@ -672,7 +672,7 @@
   ],
   "dravosk": [
     "Kontaktus megerősítve.",
-    "Dravosk, a Relay Illusionist.",
+    "Dravosk, az átjátszók illuzionistája.",
     "Az antennák üres útvonalakon cserélték le az állomásokat.",
     "Most átszerkeszti az adást, és csendben eldob másokat, miután elismerte őket.",
     "Az alternatív csatornánk sértetlen.",
@@ -692,7 +692,7 @@
     "Egyre közelebb kerülnek egymáshoz."
   ],
   "thalzek": [
-    "Ez a Thalzek, a Sway Gyűjtő.",
+    "Ez itt Thalzek, a rajgyűjtő.",
     "A hajótest a sérült drónok védelmére szolgál.",
     "Most arra utasítja őket, hogy a reléket elborítsák kérésekkel.",
     "A tulajdonosok megadták a sorozatszámukat, hogy a mentőcsapatok felismerhessék az egységeket.",
@@ -712,7 +712,7 @@
   ],
   "orvethra": [
     "Kontaktus megerősítve.",
-    "Orvethra, a szerződés csapda.",
+    "Orvethra, a szerződéscsapda.",
     "Ez a hajó hosszú távú ellátási megállapodásokat kötött.",
     "Az új ajánlatok az árnyflotta irányítása alá helyezik a rutinmunkát.",
     "Az állomások készen állnak, hogy közösen felfüggesszék ezeket a feltételeket.",
@@ -732,7 +732,7 @@
     "A csapatunk megpróbálja ellenőrizni az eredeti feljegyzéseket."
   ],
   "kelzorn": [
-    "Az ott Kelsorn, a Checksum Festő.",
+    "Ez itt Kelzorn, az ellenőrző összegek hamisítója.",
     "Szerszámai egyszer helyreállították a sérült adatokat.",
     "Most meggyőző vizsgálati eredményeket festenek az archívumokon, amit senki sem ellenőrzött.",
     "A felügyelőnk két független példányban is lefuttatta az összehasonlítást.",
@@ -754,7 +754,7 @@
   ],
   "vashravel": [
     "Kontaktus megerősítve.",
-    "Vashravel, a széfes ígérő.",
+    "Vashravel, a hamis tartalékok árusa.",
     "A páncélterem vésztartalékokat tartott a határkolóniáknak.",
     "Az új vezetők újra és újra ugyanazon készletre vonatkozó követeléseket írtak.",
     "A legénység együtt várja őket.",
@@ -815,7 +815,7 @@
     "Repülj a gépbe, és etesd a sort."
   ],
   "nerthavel": [
-    "Ott van Nerthavel, a \"Tér-devourer\".",
+    "Ott van Nerthavel, a várólisták felfalója.",
     "A régi készlete napokig tartó kéréseket tarthatott.",
     "Most a központokat értéktelen bejegyzésekkel táplálja, és a kritikus szállítmányok elé helyezi őket.",
     "Megvan a vízszállítmány eredeti kérése.",
@@ -835,7 +835,7 @@
   ],
   "rhazkora": [
     "Kontaktus megerősítve.",
-    "Rhazkora, a bizonyíték Twister.",
+    "Rhazkora, a bizonyítékok elferdítője.",
     "A labor rendezte az eseményeket.",
     "Az új jelentések néhány másodpercet kitesznek a szövegkörnyezetből, amíg az áldozatok támadónak nem tűnnek.",
     "A második felvétel szerint egy árnyék-kísérő tüzel először.",
@@ -855,7 +855,7 @@
     "Repülj a futárhoz, és tartsd a hiányzó szavazólapokat lőtávolon belül."
   ],
   "velzhar": [
-    "Ott van Velzhar, a Ballot Kapuőr.",
+    "Ott van Velzhar, a szavazóurnák őre.",
     "A lezárt útvonala egyszer minden állomásnak egyenlő esélyt adott a szavazásra.",
     "Most azt választja, kinek a szavazata érkezik meg, mielőtt bezárják az ajtókat.",
     "A váróállomások hitelesíthetik a saját csomagjaikat.",
@@ -876,7 +876,7 @@
   ],
   "korthaven": [
     "Kontaktus megerősítve.",
-    "Korthaven, a Megközelíthetőség Breaker.",
+    "Korthaven, a hozzáférés szabotőre.",
     "A szállító minden állomáshoz hozott másolatot, amelyik kérte.",
     "A válaszai szerint a bizonyíték létezik, amíg az ajtók zárva maradnak.",
     "A régi kincstár még mindig bent van.",
@@ -896,7 +896,7 @@
     "Kövesse a hajót, amelyik először válaszolt."
   ],
   "azravel": [
-    "Azravel, a Recovery Impostor.",
+    "Ez itt Azravel, a hamis felkutató.",
     "A régi rádióazonosítója egy hajóé volt, ami elveszett szondákat keresett.",
     "A név a veszteségük után ér el a állomásokhoz, és a titkaikat kéri.",
     "A mentőosztagnak biztonságos helyre van szüksége.",
@@ -916,7 +916,7 @@
   ],
   "threvask": [
     "Kontaktus megerősítve.",
-    "Threvask, az Audit Diverter.",
+    "Threvask, az ellenőrzések eltérítője.",
     "A navigációs fedélzete ellenőröket küldött a sebezhető csomópontokba.",
     "Most már a kiállítottra is ránéz.",
     "A nem rögzített csomópont a valós helyét sugározza a karbantartó csatornán.",
@@ -957,11 +957,11 @@
   ],
   "vezrakh": [
     "Kontaktus megerősítve.",
-    "Vezrakh, a vészdugó.",
+    "Vezrakh, a vészhelyzeti hatalom bitorlója.",
     "Azért építették, hogy segítsen, amikor egy igazi parancsnoki állomás elbukott.",
     "A legénység most már saját vészhelyzetet jelent, és arra használja őket, hogy megszerezze a vezérlést.",
     "Az állomások összehasonlítják az adatokat.",
-    "Üsd el a vezrak reaktorát, mielőtt elvágná őket."
+    "Találd el Vezrakh reaktorát, mielőtt elvághatná őket egymástól."
   ],
   "vezrakh-outro": [
     "Eltelt az óra.",
@@ -978,7 +978,7 @@
     "Fedezze őket, amíg élő szállítmánnyal tesztelik."
   ],
   "orzhaven": [
-    "Az ott Orzhaven, a Trust Cartographer.",
+    "Ez itt Orzhaven, a bizalom térképésze.",
     "A térképek egyszer segített a segélycsoportoknak elérni a távoli állomásokat.",
     "Ugyanazon a térképen teszi a szövetségeseit az útvonalra, amin mindenki függ.",
     "Egy gyógyszerszállító áthalad az alternatív vonalon.",
@@ -999,7 +999,7 @@
   ],
   "keldroth": [
     "Kontaktus megerősítve.",
-    "Keldroth, a Consensus Besieger.",
+    "Keldroth, a konszenzus ostromlója.",
     "A kamarákat rivális kolóniáknak építették, hogy rendezhessék a vitákat.",
     "Most már vitatkoznak, amíg az árnyflotta elfoglalja a pályájukat.",
     "Halljuk az eredeti pozíciókat a közös csatornán.",
@@ -1018,74 +1018,74 @@
     "Kövesse az átadott tulajdonosokat, és tartsa meg az egyes lépések egy példányát egy független útvonalon."
   ],
   "zhavrek": [
-    "Ez itt Zhavrek, az Eredeti Törlő.",
+    "Ez itt Zhavrek, az eredet eltörlője.",
     "Az archívuma generációk óta elárulta a legénységnek, hol építették a hajóikat.",
     "Most cseréli a feljegyzéseket, hogy a lopott szállítmányok törvényesnek tűnjenek.",
     "Megvan a külső gyűrű javítási könyv.",
     "Biztosítsd a megmaradt eredetit, mielőtt Zhavrek leugrik."
   ],
   "zhavrek-outro": [
-    "A hajógyár ellenőrizte az eredetit a megrendelések alapján.",
-    "A mentőcsapatok ismét a határnál vannak.",
+    "A hajógyár összevetette az eredetiket a munkalapjaival.",
+    "A határ mindkét oldalán újra a segélycsapatoké a rakomány.",
     "A szállítási napló szerint az utolsó működő relé mögött van egy menedék.",
-    "Az árnyflotta csak támadásokról készített felvételeket továbbít."
+    "Az árnyflotta csak támadásokról készült felvételeket továbbított a menedéknek."
   ],
   "level-49": [
-    "A menedékhely válaszolt a régi vészfrekvenciánkra.",
-    "A lakói azt mondták, hogy az egész hálózat ellenük fordult.",
+    "A menedék a régi vészfrekvenciánkon válaszolt.",
+    "A lakóknak azt mondták, hogy az egész hálózat ellenük fordult.",
     "Felajánlottuk, hogy egy olyan állomással kapcsoljuk őket, amit ők választanak.",
     "A Genesis külső gyűrűjén lévő javítószemélyzetet kérték.",
-    "Tartsd az utat távol."
+    "Tartsd szabadon azt az útvonalat."
   ],
   "vorthaz": [
     "Kontaktus megerősítve.",
-    "Vorthaz, a Végső Izolátor.",
+    "Vorthaz, az utolsó elszigetelő.",
     "Egyszer egy hosszú háború után őrizte a menedéket.",
-    "Most már a hálózatba zárja az ablakokat, és megtölti őket kiválasztott adásokkal.",
-    "A lakók a falon túl akarnak hallani.",
-    "Helyet kell teremteni a saját antennájuknak."
+    "Most elzárja a menedéket a hálózattól, és csak válogatott adásokat enged át.",
+    "A lakók hallani akarják, mi van a falon túl.",
+    "Adj helyet, hogy üzembe helyezhessék a saját antennájukat."
   ],
   "vorthaz-outro": [
-    "A menedékhely saját antennát tett a rádióra.",
-    "A gyűrűs csapat név szerint válaszolt.",
+    "A menedék a saját antennáján kezdett sugározni.",
+    "A külső gyűrű csapata név szerint jelentkezett.",
     "Aztán mindkét állomás látta ugyanazt a parancsot megjelenni a helyi főkönyvben.",
-    "Egy hajó a központban minden szabad csomópontot el akar fogadni egy mester regisztert.",
-    "A menedékhely küldte a parancsnoki eredetét."
+    "Egy hajó a magban minden szabad csomóponttal egyetlen főnyilvántartást akar elfogadtatni.",
+    "A menedék elküldte nekünk a parancs forrását."
   ],
   "level-50": [
     "Az állomások saját nyilvántartást vezetnek.",
-    "A Genesis a javítókat hívta először.",
+    "Genesis őrzi a javítócsapat első hívását.",
     "A menedéknek saját naplója van a válaszról.",
     "Drazevorn arra kéri őket, hogy adják át mindkettőt a nyilvántartásának.",
     "Független vonalakat nyitottak meg egymásnak.",
     "Repülj a magba, Pilóta.",
-    "Tartsd a vonalakat a közelben."
+    "Ügyelj rá, hogy elérd ezeket a vonalakat."
   ],
   "drazevorn": [
     "Kontaktus megerősítve.",
     "Drazevorn, a Hamis Igazság Ura.",
-    "A fedélzete lopott neveket, hamis krónikákat és bizonyítékokat rejt el a hajók, amiket megállítottunk.",
-    "Most jelölte meg a Genesis-relét.",
+    "A fedélzetén lopott nevek, hamis krónikák és az általunk megállított hajók elrejtett bizonyítékai vannak.",
+    "Most némának jelölte a Genesis átjátszóját.",
     "Hallom a szerelőket a másik vonalon.",
     "Hadd beszéljenek, Pilóta.",
-    "- A Drazevorn reaktorba."
+    "Találd el Drazevorn reaktorát."
   ],
   "drazevorn-outro": [
-    "A Drazevorn Register nem válaszol.",
+    "Drazevorn nyilvántartása már nem válaszol.",
     "A kolóniák közösen ellenőrzik az eredeti feljegyzéseket.",
-    "A Genesis megtalálta a javítókat, a külső gyűrűből hívták őket.",
+    "Genesis megtalálta a javítócsapat első hívását a külső gyűrűről.",
     "A menedéknek megvan a saját felvétele a válaszról.",
     "Figyelj egy pillanatra.",
-    "A állomások mindkét felvételt lejátszják a nyílt csatornán.",
+    "Az állomások mindkét felvételt lejátsszák a nyílt csatornán.",
     "Még mindig vannak különbségek, amiket meg kell oldani.",
     "Minden állomás tud beszélni a saját nevében.",
     "Most jött egy hang a Földről.",
-    "Genesis relé, itt a Föld.",
+    "Genesis-átjátszó, itt a Föld.",
     "Tisztán halljuk.",
     "A javítószemélyzet most válaszol.",
-    "Megkérik a Földet, hogy távolabbra is tartsa nyitva a csatornát.",
+    "Arra kérik a Földet, hogy a távolabbi állomásoknak is tartsa nyitva a csatornát.",
     "Hagyd szabadon a csatornát, pilóta.",
     "A következő hajók engedélyt kérnek, hogy elinduljanak a felderítő küldetésekre.",
-    "Amikor az első hajó áthalad a ringen, hallani akarom, hogy hova megy a legénysége."
+    "Ha az első hajó elhagyja a gyűrűt, hallani akarom, merre tart a legénysége."
   ]
 }

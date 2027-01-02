@@ -1,0 +1,507 @@
+{
+  "status": "human-hearing-approval-open",
+  "allCanonicalTextPreserved": true,
+  "originalSourcePreserved": true,
+  "timesAreApproximateOriginalSourceSeconds": true,
+  "automaticRecognitionIsNotListeningApproval": true,
+  "previousHearingReferences": [
+    {
+      "block": "01",
+      "source": "Existing project Page",
+      "findings": [
+        "Slate011 original04:31 and ambiguous earlier note Und Farifat remain open"
+      ]
+    },
+    {
+      "block": "03",
+      "source": "docs/slate-block04-20261216/hearing-review.json",
+      "findings": [
+        {
+          "slate": 30,
+          "originalSeconds": [
+            69.5,
+            72.0
+          ],
+          "canonical": "A trainee"
+        },
+        {
+          "slate": 39,
+          "originalSeconds": [
+            222.8,
+            223.3
+          ],
+          "canonical": "at a port"
+        },
+        {
+          "slate": 40,
+          "originalSeconds": [
+            245.5,
+            247.8
+          ],
+          "canonical": "in date order"
+        },
+        {
+          "slate": 41,
+          "originalSeconds": [
+            267,
+            272
+          ],
+          "canonical": "her mechanical clock’s reading"
+        }
+      ]
+    },
+    {
+      "block": "04",
+      "source": "docs/slate-block04-20261216/hearing-review.json",
+      "sha256": "3d93b93f4986ed33ce68ff6cd23344c033814c8edb8040aafe1df4fe829351ff",
+      "findings": [
+        {
+          "slate": 45,
+          "originalSeconds": [
+            71.7,
+            73.7
+          ],
+          "canonical": "Both received the same demand.",
+          "automaticEvidence": "Full small/base recognize receive; focused small recognizes received.",
+          "priority": "priority",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 46,
+          "originalSeconds": [
+            79.4,
+            81.7
+          ],
+          "canonical": "Rhazvorn, the Key Gaoler.",
+          "automaticEvidence": "Fictional name and title: goer/golem/killer in automatic recognition; supplied script unchanged.",
+          "priority": "priority",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 48,
+          "originalSeconds": [
+            122.3,
+            123.4
+          ],
+          "canonical": "a full stockroom.",
+          "automaticEvidence": "Base recognizes stock room (orthographic compound); small recognizes stock roll.",
+          "priority": "priority",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 50,
+          "originalSeconds": [
+            158.2,
+            159.5
+          ],
+          "canonical": "Two supply centers used the same photograph",
+          "automaticEvidence": "Both full recognizers and focused small render use instead of used.",
+          "priority": "priority",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 51,
+          "originalSeconds": [
+            179.4,
+            180.6
+          ],
+          "canonical": "issued the conflicting pages.",
+          "automaticEvidence": "Full base recognizes issued; full and focused small render eschewed.",
+          "priority": "priority",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 56,
+          "originalSeconds": [
+            280.7,
+            285.9
+          ],
+          "canonical": "The tug’s original time stamp is still in his logbook.",
+          "automaticEvidence": "Small recognizes Tuck’s, base tug’s; both recognize timestamp as a compound. Seven constrained acoustic timestamps are separately marked.",
+          "priority": "priority",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 43,
+          "originalSeconds": [
+            31.4,
+            32.3
+          ],
+          "canonical": "his station time.",
+          "automaticEvidence": "Base recognizes a station time; small retains his.",
+          "priority": "model-disagreement",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 45,
+          "originalSeconds": [
+            62.3,
+            63.2
+          ],
+          "canonical": "The clinic’s staff",
+          "automaticEvidence": "Base clinic staff; small clinic’s staff.",
+          "priority": "model-disagreement",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 48,
+          "originalSeconds": [
+            124.4,
+            125.7
+          ],
+          "canonical": "The crew has counted two medicine crates.",
+          "automaticEvidence": "Base is counting; full and focused small has counted.",
+          "priority": "model-disagreement",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 50,
+          "originalSeconds": [
+            154.3,
+            155.6
+          ],
+          "canonical": "The depot has sent medicine",
+          "automaticEvidence": "Base is sent; small has sent.",
+          "priority": "model-disagreement",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 54,
+          "originalSeconds": [
+            235.3,
+            236.2
+          ],
+          "canonical": "This sender will open",
+          "automaticEvidence": "Base The sender; small This sender.",
+          "priority": "model-disagreement",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 55,
+          "originalSeconds": [
+            247.2,
+            248.1
+          ],
+          "canonical": "the False Rescuer.",
+          "automaticEvidence": "Base false rescue; small False Rescuer.",
+          "priority": "model-disagreement",
+          "status": "review-with-user"
+        },
+        {
+          "slate": 55,
+          "originalSeconds": [
+            253.3,
+            254.4
+          ],
+          "canonical": "Its docking bay has tracking gear",
+          "automaticEvidence": "Base is tracking gear; small has tracking gear.",
+          "priority": "model-disagreement",
+          "status": "review-with-user"
+        }
+      ]
+    }
+  ],
+  "block05": [
+    {
+      "slate": 58,
+      "originalSeconds": [
+        23.6,
+        24.2
+      ],
+      "canonical": "Vorathen,",
+      "automaticEvidence": "Small Vorethan/base Vorethon; fictional-name spelling cannot establish pronunciation.",
+      "priority": "secondary",
+      "kind": "independent-model-disagreement",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "clipSeconds": [
+        3.0,
+        3.6
+      ]
+    },
+    {
+      "slate": 58,
+      "originalSeconds": [
+        37.0,
+        37.85
+      ],
+      "canonical": "Vorathen’s",
+      "automaticEvidence": "Both models render differing proper-name spelling; canonical text unchanged.",
+      "priority": "secondary",
+      "kind": "independent-model-disagreement",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "clipSeconds": [
+        16.4,
+        17.25
+      ]
+    },
+    {
+      "slate": 60,
+      "originalSeconds": [
+        65.1,
+        65.8
+      ],
+      "canonical": "private berths",
+      "automaticEvidence": "Base births/small berths; orthographic homophone difference, not proof of wrong spoken audio.",
+      "priority": "secondary",
+      "kind": "independent-model-disagreement",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "clipSeconds": [
+        7.27,
+        7.97
+      ]
+    },
+    {
+      "slate": 61,
+      "originalSeconds": [
+        79.1,
+        80.0
+      ],
+      "canonical": "Drazkell,",
+      "automaticEvidence": "Small Draskill/base Drasko; proper-name spelling uncertainty.",
+      "priority": "secondary",
+      "kind": "independent-model-disagreement",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "clipSeconds": [
+        2.72,
+        3.62
+      ]
+    },
+    {
+      "slate": 62,
+      "originalSeconds": [
+        111.9,
+        112.7
+      ],
+      "canonical": "Drazkell.",
+      "automaticEvidence": "Small Draskill/base Drasko; proper-name spelling uncertainty.",
+      "priority": "secondary",
+      "kind": "independent-model-disagreement",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "clipSeconds": [
+        12.78,
+        13.58
+      ]
+    },
+    {
+      "slate": 63,
+      "originalSeconds": [
+        119.7,
+        120.3
+      ],
+      "canonical": "her duty roster.",
+      "automaticEvidence": "Both full independent models render a instead of her.",
+      "priority": "priority",
+      "kind": "independent-model-disagreement",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "clipSeconds": [
+        2.51,
+        3.11
+      ]
+    },
+    {
+      "slate": 63,
+      "originalSeconds": [
+        123.7,
+        124.3
+      ],
+      "canonical": "cargo bays.",
+      "automaticEvidence": "Base base/small bays; homophone/ending recognition difference.",
+      "priority": "secondary",
+      "kind": "independent-model-disagreement",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "clipSeconds": [
+        6.51,
+        7.11
+      ]
+    },
+    {
+      "slate": 64,
+      "originalSeconds": [
+        137.9,
+        138.5
+      ],
+      "canonical": "as passed.",
+      "automaticEvidence": "Both independent models render has instead of as.",
+      "priority": "priority",
+      "kind": "independent-model-disagreement",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "clipSeconds": [
+        5.9,
+        6.5
+      ]
+    },
+    {
+      "slate": 65,
+      "originalSeconds": [
+        158.3,
+        159.6
+      ],
+      "canonical": "A records ship",
+      "automaticEvidence": "Both independent models render record instead of records.",
+      "priority": "priority",
+      "kind": "independent-model-disagreement",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "clipSeconds": [
+        6.54,
+        7.84
+      ]
+    },
+    {
+      "slate": 67,
+      "originalSeconds": [
+        186.4,
+        187.4
+      ],
+      "canonical": "Valdrek,",
+      "automaticEvidence": "Base Valdric/small Valdrek; proper-name spelling difference.",
+      "priority": "secondary",
+      "kind": "independent-model-disagreement",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "clipSeconds": [
+        2.5,
+        3.5
+      ]
+    },
+    {
+      "slate": 67,
+      "originalSeconds": [
+        200.7,
+        201.7
+      ],
+      "canonical": "Valdrek’s",
+      "automaticEvidence": "Base Valdric’s/small Valdrek’s; group uses positive base word times because small opening Disable has zero duration.",
+      "priority": "secondary",
+      "kind": "independent-model-disagreement",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "clipSeconds": [
+        16.8,
+        17.8
+      ]
+    },
+    {
+      "slate": 68,
+      "originalSeconds": [
+        207.8,
+        208.4
+      ],
+      "canonical": "Valdrek",
+      "automaticEvidence": "Base Valdric/small Valdrek; proper-name spelling difference.",
+      "priority": "secondary",
+      "kind": "independent-model-disagreement",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "clipSeconds": [
+        5.19,
+        5.79
+      ]
+    },
+    {
+      "slate": 69,
+      "originalSeconds": [
+        219.8,
+        220.4
+      ],
+      "canonical": "display showed",
+      "automaticEvidence": "Base displays/small display; ending recognition difference.",
+      "priority": "secondary",
+      "kind": "independent-model-disagreement",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "clipSeconds": [
+        1.51,
+        2.11
+      ]
+    },
+    {
+      "slate": 70,
+      "originalSeconds": [
+        237.6,
+        238.4
+      ],
+      "canonical": "Korzeth,",
+      "automaticEvidence": "Base Corzeth/small Korzeth; proper-name spelling difference.",
+      "priority": "secondary",
+      "kind": "independent-model-disagreement",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "clipSeconds": [
+        2.52,
+        3.32
+      ]
+    },
+    {
+      "slate": 70,
+      "originalSeconds": [
+        251.0,
+        251.7
+      ],
+      "canonical": "Korzeth",
+      "automaticEvidence": "Base Corzeth/small Korzeth; proper-name spelling difference.",
+      "priority": "secondary",
+      "kind": "independent-model-disagreement",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "clipSeconds": [
+        15.92,
+        16.62
+      ]
+    },
+    {
+      "slate": 71,
+      "originalSeconds": [
+        267.6,
+        268.3
+      ],
+      "canonical": "a signed delivery receipt",
+      "automaticEvidence": "Both independent models render sign instead of signed.",
+      "priority": "priority",
+      "kind": "independent-model-disagreement",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "clipSeconds": [
+        12.13,
+        12.83
+      ]
+    },
+    {
+      "slate": 71,
+      "originalSeconds": [
+        277.26,
+        278.66
+      ],
+      "description": "Unconfirmed model-only phrase in the complete original ending; no additional canonical speech is adopted",
+      "automaticEvidence": "Small emits For more information on Korzeth, visit Korzeth.com. Segment no_speech_prob0.9608452916; first For probability0.0008892569; seven subsequent tokens have zero duration at278.66s. Base emits no corresponding phrase. This suggests a possible recognition artifact but does not establish what is personally audible.",
+      "priority": "priority",
+      "kind": "unconfirmed-noncanonical-tail-recognition",
+      "status": "review-with-user",
+      "listeningClaim": false,
+      "canonicalTextUnchanged": true,
+      "sourceTailUnattenuated": true,
+      "clipSeconds": [
+        21.79,
+        23.19
+      ]
+    }
+  ],
+  "canonicalCompoundNormalization": [
+    {
+      "text": "official-looking",
+      "method": "two independent ASR words merged for one canonical hyphenated token; full time interval retained"
+    },
+    {
+      "text": "made-up",
+      "method": "two independent ASR words merged for one canonical hyphenated token; full time interval retained"
+    }
+  ]
+}

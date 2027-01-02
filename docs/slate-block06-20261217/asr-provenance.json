@@ -1,0 +1,824 @@
+{
+  "generatedAtUtc": "2026-12-17T11:28:30.882547+00:00",
+  "source": {
+    "filename": "Block 06 - Level 25-29 - Slates 072-086.mp3",
+    "sha256": "424a490960a3dda2b2ac5a7a977327562db658276114d4aa30cc091c30b5f0f4",
+    "bytes": 6274281,
+    "decodedFrames": 13440000,
+    "sampleRate": 48000,
+    "channels": 2,
+    "decodedDurationSeconds": 280.0,
+    "decodedFloat32leSha256": "ad908be47b09d2d01982bd0f67429752ccb02b80acba6977d3b6453adc84881d"
+  },
+  "recognition": {
+    "models": {
+      "small.en": {
+        "repo": "Systran/faster-whisper-small.en",
+        "revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+        "transcript": "/workspace/scratch/7d53e0383ce5/block06-work/asr/transcript-small.en.json",
+        "sha256": "75ae831a3783792a832e15f66208abfb34383e38f404e1f2d80f93bf8ba3041c",
+        "segmentCount": 71,
+        "rawWordCount": 654,
+        "elapsedSeconds": 38.46896171569824,
+        "versions": {
+          "faster-whisper": "1.2.1",
+          "ctranslate2": "4.9.3",
+          "huggingface-hub": "2.7.0",
+          "numpy": "2.3.5",
+          "tokenizers": "0.23.3",
+          "av": "19.1.0",
+          "onnxruntime": "1.32.0"
+        },
+        "zeroDurationWords": [],
+        "overlappingAdjacentWords": [],
+        "firstEstimatedWordStart": 1.8199999999999998,
+        "lastEstimatedWordEnd": 275.38,
+        "trailingSourceAfterLastRawWordSeconds": 4.62,
+        "finalSegments": [
+          {
+            "id": 70,
+            "seek": 24530,
+            "start": 268.52,
+            "end": 271.26,
+            "text": " The settlers have come forward with their original records.",
+            "tokens": [
+              51513,
+              383,
+              25371,
+              423,
+              1282,
+              2651,
+              351,
+              511,
+              2656,
+              4406,
+              13,
+              51713
+            ],
+            "avg_logprob": -0.04890714479948987,
+            "compression_ratio": 1.6569037656903767,
+            "no_speech_prob": 0.026491839438676834,
+            "words": [
+              {
+                "start": 268.52,
+                "end": 268.9,
+                "word": " The",
+                "probability": 0.9957844614982605
+              },
+              {
+                "start": 268.9,
+                "end": 269.2,
+                "word": " settlers",
+                "probability": 0.990282416343689
+              },
+              {
+                "start": 269.2,
+                "end": 269.4,
+                "word": " have",
+                "probability": 0.9966200590133667
+              },
+              {
+                "start": 269.4,
+                "end": 269.6,
+                "word": " come",
+                "probability": 0.998458981513977
+              },
+              {
+                "start": 269.6,
+                "end": 269.98,
+                "word": " forward",
+                "probability": 0.9979987740516663
+              },
+              {
+                "start": 269.98,
+                "end": 270.24,
+                "word": " with",
+                "probability": 0.9976012110710144
+              },
+              {
+                "start": 270.24,
+                "end": 270.38,
+                "word": " their",
+                "probability": 0.9908713698387146
+              },
+              {
+                "start": 270.38,
+                "end": 270.76,
+                "word": " original",
+                "probability": 0.9981287121772766
+              },
+              {
+                "start": 270.76,
+                "end": 271.26,
+                "word": " records.",
+                "probability": 0.9974201917648315
+              }
+            ],
+            "temperature": 0
+          },
+          {
+            "id": 71,
+            "seek": 27126,
+            "start": 272.58,
+            "end": 275.38,
+            "text": " They want to see who listed them for sale.",
+            "tokens": [
+              50413,
+              1119,
+              765,
+              284,
+              766,
+              508,
+              5610,
+              606,
+              329,
+              5466,
+              13,
+              50563
+            ],
+            "avg_logprob": -0.0496263515490752,
+            "compression_ratio": 0.84,
+            "no_speech_prob": 0.03989347070455551,
+            "words": [
+              {
+                "start": 272.58,
+                "end": 273.12,
+                "word": " They",
+                "probability": 0.6346389651298523
+              },
+              {
+                "start": 273.12,
+                "end": 273.28,
+                "word": " want",
+                "probability": 0.8414443135261536
+              },
+              {
+                "start": 273.28,
+                "end": 273.42,
+                "word": " to",
+                "probability": 0.9959900975227356
+              },
+              {
+                "start": 273.42,
+                "end": 273.62,
+                "word": " see",
+                "probability": 0.9976603984832764
+              },
+              {
+                "start": 273.62,
+                "end": 274.36,
+                "word": " who",
+                "probability": 0.9667825698852539
+              },
+              {
+                "start": 274.36,
+                "end": 274.64,
+                "word": " listed",
+                "probability": 0.9939279556274414
+              },
+              {
+                "start": 274.64,
+                "end": 274.9,
+                "word": " them",
+                "probability": 0.9953694939613342
+              },
+              {
+                "start": 274.9,
+                "end": 275.06,
+                "word": " for",
+                "probability": 0.9960881471633911
+              },
+              {
+                "start": 275.06,
+                "end": 275.38,
+                "word": " sale.",
+                "probability": 0.9976736903190613
+              }
+            ],
+            "temperature": 0
+          }
+        ],
+        "postLastWordSegmentCount": 0
+      },
+      "base.en": {
+        "repo": "Systran/faster-whisper-base.en",
+        "revision": "3d3d5dee26484f91867d81cb899cfcf72b96be6c",
+        "transcript": "/workspace/scratch/7d53e0383ce5/block06-work/asr/transcript-base.en.json",
+        "sha256": "1a189199cd8a262a287a437ceefd81bcf42eff3ff4ac3d481c30104af009cf04",
+        "segmentCount": 71,
+        "rawWordCount": 654,
+        "elapsedSeconds": 15.855125904083252,
+        "versions": {
+          "faster-whisper": "1.2.1",
+          "ctranslate2": "4.9.3",
+          "huggingface-hub": "2.7.0",
+          "numpy": "2.3.5",
+          "tokenizers": "0.23.3",
+          "av": "19.1.0",
+          "onnxruntime": "1.32.0"
+        },
+        "zeroDurationWords": [],
+        "overlappingAdjacentWords": [],
+        "firstEstimatedWordStart": 1.8199999999999985,
+        "lastEstimatedWordEnd": 275.3,
+        "trailingSourceAfterLastRawWordSeconds": 4.7,
+        "finalSegments": [
+          {
+            "id": 70,
+            "seek": 26682,
+            "start": 268.26,
+            "end": 271.16,
+            "text": " The settlers have come forward with their original records.",
+            "tokens": [
+              50413,
+              383,
+              25371,
+              423,
+              1282,
+              2651,
+              351,
+              511,
+              2656,
+              4406,
+              13,
+              50613
+            ],
+            "avg_logprob": -0.12669772624969483,
+            "compression_ratio": 1.2,
+            "no_speech_prob": 0.40401503443717957,
+            "words": [
+              {
+                "start": 268.26,
+                "end": 268.84,
+                "word": " The",
+                "probability": 0.6513313055038452
+              },
+              {
+                "start": 268.84,
+                "end": 269.14,
+                "word": " settlers",
+                "probability": 0.7736575603485107
+              },
+              {
+                "start": 269.14,
+                "end": 269.36,
+                "word": " have",
+                "probability": 0.9911632537841797
+              },
+              {
+                "start": 269.36,
+                "end": 269.52,
+                "word": " come",
+                "probability": 0.9946733117103577
+              },
+              {
+                "start": 269.52,
+                "end": 269.94,
+                "word": " forward",
+                "probability": 0.9915649890899658
+              },
+              {
+                "start": 269.94,
+                "end": 270.18,
+                "word": " with",
+                "probability": 0.9886587262153625
+              },
+              {
+                "start": 270.18,
+                "end": 270.34,
+                "word": " their",
+                "probability": 0.9436902403831482
+              },
+              {
+                "start": 270.34,
+                "end": 270.72,
+                "word": " original",
+                "probability": 0.9931396842002869
+              },
+              {
+                "start": 270.72,
+                "end": 271.16,
+                "word": " records.",
+                "probability": 0.9933807849884033
+              }
+            ],
+            "temperature": 0
+          },
+          {
+            "id": 71,
+            "seek": 26682,
+            "start": 272.64,
+            "end": 275.3,
+            "text": " They want to see who listed them for sale.",
+            "tokens": [
+              50613,
+              1119,
+              765,
+              284,
+              766,
+              508,
+              5610,
+              606,
+              329,
+              5466,
+              13,
+              50763
+            ],
+            "avg_logprob": -0.12669772624969483,
+            "compression_ratio": 1.2,
+            "no_speech_prob": 0.40401503443717957,
+            "words": [
+              {
+                "start": 272.64,
+                "end": 273.08,
+                "word": " They",
+                "probability": 0.9930186867713928
+              },
+              {
+                "start": 273.08,
+                "end": 273.24,
+                "word": " want",
+                "probability": 0.8823369145393372
+              },
+              {
+                "start": 273.24,
+                "end": 273.32,
+                "word": " to",
+                "probability": 0.8766680955886841
+              },
+              {
+                "start": 273.32,
+                "end": 273.54,
+                "word": " see",
+                "probability": 0.9977303147315979
+              },
+              {
+                "start": 273.54,
+                "end": 274.32,
+                "word": " who",
+                "probability": 0.9637040495872498
+              },
+              {
+                "start": 274.32,
+                "end": 274.56,
+                "word": " listed",
+                "probability": 0.9515793919563293
+              },
+              {
+                "start": 274.56,
+                "end": 274.86,
+                "word": " them",
+                "probability": 0.9935165643692017
+              },
+              {
+                "start": 274.86,
+                "end": 275.02,
+                "word": " for",
+                "probability": 0.9964640736579895
+              },
+              {
+                "start": 275.02,
+                "end": 275.3,
+                "word": " sale.",
+                "probability": 0.998205304145813
+              }
+            ],
+            "temperature": 0
+          }
+        ],
+        "postLastWordSegmentCount": 0
+      }
+    },
+    "promptFree": true,
+    "expectedTextSupplied": false,
+    "initialPrompt": null,
+    "hotwords": null,
+    "language": "en",
+    "task": "transcribe",
+    "wordTimestamps": true,
+    "vadFilter": false,
+    "beamSize": 5,
+    "temperature": 0,
+    "conditionOnPreviousText": true,
+    "device": "cpu",
+    "computeType": "int8",
+    "cpuThreads": 4,
+    "inputConversion": "ffmpeg float32 mono16000 Hz for ASR only; source/exports retain original format",
+    "modelProvenance": "model-provenance.json",
+    "toolchainProvenance": "toolchain-provenance.json"
+  },
+  "canonicalAlignmentStatus": "Final choice:70whole groups from prompt-free independent ASR plus the complete eight-word Slate078/group0 from anchored canonical-assisted base.en CT2 acoustic DTW. This yields647canonical tokens with independent ASR-derived timestamps and8canonical tokens with assisted acoustic estimates. Final pipeline report records counts and selections.",
+  "tailReview": {
+    "fullSourceSeconds": 280.0,
+    "rawSmallLastWordEnd": 275.38,
+    "rawBaseLastWordEnd": 275.3,
+    "spokenAudioEstablished": false,
+    "tailAudibilityEstablished": false,
+    "sourceTailChangeAuthorizedByASR": false,
+    "note": "These are independent model estimates, not an audibility finding; keep original tail and inspect canonical alignment + source treatment separately.",
+    "canonicalAdditionalWordsAssessment": "Pending canonical sequence comparison; raw transcript segment/word details retained for review."
+  },
+  "humanListeningClaim": false,
+  "browserAcceptanceClaim": false,
+  "canonicalTextAuthority": "Existing canonical repository text only; independent ASR differences never substitute for canonical text.",
+  "supplementalIndependentRecognition": [
+    {
+      "path": "/workspace/scratch/7d53e0383ce5/block06-work/asr/transcript-focused-small.en-no-previous.json",
+      "sha256": "7335bfc72550b4b6fedf1c9396b2bb7fccf4c95154393df1319b99cf72581983",
+      "model": "small.en",
+      "repo": "Systran/faster-whisper-small.en",
+      "revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+      "independentRecognition": true,
+      "canonicalTextProvided": false,
+      "initialPrompt": null,
+      "hotwords": null,
+      "conditionOnPreviousText": false,
+      "window": {
+        "sourceSampleRate": 48000,
+        "startSourceSample": 4838400,
+        "endSourceSample": 6508800,
+        "globalOffsetSeconds": 100.8,
+        "startAsrSample": 1612800,
+        "endAsrSample": 2169600,
+        "recognitionSampleRate": 16000,
+        "durationSeconds": 34.8,
+        "recognitionInputSha256": "d5223a3e08085745a6a5c53dc34138045a345893a2d4b7da4ce71d07ef468a8b",
+        "boundaryRationale": "Continuous broader context whose boundaries are outside all estimated speech from both original independent runs; no target speech cut."
+      },
+      "segmentCount": 7,
+      "rawWordCount": 91,
+      "elapsedSeconds": 8.91029953956604,
+      "targetRegionRawWords": [
+        {
+          "start": 118.88,
+          "end": 119.38,
+          "word": " The",
+          "probability": 0.997052788734436
+        },
+        {
+          "start": 119.38,
+          "end": 119.62,
+          "word": " pilot",
+          "probability": 0.996954083442688
+        },
+        {
+          "start": 119.62,
+          "end": 119.84,
+          "word": " is",
+          "probability": 0.998829185962677
+        },
+        {
+          "start": 119.84,
+          "end": 120.14,
+          "word": " safe",
+          "probability": 0.9987177848815918
+        },
+        {
+          "start": 120.14,
+          "end": 120.32,
+          "word": " in",
+          "probability": 0.9895285964012146
+        },
+        {
+          "start": 120.32,
+          "end": 120.69999999999999,
+          "word": " Atobe.",
+          "probability": 0.5869513899087906
+        }
+      ],
+      "resolvedSeparateTowBayWords": false,
+      "retainedUnchanged": true
+    },
+    {
+      "path": "/workspace/scratch/7d53e0383ce5/block06-work/asr/transcript-focused-base.en-no-previous.json",
+      "sha256": "df0aedf26800c35f153df591096946485de52aa76c7116b7cc6c38fc92e6e25d",
+      "model": "base.en",
+      "repo": "Systran/faster-whisper-base.en",
+      "revision": "3d3d5dee26484f91867d81cb899cfcf72b96be6c",
+      "independentRecognition": true,
+      "canonicalTextProvided": false,
+      "initialPrompt": null,
+      "hotwords": null,
+      "conditionOnPreviousText": false,
+      "window": {
+        "sourceSampleRate": 48000,
+        "startSourceSample": 4838400,
+        "endSourceSample": 6508800,
+        "globalOffsetSeconds": 100.8,
+        "startAsrSample": 1612800,
+        "endAsrSample": 2169600,
+        "recognitionSampleRate": 16000,
+        "durationSeconds": 34.8,
+        "recognitionInputSha256": "d5223a3e08085745a6a5c53dc34138045a345893a2d4b7da4ce71d07ef468a8b",
+        "boundaryRationale": "Continuous broader context whose boundaries are outside all estimated speech from both original independent runs; no target speech cut."
+      },
+      "segmentCount": 9,
+      "rawWordCount": 92,
+      "elapsedSeconds": 3.11289381980896,
+      "targetRegionRawWords": [
+        {
+          "start": 119.17999999999999,
+          "end": 119.34,
+          "word": " The",
+          "probability": 0.9963067770004272
+        },
+        {
+          "start": 119.34,
+          "end": 119.56,
+          "word": " pilot",
+          "probability": 0.9972900152206421
+        },
+        {
+          "start": 119.56,
+          "end": 119.82,
+          "word": " is",
+          "probability": 0.9977560639381409
+        },
+        {
+          "start": 119.82,
+          "end": 120.08,
+          "word": " safe",
+          "probability": 0.9992952346801758
+        },
+        {
+          "start": 120.08,
+          "end": 120.28,
+          "word": " in",
+          "probability": 0.9938720464706421
+        },
+        {
+          "start": 120.28,
+          "end": 120.34,
+          "word": " a",
+          "probability": 0.8520364165306091
+        },
+        {
+          "start": 120.34,
+          "end": 120.78,
+          "word": " Tobey.",
+          "probability": 0.539120502769947
+        }
+      ],
+      "resolvedSeparateTowBayWords": false,
+      "retainedUnchanged": true
+    },
+    {
+      "path": "/workspace/scratch/7d53e0383ce5/block06-work/asr/transcript-focused-medium.en-no-previous.json",
+      "sha256": "6b3c8e0f7b53a3e81115f45df7b980c3c53cc32d52baa755e3e1c1857db21e1b",
+      "model": "medium.en",
+      "repo": "Systran/faster-whisper-medium.en",
+      "revision": "a29b04bd15381511a9af671baec01072039215e3",
+      "independentRecognition": true,
+      "canonicalTextProvided": false,
+      "initialPrompt": null,
+      "hotwords": null,
+      "conditionOnPreviousText": false,
+      "window": {
+        "sourceSampleRate": 48000,
+        "startSourceSample": 4838400,
+        "endSourceSample": 6508800,
+        "globalOffsetSeconds": 100.8,
+        "startAsrSample": 1612800,
+        "endAsrSample": 2169600,
+        "recognitionSampleRate": 16000,
+        "durationSeconds": 34.8,
+        "recognitionInputSha256": "d5223a3e08085745a6a5c53dc34138045a345893a2d4b7da4ce71d07ef468a8b",
+        "boundaryRationale": "Continuous broader context whose boundaries are outside all estimated speech from both original independent runs; no target speech cut."
+      },
+      "segmentCount": 9,
+      "rawWordCount": 91,
+      "elapsedSeconds": 19.221717596054077,
+      "targetRegionRawWords": [
+        {
+          "start": 119.22,
+          "end": 119.42,
+          "word": " The",
+          "probability": 0.9950780868530273
+        },
+        {
+          "start": 119.42,
+          "end": 119.66,
+          "word": " pilot",
+          "probability": 0.9964693784713745
+        },
+        {
+          "start": 119.66,
+          "end": 119.9,
+          "word": " is",
+          "probability": 0.9988306164741516
+        },
+        {
+          "start": 119.9,
+          "end": 120.17999999999999,
+          "word": " safe",
+          "probability": 0.998198926448822
+        },
+        {
+          "start": 120.17999999999999,
+          "end": 120.36,
+          "word": " in",
+          "probability": 0.9931521415710449
+        },
+        {
+          "start": 120.36,
+          "end": 120.74,
+          "word": " Atobe.",
+          "probability": 0.6950753033161163
+        }
+      ],
+      "resolvedSeparateTowBayWords": false,
+      "retainedUnchanged": true
+    }
+  ],
+  "supplementalCanonicalAssistedAcousticAlignment": {
+    "purpose": "Provide actual model-attention DTW lexical boundary inside independent raw merged Tobey interval; never recognition confirmation",
+    "artifacts": [
+      {
+        "path": "/workspace/scratch/7d53e0383ce5/block06-work/asr/alignment-canonical-context-level27-g0-base.en.json",
+        "sha256": "23e56daf45960a8dbd75c4a5b13d6e0d2e12a191277ee6f46bda01c9c5072ffb",
+        "method": "ctranslate2-whisper-align",
+        "model": "base.en",
+        "canonicalTextProvided": true,
+        "independentRecognition": false,
+        "arbitraryInterpolation": false,
+        "sourceSha256": "424a490960a3dda2b2ac5a7a977327562db658276114d4aa30cc091c30b5f0f4",
+        "sourceSamples": [
+          5404800,
+          6105600
+        ],
+        "validation": {
+          "canonicalTokenMatch": true,
+          "allDurationsPositive": true,
+          "nonoverlapping": true,
+          "withinSourceWindow": true
+        },
+        "towBay": [
+          {
+            "expected": "tow",
+            "word": "tow",
+            "tokens": [
+              6094
+            ],
+            "start": 120.33999999999999,
+            "end": 120.52,
+            "probability": 0.08994865417480469
+          },
+          {
+            "expected": "bay.",
+            "word": "bay.",
+            "tokens": [
+              15489,
+              13
+            ],
+            "start": 120.52,
+            "end": 120.75999999999999,
+            "probability": 0.9560685157775879
+          }
+        ],
+        "nativeAlignmentPathPoints": 772,
+        "selectedWholeGroup": true
+      },
+      {
+        "path": "/workspace/scratch/7d53e0383ce5/block06-work/asr/alignment-canonical-context-level27-g0-small.en.json",
+        "sha256": "2b20e7a4be3390e860c1651492662427e5bf5038bbe9ac86654860e3926d741d",
+        "method": "ctranslate2-whisper-align",
+        "model": "small.en",
+        "canonicalTextProvided": true,
+        "independentRecognition": false,
+        "arbitraryInterpolation": false,
+        "sourceSha256": "424a490960a3dda2b2ac5a7a977327562db658276114d4aa30cc091c30b5f0f4",
+        "sourceSamples": [
+          5404800,
+          6105600
+        ],
+        "validation": {
+          "canonicalTokenMatch": true,
+          "allDurationsPositive": true,
+          "nonoverlapping": true,
+          "withinSourceWindow": true
+        },
+        "towBay": [
+          {
+            "expected": "tow",
+            "word": "tow",
+            "tokens": [
+              6094
+            ],
+            "start": 120.41999999999999,
+            "end": 120.61999999999999,
+            "probability": 0.6175917387008667
+          },
+          {
+            "expected": "bay.",
+            "word": "bay.",
+            "tokens": [
+              15489,
+              13
+            ],
+            "start": 120.61999999999999,
+            "end": 120.96,
+            "probability": 0.9356614351272583
+          }
+        ],
+        "nativeAlignmentPathPoints": 772,
+        "selectedWholeGroup": false
+      },
+      {
+        "path": "/workspace/scratch/7d53e0383ce5/block06-work/asr/alignment-canonical-level27-g0-base.en.json",
+        "sha256": "cf5b8e5f2c6e2f24e6f44b4e6f114c361d897b0a0a2e404be3b9e949b971d61f",
+        "method": "ctranslate2-whisper-align",
+        "model": "base.en",
+        "canonicalTextProvided": true,
+        "independentRecognition": false,
+        "arbitraryInterpolation": false,
+        "sourceSha256": "424a490960a3dda2b2ac5a7a977327562db658276114d4aa30cc091c30b5f0f4",
+        "sourceSamples": [
+          5683200,
+          5822400
+        ],
+        "validation": {
+          "canonicalTokenMatch": true,
+          "allDurationsPositive": true,
+          "nonoverlapping": true,
+          "withinSourceWindow": true
+        },
+        "towBay": [
+          {
+            "expected": "tow",
+            "word": "tow",
+            "tokens": [
+              6094
+            ],
+            "start": 120.34,
+            "end": 120.5,
+            "probability": 0.0827954113483429
+          },
+          {
+            "expected": "bay.",
+            "word": "bay.",
+            "tokens": [
+              15489,
+              13
+            ],
+            "start": 120.5,
+            "end": 120.76,
+            "probability": 0.9671972393989563
+          }
+        ],
+        "nativeAlignmentPathPoints": 154,
+        "selectedWholeGroup": false
+      },
+      {
+        "path": "/workspace/scratch/7d53e0383ce5/block06-work/asr/alignment-canonical-level27-g0-small.en.json",
+        "sha256": "7f525dceeb0397779b3c8a8ed4c9532529791a78125ec314541f5ac986812b31",
+        "method": "ctranslate2-whisper-align",
+        "model": "small.en",
+        "canonicalTextProvided": true,
+        "independentRecognition": false,
+        "arbitraryInterpolation": false,
+        "sourceSha256": "424a490960a3dda2b2ac5a7a977327562db658276114d4aa30cc091c30b5f0f4",
+        "sourceSamples": [
+          5683200,
+          5822400
+        ],
+        "validation": {
+          "canonicalTokenMatch": true,
+          "allDurationsPositive": true,
+          "nonoverlapping": true,
+          "withinSourceWindow": true
+        },
+        "towBay": [
+          {
+            "expected": "tow",
+            "word": "tow",
+            "tokens": [
+              6094
+            ],
+            "start": 120.4,
+            "end": 120.60000000000001,
+            "probability": 0.2541806399822235
+          },
+          {
+            "expected": "bay.",
+            "word": "bay.",
+            "tokens": [
+              15489,
+              13
+            ],
+            "start": 120.60000000000001,
+            "end": 120.82000000000001,
+            "probability": 0.8907870054244995
+          }
+        ],
+        "nativeAlignmentPathPoints": 154,
+        "selectedWholeGroup": false
+      }
+    ],
+    "selectedEvidence": "alignment-canonical-context-level27-g0-base.en.json",
+    "selectedEvidenceSha256": "23e56daf45960a8dbd75c4a5b13d6e0d2e12a191277ee6f46bda01c9c5072ffb",
+    "initialBareGroupLimitation": "Initial word can absorb window lead; no bare-group first-word boundary adopted. Neighboring canonical context anchors target group internally. Bare/context diagnostics retained.",
+    "resolutionSeconds": 0.02,
+    "limitations": "Canonical token sequence was explicitly supplied to align only. It gives acoustic model estimates and not independent recognition, human hearing or exact phonetic truth. Cross-model split boundary varies120.50\u2013120.62s. No arbitrary split, linear interpolation, or posthoc duration heuristics used.",
+    "finalSelection": "The complete eight-word Slate078/group0 uses anchored base.en canonical-assisted acoustic DTW estimates from112.6\u2013127.2s real-source context, with canonicalTextProvided=true and independentRecognition=false. All other70groups retain independent raw ASR-derived model timestamps. The original two full-source and three focused raw recognition runs remain unchanged."
+  }
+}

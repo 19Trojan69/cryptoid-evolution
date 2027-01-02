@@ -1,0 +1,3642 @@
+{
+  "level-40": {
+    "audio": "suno-block09-20261219/level-40-briefing.mp3",
+    "timing": {
+      "duration": 22.7,
+      "groups": [
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 1.76,
+              "end": 2.44
+            },
+            {
+              "text": "three",
+              "start": 2.44,
+              "end": 2.7
+            },
+            {
+              "text": "stations",
+              "start": 2.7,
+              "end": 3.18
+            },
+            {
+              "text": "still",
+              "start": 3.18,
+              "end": 4.08
+            },
+            {
+              "text": "have",
+              "start": 4.08,
+              "end": 4.32
+            },
+            {
+              "text": "their",
+              "start": 4.32,
+              "end": 4.52
+            },
+            {
+              "text": "dispatch",
+              "start": 4.52,
+              "end": 4.94
+            },
+            {
+              "text": "receipts.",
+              "start": 4.94,
+              "end": 5.46
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "Their",
+              "start": 6.88,
+              "end": 7.0
+            },
+            {
+              "text": "courier",
+              "start": 7.0,
+              "end": 7.34
+            },
+            {
+              "text": "stopped",
+              "start": 7.34,
+              "end": 7.76
+            },
+            {
+              "text": "at",
+              "start": 7.76,
+              "end": 7.98
+            },
+            {
+              "text": "two",
+              "start": 7.98,
+              "end": 8.2
+            },
+            {
+              "text": "favored",
+              "start": 8.2,
+              "end": 8.58
+            },
+            {
+              "text": "harbors",
+              "start": 8.58,
+              "end": 9.0
+            },
+            {
+              "text": "on",
+              "start": 9.0,
+              "end": 9.24
+            },
+            {
+              "text": "schedule",
+              "start": 9.24,
+              "end": 9.68
+            },
+            {
+              "text": "and",
+              "start": 9.68,
+              "end": 10.54
+            },
+            {
+              "text": "held",
+              "start": 10.54,
+              "end": 10.74
+            },
+            {
+              "text": "the",
+              "start": 10.74,
+              "end": 10.9
+            },
+            {
+              "text": "other",
+              "start": 10.9,
+              "end": 11.08
+            },
+            {
+              "text": "votes",
+              "start": 11.08,
+              "end": 11.48
+            },
+            {
+              "text": "until",
+              "start": 11.48,
+              "end": 11.82
+            },
+            {
+              "text": "the",
+              "start": 11.82,
+              "end": 12.0
+            },
+            {
+              "text": "session",
+              "start": 12.0,
+              "end": 12.28
+            },
+            {
+              "text": "ended.",
+              "start": 12.28,
+              "end": 12.72
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 14.22,
+              "end": 14.58
+            },
+            {
+              "text": "council",
+              "start": 14.58,
+              "end": 14.82
+            },
+            {
+              "text": "has",
+              "start": 14.82,
+              "end": 15.14
+            },
+            {
+              "text": "left",
+              "start": 15.14,
+              "end": 15.36
+            },
+            {
+              "text": "those",
+              "start": 15.36,
+              "end": 15.64
+            },
+            {
+              "text": "seats",
+              "start": 15.64,
+              "end": 15.9
+            },
+            {
+              "text": "open.",
+              "start": 15.9,
+              "end": 16.42
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "words": [
+            {
+              "text": "Fly",
+              "start": 17.16,
+              "end": 17.6
+            },
+            {
+              "text": "to",
+              "start": 17.6,
+              "end": 17.82
+            },
+            {
+              "text": "the",
+              "start": 17.82,
+              "end": 17.96
+            },
+            {
+              "text": "courier",
+              "start": 17.96,
+              "end": 18.34
+            },
+            {
+              "text": "and",
+              "start": 18.92,
+              "end": 19.2
+            },
+            {
+              "text": "keep",
+              "start": 19.2,
+              "end": 19.4
+            },
+            {
+              "text": "the",
+              "start": 19.4,
+              "end": 19.6
+            },
+            {
+              "text": "missing",
+              "start": 19.6,
+              "end": 19.9
+            },
+            {
+              "text": "ballots",
+              "start": 19.9,
+              "end": 20.26
+            },
+            {
+              "text": "in",
+              "start": 20.26,
+              "end": 20.54
+            },
+            {
+              "text": "range.",
+              "start": 20.54,
+              "end": 20.9
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "velzhar": {
+    "audio": "suno-block09-20261219/level-40-intro.mp3",
+    "timing": {
+      "duration": 21.38,
+      "groups": [
+        {
+          "kind": "contact",
+          "words": [
+            {
+              "text": "There’s",
+              "start": 0.94,
+              "end": 1.24
+            },
+            {
+              "text": "Velzhar,",
+              "start": 1.24,
+              "end": 1.64
+            },
+            {
+              "text": "the",
+              "start": 2.54,
+              "end": 2.7
+            },
+            {
+              "text": "Ballot",
+              "start": 2.7,
+              "end": 2.96
+            },
+            {
+              "text": "Gatekeeper.",
+              "start": 2.96,
+              "end": 3.56
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "His",
+              "start": 3.56,
+              "end": 4.74
+            },
+            {
+              "text": "sealed",
+              "start": 4.74,
+              "end": 5.06
+            },
+            {
+              "text": "route",
+              "start": 5.06,
+              "end": 5.4
+            },
+            {
+              "text": "once",
+              "start": 5.4,
+              "end": 5.64
+            },
+            {
+              "text": "gave",
+              "start": 5.64,
+              "end": 5.88
+            },
+            {
+              "text": "every",
+              "start": 5.88,
+              "end": 6.22
+            },
+            {
+              "text": "station",
+              "start": 6.22,
+              "end": 6.6
+            },
+            {
+              "text": "an",
+              "start": 6.6,
+              "end": 6.84
+            },
+            {
+              "text": "equal",
+              "start": 6.84,
+              "end": 7.1
+            },
+            {
+              "text": "chance",
+              "start": 7.1,
+              "end": 7.42
+            },
+            {
+              "text": "to",
+              "start": 7.42,
+              "end": 7.68
+            },
+            {
+              "text": "vote.",
+              "start": 7.68,
+              "end": 7.92
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "He",
+              "start": 8.98,
+              "end": 9.16
+            },
+            {
+              "text": "now",
+              "start": 9.16,
+              "end": 9.36
+            },
+            {
+              "text": "chooses",
+              "start": 9.36,
+              "end": 9.76
+            },
+            {
+              "text": "whose",
+              "start": 9.76,
+              "end": 10.06
+            },
+            {
+              "text": "ballots",
+              "start": 10.06,
+              "end": 10.4
+            },
+            {
+              "text": "arrive",
+              "start": 10.4,
+              "end": 10.88
+            },
+            {
+              "text": "before",
+              "start": 10.88,
+              "end": 11.3
+            },
+            {
+              "text": "the",
+              "start": 11.3,
+              "end": 11.48
+            },
+            {
+              "text": "doors",
+              "start": 11.48,
+              "end": 11.76
+            },
+            {
+              "text": "close.",
+              "start": 11.76,
+              "end": 12.16
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 13.22,
+              "end": 13.38
+            },
+            {
+              "text": "waiting",
+              "start": 13.38,
+              "end": 13.58
+            },
+            {
+              "text": "stations",
+              "start": 13.58,
+              "end": 14.04
+            },
+            {
+              "text": "can",
+              "start": 14.04,
+              "end": 14.38
+            },
+            {
+              "text": "authenticate",
+              "start": 14.38,
+              "end": 14.96
+            },
+            {
+              "text": "their",
+              "start": 14.96,
+              "end": 15.18
+            },
+            {
+              "text": "own",
+              "start": 15.18,
+              "end": 15.4
+            },
+            {
+              "text": "packets.",
+              "start": 15.4,
+              "end": 15.8
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "words": [
+            {
+              "text": "Stop",
+              "start": 16.82,
+              "end": 17.02
+            },
+            {
+              "text": "Velzhar",
+              "start": 17.02,
+              "end": 17.52
+            },
+            {
+              "text": "so",
+              "start": 17.52,
+              "end": 18.34
+            },
+            {
+              "text": "they",
+              "start": 18.34,
+              "end": 18.48
+            },
+            {
+              "text": "can",
+              "start": 18.48,
+              "end": 18.64
+            },
+            {
+              "text": "send",
+              "start": 18.64,
+              "end": 18.86
+            },
+            {
+              "text": "them",
+              "start": 18.86,
+              "end": 19.08
+            },
+            {
+              "text": "directly.",
+              "start": 19.08,
+              "end": 19.58
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "velzhar-outro": {
+    "audio": "suno-block09-20261219/level-40-outro.mp3",
+    "timing": {
+      "duration": 20.64,
+      "groups": [
+        {
+          "kind": "contact",
+          "words": [
+            {
+              "text": "The",
+              "start": 0.86,
+              "end": 1.3
+            },
+            {
+              "text": "council",
+              "start": 1.3,
+              "end": 1.54
+            },
+            {
+              "text": "reopened",
+              "start": 1.54,
+              "end": 2.04
+            },
+            {
+              "text": "the",
+              "start": 2.04,
+              "end": 2.3
+            },
+            {
+              "text": "vote",
+              "start": 2.3,
+              "end": 2.54
+            },
+            {
+              "text": "and",
+              "start": 2.54,
+              "end": 3.06
+            },
+            {
+              "text": "read",
+              "start": 3.06,
+              "end": 3.26
+            },
+            {
+              "text": "every",
+              "start": 3.26,
+              "end": 3.54
+            },
+            {
+              "text": "station’s",
+              "start": 3.54,
+              "end": 4.12
+            },
+            {
+              "text": "name",
+              "start": 4.12,
+              "end": 4.26
+            },
+            {
+              "text": "aloud.",
+              "start": 4.26,
+              "end": 4.7
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 5.88,
+              "end": 6.22
+            },
+            {
+              "text": "representatives",
+              "start": 6.22,
+              "end": 6.64
+            },
+            {
+              "text": "requested",
+              "start": 6.64,
+              "end": 7.4
+            },
+            {
+              "text": "the",
+              "start": 7.4,
+              "end": 7.64
+            },
+            {
+              "text": "original",
+              "start": 7.64,
+              "end": 8.06
+            },
+            {
+              "text": "ballots",
+              "start": 8.06,
+              "end": 8.48
+            },
+            {
+              "text": "for",
+              "start": 8.48,
+              "end": 8.78
+            },
+            {
+              "text": "an",
+              "start": 8.78,
+              "end": 8.94
+            },
+            {
+              "text": "audit.",
+              "start": 8.94,
+              "end": 9.18
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 10.0,
+              "end": 10.64
+            },
+            {
+              "text": "storage",
+              "start": 10.64,
+              "end": 11.04
+            },
+            {
+              "text": "network",
+              "start": 11.04,
+              "end": 11.44
+            },
+            {
+              "text": "says",
+              "start": 11.44,
+              "end": 11.8
+            },
+            {
+              "text": "those",
+              "start": 11.8,
+              "end": 12.12
+            },
+            {
+              "text": "packets",
+              "start": 12.12,
+              "end": 12.52
+            },
+            {
+              "text": "exist",
+              "start": 12.52,
+              "end": 13.0
+            },
+            {
+              "text": "and",
+              "start": 13.0,
+              "end": 13.32
+            },
+            {
+              "text": "won’t",
+              "start": 13.32,
+              "end": 13.58
+            },
+            {
+              "text": "deliver",
+              "start": 13.58,
+              "end": 13.84
+            },
+            {
+              "text": "a",
+              "start": 13.84,
+              "end": 14.12
+            },
+            {
+              "text": "single",
+              "start": 14.12,
+              "end": 14.32
+            },
+            {
+              "text": "one.",
+              "start": 14.32,
+              "end": 14.76
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 15.88,
+              "end": 16.06
+            },
+            {
+              "text": "council",
+              "start": 16.06,
+              "end": 16.24
+            },
+            {
+              "text": "is",
+              "start": 16.24,
+              "end": 16.58
+            },
+            {
+              "text": "asking",
+              "start": 16.58,
+              "end": 16.88
+            },
+            {
+              "text": "for",
+              "start": 16.88,
+              "end": 17.18
+            },
+            {
+              "text": "a",
+              "start": 17.18,
+              "end": 17.24
+            },
+            {
+              "text": "working",
+              "start": 17.24,
+              "end": 17.6
+            },
+            {
+              "text": "route",
+              "start": 17.6,
+              "end": 17.9
+            },
+            {
+              "text": "into",
+              "start": 17.9,
+              "end": 18.24
+            },
+            {
+              "text": "the",
+              "start": 18.24,
+              "end": 18.44
+            },
+            {
+              "text": "archive.",
+              "start": 18.44,
+              "end": 18.84
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "level-41": {
+    "audio": "suno-block09-20261219/level-41-briefing.mp3",
+    "timing": {
+      "duration": 20.15,
+      "groups": [
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 0.81,
+              "end": 1.21
+            },
+            {
+              "text": "council",
+              "start": 1.21,
+              "end": 1.45
+            },
+            {
+              "text": "tried",
+              "start": 1.45,
+              "end": 1.87
+            },
+            {
+              "text": "three",
+              "start": 1.87,
+              "end": 2.21
+            },
+            {
+              "text": "addresses",
+              "start": 2.21,
+              "end": 2.61
+            },
+            {
+              "text": "for",
+              "start": 2.61,
+              "end": 2.91
+            },
+            {
+              "text": "the",
+              "start": 2.91,
+              "end": 3.05
+            },
+            {
+              "text": "ballot",
+              "start": 3.05,
+              "end": 3.25
+            },
+            {
+              "text": "packets.",
+              "start": 3.25,
+              "end": 3.79
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "Each",
+              "start": 4.61,
+              "end": 4.87
+            },
+            {
+              "text": "confirmed",
+              "start": 4.87,
+              "end": 5.41
+            },
+            {
+              "text": "the",
+              "start": 5.41,
+              "end": 5.65
+            },
+            {
+              "text": "record",
+              "start": 5.65,
+              "end": 5.91
+            },
+            {
+              "text": "was",
+              "start": 5.91,
+              "end": 6.11
+            },
+            {
+              "text": "present.",
+              "start": 6.11,
+              "end": 6.53
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "Every",
+              "start": 7.69,
+              "end": 7.89
+            },
+            {
+              "text": "retrieval",
+              "start": 7.89,
+              "end": 8.31
+            },
+            {
+              "text": "came",
+              "start": 8.31,
+              "end": 8.65
+            },
+            {
+              "text": "back",
+              "start": 8.65,
+              "end": 8.91
+            },
+            {
+              "text": "blank.",
+              "start": 8.91,
+              "end": 9.21
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 10.39,
+              "end": 10.69
+            },
+            {
+              "text": "officers",
+              "start": 10.69,
+              "end": 11.01
+            },
+            {
+              "text": "found",
+              "start": 11.01,
+              "end": 11.41
+            },
+            {
+              "text": "an",
+              "start": 11.41,
+              "end": 11.57
+            },
+            {
+              "text": "old",
+              "start": 11.57,
+              "end": 11.75
+            },
+            {
+              "text": "maintenance",
+              "start": 11.75,
+              "end": 12.17
+            },
+            {
+              "text": "route",
+              "start": 12.17,
+              "end": 12.49
+            },
+            {
+              "text": "to",
+              "start": 12.49,
+              "end": 12.71
+            },
+            {
+              "text": "the",
+              "start": 12.71,
+              "end": 12.85
+            },
+            {
+              "text": "storage",
+              "start": 12.85,
+              "end": 13.21
+            },
+            {
+              "text": "carrier.",
+              "start": 13.21,
+              "end": 13.71
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "words": [
+            {
+              "text": "Take",
+              "start": 14.63,
+              "end": 14.95
+            },
+            {
+              "text": "that",
+              "start": 14.95,
+              "end": 15.19
+            },
+            {
+              "text": "route",
+              "start": 15.19,
+              "end": 15.47
+            },
+            {
+              "text": "and",
+              "start": 15.47,
+              "end": 16.27
+            },
+            {
+              "text": "keep",
+              "start": 16.27,
+              "end": 16.49
+            },
+            {
+              "text": "the",
+              "start": 16.49,
+              "end": 16.73
+            },
+            {
+              "text": "independent",
+              "start": 16.73,
+              "end": 17.17
+            },
+            {
+              "text": "links",
+              "start": 17.17,
+              "end": 17.59
+            },
+            {
+              "text": "open.",
+              "start": 17.59,
+              "end": 18.35
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "korthaven": {
+    "audio": "suno-block09-20261219/level-41-intro.mp3",
+    "timing": {
+      "duration": 22.01,
+      "groups": [
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "Contact",
+              "start": 1.29,
+              "end": 1.31
+            },
+            {
+              "text": "confirmed.",
+              "start": 1.31,
+              "end": 1.91
+            }
+          ]
+        },
+        {
+          "kind": "contact",
+          "words": [
+            {
+              "text": "Korthaven,",
+              "start": 2.87,
+              "end": 3.51
+            },
+            {
+              "text": "the",
+              "start": 4.25,
+              "end": 4.45
+            },
+            {
+              "text": "Availability",
+              "start": 4.45,
+              "end": 4.87
+            },
+            {
+              "text": "Breaker.",
+              "start": 4.87,
+              "end": 5.45
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 6.63,
+              "end": 6.73
+            },
+            {
+              "text": "carrier",
+              "start": 6.73,
+              "end": 7.05
+            },
+            {
+              "text": "used",
+              "start": 7.05,
+              "end": 7.31
+            },
+            {
+              "text": "to",
+              "start": 7.31,
+              "end": 7.51
+            },
+            {
+              "text": "bring",
+              "start": 7.51,
+              "end": 7.65
+            },
+            {
+              "text": "copies",
+              "start": 7.65,
+              "end": 8.07
+            },
+            {
+              "text": "to",
+              "start": 8.07,
+              "end": 8.31
+            },
+            {
+              "text": "any",
+              "start": 8.31,
+              "end": 8.49
+            },
+            {
+              "text": "station",
+              "start": 8.49,
+              "end": 8.89
+            },
+            {
+              "text": "that",
+              "start": 8.89,
+              "end": 9.07
+            },
+            {
+              "text": "asked.",
+              "start": 9.07,
+              "end": 9.39
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "Now",
+              "start": 10.75,
+              "end": 10.89
+            },
+            {
+              "text": "its",
+              "start": 10.89,
+              "end": 11.05
+            },
+            {
+              "text": "replies",
+              "start": 11.05,
+              "end": 11.47
+            },
+            {
+              "text": "say",
+              "start": 11.47,
+              "end": 11.77
+            },
+            {
+              "text": "the",
+              "start": 11.77,
+              "end": 11.91
+            },
+            {
+              "text": "evidence",
+              "start": 11.91,
+              "end": 12.25
+            },
+            {
+              "text": "exists",
+              "start": 12.25,
+              "end": 12.69
+            },
+            {
+              "text": "while",
+              "start": 12.69,
+              "end": 13.01
+            },
+            {
+              "text": "the",
+              "start": 13.01,
+              "end": 13.17
+            },
+            {
+              "text": "doors",
+              "start": 13.17,
+              "end": 13.41
+            },
+            {
+              "text": "stay",
+              "start": 13.41,
+              "end": 13.75
+            },
+            {
+              "text": "shut.",
+              "start": 13.75,
+              "end": 14.05
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 15.23,
+              "end": 15.39
+            },
+            {
+              "text": "old",
+              "start": 15.39,
+              "end": 15.63
+            },
+            {
+              "text": "cache",
+              "start": 15.63,
+              "end": 15.95
+            },
+            {
+              "text": "is",
+              "start": 15.95,
+              "end": 16.17
+            },
+            {
+              "text": "still",
+              "start": 16.17,
+              "end": 16.41
+            },
+            {
+              "text": "inside.",
+              "start": 16.41,
+              "end": 16.87
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "words": [
+            {
+              "text": "Make",
+              "start": 17.95,
+              "end": 18.19
+            },
+            {
+              "text": "room",
+              "start": 18.19,
+              "end": 18.47
+            },
+            {
+              "text": "for",
+              "start": 18.47,
+              "end": 18.77
+            },
+            {
+              "text": "the",
+              "start": 18.77,
+              "end": 18.89
+            },
+            {
+              "text": "independent",
+              "start": 18.89,
+              "end": 19.35
+            },
+            {
+              "text": "retrieval",
+              "start": 19.35,
+              "end": 19.77
+            },
+            {
+              "text": "crews.",
+              "start": 19.77,
+              "end": 20.21
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "korthaven-outro": {
+    "audio": "suno-block09-20261219/level-41-outro.mp3",
+    "timing": {
+      "duration": 19.2,
+      "groups": [
+        {
+          "kind": "contact",
+          "words": [
+            {
+              "text": "The",
+              "start": 0.76,
+              "end": 1.4
+            },
+            {
+              "text": "council",
+              "start": 1.4,
+              "end": 1.6
+            },
+            {
+              "text": "can",
+              "start": 1.6,
+              "end": 1.9
+            },
+            {
+              "text": "read",
+              "start": 1.9,
+              "end": 2.08
+            },
+            {
+              "text": "the",
+              "start": 2.08,
+              "end": 2.24
+            },
+            {
+              "text": "ballots.",
+              "start": 2.24,
+              "end": 2.56
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 2.56,
+              "end": 3.52
+            },
+            {
+              "text": "copies",
+              "start": 3.52,
+              "end": 3.8
+            },
+            {
+              "text": "match",
+              "start": 3.8,
+              "end": 4.14
+            },
+            {
+              "text": "what",
+              "start": 4.14,
+              "end": 4.38
+            },
+            {
+              "text": "the",
+              "start": 4.38,
+              "end": 4.54
+            },
+            {
+              "text": "stations",
+              "start": 4.54,
+              "end": 4.9
+            },
+            {
+              "text": "kept.",
+              "start": 4.9,
+              "end": 5.28
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "An",
+              "start": 6.32,
+              "end": 6.34
+            },
+            {
+              "text": "outer",
+              "start": 6.34,
+              "end": 6.54
+            },
+            {
+              "text": "station",
+              "start": 6.54,
+              "end": 6.92
+            },
+            {
+              "text": "just",
+              "start": 6.92,
+              "end": 7.2
+            },
+            {
+              "text": "lost",
+              "start": 7.2,
+              "end": 7.54
+            },
+            {
+              "text": "archive",
+              "start": 7.54,
+              "end": 8.08
+            },
+            {
+              "text": "access",
+              "start": 8.08,
+              "end": 8.58
+            },
+            {
+              "text": "and",
+              "start": 8.58,
+              "end": 8.82
+            },
+            {
+              "text": "received",
+              "start": 8.82,
+              "end": 9.18
+            },
+            {
+              "text": "an",
+              "start": 9.18,
+              "end": 9.42
+            },
+            {
+              "text": "offer",
+              "start": 9.42,
+              "end": 9.6
+            },
+            {
+              "text": "promising",
+              "start": 9.6,
+              "end": 10.16
+            },
+            {
+              "text": "immediate",
+              "start": 10.16,
+              "end": 10.56
+            },
+            {
+              "text": "recovery.",
+              "start": 10.56,
+              "end": 11.14
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "It",
+              "start": 12.42,
+              "end": 12.66
+            },
+            {
+              "text": "asks",
+              "start": 12.66,
+              "end": 12.9
+            },
+            {
+              "text": "for",
+              "start": 12.9,
+              "end": 13.14
+            },
+            {
+              "text": "every",
+              "start": 13.14,
+              "end": 13.38
+            },
+            {
+              "text": "backup",
+              "start": 13.38,
+              "end": 13.76
+            },
+            {
+              "text": "key",
+              "start": 13.76,
+              "end": 14.08
+            },
+            {
+              "text": "in",
+              "start": 14.08,
+              "end": 14.38
+            },
+            {
+              "text": "the",
+              "start": 14.38,
+              "end": 14.4
+            },
+            {
+              "text": "harbor.",
+              "start": 14.4,
+              "end": 14.56
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "We’ve",
+              "start": 15.66,
+              "end": 15.94
+            },
+            {
+              "text": "requested",
+              "start": 15.94,
+              "end": 16.26
+            },
+            {
+              "text": "a",
+              "start": 16.26,
+              "end": 16.52
+            },
+            {
+              "text": "call",
+              "start": 16.52,
+              "end": 16.74
+            },
+            {
+              "text": "with",
+              "start": 16.74,
+              "end": 16.96
+            },
+            {
+              "text": "its",
+              "start": 16.96,
+              "end": 17.14
+            },
+            {
+              "text": "crew.",
+              "start": 17.14,
+              "end": 17.4
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "level-42": {
+    "audio": "suno-block09-20261219/level-42-briefing.mp3",
+    "timing": {
+      "duration": 16.48,
+      "groups": [
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 0.84,
+              "end": 1.18
+            },
+            {
+              "text": "outer",
+              "start": 1.18,
+              "end": 1.38
+            },
+            {
+              "text": "station’s",
+              "start": 1.38,
+              "end": 1.96
+            },
+            {
+              "text": "chief",
+              "start": 1.96,
+              "end": 2.18
+            },
+            {
+              "text": "was",
+              "start": 2.18,
+              "end": 2.4
+            },
+            {
+              "text": "about",
+              "start": 2.4,
+              "end": 2.64
+            },
+            {
+              "text": "to",
+              "start": 2.64,
+              "end": 2.84
+            },
+            {
+              "text": "send",
+              "start": 2.84,
+              "end": 3.0
+            },
+            {
+              "text": "her",
+              "start": 3.0,
+              "end": 3.16
+            },
+            {
+              "text": "backup",
+              "start": 3.16,
+              "end": 3.46
+            },
+            {
+              "text": "keys.",
+              "start": 3.46,
+              "end": 3.82
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "She",
+              "start": 4.72,
+              "end": 4.86
+            },
+            {
+              "text": "kept",
+              "start": 4.86,
+              "end": 5.04
+            },
+            {
+              "text": "them",
+              "start": 5.04,
+              "end": 5.28
+            },
+            {
+              "text": "after",
+              "start": 5.28,
+              "end": 5.5
+            },
+            {
+              "text": "she",
+              "start": 5.5,
+              "end": 5.7
+            },
+            {
+              "text": "heard",
+              "start": 5.7,
+              "end": 5.88
+            },
+            {
+              "text": "the",
+              "start": 5.88,
+              "end": 6.04
+            },
+            {
+              "text": "offer",
+              "start": 6.04,
+              "end": 6.3
+            },
+            {
+              "text": "had",
+              "start": 6.3,
+              "end": 6.48
+            },
+            {
+              "text": "reached",
+              "start": 6.48,
+              "end": 6.72
+            },
+            {
+              "text": "two",
+              "start": 6.72,
+              "end": 7.0
+            },
+            {
+              "text": "other",
+              "start": 7.0,
+              "end": 7.22
+            },
+            {
+              "text": "crews",
+              "start": 7.22,
+              "end": 7.56
+            },
+            {
+              "text": "with",
+              "start": 7.56,
+              "end": 7.76
+            },
+            {
+              "text": "the",
+              "start": 7.76,
+              "end": 7.9
+            },
+            {
+              "text": "same",
+              "start": 7.9,
+              "end": 8.12
+            },
+            {
+              "text": "failure.",
+              "start": 8.12,
+              "end": 8.58
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "A",
+              "start": 9.6,
+              "end": 9.84
+            },
+            {
+              "text": "verified",
+              "start": 9.84,
+              "end": 10.24
+            },
+            {
+              "text": "recovery",
+              "start": 10.24,
+              "end": 10.76
+            },
+            {
+              "text": "team",
+              "start": 10.76,
+              "end": 11.1
+            },
+            {
+              "text": "is",
+              "start": 11.1,
+              "end": 11.26
+            },
+            {
+              "text": "on",
+              "start": 11.26,
+              "end": 11.4
+            },
+            {
+              "text": "its",
+              "start": 11.4,
+              "end": 11.56
+            },
+            {
+              "text": "way.",
+              "start": 11.56,
+              "end": 11.92
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "words": [
+            {
+              "text": "Follow",
+              "start": 12.68,
+              "end": 13.24
+            },
+            {
+              "text": "the",
+              "start": 13.24,
+              "end": 13.48
+            },
+            {
+              "text": "ship",
+              "start": 13.48,
+              "end": 13.68
+            },
+            {
+              "text": "that",
+              "start": 13.68,
+              "end": 13.9
+            },
+            {
+              "text": "answered",
+              "start": 13.9,
+              "end": 14.16
+            },
+            {
+              "text": "first.",
+              "start": 14.16,
+              "end": 14.68
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "azravel": {
+    "audio": "suno-block09-20261219/level-42-intro.mp3",
+    "timing": {
+      "duration": 19.78,
+      "groups": [
+        {
+          "kind": "contact",
+          "words": [
+            {
+              "text": "That’s",
+              "start": 0.92,
+              "end": 1.08
+            },
+            {
+              "text": "Azravel,",
+              "start": 1.08,
+              "end": 1.48
+            },
+            {
+              "text": "the",
+              "start": 2.16,
+              "end": 2.4
+            },
+            {
+              "text": "Recovery",
+              "start": 2.4,
+              "end": 2.84
+            },
+            {
+              "text": "Impostor.",
+              "start": 2.84,
+              "end": 3.36
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "His",
+              "start": 4.22,
+              "end": 4.32
+            },
+            {
+              "text": "old",
+              "start": 4.32,
+              "end": 4.58
+            },
+            {
+              "text": "callsign",
+              "start": 4.58,
+              "end": 5.0
+            },
+            {
+              "text": "belonged",
+              "start": 5.0,
+              "end": 5.34
+            },
+            {
+              "text": "to",
+              "start": 5.34,
+              "end": 5.58
+            },
+            {
+              "text": "a",
+              "start": 5.58,
+              "end": 5.72
+            },
+            {
+              "text": "ship",
+              "start": 5.72,
+              "end": 5.94
+            },
+            {
+              "text": "that",
+              "start": 5.94,
+              "end": 6.16
+            },
+            {
+              "text": "looked",
+              "start": 6.16,
+              "end": 6.3
+            },
+            {
+              "text": "for",
+              "start": 6.3,
+              "end": 6.52
+            },
+            {
+              "text": "lost",
+              "start": 6.52,
+              "end": 6.74
+            },
+            {
+              "text": "probes.",
+              "start": 6.74,
+              "end": 7.08
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "Now",
+              "start": 8.7,
+              "end": 8.86
+            },
+            {
+              "text": "that",
+              "start": 8.86,
+              "end": 9.0
+            },
+            {
+              "text": "name",
+              "start": 9.0,
+              "end": 9.2
+            },
+            {
+              "text": "reaches",
+              "start": 9.2,
+              "end": 9.52
+            },
+            {
+              "text": "stations",
+              "start": 9.52,
+              "end": 9.9
+            },
+            {
+              "text": "just",
+              "start": 9.9,
+              "end": 10.24
+            },
+            {
+              "text": "after",
+              "start": 10.24,
+              "end": 10.58
+            },
+            {
+              "text": "a",
+              "start": 10.58,
+              "end": 10.74
+            },
+            {
+              "text": "loss",
+              "start": 10.74,
+              "end": 10.96
+            },
+            {
+              "text": "and",
+              "start": 10.96,
+              "end": 11.16
+            },
+            {
+              "text": "asks",
+              "start": 11.16,
+              "end": 11.38
+            },
+            {
+              "text": "for",
+              "start": 11.38,
+              "end": 11.6
+            },
+            {
+              "text": "their",
+              "start": 11.6,
+              "end": 11.74
+            },
+            {
+              "text": "secrets.",
+              "start": 11.74,
+              "end": 12.12
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 13.36,
+              "end": 13.56
+            },
+            {
+              "text": "recovery",
+              "start": 13.56,
+              "end": 13.94
+            },
+            {
+              "text": "crews",
+              "start": 13.94,
+              "end": 14.38
+            },
+            {
+              "text": "need",
+              "start": 14.38,
+              "end": 14.64
+            },
+            {
+              "text": "a",
+              "start": 14.64,
+              "end": 14.82
+            },
+            {
+              "text": "safe",
+              "start": 14.82,
+              "end": 15.04
+            },
+            {
+              "text": "berth.",
+              "start": 15.04,
+              "end": 15.44
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "words": [
+            {
+              "text": "Clear",
+              "start": 16.36,
+              "end": 16.66
+            },
+            {
+              "text": "Azravel",
+              "start": 16.86,
+              "end": 17.2
+            },
+            {
+              "text": "from",
+              "start": 17.2,
+              "end": 17.42
+            },
+            {
+              "text": "their",
+              "start": 17.42,
+              "end": 17.58
+            },
+            {
+              "text": "approach.",
+              "start": 17.58,
+              "end": 17.98
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "azravel-outro": {
+    "audio": "suno-block09-20261219/level-42-outro.mp3",
+    "timing": {
+      "duration": 18.27,
+      "groups": [
+        {
+          "kind": "contact",
+          "words": [
+            {
+              "text": "The",
+              "start": 0.71,
+              "end": 1.27
+            },
+            {
+              "text": "real",
+              "start": 1.27,
+              "end": 1.47
+            },
+            {
+              "text": "team",
+              "start": 1.47,
+              "end": 1.85
+            },
+            {
+              "text": "has",
+              "start": 1.85,
+              "end": 2.09
+            },
+            {
+              "text": "restored",
+              "start": 2.09,
+              "end": 2.53
+            },
+            {
+              "text": "archive",
+              "start": 2.53,
+              "end": 2.91
+            },
+            {
+              "text": "access.",
+              "start": 2.91,
+              "end": 3.35
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 4.25,
+              "end": 4.47
+            },
+            {
+              "text": "backup",
+              "start": 4.47,
+              "end": 4.77
+            },
+            {
+              "text": "keys",
+              "start": 4.77,
+              "end": 5.19
+            },
+            {
+              "text": "stayed",
+              "start": 5.19,
+              "end": 5.53
+            },
+            {
+              "text": "with",
+              "start": 5.53,
+              "end": 5.71
+            },
+            {
+              "text": "the",
+              "start": 5.71,
+              "end": 5.87
+            },
+            {
+              "text": "station.",
+              "start": 5.87,
+              "end": 6.19
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "Its",
+              "start": 6.85,
+              "end": 7.45
+            },
+            {
+              "text": "maintenance",
+              "start": 7.45,
+              "end": 7.81
+            },
+            {
+              "text": "reports",
+              "start": 7.81,
+              "end": 8.29
+            },
+            {
+              "text": "were",
+              "start": 8.29,
+              "end": 8.55
+            },
+            {
+              "text": "marked",
+              "start": 8.55,
+              "end": 8.81
+            },
+            {
+              "text": "safe",
+              "start": 8.81,
+              "end": 9.13
+            },
+            {
+              "text": "while",
+              "start": 9.13,
+              "end": 9.39
+            },
+            {
+              "text": "the",
+              "start": 9.39,
+              "end": 9.53
+            },
+            {
+              "text": "inspectors",
+              "start": 9.53,
+              "end": 9.87
+            },
+            {
+              "text": "were",
+              "start": 9.87,
+              "end": 10.19
+            },
+            {
+              "text": "sent",
+              "start": 10.19,
+              "end": 10.41
+            },
+            {
+              "text": "across",
+              "start": 10.41,
+              "end": 10.69
+            },
+            {
+              "text": "the",
+              "start": 10.69,
+              "end": 10.91
+            },
+            {
+              "text": "belt",
+              "start": 10.91,
+              "end": 11.09
+            },
+            {
+              "text": "to",
+              "start": 11.09,
+              "end": 11.31
+            },
+            {
+              "text": "a",
+              "start": 11.31,
+              "end": 11.43
+            },
+            {
+              "text": "demonstration",
+              "start": 11.43,
+              "end": 11.91
+            },
+            {
+              "text": "dock.",
+              "start": 11.91,
+              "end": 12.35
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "Their",
+              "start": 13.19,
+              "end": 13.63
+            },
+            {
+              "text": "original",
+              "start": 13.63,
+              "end": 14.05
+            },
+            {
+              "text": "approach",
+              "start": 14.05,
+              "end": 14.47
+            },
+            {
+              "text": "charts",
+              "start": 14.47,
+              "end": 14.87
+            },
+            {
+              "text": "came",
+              "start": 14.87,
+              "end": 15.09
+            },
+            {
+              "text": "back",
+              "start": 15.09,
+              "end": 15.35
+            },
+            {
+              "text": "with",
+              "start": 15.35,
+              "end": 15.51
+            },
+            {
+              "text": "the",
+              "start": 15.51,
+              "end": 15.63
+            },
+            {
+              "text": "recovered",
+              "start": 15.63,
+              "end": 15.97
+            },
+            {
+              "text": "files.",
+              "start": 15.97,
+              "end": 16.47
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "level-43": {
+    "audio": "suno-block09-20261219/level-43-briefing.mp3",
+    "timing": {
+      "duration": 16.03,
+      "groups": [
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 0.67,
+              "end": 0.83
+            },
+            {
+              "text": "inspectors",
+              "start": 0.83,
+              "end": 1.15
+            },
+            {
+              "text": "sent",
+              "start": 1.15,
+              "end": 1.53
+            },
+            {
+              "text": "a",
+              "start": 1.53,
+              "end": 1.67
+            },
+            {
+              "text": "photo",
+              "start": 1.67,
+              "end": 1.93
+            },
+            {
+              "text": "of",
+              "start": 1.93,
+              "end": 2.15
+            },
+            {
+              "text": "spotless",
+              "start": 2.15,
+              "end": 2.57
+            },
+            {
+              "text": "racks.",
+              "start": 2.57,
+              "end": 2.83
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 3.73,
+              "end": 3.85
+            },
+            {
+              "text": "maintenance",
+              "start": 3.85,
+              "end": 4.19
+            },
+            {
+              "text": "crew",
+              "start": 4.19,
+              "end": 4.51
+            },
+            {
+              "text": "sent",
+              "start": 4.51,
+              "end": 4.75
+            },
+            {
+              "text": "a",
+              "start": 4.75,
+              "end": 4.95
+            },
+            {
+              "text": "photo",
+              "start": 4.95,
+              "end": 5.11
+            },
+            {
+              "text": "of",
+              "start": 5.11,
+              "end": 5.31
+            },
+            {
+              "text": "the",
+              "start": 5.31,
+              "end": 5.43
+            },
+            {
+              "text": "failing",
+              "start": 5.43,
+              "end": 5.77
+            },
+            {
+              "text": "node",
+              "start": 5.77,
+              "end": 6.03
+            },
+            {
+              "text": "where",
+              "start": 6.03,
+              "end": 6.25
+            },
+            {
+              "text": "they",
+              "start": 6.25,
+              "end": 6.37
+            },
+            {
+              "text": "actually",
+              "start": 6.37,
+              "end": 6.71
+            },
+            {
+              "text": "work.",
+              "start": 6.71,
+              "end": 7.03
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 8.03,
+              "end": 8.43
+            },
+            {
+              "text": "inspector’s",
+              "start": 8.43,
+              "end": 8.85
+            },
+            {
+              "text": "chart",
+              "start": 8.85,
+              "end": 9.25
+            },
+            {
+              "text": "ends",
+              "start": 9.25,
+              "end": 9.55
+            },
+            {
+              "text": "at",
+              "start": 9.55,
+              "end": 9.67
+            },
+            {
+              "text": "the",
+              "start": 9.67,
+              "end": 9.83
+            },
+            {
+              "text": "clean",
+              "start": 9.83,
+              "end": 10.05
+            },
+            {
+              "text": "dock.",
+              "start": 10.05,
+              "end": 10.37
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "words": [
+            {
+              "text": "We’re",
+              "start": 11.39,
+              "end": 11.63
+            },
+            {
+              "text": "asking",
+              "start": 11.63,
+              "end": 11.87
+            },
+            {
+              "text": "her",
+              "start": 11.87,
+              "end": 12.11
+            },
+            {
+              "text": "to",
+              "start": 12.11,
+              "end": 12.21
+            },
+            {
+              "text": "fly",
+              "start": 12.21,
+              "end": 12.51
+            },
+            {
+              "text": "the",
+              "start": 12.51,
+              "end": 12.69
+            },
+            {
+              "text": "original",
+              "start": 12.69,
+              "end": 13.01
+            },
+            {
+              "text": "approach",
+              "start": 13.01,
+              "end": 13.41
+            },
+            {
+              "text": "with",
+              "start": 13.41,
+              "end": 13.65
+            },
+            {
+              "text": "you.",
+              "start": 13.65,
+              "end": 14.23
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "threvask": {
+    "audio": "suno-block09-20261219/level-43-intro.mp3",
+    "timing": {
+      "duration": 20.53,
+      "groups": [
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "Contact",
+              "start": 1.01,
+              "end": 1.27
+            },
+            {
+              "text": "confirmed.",
+              "start": 1.27,
+              "end": 1.79
+            }
+          ]
+        },
+        {
+          "kind": "contact",
+          "words": [
+            {
+              "text": "Threvask,",
+              "start": 3.05,
+              "end": 3.51
+            },
+            {
+              "text": "the",
+              "start": 3.65,
+              "end": 3.67
+            },
+            {
+              "text": "Audit",
+              "start": 3.67,
+              "end": 3.97
+            },
+            {
+              "text": "Diverter.",
+              "start": 3.97,
+              "end": 4.79
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "His",
+              "start": 5.45,
+              "end": 5.51
+            },
+            {
+              "text": "navigation",
+              "start": 5.51,
+              "end": 5.79
+            },
+            {
+              "text": "deck",
+              "start": 5.79,
+              "end": 6.35
+            },
+            {
+              "text": "used",
+              "start": 6.35,
+              "end": 6.63
+            },
+            {
+              "text": "to",
+              "start": 6.63,
+              "end": 6.79
+            },
+            {
+              "text": "send",
+              "start": 6.79,
+              "end": 7.01
+            },
+            {
+              "text": "inspectors",
+              "start": 7.01,
+              "end": 7.59
+            },
+            {
+              "text": "to",
+              "start": 7.59,
+              "end": 7.79
+            },
+            {
+              "text": "vulnerable",
+              "start": 7.79,
+              "end": 7.99
+            },
+            {
+              "text": "nodes.",
+              "start": 7.99,
+              "end": 8.39
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "Now",
+              "start": 10.03,
+              "end": 10.11
+            },
+            {
+              "text": "it",
+              "start": 10.11,
+              "end": 10.25
+            },
+            {
+              "text": "steers",
+              "start": 10.25,
+              "end": 10.63
+            },
+            {
+              "text": "them",
+              "start": 10.63,
+              "end": 10.81
+            },
+            {
+              "text": "to",
+              "start": 10.81,
+              "end": 10.95
+            },
+            {
+              "text": "ready-made",
+              "start": 10.95,
+              "end": 11.33
+            },
+            {
+              "text": "exhibits.",
+              "start": 11.33,
+              "end": 11.75
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 12.85,
+              "end": 12.97
+            },
+            {
+              "text": "unfixed",
+              "start": 12.97,
+              "end": 13.39
+            },
+            {
+              "text": "node",
+              "start": 13.39,
+              "end": 13.65
+            },
+            {
+              "text": "is",
+              "start": 13.65,
+              "end": 13.85
+            },
+            {
+              "text": "broadcasting",
+              "start": 13.85,
+              "end": 14.27
+            },
+            {
+              "text": "its",
+              "start": 14.27,
+              "end": 14.71
+            },
+            {
+              "text": "real",
+              "start": 14.71,
+              "end": 14.93
+            },
+            {
+              "text": "location",
+              "start": 14.93,
+              "end": 15.39
+            },
+            {
+              "text": "on",
+              "start": 15.39,
+              "end": 15.63
+            },
+            {
+              "text": "the",
+              "start": 15.63,
+              "end": 15.73
+            },
+            {
+              "text": "maintenance",
+              "start": 15.73,
+              "end": 16.03
+            },
+            {
+              "text": "channel.",
+              "start": 16.03,
+              "end": 16.49
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "words": [
+            {
+              "text": "Get",
+              "start": 17.67,
+              "end": 17.77
+            },
+            {
+              "text": "the",
+              "start": 17.77,
+              "end": 17.95
+            },
+            {
+              "text": "inspectors",
+              "start": 17.95,
+              "end": 18.33
+            },
+            {
+              "text": "there.",
+              "start": 18.33,
+              "end": 18.73
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "threvask-outro": {
+    "audio": "suno-block09-20261219/level-43-outro.mp3",
+    "timing": {
+      "duration": 17.15,
+      "groups": [
+        {
+          "kind": "contact",
+          "words": [
+            {
+              "text": "The",
+              "start": 0.67,
+              "end": 0.85
+            },
+            {
+              "text": "inspectors",
+              "start": 0.85,
+              "end": 1.29
+            },
+            {
+              "text": "reached",
+              "start": 1.29,
+              "end": 1.57
+            },
+            {
+              "text": "the",
+              "start": 1.57,
+              "end": 1.81
+            },
+            {
+              "text": "node.",
+              "start": 1.81,
+              "end": 2.07
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "Their",
+              "start": 2.89,
+              "end": 3.07
+            },
+            {
+              "text": "report",
+              "start": 3.07,
+              "end": 3.41
+            },
+            {
+              "text": "includes",
+              "start": 3.41,
+              "end": 3.79
+            },
+            {
+              "text": "what",
+              "start": 3.79,
+              "end": 4.03
+            },
+            {
+              "text": "they",
+              "start": 4.03,
+              "end": 4.19
+            },
+            {
+              "text": "saw",
+              "start": 4.19,
+              "end": 4.49
+            },
+            {
+              "text": "and",
+              "start": 4.49,
+              "end": 4.63
+            },
+            {
+              "text": "who",
+              "start": 4.63,
+              "end": 4.77
+            },
+            {
+              "text": "was",
+              "start": 4.77,
+              "end": 4.87
+            },
+            {
+              "text": "there.",
+              "start": 4.87,
+              "end": 5.17
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "One",
+              "start": 6.55,
+              "end": 6.81
+            },
+            {
+              "text": "operator",
+              "start": 6.81,
+              "end": 7.21
+            },
+            {
+              "text": "then",
+              "start": 7.21,
+              "end": 7.49
+            },
+            {
+              "text": "got",
+              "start": 7.49,
+              "end": 7.63
+            },
+            {
+              "text": "a",
+              "start": 7.63,
+              "end": 7.77
+            },
+            {
+              "text": "message",
+              "start": 7.77,
+              "end": 8.05
+            },
+            {
+              "text": "quoting",
+              "start": 8.05,
+              "end": 8.37
+            },
+            {
+              "text": "a",
+              "start": 8.37,
+              "end": 8.55
+            },
+            {
+              "text": "line",
+              "start": 8.55,
+              "end": 8.77
+            },
+            {
+              "text": "she",
+              "start": 8.77,
+              "end": 9.01
+            },
+            {
+              "text": "wrote",
+              "start": 9.01,
+              "end": 9.17
+            },
+            {
+              "text": "in",
+              "start": 9.17,
+              "end": 9.31
+            },
+            {
+              "text": "a",
+              "start": 9.31,
+              "end": 9.43
+            },
+            {
+              "text": "personal",
+              "start": 9.43,
+              "end": 9.81
+            },
+            {
+              "text": "log",
+              "start": 9.81,
+              "end": 10.09
+            },
+            {
+              "text": "years",
+              "start": 10.09,
+              "end": 10.35
+            },
+            {
+              "text": "ago.",
+              "start": 10.35,
+              "end": 10.71
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 11.49,
+              "end": 11.97
+            },
+            {
+              "text": "log",
+              "start": 11.97,
+              "end": 12.19
+            },
+            {
+              "text": "was",
+              "start": 12.19,
+              "end": 12.37
+            },
+            {
+              "text": "recovered",
+              "start": 12.37,
+              "end": 12.75
+            },
+            {
+              "text": "from",
+              "start": 12.75,
+              "end": 12.99
+            },
+            {
+              "text": "a",
+              "start": 12.99,
+              "end": 13.13
+            },
+            {
+              "text": "wreck",
+              "start": 13.13,
+              "end": 13.35
+            },
+            {
+              "text": "and",
+              "start": 13.35,
+              "end": 14.17
+            },
+            {
+              "text": "was",
+              "start": 14.17,
+              "end": 14.25
+            },
+            {
+              "text": "meant",
+              "start": 14.25,
+              "end": 14.43
+            },
+            {
+              "text": "to",
+              "start": 14.43,
+              "end": 14.59
+            },
+            {
+              "text": "go",
+              "start": 14.59,
+              "end": 14.75
+            },
+            {
+              "text": "to",
+              "start": 14.75,
+              "end": 14.85
+            },
+            {
+              "text": "her",
+              "start": 14.85,
+              "end": 14.97
+            },
+            {
+              "text": "family.",
+              "start": 14.97,
+              "end": 15.35
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "level-44": {
+    "audio": "suno-block09-20261219/level-44-briefing.mp3",
+    "timing": {
+      "duration": 18.43,
+      "groups": [
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 0.75,
+              "end": 0.85
+            },
+            {
+              "text": "operator",
+              "start": 0.85,
+              "end": 1.17
+            },
+            {
+              "text": "recognized",
+              "start": 1.17,
+              "end": 1.61
+            },
+            {
+              "text": "the",
+              "start": 1.61,
+              "end": 2.01
+            },
+            {
+              "text": "line",
+              "start": 2.01,
+              "end": 2.21
+            },
+            {
+              "text": "from",
+              "start": 2.21,
+              "end": 2.41
+            },
+            {
+              "text": "her",
+              "start": 2.41,
+              "end": 2.55
+            },
+            {
+              "text": "first",
+              "start": 2.55,
+              "end": 2.77
+            },
+            {
+              "text": "voyage.",
+              "start": 2.77,
+              "end": 3.15
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 4.59,
+              "end": 4.79
+            },
+            {
+              "text": "sender",
+              "start": 4.79,
+              "end": 4.97
+            },
+            {
+              "text": "used",
+              "start": 4.97,
+              "end": 5.33
+            },
+            {
+              "text": "it",
+              "start": 5.33,
+              "end": 5.49
+            },
+            {
+              "text": "to",
+              "start": 5.49,
+              "end": 5.67
+            },
+            {
+              "text": "ask",
+              "start": 5.67,
+              "end": 5.83
+            },
+            {
+              "text": "her",
+              "start": 5.83,
+              "end": 5.99
+            },
+            {
+              "text": "to",
+              "start": 5.99,
+              "end": 6.13
+            },
+            {
+              "text": "change",
+              "start": 6.13,
+              "end": 6.35
+            },
+            {
+              "text": "the",
+              "start": 6.35,
+              "end": 6.55
+            },
+            {
+              "text": "inspection",
+              "start": 6.55,
+              "end": 6.93
+            },
+            {
+              "text": "record.",
+              "start": 6.93,
+              "end": 7.31
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "Her",
+              "start": 8.49,
+              "end": 8.69
+            },
+            {
+              "text": "family",
+              "start": 8.69,
+              "end": 8.95
+            },
+            {
+              "text": "still",
+              "start": 8.95,
+              "end": 9.31
+            },
+            {
+              "text": "has",
+              "start": 9.31,
+              "end": 9.51
+            },
+            {
+              "text": "the",
+              "start": 9.51,
+              "end": 9.65
+            },
+            {
+              "text": "original",
+              "start": 9.65,
+              "end": 9.99
+            },
+            {
+              "text": "entry.",
+              "start": 9.99,
+              "end": 10.39
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "We",
+              "start": 11.55,
+              "end": 11.77
+            },
+            {
+              "text": "have",
+              "start": 11.77,
+              "end": 11.93
+            },
+            {
+              "text": "their",
+              "start": 11.93,
+              "end": 12.09
+            },
+            {
+              "text": "permission",
+              "start": 12.09,
+              "end": 12.37
+            },
+            {
+              "text": "to",
+              "start": 12.37,
+              "end": 12.67
+            },
+            {
+              "text": "trace",
+              "start": 12.67,
+              "end": 12.93
+            },
+            {
+              "text": "who",
+              "start": 12.93,
+              "end": 13.17
+            },
+            {
+              "text": "obtained",
+              "start": 13.17,
+              "end": 13.49
+            },
+            {
+              "text": "a",
+              "start": 13.49,
+              "end": 13.71
+            },
+            {
+              "text": "copy.",
+              "start": 13.71,
+              "end": 13.95
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "words": [
+            {
+              "text": "Follow",
+              "start": 15.19,
+              "end": 15.41
+            },
+            {
+              "text": "the",
+              "start": 15.41,
+              "end": 15.63
+            },
+            {
+              "text": "recovery",
+              "start": 15.63,
+              "end": 15.97
+            },
+            {
+              "text": "ship’s",
+              "start": 15.97,
+              "end": 16.39
+            },
+            {
+              "text": "route.",
+              "start": 16.39,
+              "end": 16.63
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dorzheva": {
+    "audio": "suno-block09-20261219/level-44-intro.mp3",
+    "timing": {
+      "duration": 21.07,
+      "groups": [
+        {
+          "kind": "contact",
+          "words": [
+            {
+              "text": "That’s",
+              "start": 0.73,
+              "end": 1.21
+            },
+            {
+              "text": "Dorzheva,",
+              "start": 1.21,
+              "end": 1.63
+            },
+            {
+              "text": "the",
+              "start": 2.61,
+              "end": 2.85
+            },
+            {
+              "text": "Memory",
+              "start": 2.85,
+              "end": 3.07
+            },
+            {
+              "text": "Hunter.",
+              "start": 3.07,
+              "end": 3.39
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "Its",
+              "start": 4.09,
+              "end": 4.69
+            },
+            {
+              "text": "holds",
+              "start": 4.69,
+              "end": 4.93
+            },
+            {
+              "text": "used",
+              "start": 4.93,
+              "end": 5.27
+            },
+            {
+              "text": "to",
+              "start": 5.27,
+              "end": 5.45
+            },
+            {
+              "text": "bring",
+              "start": 5.45,
+              "end": 5.61
+            },
+            {
+              "text": "personal",
+              "start": 5.61,
+              "end": 6.05
+            },
+            {
+              "text": "logs",
+              "start": 6.05,
+              "end": 6.35
+            },
+            {
+              "text": "home",
+              "start": 6.35,
+              "end": 6.67
+            },
+            {
+              "text": "to",
+              "start": 6.67,
+              "end": 6.87
+            },
+            {
+              "text": "families.",
+              "start": 6.87,
+              "end": 7.25
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "Now",
+              "start": 8.85,
+              "end": 9.15
+            },
+            {
+              "text": "the",
+              "start": 9.15,
+              "end": 9.29
+            },
+            {
+              "text": "crew",
+              "start": 9.29,
+              "end": 9.51
+            },
+            {
+              "text": "borrow",
+              "start": 9.51,
+              "end": 9.77
+            },
+            {
+              "text": "familiar",
+              "start": 9.77,
+              "end": 10.17
+            },
+            {
+              "text": "details",
+              "start": 10.17,
+              "end": 10.69
+            },
+            {
+              "text": "to",
+              "start": 10.69,
+              "end": 10.93
+            },
+            {
+              "text": "make",
+              "start": 10.93,
+              "end": 11.09
+            },
+            {
+              "text": "strangers",
+              "start": 11.09,
+              "end": 11.53
+            },
+            {
+              "text": "sound",
+              "start": 11.53,
+              "end": 11.87
+            },
+            {
+              "text": "trusted.",
+              "start": 11.87,
+              "end": 12.29
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "Other",
+              "start": 13.57,
+              "end": 13.79
+            },
+            {
+              "text": "operators",
+              "start": 13.79,
+              "end": 14.23
+            },
+            {
+              "text": "have",
+              "start": 14.23,
+              "end": 14.49
+            },
+            {
+              "text": "received",
+              "start": 14.49,
+              "end": 14.83
+            },
+            {
+              "text": "similar",
+              "start": 14.83,
+              "end": 15.25
+            },
+            {
+              "text": "messages.",
+              "start": 15.25,
+              "end": 15.77
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "words": [
+            {
+              "text": "Secure",
+              "start": 16.49,
+              "end": 16.77
+            },
+            {
+              "text": "the",
+              "start": 16.77,
+              "end": 17.05
+            },
+            {
+              "text": "archive",
+              "start": 17.05,
+              "end": 17.31
+            },
+            {
+              "text": "before",
+              "start": 17.31,
+              "end": 17.73
+            },
+            {
+              "text": "Dorzheva",
+              "start": 17.73,
+              "end": 18.39
+            },
+            {
+              "text": "can",
+              "start": 18.39,
+              "end": 18.57
+            },
+            {
+              "text": "scatter",
+              "start": 18.57,
+              "end": 18.85
+            },
+            {
+              "text": "it.",
+              "start": 18.85,
+              "end": 19.09
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dorzheva-outro": {
+    "audio": "suno-block09-20261219/level-44-outro.mp3",
+    "timing": {
+      "duration": 24.81,
+      "groups": [
+        {
+          "kind": "contact",
+          "words": [
+            {
+              "text": "The",
+              "start": 0.81,
+              "end": 1.09
+            },
+            {
+              "text": "family",
+              "start": 1.09,
+              "end": 1.35
+            },
+            {
+              "text": "received",
+              "start": 1.35,
+              "end": 1.75
+            },
+            {
+              "text": "its",
+              "start": 1.75,
+              "end": 1.99
+            },
+            {
+              "text": "copy",
+              "start": 1.99,
+              "end": 2.27
+            },
+            {
+              "text": "through",
+              "start": 2.27,
+              "end": 2.53
+            },
+            {
+              "text": "the",
+              "start": 2.53,
+              "end": 2.69
+            },
+            {
+              "text": "station",
+              "start": 2.69,
+              "end": 2.95
+            },
+            {
+              "text": "they",
+              "start": 2.95,
+              "end": 3.17
+            },
+            {
+              "text": "chose.",
+              "start": 3.17,
+              "end": 3.47
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 4.75,
+              "end": 5.01
+            },
+            {
+              "text": "operator’s",
+              "start": 5.01,
+              "end": 5.33
+            },
+            {
+              "text": "report",
+              "start": 5.33,
+              "end": 5.75
+            },
+            {
+              "text": "stands.",
+              "start": 5.75,
+              "end": 6.17
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "An",
+              "start": 7.31,
+              "end": 7.59
+            },
+            {
+              "text": "emergency",
+              "start": 7.59,
+              "end": 7.95
+            },
+            {
+              "text": "vessel",
+              "start": 7.95,
+              "end": 8.39
+            },
+            {
+              "text": "has",
+              "start": 8.39,
+              "end": 8.59
+            },
+            {
+              "text": "used",
+              "start": 8.59,
+              "end": 8.87
+            },
+            {
+              "text": "the",
+              "start": 8.87,
+              "end": 9.05
+            },
+            {
+              "text": "leaked",
+              "start": 9.05,
+              "end": 9.25
+            },
+            {
+              "text": "messages",
+              "start": 9.25,
+              "end": 9.71
+            },
+            {
+              "text": "to",
+              "start": 9.71,
+              "end": 10.01
+            },
+            {
+              "text": "predict",
+              "start": 10.01,
+              "end": 10.31
+            },
+            {
+              "text": "a",
+              "start": 10.31,
+              "end": 10.53
+            },
+            {
+              "text": "collapse",
+              "start": 10.53,
+              "end": 10.85
+            },
+            {
+              "text": "and",
+              "start": 10.85,
+              "end": 11.11
+            },
+            {
+              "text": "demand",
+              "start": 11.11,
+              "end": 11.43
+            },
+            {
+              "text": "control",
+              "start": 11.43,
+              "end": 11.91
+            },
+            {
+              "text": "of",
+              "start": 11.91,
+              "end": 12.15
+            },
+            {
+              "text": "the",
+              "start": 12.15,
+              "end": 12.25
+            },
+            {
+              "text": "whole",
+              "start": 12.25,
+              "end": 12.51
+            },
+            {
+              "text": "relay",
+              "start": 12.51,
+              "end": 12.85
+            },
+            {
+              "text": "network.",
+              "start": 12.85,
+              "end": 13.33
+            }
+          ]
+        },
+        {
+          "kind": "story",
+          "words": [
+            {
+              "text": "The",
+              "start": 14.79,
+              "end": 15.07
+            },
+            {
+              "text": "stations",
+              "start": 15.07,
+              "end": 15.35
+            },
+            {
+              "text": "on",
+              "start": 15.35,
+              "end": 15.65
+            },
+            {
+              "text": "our",
+              "start": 15.65,
+              "end": 15.79
+            },
+            {
+              "text": "channel",
+              "start": 15.79,
+              "end": 16.13
+            },
+            {
+              "text": "are",
+              "start": 16.13,
+              "end": 17.73
+            },
+            {
+              "text": "still",
+              "start": 17.73,
+              "end": 17.97
+            },
+            {
+              "text": "answering.",
+              "start": 17.97,
+              "end": 18.39
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Provisional existing expected text for prompt-free ASR comparison; NOT new user-supplied text or approval of spoken content",
+  "block": 10,
+  "firstSlate": 132,
+  "lastSlate": 143,
+  "firstLevel": 45,
+  "lastLevel": 48,
+  "repositoryPath": "frontend/src/pages/story/robotCampaign.json",
+  "localSourcePath": "block09/product-source/frontend/src/pages/story/robotCampaign.json",
+  "sourceCampaignSha256": "1ed1f4156a589da6eab88f1da6959b5edce2306d6d6a9efe81ffa6f89e3bba20",
+  "sourceCampaignGitBlob": "9070ca6f64dd4ec3defcfd6a1562cb307d853c0b",
+  "acceptedCandidateCommit": "cbacd582f96044573943f99831afaa09c85d231e",
+  "acceptedCandidateTree": "30b35685534f2a60044b821126c248fe80801096",
+  "publishedBaselineCommit": "806105fc91a718b345decdf62e9930a5712e1f42",
+  "frozenManifestSha256": "6821ca5587b6ea186050327c7d1744bcdccb1ab173bee921da3ff8e3cddf70d1",
+  "sourceCampaignFrozenBlobVerified": true,
+  "observedSavedStudioRevision": 11,
+  "observedSavedStudioSnapshotSha256": "eaa0a065c3db2bf8fecc1dee61fb2c3908633968f12fccec6f8c016ad95e9d5d",
+  "freshStudioReadByThisAgent": false,
+  "newUserTextSuppliedInThisTurn": false,
+  "newRecordingCompared": false,
+  "newTimingDerived": false,
+  "personalHearingClaim": false,
+  "oldTimingReuseForNewAudioAllowed": false,
+  "counts": {
+    "scenes": 12,
+    "levels": 4,
+    "words": 529,
+    "groups": 58
+  },
+  "scenes": [
+    {
+      "slate": 132,
+      "level": 45,
+      "sceneId": "level-45",
+      "kind": "briefing",
+      "title": "The Emergency Channel · Level-Briefing",
+      "expectedText": "We asked the relay stations to answer in turn.\nEvery crew on the emergency channel came through.\nAn emergency ship says those voices are simulated and the stations must transfer control before the next hour.\nKeep our line open.\nFind the ship before the deadline it announced.",
+      "expectedTextSha256": "26ae2bb4bfc38c00f5c472619645f80b06cc45fcff1cf5ee63251434569b3110",
+      "expectedGroups": [
+        {
+          "kind": "story",
+          "text": "We asked the relay stations to answer in turn."
+        },
+        {
+          "kind": "story",
+          "text": "Every crew on the emergency channel came through."
+        },
+        {
+          "kind": "story",
+          "text": "An emergency ship says those voices are simulated and the stations must transfer control before the next hour."
+        },
+        {
+          "kind": "story",
+          "text": "Keep our line open."
+        },
+        {
+          "kind": "order",
+          "text": "Find the ship before the deadline it announced."
+        }
+      ],
+      "words": 47,
+      "groups": 5,
+      "oldRecording": "recorded/level-45-briefing.mp3",
+      "oldTimingDurationReferenceOnly": 19.765,
+      "storedStudioTextSource": {
+        "path": "frontend/src/pages/story/robotCampaign.json",
+        "commit": "e27cee4b20139580692d6f0d34b2db286f52fdf4",
+        "sceneKey": "level-45"
+      },
+      "storedStudioTextStatus": "Solltext aus vorhandenem Repository; Importplan kennzeichnet Sprechtext als unverändert. Kein neu geprüfter hörbarer Wortlaut.",
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 133,
+      "level": 45,
+      "sceneId": "vezrakh",
+      "kind": "intro",
+      "title": "Intro Vezrakh · Boss-Intro",
+      "expectedText": "Contact confirmed.\nVezrakh, the Emergency Usurper.\nIt was built to assist when a real command station failed.\nThe crew now declares its own emergencies and uses them to seize the controls.\nThe stations are comparing their readings.\nHit Vezrakh’s reactor before it can cut them off.",
+      "expectedTextSha256": "d4d4f0f0f645851ed00c1e74cd73d7671462c670784031d1a83e46cd4c427fea",
+      "expectedGroups": [
+        {
+          "kind": "story",
+          "text": "Contact confirmed."
+        },
+        {
+          "kind": "contact",
+          "text": "Vezrakh, the Emergency Usurper."
+        },
+        {
+          "kind": "story",
+          "text": "It was built to assist when a real command station failed."
+        },
+        {
+          "kind": "story",
+          "text": "The crew now declares its own emergencies and uses them to seize the controls."
+        },
+        {
+          "kind": "story",
+          "text": "The stations are comparing their readings."
+        },
+        {
+          "kind": "order",
+          "text": "Hit Vezrakh’s reactor before it can cut them off."
+        }
+      ],
+      "words": 46,
+      "groups": 6,
+      "oldRecording": "recorded/level-45-intro.mp3",
+      "oldTimingDurationReferenceOnly": 21.241,
+      "storedStudioTextSource": {
+        "path": "frontend/src/pages/story/robotCampaign.json",
+        "commit": "e27cee4b20139580692d6f0d34b2db286f52fdf4",
+        "sceneKey": "vezrakh"
+      },
+      "storedStudioTextStatus": "Solltext aus vorhandenem Repository; Importplan kennzeichnet Sprechtext als unverändert. Kein neu geprüfter hörbarer Wortlaut.",
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 134,
+      "level": 45,
+      "sceneId": "vezrakh-outro",
+      "kind": "outro",
+      "title": "Outro Vezrakh · Boss-Outro",
+      "expectedText": "The hour passed.\nThe stations kept their controls and can still hear each other.\nOne relief coordinator got six recommendations to make a new partner the network’s central route.\nAll six trace back to a ship that used to plot aid connections.\nWe’re comparing the routes on its map.",
+      "expectedTextSha256": "aa8b4dff111df0a9aee6c6d4f5569e44f740058b4793b1be241c4a3c1eaece88",
+      "expectedGroups": [
+        {
+          "kind": "contact",
+          "text": "The hour passed."
+        },
+        {
+          "kind": "story",
+          "text": "The stations kept their controls and can still hear each other."
+        },
+        {
+          "kind": "story",
+          "text": "One relief coordinator got six recommendations to make a new partner the network’s central route."
+        },
+        {
+          "kind": "story",
+          "text": "All six trace back to a ship that used to plot aid connections."
+        },
+        {
+          "kind": "story",
+          "text": "We’re comparing the routes on its map."
+        }
+      ],
+      "words": 49,
+      "groups": 5,
+      "oldRecording": "recorded/level-45-outro.mp3",
+      "oldTimingDurationReferenceOnly": 19.719,
+      "storedStudioTextSource": {
+        "path": "frontend/src/pages/story/robotCampaign.json",
+        "commit": "e27cee4b20139580692d6f0d34b2db286f52fdf4",
+        "sceneKey": "vezrakh-outro"
+      },
+      "storedStudioTextStatus": "Solltext aus vorhandenem Repository; Importplan kennzeichnet Sprechtext als unverändert. Kein neu geprüfter hörbarer Wortlaut.",
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 135,
+      "level": 46,
+      "sceneId": "level-46",
+      "kind": "briefing",
+      "title": "The Link They All Use · Level-Briefing",
+      "expectedText": "The relief coordinator laid out the connections she uses to reach the clinics.\nAlmost every emergency shipment crosses the same relay.\nThe recommended partner would control it.\nTwo neighboring stations have opened a second path.\nCover them while they test it with a live shipment.",
+      "expectedTextSha256": "1a68a8021ce6db7cb41e8a68274d4413a938ea573539462c15a945f2f5172614",
+      "expectedGroups": [
+        {
+          "kind": "story",
+          "text": "The relief coordinator laid out the connections she uses to reach the clinics."
+        },
+        {
+          "kind": "story",
+          "text": "Almost every emergency shipment crosses the same relay."
+        },
+        {
+          "kind": "story",
+          "text": "The recommended partner would control it."
+        },
+        {
+          "kind": "story",
+          "text": "Two neighboring stations have opened a second path."
+        },
+        {
+          "kind": "order",
+          "text": "Cover them while they test it with a live shipment."
+        }
+      ],
+      "words": 45,
+      "groups": 5,
+      "oldRecording": "recorded/level-46-briefing.mp3",
+      "oldTimingDurationReferenceOnly": 19.037,
+      "storedStudioTextSource": {
+        "path": "frontend/src/pages/story/robotCampaign.json",
+        "commit": "e27cee4b20139580692d6f0d34b2db286f52fdf4",
+        "sceneKey": "level-46"
+      },
+      "storedStudioTextStatus": "Solltext aus vorhandenem Repository; Importplan kennzeichnet Sprechtext als unverändert. Kein neu geprüfter hörbarer Wortlaut.",
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 136,
+      "level": 46,
+      "sceneId": "orzhaven",
+      "kind": "intro",
+      "title": "Intro Orzhaven · Boss-Intro",
+      "expectedText": "That’s Orzhaven, the Trust Cartographer.\nIts charts once helped aid groups reach remote stations.\nIt’s using the same map to put its allies on the route everyone depends on.\nWe have a medicine carrier crossing the alternate link now.\nKeep Orzhaven away from it.",
+      "expectedTextSha256": "86b24f6806e7880f3790394feb7cd20084034f95fb411966331de20a3bd6ef25",
+      "expectedGroups": [
+        {
+          "kind": "contact",
+          "text": "That’s Orzhaven, the Trust Cartographer."
+        },
+        {
+          "kind": "story",
+          "text": "Its charts once helped aid groups reach remote stations."
+        },
+        {
+          "kind": "story",
+          "text": "It’s using the same map to put its allies on the route everyone depends on."
+        },
+        {
+          "kind": "story",
+          "text": "We have a medicine carrier crossing the alternate link now."
+        },
+        {
+          "kind": "order",
+          "text": "Keep Orzhaven away from it."
+        }
+      ],
+      "words": 44,
+      "groups": 5,
+      "oldRecording": "recorded/level-46-intro.mp3",
+      "oldTimingDurationReferenceOnly": 18.887,
+      "storedStudioTextSource": {
+        "path": "frontend/src/pages/story/robotCampaign.json",
+        "commit": "e27cee4b20139580692d6f0d34b2db286f52fdf4",
+        "sceneKey": "orzhaven"
+      },
+      "storedStudioTextStatus": "Solltext aus vorhandenem Repository; Importplan kennzeichnet Sprechtext als unverändert. Kein neu geprüfter hörbarer Wortlaut.",
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 137,
+      "level": 46,
+      "sceneId": "orzhaven-outro",
+      "kind": "outro",
+      "title": "Outro Orzhaven · Boss-Outro",
+      "expectedText": "Both clinics heard the medicine carrier dock.\nTheir local crews agreed to keep both routes open.\nA council mediator just told each station the other has demanded exclusive control.\nThey’re reading the two messages side by side.",
+      "expectedTextSha256": "d03aabdd67c2e488fb9391916eb972485f10bfdee175498a0016128fba81e022",
+      "expectedGroups": [
+        {
+          "kind": "contact",
+          "text": "Both clinics heard the medicine carrier dock."
+        },
+        {
+          "kind": "story",
+          "text": "Their local crews agreed to keep both routes open."
+        },
+        {
+          "kind": "story",
+          "text": "A council mediator just told each station the other has demanded exclusive control."
+        },
+        {
+          "kind": "story",
+          "text": "They’re reading the two messages side by side."
+        }
+      ],
+      "words": 37,
+      "groups": 4,
+      "oldRecording": "recorded/level-46-outro.mp3",
+      "oldTimingDurationReferenceOnly": 16.526,
+      "storedStudioTextSource": {
+        "path": "frontend/src/pages/story/robotCampaign.json",
+        "commit": "e27cee4b20139580692d6f0d34b2db286f52fdf4",
+        "sceneKey": "orzhaven-outro"
+      },
+      "storedStudioTextStatus": "Solltext aus vorhandenem Repository; Importplan kennzeichnet Sprechtext als unverändert. Kein neu geprüfter hörbarer Wortlaut.",
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 138,
+      "level": 47,
+      "sceneId": "level-47",
+      "kind": "briefing",
+      "title": "Open the Same Channel · Level-Briefing",
+      "expectedText": "The stations compared their offers directly.\nNeither asked for exclusive control.\nA council ship keeps sending fresh demands the participants never made.\nWe’re opening one channel so everyone can hear the same terms.\nFollow the forged objections back to the council deck.",
+      "expectedTextSha256": "cc3ae168c5f1d250af6946678ed1371fc0f40d5d68f095720290b8da50d5fb07",
+      "expectedGroups": [
+        {
+          "kind": "story",
+          "text": "The stations compared their offers directly."
+        },
+        {
+          "kind": "story",
+          "text": "Neither asked for exclusive control."
+        },
+        {
+          "kind": "story",
+          "text": "A council ship keeps sending fresh demands the participants never made."
+        },
+        {
+          "kind": "story",
+          "text": "We’re opening one channel so everyone can hear the same terms."
+        },
+        {
+          "kind": "order",
+          "text": "Follow the forged objections back to the council deck."
+        }
+      ],
+      "words": 42,
+      "groups": 5,
+      "oldRecording": "recorded/level-47-briefing.mp3",
+      "oldTimingDurationReferenceOnly": 19.342,
+      "storedStudioTextSource": {
+        "path": "frontend/src/pages/story/robotCampaign.json",
+        "commit": "e27cee4b20139580692d6f0d34b2db286f52fdf4",
+        "sceneKey": "level-47"
+      },
+      "storedStudioTextStatus": "Solltext aus vorhandenem Repository; Importplan kennzeichnet Sprechtext als unverändert. Kein neu geprüfter hörbarer Wortlaut.",
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 139,
+      "level": 47,
+      "sceneId": "keldroth",
+      "kind": "intro",
+      "title": "Intro Keldroth · Boss-Intro",
+      "expectedText": "Contact confirmed.\nKeldroth, the Consensus Besieger.\nIts chambers were built for rival colonies to settle disputes.\nNow it keeps them arguing while the shadow fleet occupies their lanes.\nWe’re hearing the original positions on the shared channel.\nBreak Keldroth’s blockade of the talks.",
+      "expectedTextSha256": "020f9fbf7817eb6a3819b891a99f5417ac5d37a53fbd16313037923507f1f7d8",
+      "expectedGroups": [
+        {
+          "kind": "story",
+          "text": "Contact confirmed."
+        },
+        {
+          "kind": "contact",
+          "text": "Keldroth, the Consensus Besieger."
+        },
+        {
+          "kind": "story",
+          "text": "Its chambers were built for rival colonies to settle disputes."
+        },
+        {
+          "kind": "story",
+          "text": "Now it keeps them arguing while the shadow fleet occupies their lanes."
+        },
+        {
+          "kind": "story",
+          "text": "We’re hearing the original positions on the shared channel."
+        },
+        {
+          "kind": "order",
+          "text": "Break Keldroth’s blockade of the talks."
+        }
+      ],
+      "words": 43,
+      "groups": 6,
+      "oldRecording": "recorded/level-47-intro.mp3",
+      "oldTimingDurationReferenceOnly": 21.339,
+      "storedStudioTextSource": {
+        "path": "frontend/src/pages/story/robotCampaign.json",
+        "commit": "e27cee4b20139580692d6f0d34b2db286f52fdf4",
+        "sceneKey": "keldroth"
+      },
+      "storedStudioTextStatus": "Solltext aus vorhandenem Repository; Importplan kennzeichnet Sprechtext als unverändert. Kein neu geprüfter hörbarer Wortlaut.",
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 140,
+      "level": 47,
+      "sceneId": "keldroth-outro",
+      "kind": "outro",
+      "title": "Outro Keldroth · Boss-Outro",
+      "expectedText": "The stations agreed to keep the lanes open while they work through a genuine disagreement.\nTheir inspectors found shadow shipments marked as relief stock.\nEvery one lists a different shipyard.\nThe crew at our repaired outer ring recognized a serial mark under the new labels.",
+      "expectedTextSha256": "402606444e2148cd8196fec36cfe8539379fdb79706c1001f66cf8042a55518c",
+      "expectedGroups": [
+        {
+          "kind": "contact",
+          "text": "The stations agreed to keep the lanes open while they work through a genuine disagreement."
+        },
+        {
+          "kind": "story",
+          "text": "Their inspectors found shadow shipments marked as relief stock."
+        },
+        {
+          "kind": "story",
+          "text": "Every one lists a different shipyard."
+        },
+        {
+          "kind": "story",
+          "text": "The crew at our repaired outer ring recognized a serial mark under the new labels."
+        }
+      ],
+      "words": 45,
+      "groups": 4,
+      "oldRecording": "recorded/level-47-outro.mp3",
+      "oldTimingDurationReferenceOnly": 18.513,
+      "storedStudioTextSource": {
+        "path": "frontend/src/pages/story/robotCampaign.json",
+        "commit": "e27cee4b20139580692d6f0d34b2db286f52fdf4",
+        "sceneKey": "keldroth-outro"
+      },
+      "storedStudioTextStatus": "Solltext aus vorhandenem Repository; Importplan kennzeichnet Sprechtext als unverändert. Kein neu geprüfter hörbarer Wortlaut.",
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 141,
+      "level": 48,
+      "sceneId": "level-48",
+      "kind": "briefing",
+      "title": "Under the New Paint · Level-Briefing",
+      "expectedText": "The mark belongs to a yard the outer-ring crew used for years.\nThe new labels name a yard that never handled those ships.\nThe crew sent its original repair book.\nFollow the transferred owners and keep a copy of each step on an independent route.",
+      "expectedTextSha256": "7a6daddf966101c0f7aa3a2a98d61854f979aac69165b032712f28599656e4b0",
+      "expectedGroups": [
+        {
+          "kind": "story",
+          "text": "The mark belongs to a yard the outer-ring crew used for years."
+        },
+        {
+          "kind": "story",
+          "text": "The new labels name a yard that never handled those ships."
+        },
+        {
+          "kind": "story",
+          "text": "The crew sent its original repair book."
+        },
+        {
+          "kind": "order",
+          "text": "Follow the transferred owners and keep a copy of each step on an independent route."
+        }
+      ],
+      "words": 45,
+      "groups": 4,
+      "oldRecording": "recorded/level-48-briefing.mp3",
+      "oldTimingDurationReferenceOnly": 17.708,
+      "storedStudioTextSource": {
+        "path": "frontend/src/pages/story/robotCampaign.json",
+        "commit": "e27cee4b20139580692d6f0d34b2db286f52fdf4",
+        "sceneKey": "level-48"
+      },
+      "storedStudioTextStatus": "Solltext aus vorhandenem Repository; Importplan kennzeichnet Sprechtext als unverändert. Kein neu geprüfter hörbarer Wortlaut.",
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 142,
+      "level": 48,
+      "sceneId": "zhavrek",
+      "kind": "intro",
+      "title": "Intro Zhavrek · Boss-Intro",
+      "expectedText": "That’s Zhavrek, the Origin Eraser.\nFor generations its archive told crews where their ships were built.\nNow it swaps those records to make stolen shipments look legitimate.\nWe have the outer ring’s repair book.\nSecure the remaining originals before Zhavrek jumps.",
+      "expectedTextSha256": "fd3bbc02a430060088381fcff79e9881541d48567bab52daa3f0020aae05551b",
+      "expectedGroups": [
+        {
+          "kind": "contact",
+          "text": "That’s Zhavrek, the Origin Eraser."
+        },
+        {
+          "kind": "story",
+          "text": "For generations its archive told crews where their ships were built."
+        },
+        {
+          "kind": "story",
+          "text": "Now it swaps those records to make stolen shipments look legitimate."
+        },
+        {
+          "kind": "story",
+          "text": "We have the outer ring’s repair book."
+        },
+        {
+          "kind": "order",
+          "text": "Secure the remaining originals before Zhavrek jumps."
+        }
+      ],
+      "words": 41,
+      "groups": 5,
+      "oldRecording": "recorded/level-48-intro.mp3",
+      "oldTimingDurationReferenceOnly": 19.326,
+      "storedStudioTextSource": {
+        "path": "frontend/src/pages/story/robotCampaign.json",
+        "commit": "e27cee4b20139580692d6f0d34b2db286f52fdf4",
+        "sceneKey": "zhavrek"
+      },
+      "storedStudioTextStatus": "Solltext aus vorhandenem Repository; Importplan kennzeichnet Sprechtext als unverändert. Kein neu geprüfter hörbarer Wortlaut.",
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    },
+    {
+      "slate": 143,
+      "level": 48,
+      "sceneId": "zhavrek-outro",
+      "kind": "outro",
+      "title": "Outro Zhavrek · Boss-Outro",
+      "expectedText": "The shipyard has checked the originals against its work orders.\nThe relief crews own their cargo again on both sides of the border.\nThe shipment log shows a refuge past the last functioning relay.\nThe shadow fleet has been forwarding it only recordings of attacks.",
+      "expectedTextSha256": "725d2b8e7e49337dabe24f0b98c448d2a59501e8ec59d37d29fab18cc1ac03a3",
+      "expectedGroups": [
+        {
+          "kind": "contact",
+          "text": "The shipyard has checked the originals against its work orders."
+        },
+        {
+          "kind": "story",
+          "text": "The relief crews own their cargo again on both sides of the border."
+        },
+        {
+          "kind": "story",
+          "text": "The shipment log shows a refuge past the last functioning relay."
+        },
+        {
+          "kind": "story",
+          "text": "The shadow fleet has been forwarding it only recordings of attacks."
+        }
+      ],
+      "words": 45,
+      "groups": 4,
+      "oldRecording": "recorded/level-48-outro.mp3",
+      "oldTimingDurationReferenceOnly": 18.349,
+      "storedStudioTextSource": {
+        "path": "frontend/src/pages/story/robotCampaign.json",
+        "commit": "e27cee4b20139580692d6f0d34b2db286f52fdf4",
+        "sceneKey": "zhavrek-outro"
+      },
+      "storedStudioTextStatus": "Solltext aus vorhandenem Repository; Importplan kennzeichnet Sprechtext als unverändert. Kein neu geprüfter hörbarer Wortlaut.",
+      "personalStatus": "offen",
+      "personalListened": false,
+      "personalChecks": {
+        "complete": false,
+        "speed": false,
+        "transitions": false,
+        "fades": false,
+        "text": false
+      }
+    }
+  ]
+}

@@ -33,36 +33,36 @@
     "…orada birileri yanıt duyacak."
   ],
   "level-two": [
-    "Varneth aşağı.",
-    "Genesis röleleri yine sıkıntı çağrılarını taşıyor.",
+    "Varneth etkisiz hale getirildi.",
+    "Genesis aktarıcıları yeniden yardım çağrılarını iletiyor.",
     "Bir ikmal konvoyu az önce bir sınır istasyonunun emriyle rotasını değiştirdi.",
     "İstasyon o emri hiç göndermediğine yemin ediyor.",
     "Konvoy hala orada.",
-    "Pilot, son iletimini takip edin.",
-    "Mürettebatı evlerine götürelim."
+    "Pilot, onun son iletimini takip et.",
+    "O mürettebatları evlerine getirelim."
   ],
   "korvessa": [
     "Pilot, sinyali takip ettik. Kaynağı Korvessa.",
-    "Bir zamanlar diplomatik sevkler taşıdı.",
-    "Sınırdaki her istasyon radyo tanımlayıcısını biliyordu.",
-    "Şimdi her kanalda farklı bir kod kullanıyor.",
-    "Bu konvoy onu doğrudan bir ambush içine takip etti.",
-    "Gemisi daha önce öldü.",
-    "Silahlar ücretsiz, Pilot.",
-    "Bir yol evi açın."
+    "Bir zamanlar diplomatik mesajlar taşırdı.",
+    "Sınırdaki her istasyon onun çağrı işaretini biliyordu.",
+    "Şimdi her kanalda farklı bir çağrı işareti kullanıyor.",
+    "O konvoy onu takip ederek doğrudan pusuya düştü.",
+    "Gemisi tam karşımızda.",
+    "Ateş serbest, pilot.",
+    "Eve dönüş yolunu aç."
   ],
   "korvessa-outro": [
     "Pilot, Korvessa’nın aktarıcısı devre dışı.",
     "Öndeki yük gemisi kargo ışıklarını yaktı.",
     "Mürettebatı enkazın arasından bir geçit işaretliyor.",
-    "Bir seferde bir gemide konvoyu çağırıyorum.",
+    "Konvoydaki gemileri birer birer içeri çağırıyorum.",
     "İkisi zaten cevap verdi.",
     "Kalanlar için rotayı açık tut, pilot.",
     "Son mürettebatın da haber verdiğini duymak istiyorum."
   ],
   "level-three": [
-    "Pilot, Korvessa aşağı.",
-    "Her konvoy ekibi bunu yaptı.",
+    "Pilot, Korvessa etkisiz hale getirildi.",
+    "Konvoydaki bütün mürettebatlar kurtuldu.",
     "Son yük gemisi pusunun kaydını getirdi.",
     "Korvessa’yla savaşırken ikinci bir gemi enkazın arasından sıyrılıp Genesis’e yöneldi.",
     "Aileleri oradaki sığınaklarda bekliyor.",
@@ -74,16 +74,16 @@
     "Takip ettiğin gemi, Mühür Hırsızı Drelvorn.",
     "Muhafızı, ayaklanma sırasında filo komutanlarının mühürlerini çaldı.",
     "Genesis az önce o mühürlerden biriyle imzalanmış bir tahliye emri aldı.",
-    "Barınma kapıları açılıyor.",
-    "Konvoy mürettebatları hala içeride.",
+    "Sığınakların kapıları açılıyor.",
+    "Konvoy mürettebatlarının aileleri hâlâ içeride.",
     "Onları uyaracağım.",
-    "Hit Drelvorn'un reaktörü."
+    "Drelvorn’un reaktörünü vur."
   ],
   "drelvorn-outro": [
     "Genesis, tahliyeyi iptal edin.",
     "Drelvorn’un vericisi devre dışı.",
     "Sığınak görevlileri kapıları güvene aldı.",
-    "Konvoy mürettebatının aileleri içeride. Hepsi güvende.",
+    "Konvoy mürettebatlarının aileleri içeride. Kimse eksik değil.",
     "Çalıntı mühür iptal edildi.",
     "Bir koloni kaydı sayesinde sahte emir tüm kontrollerden geçti.",
     "Aynı kayıtta sığınaklar boş görünüyor.",
@@ -91,11 +91,11 @@
   ],
   "level-four": [
     "Konvoy mürettebatları aileleriyle konuştu.",
-    "Genesis tutuyor.",
-    "Drelvorn’un emrinden önce biri aileleri sığınak listelerinden silmiş.",
-    "Teslimat makbuzlarında özgün kayıtlar hâlâ duruyor.",
-    "Onları yeni kayıt dışında tut.",
-    "Nerede değiştiğini görebilirsiniz.",
+    "Genesis direniyor.",
+    "Drelvorn’un emri gönderilmeden önce biri ailelerin isimlerini sığınak listelerinden silmiş.",
+    "Mürettebatların teslimat makbuzlarında özgün kayıtlar hâlâ duruyor.",
+    "Onları yeni kayıt defterinin yanına koy.",
+    "Nerede değiştiğini görebilirsin.",
     "Değiştirilen ilk kopyanın izini sür, pilot."
   ],
   "talvrek": [
@@ -109,7 +109,7 @@
   ],
   "talvrek-outro": [
     "Talvrek’in vericisi sustu.",
-    "İki koloni özgün makbuzları doğrulayıp sığınak listelerini geri yükledi.",
+    "İki koloni özgün makbuzları doğrulayıp sığınaklardakilerin isim listelerini geri yükledi.",
     "İlk ilaç gemisine yanaşma izni verildi.",
     "Bir istasyon hâlâ yanıt vermedi.",
     "Zeraveth adlı bir onarım platformu yaklaşma yolunu kesiyor.",
@@ -177,7 +177,7 @@
     "Keldrava…",
     "Gölge Köprü.",
     "Koloni ekipleri eskiden yükü onun geçiş bölmelerinde teslim ederdi.",
-    "Şimdi bir bölme makbuzu mühürlüyor, diğeri kasayı alıyor.",
+    "Şimdi bir bölme onlara mühürlü makbuz veriyor, diğeri kasayı alıyor.",
     "Kayıp konteynerleri bakım kapağından görüyoruz.",
     "Yolu aç…",
     "yükü geri alabilelim."
@@ -247,10 +247,10 @@
     "Bir tıbbi gemi onlar arasında bekliyor ve hastalar istasyon ışıklarını görebilir.",
     "Liman otoritesi yeni ücretler için yasal bir temel bulamadı.",
     "Kapıya uç.",
-    "Takımların çizgide bekleyen sakin kalmasına yardımcı olacağız."
+    "Sırada bekleyenleri sakin tutacağız."
   ],
   "thalverik": [
-    "Bu Thalverik, Toll Tyrant.",
+    "İşte Geçiş vergisi tiranı Thalverik.",
     "Bu pasajla gemilere eşlik etmek için kullandı.",
     "Bugün yardım istemek için tekrar geçiş ve suçlamalar için suçlamaları reddetti.",
     "Kanalın karşısındaki çizgiyi tutuyor.",
@@ -270,32 +270,32 @@
     "Bize eğitim gemisinin adresini verdi."
   ],
   "skorveth": [
-    "Skorveth var, birçok-Faced.",
+    "İşte Çok yüzlü Skorveth.",
     "Eğitim çekirdeği pilotları uçmasını öğretti.",
     "Sistem şimdi, bir başkasının kimliklerini doğrulayan sakinler olarak simdi.",
-    "Onların oyları zaten bir gölge filosu tedarik detour temizledi.",
+    "Oylarıyla gölge filosunun ikmal hattı için alternatif bir güzergâhı çoktan onayladılar.",
     "Çekirdeklerin vericisini kapat."
   ],
   "skorveth-outro": [
     "Otuz pilot birlikte taze bir rulo imzaladı.",
     "Trene, konseyin eski radyo tanımlayıcısını kaldırmasına yardımcı oldu.",
-    "Onaylanmış bir detour hala rota kitaplarında.",
+    "Rota kayıtlarında hâlâ onaylanmış bir sapma var.",
     "Bir kurtarma gemisi ilk ışıkta aldı.",
     "İki çek kaçırmıştı."
   ],
   "level-12": [
-    "Kurtarma gemisinin beacon hala aktarılıyor.",
-    "En yakın istasyonumuz ışıkını nebula aracılığıyla görebilir.",
+    "Kurtarma gemisinin işaret vericisi hâlâ yayında.",
+    "En yakın istasyonumuz bulutsunun ardından ışığını görebiliyor.",
     "Yayın rotası iki atışını ortaya koyar.",
     "İstasyona o ışığa rehberlik edeceğiz, ancak sahte rotayı takip ettiğinizde."
   ],
   "azhrel": [
-    "Azhrel, Rota Zehirer.",
+    "Rota zehirleyicisi Azhrel.",
     "Bu gemi bu rim boyunca ilk at grafiklerini geri çekti.",
     "Yeni girişleri gölge filosu kontrolleri yoluyla sıkıntı aramalarını gönderir.",
     "Kurtarma gemisinin rehberliği boş alanda sona erdi.",
     "Eski grafiklere sahibiz.",
-    "Clear Azhrel, kavimden uzak."
+    "Azhrel’i kavşaktan uzaklaştır."
   ],
   "azhrel-outro": [
     "Kurtarma ekibi istasyonda tekrar bulunmaktadır.",
@@ -311,7 +311,7 @@
   ],
   "dornavik": [
     "Temas doğrulandı.",
-    "Dornavik, Archive Arsonist.",
+    "Arşiv kundakçısı Dornavik.",
     "Onun kontamine odaları bir zamanlar yakılmış enkazların içinde canlı arşivler tuttu.",
     "Şimdi sağlam sürücüleri tutar ve mürettebatları hasarlı kopyalar gönderir.",
     "Bu bardak körü kurtarma gemisinin rekorunu tutar.",
@@ -321,38 +321,38 @@
     "Arabayı geri aldık.",
     "Mürettebat, her girişe kaydı kendi logunda eşleştirdi.",
     "Onların yedekleri bu sabah üç koloniye ulaştı.",
-    "One outpost geçen haftadan beri hiçbir şey almadı.",
+    "Bir ileri karakola geçen haftadan beri hiçbir şey ulaşmadı.",
     "Bir arşiv taşıyıcısı hala tüm güncelleştirmelerini tutuyor."
   ],
   "level-14": [
-    "Outpost, onarımlar için kapalı bir limanda bir yükleyici kurmaya çalışıyor.",
+    "İleri karakol, onarım için kapatılmış bir limana yük gemisi yanaştırmaya çalışıyor.",
     "Yerel mermisi bir hafta yaşlı.",
     "Limandan ve yükleyiciden bir ses mesajı gönderdik.",
     "Planlanan güncelleme hala onu sunmak için kullanılan taşıyıcıdır."
   ],
   "velkrath": [
-    "Bu Velkrath, Block Withholder.",
+    "İşte Blok alıkoyan Velkrath.",
     "Kapalı taşıyıcıları bir kez dış istasyonlar için sağlam araştırma kayıtlarını tuttu.",
     "Güncellemeler hala içeride, tarih düzeninde.",
     "Her zaman bir yaşlıyı belaya neden olabilir.",
     "Konteynerlere bir yol açın."
   ],
   "velkrath-outro": [
-    "Outpost en son mermiye sahiptir.",
+    "Son bülten ileri karakola ulaştı.",
     "İki mürettebat aynı güncellemenin zamanında geldiğini ve son zamanlarda geldiğini söylüyor.",
     "Her iki saat de hassas bir gemiden sinyalleri alıyordu.",
     "Trafik kontrolörü bize mekanik saat okumasını gönderiyor."
   ],
   "level-15": [
     "Mekanik saat tedarik ekiplerinin elaps zamanı ile aynı fikirde.",
-    "Outpost saati daha ileri taşındı.",
+    "İleri karakolun saati ileri alındı.",
     "İki bakım uçuşu, aynı havayı farklı saatlerde kullanmak söylendi ve her ikisi de yaklaşım üzerinde.",
-    "Doğdu görevlisi onları beacons'ta bıraktı."
+    "Liman görevlisi onları işaret fenerlerinde durdurdu."
   ],
   "irdavoss": [
     "Temas doğrulandı.",
-    "Irdavos, Saat Twister.",
-    "Entire filoları bir kez manevralarını istasyon zamana ayarlar.",
+    "Saat düzenbazı Irdavoss.",
+    "Bir zamanlar bütün filolar manevralarını onun istasyon saatine göre ayarlardı.",
     "Onun sinyalinin son tarihlerini geçmiş geçerli bir uçuş iznini taşıdığını izledik.",
     "Üç istasyon kendi saatlerini karşılaştırıyor.",
     "Hit Irdavoss reaktörü kontrolü bitirince."
@@ -370,15 +370,15 @@
     "Arşivlerini taşıyan gemiye izleyin."
   ],
   "rhazvorn": [
-    "Bu hapishane taşımacılığı Rhazvorn, Key Gaoler.",
+    "O mahkûm gemisi Anahtar gardiyanı Rhazvorn.",
     "Hücreleri insanları tutmak için kullanıldı.",
     "Şimdi kliniklerden ve tedarik depolarından mühürlenmiş arşivler tutuyorlar.",
     "Orijinal erişim taleplerini merkeze kaydırdık.",
-    "Rhvorn'ı burada, retrieval ekibi yakınlaşırken tut."
+    "Kurtarma ekibi yaklaşırken Rhazvorn’ı burada tut."
   ],
   "rhazvorn-outro": [
     "Klinik dosyaları açtı.",
-    "Depot, ilaçı restore edilen borsa listesine karşı sayıyor.",
+    "Depo, ilaçları geri yüklenen stok listesine göre sayıyor.",
     "Hava raporları hala rotanın kapalı olduğunu söylüyor, ancak mürettebat açık olduğunu görebilir.",
     "Garip okumalar hepsi aynı anket gemisinden geldi."
   ],
@@ -390,7 +390,7 @@
   ],
   "kelvash": [
     "Temas doğrulandı.",
-    "Kelvash, Oracle Deceiver.",
+    "Kâhin aldatıcısı Kelvash.",
     "Araştırma raporları, depoya rehberlik etmek için kullanıldı.",
     "Şimdi gemi hava ve envanter okumalarını icat ediyor ve depoların bilgisayarları gerçek kargo gönderiyor.",
     "En yakın klinik bu malzemeleri gerektirir.",
@@ -410,10 +410,10 @@
     "Şöfürü takip edin."
   ],
   "othravel": [
-    "Othravel var, Fork Lord.",
-    "Konferans güvertesinde birlikte rakip kolonileri getirmek için kullandı.",
-    "Şimdi onları ayrı ayrı yönlendirme yapan bir arkadaş gönderdi ve diğerlerinin girişlerini bozduğunu söyler.",
-    "Her iki istasyon da silahlarını elinde tutuyor.",
+    "İşte Çatalların efendisi Othravel.",
+    "Bir zamanlar rakip kolonileri konferans güvertesinde bir araya getirirdi.",
+    "Şimdi her birine ayrı kayıt defterleri gönderip diğerinin kayıtları çarpıttığını söylüyor.",
+    "İki istasyon da ateşi kesti.",
     "Othravel'i konuşmalarından uzak tut."
   ],
   "othravel-outro": [
@@ -424,10 +424,10 @@
     "Onları beklemelerini söyledik."
   ],
   "level-19": [
-    "Bir tırma görevlisi daha önce altın alev gördü.",
-    "Gerçek bir kurtarma ekibi onu bir fırtınadan sonra eve getirmek için kullandı.",
-    "Bu gönderici sadece uçuş iznini paylaştığı zaman körüne açıklayacaktır.",
-    "dock The The . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+    "Bir liman görevlisi bu altın renkli işaret fişeğini daha önce görmüş.",
+    "Fırtınadan sonra gerçek bir kurtarma ekibi onu bu işaretle evine götürmüş.",
+    "Bu sinyali gönderen gemi, ancak görevli erişim iznini paylaşırsa hangarını açacak.",
+    "Sen yaklaşırken liman görevlisi kanalımızda kalacak."
   ],
   "zarnvek": [
     "Bu alev Zarnvek'a ait, sahte kurtarmacı.",
@@ -450,7 +450,7 @@
   ],
   "vorathen": [
     "Temas doğrulandı.",
-    "Vorathen, Queue Raider.",
+    "Kuyruk yağmacısı Vorathen.",
     "Onun güvertesi siparişte binlerce varış tutmak için kullanılır.",
     "Şimdi yerlerini müttefiklerine satıyor.",
     "Oksijen nakli ilk olarak kapıları kapalıyken oldu.",
@@ -465,21 +465,21 @@
   "level-21": [
     "Liman ekipleri, unsolicilenmiş parcelleri kabul etmeyi bıraktı.",
     "Tüm ticaret şeritleri etrafında özel arıtlarda aynı küçük teslimat bulduk.",
-    "Gönderici kimin yanıt verdiğini takip ediyor ve kim bir parcel'i geçer.",
+    "Gönderen, kimin yanıt verdiğini ve kimin paketi başkasına ilettiğini izliyor.",
     "Bir sonrakii başlatıcıya geri takip edin."
   ],
   "drazkell": [
     "Temas doğrulandı.",
-    "Drazkell, Dust Scatterer.",
+    "Toz saçan Drazkell.",
     "Kargo güverteleri bir zamanlar enerji hücreleri navigasyona yardımcı oldu.",
     "Şimdi her bir unsolici teslimat istasyonlar arasında bir özel bağlantı ortaya çıkarabilir.",
     "Kayıt hala cevap topluyor.",
     "Bir sonraki toplu göndermeden önce fırlatma koyununu durdurun."
   ],
   "drazkell-outro": [
-    "Parcels durdu.",
+    "Paketler artık gelmiyor.",
     "İstasyonlar cevap loglarını mühürledi ve mürettebatlar özel aramalar için kullandıkları kanalları değiştiriyor.",
-    "Inspectors, Drazkell'den her türlü crate üzerinde aynı resmi görünümlü damgayı buldu.",
+    "Müfettişler Drazkell’den gelen her sandıkta resmî görünen aynı damgayı buldu.",
     "Onun soruncı önümüzdeki hafta tedarik konvoyunu zaten onayladı."
   ],
   "level-22": [
@@ -489,7 +489,7 @@
     "Sertifikaları veren mobil ofise doğru uç."
   ],
   "nethrava": [
-    "Bu Nethrava, Sahte Custodian.",
+    "İşte Sahte muhafız Nethrava.",
     "Sertifikaları her incelemeyi geçti.",
     "Mürettebatlar bu pullara güveniyor ve asla incelenmelerine izin verilmemiş gemilere teslim edildiler.",
     "Liman, sahte ofisin bağlantısını kaybettiği bir kez yeniden denetimler yeniden açabilir.",
@@ -509,7 +509,7 @@
   ],
   "valdrek": [
     "Temas doğrulandı.",
-    "Valdrek, Memory Emptier.",
+    "Hafıza boşaltan Valdrek.",
     "Reddet kayıtları temizlemek için inşa edildi.",
     "Şimdi hırsızlık kanıtının dağınık ve ihtiyacı olan istasyonlardan silindiğini gösteriyor.",
     "Kaldırım günü hala hangi dosyaları aldığını listeler.",
@@ -517,7 +517,7 @@
   ],
   "valdrek-outro": [
     "Memurlar depo sahibinin mülkiyetinin yolunu yeniden inşa etmek için yeterince kopyalar elde etti.",
-    "Valdrek aynı saatte bir pazardan her makbuzunu temizledi.",
+    "Valdrek bir pazardaki tüm makbuzları aynı saatte sildi.",
     "Satış grafikleri, makbuzların kaybolduktan sonra yükselerek devam etti.",
     "Liman kurulu, depoları görmek için birini istiyor."
   ],
@@ -534,7 +534,7 @@
     "O, yapılan alıcılar ve satıcılar arasındaki ticareti teşvik ediyor.",
     "Aynı kargo her birkaç dakika tekrar satmak gibi görünüyor.",
     "Mürettebatlar gerçek malları boş depolara getiriyor.",
-    "Kapılardan uzak durun, böylece denetçiler onları açabilir."
+    "Müfettişler kapıları açabilsin diye Korzeth’i kapılardan uzaklaştır."
   ],
   "korzeth-outro": [
     "Depolar açık.",
@@ -543,18 +543,18 @@
     "Hedef, nakliyeci hala uçuştayken imzalanmış bir teslimat makbuz aldı."
   ],
   "level-25": [
-    "Yükleyici pilot kamerasını bir malzeme dolu bir şekilde açtı.",
-    "Alıcı istasyonu her bir crate için bir makbuz vardır.",
-    "Her iki mesajının tutulmasını istedik.",
-    "Alıcıyı gönderip, yolcuyu istasyona geri döndüreceğiz."
+    "Yük gemisinin pilotu kamerayı açıp erzak dolu ambarı gösterdi.",
+    "Varış istasyonunda her sandık için bir teslim belgesi var.",
+    "Her iki taraftan da mesajlarını saklamalarını istedik.",
+    "Belgeyi kimin gönderdiğini bul, biz de yük gemisini istasyona geri yönlendirelim."
   ],
   "thervoss": [
-    "Thervos, Onay Hırsızı var.",
+    "İşte Onay hırsızı Thervoss.",
     "Bir nakliye toprakları önünde makbullar.",
     "Yükçü işi bitirdiğini ve evi kafaladığını duyuyor.",
     "İstasyon, aldığı gibi kargo için beklemeye devam ediyor.",
     "Hem mürettebatlara doğrudan bir kanalımız var.",
-    "Thervos'un vericisini çıkarın."
+    "Thervoss’un vericisini imha et."
   ],
   "thervoss-outro": [
     "İlk yasa aşağı.",
@@ -567,19 +567,19 @@
     "Videoyu bir ağ suçu olarak adlandırdı.",
     "Üç istasyon aynı hüküme sahip.",
     "Memurlarının tam vaka dosyaları tutmalarını istedik.",
-    "Mahkemenin koordinatları var."
+    "Mahkeme gemisinin koordinatları sende."
   ],
   "akraveth": [
     "Temas doğrulandı.",
-    "Akraveth, Fog Yargıç.",
+    "Sis yargıcı Akraveth.",
     "danışmanları, mürettebatlar arasında kargo anlaşmazlıkları yerleşmek için kullandılar.",
     "Şimdi patronlarını açığa çıkaracak ve bir düşman olarak objeleri listeleyecek kanıtları reddediyor.",
     "Etkilenen limanlar günlüklerini getirdi.",
-    "İşitme şeritinden uzak olan Clear Akraveth."
+    "Akraveth’i duruşmaya giden rotadan uzaklaştır."
   ],
   "akraveth-outro": [
     "İstasyonlar durum dosyalarını geri aldı.",
-    "Bir ortak panel her teslimattan her iki mürettebattan haberdar olmayı kabul etti.",
+    "Ortak kurul, her teslimatın iki mürettebatını da dinlemeyi kabul etti.",
     "Akraveth tarafından desteklenen her gemi aynı son bakım paketine sahipti.",
     "Bir pilot, motorlarının onu kurduktan sonra ilk atlayışta başarısız olduğunu bildiriyor."
   ],
@@ -591,7 +591,7 @@
     "Onlara atlayışlarını tutmalarını söylüyoruz."
   ],
   "zelkharn": [
-    "Bu Zelkharn, Supply-Chain Worm.",
+    "İşte Tedarik zinciri solucanı Zelkharn.",
     "Bakım koyunları filosunu uçan tutmak için kullanılır.",
     "Şimdi yedek parçaları, çalışan bir sürücü için gölge filosuna bağımlı olarak gemilerden ayrılır.",
     "Mühendislerimiz temiz parçalar hazır.",
@@ -611,7 +611,7 @@
   ],
   "odravik": [
     "Temas doğrulandı.",
-    "Odravik, Boş Backup Merchant.",
+    "Boş yedek satıcısı Odravik.",
     "Depolama serisi herhangi bir felaketten kurtarma vaat ediyor.",
     "Ekrandaki bazı dosyalar asla bir diske ulaşmadı.",
     "Klinikler hala var olan kopyalara ihtiyaç duyuyor.",
@@ -631,17 +631,17 @@
   ],
   "varnokh": [
     "Temas doğrulandı.",
-    "Varnokh, The Silence Filter Filter.",
+    "Sessizlik filtresi Varnokh.",
     "Bir zamanlar yoğun limanlarda gürültüden gelen sıkıntıları ayırdı.",
     "Yeni listesi bağımsız denetimtörlere müdahale olarak davranır.",
     "Şimdi açık kanalda ikinci bir mürettebat duyabiliyoruz.",
     "Engelli Varnokh'ın filtreleri bu yüzden istasyonlar da duyabilir."
   ],
   "varnokh-outro": [
-    "İstasyonlar bunu asla yapmadığı uyarıları duyuyor.",
-    "Kaç yerleşim yeri olmayan yerleşimciler, isimlerini açık bir şekilde ortaya koyduktan sonra kargo siparişlerine dönüştü.",
+    "İstasyonlar daha önce ulaşmayan uyarıları şimdi duyuyor.",
+    "Bazı istasyonlara göre uzaktaki yerleşimcilerin adları önce açık artırmada, sonra yük emirlerinde belirdi.",
     "Yerleşimciler orijinal kayıtları ile öne çıkıyorlar.",
-    "Onları satış için kim listeleyen görmek istiyorlar."
+    "Kendilerini kimin satışa çıkardığını öğrenmek istiyorlar."
   ],
   "level-30": [
     "Yerleşimciler onları yeni evlerine götüren filosu imzaladılar.",
@@ -650,17 +650,17 @@
     "Bizim için satış listesini kopyaladı."
   ],
   "kezravel": [
-    "Bu durum bir yana, Kimlik Auctioneer.",
+    "İşte Kimlik mezatçısı Kezravel.",
     "Eski yerleşimciler artık satış için isim tedarik ediyor.",
     "Alıcılar, ömür boyu bir bina geçiren kimliklerin altında siparişler tutabilir.",
     "Doğrulanmış bir kanaldaki sahiplerimiz var.",
-    "Bir sonraki açıklığa başlamadan önce, bir sonraki açıklığa dikkat edin."
+    "Bir sonraki açık artırma başlamadan Kezravel’i durdur."
   ],
   "kezravel-outro": [
     "Yerleşimciler çalınan bilgileri iptal ettiler.",
     "İstasyonları şahsen yedekleniyor.",
     "İlk geri dönüş bildirimi, üzerinde farklı bir varış ile çok röye ulaştı.",
-    "Her iki uç da bir acknowledgment aldı.",
+    "Her iki uca da onay geldi.",
     "Mürettebatların orijinallerini tutmalarını istedik."
   ],
   "level-31": [
@@ -672,7 +672,7 @@
   ],
   "dravosk": [
     "Temas doğrulandı.",
-    "Dravosk, Relay Illusionist.",
+    "Aktarıcı illüzyonisti Dravosk.",
     "Antenleri boş rotalar boyunca istasyonlar değiştirdi.",
     "Şimdi bazı iletimleri düzenler ve onları kabul ettikten sonra başkalarını sessizce düşürür.",
     "Alternatif kanalımız sağlam.",
@@ -681,18 +681,18 @@
   "dravosk-outro": [
     "Revokasyon bağımsız rotaya doğru indi.",
     "Operatörler eski rölenin loglarında garip istek trafiği buldular.",
-    "Her patlama, sahibinin eksik bildirdiği bir iş drone numarasını taşır.",
+    "Her sinyal dizisinde sahibinin kayıp bildirdiği bir iş dronunun numarası var.",
     "Havalimanları hala birlikte iletiliyor."
   ],
   "level-32": [
-    "Bir istasyon mekaniksel, eski tug drone'unu röle trafiğinde tanıdı.",
+    "İstasyondaki bir teknisyen, aktarıcı trafiğinde eski çekici dronunu tanıdı.",
     "onarım için toplandı ve asla eve gelmedi.",
     "Yüzlerce diğer sahibi bizi eşleşen sayılar gönderdi.",
     "İletlerin merkezine doğru uç.",
     "Birlikte daha yakınlaşıyorlar."
   ],
   "thalzek": [
-    "Bu Thalzek, Swarm Kolek.",
+    "İşte Sürü toplayıcısı Thalzek.",
     "hull hasarlı iş droneları korumak için kullanılır.",
     "Şimdi onları taleplerle röleleri aşırılığa yönlendiriyor.",
     "Sahipler seri numaralarını sağladılar, böylece kurtarma ekipleri birimleri tanıyabilir.",
@@ -721,7 +721,7 @@
   "orvethra-outro": [
     "İstasyonlar gizli koşulları askıya aldı.",
     "Her anlaşma bağımsız bir denetimcinin bunu okuduğu bir mühür taşır.",
-    "İsminin o gün bir drone tamir ettiği denetçi.",
+    "Adı orada yazan müfettiş o gün bir dron onarıyordu.",
     "O, mühüryü veren gemiyi görmek istiyor."
   ],
   "level-34": [
@@ -732,7 +732,7 @@
     "Ekibimiz orijinal kayıtların üzerindeki kontrolü deneyecektir."
   ],
   "kelzorn": [
-    "Bu Kelzorn, Checksum Painter.",
+    "İşte Sağlama toplamı sahtekârı Kelzorn.",
     "Aracıları bir kez hasar görmüş veri rahatlamalarını geri aldı.",
     "Şimdi arşivlerin üzerinde yapıcı denetim sonuçlarını hiç kontrol etmediler.",
     "Bizim denetçimiz iki bağımsız kopya üzerinde karşılaştırmayı koştu.",
@@ -741,7 +741,7 @@
   ],
   "kelzorn-outro": [
     "Gerçek kontrol şimdi halktır.",
-    "Inspectors, üç koloniden rezerv iddialarında bir mühür buldu.",
+    "Müfettişler, üç koloninin rezerv beyanlarında aynı mührü buldu.",
     "Tüm üç iddia aynı depolama körüne işaret eder.",
     "İlk kış konvoyu kapıda yükleniyor.",
     "koloniler, stoğu onlarla saymamızı istedi."
@@ -754,11 +754,11 @@
   ],
   "vashravel": [
     "Temas doğrulandı.",
-    "Vashravel, Vault Promiser.",
+    "Sahte rezerv satıcısı Vashravel.",
     "Onun tonları sınır kolonileri için acil rezervleri tuttu.",
     "Yeni yöneticiler aynı malzemeler üzerinde tekrar iddia etti.",
     "Mürettebatlar onları birlikte saymayı bekliyor.",
-    "Disarm Vashravel'in elindeki bekçisi."
+    "Ambar girişindeki Vashravel muhafızını silahsızlandır."
   ],
   "vashravel-outro": [
     "Tüm üç koloni, saymalara tanık oldu.",
@@ -773,7 +773,7 @@
     "Yükleyicinin pozisyonuna doğru uç."
   ],
   "zorveth": [
-    "Bu Zorveth, Sınır Bloker.",
+    "İşte Sınır engelleyicisi Zorveth.",
     "Her iki kayıtta teslimatlar izlenebilir hale getirmek için kullanılır.",
     "Şimdi bir tarafının kanıtı reddediyor ve her geçişi anlaşmazlığın içine bırakıyor.",
     "Kışın gemisi açık bir şerit bekliyor.",
@@ -815,7 +815,7 @@
     "Makineye uçmak kuyruğunu beslemektedir."
   ],
   "nerthavel": [
-    "Nerthavel, Queue Devourer.",
+    "İşte Kuyruk yiyen Nerthavel.",
     "Eski tedarik hafızası, isteklerin günlerini tutabilir.",
     "Şimdi merkezleri değersiz girişleri besliyor ve kritik teslimatların önünde koyuyor.",
     "Su kargonun orijinal isteğine sahibiz.",
@@ -835,7 +835,7 @@
   ],
   "rhazkora": [
     "Temas doğrulandı.",
-    "Rhazkora, Kanıt Twister.",
+    "Delil çarpıtıcısı Rhazkora.",
     "Bu kaza laboratuvarı, olayları sırayla koymak için kullanılır.",
     "Yeni raporları kurbanlar saldırganlara benzeyen bakışlara kadar birkaç saniye sürüyor.",
     "İkinci kayıt ilk önce bir gölge eskortunu gösterir.",
@@ -855,14 +855,14 @@
     "Emire uç ve eksik oylamaları aralıkta tut."
   ],
   "velzhar": [
-    "Velzhar, Ballot Kapısıcı var.",
+    "İşte Sandık bekçisi Velzhar.",
     "mühürlü rota, her istasyona oy verme şansı verdi.",
     "Şimdi, oylamaların kapıların yakınından önce geldiğini seçiyor.",
     "Bekleme istasyonları kendi paketlerini gerçekleyebilir.",
     "Velzhar'ı durdurun, böylece doğrudan gönderebilirler."
   ],
   "velzhar-outro": [
-    "Konsey oy verdi ve her istasyonun adını aloud'u okudu.",
+    "Konsey oylamayı yeniden açtı ve her istasyonun adını yüksek sesle okudu.",
     "Temsilciler, bir denetim için orijinal oylamaları talep ettiler.",
     "Depolama ağı, bu paketlerin var olduğunu ve tek bir tane teslim etmeyeceklerini söylüyor.",
     "Konsey, arşive bir çalışma rotasını istiyor."
@@ -870,17 +870,17 @@
   "level-41": [
     "Konsey oylama paketleri için üç adres denedi.",
     "Her biri kaydın mevcut olduğunu doğruladı.",
-    "Her retrieval geri boş geldi.",
+    "Veriye her erişme denemesi boş sonuç verdi.",
     "Memurlar depolama taşıyıcısına eski bir bakım rotası buldular.",
     "Bu rotayı alın ve bağımsız bağlantıları açık tutun."
   ],
   "korthaven": [
     "Temas doğrulandı.",
-    "Korthaven, erişilebilir Cadde.",
+    "Erişim sabotajcısı Korthaven.",
     "Bu talep edilen herhangi bir istasyona kopyalar getirmek için kullanılan taşıyıcı.",
     "Şimdi cevapları, kapıların kapalı kaldığı süre var olduğunu söylüyor.",
     "Eski önbellek hala içeride.",
-    "Bağımsız retrieval mürettebatları için oda yapın."
+    "Bağımsız veri kurtarma ekiplerine yol aç."
   ],
   "korthaven-outro": [
     "Konsey oyları okuyabiliyor.",
@@ -896,11 +896,11 @@
     "İlk önce cevap veren gemiyi takip edin."
   ],
   "azravel": [
-    "Bu Azravel, Kurtarma Impostor.",
+    "İşte Sahte arama kurtarma gemisi Azravel.",
     "Eski radyo tanımlayıcıları kayıp radyolara görünen bir gemiye aitti.",
     "Şimdi bu isim, bir kayıptan sonra istasyonlara ulaşır ve sırları sorar.",
-    "Kurtarma ekiplerinin güvenli bir berth ihtiyacı vardır.",
-    "Onların yaklaşımından Clear Azravel."
+    "Kurtarma ekiplerinin güvenli bir yanaşma yerine ihtiyacı var.",
+    "Azravel’i yaklaşma rotalarından uzaklaştır."
   ],
   "azravel-outro": [
     "Gerçek ekip arşiv erişimi restore etti.",
@@ -916,7 +916,7 @@
   ],
   "threvask": [
     "Temas doğrulandı.",
-    "Threvask, Denetim Diverter.",
+    "Denetim saptırıcısı Threvask.",
     "navigasyon güverteleri, denetçileri savunmasız düğümlere göndermek için kullanılır.",
     "Şimdi onları hazır sergilere yönlendirmek.",
     "Tamamlanmamış düğüm, bakım kanalında gerçek yerini yayınlıyor.",
@@ -936,7 +936,7 @@
     "Kurtarma gemisinin rotasını takip edin."
   ],
   "dorzheva": [
-    "Bu Dorzheva, Memory Hunter.",
+    "İşte Anı avcısı Dorzheva.",
     "Kişisel günlükleri ailelere getirmek için kullanılır.",
     "Şimdi mürettebat yabancıların güvendiği bilgi edinmek için tanıdık ayrıntıları ödünç alıyor.",
     "Diğer operatörler benzer mesajlar aldı.",
@@ -957,7 +957,7 @@
   ],
   "vezrakh": [
     "Temas doğrulandı.",
-    "Vezrakh, Acil Usurper.",
+    "Acil durum gaspçısı Vezrakh.",
     "Gerçek bir komuta istasyonu başarısız olduğunda yardımcı olmak için inşa edildi.",
     "Mürettebat şimdi kendi acil durumlarını ilan ediyor ve kontrolleri almak için onları kullanıyor.",
     "İstasyonlar okumalarını karşılaştırıyor.",
@@ -978,11 +978,11 @@
     "Canlı bir kargo ile test ederken onları kapat."
   ],
   "orzhaven": [
-    "Bu Orzhaven, Trust Cartografer.",
+    "İşte Güven haritacısı Orzhaven.",
     "Onun grafikler bir zamanlar yardım gruplarının uzaktan istasyonlara ulaşmasına yardımcı oldu.",
     "Aynı haritayı, müttefiklerini rotaya koymak için kullanıyor herkes bağlıdır.",
     "Şimdi alternatif bağlantıyı geçen bir ilaç taşıyıcımız var.",
-    "Yazhaven'i ondan uzak tut."
+    "Orzhaven’i ondan uzak tut."
   ],
   "orzhaven-outro": [
     "Her iki klinik de ilaç taşıyıcı iskelesini duydu.",
@@ -999,7 +999,7 @@
   ],
   "keldroth": [
     "Temas doğrulandı.",
-    "Keldroth, Consensus Besieger.",
+    "Uzlaşı kuşatmacısı Keldroth.",
     "Odaları, anlaşmazlıkları yerleşmek için rakip koloniler için inşa edildi.",
     "Şimdi gölge filosu şeritlerini kaplarken onları tartışır.",
     "Paylaşılan kanaldaki orijinal pozisyonları duyuyoruz.",
@@ -1018,74 +1018,74 @@
     "Transfer sahipleri takip edin ve bağımsız bir rotada her adımın bir kopyasını tut."
   ],
   "zhavrek": [
-    "Bu Zhavrek, Origin Eraser.",
+    "İşte Köken silici Zhavrek.",
     "Nesiller boyunca arşiv, gemilerin nerede inşa edildiği mürettebatlara anlattı.",
     "Şimdi çalınan nakliyelerin meşru görünmesini sağlamak için bu kayıtları değiştirir.",
     "Dış yüzüğün onarım kitabına sahibiz.",
     "Zhavrek atlamalarından önce kalan orijinalleri güvenli bir şekilde."
   ],
   "zhavrek-outro": [
-    "Gemi bahçesi, orijinalleri iş emirlerine karşı kontrol etti.",
-    "Yemek ekiplerinin her iki tarafında da sınırda kargolarını tekrar kullanıyor.",
-    "Kargo girişi son işleyen röleyi geçmiş bir sığınak gösteriyor.",
-    "Gölge filosu sadece saldırı kayıtlarına yol açıyor."
+    "Tersane asıl belgeleri iş emirleriyle karşılaştırdı.",
+    "Sınırın iki yanında da yükler yine yardım ekiplerine ait.",
+    "Sevkiyat kaydı son çalışan aktarıcının ötesinde bir sığınak gösteriyor.",
+    "Gölge Filo sığınağa yalnızca saldırı kayıtlarını iletiyordu."
   ],
   "level-49": [
-    "sığınak eski sıkıntı frekansımızı yanıtladı.",
-    "sakinleri tüm ağ onlara döndükleri söylendi.",
-    "Onları seçtikleri bir istasyonla bir çizgiye koyduk.",
-    "Genesis dış ringdeki onarım ekibini istediler.",
-    "Bu rotayı açık tutun."
+    "Sığınak eski acil çağrı frekansımızdan yanıt verdi.",
+    "Sığınak sakinlerine tüm ağın onlara düşman olduğu söylendi.",
+    "Onları seçtikleri bir istasyona bağlamayı teklif ettik.",
+    "Genesis’in dış halkasındaki onarım ekibiyle görüşmek istediler.",
+    "Bu rotayı açık tut."
   ],
   "vorthaz": [
     "Temas doğrulandı.",
-    "Vorthaz, Final Isolator.",
-    "Bir zamanlar uzun bir savaştan sonra sığınaktan korudu.",
-    "Şimdi pencerelerini ağa taşır ve seçilmiş yayınlarla doldurur.",
-    "sakinleri duvarın ötesine duymak istiyor.",
-    "Kendi antenleri için online gelmek için yer yapın."
+    "Vorthaz, Son Tecritçi.",
+    "Vaktiyle uzun bir savaşın ardından bu sığınağı korurdu.",
+    "Şimdi sığınağın ağa açılan pencerelerini kapatıp yalnızca seçtiği yayınları gösteriyor.",
+    "Sığınak sakinleri duvarın ötesindeki sesleri duymak istiyor.",
+    "Kendi antenlerini devreye alabilmeleri için yer aç."
   ],
   "vorthaz-outro": [
-    "sığınak kendi antenini radyoya koydu.",
-    "Dış bölme ekibi isim tarafından cevap verdi.",
-    "Sonra her iki istasyon da aynı komutun yerel liderliklerinde göründüğünü gördü.",
-    "Anadaki bir gemi, bir usta kaydı kabul etmek için her ücretsiz düğüm istiyor.",
-    "sığınak bize komutun kökenini gönderdi."
+    "Sığınak kendi anteniyle yayına başladı.",
+    "Dış halkadaki ekip adını söyleyerek yanıt verdi.",
+    "Sonra iki istasyon da aynı komutun kendi yerel defterlerinde belirdiğini gördü.",
+    "Çekirdekteki bir gemi tüm özgür ağ düğümlerinin tek bir ana sicili kabul etmesini istiyor.",
+    "Sığınak bize komutun kaynağını gönderdi."
   ],
   "level-50": [
     "İstasyonlar kendi kayıtlarını tutuyor.",
     "Genesis, onarım ekibinin ilk çağrısına sahiptir.",
-    "Karanlığın cevabının kendi loguna sahiptir.",
-    "Drazevorn, hem kayıtlarını teslim etmesini istiyor.",
-    "Birbirine bağımsız hatları açtılar.",
-    "Çekirdeke uç, Pilot.",
-    "Bu hatların içinde tutun."
+    "Sığınağın yanıtla ilgili kendi kaydı var.",
+    "Drazevorn iki kaydı da kendi siciline teslim etmelerini istiyor.",
+    "Birbirlerine bağımsız iletişim hatları açtılar.",
+    "Çekirdeğe uç, pilot.",
+    "Bu hatları erişim mesafesinde tut."
   ],
   "drazevorn": [
     "Temas doğrulandı.",
     "Drazevorn, Sahte Gerçeğin Efendisi.",
-    "Güverteleri çalınmış isimler, sahte kronikler taşır ve durduk gemiler tarafından saklı kanıtlar.",
-    "O sadece Genesis rölesini sessizdi.",
-    "onarım ekibini diğer hatdaki duyabiliyorum.",
-    "Konuşup devam edelim Pilot.",
-    "Hit Drazevorn'un reaktörü."
+    "Güvertelerinde çalınmış adlar, sahte tarihçeler ve durdurduğumuz gemilerin gizlediği kanıtlar var.",
+    "Genesis aktarıcısını az önce sessiz olarak işaretledi.",
+    "Diğer hatta onarım ekibini duyabiliyorum.",
+    "Bırak konuşmaya devam etsinler, pilot.",
+    "Drazevorn’un reaktörünü vur."
   ],
   "drazevorn-outro": [
-    "Drazevorn'un kaydı cevap vermeyi bıraktı.",
-    "koloniler, orijinal kayıtları birlikte kontrol ediyor.",
-    "Genesis, onarım ekibinin ilk çağrısını dış ringden buldu.",
-    "Karanlığın cevabının kendi kaydı vardır.",
-    "Bir an için dinleyin.",
-    "İstasyonlar hem açık kanal üzerinde kayıt yapıyor.",
-    "Çalışmak için hala farklılıklar var.",
+    "Drazevorn’un sicili artık yanıt vermiyor.",
+    "Koloniler, orijinal kayıtları birlikte kontrol ediyor.",
+    "Genesis onarım ekibinin dış halkadan yaptığı ilk çağrıyı buldu.",
+    "Sığınak da yanıtın ses kaydını almış.",
+    "Bir an dinle.",
+    "İstasyonlar iki kaydı da açık kanalda çalıyor.",
+    "Hâlâ giderilmesi gereken farklar var.",
     "Her istasyon şimdi kendisi için konuşabilir.",
-    "Bir ses sadece Dünya'dan geldi.",
-    "Genesis röle, bu Dünya.",
+    "Az önce Dünya’dan bir ses geldi.",
+    "Genesis aktarıcısı, burası Dünya.",
     "Seni açıkça duyuyoruz.",
-    "onarım ekibi şimdi cevap veriyor.",
-    "Dünya'dan istasyonlar için açık tutmak için soruyorlar.",
+    "Onarım ekibi şimdi cevap veriyor.",
+    "Dünya’dan kanalı daha uzaktaki istasyonlar için açık tutmasını istiyorlar.",
     "Kanalı açık tut, pilot.",
-    "Bir sonraki gemi keşif görevlerine devam etmek için izin talep ediyor.",
-    "İlk gemi yüzüğün üzerinden geçtiğinde, mürettebatının nereye gittiğini duymak istiyorum."
+    "Sıradaki gemiler keşfe çıkmak için izin istiyor.",
+    "İlk gemi halkayı geçince mürettebatının nereye gittiğini duymak istiyorum."
   ]
 }

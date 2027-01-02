@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "state": "actual-proposal-ready-not-rendered",
+  "sourceSha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+  "canonicalSha256": "4ba574fb359241f6d099d60aaf741477ea9db6d804ccc6d0e425ef2e52f31de1",
+  "alignmentReportSha256": "0f56fb485d0e8515f70a008a52e4fa8c247322d324a34a93ce7f26b560fb115b",
+  "steps": [
+    {
+      "stage": "derive",
+      "startedAt": "2026-12-22T14:37:17.345593+00:00",
+      "durationSeconds": 0.18917022300001918,
+      "childExitCode": 0,
+      "scriptSha256": "88c00988a3c86d730318622254f3c7e7d1ade12b665e2f4b80ed5f9117055c2c",
+      "completeLogSha256": "ba38c0c4d936a89be4cb545794d344e2791bb703d5f5e73391b294a4d91b37a5",
+      "executions": 1
+    },
+    {
+      "stage": "hearing",
+      "startedAt": "2026-12-22T14:37:17.535025+00:00",
+      "durationSeconds": 0.046614381000154026,
+      "childExitCode": 0,
+      "scriptSha256": "c8c8f27999d3a313898bd9f92420505150159745e20c16ad990563250632c217",
+      "completeLogSha256": "bedbd133616cb57d0751b096ce399f86cf17c09289ecabc14580e7812ee46393",
+      "executions": 1
+    },
+    {
+      "stage": "plan",
+      "startedAt": "2026-12-22T14:37:17.582033+00:00",
+      "durationSeconds": 0.07108514700007618,
+      "childExitCode": 0,
+      "scriptSha256": "744f72345c211ef0578858f3ac14010919e45444f191743f876310533d07356e",
+      "completeLogSha256": "e249972050dd85fbd61eb6b7249816fd51bf736a5be4d1d6b35af6dabae83e59",
+      "executions": 1
+    }
+  ],
+  "asrReruns": 0,
+  "renderExecuted": false,
+  "humanListeningClaim": false,
+  "clips": 6,
+  "fullSourceEndSample": 8793600,
+  "endingTreatment": "guarded-fade",
+  "rawLastSpeechSeconds": 175.99,
+  "sourceTailSeconds": 7.21,
+  "mappedHearingHintRows": 22,
+  "uniqueHints": 17,
+  "bothModelPositions": 5,
+  "extraRawRows": 0
+}

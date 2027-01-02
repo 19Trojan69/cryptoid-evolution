@@ -63,7 +63,8 @@ const transport: { method: string; path: string }[] = [];
 
 type AdminFixtureNetwork = 'mainnet' | 'testnet' | 'unknown';
 type AdminFixtureStatus = 'confirmed' | 'pending' | 'cancelled';
-const adminFixtureState = { active: false, section: null as 'payments' | 'checks' | null, blockedAudioActivations: 0 };
+type AdminFixtureSection = 'payments' | 'checks' | 'diagnostics' | 'usage';
+const adminFixtureState = { active: false, section: null as AdminFixtureSection | null, blockedAudioActivations: 0 };
 const adminFixtureNetworks: AdminFixtureNetwork[] = ['mainnet', 'testnet', 'unknown'];
 const adminFixtureStatuses: AdminFixtureStatus[] = ['confirmed', 'pending', 'cancelled'];
 const adminAudioTable = adminPageSource.match(/const audioTests = \[([\s\S]*?)\] as const;/)?.[1];
@@ -163,7 +164,8 @@ axiosClient.defaults.adapter = async config => {
   const path = config.url ?? '';
   transport.push({ method, path });
   if (method !== 'GET') throw new Error('Writes forbidden in localization fixture');
-  if (path.startsWith('/admin/') && adminFixtureState.active && !['/admin/status', '/admin/payments'].includes(path))
+  const usage = adminFixtureState.active && adminFixtureState.section === 'usage' && path === '/admin/usage';
+  if (path.startsWith('/admin/') && adminFixtureState.active && !usage && !['/admin/status', '/admin/payments'].includes(path))
     throw new Error('Unexpected admin read in localization fixture: ' + path);
   const data = path === '/user/me' ? adminFixtureState.active
     ? { user: { uid: 'qa-owner-0001', username: 'LOCALIZATION_QA', roles: [] }, canAdmin: true, adminMode: false }
@@ -171,6 +173,8 @@ axiosClient.defaults.adapter = async config => {
     : path === '/admin/status' && adminFixtureState.active ? { canAdmin: true, username: 'LOCALIZATION_QA',
       services: { database: true, mainnetPayments: true, testnetPayments: false },
       game: { sections: 500, levels: 50, bosses: 50, ships: 20, stages: 3 } }
+    : usage ? { since: '2026-12-29T05:00:00Z', until: '2026-12-29T06:00:00Z',
+        rows: [{ hour: '2026-12-29T05:00:00Z', browser: 'pi', network: config.params?.network, visits: 1, activeSeconds: 30, gameSeconds: 0 }] }
     : path === '/admin/payments' && adminFixtureState.active ? adminLedger(config.params)
     : path === '/galaxy-minigames' ? { owner: null, levels: Array.from({ length: 40 }, (_, index) => (index + 1) * 5), stations: [],
       labels: { ...arcadePanelLabels(arcadeLocale(String(config.params?.lang ?? 'en'))), stickers: arcadeStickerLabels(arcadeLocale(String(config.params?.lang ?? 'en'))) } }
@@ -183,7 +187,7 @@ axiosClient.defaults.adapter = async config => {
 
 
 /** Exercise the real route and auth hook using only this fixture's in-memory GET transport. */
-function AdminSurface({ section }: { section: 'payments' | 'checks' }) {
+function AdminSurface({ section }: { section: AdminFixtureSection }) {
   const [params, setParams] = useSearchParams();
   const [prepared, setPrepared] = useState(false);
   useEffect(() => {
@@ -384,6 +388,8 @@ function App() {
     </div></HomeSurface>}
     {view === 'admin-receipts' && <AdminSurface section="payments"/>}
     {view === 'admin-checks' && shipSaveNetwork === 'testnet' && <AdminSurface section="checks"/>}
+    {view === 'admin-diagnostics' && shipSaveNetwork === 'testnet' && <AdminSurface section="diagnostics"/>}
+    {view === 'admin-usage' && shipSaveNetwork === 'testnet' && <AdminSurface section="usage"/>}
     {view === 'admin-scenes' && <main className="admin-shell"><AdminStoryScenes onStartPreview={noop}/></main>}
     {view === 'story-campaign' && <StoryFrame scene="campaign"/>}
     {view === 'story-boss' && <StoryFrame scene="drazevorn"/>}

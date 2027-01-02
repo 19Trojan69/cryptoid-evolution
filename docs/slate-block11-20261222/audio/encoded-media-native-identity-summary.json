@@ -1,0 +1,13 @@
+{
+  "logs": [
+    {
+      "data": "{\"manifestSha256\": \"f4c11e83d6b20258e26c7a3e32a294becbe5c511348735495a3bd6d335f177a6\", \"verificationSha256\": \"e79bddea95ad4445b0c554e5ad4af139176640d0273c93c5deb610d31bd5a568\", \"updatesSha256\": \"89bf6b698e9fd223cdd61b66f802f53e27ac23c6f3a547bf3e2b717979470fe1\", \"minSnr\": 46.030845, \"clips\": [{\"slate\": 144, \"file\": \"level-49-briefing.mp3\", \"bytes\": 876524, \"sha256\": \"8bd61d9de9fe43c9ed078946c87446de4cecb0896c2a31bcfcae6d2f343a9e80\"}, {\"slate\": 145, \"file\": \"level-49-intro.mp3\", \"bytes\": 964844, \"sha256\": \"981e94191472c3ab62f2ab58a0f350d4015ae69b7f8a850a94894a0e031f7368\"}, {\"slate\": 146, \"file\": \"level-49-outro.mp3\", \"bytes\": 912044, \"sha256\": \"4696d5644748cbeea73db774274a378c767da12b4ec03221b8932ce250ff190c\"}, {\"slate\": 147, \"file\": \"level-50-briefing.mp3\", \"bytes\": 985004, \"sha256\": \"4fd4335835f4450ab4a055024067bf476feff5ff006ca86d899e642a9d485a4d\"}, {\"slate\": 148, \"file\": \"level-50-intro.mp3\", \"bytes\": 1072364, \"sha256\": \"6a8ed7413edd0e9c9f04854972d7d6e797eed0cb0f95e58f0d5d3eb9ac6b76d9\"}, {\"slate\": 149, \"file\": \"level-50-outro.mp3\", \"bytes\": 2671724, \"sha256\": \"98e51cb49525e045f91cb0458614beceeeb11c11253e585aa71bb59106268daf\"}]}\n",
+      "stream": "stdout"
+    }
+  ],
+  "context": {
+    "totalItems": 1,
+    "returnedItems": 1,
+    "truncated": false
+  }
+}

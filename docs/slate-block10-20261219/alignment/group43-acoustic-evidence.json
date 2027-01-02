@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb",
+  "scene": "keldroth-outro",
+  "slate": 140,
+  "groupIndex": 2,
+  "method": "ctranslate2-whisper-align",
+  "canonicalTextProvided": true,
+  "independentRecognition": false,
+  "arbitraryInterpolation": false,
+  "globalPathBlockerSha256": "adb308bfe11cdc89d8d988fd8471fc6a96eaee2176f96485fdcb63981aaec8ca",
+  "provenance": {
+    "originalAcousticMeasurement": "/workspace/scratch/38dd3bdf8bb6/block10/audio/supplement/group43-context-original-acoustic-measurement.json",
+    "originalAcousticMeasurementSha256": "c8914cce1260f4ebfe4b3a83343496378d66427f1a299c81e612bb2d41521255",
+    "recipeSha256": "da575f16007de0bb60c7a8f7bc44403751c3e3226d3e1ba445b08c986a4060d9",
+    "nativeCommandId": "cmd_bb92f56cb00f497c8cabadc8fd45",
+    "nativeExitCode": 0,
+    "nativeDurationMs": 3928,
+    "canonicalSnapshotSha256": "5101afd4a5b6a4027456d0ae57b341b8c5a4770c000b70d0c056ef77f406e214",
+    "transcriptSha256": {
+      "small.en": "e48d980c26b5df5c7ae04ca04e66fc44b92aaac55621b6c89fd896aee89f4336",
+      "base.en": "3117204f35041eb99b4b454b9fb7989437ce319fd298d4a502b48c00cfc97310"
+    },
+    "contextCropSeconds": [
+      164.8,
+      182.2
+    ],
+    "contextFramesAt16k": 278400,
+    "featureFrames": 1740,
+    "onlyThis6WordGroupMayBeApplied": true,
+    "priorHybridFailureRetained": true,
+    "priorHybridFailureSha256": "f66ea303e5c35ba5e17b2d1f10384b3d3a0b5da257b594a81b825be3a1e7ea4a",
+    "originalModelFilesRehashedAndEqual": true,
+    "officialPunctuationFunctionSha256": "ee2fe61bcc4b5334adec127c455990dc194fcacdfa100e377ccf15e1113fbd36",
+    "lowPosteriorEveryRequiresPersonalReview": true
+  },
+  "words": [
+    {
+      "expected": "Every",
+      "start": 174.86,
+      "end": 175.04,
+      "probability": 0.08041463047266006,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "one",
+      "start": 175.04,
+      "end": 175.28,
+      "probability": 0.9838347434997559,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "lists",
+      "start": 175.28,
+      "end": 175.54,
+      "probability": 0.9926306009292603,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "a",
+      "start": 175.54,
+      "end": 175.78,
+      "probability": 0.9943761825561523,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "different",
+      "start": 175.78,
+      "end": 176.04,
+      "probability": 0.9979332685470581,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "shipyard.",
+      "start": 176.04,
+      "end": 176.58,
+      "probability": 0.9859058260917664,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    }
+  ],
+  "humanListeningClaim": false,
+  "spokenTextEqualityClaim": false
+}

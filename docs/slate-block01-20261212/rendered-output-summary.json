@@ -1,0 +1,1471 @@
+{
+  "startupRun": 48974296123,
+  "startupCommit": "46c7cdd483944d6695f9656a95a46115232fb14c",
+  "startupArtifactId": 16616777131,
+  "startupArtifactSha256": "6d60affdf84f3894e897470e045df303434c8feea7cf1d5d1c95ed3cf60515ca",
+  "fullRun": 48975419184,
+  "fullCommit": "332d492a5a8ba7b256da95c853320c418660faaa",
+  "fullArtifactId": 16616594739,
+  "fullArtifactSha256": "66f28b08feea289e0bec8e45b54fd7c617e8ba4b09a20f7546ceee576a43abd7",
+  "scope": "Six real five-second startup samples and two complete output recordings. No human listening or physical iPhone claim.",
+  "startup": [
+    {
+      "capture": "first-browser-context",
+      "method": "immediate-script",
+      "collected": true,
+      "alignment": {
+        "diagnosticOnly": true,
+        "capturedSeconds": 5,
+        "sampleRate": 44100,
+        "outputRate": 16000,
+        "matches": [
+          {
+            "sourceStartSeconds": 0.2,
+            "capturedStartSeconds": 0.286875,
+            "correlation": 0.9999638466381809,
+            "lagSeconds": 0.08687499999999998
+          },
+          {
+            "sourceStartSeconds": 0.8,
+            "capturedStartSeconds": 0.886875,
+            "correlation": 0.9997817172234543,
+            "lagSeconds": 0.08687499999999992
+          },
+          {
+            "sourceStartSeconds": 1.4,
+            "capturedStartSeconds": 1.486875,
+            "correlation": 0.9999687416835281,
+            "lagSeconds": 0.08687500000000004
+          },
+          {
+            "sourceStartSeconds": 2,
+            "capturedStartSeconds": 2.086875,
+            "correlation": 0.9999515103019745,
+            "lagSeconds": 0.08687500000000004
+          }
+        ],
+        "estimatedCaptureSecondsPerSourceSecond": 0.9999999999999994,
+        "estimatedSourceDelaySeconds": 0.08687500000000091,
+        "minimumCorrelation": 0.9997817172234543
+      }
+    },
+    {
+      "capture": "warm-browser-context",
+      "method": "immediate-script",
+      "collected": true,
+      "alignment": {
+        "diagnosticOnly": true,
+        "capturedSeconds": 5,
+        "sampleRate": 44100,
+        "outputRate": 16000,
+        "matches": [
+          {
+            "sourceStartSeconds": 0.2,
+            "capturedStartSeconds": 0.2810625,
+            "correlation": 0.9998917579245317,
+            "lagSeconds": 0.08106249999999998
+          },
+          {
+            "sourceStartSeconds": 0.8,
+            "capturedStartSeconds": 0.8810625,
+            "correlation": 0.9994488888890695,
+            "lagSeconds": 0.08106249999999993
+          },
+          {
+            "sourceStartSeconds": 1.4,
+            "capturedStartSeconds": 1.4810625,
+            "correlation": 0.9999045172212508,
+            "lagSeconds": 0.08106250000000004
+          },
+          {
+            "sourceStartSeconds": 2,
+            "capturedStartSeconds": 2.0810625,
+            "correlation": 0.9998508663868176,
+            "lagSeconds": 0.08106249999999982
+          }
+        ],
+        "estimatedCaptureSecondsPerSourceSecond": 0.9999999999999997,
+        "estimatedSourceDelaySeconds": 0.08106250000000093,
+        "minimumCorrelation": 0.9994488888890695
+      }
+    },
+    {
+      "capture": "second-warm-browser-context",
+      "method": "immediate-script",
+      "collected": true,
+      "alignment": {
+        "diagnosticOnly": true,
+        "capturedSeconds": 5,
+        "sampleRate": 44100,
+        "outputRate": 16000,
+        "matches": [
+          {
+            "sourceStartSeconds": 0.2,
+            "capturedStartSeconds": 0.27525,
+            "correlation": 0.9996375780070864,
+            "lagSeconds": 0.07524999999999998
+          },
+          {
+            "sourceStartSeconds": 0.8,
+            "capturedStartSeconds": 0.87525,
+            "correlation": 0.9984416304875546,
+            "lagSeconds": 0.07524999999999993
+          },
+          {
+            "sourceStartSeconds": 1.4,
+            "capturedStartSeconds": 1.47525,
+            "correlation": 0.9996823539275271,
+            "lagSeconds": 0.07525000000000004
+          },
+          {
+            "sourceStartSeconds": 2,
+            "capturedStartSeconds": 2.07525,
+            "correlation": 0.9995056372839295,
+            "lagSeconds": 0.07525000000000004
+          }
+        ],
+        "estimatedCaptureSecondsPerSourceSecond": 0.9999999999999997,
+        "estimatedSourceDelaySeconds": 0.07525000000000111,
+        "minimumCorrelation": 0.9984416304875546
+      }
+    },
+    {
+      "capture": "first-browser-context",
+      "method": "preloaded-worklet",
+      "collected": true,
+      "alignment": {
+        "diagnosticOnly": true,
+        "capturedSeconds": 5,
+        "sampleRate": 44100,
+        "outputRate": 16000,
+        "matches": [
+          {
+            "sourceStartSeconds": 0.2,
+            "capturedStartSeconds": 0.223,
+            "correlation": 0.9994512180264639,
+            "lagSeconds": 0.022999999999999993
+          },
+          {
+            "sourceStartSeconds": 0.8,
+            "capturedStartSeconds": 0.823,
+            "correlation": 0.9976056632257465,
+            "lagSeconds": 0.02299999999999991
+          },
+          {
+            "sourceStartSeconds": 1.4,
+            "capturedStartSeconds": 1.423,
+            "correlation": 0.9995133383862418,
+            "lagSeconds": 0.02300000000000013
+          },
+          {
+            "sourceStartSeconds": 2,
+            "capturedStartSeconds": 2.0256875,
+            "correlation": 0.999952294645991,
+            "lagSeconds": 0.025687500000000085
+          }
+        ],
+        "estimatedCaptureSecondsPerSourceSecond": 1.0013437499999998,
+        "estimatedSourceDelaySeconds": 0.022193750000000803,
+        "minimumCorrelation": 0.9976056632257465
+      }
+    },
+    {
+      "capture": "warm-browser-context",
+      "method": "preloaded-worklet",
+      "collected": true,
+      "alignment": {
+        "diagnosticOnly": true,
+        "capturedSeconds": 5,
+        "sampleRate": 44100,
+        "outputRate": 16000,
+        "matches": [
+          {
+            "sourceStartSeconds": 0.2,
+            "capturedStartSeconds": 0.223,
+            "correlation": 0.999451218026464,
+            "lagSeconds": 0.022999999999999993
+          },
+          {
+            "sourceStartSeconds": 0.8,
+            "capturedStartSeconds": 0.823,
+            "correlation": 0.9976056632257463,
+            "lagSeconds": 0.02299999999999991
+          },
+          {
+            "sourceStartSeconds": 1.4,
+            "capturedStartSeconds": 1.423,
+            "correlation": 0.999513338386242,
+            "lagSeconds": 0.02300000000000013
+          },
+          {
+            "sourceStartSeconds": 2,
+            "capturedStartSeconds": 2.023,
+            "correlation": 0.9992467316127915,
+            "lagSeconds": 0.02300000000000013
+          }
+        ],
+        "estimatedCaptureSecondsPerSourceSecond": 0.9999999999999998,
+        "estimatedSourceDelaySeconds": 0.023000000000000513,
+        "minimumCorrelation": 0.9976056632257463
+      }
+    },
+    {
+      "capture": "second-warm-browser-context",
+      "method": "preloaded-worklet",
+      "collected": true,
+      "alignment": {
+        "diagnosticOnly": true,
+        "capturedSeconds": 5,
+        "sampleRate": 44100,
+        "outputRate": 16000,
+        "matches": [
+          {
+            "sourceStartSeconds": 0.2,
+            "capturedStartSeconds": 0.223,
+            "correlation": 0.999451218026464,
+            "lagSeconds": 0.022999999999999993
+          },
+          {
+            "sourceStartSeconds": 0.8,
+            "capturedStartSeconds": 0.823,
+            "correlation": 0.9976056632257463,
+            "lagSeconds": 0.02299999999999991
+          },
+          {
+            "sourceStartSeconds": 1.4,
+            "capturedStartSeconds": 1.423,
+            "correlation": 0.999513338386242,
+            "lagSeconds": 0.02300000000000013
+          },
+          {
+            "sourceStartSeconds": 2,
+            "capturedStartSeconds": 2.023,
+            "correlation": 0.9992467316127915,
+            "lagSeconds": 0.02300000000000013
+          }
+        ],
+        "estimatedCaptureSecondsPerSourceSecond": 0.9999999999999998,
+        "estimatedSourceDelaySeconds": 0.023000000000000513,
+        "minimumCorrelation": 0.9976056632257463
+      }
+    }
+  ],
+  "full": [
+    {
+      "capture": "drelvorn-full",
+      "method": "immediate-script",
+      "scene": "drelvorn",
+      "targetSamples": 489440,
+      "sourceNominalDuration": 30.09,
+      "sourceMp3Sha256": "25efbca9273fd0e6ebe02ef4c219d0f60cabbece6d1c204b754cc4a560b75309",
+      "browserVersion": "27.2",
+      "collected": true,
+      "renderedPcmSha256": "8d365cfee13195a601831cc9f7e55185b8b80f32c540174710774f3ce4a91064",
+      "outputAlignment": {
+        "diagnosticOnly": true,
+        "capturedSeconds": 30.59,
+        "sampleRate": 44100,
+        "outputRate": 16000,
+        "matches": [
+          {
+            "sourceStartSeconds": 0.2,
+            "capturedStartSeconds": 0.28975,
+            "correlation": 0.9990760525111129,
+            "lagSeconds": 0.08975
+          },
+          {
+            "sourceStartSeconds": 0.8,
+            "capturedStartSeconds": 0.88975,
+            "correlation": 0.9961221077053055,
+            "lagSeconds": 0.08975
+          },
+          {
+            "sourceStartSeconds": 1.4,
+            "capturedStartSeconds": 1.48975,
+            "correlation": 0.999193251188304,
+            "lagSeconds": 0.08975
+          },
+          {
+            "sourceStartSeconds": 2,
+            "capturedStartSeconds": 2.08975,
+            "correlation": 0.9987442166168679,
+            "lagSeconds": 0.08975
+          }
+        ],
+        "estimatedCaptureSecondsPerSourceSecond": 0.9999999999999994,
+        "estimatedSourceDelaySeconds": 0.08975000000000095,
+        "minimumCorrelation": 0.9961221077053055
+      },
+      "fullComparison": {
+        "method": "normalized acoustic windows with independently searched local playback rate",
+        "sampleRate": 16000,
+        "analysisSampleRate": 1000,
+        "referenceSamples": 481440,
+        "captureSamples": 489440,
+        "referenceDurationSeconds": 30.09,
+        "captureDurationSeconds": 30.59,
+        "captureLeadingActivitySeconds": 0.1189375,
+        "referenceLeadingActivitySeconds": 0.02925,
+        "activityDetectionThresholds": {
+          "capture": 0.00025958477388434516,
+          "reference": 0.0006126217022463357
+        },
+        "fullCaptureRequested": true,
+        "fullNarrationVerified": true,
+        "windowSeconds": 0.8,
+        "windowStrideSeconds": 0.5,
+        "windows": [
+          {
+            "correlation": 0.9811166163397582,
+            "referenceStart": 0.309,
+            "localRate": 1,
+            "captureStart": 0.399,
+            "captureCenter": 0.799,
+            "referenceCenter": 0.7090000000000001
+          },
+          {
+            "correlation": 0.9860028046954423,
+            "referenceStart": 0.809,
+            "localRate": 1,
+            "captureStart": 0.899,
+            "captureCenter": 1.299,
+            "referenceCenter": 1.209
+          },
+          {
+            "correlation": 0.9804960651137367,
+            "referenceStart": 1.309,
+            "localRate": 1,
+            "captureStart": 1.399,
+            "captureCenter": 1.799,
+            "referenceCenter": 1.709
+          },
+          {
+            "correlation": 0.9606748282914924,
+            "referenceStart": 1.809,
+            "localRate": 1,
+            "captureStart": 1.899,
+            "captureCenter": 2.299,
+            "referenceCenter": 2.209
+          },
+          {
+            "correlation": 0.96312572611987,
+            "referenceStart": 2.309,
+            "localRate": 1,
+            "captureStart": 2.399,
+            "captureCenter": 2.799,
+            "referenceCenter": 2.709
+          },
+          {
+            "correlation": 0.980010190488118,
+            "referenceStart": 2.809,
+            "localRate": 1,
+            "captureStart": 2.899,
+            "captureCenter": 3.299,
+            "referenceCenter": 3.209
+          },
+          {
+            "correlation": 0.982590733793642,
+            "referenceStart": 3.309,
+            "localRate": 1,
+            "captureStart": 3.399,
+            "captureCenter": 3.799,
+            "referenceCenter": 3.709
+          },
+          {
+            "correlation": 0.9805288299677799,
+            "referenceStart": 3.809,
+            "localRate": 1,
+            "captureStart": 3.899,
+            "captureCenter": 4.299,
+            "referenceCenter": 4.2090000000000005
+          },
+          {
+            "correlation": 0.9627607474065625,
+            "referenceStart": 4.309,
+            "localRate": 1,
+            "captureStart": 4.399,
+            "captureCenter": 4.799,
+            "referenceCenter": 4.7090000000000005
+          },
+          {
+            "correlation": 0.9532152183682433,
+            "referenceStart": 4.809,
+            "localRate": 1,
+            "captureStart": 4.899,
+            "captureCenter": 5.299,
+            "referenceCenter": 5.2090000000000005
+          },
+          {
+            "correlation": 0.9616428822211442,
+            "referenceStart": 5.309,
+            "localRate": 1,
+            "captureStart": 5.399,
+            "captureCenter": 5.799,
+            "referenceCenter": 5.7090000000000005
+          },
+          {
+            "correlation": 0.9652971840942786,
+            "referenceStart": 5.809,
+            "localRate": 1,
+            "captureStart": 5.899,
+            "captureCenter": 6.299,
+            "referenceCenter": 6.2090000000000005
+          },
+          {
+            "correlation": 0.9756552762955517,
+            "referenceStart": 6.309,
+            "localRate": 1.001,
+            "captureStart": 6.399,
+            "captureCenter": 6.799,
+            "referenceCenter": 6.7094000000000005
+          },
+          {
+            "correlation": 0.980418936541975,
+            "referenceStart": 6.809,
+            "localRate": 1,
+            "captureStart": 6.899,
+            "captureCenter": 7.299,
+            "referenceCenter": 7.2090000000000005
+          },
+          {
+            "correlation": 0.9792352508456563,
+            "referenceStart": 7.31,
+            "localRate": 0.9985,
+            "captureStart": 7.399,
+            "captureCenter": 7.799,
+            "referenceCenter": 7.7094
+          },
+          {
+            "correlation": 0.9692539400751533,
+            "referenceStart": 7.809,
+            "localRate": 1,
+            "captureStart": 7.899,
+            "captureCenter": 8.299,
+            "referenceCenter": 8.209
+          },
+          {
+            "correlation": 0.9654504631096363,
+            "referenceStart": 8.273,
+            "localRate": 1,
+            "captureStart": 8.399,
+            "captureCenter": 8.799,
+            "referenceCenter": 8.673
+          },
+          {
+            "correlation": 0.9447428163093712,
+            "referenceStart": 8.809,
+            "localRate": 1,
+            "captureStart": 8.899,
+            "captureCenter": 9.299,
+            "referenceCenter": 9.209
+          },
+          {
+            "correlation": 0.9625299407176068,
+            "referenceStart": 9.31,
+            "localRate": 0.9985,
+            "captureStart": 9.399,
+            "captureCenter": 9.799,
+            "referenceCenter": 9.7094
+          },
+          {
+            "correlation": 0.9545401191695165,
+            "referenceStart": 9.809,
+            "localRate": 1,
+            "captureStart": 9.899,
+            "captureCenter": 10.299,
+            "referenceCenter": 10.209
+          },
+          {
+            "correlation": 0.9576136028258134,
+            "referenceStart": 10.309,
+            "localRate": 1,
+            "captureStart": 10.399,
+            "captureCenter": 10.799,
+            "referenceCenter": 10.709
+          },
+          {
+            "correlation": 0.9801303544016009,
+            "referenceStart": 10.809,
+            "localRate": 1.001,
+            "captureStart": 10.899,
+            "captureCenter": 11.299,
+            "referenceCenter": 11.209399999999999
+          },
+          {
+            "correlation": 0.9704903897839211,
+            "referenceStart": 11.309,
+            "localRate": 1,
+            "captureStart": 11.399,
+            "captureCenter": 11.799,
+            "referenceCenter": 11.709
+          },
+          {
+            "correlation": 0.9801662897722176,
+            "referenceStart": 11.809,
+            "localRate": 1,
+            "captureStart": 11.899,
+            "captureCenter": 12.299,
+            "referenceCenter": 12.209
+          },
+          {
+            "correlation": 0.9816380594588981,
+            "referenceStart": 12.309,
+            "localRate": 1,
+            "captureStart": 12.399,
+            "captureCenter": 12.799,
+            "referenceCenter": 12.709
+          },
+          {
+            "correlation": 0.977280298613208,
+            "referenceStart": 12.785,
+            "localRate": 1,
+            "captureStart": 12.899,
+            "captureCenter": 13.299,
+            "referenceCenter": 13.185
+          },
+          {
+            "correlation": 0.9696276595151673,
+            "referenceStart": 13.31,
+            "localRate": 0.9985,
+            "captureStart": 13.399,
+            "captureCenter": 13.799,
+            "referenceCenter": 13.7094
+          },
+          {
+            "correlation": 0.9803182976120994,
+            "referenceStart": 13.809,
+            "localRate": 1.001,
+            "captureStart": 13.899,
+            "captureCenter": 14.299,
+            "referenceCenter": 14.209399999999999
+          },
+          {
+            "correlation": 0.976112243888034,
+            "referenceStart": 14.309,
+            "localRate": 1,
+            "captureStart": 14.399,
+            "captureCenter": 14.799,
+            "referenceCenter": 14.709
+          },
+          {
+            "correlation": 0.9660340279971139,
+            "referenceStart": 14.81,
+            "localRate": 0.9985,
+            "captureStart": 14.899,
+            "captureCenter": 15.299,
+            "referenceCenter": 15.2094
+          },
+          {
+            "correlation": 0.9682131985834546,
+            "referenceStart": 15.309,
+            "localRate": 1,
+            "captureStart": 15.399,
+            "captureCenter": 15.799,
+            "referenceCenter": 15.709
+          },
+          {
+            "correlation": 0.9651051268935897,
+            "referenceStart": 15.809,
+            "localRate": 1,
+            "captureStart": 15.899,
+            "captureCenter": 16.299,
+            "referenceCenter": 16.209
+          },
+          {
+            "correlation": 0.9640350639412713,
+            "referenceStart": 16.309,
+            "localRate": 1,
+            "captureStart": 16.399,
+            "captureCenter": 16.799,
+            "referenceCenter": 16.709
+          },
+          {
+            "correlation": 0.9783898057876024,
+            "referenceStart": 16.809,
+            "localRate": 1,
+            "captureStart": 16.899,
+            "captureCenter": 17.299,
+            "referenceCenter": 17.209
+          },
+          {
+            "correlation": 0.9839575129985204,
+            "referenceStart": 17.309,
+            "localRate": 1,
+            "captureStart": 17.399,
+            "captureCenter": 17.799,
+            "referenceCenter": 17.709
+          },
+          {
+            "correlation": 0.982802494870426,
+            "referenceStart": 17.809,
+            "localRate": 1,
+            "captureStart": 17.899,
+            "captureCenter": 18.299,
+            "referenceCenter": 18.209
+          },
+          {
+            "correlation": 0.9728420767036592,
+            "referenceStart": 18.309,
+            "localRate": 1,
+            "captureStart": 18.399,
+            "captureCenter": 18.799,
+            "referenceCenter": 18.709
+          },
+          {
+            "correlation": 0.9807926804011036,
+            "referenceStart": 18.85,
+            "localRate": 1,
+            "captureStart": 18.899,
+            "captureCenter": 19.299,
+            "referenceCenter": 19.25
+          },
+          {
+            "correlation": 0.9700577355415336,
+            "referenceStart": 19.309,
+            "localRate": 1,
+            "captureStart": 19.399,
+            "captureCenter": 19.799,
+            "referenceCenter": 19.709
+          },
+          {
+            "correlation": 0.9762882540328599,
+            "referenceStart": 19.809,
+            "localRate": 1,
+            "captureStart": 19.899,
+            "captureCenter": 20.299,
+            "referenceCenter": 20.209
+          },
+          {
+            "correlation": 0.9797036934731743,
+            "referenceStart": 20.309,
+            "localRate": 1.001,
+            "captureStart": 20.399,
+            "captureCenter": 20.799,
+            "referenceCenter": 20.709400000000002
+          },
+          {
+            "correlation": 0.9837377051862974,
+            "referenceStart": 20.809,
+            "localRate": 1,
+            "captureStart": 20.899,
+            "captureCenter": 21.299,
+            "referenceCenter": 21.209
+          },
+          {
+            "correlation": 0.9752548751574964,
+            "referenceStart": 21.309,
+            "localRate": 1,
+            "captureStart": 21.399,
+            "captureCenter": 21.799,
+            "referenceCenter": 21.709
+          },
+          {
+            "correlation": 0.840646543595573,
+            "referenceStart": 21.808,
+            "localRate": 0.997,
+            "captureStart": 21.899,
+            "captureCenter": 22.299,
+            "referenceCenter": 22.2068
+          },
+          {
+            "correlation": 0.9564312583488432,
+            "referenceStart": 22.307,
+            "localRate": 0.9985,
+            "captureStart": 22.399,
+            "captureCenter": 22.799,
+            "referenceCenter": 22.7064
+          },
+          {
+            "correlation": 0.9799883217634218,
+            "referenceStart": 22.807,
+            "localRate": 0.9985,
+            "captureStart": 22.899,
+            "captureCenter": 23.299,
+            "referenceCenter": 23.2064
+          },
+          {
+            "correlation": 0.9822391131848954,
+            "referenceStart": 23.307,
+            "localRate": 0.9985,
+            "captureStart": 23.399,
+            "captureCenter": 23.799,
+            "referenceCenter": 23.7064
+          },
+          {
+            "correlation": 0.9819926316218991,
+            "referenceStart": 23.807,
+            "localRate": 0.9985,
+            "captureStart": 23.899,
+            "captureCenter": 24.299,
+            "referenceCenter": 24.2064
+          },
+          {
+            "correlation": 0.9426508205548042,
+            "referenceStart": 24.306,
+            "localRate": 1.001,
+            "captureStart": 24.399,
+            "captureCenter": 24.799,
+            "referenceCenter": 24.706400000000002
+          },
+          {
+            "correlation": 0.9817473716667323,
+            "referenceStart": 24.806,
+            "localRate": 1.001,
+            "captureStart": 24.899,
+            "captureCenter": 25.299,
+            "referenceCenter": 25.206400000000002
+          },
+          {
+            "correlation": 0.9718997909294494,
+            "referenceStart": 25.307,
+            "localRate": 0.9985,
+            "captureStart": 25.399,
+            "captureCenter": 25.799,
+            "referenceCenter": 25.7064
+          },
+          {
+            "correlation": 0.9681301094384294,
+            "referenceStart": 25.822,
+            "localRate": 1,
+            "captureStart": 25.899,
+            "captureCenter": 26.299,
+            "referenceCenter": 26.221999999999998
+          },
+          {
+            "correlation": 0.9680614363688788,
+            "referenceStart": 26.322,
+            "localRate": 1,
+            "captureStart": 26.399,
+            "captureCenter": 26.799,
+            "referenceCenter": 26.721999999999998
+          },
+          {
+            "correlation": 0.9697947477815971,
+            "referenceStart": 26.806,
+            "localRate": 1.001,
+            "captureStart": 26.899,
+            "captureCenter": 27.299,
+            "referenceCenter": 27.206400000000002
+          },
+          {
+            "correlation": 0.9826372033464065,
+            "referenceStart": 27.307,
+            "localRate": 0.9985,
+            "captureStart": 27.399,
+            "captureCenter": 27.799,
+            "referenceCenter": 27.7064
+          },
+          {
+            "correlation": 0.9874239129866429,
+            "referenceStart": 27.807,
+            "localRate": 0.9985,
+            "captureStart": 27.899,
+            "captureCenter": 28.299,
+            "referenceCenter": 28.2064
+          },
+          {
+            "correlation": 0.9651892687274721,
+            "referenceStart": 28.307,
+            "localRate": 0.9985,
+            "captureStart": 28.399,
+            "captureCenter": 28.799,
+            "referenceCenter": 28.7064
+          },
+          {
+            "correlation": 0.9853330302786588,
+            "referenceStart": 28.807,
+            "localRate": 0.995,
+            "captureStart": 28.899,
+            "captureCenter": 29.299,
+            "referenceCenter": 29.205
+          }
+        ],
+        "reliableWindowCount": 58,
+        "totalWindowCount": 58,
+        "thresholds": {
+          "minimumCorrelation": 0.72,
+          "prefixSeconds": 0.12,
+          "rateDifferenceFromOne": 0.015,
+          "continuitySeconds": 0.1
+        },
+        "failures": [],
+        "limits": [
+          "Activity onset includes source silence and the output fade; it is not a wall-clock latency measurement.",
+          "Pure source silence is acoustically indistinguishable from inserted silence.",
+          "Speech content, loudspeaker hardware and uncaptured audio are not established by PCM correlation."
+        ],
+        "medianLocalRate": 1,
+        "fittedTimelineRate": 1.000087495770402,
+        "fittedTimelineInterceptSeconds": -0.09174086177981673,
+        "medianTimelineInterceptSeconds": -0.08999999999999986,
+        "initialTimelineInterceptSeconds": -0.08999999999999986,
+        "sourceTimeAtFirstCaptureActivitySeconds": 0.028937500000000144,
+        "estimatedMissingAudiblePrefixSeconds": 0,
+        "offsetContinuitySpanSeconds": 0.07699999999999996,
+        "mappedCaptureEndSourceSeconds": 30.5,
+        "medianCorrelation": 0.9754550757265241,
+        "minimumReliableCorrelation": 0.840646543595573,
+        "passed": true,
+        "captureSha256": "dcf425ac299ccaff5cc5bd7e0b40869594be325e3c50c998523a1b0e267d2cbd",
+        "reference": "/home/runner/work/cryptoid-evolution/cryptoid-evolution/frontend/public/story/suno-block01-20261212/level-03-intro.mp3",
+        "referenceSha256": "25efbca9273fd0e6ebe02ef4c219d0f60cabbece6d1c204b754cc4a560b75309"
+      }
+    },
+    {
+      "capture": "talvrek-outro-full",
+      "method": "immediate-script",
+      "scene": "talvrek-outro",
+      "targetSamples": 578720,
+      "sourceNominalDuration": 35.67,
+      "sourceMp3Sha256": "2b3504af244a43e87a16443fcc308c1da49a81328faa1a842202c7f14f772d1f",
+      "browserVersion": "27.2",
+      "collected": true,
+      "renderedPcmSha256": "0301a4b3518069251bb427669e1e21c4fbb52575fecfbd3fb61af6ad2d4ad8be",
+      "outputAlignment": {
+        "diagnosticOnly": true,
+        "capturedSeconds": 36.17,
+        "sampleRate": 44100,
+        "outputRate": 16000,
+        "matches": [
+          {
+            "sourceStartSeconds": 0.2,
+            "capturedStartSeconds": 0.286375,
+            "correlation": 0.9954125907460928,
+            "lagSeconds": 0.08637499999999998
+          },
+          {
+            "sourceStartSeconds": 0.8,
+            "capturedStartSeconds": 0.886375,
+            "correlation": 0.9500015871930916,
+            "lagSeconds": 0.08637499999999998
+          },
+          {
+            "sourceStartSeconds": 1.4,
+            "capturedStartSeconds": 1.486375,
+            "correlation": 0.9908745686219437,
+            "lagSeconds": 0.08637500000000009
+          },
+          {
+            "sourceStartSeconds": 2,
+            "capturedStartSeconds": 2.086375,
+            "correlation": 0.9933334814770027,
+            "lagSeconds": 0.08637499999999987
+          }
+        ],
+        "estimatedCaptureSecondsPerSourceSecond": 0.9999999999999997,
+        "estimatedSourceDelaySeconds": 0.08637500000000112,
+        "minimumCorrelation": 0.9500015871930916
+      },
+      "fullComparison": {
+        "method": "normalized acoustic windows with independently searched local playback rate",
+        "sampleRate": 16000,
+        "analysisSampleRate": 1000,
+        "referenceSamples": 570720,
+        "captureSamples": 578720,
+        "referenceDurationSeconds": 35.67,
+        "captureDurationSeconds": 36.17,
+        "captureLeadingActivitySeconds": 0.132875,
+        "referenceLeadingActivitySeconds": 0.0385625,
+        "activityDetectionThresholds": {
+          "capture": 0.000254841319608935,
+          "reference": 0.0006005951039713844
+        },
+        "fullCaptureRequested": true,
+        "fullNarrationVerified": true,
+        "windowSeconds": 0.8,
+        "windowStrideSeconds": 0.5,
+        "windows": [
+          {
+            "correlation": 0.9833087156113655,
+            "referenceStart": 0.326,
+            "localRate": 1.001,
+            "captureStart": 0.413,
+            "captureCenter": 0.813,
+            "referenceCenter": 0.7263999999999999
+          },
+          {
+            "correlation": 0.9684163230414718,
+            "referenceStart": 0.826,
+            "localRate": 1.001,
+            "captureStart": 0.913,
+            "captureCenter": 1.313,
+            "referenceCenter": 1.2264
+          },
+          {
+            "correlation": 0.9853573377799142,
+            "referenceStart": 1.327,
+            "localRate": 0.9985,
+            "captureStart": 1.413,
+            "captureCenter": 1.813,
+            "referenceCenter": 1.7264
+          },
+          {
+            "correlation": 0.9648218917088789,
+            "referenceStart": 1.826,
+            "localRate": 1.001,
+            "captureStart": 1.913,
+            "captureCenter": 2.313,
+            "referenceCenter": 2.2264
+          },
+          {
+            "correlation": 0.9806619162638671,
+            "referenceStart": 2.342,
+            "localRate": 1,
+            "captureStart": 2.413,
+            "captureCenter": 2.813,
+            "referenceCenter": 2.742
+          },
+          {
+            "correlation": 0.9759136427835201,
+            "referenceStart": 2.796,
+            "localRate": 1,
+            "captureStart": 2.913,
+            "captureCenter": 3.313,
+            "referenceCenter": 3.1959999999999997
+          },
+          {
+            "correlation": 0.9707809404994282,
+            "referenceStart": 3.326,
+            "localRate": 1.001,
+            "captureStart": 3.413,
+            "captureCenter": 3.813,
+            "referenceCenter": 3.7264
+          },
+          {
+            "correlation": 0.9531526238147188,
+            "referenceStart": 3.827,
+            "localRate": 0.9985,
+            "captureStart": 3.913,
+            "captureCenter": 4.313,
+            "referenceCenter": 4.2264
+          },
+          {
+            "correlation": 0.9717284763677663,
+            "referenceStart": 4.327,
+            "localRate": 0.9985,
+            "captureStart": 4.413,
+            "captureCenter": 4.813,
+            "referenceCenter": 4.7264
+          },
+          {
+            "correlation": 0.9870045992112283,
+            "referenceStart": 4.827,
+            "localRate": 0.9985,
+            "captureStart": 4.913,
+            "captureCenter": 5.313,
+            "referenceCenter": 5.2264
+          },
+          {
+            "correlation": 0.9591853417365218,
+            "referenceStart": 5.327,
+            "localRate": 0.9985,
+            "captureStart": 5.413,
+            "captureCenter": 5.813,
+            "referenceCenter": 5.7264
+          },
+          {
+            "correlation": 0.9715510965082749,
+            "referenceStart": 5.826,
+            "localRate": 1.001,
+            "captureStart": 5.913,
+            "captureCenter": 6.313,
+            "referenceCenter": 6.2264
+          },
+          {
+            "correlation": 0.9751098012356265,
+            "referenceStart": 6.327,
+            "localRate": 0.9985,
+            "captureStart": 6.413,
+            "captureCenter": 6.813,
+            "referenceCenter": 6.7264
+          },
+          {
+            "correlation": 0.9798254810393608,
+            "referenceStart": 6.826,
+            "localRate": 1.001,
+            "captureStart": 6.913,
+            "captureCenter": 7.313,
+            "referenceCenter": 7.2264
+          },
+          {
+            "correlation": 0.9633038518205381,
+            "referenceStart": 7.327,
+            "localRate": 0.9985,
+            "captureStart": 7.413,
+            "captureCenter": 7.813,
+            "referenceCenter": 7.7264
+          },
+          {
+            "correlation": 0.9282512231438342,
+            "referenceStart": 7.827,
+            "localRate": 0.9985,
+            "captureStart": 7.913,
+            "captureCenter": 8.313,
+            "referenceCenter": 8.2264
+          },
+          {
+            "correlation": 0.9574528292084072,
+            "referenceStart": 8.326,
+            "localRate": 1.001,
+            "captureStart": 8.413,
+            "captureCenter": 8.813,
+            "referenceCenter": 8.7264
+          },
+          {
+            "correlation": 0.9689178371249241,
+            "referenceStart": 8.826,
+            "localRate": 1.001,
+            "captureStart": 8.913,
+            "captureCenter": 9.313,
+            "referenceCenter": 9.2264
+          },
+          {
+            "correlation": 0.9587352793221637,
+            "referenceStart": 9.326,
+            "localRate": 1.001,
+            "captureStart": 9.413,
+            "captureCenter": 9.813,
+            "referenceCenter": 9.7264
+          },
+          {
+            "correlation": 0.9756610444583128,
+            "referenceStart": 9.827,
+            "localRate": 0.9985,
+            "captureStart": 9.913,
+            "captureCenter": 10.313,
+            "referenceCenter": 10.2264
+          },
+          {
+            "correlation": 0.9815622186570598,
+            "referenceStart": 10.327,
+            "localRate": 0.9985,
+            "captureStart": 10.413,
+            "captureCenter": 10.813,
+            "referenceCenter": 10.7264
+          },
+          {
+            "correlation": 0.9641276441115045,
+            "referenceStart": 10.827,
+            "localRate": 0.9985,
+            "captureStart": 10.913,
+            "captureCenter": 11.313,
+            "referenceCenter": 11.2264
+          },
+          {
+            "correlation": 0.9800950900615549,
+            "referenceStart": 11.351,
+            "localRate": 1,
+            "captureStart": 11.413,
+            "captureCenter": 11.813,
+            "referenceCenter": 11.751000000000001
+          },
+          {
+            "correlation": 0.94159553484215,
+            "referenceStart": 11.826,
+            "localRate": 1.001,
+            "captureStart": 11.913,
+            "captureCenter": 12.313,
+            "referenceCenter": 12.2264
+          },
+          {
+            "correlation": 0.9776051810351184,
+            "referenceStart": 12.326,
+            "localRate": 1.001,
+            "captureStart": 12.413,
+            "captureCenter": 12.813,
+            "referenceCenter": 12.7264
+          },
+          {
+            "correlation": 0.959643310527579,
+            "referenceStart": 12.827,
+            "localRate": 0.9985,
+            "captureStart": 12.913,
+            "captureCenter": 13.313,
+            "referenceCenter": 13.2264
+          },
+          {
+            "correlation": 0.9862787922386298,
+            "referenceStart": 13.326,
+            "localRate": 1.001,
+            "captureStart": 13.413,
+            "captureCenter": 13.813,
+            "referenceCenter": 13.7264
+          },
+          {
+            "correlation": 0.9710059318941248,
+            "referenceStart": 13.827,
+            "localRate": 0.9985,
+            "captureStart": 13.913,
+            "captureCenter": 14.313,
+            "referenceCenter": 14.2264
+          },
+          {
+            "correlation": 0.9564738828993979,
+            "referenceStart": 14.326,
+            "localRate": 1.001,
+            "captureStart": 14.413,
+            "captureCenter": 14.813,
+            "referenceCenter": 14.7264
+          },
+          {
+            "correlation": 0.9601356034416895,
+            "referenceStart": 14.851,
+            "localRate": 1,
+            "captureStart": 14.913,
+            "captureCenter": 15.313,
+            "referenceCenter": 15.251000000000001
+          },
+          {
+            "correlation": 0.9686449325022274,
+            "referenceStart": 15.326,
+            "localRate": 1.001,
+            "captureStart": 15.413,
+            "captureCenter": 15.813,
+            "referenceCenter": 15.7264
+          },
+          {
+            "correlation": 0.9708668913269929,
+            "referenceStart": 15.827,
+            "localRate": 0.9985,
+            "captureStart": 15.913,
+            "captureCenter": 16.313,
+            "referenceCenter": 16.2264
+          },
+          {
+            "correlation": 0.985910254511603,
+            "referenceStart": 16.326,
+            "localRate": 1.001,
+            "captureStart": 16.413,
+            "captureCenter": 16.813,
+            "referenceCenter": 16.7264
+          },
+          {
+            "correlation": 0.9835569668549302,
+            "referenceStart": 16.827,
+            "localRate": 0.9985,
+            "captureStart": 16.913,
+            "captureCenter": 17.313,
+            "referenceCenter": 17.2264
+          },
+          {
+            "correlation": 0.9649904684829577,
+            "referenceStart": 17.327,
+            "localRate": 0.9985,
+            "captureStart": 17.413,
+            "captureCenter": 17.813,
+            "referenceCenter": 17.7264
+          },
+          {
+            "correlation": 0.9403934829685998,
+            "referenceStart": 17.827,
+            "localRate": 0.9985,
+            "captureStart": 17.913,
+            "captureCenter": 18.313,
+            "referenceCenter": 18.2264
+          },
+          {
+            "correlation": 0.969481281529738,
+            "referenceStart": 18.326,
+            "localRate": 1.001,
+            "captureStart": 18.413,
+            "captureCenter": 18.813,
+            "referenceCenter": 18.7264
+          },
+          {
+            "correlation": 0.9593138372524005,
+            "referenceStart": 18.827,
+            "localRate": 0.9985,
+            "captureStart": 18.913,
+            "captureCenter": 19.313,
+            "referenceCenter": 19.2264
+          },
+          {
+            "correlation": 0.9775802628567513,
+            "referenceStart": 19.326,
+            "localRate": 1.001,
+            "captureStart": 19.413,
+            "captureCenter": 19.813,
+            "referenceCenter": 19.7264
+          },
+          {
+            "correlation": 0.9687141816122994,
+            "referenceStart": 19.827,
+            "localRate": 0.9985,
+            "captureStart": 19.913,
+            "captureCenter": 20.313,
+            "referenceCenter": 20.2264
+          },
+          {
+            "correlation": 0.9546278361562464,
+            "referenceStart": 20.313,
+            "localRate": 1,
+            "captureStart": 20.413,
+            "captureCenter": 20.813,
+            "referenceCenter": 20.712999999999997
+          },
+          {
+            "correlation": 0.9497573145408119,
+            "referenceStart": 20.826,
+            "localRate": 1.001,
+            "captureStart": 20.913,
+            "captureCenter": 21.313,
+            "referenceCenter": 21.2264
+          },
+          {
+            "correlation": 0.9839708617018541,
+            "referenceStart": 21.326,
+            "localRate": 1.001,
+            "captureStart": 21.413,
+            "captureCenter": 21.813,
+            "referenceCenter": 21.7264
+          },
+          {
+            "correlation": 0.9787510077696076,
+            "referenceStart": 21.827,
+            "localRate": 0.9985,
+            "captureStart": 21.913,
+            "captureCenter": 22.313,
+            "referenceCenter": 22.2264
+          },
+          {
+            "correlation": 0.9503288032795572,
+            "referenceStart": 22.327,
+            "localRate": 0.9985,
+            "captureStart": 22.413,
+            "captureCenter": 22.813,
+            "referenceCenter": 22.7264
+          },
+          {
+            "correlation": 0.9519179827573229,
+            "referenceStart": 22.813,
+            "localRate": 1,
+            "captureStart": 22.913,
+            "captureCenter": 23.313,
+            "referenceCenter": 23.212999999999997
+          },
+          {
+            "correlation": 0.9631723336602996,
+            "referenceStart": 23.326,
+            "localRate": 1.001,
+            "captureStart": 23.413,
+            "captureCenter": 23.813,
+            "referenceCenter": 23.7264
+          },
+          {
+            "correlation": 0.9856071816568868,
+            "referenceStart": 23.827,
+            "localRate": 0.9985,
+            "captureStart": 23.913,
+            "captureCenter": 24.313,
+            "referenceCenter": 24.2264
+          },
+          {
+            "correlation": 0.9767438416827414,
+            "referenceStart": 24.327,
+            "localRate": 0.9985,
+            "captureStart": 24.413,
+            "captureCenter": 24.813,
+            "referenceCenter": 24.7264
+          },
+          {
+            "correlation": 0.980143593357826,
+            "referenceStart": 24.842,
+            "localRate": 1,
+            "captureStart": 24.913,
+            "captureCenter": 25.313,
+            "referenceCenter": 25.241999999999997
+          },
+          {
+            "correlation": 0.9802906648397931,
+            "referenceStart": 25.342,
+            "localRate": 1,
+            "captureStart": 25.413,
+            "captureCenter": 25.813,
+            "referenceCenter": 25.741999999999997
+          },
+          {
+            "correlation": 0.9498361693437897,
+            "referenceStart": 25.826,
+            "localRate": 1.001,
+            "captureStart": 25.913,
+            "captureCenter": 26.313,
+            "referenceCenter": 26.2264
+          },
+          {
+            "correlation": 0.9801176140356895,
+            "referenceStart": 26.327,
+            "localRate": 0.9985,
+            "captureStart": 26.413,
+            "captureCenter": 26.813,
+            "referenceCenter": 26.7264
+          },
+          {
+            "correlation": 0.9839585625943786,
+            "referenceStart": 26.826,
+            "localRate": 1.001,
+            "captureStart": 26.913,
+            "captureCenter": 27.313,
+            "referenceCenter": 27.2264
+          },
+          {
+            "correlation": 0.9868878999963673,
+            "referenceStart": 27.327,
+            "localRate": 0.9985,
+            "captureStart": 27.413,
+            "captureCenter": 27.813,
+            "referenceCenter": 27.7264
+          },
+          {
+            "correlation": 0.9931120308833989,
+            "referenceStart": 27.859,
+            "localRate": 1,
+            "captureStart": 27.913,
+            "captureCenter": 28.313,
+            "referenceCenter": 28.259
+          },
+          {
+            "correlation": 0.9866493052421563,
+            "referenceStart": 28.326,
+            "localRate": 1.001,
+            "captureStart": 28.413,
+            "captureCenter": 28.813,
+            "referenceCenter": 28.7264
+          },
+          {
+            "correlation": 0.9911965995232239,
+            "referenceStart": 28.827,
+            "localRate": 0.9985,
+            "captureStart": 28.913,
+            "captureCenter": 29.313,
+            "referenceCenter": 29.2264
+          },
+          {
+            "correlation": 0.9871795848643344,
+            "referenceStart": 29.327,
+            "localRate": 0.9985,
+            "captureStart": 29.413,
+            "captureCenter": 29.813,
+            "referenceCenter": 29.7264
+          },
+          {
+            "correlation": 0.9965049904927911,
+            "referenceStart": 29.859,
+            "localRate": 1,
+            "captureStart": 29.913,
+            "captureCenter": 30.313,
+            "referenceCenter": 30.259
+          },
+          {
+            "correlation": 0.9797269995131916,
+            "referenceStart": 30.326,
+            "localRate": 1.001,
+            "captureStart": 30.413,
+            "captureCenter": 30.813,
+            "referenceCenter": 30.7264
+          },
+          {
+            "correlation": 0.981157732350424,
+            "referenceStart": 30.826,
+            "localRate": 1.001,
+            "captureStart": 30.913,
+            "captureCenter": 31.313,
+            "referenceCenter": 31.2264
+          },
+          {
+            "correlation": 0.9873718775205619,
+            "referenceStart": 31.351,
+            "localRate": 1,
+            "captureStart": 31.413,
+            "captureCenter": 31.813,
+            "referenceCenter": 31.750999999999998
+          },
+          {
+            "correlation": 0.9884433942903909,
+            "referenceStart": 31.863,
+            "localRate": 1,
+            "captureStart": 31.913,
+            "captureCenter": 32.313,
+            "referenceCenter": 32.263
+          },
+          {
+            "correlation": 0.979108741303966,
+            "referenceStart": 32.363,
+            "localRate": 1,
+            "captureStart": 32.413,
+            "captureCenter": 32.813,
+            "referenceCenter": 32.763
+          },
+          {
+            "correlation": 0.979154260500837,
+            "referenceStart": 32.863,
+            "localRate": 1,
+            "captureStart": 32.913,
+            "captureCenter": 33.313,
+            "referenceCenter": 33.263
+          },
+          {
+            "correlation": 0.9801063336519761,
+            "referenceStart": 33.363,
+            "localRate": 1,
+            "captureStart": 33.413,
+            "captureCenter": 33.813,
+            "referenceCenter": 33.763
+          },
+          {
+            "correlation": 0.9784629131481056,
+            "referenceStart": 33.863,
+            "localRate": 1,
+            "captureStart": 33.913,
+            "captureCenter": 34.313,
+            "referenceCenter": 34.263
+          },
+          {
+            "correlation": 0.974882833505429,
+            "referenceStart": 34.363,
+            "localRate": 1,
+            "captureStart": 34.413,
+            "captureCenter": 34.813,
+            "referenceCenter": 34.763
+          },
+          {
+            "correlation": 0.9701215260972131,
+            "referenceStart": 34.863,
+            "localRate": 1,
+            "captureStart": 34.913,
+            "captureCenter": 35.313,
+            "referenceCenter": 35.263
+          }
+        ],
+        "reliableWindowCount": 70,
+        "totalWindowCount": 70,
+        "thresholds": {
+          "minimumCorrelation": 0.72,
+          "prefixSeconds": 0.12,
+          "rateDifferenceFromOne": 0.015,
+          "continuitySeconds": 0.1
+        },
+        "failures": [],
+        "limits": [
+          "Activity onset includes source silence and the output fade; it is not a wall-clock latency measurement.",
+          "Pure source silence is acoustically indistinguishable from inserted silence.",
+          "Speech content, loudspeaker hardware and uncaptured audio are not established by PCM correlation."
+        ],
+        "medianLocalRate": 1,
+        "fittedTimelineRate": 1.0007310366547109,
+        "fittedTimelineInterceptSeconds": -0.0943075722368979,
+        "medianTimelineInterceptSeconds": -0.08659999999999712,
+        "initialTimelineInterceptSeconds": -0.08660000000000001,
+        "sourceTimeAtFirstCaptureActivitySeconds": 0.04627499999999998,
+        "estimatedMissingAudiblePrefixSeconds": 0.007712499999999983,
+        "offsetContinuitySpanSeconds": 0.06699999999999617,
+        "mappedCaptureEndSourceSeconds": 36.083400000000005,
+        "medianCorrelation": 0.9757873436209165,
+        "minimumReliableCorrelation": 0.9282512231438342,
+        "passed": true,
+        "captureSha256": "a10a09499321ba9e9fc1bc8508f97ccb8e47a8db1f0324a59b0da656982e1c08",
+        "reference": "/home/runner/work/cryptoid-evolution/cryptoid-evolution/frontend/public/story/suno-block01-20261212/level-04-outro.mp3",
+        "referenceSha256": "2b3504af244a43e87a16443fcc308c1da49a81328faa1a842202c7f14f772d1f"
+      }
+    }
+  ]
+}

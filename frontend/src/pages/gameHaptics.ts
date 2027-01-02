@@ -1,5 +1,6 @@
+import { readPreference } from "../lib/browserStorage.ts";
 export const VIBRATION_KEY = "cryptoid_vibration";
-export const readVibrationEnabled = () => localStorage.getItem(VIBRATION_KEY) !== "off";
+export const readVibrationEnabled = () => readPreference(VIBRATION_KEY) !== "off";
 export const supportsVibration = () => typeof navigator.vibrate === "function";
 
 // Short bursts share a cooldown; a boss sequence cannot be cut off by a small explosion.

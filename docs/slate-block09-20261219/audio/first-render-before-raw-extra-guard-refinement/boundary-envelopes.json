@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "b902127fa7936590175f84708eead8afb6d3c968b74ae9f7addce773571b183c",
+  "sampleRate": 48000,
+  "alignmentSha256": "cf80e83ff38530e6151a492e545be2d6da381917baba5b6bd0bb0ca37836fdea",
+  "alignmentReportSha256": "868603bd3a81c23ccb9c85992da5128769fb616dbae021e40f51491b221c2459",
+  "mappedModelsSha256": "e4fc705274888e80fbabd287afe3776773485d451e0daa3949edd28981ef0119",
+  "transcriptSha256": {
+    "small.en": "bb7062594bd34d610918fde39bc5045257ffcb6e7b07f844ad52614cd8263875",
+    "base.en": "ad88933225dc513af8e1cf5f76fc56be0eb4e03695c01848f4e15a38511811a3"
+  },
+  "originalFullTranscriptSha256": {
+    "small.en": "bb7062594bd34d610918fde39bc5045257ffcb6e7b07f844ad52614cd8263875",
+    "base.en": "ad88933225dc513af8e1cf5f76fc56be0eb4e03695c01848f4e15a38511811a3"
+  },
+  "scenes": [
+    {
+      "scene": "level-40",
+      "slate": 117,
+      "firstSpeechSample": 84480,
+      "lastSpeechSample": 1003200,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 84480,
+          "lastSpeechSample": 1003200,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "range.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "range.",
+          "positiveMappedWords": 44,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 84480,
+          "lastSpeechSample": 993600,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "range.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "range.",
+          "positiveMappedWords": 44,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        }
+      ],
+      "selection": "union-of-positive-independent-model-word-intervals"
+    },
+    {
+      "scene": "velzhar",
+      "slate": 118,
+      "firstSpeechSample": 1091520,
+      "lastSpeechSample": 1987200,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 1092480,
+          "lastSpeechSample": 1987200,
+          "firstRecognizedWord": "There's",
+          "lastRecognizedWord": "directly.",
+          "firstExpectedToken": "There’s",
+          "lastExpectedToken": "directly.",
+          "positiveMappedWords": 43,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 1091520,
+          "lastSpeechSample": 1975680,
+          "firstRecognizedWord": "There's",
+          "lastRecognizedWord": "directly.",
+          "firstExpectedToken": "There’s",
+          "lastExpectedToken": "directly.",
+          "positiveMappedWords": 43,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        }
+      ],
+      "selection": "union-of-positive-independent-model-word-intervals"
+    },
+    {
+      "scene": "velzhar-outro",
+      "slate": 119,
+      "firstSpeechSample": 2069760,
+      "lastSpeechSample": 2932800,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 2069760,
+          "lastSpeechSample": 2932800,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "archive.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "archive.",
+          "positiveMappedWords": 44,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 2077440,
+          "lastSpeechSample": 2926080,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "archive.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "archive.",
+          "positiveMappedWords": 44,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        }
+      ],
+      "selection": "union-of-positive-independent-model-word-intervals"
+    },
+    {
+      "scene": "level-41",
+      "slate": 120,
+      "firstSpeechSample": 3010560,
+      "lastSpeechSample": 3852480,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 3010560,
+          "lastSpeechSample": 3852480,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "open.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "open.",
+          "positiveMappedWords": 40,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 3020160,
+          "lastSpeechSample": 3828480,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "open.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "open.",
+          "positiveMappedWords": 39,
+          "excludedInvalidOrUnrecognizedWords": 1,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        }
+      ],
+      "selection": "union-of-positive-independent-model-word-intervals"
+    },
+    {
+      "scene": "korthaven",
+      "slate": 121,
+      "firstSpeechSample": 3912960,
+      "lastSpeechSample": 4851840,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 3943680,
+          "lastSpeechSample": 4851840,
+          "firstRecognizedWord": "Contact",
+          "lastRecognizedWord": "crews.",
+          "firstExpectedToken": "Contact",
+          "lastExpectedToken": "crews.",
+          "positiveMappedWords": 42,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 3912960,
+          "lastSpeechSample": 4845120,
+          "firstRecognizedWord": "Contact",
+          "lastRecognizedWord": "crews.",
+          "firstExpectedToken": "Contact",
+          "lastExpectedToken": "crews.",
+          "positiveMappedWords": 42,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        }
+      ],
+      "selection": "union-of-positive-independent-model-word-intervals"
+    },
+    {
+      "scene": "korthaven-outro",
+      "slate": 122,
+      "firstSpeechSample": 4920960,
+      "lastSpeechSample": 5721600,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 4922880,
+          "lastSpeechSample": 5721600,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "crew.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "crew.",
+          "positiveMappedWords": 43,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 4920960,
+          "lastSpeechSample": 5717760,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "crew.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "crew.",
+          "positiveMappedWords": 43,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        }
+      ],
+      "selection": "union-of-positive-independent-model-word-intervals"
+    },
+    {
+      "scene": "level-42",
+      "slate": 123,
+      "firstSpeechSample": 5802240,
+      "lastSpeechSample": 6466560,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 5802240,
+          "lastSpeechSample": 6466560,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "first.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "first.",
+          "positiveMappedWords": 42,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 5810880,
+          "lastSpeechSample": 6456000,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "first.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "first.",
+          "positiveMappedWords": 42,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        }
+      ],
+      "selection": "union-of-positive-independent-model-word-intervals"
+    },
+    {
+      "scene": "azravel",
+      "slate": 124,
+      "firstSpeechSample": 6552960,
+      "lastSpeechSample": 7372800,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 6553920,
+          "lastSpeechSample": 7372800,
+          "firstRecognizedWord": "says",
+          "lastRecognizedWord": "approach.",
+          "firstExpectedToken": "That’s",
+          "lastExpectedToken": "approach.",
+          "positiveMappedWords": 43,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "substitution",
+          "lastMapping": "equal"
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 6552960,
+          "lastSpeechSample": 7367040,
+          "firstRecognizedWord": "says",
+          "lastRecognizedWord": "approach.",
+          "firstExpectedToken": "That’s",
+          "lastExpectedToken": "approach.",
+          "positiveMappedWords": 43,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "substitution",
+          "lastMapping": "equal"
+        }
+      ],
+      "selection": "union-of-positive-independent-model-word-intervals"
+    },
+    {
+      "scene": "azravel-outro",
+      "slate": 125,
+      "firstSpeechSample": 7440960,
+      "lastSpeechSample": 8197440,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 7440960,
+          "lastSpeechSample": 8197440,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "files.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "files.",
+          "positiveMappedWords": 42,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 7440960,
+          "lastSpeechSample": 8187840,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "files.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "files.",
+          "positiveMappedWords": 42,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        }
+      ],
+      "selection": "union-of-positive-independent-model-word-intervals"
+    },
+    {
+      "scene": "level-43",
+      "slate": 126,
+      "firstSpeechSample": 8255040,
+      "lastSpeechSample": 8906880,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 8256000,
+          "lastSpeechSample": 8906880,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "you.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "you.",
+          "positiveMappedWords": 40,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 8255040,
+          "lastSpeechSample": 8883840,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "you.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "you.",
+          "positiveMappedWords": 40,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        }
+      ],
+      "selection": "union-of-positive-independent-model-word-intervals"
+    },
+    {
+      "scene": "threvask",
+      "slate": 127,
+      "firstSpeechSample": 8958720,
+      "lastSpeechSample": 9826560,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 8976000,
+          "lastSpeechSample": 9826560,
+          "firstRecognizedWord": "Contact",
+          "lastRecognizedWord": "there.",
+          "firstExpectedToken": "Contact",
+          "lastExpectedToken": "there.",
+          "positiveMappedWords": 38,
+          "excludedInvalidOrUnrecognizedWords": 1,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 8958720,
+          "lastSpeechSample": 9821760,
+          "firstRecognizedWord": "Contact",
+          "lastRecognizedWord": "there.",
+          "firstExpectedToken": "Contact",
+          "lastExpectedToken": "there.",
+          "positiveMappedWords": 39,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        }
+      ],
+      "selection": "union-of-positive-independent-model-word-intervals"
+    },
+    {
+      "scene": "threvask-outro",
+      "slate": 128,
+      "firstSpeechSample": 9884160,
+      "lastSpeechSample": 10589760,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 9885120,
+          "lastSpeechSample": 10589760,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "family.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "family.",
+          "positiveMappedWords": 47,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 9884160,
+          "lastSpeechSample": 10584000,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "family.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "family.",
+          "positiveMappedWords": 47,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        }
+      ],
+      "selection": "union-of-positive-independent-model-word-intervals"
+    },
+    {
+      "scene": "level-44",
+      "slate": 129,
+      "firstSpeechSample": 10646400,
+      "lastSpeechSample": 11413440,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 10651200,
+          "lastSpeechSample": 11413440,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "route.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "route.",
+          "positiveMappedWords": 43,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 10646400,
+          "lastSpeechSample": 11408640,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "route.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "route.",
+          "positiveMappedWords": 43,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        }
+      ],
+      "selection": "union-of-positive-independent-model-word-intervals"
+    },
+    {
+      "scene": "dorzheva",
+      "slate": 130,
+      "firstSpeechSample": 11472960,
+      "lastSpeechSample": 12366720,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 11476800,
+          "lastSpeechSample": 12366720,
+          "firstRecognizedWord": "That's",
+          "lastRecognizedWord": "him.",
+          "firstExpectedToken": "That’s",
+          "lastExpectedToken": "it.",
+          "positiveMappedWords": 40,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "substitution"
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 11472960,
+          "lastSpeechSample": 12358080,
+          "firstRecognizedWord": "That's",
+          "lastRecognizedWord": "it.",
+          "firstExpectedToken": "That’s",
+          "lastExpectedToken": "it.",
+          "positiveMappedWords": 40,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        }
+      ],
+      "selection": "union-of-positive-independent-model-word-intervals"
+    },
+    {
+      "scene": "dorzheva-outro",
+      "slate": 131,
+      "firstSpeechSample": 12414720,
+      "lastSpeechSample": 13266240,
+      "modelEndpoints": [
+        {
+          "model": "small.en",
+          "firstSpeechSample": 12422400,
+          "lastSpeechSample": 13266240,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "answering.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "answering.",
+          "positiveMappedWords": 42,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        },
+        {
+          "model": "base.en",
+          "firstSpeechSample": 12414720,
+          "lastSpeechSample": 13261440,
+          "firstRecognizedWord": "The",
+          "lastRecognizedWord": "answering.",
+          "firstExpectedToken": "The",
+          "lastExpectedToken": "answering.",
+          "positiveMappedWords": 42,
+          "excludedInvalidOrUnrecognizedWords": 0,
+          "firstMapping": "equal",
+          "lastMapping": "equal"
+        }
+      ],
+      "selection": "union-of-positive-independent-model-word-intervals"
+    }
+  ],
+  "humanListeningClaim": false,
+  "machineBoundariesAreNotSampleExactSilenceMeasurements": true
+}

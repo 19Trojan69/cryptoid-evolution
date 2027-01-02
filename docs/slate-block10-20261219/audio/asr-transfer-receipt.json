@@ -1,0 +1,73 @@
+{
+  "sourceSha256": "22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb",
+  "sandboxSessionId": "sbx_i7UxdLlCQAqeYppsNfzWRtTXryDT",
+  "sourceTransferParts": 8,
+  "sourceBytes": 5329460,
+  "fullSourceSha256VerifiedInSandbox": true,
+  "decodedSourceFrameCountVerifiedInSandbox": 11616000,
+  "localAndRemoteDecodedPcmHashEqual": true,
+  "asrTransfer": {
+    "archiveBytes": 38834,
+    "archiveSha256": "da71e57440432e7a90a820dd1f7c566c9645c4fe0d57025ac8d6b80c0b215762",
+    "chunkBytes": 900,
+    "parts": 44,
+    "files": [
+      {
+        "name": "transcript-base.en.json",
+        "bytes": 113992,
+        "sha256": "3117204f35041eb99b4b454b9fb7989437ce319fd298d4a502b48c00cfc97310"
+      },
+      {
+        "name": "transcript-small.en.json",
+        "bytes": 114162,
+        "sha256": "e48d980c26b5df5c7ae04ca04e66fc44b92aaac55621b6c89fd896aee89f4336"
+      },
+      {
+        "name": "recognize_block10.py",
+        "bytes": 2799,
+        "sha256": "1186bfba154229411374d94b39f18c72241acb91662ecd282f3aaa85bbda2a64"
+      },
+      {
+        "name": "source-transfer-native-verification.json",
+        "bytes": 486,
+        "sha256": "1741940f3eb9cc72fc12fc4acf124736e1f01e94696919b61ac247a82fe99a01"
+      }
+    ]
+  },
+  "archiveSha256Verified": true,
+  "allMemberHashesVerified": true,
+  "nativeReads": 45,
+  "models": {
+    "base.en": {
+      "commandId": "cmd_fa1a8a45edca4b139e8091f2e29d",
+      "exitCode": 0,
+      "durationMs": 15077,
+      "transcriptSha256": "3117204f35041eb99b4b454b9fb7989437ce319fd298d4a502b48c00cfc97310",
+      "revision": "3d3d5dee26484f91867d81cb899cfcf72b96be6c",
+      "cachedModelFilesRehashedAndEqualPrior": true,
+      "sameModelFilesAsPrior": true,
+      "initialPrompt": null,
+      "hotwords": null,
+      "expectedTextSupplied": false,
+      "independentOriginalRecognition": true,
+      "elapsedSeconds": 14.61093020439148
+    },
+    "small.en": {
+      "commandId": "cmd_2b8bc1bba27e4ac7aeafea53a87c",
+      "exitCode": 0,
+      "durationMs": 40191,
+      "transcriptSha256": "e48d980c26b5df5c7ae04ca04e66fc44b92aaac55621b6c89fd896aee89f4336",
+      "revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+      "cachedModelFilesRehashedAndEqualPrior": true,
+      "sameModelFilesAsPrior": true,
+      "initialPrompt": null,
+      "hotwords": null,
+      "expectedTextSupplied": false,
+      "independentOriginalRecognition": true,
+      "elapsedSeconds": 39.786959171295166
+    }
+  },
+  "personalHearingClaim": false,
+  "canonicalTextSuppliedToRecognition": false,
+  "applicationQualificationCases": 0
+}

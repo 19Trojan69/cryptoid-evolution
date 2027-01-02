@@ -27,42 +27,42 @@
     "J’entends une voix sur le relais de Genesis.",
     "Une équipe de réparation de l’anneau extérieur appelle depuis l’aube.",
     "J’ai leurs coordonnées.",
-    "Les secours sont en route.",
+    "Les équipes médicales sont en route.",
     "Garde le canal libre, pilote.",
     "Pour la première fois aujourd’hui…",
     "…quelqu’un là-bas va entendre une réponse."
   ],
   "level-two": [
-    "Varneth est à terre.",
-    "Les relais de la Genèse transportent de nouveau des appels de détresse.",
+    "Varneth est hors de combat.",
+    "Les relais de Genesis transmettent de nouveau les appels de détresse.",
     "Un convoi de ravitaillement vient de changer de cap sur ordre d’une station frontalière.",
     "La station jure n’avoir jamais donné cet ordre.",
     "Le convoi est toujours là-bas.",
-    "Pilote, suivez sa dernière transmission.",
+    "Pilote, suis sa dernière transmission.",
     "Ramenons ces équipages chez eux."
   ],
   "korvessa": [
     "Pilote, nous avons remonté le signal jusqu’à Korvessa.",
-    "Elle a une fois transporté des dépêches diplomatiques.",
+    "Elle transportait autrefois des dépêches diplomatiques.",
     "Chaque station de la frontière connaissait son identifiant radio.",
     "Elle en utilise désormais un différent sur chaque canal.",
     "Ce convoi l'a suivie directement dans une embuscade.",
-    "Son vaisseau est mort devant.",
-    "Sans armes, Pilote.",
+    "Son vaisseau est droit devant.",
+    "Feu à volonté, pilote.",
     "Ouvre un chemin pour rentrer."
   ],
   "korvessa-outro": [
     "Pilote, le relais de Korvessa est hors service.",
     "Le cargo de tête a allumé ses feux de chargement.",
     "Son équipage balise un passage à travers les débris.",
-    "J'appelle le convoi dans un vaisseau à la fois.",
+    "Je rappelle les vaisseaux du convoi un à un.",
     "Deux ont déjà répondu.",
     "Dégage la voie pour les autres, pilote.",
     "Je veux entendre le dernier équipage se signaler."
   ],
   "level-three": [
-    "Pilote, Korvessa est à terre.",
-    "Chaque équipage de convois a réussi.",
+    "Pilote, Korvessa est hors de combat.",
+    "Tous les équipages du convoi s’en sont sortis.",
     "Le dernier cargo a rapporté un enregistrement de l’embuscade.",
     "Pendant le combat contre Korvessa, un second vaisseau s’est faufilé parmi les débris et a mis le cap sur Genesis.",
     "Leurs familles attendent dans les abris là-bas.",
@@ -74,8 +74,8 @@
     "Le vaisseau que tu as suivi est Drelvorn, le voleur de sceaux.",
     "Son gardien a volé les sceaux des commandants de flotte pendant le soulèvement.",
     "Genesis vient de recevoir un ordre d’évacuation signé avec l’un de ces sceaux.",
-    "Les portes du refuge s'ouvrent.",
-    "Les familles des équipages sont toujours à l'intérieur.",
+    "Les portes des abris s’ouvrent.",
+    "Les familles des équipages du convoi sont toujours à l’intérieur.",
     "Je vais les prévenir.",
     "Frappe le réacteur de Drelvorn."
   ],
@@ -83,7 +83,7 @@
     "Genesis, annulez l’évacuation.",
     "L’émetteur de Drelvorn est hors service.",
     "Les responsables des abris ont sécurisé les portes.",
-    "Les familles des équipages sont à l’intérieur et en sécurité.",
+    "Les familles des équipages du convoi sont à l’intérieur, et personne ne manque à l’appel.",
     "Le sceau volé a été révoqué.",
     "Un registre colonial a permis au faux ordre de passer tous les contrôles.",
     "Ce même registre indique que les abris sont vides.",
@@ -91,11 +91,11 @@
   ],
   "level-four": [
     "Les équipages du convoi ont parlé à leurs familles.",
-    "La Genèse tient.",
-    "Avant l’ordre de Drelvorn, quelqu’un a rayé les familles des listes des abris.",
-    "Les reçus de livraison contiennent encore les données d’origine.",
-    "Mettez-les à côté du nouveau registre.",
-    "Vous pouvez voir où ça a changé.",
+    "Genesis tient bon.",
+    "Avant que l’ordre de Drelvorn soit transmis, quelqu’un a rayé les noms des familles des listes des abris.",
+    "Les reçus de livraison des équipages portent encore les inscriptions d’origine.",
+    "Pose-les à côté du nouveau registre.",
+    "Tu peux voir où il a été modifié.",
     "Remonte à cette première copie falsifiée, pilote."
   ],
   "talvrek": [
@@ -176,8 +176,8 @@
     "Contact confirmé.",
     "Keldrava…",
     "le Pont des ombres.",
-    "Les colonies se remettaient autrefois le fret dans ses sas.",
-    "Une baie tamponne le reçu, l’autre emporte la caisse.",
+    "Les équipages des colonies se passaient autrefois le fret dans ses sas.",
+    "Un quai délivre un reçu tamponné, tandis qu’un autre prend la caisse.",
     "Nous voyons les conteneurs disparus par sa trappe de maintenance.",
     "Dégage le passage…",
     "pour récupérer le fret."
@@ -250,7 +250,7 @@
     "Nous garderons le calme parmi les équipages en attente."
   ],
   "thalverik": [
-    "C'est Thalverik, le Tyrant des péages.",
+    "C’est Thalverik, le tyran des péages.",
     "Il escortait des navires par ce passage.",
     "Aujourd'hui, il charge pour passage et de nouveau pour demander de l'aide.",
     "Il tient la ligne à travers la chaîne.",
@@ -270,7 +270,7 @@
     "Elle nous a donné l'adresse du vaisseau d'entraînement."
   ],
   "skorveth": [
-    "Voilà Skorveth, le \"Merde-Face\".",
+    "Voilà Skorveth, aux mille visages.",
     "Ses bases d'entraînement ont appris aux pilotes à voler.",
     "Le système compte maintenant les équipes simulées comme des résidents qui confirment l'identité des autres.",
     "Leurs votes ont déjà permis de dégager un détour de la flotte fantôme.",
@@ -290,7 +290,7 @@
     "Nous guiderons la station jusqu'à cette lumière pendant que vous suivez la fausse route en amont."
   ],
   "azhrel": [
-    "Ahrel, l'empoisonneur de la route.",
+    "Azhrel, l’empoisonneur des routes.",
     "Ce vaisseau a dessiné les premiers plans de saut le long de cette jante.",
     "Ses nouvelles entrées envoient des appels de détresse par relais des contrôles de flotte d'ombre.",
     "Les conseils du navire de sauvetage se sont terminés dans un espace vide.",
@@ -311,7 +311,7 @@
   ],
   "dornavik": [
     "Contact confirmé.",
-    "Dornavik, l'archiviste des archives.",
+    "Dornavik, l’incendiaire des archives.",
     "Ses chambres isolées ont autrefois gardé les archives en vie à l'intérieur des épaves en feu.",
     "Maintenant, il garde les disques intacts et envoie les copies endommagées des équipages.",
     "Cette baie clignotante tient le enregistreur du vaisseau de secours.",
@@ -331,7 +331,7 @@
     "La mise à jour prévue est toujours à bord du transporteur qui devait la livrer."
   ],
   "velkrath": [
-    "C'est Velkrat, le Stylo Withholder.",
+    "C’est Velkrath, le rétenteur de blocs.",
     "Ses porte-avions scellés ont une fois conservé des dossiers de recherche intacts pour les stations extérieures.",
     "Les mises à jour sont toujours à l'intérieur, dans l'ordre de la date.",
     "Il en libère un vieux quand ça peut causer des ennuis.",
@@ -351,7 +351,7 @@
   ],
   "irdavoss": [
     "Contact confirmé.",
-    "Irdavoss, le Twister de l'horloge.",
+    "Irdavoss, le manipulateur des horloges.",
     "Des flottes entières ont une fois mis leurs manœuvres à son heure de station.",
     "Nous avons vu son signal pousser une autorisation de vol valide après la date limite.",
     "Trois stations comparent leurs propres horloges.",
@@ -370,7 +370,7 @@
     "Suivez-le au vaisseau qui transporte leurs archives."
   ],
   "rhazvorn": [
-    "Ce transport de prison est Rhazvorn, le Gooler de la clé.",
+    "Ce transport de prisonniers, c’est Rhazvorn, le geôlier des clés.",
     "Ses cellules tenaient les gens.",
     "Maintenant, ils détiennent des archives scellées des cliniques et des dépôts de fournitures.",
     "Nous avons suivi les demandes d'accès au coffre du centre.",
@@ -390,7 +390,7 @@
   ],
   "kelvash": [
     "Contact confirmé.",
-    "Kelvash, le Déceiver Oracle.",
+    "Kelvash, le trompeur d’oracles.",
     "Ses rapports d'enquête servent à guider le dépôt.",
     "Maintenant le navire invente des relevés météorologiques et des inventaires, et les ordinateurs du dépôt envoient de vrais chargements.",
     "La clinique la plus proche a besoin de ces fournitures.",
@@ -410,7 +410,7 @@
     "Suivez les timbres de dépôt."
   ],
   "othravel": [
-    "Voilà Othravel, le Seigneur de la Fourche.",
+    "Voilà Othravel, le seigneur des bifurcations.",
     "Il avait l'habitude de réunir des colonies rivales sur son pont de conférence.",
     "Maintenant, il leur envoie des livres séparés et se dit que l'autre a falsifié ses entrées.",
     "Les deux stations ont mis leurs armes en attente.",
@@ -450,7 +450,7 @@
   ],
   "vorathen": [
     "Contact confirmé.",
-    "Vorathen, le Raider de la Queue.",
+    "Vorathen, le pillard des files d’attente.",
     "Son pont avait l'habitude de maintenir des milliers d'arrivées en ordre.",
     "Maintenant, il vend leur place à ses alliés.",
     "La cargaison d'oxygène a été la première quand les portes ont fermé.",
@@ -470,7 +470,7 @@
   ],
   "drazkell": [
     "Contact confirmé.",
-    "Drazkell, le disjoncteur.",
+    "Drazkell, le semeur de poussière.",
     "Ses ponts de chargement fournissaient autrefois des piles à énergie aux balises de navigation.",
     "Chaque livraison non sollicitée peut maintenant révéler un lien privé de plus entre les stations.",
     "L'enregistreur collecte toujours des réponses.",
@@ -484,7 +484,7 @@
   ],
   "level-22": [
     "Un inspecteur du port a comparé les timbres avec son tableau de service.",
-    "Les officiers n'ont jamais visité les soutes.",
+    "Les officiers dont les noms figurent sur ces tampons ne sont jamais entrés dans les soutes.",
     "Le convoi nouvellement approuvé attend une véritable inspection.",
     "Volez vers le bureau mobile qui a délivré les certificats."
   ],
@@ -509,7 +509,7 @@
   ],
   "valdrek": [
     "Contact confirmé.",
-    "Valdrek, l'Emptier Mémoire.",
+    "Valdrek, le videur de mémoires.",
     "Il a été construit pour effacer les dossiers redondants.",
     "Maintenant, il marque les preuves de vol comme encombrant et efface les stations qui en ont besoin.",
     "Le registre des suppressions énumère toujours les fichiers qu'il a pris.",
@@ -543,10 +543,10 @@
     "La destination a reçu un reçu de livraison signé alors que le cargo était toujours en vol."
   ],
   "level-25": [
-    "Le pilote du cargo a ouvert sa caméra sur une cale pleine de provisions.",
+    "Le pilote du cargo nous a montré à la caméra une cale pleine de provisions.",
     "La station de réception a un reçu pour chaque caisse.",
-    "Nous avons demandé aux deux bouts de garder leurs messages.",
-    "Suivez le reçu jusqu'à son expéditeur et nous retournons le cargo vers la station."
+    "On a demandé aux deux parties de garder leurs messages.",
+    "Remonte jusqu’à l’expéditeur du reçu. Nous redirigerons le cargo vers la station."
   ],
   "thervoss": [
     "Voilà Thervoss, le voleur de confirmation.",
@@ -571,7 +571,7 @@
   ],
   "akraveth": [
     "Contact confirmé.",
-    "Akraveth, le juge de la police.",
+    "Akraveth, le juge du brouillard.",
     "Ses conseillers réglaient les différends entre les équipages.",
     "Maintenant, il rejette les preuves qui exposeraient ses mécènes et énuméreraient tous ceux qui s'opposent à un ennemi.",
     "Les ports touchés ont apporté leurs registres.",
@@ -591,7 +591,7 @@
     "On leur dit de tenir leur saut."
   ],
   "zelkharn": [
-    "C'est Zelkharn, le Supply-Chain Worm.",
+    "C’est Zelkharn, le ver de la chaîne logistique.",
     "Ses baies d'entretien servaient à maintenir la flotte en vol.",
     "Ses pièces de rechange laissent désormais les navires dépendants de la flotte d'ombre pour un entraînement de travail.",
     "Nos ingénieurs sont prêts à nettoyer les pièces.",
@@ -611,7 +611,7 @@
   ],
   "odravik": [
     "Contact confirmé.",
-    "Odravik, le marchand de secours vide.",
+    "Odravik, le marchand de sauvegardes vides.",
     "Son réseau de stockage promet de récupérer de toute catastrophe.",
     "Certains des fichiers de son écran n'ont jamais atteint un disque.",
     "Les cliniques ont besoin des copies qui existent encore.",
@@ -638,8 +638,8 @@
     "Désactivez les filtres de Varnokh pour que les stations puissent les entendre aussi."
   ],
   "varnokh-outro": [
-    "Les stations entendent des avertissements qui n'ont jamais réussi.",
-    "Plusieurs rapports indiquent que des colons absents ont reçu des ordres de transport après que leur nom ait été donné à une vente aux enchères.",
+    "Les stations entendent enfin les alertes restées bloquées.",
+    "Des stations signalent des noms de colons absents mis aux enchères puis inscrits sur des ordres de fret.",
     "Les colons ont présenté leurs dossiers originaux.",
     "Ils veulent voir qui les a listés à vendre."
   ],
@@ -672,7 +672,7 @@
   ],
   "dravosk": [
     "Contact confirmé.",
-    "Dravask, le relais illusionniste.",
+    "Dravosk, l’illusionniste des relais.",
     "Ses antennes ont remplacé les stations le long des routes vides.",
     "Maintenant il modifie certaines transmissions et lâche discrètement d'autres après les avoir reconnus.",
     "Notre canal alternatif est intact.",
@@ -692,7 +692,7 @@
     "Ils se rapprochent."
   ],
   "thalzek": [
-    "C'est Thalzek, le collectionneur de swarm.",
+    "C’est Thalzek, le collecteur d’essaims.",
     "Sa coque abritait les drones endommagés.",
     "Il les ordonne désormais de submerger les relais avec des demandes.",
     "Les propriétaires ont fourni leurs numéros de série pour que nos équipes de récupération puissent reconnaître les unités.",
@@ -732,7 +732,7 @@
     "Notre équipe va essayer la vérification des enregistrements originaux."
   ],
   "kelzorn": [
-    "C'est Kelzorn, le peintre de la liste des personnes à charge.",
+    "C’est Kelzorn, le faussaire des sommes de contrôle.",
     "Ses outils ont une fois restauré les reliefs de données endommagés.",
     "Maintenant, ils peignent des résultats convaincants d'inspection sur les archives que personne n'a vérifié.",
     "Notre inspecteur a fait la comparaison sur deux copies indépendantes.",
@@ -754,7 +754,7 @@
   ],
   "vashravel": [
     "Contact confirmé.",
-    "Vashravel, le promesseur de la valse.",
+    "Vashravel, le bonimenteur des coffres.",
     "Sa voûte contenait des réserves d'urgence pour les colonies frontalières.",
     "Les nouveaux gestionnaires ont écrit des réclamations sur les mêmes fournitures encore et encore.",
     "Les équipages attendent de les compter ensemble.",
@@ -795,7 +795,7 @@
   ],
   "drelkash": [
     "Contact confirmé.",
-    "Drelkash, le Prince de l'exemplaire.",
+    "Drelkash, le prince des copies.",
     "Ses salles d'impression ont autrefois donné aux élèves des cartes qu'ils pouvaient se permettre.",
     "Maintenant, le personnel vend chaque copie comme un original unique et quitte les colonies pour lutter pour la propriété.",
     "Nous savons où sont les journaux d'édition.",
@@ -815,7 +815,7 @@
     "Volez vers la machine alimentant la file d'attente."
   ],
   "nerthavel": [
-    "Voilà Nerthavel, le Devorer de la Queue.",
+    "Voilà Nerthavel, le dévoreur de files d’attente.",
     "Son ancien souvenir de l'approvisionnement pourrait contenir des jours de demandes.",
     "Maintenant, il nourrit les centres sans valeur entrées et les place devant les livraisons critiques.",
     "Nous avons la demande originale de l'expédition d'eau.",
@@ -835,7 +835,7 @@
   ],
   "rhazkora": [
     "Contact confirmé.",
-    "Rhazkora, le Twister des preuves.",
+    "Rhazkora, le falsificateur de preuves.",
     "Ce laboratoire d'accident mettait les choses en ordre.",
     "Ses nouveaux rapports sortent quelques secondes du contexte jusqu'à ce que les victimes ressemblent à des agresseurs.",
     "Le deuxième enregistrement montre une escorte d'ombre qui tire en premier.",
@@ -855,7 +855,7 @@
     "Volez vers le messager et gardez les bulletins de vote manquants à portée."
   ],
   "velzhar": [
-    "Voilà Velzhar, le gardien du Ballot.",
+    "Voilà Velzhar, le gardien des urnes.",
     "Son itinéraire scellé a donné à chaque station une chance égale de voter.",
     "Il choisit maintenant les bulletins de vote qui arrivent avant la fermeture des portes.",
     "Les stations d'attente peuvent authentifier leurs propres paquets.",
@@ -876,7 +876,7 @@
   ],
   "korthaven": [
     "Contact confirmé.",
-    "Korthaven, le disjoncteur de disponibilité.",
+    "Korthaven, le saboteur de l’accès.",
     "Le transporteur en apportait des copies à n'importe quelle station qui en demandait.",
     "Maintenant, ses réponses disent que les preuves existent pendant que les portes restent fermées.",
     "L'ancien cache est toujours à l'intérieur.",
@@ -916,7 +916,7 @@
   ],
   "threvask": [
     "Contact confirmé.",
-    "Threvask, le plongeur d'audit.",
+    "Threvask, le détourneur d’inspections.",
     "Son pont de navigation envoyait des inspecteurs vers des nœuds vulnérables.",
     "Maintenant, il les guide vers des expositions prêtes à être réalisées.",
     "Le nœud non fixé diffuse son emplacement réel sur le canal de maintenance.",
@@ -957,7 +957,7 @@
   ],
   "vezrakh": [
     "Contact confirmé.",
-    "Vezrakh, l'Usurper d'urgence.",
+    "Vezrakh, l’usurpateur de l’urgence.",
     "Il a été construit pour aider quand une vraie station de commandement a échoué.",
     "L'équipage déclare maintenant ses propres urgences et les utilise pour saisir les commandes.",
     "Les stations comparent leurs lectures.",
@@ -999,7 +999,7 @@
   ],
   "keldroth": [
     "Contact confirmé.",
-    "Keldroth, le Consensus Besieger.",
+    "Keldroth, l’assiégeant du consensus.",
     "Ses chambres ont été construites pour les colonies rivales pour régler les différends.",
     "Maintenant, ils continuent à se disputer pendant que la flotte d'ombre occupe leurs voies.",
     "Nous entendons les positions originales sur la chaîne partagée.",
@@ -1018,7 +1018,7 @@
     "Suivez les propriétaires transférés et conservez une copie de chaque étape sur un itinéraire indépendant."
   ],
   "zhavrek": [
-    "C'est Zhavrek, l'Eraser d'origine.",
+    "C’est Zhavrek, l’effaceur des origines.",
     "Pendant des générations, ses archives ont révélé aux équipages où leurs navires ont été construits.",
     "Maintenant, il échange ces documents pour faire des envois volés semblent légitimes.",
     "Nous avons le carnet de réparation de l'anneau externe.",
@@ -1028,44 +1028,44 @@
     "Le chantier naval a vérifié les originaux en fonction de ses ordres de travail.",
     "Les équipes de secours possèdent de nouveau leur cargaison des deux côtés de la frontière.",
     "Le journal des expéditions montre un refuge après le dernier relais opérationnel.",
-    "La flotte d'ombre ne l'a transmis que des enregistrements d'attaques."
+    "La flotte de l’ombre ne lui a transmis que des enregistrements d’attaques."
   ],
   "level-49": [
-    "Le refuge a répondu à notre ancienne fréquence de détresse.",
-    "On a dit à ses habitants que tout le réseau les avait mis en marche.",
-    "Nous leur avons proposé de les mettre sur une ligne avec une station qu'ils choisissent.",
+    "Le refuge a répondu sur notre ancienne fréquence de détresse.",
+    "On a dit aux habitants que tout le réseau s’était retourné contre eux.",
+    "On leur a proposé de les relier à la station de leur choix.",
     "Ils ont demandé l'équipe de réparation sur l'anneau extérieur de Genesis.",
-    "Gardez cette route libre."
+    "Garde cette voie libre."
   ],
   "vorthaz": [
     "Contact confirmé.",
-    "Vorthaz, l'isolant final.",
+    "Vorthaz, l’Isolateur ultime.",
     "Il a gardé le refuge après une longue guerre.",
     "Maintenant, il bloque ses fenêtres sur le réseau et les remplit de diffusions choisies.",
     "Les résidents veulent entendre au-delà du mur.",
-    "Faites de l'espace pour que leur propre antenne vienne en ligne."
+    "Dégage le passage pour qu’ils activent leur propre antenne."
   ],
   "vorthaz-outro": [
-    "Le refuge a mis sa propre antenne sur la radio.",
-    "L'équipage de la bande extérieure a répondu par son nom.",
+    "Le refuge a commencé à émettre avec sa propre antenne.",
+    "L’équipe de l’anneau extérieur a donné son nom.",
     "Les deux stations ont alors vu la même commande apparaître dans leur registre local.",
     "Un vaisseau au cœur veut que chaque nœud libre accepte un seul registre principal.",
-    "Le refuge nous a envoyé l'origine du commandement."
+    "Le refuge nous a transmis l’origine de l’ordre."
   ],
   "level-50": [
     "Les stations gardent leurs propres dossiers.",
     "Genesis a le premier appel de l'équipe de réparation.",
     "Le refuge a son propre journal de la réponse.",
-    "Drazevorn leur demande de les remettre à son registre.",
-    "Ils ont ouvert des lignes indépendantes les uns pour les autres.",
-    "Volez dans le noyau, Pilote.",
-    "Gardez ces lignes à portée de main."
+    "Drazevorn réclame les deux pour son registre.",
+    "Elles ont ouvert des lignes indépendantes entre elles.",
+    "Vole jusqu’au cœur du réseau, pilote.",
+    "Garde ces liaisons à portée."
   ],
   "drazevorn": [
     "Contact confirmé.",
     "Drazevorn, le Seigneur de la fausse vérité.",
     "Ses ponts portent des noms volés, de fausses chroniques, et des preuves cachées par les navires que nous avons arrêtés.",
-    "Il vient de marquer le silence du relais Genesis.",
+    "Il vient de marquer le relais de Genesis comme muet.",
     "Je peux entendre l'équipe de réparation sur l'autre ligne.",
     "Laisse-les parler, Pilote.",
     "Frappe le réacteur de Drazevorn."
@@ -1078,12 +1078,12 @@
     "Écoute un moment.",
     "Les stations jouent les deux enregistrements sur le canal ouvert.",
     "Il y a encore des différences à surmonter.",
-    "Chaque station peut parler d'elle-même maintenant.",
+    "Chaque station peut désormais parler en son propre nom.",
     "Une voix vient d'arriver de la Terre.",
-    "Release Genesis, ici la Terre.",
+    "Relais de Genesis, ici la Terre.",
     "Nous vous entendons clairement.",
     "L'équipe de réparation répond maintenant.",
-    "Ils demandent à la Terre de garder le canal ouvert pour les stations plus loin.",
+    "Elle demande à la Terre de garder le canal ouvert pour les stations plus éloignées.",
     "Garde le canal libre, pilote.",
     "Les prochains navires demandent l'autorisation de partir en mission d'exploration.",
     "Quand le premier vaisseau aura franchi l’anneau, je veux entendre où va son équipage."

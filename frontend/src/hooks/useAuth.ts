@@ -8,6 +8,14 @@ import { withPiAuthTimeout } from "../lib/piAuthTimeout";
 
 import { updateOwnerLifecycleAccess } from '../lib/ownerLifecycle';
 
+const transientSessionFailure = (error: unknown) => {
+  if (!axios.isAxiosError(error)) return false;
+  if (error.response) {
+    return [502, 503, 504].includes(error.response.status) && error.response.headers?.["retry-after"] == null;
+  }
+  return error.code === "ECONNABORTED" || error.code === "ETIMEDOUT" || error.code === "ERR_NETWORK";
+};
+
 const detectPiBrowser = async () => {
   const ua = navigator.userAgent.toLowerCase();
   // Native identification should not wait for a potentially slow SDK host query.
@@ -68,7 +76,7 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
       if (!current()) return;
       updateOwnerLifecycleAccess(false);
       if (axios.isAxiosError(error) && error.response?.status === 401) {
-        localStorage.removeItem("cryptoid_pi_session");
+        try { localStorage.removeItem("cryptoid_pi_session"); } catch { /* A stale hint grants no access. */ }
         sessionStorage.removeItem(PI_ACCESS_TOKEN_KEY);
         sessionStorage.removeItem(ADMIN_MODE_KEY);
         setUser(null); setCanAdmin(false); updateOwnerLifecycleAccess(false); setAdminMode(false);
@@ -84,13 +92,14 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
     pendingPayments.current.push(payment);
   }, []);
 
-  const signInUser = useCallback(async (authResult: AuthResult, current: () => boolean) => {
+  const signInUser = useCallback(async (authResult: AuthResult, current: () => boolean, discoveries?: Map<string, PaymentDTO>) => {
     if (!current()) return;
+    const tokenBefore = discoveries ? sessionStorage.getItem(PI_ACCESS_TOKEN_KEY) : null;
     try {
       const { data } = await axiosClient.post<SessionUser>("/user/signin", { authResult }, { headers: { Authorization: `Bearer ${authResult.accessToken}` } });
-      if (!current()) return;
+      if (!current() || (discoveries && sessionStorage.getItem(PI_ACCESS_TOKEN_KEY) !== tokenBefore)) return;
       sessionStorage.setItem(PI_ACCESS_TOKEN_KEY, authResult.accessToken);
-      localStorage.setItem("cryptoid_pi_session", "1");
+      try { localStorage.setItem("cryptoid_pi_session", "1"); } catch { /* Optional hint. The verified tab token is already stored. */ }
       sessionStorage.removeItem("cryptoid_pi_auto_signed_out");
       setUser(data.user);
       setCanAdmin(data.canAdmin);
@@ -100,8 +109,10 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
       setShowSignIn(false);
       setAuthError("");
       setAuthReady(true);
-      for (const payment of pendingPayments.current.splice(0)) {
-        if (!current()) break;
+      const payments = discoveries ? [...discoveries.values()] : pendingPayments.current.splice(0);
+      for (const payment of payments) {
+        if (!current() || (discoveries && sessionStorage.getItem(PI_ACCESS_TOKEN_KEY) !== authResult.accessToken)) break;
+        if (discoveries && payment.user_uid != null && payment.user_uid !== data.user.uid) continue;
         try { await axiosClient.post("/payments/incomplete", { payment }); }
         catch (err) { console.error("Could not resume incomplete payment", err); }
       }
@@ -135,12 +146,19 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
         }
         if (!current()) return;
         if (typeof window.Pi?.authenticate !== 'function') throw new Error('Pi SDK unavailable');
+        // The SDK can repeat a discovery or call back after cancellation.
+        // On Testnet only this login may deliver its own distinct payment IDs.
+        const discoveries = shipSaveNetwork === "testnet" ? new Map<string, PaymentDTO>() : undefined;
+        const receive = discoveries ? async (payment: PaymentDTO) => {
+          if (!current() || typeof payment?.identifier !== "string" || !/^[a-zA-Z0-9_-]{1,100}$/.test(payment.identifier)) return;
+          discoveries.set(payment.identifier, payment);
+        } : onIncompletePaymentFound;
         const authResult = await withPiAuthTimeout(() => window.Pi.authenticate(
           ["username", "payments", "wallet_address"],
-          onIncompletePaymentFound,
+          receive,
         ));
         if (!current()) return;
-        await signInUser(authResult, () => lifecycleCurrent() && sessionStorage.getItem(PI_AUTH_ATTEMPT_KEY) === attempt);
+        await signInUser(authResult, () => lifecycleCurrent() && sessionStorage.getItem(PI_AUTH_ATTEMPT_KEY) === attempt, discoveries);
         return;
       }
 
@@ -177,10 +195,33 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
       const authAttempt = sessionStorage.getItem(PI_AUTH_ATTEMPT_KEY);
       const current = () => active && sessionStorage.getItem(PI_AUTH_ATTEMPT_KEY) === authAttempt && sessionStorage.getItem(PI_ACCESS_TOKEN_KEY) === tokenBefore;
       try {
-        if (localStorage.getItem("cryptoid_pi_session") || sessionStorage.getItem(PI_ACCESS_TOKEN_KEY)) {
+        // Prefer the verified tab session. If the cookie hint cannot be read,
+        // verify with the server instead of silently starting a guest run.
+        let checkSession = Boolean(tokenBefore);
+        if (!checkSession) {
+          try { checkSession = Boolean(localStorage.getItem("cryptoid_pi_session")); }
+          catch { checkSession = true; }
+        }
+        if (checkSession) {
+          let retried = false;
           try {
-            const { data } = await axiosClient.get<SessionUser>("/user/me");
+            // Share the existing 20 s startup budget across at most two Testnet
+            // session reads. Never retry a Pi SDK call, sign-in or other write.
+            const testnet = shipSaveNetwork === "testnet";
+            const deadline = testnet ? performance.now() + 20_000 : 0;
+            const { data } = await axiosClient.get<SessionUser>("/user/me", testnet ? { timeout: 10_000 } : undefined)
+              .catch((error: unknown) => {
+                if (!testnet || !current() || !transientSessionFailure(error)) throw error;
+                const timeout = Math.floor(deadline - performance.now());
+                if (timeout <= 0) throw error;
+                retried = true;
+                return axiosClient.get<SessionUser>("/user/me", { timeout });
+              });
             if (!current()) return;
+            if (testnet && (typeof data?.user?.uid !== "string" || !data.user.uid ||
+                typeof data.canAdmin !== "boolean" || typeof data.adminMode !== "boolean")) {
+              throw new Error("invalid_session_response");
+            }
             setUser(data.user); setCanAdmin(data.canAdmin); setAdminMode(data.adminMode);
             updateOwnerLifecycleAccess(data.canAdmin === true);
             sessionStorage.setItem(ADMIN_MODE_KEY, data.adminMode ? "1" : "0");
@@ -192,15 +233,22 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
               setAuthError("Could not verify the Pi session. Please retry.");
               return;
             }
-            localStorage.removeItem("cryptoid_pi_session");
+            try { localStorage.removeItem("cryptoid_pi_session"); } catch { /* A stale hint grants no access. */ }
             sessionStorage.removeItem(PI_ACCESS_TOKEN_KEY);
-            if (!autoSignIn) setAuthError("Pi session expired. Sign in again.");
+            if (!autoSignIn || retried) {
+              sessionStorage.removeItem(ADMIN_MODE_KEY);
+              setAuthError("Pi session expired. Sign in again.");
+              return;
+            }
           }
         }
         sessionStorage.removeItem(ADMIN_MODE_KEY);
         if (!autoSignIn) return;
         const inPiBrowser = await detectPiBrowser();
         if (!active || autoAttempted.current || sessionStorage.getItem("cryptoid_pi_auto_signed_out")) return;
+        // A shop deep link can finish (or cancel) its explicit sign-in while
+        // the startup host probe is pending. Never replay that newer attempt.
+        if (shipSaveNetwork === "testnet" && sessionStorage.getItem(PI_AUTH_ATTEMPT_KEY) !== authAttempt) return;
         autoAttempted.current = true;
         if (inPiBrowser) { confirmedPiBrowser.current = true; await signIn(); }
       } finally {
@@ -220,6 +268,7 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
     updateOwnerLifecycleAccess(false);
     setIsLoading(true);
     try {
+      if (shipSaveNetwork === "testnet") setAuthError("");
       await axiosClient.get("/user/signout");
       if (!current()) return;
       sessionStorage.setItem("cryptoid_pi_auto_signed_out", "1");
@@ -228,9 +277,10 @@ export const useAuth = ({ autoSignIn = true }: { autoSignIn?: boolean } = {}) =>
       setAdminMode(false);
       sessionStorage.removeItem(ADMIN_MODE_KEY);
       sessionStorage.removeItem(PI_ACCESS_TOKEN_KEY);
-      localStorage.removeItem("cryptoid_pi_session");
+      try { localStorage.removeItem("cryptoid_pi_session"); } catch { /* A stale hint grants no access. */ }
     } catch (err) {
-      console.error("Error signing out:", err);
+      if (shipSaveNetwork !== "testnet") console.error("Error signing out:", err);
+      else if (current()) setAuthError("Could not verify the Pi session. Please retry.");
     } finally {
       if (current()) setIsLoading(false);
     }

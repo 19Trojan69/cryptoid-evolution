@@ -1,0 +1,1428 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "22140014ff0c58f547e9b59977a6cb3280b12c9da78924b77856f191d91f70cb",
+  "scene": "keldroth-outro",
+  "slate": 140,
+  "groupIndex": 2,
+  "globalGroupIndex": 43,
+  "method": "ctranslate2-whisper-align",
+  "canonicalTextProvided": true,
+  "independentRecognition": false,
+  "arbitraryInterpolation": false,
+  "cropStartSeconds": 164.8,
+  "cropEndSeconds": 182.2,
+  "recognitionRate": 16000,
+  "cropFloat32leSha256": "9673e20ce3582837c6c19f08c762f707ca607842547eac5d285bce6f73571003",
+  "canonicalWords": [
+    "The",
+    "stations",
+    "agreed",
+    "to",
+    "keep",
+    "the",
+    "lanes",
+    "open",
+    "while",
+    "they",
+    "work",
+    "through",
+    "a",
+    "genuine",
+    "disagreement.",
+    "Their",
+    "inspectors",
+    "found",
+    "shadow",
+    "shipments",
+    "marked",
+    "as",
+    "relief",
+    "stock.",
+    "Every",
+    "one",
+    "lists",
+    "a",
+    "different",
+    "shipyard.",
+    "The",
+    "crew",
+    "at",
+    "our",
+    "repaired",
+    "outer",
+    "ring",
+    "recognized",
+    "a",
+    "serial",
+    "mark",
+    "under",
+    "the",
+    "new",
+    "labels."
+  ],
+  "canonicalText": " The stations agreed to keep the lanes open while they work through a genuine disagreement. Their inspectors found shadow shipments marked as relief stock. Every one lists a different shipyard. The crew at our repaired outer ring recognized a serial mark under the new labels.",
+  "textTokens": [
+    383,
+    8985,
+    4987,
+    284,
+    1394,
+    262,
+    15296,
+    1280,
+    981,
+    484,
+    670,
+    832,
+    257,
+    8768,
+    25800,
+    13,
+    5334,
+    29136,
+    1043,
+    9082,
+    29311,
+    7498,
+    355,
+    8259,
+    4283,
+    13,
+    3887,
+    530,
+    8341,
+    257,
+    1180,
+    4074,
+    9413,
+    13,
+    383,
+    5462,
+    379,
+    674,
+    27457,
+    12076,
+    5858,
+    8018,
+    257,
+    11389,
+    1317,
+    739,
+    262,
+    649,
+    14722,
+    13
+  ],
+  "featureShape": [
+    80,
+    1741
+  ],
+  "numFrames": 1740,
+  "model": "small.en",
+  "revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+  "modelFiles": {
+    "vocabulary.txt": {
+      "sha256": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf",
+      "bytes": 422309
+    },
+    "config.json": {
+      "sha256": "666a9605530ac1f61fa8177f3702b4dacec9966749e42610839fcc32661d5fae",
+      "bytes": 2657
+    },
+    "tokenizer.json": {
+      "sha256": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df",
+      "bytes": 2128466
+    },
+    "model.bin": {
+      "sha256": "62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a",
+      "bytes": 483545366
+    }
+  },
+  "rawRelativeAlignment": [
+    {
+      "word": " The",
+      "tokens": [
+        383
+      ],
+      "start": 0.0,
+      "end": 1.2,
+      "probability": 0.8176177740097046
+    },
+    {
+      "word": " stations",
+      "tokens": [
+        8985
+      ],
+      "start": 1.2,
+      "end": 1.54,
+      "probability": 0.8841313123703003
+    },
+    {
+      "word": " agreed",
+      "tokens": [
+        4987
+      ],
+      "start": 1.54,
+      "end": 1.92,
+      "probability": 0.9239329695701599
+    },
+    {
+      "word": " to",
+      "tokens": [
+        284
+      ],
+      "start": 1.92,
+      "end": 2.2,
+      "probability": 0.9978529214859009
+    },
+    {
+      "word": " keep",
+      "tokens": [
+        1394
+      ],
+      "start": 2.2,
+      "end": 2.36,
+      "probability": 0.9959211349487305
+    },
+    {
+      "word": " the",
+      "tokens": [
+        262
+      ],
+      "start": 2.36,
+      "end": 2.54,
+      "probability": 0.9869893193244934
+    },
+    {
+      "word": " lanes",
+      "tokens": [
+        15296
+      ],
+      "start": 2.54,
+      "end": 2.76,
+      "probability": 0.9950076341629028
+    },
+    {
+      "word": " open",
+      "tokens": [
+        1280
+      ],
+      "start": 2.76,
+      "end": 3.06,
+      "probability": 0.9901612997055054
+    },
+    {
+      "word": " while",
+      "tokens": [
+        981
+      ],
+      "start": 3.06,
+      "end": 3.28,
+      "probability": 0.9458932280540466
+    },
+    {
+      "word": " they",
+      "tokens": [
+        484
+      ],
+      "start": 3.28,
+      "end": 3.4,
+      "probability": 0.9938157796859741
+    },
+    {
+      "word": " work",
+      "tokens": [
+        670
+      ],
+      "start": 3.4,
+      "end": 3.6,
+      "probability": 0.2044965922832489
+    },
+    {
+      "word": " through",
+      "tokens": [
+        832
+      ],
+      "start": 3.6,
+      "end": 3.82,
+      "probability": 0.9862593412399292
+    },
+    {
+      "word": " a",
+      "tokens": [
+        257
+      ],
+      "start": 3.82,
+      "end": 3.94,
+      "probability": 0.9857155680656433
+    },
+    {
+      "word": " genuine",
+      "tokens": [
+        8768
+      ],
+      "start": 3.94,
+      "end": 4.32,
+      "probability": 0.9942910671234131
+    },
+    {
+      "word": " disagreement",
+      "tokens": [
+        25800
+      ],
+      "start": 4.32,
+      "end": 4.9,
+      "probability": 0.9968882203102112
+    },
+    {
+      "word": ".",
+      "tokens": [
+        13
+      ],
+      "start": 4.9,
+      "end": 6.22,
+      "probability": 0.8623566627502441
+    },
+    {
+      "word": " Their",
+      "tokens": [
+        5334
+      ],
+      "start": 6.22,
+      "end": 6.3,
+      "probability": 0.9527078866958618
+    },
+    {
+      "word": " inspectors",
+      "tokens": [
+        29136
+      ],
+      "start": 6.3,
+      "end": 6.7,
+      "probability": 0.9763073921203613
+    },
+    {
+      "word": " found",
+      "tokens": [
+        1043
+      ],
+      "start": 6.7,
+      "end": 7.16,
+      "probability": 0.998802900314331
+    },
+    {
+      "word": " shadow",
+      "tokens": [
+        9082
+      ],
+      "start": 7.16,
+      "end": 7.48,
+      "probability": 0.8169083595275879
+    },
+    {
+      "word": " shipments",
+      "tokens": [
+        29311
+      ],
+      "start": 7.48,
+      "end": 7.82,
+      "probability": 0.9943373799324036
+    },
+    {
+      "word": " marked",
+      "tokens": [
+        7498
+      ],
+      "start": 7.82,
+      "end": 8.22,
+      "probability": 0.9961804151535034
+    },
+    {
+      "word": " as",
+      "tokens": [
+        355
+      ],
+      "start": 8.22,
+      "end": 8.44,
+      "probability": 0.997310996055603
+    },
+    {
+      "word": " relief",
+      "tokens": [
+        8259
+      ],
+      "start": 8.44,
+      "end": 8.68,
+      "probability": 0.973257303237915
+    },
+    {
+      "word": " stock",
+      "tokens": [
+        4283
+      ],
+      "start": 8.68,
+      "end": 9.08,
+      "probability": 0.9906936287879944
+    },
+    {
+      "word": ".",
+      "tokens": [
+        13
+      ],
+      "start": 9.08,
+      "end": 10.06,
+      "probability": 0.9621536731719971
+    },
+    {
+      "word": " Every",
+      "tokens": [
+        3887
+      ],
+      "start": 10.06,
+      "end": 10.24,
+      "probability": 0.08041463047266006
+    },
+    {
+      "word": " one",
+      "tokens": [
+        530
+      ],
+      "start": 10.24,
+      "end": 10.48,
+      "probability": 0.9838347434997559
+    },
+    {
+      "word": " lists",
+      "tokens": [
+        8341
+      ],
+      "start": 10.48,
+      "end": 10.74,
+      "probability": 0.9926306009292603
+    },
+    {
+      "word": " a",
+      "tokens": [
+        257
+      ],
+      "start": 10.74,
+      "end": 10.98,
+      "probability": 0.9943761825561523
+    },
+    {
+      "word": " different",
+      "tokens": [
+        1180
+      ],
+      "start": 10.98,
+      "end": 11.24,
+      "probability": 0.9979332685470581
+    },
+    {
+      "word": " shipyard",
+      "tokens": [
+        4074,
+        9413
+      ],
+      "start": 11.24,
+      "end": 11.78,
+      "probability": 0.9859058260917664
+    },
+    {
+      "word": ".",
+      "tokens": [
+        13
+      ],
+      "start": 11.78,
+      "end": 13.0,
+      "probability": 0.9625793099403381
+    },
+    {
+      "word": " The",
+      "tokens": [
+        383
+      ],
+      "start": 13.0,
+      "end": 13.08,
+      "probability": 0.9938189387321472
+    },
+    {
+      "word": " crew",
+      "tokens": [
+        5462
+      ],
+      "start": 13.08,
+      "end": 13.3,
+      "probability": 0.9987336993217468
+    },
+    {
+      "word": " at",
+      "tokens": [
+        379
+      ],
+      "start": 13.3,
+      "end": 13.44,
+      "probability": 0.9858402013778687
+    },
+    {
+      "word": " our",
+      "tokens": [
+        674
+      ],
+      "start": 13.44,
+      "end": 13.54,
+      "probability": 0.9943812489509583
+    },
+    {
+      "word": " repaired",
+      "tokens": [
+        27457
+      ],
+      "start": 13.54,
+      "end": 13.92,
+      "probability": 0.95624178647995
+    },
+    {
+      "word": " outer",
+      "tokens": [
+        12076
+      ],
+      "start": 13.92,
+      "end": 14.18,
+      "probability": 0.9419906139373779
+    },
+    {
+      "word": " ring",
+      "tokens": [
+        5858
+      ],
+      "start": 14.18,
+      "end": 14.5,
+      "probability": 0.9809391498565674
+    },
+    {
+      "word": " recognized",
+      "tokens": [
+        8018
+      ],
+      "start": 14.5,
+      "end": 15.08,
+      "probability": 0.9149108529090881
+    },
+    {
+      "word": " a",
+      "tokens": [
+        257
+      ],
+      "start": 15.08,
+      "end": 15.34,
+      "probability": 0.9900572896003723
+    },
+    {
+      "word": " serial",
+      "tokens": [
+        11389
+      ],
+      "start": 15.34,
+      "end": 15.68,
+      "probability": 0.9833818674087524
+    },
+    {
+      "word": " mark",
+      "tokens": [
+        1317
+      ],
+      "start": 15.68,
+      "end": 15.98,
+      "probability": 0.9965624213218689
+    },
+    {
+      "word": " under",
+      "tokens": [
+        739
+      ],
+      "start": 15.98,
+      "end": 16.18,
+      "probability": 0.9906662106513977
+    },
+    {
+      "word": " the",
+      "tokens": [
+        262
+      ],
+      "start": 16.18,
+      "end": 16.34,
+      "probability": 0.9933023452758789
+    },
+    {
+      "word": " new",
+      "tokens": [
+        649
+      ],
+      "start": 16.34,
+      "end": 16.5,
+      "probability": 0.9975786805152893
+    },
+    {
+      "word": " labels",
+      "tokens": [
+        14722
+      ],
+      "start": 16.5,
+      "end": 16.8,
+      "probability": 0.9976535439491272
+    },
+    {
+      "word": ".",
+      "tokens": [
+        13
+      ],
+      "start": 16.8,
+      "end": 17.38,
+      "probability": 0.9925884008407593
+    }
+  ],
+  "punctuationMergedRelativeAlignment": [
+    {
+      "word": " The",
+      "tokens": [
+        383
+      ],
+      "start": 0.0,
+      "end": 1.2,
+      "probability": 0.8176177740097046
+    },
+    {
+      "word": " stations",
+      "tokens": [
+        8985
+      ],
+      "start": 1.2,
+      "end": 1.54,
+      "probability": 0.8841313123703003
+    },
+    {
+      "word": " agreed",
+      "tokens": [
+        4987
+      ],
+      "start": 1.54,
+      "end": 1.92,
+      "probability": 0.9239329695701599
+    },
+    {
+      "word": " to",
+      "tokens": [
+        284
+      ],
+      "start": 1.92,
+      "end": 2.2,
+      "probability": 0.9978529214859009
+    },
+    {
+      "word": " keep",
+      "tokens": [
+        1394
+      ],
+      "start": 2.2,
+      "end": 2.36,
+      "probability": 0.9959211349487305
+    },
+    {
+      "word": " the",
+      "tokens": [
+        262
+      ],
+      "start": 2.36,
+      "end": 2.54,
+      "probability": 0.9869893193244934
+    },
+    {
+      "word": " lanes",
+      "tokens": [
+        15296
+      ],
+      "start": 2.54,
+      "end": 2.76,
+      "probability": 0.9950076341629028
+    },
+    {
+      "word": " open",
+      "tokens": [
+        1280
+      ],
+      "start": 2.76,
+      "end": 3.06,
+      "probability": 0.9901612997055054
+    },
+    {
+      "word": " while",
+      "tokens": [
+        981
+      ],
+      "start": 3.06,
+      "end": 3.28,
+      "probability": 0.9458932280540466
+    },
+    {
+      "word": " they",
+      "tokens": [
+        484
+      ],
+      "start": 3.28,
+      "end": 3.4,
+      "probability": 0.9938157796859741
+    },
+    {
+      "word": " work",
+      "tokens": [
+        670
+      ],
+      "start": 3.4,
+      "end": 3.6,
+      "probability": 0.2044965922832489
+    },
+    {
+      "word": " through",
+      "tokens": [
+        832
+      ],
+      "start": 3.6,
+      "end": 3.82,
+      "probability": 0.9862593412399292
+    },
+    {
+      "word": " a",
+      "tokens": [
+        257
+      ],
+      "start": 3.82,
+      "end": 3.94,
+      "probability": 0.9857155680656433
+    },
+    {
+      "word": " genuine",
+      "tokens": [
+        8768
+      ],
+      "start": 3.94,
+      "end": 4.32,
+      "probability": 0.9942910671234131
+    },
+    {
+      "word": " disagreement.",
+      "tokens": [
+        25800,
+        13
+      ],
+      "start": 4.32,
+      "end": 4.9,
+      "probability": 0.9968882203102112
+    },
+    {
+      "word": " Their",
+      "tokens": [
+        5334
+      ],
+      "start": 6.22,
+      "end": 6.3,
+      "probability": 0.9527078866958618
+    },
+    {
+      "word": " inspectors",
+      "tokens": [
+        29136
+      ],
+      "start": 6.3,
+      "end": 6.7,
+      "probability": 0.9763073921203613
+    },
+    {
+      "word": " found",
+      "tokens": [
+        1043
+      ],
+      "start": 6.7,
+      "end": 7.16,
+      "probability": 0.998802900314331
+    },
+    {
+      "word": " shadow",
+      "tokens": [
+        9082
+      ],
+      "start": 7.16,
+      "end": 7.48,
+      "probability": 0.8169083595275879
+    },
+    {
+      "word": " shipments",
+      "tokens": [
+        29311
+      ],
+      "start": 7.48,
+      "end": 7.82,
+      "probability": 0.9943373799324036
+    },
+    {
+      "word": " marked",
+      "tokens": [
+        7498
+      ],
+      "start": 7.82,
+      "end": 8.22,
+      "probability": 0.9961804151535034
+    },
+    {
+      "word": " as",
+      "tokens": [
+        355
+      ],
+      "start": 8.22,
+      "end": 8.44,
+      "probability": 0.997310996055603
+    },
+    {
+      "word": " relief",
+      "tokens": [
+        8259
+      ],
+      "start": 8.44,
+      "end": 8.68,
+      "probability": 0.973257303237915
+    },
+    {
+      "word": " stock.",
+      "tokens": [
+        4283,
+        13
+      ],
+      "start": 8.68,
+      "end": 9.08,
+      "probability": 0.9906936287879944
+    },
+    {
+      "word": " Every",
+      "tokens": [
+        3887
+      ],
+      "start": 10.06,
+      "end": 10.24,
+      "probability": 0.08041463047266006
+    },
+    {
+      "word": " one",
+      "tokens": [
+        530
+      ],
+      "start": 10.24,
+      "end": 10.48,
+      "probability": 0.9838347434997559
+    },
+    {
+      "word": " lists",
+      "tokens": [
+        8341
+      ],
+      "start": 10.48,
+      "end": 10.74,
+      "probability": 0.9926306009292603
+    },
+    {
+      "word": " a",
+      "tokens": [
+        257
+      ],
+      "start": 10.74,
+      "end": 10.98,
+      "probability": 0.9943761825561523
+    },
+    {
+      "word": " different",
+      "tokens": [
+        1180
+      ],
+      "start": 10.98,
+      "end": 11.24,
+      "probability": 0.9979332685470581
+    },
+    {
+      "word": " shipyard.",
+      "tokens": [
+        4074,
+        9413,
+        13
+      ],
+      "start": 11.24,
+      "end": 11.78,
+      "probability": 0.9859058260917664
+    },
+    {
+      "word": " The",
+      "tokens": [
+        383
+      ],
+      "start": 13.0,
+      "end": 13.08,
+      "probability": 0.9938189387321472
+    },
+    {
+      "word": " crew",
+      "tokens": [
+        5462
+      ],
+      "start": 13.08,
+      "end": 13.3,
+      "probability": 0.9987336993217468
+    },
+    {
+      "word": " at",
+      "tokens": [
+        379
+      ],
+      "start": 13.3,
+      "end": 13.44,
+      "probability": 0.9858402013778687
+    },
+    {
+      "word": " our",
+      "tokens": [
+        674
+      ],
+      "start": 13.44,
+      "end": 13.54,
+      "probability": 0.9943812489509583
+    },
+    {
+      "word": " repaired",
+      "tokens": [
+        27457
+      ],
+      "start": 13.54,
+      "end": 13.92,
+      "probability": 0.95624178647995
+    },
+    {
+      "word": " outer",
+      "tokens": [
+        12076
+      ],
+      "start": 13.92,
+      "end": 14.18,
+      "probability": 0.9419906139373779
+    },
+    {
+      "word": " ring",
+      "tokens": [
+        5858
+      ],
+      "start": 14.18,
+      "end": 14.5,
+      "probability": 0.9809391498565674
+    },
+    {
+      "word": " recognized",
+      "tokens": [
+        8018
+      ],
+      "start": 14.5,
+      "end": 15.08,
+      "probability": 0.9149108529090881
+    },
+    {
+      "word": " a",
+      "tokens": [
+        257
+      ],
+      "start": 15.08,
+      "end": 15.34,
+      "probability": 0.9900572896003723
+    },
+    {
+      "word": " serial",
+      "tokens": [
+        11389
+      ],
+      "start": 15.34,
+      "end": 15.68,
+      "probability": 0.9833818674087524
+    },
+    {
+      "word": " mark",
+      "tokens": [
+        1317
+      ],
+      "start": 15.68,
+      "end": 15.98,
+      "probability": 0.9965624213218689
+    },
+    {
+      "word": " under",
+      "tokens": [
+        739
+      ],
+      "start": 15.98,
+      "end": 16.18,
+      "probability": 0.9906662106513977
+    },
+    {
+      "word": " the",
+      "tokens": [
+        262
+      ],
+      "start": 16.18,
+      "end": 16.34,
+      "probability": 0.9933023452758789
+    },
+    {
+      "word": " new",
+      "tokens": [
+        649
+      ],
+      "start": 16.34,
+      "end": 16.5,
+      "probability": 0.9975786805152893
+    },
+    {
+      "word": " labels.",
+      "tokens": [
+        14722,
+        13
+      ],
+      "start": 16.5,
+      "end": 16.8,
+      "probability": 0.9976535439491272
+    }
+  ],
+  "punctuationPolicy": "Official cached merge_punctuations append-period only; lexical word time values unchanged",
+  "punctuationFunctionSha256": "ee2fe61bcc4b5334adec127c455990dc194fcacdfa100e377ccf15e1113fbd36",
+  "absoluteWords": [
+    {
+      "expected": "The",
+      "start": 164.8,
+      "end": 166.0,
+      "probability": 0.8176177740097046,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "stations",
+      "start": 166.0,
+      "end": 166.34,
+      "probability": 0.8841313123703003,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "agreed",
+      "start": 166.34,
+      "end": 166.72,
+      "probability": 0.9239329695701599,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "to",
+      "start": 166.72,
+      "end": 167.0,
+      "probability": 0.9978529214859009,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "keep",
+      "start": 167.0,
+      "end": 167.16,
+      "probability": 0.9959211349487305,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "the",
+      "start": 167.16,
+      "end": 167.34,
+      "probability": 0.9869893193244934,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "lanes",
+      "start": 167.34,
+      "end": 167.56,
+      "probability": 0.9950076341629028,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "open",
+      "start": 167.56,
+      "end": 167.86,
+      "probability": 0.9901612997055054,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "while",
+      "start": 167.86,
+      "end": 168.08,
+      "probability": 0.9458932280540466,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "they",
+      "start": 168.08,
+      "end": 168.2,
+      "probability": 0.9938157796859741,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "work",
+      "start": 168.2,
+      "end": 168.4,
+      "probability": 0.2044965922832489,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "through",
+      "start": 168.4,
+      "end": 168.62,
+      "probability": 0.9862593412399292,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "a",
+      "start": 168.62,
+      "end": 168.74,
+      "probability": 0.9857155680656433,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "genuine",
+      "start": 168.74,
+      "end": 169.12,
+      "probability": 0.9942910671234131,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "disagreement.",
+      "start": 169.12,
+      "end": 169.7,
+      "probability": 0.9968882203102112,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "Their",
+      "start": 171.02,
+      "end": 171.1,
+      "probability": 0.9527078866958618,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "inspectors",
+      "start": 171.1,
+      "end": 171.5,
+      "probability": 0.9763073921203613,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "found",
+      "start": 171.5,
+      "end": 171.96,
+      "probability": 0.998802900314331,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "shadow",
+      "start": 171.96,
+      "end": 172.28,
+      "probability": 0.8169083595275879,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "shipments",
+      "start": 172.28,
+      "end": 172.62,
+      "probability": 0.9943373799324036,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "marked",
+      "start": 172.62,
+      "end": 173.02,
+      "probability": 0.9961804151535034,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "as",
+      "start": 173.02,
+      "end": 173.24,
+      "probability": 0.997310996055603,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "relief",
+      "start": 173.24,
+      "end": 173.48,
+      "probability": 0.973257303237915,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "stock.",
+      "start": 173.48,
+      "end": 173.88,
+      "probability": 0.9906936287879944,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "Every",
+      "start": 174.86,
+      "end": 175.04,
+      "probability": 0.08041463047266006,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "one",
+      "start": 175.04,
+      "end": 175.28,
+      "probability": 0.9838347434997559,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "lists",
+      "start": 175.28,
+      "end": 175.54,
+      "probability": 0.9926306009292603,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "a",
+      "start": 175.54,
+      "end": 175.78,
+      "probability": 0.9943761825561523,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "different",
+      "start": 175.78,
+      "end": 176.04,
+      "probability": 0.9979332685470581,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "shipyard.",
+      "start": 176.04,
+      "end": 176.58,
+      "probability": 0.9859058260917664,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "The",
+      "start": 177.8,
+      "end": 177.88,
+      "probability": 0.9938189387321472,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "crew",
+      "start": 177.88,
+      "end": 178.1,
+      "probability": 0.9987336993217468,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "at",
+      "start": 178.1,
+      "end": 178.24,
+      "probability": 0.9858402013778687,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "our",
+      "start": 178.24,
+      "end": 178.34,
+      "probability": 0.9943812489509583,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "repaired",
+      "start": 178.34,
+      "end": 178.72,
+      "probability": 0.95624178647995,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "outer",
+      "start": 178.72,
+      "end": 178.98,
+      "probability": 0.9419906139373779,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "ring",
+      "start": 178.98,
+      "end": 179.3,
+      "probability": 0.9809391498565674,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "recognized",
+      "start": 179.3,
+      "end": 179.88,
+      "probability": 0.9149108529090881,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "a",
+      "start": 179.88,
+      "end": 180.14,
+      "probability": 0.9900572896003723,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "serial",
+      "start": 180.14,
+      "end": 180.48,
+      "probability": 0.9833818674087524,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "mark",
+      "start": 180.48,
+      "end": 180.78,
+      "probability": 0.9965624213218689,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "under",
+      "start": 180.78,
+      "end": 180.98,
+      "probability": 0.9906662106513977,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "the",
+      "start": 180.98,
+      "end": 181.14,
+      "probability": 0.9933023452758789,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "new",
+      "start": 181.14,
+      "end": 181.3,
+      "probability": 0.9975786805152893,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "labels.",
+      "start": 181.3,
+      "end": 181.6,
+      "probability": 0.9976535439491272,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    }
+  ],
+  "apiSourceSha256": "f8ce7e5f8f7fd5c12809de5767fb0d5dd451a17898988268ffb92e088bb012dd",
+  "versions": {
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.3",
+    "numpy": "2.5.5",
+    "av": "19.1.0",
+    "tokenizers": "0.23.3"
+  },
+  "elapsedSeconds": 3.5366334915161133,
+  "humanListeningClaim": false,
+  "spokenTextEqualityClaim": false,
+  "originalRawTranscriptsModified": false,
+  "appliedTargetCandidateWords": [
+    {
+      "expected": "Every",
+      "start": 174.86,
+      "end": 175.04,
+      "probability": 0.08041463047266006,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "one",
+      "start": 175.04,
+      "end": 175.28,
+      "probability": 0.9838347434997559,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "lists",
+      "start": 175.28,
+      "end": 175.54,
+      "probability": 0.9926306009292603,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "a",
+      "start": 175.54,
+      "end": 175.78,
+      "probability": 0.9943761825561523,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "different",
+      "start": 175.78,
+      "end": 176.04,
+      "probability": 0.9979332685470581,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    },
+    {
+      "expected": "shipyard.",
+      "start": 176.04,
+      "end": 176.58,
+      "probability": 0.9859058260917664,
+      "model": "canonical-assisted-ctranslate2-whisper-align",
+      "independentRecognition": false
+    }
+  ],
+  "previousOriginalReachableEndSeconds": 173.88,
+  "followingOriginalEarliestStartSeconds": 177.7,
+  "targetStrictlyInsideContext": true,
+  "targetValidationPassed": true,
+  "onlyTarget6WordsMayBeApplied": true
+}

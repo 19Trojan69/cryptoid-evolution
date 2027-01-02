@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { translate, useLocale, type Locale, type TranslationParams } from "./i18n.ts";
 
 const adminLabels: Record<string, string> = {
@@ -17,5 +18,9 @@ export const adminText = (source: string, params: TranslationParams = {}, locale
 
 export const useAdminLocale = () => {
   const selected = useLocale();
-  return { ...selected, t: (source: string, params?: TranslationParams) => adminText(source, params, selected.locale) };
+  const { locale } = selected;
+  // Owner checks depend on this translator. A render during a pending check
+  // must not invalidate the request and immediately start another one.
+  const t = useCallback((source: string, params?: TranslationParams) => adminText(source, params, locale), [locale]);
+  return { ...selected, t };
 };

@@ -1,0 +1,48 @@
+{
+  "source": {
+    "filename": "Block 03 - Level 10-14 - Slates 027-041.mp3",
+    "sha256": "96c06fd76065e852900137bf4d2dbc373c9af8ec5e02d3fe01d7037096f5b6f1",
+    "sampleRate": 48000,
+    "channels": 2,
+    "decodedSamples": 13305600,
+    "decodedDurationSeconds": 277.2,
+    "metadataLyricsMatchesCanonicalWhitespaceNormalized": true,
+    "runtimeCanonicalTextMatchesWordForWord": true,
+    "libraryFileId": "libfile_fde3_f-9d2c16098ca8819182eeff45e71591da_e76b4b11a1a88191b2113517a34693a1"
+  },
+  "recognition": {
+    "models": {
+      "small.en": {
+        "repo": "Systran/faster-whisper-small.en",
+        "revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f"
+      },
+      "base.en": {
+        "repo": "Systran/faster-whisper-base.en",
+        "revision": "3d3d5dee26484f91867d81cb899cfcf72b96be6c"
+      },
+      "medium.en": {
+        "repo": "Systran/faster-whisper-medium.en",
+        "revision": "a29b04bd15381511a9af671baec01072039215e3"
+      }
+    },
+    "device": "cpu",
+    "computeType": "int8",
+    "beamSize": 5,
+    "language": "en",
+    "wordTimestamps": true,
+    "fullDecodeInitialPrompt": "Thalverik. Skorveth. Azhrel. Dornavik. Velkrath.",
+    "fullScriptPromptUsed": false,
+    "focusedDecodesPromptUsed": false,
+    "exception": "One internal missing article has a separately marked canonical acoustic DTW timing estimate; this is not independent word recognition."
+  },
+  "canonicalAlignment": {
+    "filename": "alignment.json",
+    "sha256": "bff9d1aabfaa8d0f18268b3b163ba2f5dceb72a8adfb4e4f129a21b7aeb788dd",
+    "wordCount": 629,
+    "sceneCount": 15,
+    "positiveDurations": true,
+    "monotonicWithinScenes": true,
+    "estimatedInternalWordCount": 1
+  },
+  "acceptanceLimit": "Automatic recognition evidence only. No auditory acceptance or guaranteed word-for-word pronunciation claimed. All source audio and supplied canonical text preserved."
+}

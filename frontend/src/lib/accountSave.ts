@@ -38,10 +38,22 @@ export async function retrySave<T>(request: () => Promise<T>, options: { retryIn
 export function createSaveQueue(uid: string) {
   const key = `cryptoid_save_outbox_v1_${shipSaveNetwork}_${uid}`;
   let entries: PendingSave[] = [];
-  try { const parsed = JSON.parse(localStorage.getItem(key) || "[]"); if (Array.isArray(parsed)) entries = parsed.filter(e => ["/rewards/event", "/leaderboard/score", "/progress/checkpoint"].includes(e.path) && typeof e.body?.runId === "string"); } catch { /* Preserve malformed backup separately; never grant its data. */ }
+  // An unreadable queue is not an empty queue. Let the existing loadout
+  // retry path reopen it before accepting any new entries for this pilot.
+  const stored = localStorage.getItem(key);
+  let malformed: string | null = null;
+  if (stored != null) {
+    try {
+      const parsed: unknown = JSON.parse(stored);
+      if (!Array.isArray(parsed) || !parsed.every(entry =>
+        ["/rewards/event", "/leaderboard/score", "/progress/checkpoint"].includes(entry?.path)
+        && typeof entry?.body?.runId === "string")) throw Error("Unreadable save queue");
+      entries = parsed;
+    } catch { malformed = stored; }
+  }
   let inflight: Promise<void> | null = null;
   let uploading: PendingSave | null = null;
-  let durable = true;
+  let durable = malformed === null;
   const persist = () => { try { localStorage.setItem(key, JSON.stringify(entries)); } catch { durable = false; }
     sessionDiagnostic('queue', { operation: 'persist', depth: entries.length, success: durable }); };
   const drain = (): Promise<void> => {
@@ -58,10 +70,17 @@ export function createSaveQueue(uid: string) {
     return inflight;
   };
   return {
-    enqueue(entry: PendingSave) { appendPendingSave(entries, entry, uploading); persist();
+    enqueue(entry: PendingSave) {
+      if (malformed !== null) return Promise.reject(Error("Unreadable save queue"));
+      appendPendingSave(entries, entry, uploading); persist();
       sessionDiagnostic('queue', { operation: 'enqueue', depth: entries.length }); return drain(); },
     drain,
     get durable() { return durable; },
+    hasDurableScore() {
+      if (!durable || !entries.some(entry => entry.path === "/leaderboard/score")) return false;
+      try { return localStorage.getItem(key) === JSON.stringify(entries); }
+      catch { return false; }
+    },
     hasDurableReward(runId: string, stage: number, expected: Pick<Snapshot, "score" | "shards" | "hearts">) {
       if (!durable) return false;
       try {
@@ -71,6 +90,7 @@ export function createSaveQueue(uid: string) {
       } catch { return false; }
     },
     async recover() {
+      if (malformed !== null) throw Error("Unreadable save queue");
       sessionDiagnostic('queue', { operation: 'recover', depth: entries.length });
       // A pause-menu exit may occur while the current block is still uploading.
       // Let it finish before choosing the first pending run to recover.
@@ -97,7 +117,21 @@ export function createSaveQueue(uid: string) {
       }
       await drain();
     },
-    archive() { try { localStorage.setItem(`${key}_unconfirmed`, JSON.stringify(entries)); } catch { durable = false; } entries = []; persist();
-      sessionDiagnostic('queue', { operation: 'archive', depth: entries.length }); },
+    archive() {
+      const backup = malformed ?? JSON.stringify(entries);
+      try {
+        const archiveKey = `${key}_unconfirmed`;
+        const prior = localStorage.getItem(archiveKey);
+        const destination = prior == null || prior === backup ? archiveKey : `${archiveKey}_${Date.now()}`;
+        localStorage.setItem(destination, backup);
+        if (localStorage.getItem(destination) !== backup) return false;
+        localStorage.setItem(key, "[]");
+      } catch { return false; }
+      entries = [];
+      malformed = null;
+      durable = true;
+      sessionDiagnostic('queue', { operation: 'archive', depth: entries.length });
+      return true;
+    },
   };
 }

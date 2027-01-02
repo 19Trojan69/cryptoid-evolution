@@ -1,0 +1,7 @@
+{
+  "flatAlias": "alignment.json",
+  "canonicalSource": "alignment/alignment.json",
+  "byteIdentical": true,
+  "sha256": "cf80e83ff38530e6151a492e545be2d6da381917baba5b6bd0bb0ca37836fdea",
+  "reason": "Existing frontend sequence verifier reads flat Block docs alignment.json; this alias preserves the exact measured alignment."
+}

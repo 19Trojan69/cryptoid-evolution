@@ -1,0 +1,422 @@
+{
+  "sourceSha256": "988940ab959945f2bca6fad385777649a6e488487df0508bc782b0095c48f923",
+  "sceneCount": 15,
+  "wordCount": 634,
+  "groupCount": 72,
+  "canonicalSnapshotSha256": "6821df960221b4ef9cffbfbca0233124fbcd82e4da68fddd5c5145d679e2abc9",
+  "transcriptSha256": {
+    "small.en": "b1cae26e29c87f8b57ff1a12535170faf9e0a4c79f00ed4eb1544feb873377d6",
+    "base.en": "09c8618207723adbd127630432330b92dc76f89380cb305524967cda04dc48e8"
+  },
+  "blockedGroups": [
+    {
+      "canonicalGroup": [
+        {
+          "expected": "A",
+          "scene": "level-38",
+          "slate": 111,
+          "level": 38,
+          "kind": "briefing",
+          "groupIndex": 0
+        },
+        {
+          "expected": "supply",
+          "scene": "level-38",
+          "slate": 111,
+          "level": 38,
+          "kind": "briefing",
+          "groupIndex": 0
+        },
+        {
+          "expected": "operator",
+          "scene": "level-38",
+          "slate": 111,
+          "level": 38,
+          "kind": "briefing",
+          "groupIndex": 0
+        },
+        {
+          "expected": "sent",
+          "scene": "level-38",
+          "slate": 111,
+          "level": 38,
+          "kind": "briefing",
+          "groupIndex": 0
+        },
+        {
+          "expected": "us",
+          "scene": "level-38",
+          "slate": 111,
+          "level": 38,
+          "kind": "briefing",
+          "groupIndex": 0
+        },
+        {
+          "expected": "a",
+          "scene": "level-38",
+          "slate": 111,
+          "level": 38,
+          "kind": "briefing",
+          "groupIndex": 0
+        },
+        {
+          "expected": "live",
+          "scene": "level-38",
+          "slate": 111,
+          "level": 38,
+          "kind": "briefing",
+          "groupIndex": 0
+        },
+        {
+          "expected": "view",
+          "scene": "level-38",
+          "slate": 111,
+          "level": 38,
+          "kind": "briefing",
+          "groupIndex": 0
+        },
+        {
+          "expected": "of",
+          "scene": "level-38",
+          "slate": 111,
+          "level": 38,
+          "kind": "briefing",
+          "groupIndex": 0
+        },
+        {
+          "expected": "her",
+          "scene": "level-38",
+          "slate": 111,
+          "level": 38,
+          "kind": "briefing",
+          "groupIndex": 0
+        },
+        {
+          "expected": "queue.",
+          "scene": "level-38",
+          "slate": 111,
+          "level": 38,
+          "kind": "briefing",
+          "groupIndex": 0
+        }
+      ],
+      "modelMappings": {
+        "small.en": [
+          {
+            "expected": "A",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "small.en",
+            "mapping": "equal",
+            "word": "A",
+            "start": 163.32,
+            "end": 163.32,
+            "probability": 0.9092827439308167
+          },
+          {
+            "expected": "supply",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "small.en",
+            "mapping": "equal",
+            "word": "supply",
+            "start": 163.32,
+            "end": 163.68,
+            "probability": 0.9700297713279724
+          },
+          {
+            "expected": "operator",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "small.en",
+            "mapping": "equal",
+            "word": "operator",
+            "start": 163.68,
+            "end": 164.12,
+            "probability": 0.9871189594268799
+          },
+          {
+            "expected": "sent",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "small.en",
+            "mapping": "equal",
+            "word": "sent",
+            "start": 164.12,
+            "end": 164.4,
+            "probability": 0.9870970249176025
+          },
+          {
+            "expected": "us",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "small.en",
+            "mapping": "equal",
+            "word": "us",
+            "start": 164.4,
+            "end": 164.58,
+            "probability": 0.9850856065750122
+          },
+          {
+            "expected": "a",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "small.en",
+            "mapping": "equal",
+            "word": "a",
+            "start": 164.58,
+            "end": 164.68,
+            "probability": 0.9913171529769897
+          },
+          {
+            "expected": "live",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "small.en",
+            "mapping": "equal",
+            "word": "live",
+            "start": 164.68,
+            "end": 164.88,
+            "probability": 0.9986035227775574
+          },
+          {
+            "expected": "view",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "small.en",
+            "mapping": "equal",
+            "word": "view",
+            "start": 164.88,
+            "end": 165.14,
+            "probability": 0.15881593525409698
+          },
+          {
+            "expected": "of",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "small.en",
+            "mapping": "equal",
+            "word": "of",
+            "start": 165.14,
+            "end": 165.3,
+            "probability": 0.988117516040802
+          },
+          {
+            "expected": "her",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "small.en",
+            "mapping": "equal",
+            "word": "her",
+            "start": 165.3,
+            "end": 165.46,
+            "probability": 0.9688997268676758
+          },
+          {
+            "expected": "queue.",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "small.en",
+            "mapping": "equal",
+            "word": "queue.",
+            "start": 165.46,
+            "end": 165.64,
+            "probability": 0.5743931531906128
+          }
+        ],
+        "base.en": [
+          {
+            "expected": "A",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "base.en",
+            "mapping": "equal",
+            "word": "A",
+            "start": 162.76,
+            "end": 163.28,
+            "probability": 0.6503321528434753
+          },
+          {
+            "expected": "supply",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "base.en",
+            "mapping": "equal",
+            "word": "supply",
+            "start": 163.28,
+            "end": 163.56,
+            "probability": 0.9856953024864197
+          },
+          {
+            "expected": "operator",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "base.en",
+            "mapping": "equal",
+            "word": "operator",
+            "start": 163.56,
+            "end": 163.94,
+            "probability": 0.9742569923400879
+          },
+          {
+            "expected": "sent",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "base.en",
+            "mapping": "equal",
+            "word": "sent",
+            "start": 163.94,
+            "end": 164.34,
+            "probability": 0.8457364439964294
+          },
+          {
+            "expected": "us",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "base.en",
+            "mapping": "equal",
+            "word": "us",
+            "start": 164.34,
+            "end": 164.52,
+            "probability": 0.9738718867301941
+          },
+          {
+            "expected": "a",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "base.en",
+            "mapping": "equal",
+            "word": "a",
+            "start": 164.52,
+            "end": 164.62,
+            "probability": 0.9960606694221497
+          },
+          {
+            "expected": "live",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "base.en",
+            "mapping": "equal",
+            "word": "live",
+            "start": 164.62,
+            "end": 164.8,
+            "probability": 0.9958645105361938
+          },
+          {
+            "expected": "view",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "base.en",
+            "mapping": "equal",
+            "word": "view",
+            "start": 164.8,
+            "end": 165.08,
+            "probability": 0.8609416484832764
+          },
+          {
+            "expected": "of",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "base.en",
+            "mapping": "equal",
+            "word": "of",
+            "start": 165.08,
+            "end": 169.0,
+            "probability": 0.9833148717880249
+          },
+          {
+            "expected": "her",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "base.en",
+            "mapping": "equal",
+            "word": "her",
+            "start": 169.0,
+            "end": 169.02,
+            "probability": 0.9150099158287048
+          },
+          {
+            "expected": "queue.",
+            "scene": "level-38",
+            "slate": 111,
+            "level": 38,
+            "kind": "briefing",
+            "groupIndex": 0,
+            "model": "base.en",
+            "mapping": "unrecognized-canonical",
+            "word": null,
+            "start": null,
+            "end": null,
+            "probability": null
+          }
+        ]
+      }
+    }
+  ],
+  "wordsUnrecognizedByBothModels": [],
+  "alignmentProduced": false,
+  "humanListeningClaim": false
+}

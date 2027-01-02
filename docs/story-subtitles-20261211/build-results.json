@@ -1,0 +1,22 @@
+{
+  "mainnet": {
+    "passedTests": 1186,
+    "failedTestsAfterSetupCorrection": 0,
+    "eslint": "passed",
+    "typeScript": "passed",
+    "localizationReleaseGate": "passed",
+    "localizationTestsPassed": 568,
+    "vite": "passed",
+    "execution": "All build stages; resumed after correcting missing local backend dependencies."
+  },
+  "testnet": {
+    "passedTests": 1160,
+    "failedTestsAfterSetupCorrection": 0,
+    "eslint": "passed",
+    "typeScript": "passed",
+    "localizationReleaseGate": "passed",
+    "localizationTestsPassed": 565,
+    "vite": "passed",
+    "execution": "Complete npm run build, exit 0."
+  }
+}

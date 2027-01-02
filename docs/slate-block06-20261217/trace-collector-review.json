@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "baselineCommit": "c47ad6f3d360aa7def1b46f7efc5dd72f5a1c512",
+  "proposalManifestSha256": "1a894aea859d6d06b616aaab2406ff75b5f221eb5e49fa7d86bd3ac4fef185cf",
+  "reviewInputFreezeSha256": "350a653f8dd2026f3d368080f8743426c2321283271e2181b93f2c9819215a0d",
+  "exactSourcePaths": [
+    "frontend/scripts/localization-browser-locale-diagnostic.mjs",
+    "frontend/scripts/localization-browser-locale-diagnostic.test.mjs",
+    "frontend/scripts/localization-browser-stall-diagnostic.mjs",
+    "frontend/scripts/localization-browser-stall-diagnostic.test.mjs",
+    "frontend/scripts/localization-browser.mjs"
+  ],
+  "reviewedSourceCount": 5,
+  "reviewedProofInputs": 5,
+  "noProductAudioChange": true,
+  "acceptanceGatesUnchanged": true,
+  "selectedProfile": "timeline-32m-8s",
+  "selectedPolicy": {
+    "categories": [
+      "devtools.timeline"
+    ],
+    "bufferKiB": 32768,
+    "flushMs": 8000,
+    "maxTraceBytes": 16777216
+  },
+  "diagnosticFreezeSha256": "148f8851cad7d16471969a231806af7a82767f04ade9868f12ba1d3ce9fb72e9",
+  "sourceReceiptSha256": "6ba50517f567b608de4a3d1b61d44eb83c3bc42974e22f0238c341e55e0e1fe7",
+  "independentActualDiagnosticAcceptanceSha256": "4a8c94d284bc34662622005962208ad430331573cf7b4c685f1767ce78cd695c",
+  "verified": {
+    "all10FrozenInputs": true,
+    "exactFiveC47BaseHashes": true,
+    "nineNativeHelpersByteIdentical": true,
+    "threeFilesByteIdenticalToTestedDiagnosticOverlay": true,
+    "entrypointOnlyUsesReviewedFixedConstantInsteadOfEnv": true,
+    "existingSourceTestOnlyAddsTwoConstantAssertions": true,
+    "legacyUnsetCollectorDefaultsUnchanged": true,
+    "originalLocaleBodyAndNativeAcceptanceGatesUnchanged": true,
+    "rawDiagnosticOriginalZipReceiptAndJobLogHashes": true,
+    "actualNoLossNoErrorsFullSmokeScope": true,
+    "exact34ExistingTestsAndSourcePins": true,
+    "noDiagnosticRunnerLockAllowanceWorkflowOrBranchFlagInMainPatch": true
+  },
+  "tests": {
+    "existingObserverWrapperControlledTests": 34,
+    "passed": 34,
+    "failed": 0,
+    "tapSha256": "1c9ef4cd28cad86963087b14392cefa359a6c75e6cd44dcaccf9876c98085a33",
+    "newSuite": false,
+    "newExecutionByReviewer": false
+  },
+  "actualDiagnostic": {
+    "runId": 50065442934,
+    "sourceCommit": "d080533a16a84523cc6a75d7699e76d7481ec46e",
+    "originalZipSha256": "ae3b659e6692f00be86a69060d12034f7ec480a913162de95df0a35f23eccf8d",
+    "originalReceiptSha256": "14f9d06795bf5575b8a241c5b53586ab0837c3974b686094a01a16fcc3650196",
+    "actualLayouts": 280,
+    "flushElapsedMs": 6056.464330999996,
+    "bufferPeak": 0.39365309476852417,
+    "diagnosticOnly": true,
+    "releaseQualification": false
+  },
+  "finalFull57CollectorQualification": false,
+  "releaseAcceptance": false,
+  "mediaAcceptance": false,
+  "nativeCauseOrProductFixClaim": false,
+  "repositoryMutationByReviewer": false,
+  "providerMutationByReviewer": false,
+  "blockingIssues": []
+}

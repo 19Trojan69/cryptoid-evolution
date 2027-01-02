@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "block": 11,
+  "sourcePath": "/vercel/block11/audio/original.mp3",
+  "sourceFilename": "original.mp3",
+  "originalFilename": "Block 11 - Level 49-50 - Slates 144-149.mp3",
+  "libraryFileId": "libfile_fde3_f-fca9006e29188191a1539e9136e1667a_e76b4b11a1a88191b2113517a34693a1",
+  "sha256": "9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6",
+  "bytes": 3940569,
+  "sampleRate": 48000,
+  "channels": 2,
+  "decodedFrames": 8793600,
+  "decodedFloat32leBytes": 70348800,
+  "decodedFloat32leSha256": "d3bedd9a8ef9974cc7a5d05bc79c2cd5686f96ab7f90361327816e827cc7095f",
+  "durationSeconds": 183.2
+}

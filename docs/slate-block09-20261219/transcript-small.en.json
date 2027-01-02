@@ -1,0 +1,5979 @@
+{
+  "model": "small.en",
+  "repo": "Systran/faster-whisper-small.en",
+  "revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+  "sourceSha256": "b902127fa7936590175f84708eead8afb6d3c968b74ae9f7addce773571b183c",
+  "independent": true,
+  "initialPrompt": null,
+  "hotwords": null,
+  "expectedTextSupplied": false,
+  "canonicalTextProvided": false,
+  "computeType": "int8",
+  "device": "cpu",
+  "cpuThreads": 2,
+  "beamSize": 5,
+  "temperature": 0,
+  "vadFilter": false,
+  "wordTimestamps": true,
+  "language": "en",
+  "task": "transcribe",
+  "conditionOnPreviousText": true,
+  "inputConversion": "PyAV19 direct decode + AudioResampler mono16k s16 converted float32 for recognition only",
+  "versions": {
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.3",
+    "huggingface-hub": "2.8.0",
+    "numpy": "2.5.5",
+    "tokenizers": "0.23.3",
+    "av": "19.1.0",
+    "onnxruntime": "1.32.0"
+  },
+  "info": {
+    "language": "en",
+    "language_probability": 1,
+    "duration": 282.8,
+    "duration_after_vad": 282.8,
+    "all_language_probs": null,
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        357,
+        366,
+        438,
+        532,
+        685,
+        705,
+        796,
+        930,
+        1058,
+        1220,
+        1267,
+        1279,
+        1303,
+        1343,
+        1377,
+        1391,
+        1635,
+        1782,
+        1875,
+        2162,
+        2361,
+        2488,
+        3467,
+        4008,
+        4211,
+        4600,
+        4808,
+        5299,
+        5855,
+        6329,
+        7203,
+        9609,
+        9959,
+        10563,
+        10786,
+        11420,
+        11709,
+        11907,
+        13163,
+        13697,
+        13700,
+        14808,
+        15306,
+        16410,
+        16791,
+        17992,
+        19203,
+        19510,
+        20724,
+        22305,
+        22935,
+        27007,
+        30109,
+        30420,
+        33409,
+        34949,
+        40283,
+        40493,
+        40549,
+        47282,
+        49146,
+        50257,
+        50357,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": true,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  },
+  "segments": [
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 1.7600000000000002,
+      "end": 5.46,
+      "text": " The three stations still have their dispatch receipts.",
+      "tokens": [
+        50363,
+        383,
+        1115,
+        8985,
+        991,
+        423,
+        511,
+        27965,
+        29946,
+        13,
+        50710
+      ],
+      "avg_logprob": -0.2108911259754284,
+      "compression_ratio": 1.568421052631579,
+      "no_speech_prob": 0.5470277070999146,
+      "words": [
+        {
+          "start": 1.7600000000000002,
+          "end": 2.44,
+          "word": " The",
+          "probability": 0.8149874806404114
+        },
+        {
+          "start": 2.44,
+          "end": 2.7,
+          "word": " three",
+          "probability": 0.8821346163749695
+        },
+        {
+          "start": 2.7,
+          "end": 3.18,
+          "word": " stations",
+          "probability": 0.9426122307777405
+        },
+        {
+          "start": 3.18,
+          "end": 4.08,
+          "word": " still",
+          "probability": 0.970026433467865
+        },
+        {
+          "start": 4.08,
+          "end": 4.32,
+          "word": " have",
+          "probability": 0.9888272285461426
+        },
+        {
+          "start": 4.32,
+          "end": 4.52,
+          "word": " their",
+          "probability": 0.9946330785751343
+        },
+        {
+          "start": 4.52,
+          "end": 4.94,
+          "word": " dispatch",
+          "probability": 0.9797202944755554
+        },
+        {
+          "start": 4.94,
+          "end": 5.46,
+          "word": " receipts.",
+          "probability": 0.9963154196739197
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 6.88,
+      "end": 11.82,
+      "text": " Their courier stopped at two favored harbors on schedule and held the other votes until",
+      "tokens": [
+        50710,
+        5334,
+        48934,
+        5025,
+        379,
+        734,
+        19344,
+        3971,
+        32289,
+        319,
+        7269,
+        290,
+        2714,
+        262,
+        584,
+        5690,
+        1566,
+        50955
+      ],
+      "avg_logprob": -0.2108911259754284,
+      "compression_ratio": 1.568421052631579,
+      "no_speech_prob": 0.5470277070999146,
+      "words": [
+        {
+          "start": 6.88,
+          "end": 7.0,
+          "word": " Their",
+          "probability": 0.9634286761283875
+        },
+        {
+          "start": 7.0,
+          "end": 7.34,
+          "word": " courier",
+          "probability": 0.9595072269439697
+        },
+        {
+          "start": 7.34,
+          "end": 7.76,
+          "word": " stopped",
+          "probability": 0.9951395988464355
+        },
+        {
+          "start": 7.76,
+          "end": 7.98,
+          "word": " at",
+          "probability": 0.9887732863426208
+        },
+        {
+          "start": 7.98,
+          "end": 8.2,
+          "word": " two",
+          "probability": 0.9755595326423645
+        },
+        {
+          "start": 8.2,
+          "end": 8.58,
+          "word": " favored",
+          "probability": 0.5945003628730774
+        },
+        {
+          "start": 8.58,
+          "end": 9.0,
+          "word": " harbors",
+          "probability": 0.8984939455986023
+        },
+        {
+          "start": 9.0,
+          "end": 9.24,
+          "word": " on",
+          "probability": 0.9970719814300537
+        },
+        {
+          "start": 9.24,
+          "end": 9.68,
+          "word": " schedule",
+          "probability": 0.9969398975372314
+        },
+        {
+          "start": 9.68,
+          "end": 10.54,
+          "word": " and",
+          "probability": 0.7119085192680359
+        },
+        {
+          "start": 10.54,
+          "end": 10.74,
+          "word": " held",
+          "probability": 0.9989961981773376
+        },
+        {
+          "start": 10.74,
+          "end": 10.9,
+          "word": " the",
+          "probability": 0.9949114918708801
+        },
+        {
+          "start": 10.9,
+          "end": 11.08,
+          "word": " other",
+          "probability": 0.9977827668190002
+        },
+        {
+          "start": 11.08,
+          "end": 11.48,
+          "word": " votes",
+          "probability": 0.9869106411933899
+        },
+        {
+          "start": 11.48,
+          "end": 11.82,
+          "word": " until",
+          "probability": 0.9865320324897766
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 11.82,
+      "end": 12.72,
+      "text": " the session ended.",
+      "tokens": [
+        50955,
+        262,
+        6246,
+        4444,
+        13,
+        51088
+      ],
+      "avg_logprob": -0.2108911259754284,
+      "compression_ratio": 1.568421052631579,
+      "no_speech_prob": 0.5470277070999146,
+      "words": [
+        {
+          "start": 11.82,
+          "end": 12.0,
+          "word": " the",
+          "probability": 0.9973630309104919
+        },
+        {
+          "start": 12.0,
+          "end": 12.28,
+          "word": " session",
+          "probability": 0.9982730150222778
+        },
+        {
+          "start": 12.28,
+          "end": 12.72,
+          "word": " ended.",
+          "probability": 0.9988755583763123
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 14.22,
+      "end": 20.26,
+      "text": " The council has left those seats open, fly to the courier, and keep the missing ballots",
+      "tokens": [
+        51088,
+        383,
+        6745,
+        468,
+        1364,
+        883,
+        8632,
+        1280,
+        11,
+        6129,
+        284,
+        262,
+        48934,
+        11,
+        290,
+        1394,
+        262,
+        4814,
+        20103,
+        51382
+      ],
+      "avg_logprob": -0.2108911259754284,
+      "compression_ratio": 1.568421052631579,
+      "no_speech_prob": 0.5470277070999146,
+      "words": [
+        {
+          "start": 14.22,
+          "end": 14.58,
+          "word": " The",
+          "probability": 0.9939616322517395
+        },
+        {
+          "start": 14.58,
+          "end": 14.82,
+          "word": " council",
+          "probability": 0.904537558555603
+        },
+        {
+          "start": 14.82,
+          "end": 15.14,
+          "word": " has",
+          "probability": 0.9968811273574829
+        },
+        {
+          "start": 15.14,
+          "end": 15.36,
+          "word": " left",
+          "probability": 0.9968723654747009
+        },
+        {
+          "start": 15.36,
+          "end": 15.64,
+          "word": " those",
+          "probability": 0.9962165951728821
+        },
+        {
+          "start": 15.64,
+          "end": 15.9,
+          "word": " seats",
+          "probability": 0.9986752867698669
+        },
+        {
+          "start": 15.9,
+          "end": 16.42,
+          "word": " open,",
+          "probability": 0.9929051995277405
+        },
+        {
+          "start": 17.16,
+          "end": 17.6,
+          "word": " fly",
+          "probability": 0.9930453896522522
+        },
+        {
+          "start": 17.6,
+          "end": 17.82,
+          "word": " to",
+          "probability": 0.9973168969154358
+        },
+        {
+          "start": 17.82,
+          "end": 17.96,
+          "word": " the",
+          "probability": 0.9921979308128357
+        },
+        {
+          "start": 17.96,
+          "end": 18.34,
+          "word": " courier,",
+          "probability": 0.9934991598129272
+        },
+        {
+          "start": 18.92,
+          "end": 19.2,
+          "word": " and",
+          "probability": 0.9978911280632019
+        },
+        {
+          "start": 19.2,
+          "end": 19.4,
+          "word": " keep",
+          "probability": 0.9983817338943481
+        },
+        {
+          "start": 19.4,
+          "end": 19.6,
+          "word": " the",
+          "probability": 0.9980740547180176
+        },
+        {
+          "start": 19.6,
+          "end": 19.9,
+          "word": " missing",
+          "probability": 0.9981845021247864
+        },
+        {
+          "start": 19.9,
+          "end": 20.26,
+          "word": " ballots",
+          "probability": 0.966605544090271
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 5,
+      "seek": 0,
+      "start": 20.26,
+      "end": 20.9,
+      "text": " in range.",
+      "tokens": [
+        51382,
+        287,
+        2837,
+        13,
+        51510
+      ],
+      "avg_logprob": -0.2108911259754284,
+      "compression_ratio": 1.568421052631579,
+      "no_speech_prob": 0.5470277070999146,
+      "words": [
+        {
+          "start": 20.26,
+          "end": 20.54,
+          "word": " in",
+          "probability": 0.9892547130584717
+        },
+        {
+          "start": 20.54,
+          "end": 20.9,
+          "word": " range.",
+          "probability": 0.9965416789054871
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 6,
+      "seek": 0,
+      "start": 22.76,
+      "end": 25.38,
+      "text": " There's Velzar, the ballot gatekeeper.",
+      "tokens": [
+        51510,
+        1318,
+        338,
+        17378,
+        41046,
+        11,
+        262,
+        11100,
+        8946,
+        13884,
+        13,
+        51690
+      ],
+      "avg_logprob": -0.2108911259754284,
+      "compression_ratio": 1.568421052631579,
+      "no_speech_prob": 0.5470277070999146,
+      "words": [
+        {
+          "start": 22.76,
+          "end": 23.06,
+          "word": " There's",
+          "probability": 0.9789945483207703
+        },
+        {
+          "start": 23.06,
+          "end": 23.46,
+          "word": " Velzar,",
+          "probability": 0.5745168626308441
+        },
+        {
+          "start": 24.36,
+          "end": 24.52,
+          "word": " the",
+          "probability": 0.9853496551513672
+        },
+        {
+          "start": 24.52,
+          "end": 24.78,
+          "word": " ballot",
+          "probability": 0.5472185015678406
+        },
+        {
+          "start": 24.78,
+          "end": 25.38,
+          "word": " gatekeeper.",
+          "probability": 0.898109644651413
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 7,
+      "seek": 2538,
+      "start": 25.38,
+      "end": 29.74,
+      "text": " His sealed route once gave every station an equal chance to vote.",
+      "tokens": [
+        50388,
+        2399,
+        15283,
+        6339,
+        1752,
+        2921,
+        790,
+        4429,
+        281,
+        4961,
+        2863,
+        284,
+        3015,
+        13,
+        50613
+      ],
+      "avg_logprob": -0.1613019130848072,
+      "compression_ratio": 1.6272727272727272,
+      "no_speech_prob": 0.037263136357069016,
+      "words": [
+        {
+          "start": 25.38,
+          "end": 26.56,
+          "word": " His",
+          "probability": 0.4606963098049164
+        },
+        {
+          "start": 26.56,
+          "end": 26.88,
+          "word": " sealed",
+          "probability": 0.9885787963867188
+        },
+        {
+          "start": 26.88,
+          "end": 27.22,
+          "word": " route",
+          "probability": 0.9756313562393188
+        },
+        {
+          "start": 27.22,
+          "end": 27.46,
+          "word": " once",
+          "probability": 0.9825035929679871
+        },
+        {
+          "start": 27.46,
+          "end": 27.7,
+          "word": " gave",
+          "probability": 0.9972278475761414
+        },
+        {
+          "start": 27.7,
+          "end": 28.04,
+          "word": " every",
+          "probability": 0.9949971437454224
+        },
+        {
+          "start": 28.04,
+          "end": 28.42,
+          "word": " station",
+          "probability": 0.9949368238449097
+        },
+        {
+          "start": 28.42,
+          "end": 28.66,
+          "word": " an",
+          "probability": 0.9857437014579773
+        },
+        {
+          "start": 28.66,
+          "end": 28.92,
+          "word": " equal",
+          "probability": 0.9990266561508179
+        },
+        {
+          "start": 28.92,
+          "end": 29.24,
+          "word": " chance",
+          "probability": 0.9970856308937073
+        },
+        {
+          "start": 29.24,
+          "end": 29.5,
+          "word": " to",
+          "probability": 0.9988835453987122
+        },
+        {
+          "start": 29.5,
+          "end": 29.74,
+          "word": " vote.",
+          "probability": 0.9987785220146179
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 8,
+      "seek": 2538,
+      "start": 30.8,
+      "end": 33.98,
+      "text": " He now chooses whose ballots arrive before the doors close.",
+      "tokens": [
+        50613,
+        679,
+        783,
+        19769,
+        3025,
+        20103,
+        9240,
+        878,
+        262,
+        8215,
+        1969,
+        13,
+        50813
+      ],
+      "avg_logprob": -0.1613019130848072,
+      "compression_ratio": 1.6272727272727272,
+      "no_speech_prob": 0.037263136357069016,
+      "words": [
+        {
+          "start": 30.8,
+          "end": 30.98,
+          "word": " He",
+          "probability": 0.9881827235221863
+        },
+        {
+          "start": 30.98,
+          "end": 31.18,
+          "word": " now",
+          "probability": 0.9983762502670288
+        },
+        {
+          "start": 31.18,
+          "end": 31.58,
+          "word": " chooses",
+          "probability": 0.998389482498169
+        },
+        {
+          "start": 31.58,
+          "end": 31.88,
+          "word": " whose",
+          "probability": 0.9109570384025574
+        },
+        {
+          "start": 31.88,
+          "end": 32.22,
+          "word": " ballots",
+          "probability": 0.9927570223808289
+        },
+        {
+          "start": 32.22,
+          "end": 32.7,
+          "word": " arrive",
+          "probability": 0.9681026935577393
+        },
+        {
+          "start": 32.7,
+          "end": 33.12,
+          "word": " before",
+          "probability": 0.9977830052375793
+        },
+        {
+          "start": 33.12,
+          "end": 33.3,
+          "word": " the",
+          "probability": 0.998437225818634
+        },
+        {
+          "start": 33.3,
+          "end": 33.58,
+          "word": " doors",
+          "probability": 0.9970893263816833
+        },
+        {
+          "start": 33.58,
+          "end": 33.98,
+          "word": " close.",
+          "probability": 0.9974954128265381
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 9,
+      "seek": 2538,
+      "start": 35.04,
+      "end": 37.62,
+      "text": " The waiting stations can authenticate their own packets.",
+      "tokens": [
+        50813,
+        383,
+        4953,
+        8985,
+        460,
+        8323,
+        5344,
+        511,
+        898,
+        24624,
+        13,
+        51013
+      ],
+      "avg_logprob": -0.1613019130848072,
+      "compression_ratio": 1.6272727272727272,
+      "no_speech_prob": 0.037263136357069016,
+      "words": [
+        {
+          "start": 35.04,
+          "end": 35.2,
+          "word": " The",
+          "probability": 0.996282160282135
+        },
+        {
+          "start": 35.2,
+          "end": 35.4,
+          "word": " waiting",
+          "probability": 0.9933798313140869
+        },
+        {
+          "start": 35.4,
+          "end": 35.86,
+          "word": " stations",
+          "probability": 0.9949677586555481
+        },
+        {
+          "start": 35.86,
+          "end": 36.2,
+          "word": " can",
+          "probability": 0.9989904761314392
+        },
+        {
+          "start": 36.2,
+          "end": 36.78,
+          "word": " authenticate",
+          "probability": 0.9989885687828064
+        },
+        {
+          "start": 36.78,
+          "end": 37.0,
+          "word": " their",
+          "probability": 0.9984439015388489
+        },
+        {
+          "start": 37.0,
+          "end": 37.22,
+          "word": " own",
+          "probability": 0.9979590177536011
+        },
+        {
+          "start": 37.22,
+          "end": 37.62,
+          "word": " packets.",
+          "probability": 0.9952974915504456
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 10,
+      "seek": 2538,
+      "start": 38.64,
+      "end": 41.4,
+      "text": " Stop Velzar so they can send them directly.",
+      "tokens": [
+        51013,
+        13707,
+        17378,
+        41046,
+        523,
+        484,
+        460,
+        3758,
+        606,
+        3264,
+        13,
+        51213
+      ],
+      "avg_logprob": -0.1613019130848072,
+      "compression_ratio": 1.6272727272727272,
+      "no_speech_prob": 0.037263136357069016,
+      "words": [
+        {
+          "start": 38.64,
+          "end": 38.84,
+          "word": " Stop",
+          "probability": 0.9922686219215393
+        },
+        {
+          "start": 38.84,
+          "end": 39.34,
+          "word": " Velzar",
+          "probability": 0.5509873330593109
+        },
+        {
+          "start": 39.34,
+          "end": 40.16,
+          "word": " so",
+          "probability": 0.4452928602695465
+        },
+        {
+          "start": 40.16,
+          "end": 40.3,
+          "word": " they",
+          "probability": 0.9914224743843079
+        },
+        {
+          "start": 40.3,
+          "end": 40.46,
+          "word": " can",
+          "probability": 0.9969398975372314
+        },
+        {
+          "start": 40.46,
+          "end": 40.68,
+          "word": " send",
+          "probability": 0.9988691210746765
+        },
+        {
+          "start": 40.68,
+          "end": 40.9,
+          "word": " them",
+          "probability": 0.9985803365707397
+        },
+        {
+          "start": 40.9,
+          "end": 41.4,
+          "word": " directly.",
+          "probability": 0.9990137815475464
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 11,
+      "seek": 2538,
+      "start": 43.12,
+      "end": 46.96,
+      "text": " The council reopened the vote and read every station's name aloud.",
+      "tokens": [
+        51213,
+        383,
+        6745,
+        37415,
+        262,
+        3015,
+        290,
+        1100,
+        790,
+        4429,
+        338,
+        1438,
+        32227,
+        13,
+        51463
+      ],
+      "avg_logprob": -0.1613019130848072,
+      "compression_ratio": 1.6272727272727272,
+      "no_speech_prob": 0.037263136357069016,
+      "words": [
+        {
+          "start": 43.12,
+          "end": 43.56,
+          "word": " The",
+          "probability": 0.9947303533554077
+        },
+        {
+          "start": 43.56,
+          "end": 43.8,
+          "word": " council",
+          "probability": 0.7816069722175598
+        },
+        {
+          "start": 43.8,
+          "end": 44.3,
+          "word": " reopened",
+          "probability": 0.8490219712257385
+        },
+        {
+          "start": 44.3,
+          "end": 44.56,
+          "word": " the",
+          "probability": 0.9982559084892273
+        },
+        {
+          "start": 44.56,
+          "end": 44.8,
+          "word": " vote",
+          "probability": 0.9933910369873047
+        },
+        {
+          "start": 44.8,
+          "end": 45.32,
+          "word": " and",
+          "probability": 0.9326058626174927
+        },
+        {
+          "start": 45.32,
+          "end": 45.52,
+          "word": " read",
+          "probability": 0.9980114698410034
+        },
+        {
+          "start": 45.52,
+          "end": 45.8,
+          "word": " every",
+          "probability": 0.9980608820915222
+        },
+        {
+          "start": 45.8,
+          "end": 46.38,
+          "word": " station's",
+          "probability": 0.9839300513267517
+        },
+        {
+          "start": 46.38,
+          "end": 46.52,
+          "word": " name",
+          "probability": 0.9986215829849243
+        },
+        {
+          "start": 46.52,
+          "end": 46.96,
+          "word": " aloud.",
+          "probability": 0.8797825574874878
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 12,
+      "seek": 2538,
+      "start": 48.14,
+      "end": 51.44,
+      "text": " The representatives requested the original ballots for an audit.",
+      "tokens": [
+        51463,
+        383,
+        10826,
+        9167,
+        262,
+        2656,
+        20103,
+        329,
+        281,
+        14984,
+        13,
+        51713
+      ],
+      "avg_logprob": -0.1613019130848072,
+      "compression_ratio": 1.6272727272727272,
+      "no_speech_prob": 0.037263136357069016,
+      "words": [
+        {
+          "start": 48.14,
+          "end": 48.48,
+          "word": " The",
+          "probability": 0.9972543120384216
+        },
+        {
+          "start": 48.48,
+          "end": 48.9,
+          "word": " representatives",
+          "probability": 0.9785862565040588
+        },
+        {
+          "start": 48.9,
+          "end": 49.66,
+          "word": " requested",
+          "probability": 0.9978413581848145
+        },
+        {
+          "start": 49.66,
+          "end": 49.9,
+          "word": " the",
+          "probability": 0.9989097118377686
+        },
+        {
+          "start": 49.9,
+          "end": 50.32,
+          "word": " original",
+          "probability": 0.9988040924072266
+        },
+        {
+          "start": 50.32,
+          "end": 50.74,
+          "word": " ballots",
+          "probability": 0.9948571920394897
+        },
+        {
+          "start": 50.74,
+          "end": 51.04,
+          "word": " for",
+          "probability": 0.9989404082298279
+        },
+        {
+          "start": 51.04,
+          "end": 51.2,
+          "word": " an",
+          "probability": 0.9990203380584717
+        },
+        {
+          "start": 51.2,
+          "end": 51.44,
+          "word": " audit.",
+          "probability": 0.9931673407554626
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 13,
+      "seek": 5144,
+      "start": 52.26,
+      "end": 57.02,
+      "text": " The storage network says those packets exist and won't deliver a single one.",
+      "tokens": [
+        50413,
+        383,
+        6143,
+        3127,
+        1139,
+        883,
+        24624,
+        2152,
+        290,
+        1839,
+        470,
+        5203,
+        257,
+        2060,
+        530,
+        13,
+        50663
+      ],
+      "avg_logprob": -0.04841221471954333,
+      "compression_ratio": 1.6292682926829267,
+      "no_speech_prob": 0.0168220903724432,
+      "words": [
+        {
+          "start": 52.26,
+          "end": 52.9,
+          "word": " The",
+          "probability": 0.8342751860618591
+        },
+        {
+          "start": 52.9,
+          "end": 53.3,
+          "word": " storage",
+          "probability": 0.9490187168121338
+        },
+        {
+          "start": 53.3,
+          "end": 53.7,
+          "word": " network",
+          "probability": 0.9924317598342896
+        },
+        {
+          "start": 53.7,
+          "end": 54.06,
+          "word": " says",
+          "probability": 0.9955022931098938
+        },
+        {
+          "start": 54.06,
+          "end": 54.38,
+          "word": " those",
+          "probability": 0.9774069786071777
+        },
+        {
+          "start": 54.38,
+          "end": 54.78,
+          "word": " packets",
+          "probability": 0.9932685494422913
+        },
+        {
+          "start": 54.78,
+          "end": 55.26,
+          "word": " exist",
+          "probability": 0.9898821711540222
+        },
+        {
+          "start": 55.26,
+          "end": 55.58,
+          "word": " and",
+          "probability": 0.9589422345161438
+        },
+        {
+          "start": 55.58,
+          "end": 55.84,
+          "word": " won't",
+          "probability": 0.9943935573101044
+        },
+        {
+          "start": 55.84,
+          "end": 56.1,
+          "word": " deliver",
+          "probability": 0.9977338314056396
+        },
+        {
+          "start": 56.1,
+          "end": 56.38,
+          "word": " a",
+          "probability": 0.9963809847831726
+        },
+        {
+          "start": 56.38,
+          "end": 56.58,
+          "word": " single",
+          "probability": 0.9996337890625
+        },
+        {
+          "start": 56.58,
+          "end": 57.02,
+          "word": " one.",
+          "probability": 0.9979206919670105
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 14,
+      "seek": 5144,
+      "start": 58.14,
+      "end": 61.1,
+      "text": " The council is asking for a working route into the archive.",
+      "tokens": [
+        50663,
+        383,
+        6745,
+        318,
+        4737,
+        329,
+        257,
+        1762,
+        6339,
+        656,
+        262,
+        15424,
+        13,
+        50913
+      ],
+      "avg_logprob": -0.04841221471954333,
+      "compression_ratio": 1.6292682926829267,
+      "no_speech_prob": 0.0168220903724432,
+      "words": [
+        {
+          "start": 58.14,
+          "end": 58.32,
+          "word": " The",
+          "probability": 0.9928170442581177
+        },
+        {
+          "start": 58.32,
+          "end": 58.5,
+          "word": " council",
+          "probability": 0.5030790567398071
+        },
+        {
+          "start": 58.5,
+          "end": 58.84,
+          "word": " is",
+          "probability": 0.997613787651062
+        },
+        {
+          "start": 58.84,
+          "end": 59.14,
+          "word": " asking",
+          "probability": 0.9988116025924683
+        },
+        {
+          "start": 59.14,
+          "end": 59.44,
+          "word": " for",
+          "probability": 0.997779905796051
+        },
+        {
+          "start": 59.44,
+          "end": 59.5,
+          "word": " a",
+          "probability": 0.9489303827285767
+        },
+        {
+          "start": 59.5,
+          "end": 59.86,
+          "word": " working",
+          "probability": 0.9983431100845337
+        },
+        {
+          "start": 59.86,
+          "end": 60.16,
+          "word": " route",
+          "probability": 0.9917672276496887
+        },
+        {
+          "start": 60.16,
+          "end": 60.5,
+          "word": " into",
+          "probability": 0.9884074330329895
+        },
+        {
+          "start": 60.5,
+          "end": 60.7,
+          "word": " the",
+          "probability": 0.996360719203949
+        },
+        {
+          "start": 60.7,
+          "end": 61.1,
+          "word": " archive.",
+          "probability": 0.931037187576294
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 15,
+      "seek": 5144,
+      "start": 62.72,
+      "end": 65.7,
+      "text": " The council tried three addresses for the ballot packets.",
+      "tokens": [
+        50913,
+        383,
+        6745,
+        3088,
+        1115,
+        9405,
+        329,
+        262,
+        11100,
+        24624,
+        13,
+        51113
+      ],
+      "avg_logprob": -0.04841221471954333,
+      "compression_ratio": 1.6292682926829267,
+      "no_speech_prob": 0.0168220903724432,
+      "words": [
+        {
+          "start": 62.72,
+          "end": 63.12,
+          "word": " The",
+          "probability": 0.9960512518882751
+        },
+        {
+          "start": 63.12,
+          "end": 63.36,
+          "word": " council",
+          "probability": 0.940911054611206
+        },
+        {
+          "start": 63.36,
+          "end": 63.78,
+          "word": " tried",
+          "probability": 0.998027503490448
+        },
+        {
+          "start": 63.78,
+          "end": 64.12,
+          "word": " three",
+          "probability": 0.9440129995346069
+        },
+        {
+          "start": 64.12,
+          "end": 64.52,
+          "word": " addresses",
+          "probability": 0.9974236488342285
+        },
+        {
+          "start": 64.52,
+          "end": 64.82,
+          "word": " for",
+          "probability": 0.9975311160087585
+        },
+        {
+          "start": 64.82,
+          "end": 64.96,
+          "word": " the",
+          "probability": 0.9984257221221924
+        },
+        {
+          "start": 64.96,
+          "end": 65.16,
+          "word": " ballot",
+          "probability": 0.9812480211257935
+        },
+        {
+          "start": 65.16,
+          "end": 65.7,
+          "word": " packets.",
+          "probability": 0.9950443506240845
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 16,
+      "seek": 5144,
+      "start": 66.52,
+      "end": 68.44,
+      "text": " Each confirmed the record was present.",
+      "tokens": [
+        51113,
+        5501,
+        4999,
+        262,
+        1700,
+        373,
+        1944,
+        13,
+        51263
+      ],
+      "avg_logprob": -0.04841221471954333,
+      "compression_ratio": 1.6292682926829267,
+      "no_speech_prob": 0.0168220903724432,
+      "words": [
+        {
+          "start": 66.52,
+          "end": 66.78,
+          "word": " Each",
+          "probability": 0.9950039982795715
+        },
+        {
+          "start": 66.78,
+          "end": 67.32,
+          "word": " confirmed",
+          "probability": 0.9916328191757202
+        },
+        {
+          "start": 67.32,
+          "end": 67.56,
+          "word": " the",
+          "probability": 0.9870166182518005
+        },
+        {
+          "start": 67.56,
+          "end": 67.82,
+          "word": " record",
+          "probability": 0.9989192485809326
+        },
+        {
+          "start": 67.82,
+          "end": 68.02,
+          "word": " was",
+          "probability": 0.9988664388656616
+        },
+        {
+          "start": 68.02,
+          "end": 68.44,
+          "word": " present.",
+          "probability": 0.9989122152328491
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 17,
+      "seek": 5144,
+      "start": 69.6,
+      "end": 71.12,
+      "text": " Every retrieval came back blank.",
+      "tokens": [
+        51263,
+        3887,
+        45069,
+        1625,
+        736,
+        9178,
+        13,
+        51413
+      ],
+      "avg_logprob": -0.04841221471954333,
+      "compression_ratio": 1.6292682926829267,
+      "no_speech_prob": 0.0168220903724432,
+      "words": [
+        {
+          "start": 69.6,
+          "end": 69.8,
+          "word": " Every",
+          "probability": 0.9973184466362
+        },
+        {
+          "start": 69.8,
+          "end": 70.22,
+          "word": " retrieval",
+          "probability": 0.994273841381073
+        },
+        {
+          "start": 70.22,
+          "end": 70.56,
+          "word": " came",
+          "probability": 0.997850775718689
+        },
+        {
+          "start": 70.56,
+          "end": 70.82,
+          "word": " back",
+          "probability": 0.9950920343399048
+        },
+        {
+          "start": 70.82,
+          "end": 71.12,
+          "word": " blank.",
+          "probability": 0.9975506663322449
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 18,
+      "seek": 5144,
+      "start": 72.3,
+      "end": 75.62,
+      "text": " The officers found an old maintenance route to the storage carrier.",
+      "tokens": [
+        51413,
+        383,
+        3790,
+        1043,
+        281,
+        1468,
+        9262,
+        6339,
+        284,
+        262,
+        6143,
+        11920,
+        13,
+        51613
+      ],
+      "avg_logprob": -0.04841221471954333,
+      "compression_ratio": 1.6292682926829267,
+      "no_speech_prob": 0.0168220903724432,
+      "words": [
+        {
+          "start": 72.3,
+          "end": 72.6,
+          "word": " The",
+          "probability": 0.9975173473358154
+        },
+        {
+          "start": 72.6,
+          "end": 72.92,
+          "word": " officers",
+          "probability": 0.9921327233314514
+        },
+        {
+          "start": 72.92,
+          "end": 73.32,
+          "word": " found",
+          "probability": 0.9990929365158081
+        },
+        {
+          "start": 73.32,
+          "end": 73.48,
+          "word": " an",
+          "probability": 0.9959866404533386
+        },
+        {
+          "start": 73.48,
+          "end": 73.66,
+          "word": " old",
+          "probability": 0.9981325268745422
+        },
+        {
+          "start": 73.66,
+          "end": 74.08,
+          "word": " maintenance",
+          "probability": 0.995208203792572
+        },
+        {
+          "start": 74.08,
+          "end": 74.4,
+          "word": " route",
+          "probability": 0.9984129667282104
+        },
+        {
+          "start": 74.4,
+          "end": 74.62,
+          "word": " to",
+          "probability": 0.9981861710548401
+        },
+        {
+          "start": 74.62,
+          "end": 74.76,
+          "word": " the",
+          "probability": 0.9982483386993408
+        },
+        {
+          "start": 74.76,
+          "end": 75.12,
+          "word": " storage",
+          "probability": 0.9964095950126648
+        },
+        {
+          "start": 75.12,
+          "end": 75.62,
+          "word": " carrier.",
+          "probability": 0.9962174296379089
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 19,
+      "seek": 7562,
+      "start": 76.62,
+      "end": 80.26,
+      "text": " Take that route and keep the independent links open.",
+      "tokens": [
+        50413,
+        7214,
+        326,
+        6339,
+        290,
+        1394,
+        262,
+        4795,
+        6117,
+        1280,
+        13,
+        50663
+      ],
+      "avg_logprob": -0.08988952307507049,
+      "compression_ratio": 1.591743119266055,
+      "no_speech_prob": 0.08446212112903595,
+      "words": [
+        {
+          "start": 76.54,
+          "end": 76.86,
+          "word": " Take",
+          "probability": 0.22021162509918213
+        },
+        {
+          "start": 76.86,
+          "end": 77.1,
+          "word": " that",
+          "probability": 0.9666754007339478
+        },
+        {
+          "start": 77.1,
+          "end": 77.38,
+          "word": " route",
+          "probability": 0.9887019395828247
+        },
+        {
+          "start": 77.38,
+          "end": 78.18,
+          "word": " and",
+          "probability": 0.6356855034828186
+        },
+        {
+          "start": 78.18,
+          "end": 78.4,
+          "word": " keep",
+          "probability": 0.9913747906684875
+        },
+        {
+          "start": 78.4,
+          "end": 78.64,
+          "word": " the",
+          "probability": 0.9910392165184021
+        },
+        {
+          "start": 78.64,
+          "end": 79.08,
+          "word": " independent",
+          "probability": 0.958390474319458
+        },
+        {
+          "start": 79.08,
+          "end": 79.5,
+          "word": " links",
+          "probability": 0.996117115020752
+        },
+        {
+          "start": 79.5,
+          "end": 80.26,
+          "word": " open.",
+          "probability": 0.9895087480545044
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 20,
+      "seek": 7562,
+      "start": 82.16,
+      "end": 82.78,
+      "text": " Contact confirmed.",
+      "tokens": [
+        50663,
+        14039,
+        4999,
+        13,
+        50763
+      ],
+      "avg_logprob": -0.08988952307507049,
+      "compression_ratio": 1.591743119266055,
+      "no_speech_prob": 0.08446212112903595,
+      "words": [
+        {
+          "start": 82.16,
+          "end": 82.18,
+          "word": " Contact",
+          "probability": 0.552418053150177
+        },
+        {
+          "start": 82.18,
+          "end": 82.78,
+          "word": " confirmed.",
+          "probability": 0.97789067029953
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 21,
+      "seek": 7562,
+      "start": 83.74,
+      "end": 86.32,
+      "text": " Korthaven, the availability breaker.",
+      "tokens": [
+        50763,
+        509,
+        1506,
+        4005,
+        11,
+        262,
+        11500,
+        46408,
+        13,
+        50963
+      ],
+      "avg_logprob": -0.08988952307507049,
+      "compression_ratio": 1.591743119266055,
+      "no_speech_prob": 0.08446212112903595,
+      "words": [
+        {
+          "start": 83.74,
+          "end": 84.38,
+          "word": " Korthaven,",
+          "probability": 0.5255273083845774
+        },
+        {
+          "start": 85.12,
+          "end": 85.32,
+          "word": " the",
+          "probability": 0.9656166434288025
+        },
+        {
+          "start": 85.32,
+          "end": 85.74,
+          "word": " availability",
+          "probability": 0.9816240668296814
+        },
+        {
+          "start": 85.74,
+          "end": 86.32,
+          "word": " breaker.",
+          "probability": 0.9931695461273193
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 22,
+      "seek": 7562,
+      "start": 87.5,
+      "end": 90.26,
+      "text": " The carrier used to bring copies to any station that asked.",
+      "tokens": [
+        50963,
+        383,
+        11920,
+        973,
+        284,
+        2222,
+        9088,
+        284,
+        597,
+        4429,
+        326,
+        1965,
+        13,
+        51163
+      ],
+      "avg_logprob": -0.08988952307507049,
+      "compression_ratio": 1.591743119266055,
+      "no_speech_prob": 0.08446212112903595,
+      "words": [
+        {
+          "start": 87.5,
+          "end": 87.6,
+          "word": " The",
+          "probability": 0.9789380431175232
+        },
+        {
+          "start": 87.6,
+          "end": 87.92,
+          "word": " carrier",
+          "probability": 0.9297071099281311
+        },
+        {
+          "start": 87.92,
+          "end": 88.18,
+          "word": " used",
+          "probability": 0.995287299156189
+        },
+        {
+          "start": 88.18,
+          "end": 88.38,
+          "word": " to",
+          "probability": 0.9988895058631897
+        },
+        {
+          "start": 88.38,
+          "end": 88.52,
+          "word": " bring",
+          "probability": 0.9986103773117065
+        },
+        {
+          "start": 88.52,
+          "end": 88.94,
+          "word": " copies",
+          "probability": 0.9955008625984192
+        },
+        {
+          "start": 88.94,
+          "end": 89.18,
+          "word": " to",
+          "probability": 0.9985283613204956
+        },
+        {
+          "start": 89.18,
+          "end": 89.36,
+          "word": " any",
+          "probability": 0.9990014433860779
+        },
+        {
+          "start": 89.36,
+          "end": 89.76,
+          "word": " station",
+          "probability": 0.9971717000007629
+        },
+        {
+          "start": 89.76,
+          "end": 89.94,
+          "word": " that",
+          "probability": 0.9943490624427795
+        },
+        {
+          "start": 89.94,
+          "end": 90.26,
+          "word": " asked.",
+          "probability": 0.9960212111473083
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 23,
+      "seek": 7562,
+      "start": 91.62,
+      "end": 94.92,
+      "text": " Now its replies say the evidence exists while the doors stay shut.",
+      "tokens": [
+        51163,
+        2735,
+        663,
+        20616,
+        910,
+        262,
+        2370,
+        7160,
+        981,
+        262,
+        8215,
+        2652,
+        4423,
+        13,
+        51363
+      ],
+      "avg_logprob": -0.08988952307507049,
+      "compression_ratio": 1.591743119266055,
+      "no_speech_prob": 0.08446212112903595,
+      "words": [
+        {
+          "start": 91.62,
+          "end": 91.76,
+          "word": " Now",
+          "probability": 0.99678635597229
+        },
+        {
+          "start": 91.76,
+          "end": 91.92,
+          "word": " its",
+          "probability": 0.7351186275482178
+        },
+        {
+          "start": 91.92,
+          "end": 92.34,
+          "word": " replies",
+          "probability": 0.9791463017463684
+        },
+        {
+          "start": 92.34,
+          "end": 92.64,
+          "word": " say",
+          "probability": 0.9913943409919739
+        },
+        {
+          "start": 92.64,
+          "end": 92.78,
+          "word": " the",
+          "probability": 0.9766188263893127
+        },
+        {
+          "start": 92.78,
+          "end": 93.12,
+          "word": " evidence",
+          "probability": 0.9985766410827637
+        },
+        {
+          "start": 93.12,
+          "end": 93.56,
+          "word": " exists",
+          "probability": 0.9668489694595337
+        },
+        {
+          "start": 93.56,
+          "end": 93.88,
+          "word": " while",
+          "probability": 0.9689934253692627
+        },
+        {
+          "start": 93.88,
+          "end": 94.04,
+          "word": " the",
+          "probability": 0.9982089996337891
+        },
+        {
+          "start": 94.04,
+          "end": 94.28,
+          "word": " doors",
+          "probability": 0.8299419283866882
+        },
+        {
+          "start": 94.28,
+          "end": 94.62,
+          "word": " stay",
+          "probability": 0.9781912565231323
+        },
+        {
+          "start": 94.62,
+          "end": 94.92,
+          "word": " shut.",
+          "probability": 0.9996886253356934
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 24,
+      "seek": 7562,
+      "start": 96.1,
+      "end": 97.74,
+      "text": " The old cache is still inside.",
+      "tokens": [
+        51363,
+        383,
+        1468,
+        12940,
+        318,
+        991,
+        2641,
+        13,
+        51513
+      ],
+      "avg_logprob": -0.08988952307507049,
+      "compression_ratio": 1.591743119266055,
+      "no_speech_prob": 0.08446212112903595,
+      "words": [
+        {
+          "start": 96.1,
+          "end": 96.26,
+          "word": " The",
+          "probability": 0.9952722191810608
+        },
+        {
+          "start": 96.26,
+          "end": 96.5,
+          "word": " old",
+          "probability": 0.9971056580543518
+        },
+        {
+          "start": 96.5,
+          "end": 96.82,
+          "word": " cache",
+          "probability": 0.8559091687202454
+        },
+        {
+          "start": 96.82,
+          "end": 97.04,
+          "word": " is",
+          "probability": 0.998324453830719
+        },
+        {
+          "start": 97.04,
+          "end": 97.28,
+          "word": " still",
+          "probability": 0.9996379613876343
+        },
+        {
+          "start": 97.28,
+          "end": 97.74,
+          "word": " inside.",
+          "probability": 0.9971672892570496
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 25,
+      "seek": 7562,
+      "start": 98.82,
+      "end": 101.08,
+      "text": " Make room for the independent retrieval crews.",
+      "tokens": [
+        51513,
+        6889,
+        2119,
+        329,
+        262,
+        4795,
+        45069,
+        18936,
+        13,
+        51713
+      ],
+      "avg_logprob": -0.08988952307507049,
+      "compression_ratio": 1.591743119266055,
+      "no_speech_prob": 0.08446212112903595,
+      "words": [
+        {
+          "start": 98.82,
+          "end": 99.06,
+          "word": " Make",
+          "probability": 0.997488260269165
+        },
+        {
+          "start": 99.06,
+          "end": 99.34,
+          "word": " room",
+          "probability": 0.997742772102356
+        },
+        {
+          "start": 99.34,
+          "end": 99.64,
+          "word": " for",
+          "probability": 0.9988069534301758
+        },
+        {
+          "start": 99.64,
+          "end": 99.76,
+          "word": " the",
+          "probability": 0.9976375102996826
+        },
+        {
+          "start": 99.76,
+          "end": 100.22,
+          "word": " independent",
+          "probability": 0.9674861431121826
+        },
+        {
+          "start": 100.22,
+          "end": 100.64,
+          "word": " retrieval",
+          "probability": 0.9733320474624634
+        },
+        {
+          "start": 100.64,
+          "end": 101.08,
+          "word": " crews.",
+          "probability": 0.9822220802307129
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 26,
+      "seek": 7562,
+      "start": 102.56,
+      "end": 104.36,
+      "text": " The council can read the ballots.",
+      "tokens": [
+        51713,
+        383,
+        6745,
+        460,
+        1100,
+        262,
+        20103,
+        13,
+        51813
+      ],
+      "avg_logprob": -0.08988952307507049,
+      "compression_ratio": 1.591743119266055,
+      "no_speech_prob": 0.08446212112903595,
+      "words": [
+        {
+          "start": 102.56,
+          "end": 103.2,
+          "word": " The",
+          "probability": 0.9956859350204468
+        },
+        {
+          "start": 103.2,
+          "end": 103.4,
+          "word": " council",
+          "probability": 0.7485798001289368
+        },
+        {
+          "start": 103.4,
+          "end": 103.7,
+          "word": " can",
+          "probability": 0.9989676475524902
+        },
+        {
+          "start": 103.7,
+          "end": 103.88,
+          "word": " read",
+          "probability": 0.9994319081306458
+        },
+        {
+          "start": 103.88,
+          "end": 104.04,
+          "word": " the",
+          "probability": 0.9989995360374451
+        },
+        {
+          "start": 104.04,
+          "end": 104.36,
+          "word": " ballots.",
+          "probability": 0.9879513382911682
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 27,
+      "seek": 10436,
+      "start": 104.36,
+      "end": 107.08,
+      "text": " The copies match what the stations kept.",
+      "tokens": [
+        50363,
+        383,
+        9088,
+        2872,
+        644,
+        262,
+        8985,
+        4030,
+        13,
+        50513
+      ],
+      "avg_logprob": -0.04018636503998114,
+      "compression_ratio": 1.6385542168674698,
+      "no_speech_prob": 0.026112612336874008,
+      "words": [
+        {
+          "start": 104.36,
+          "end": 105.32,
+          "word": " The",
+          "probability": 0.2519144117832184
+        },
+        {
+          "start": 105.32,
+          "end": 105.6,
+          "word": " copies",
+          "probability": 0.0022289773914963007
+        },
+        {
+          "start": 105.6,
+          "end": 105.94,
+          "word": " match",
+          "probability": 0.8954061269760132
+        },
+        {
+          "start": 105.94,
+          "end": 106.18,
+          "word": " what",
+          "probability": 0.9409236311912537
+        },
+        {
+          "start": 106.18,
+          "end": 106.34,
+          "word": " the",
+          "probability": 0.9944925308227539
+        },
+        {
+          "start": 106.34,
+          "end": 106.7,
+          "word": " stations",
+          "probability": 0.8460001349449158
+        },
+        {
+          "start": 106.7,
+          "end": 107.08,
+          "word": " kept.",
+          "probability": 0.9731911420822144
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 28,
+      "seek": 10436,
+      "start": 108.12,
+      "end": 112.94,
+      "text": " An outer station just lost archive access and received an offer promising immediate recovery.",
+      "tokens": [
+        50513,
+        1052,
+        12076,
+        4429,
+        655,
+        2626,
+        15424,
+        1895,
+        290,
+        2722,
+        281,
+        2897,
+        11781,
+        7103,
+        7628,
+        13,
+        50813
+      ],
+      "avg_logprob": -0.04018636503998114,
+      "compression_ratio": 1.6385542168674698,
+      "no_speech_prob": 0.026112612336874008,
+      "words": [
+        {
+          "start": 108.12,
+          "end": 108.14,
+          "word": " An",
+          "probability": 0.9435239434242249
+        },
+        {
+          "start": 108.14,
+          "end": 108.34,
+          "word": " outer",
+          "probability": 0.9148440957069397
+        },
+        {
+          "start": 108.34,
+          "end": 108.72,
+          "word": " station",
+          "probability": 0.9830238819122314
+        },
+        {
+          "start": 108.72,
+          "end": 109.0,
+          "word": " just",
+          "probability": 0.9926637411117554
+        },
+        {
+          "start": 109.0,
+          "end": 109.34,
+          "word": " lost",
+          "probability": 0.9964753985404968
+        },
+        {
+          "start": 109.34,
+          "end": 109.88,
+          "word": " archive",
+          "probability": 0.9070259928703308
+        },
+        {
+          "start": 109.88,
+          "end": 110.38,
+          "word": " access",
+          "probability": 0.999055802822113
+        },
+        {
+          "start": 110.38,
+          "end": 110.62,
+          "word": " and",
+          "probability": 0.9047116637229919
+        },
+        {
+          "start": 110.62,
+          "end": 110.98,
+          "word": " received",
+          "probability": 0.9947149157524109
+        },
+        {
+          "start": 110.98,
+          "end": 111.22,
+          "word": " an",
+          "probability": 0.9924308657646179
+        },
+        {
+          "start": 111.22,
+          "end": 111.4,
+          "word": " offer",
+          "probability": 0.9962323307991028
+        },
+        {
+          "start": 111.4,
+          "end": 111.96,
+          "word": " promising",
+          "probability": 0.9973155856132507
+        },
+        {
+          "start": 111.96,
+          "end": 112.36,
+          "word": " immediate",
+          "probability": 0.9982353448867798
+        },
+        {
+          "start": 112.36,
+          "end": 112.94,
+          "word": " recovery.",
+          "probability": 0.9981178045272827
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 29,
+      "seek": 10436,
+      "start": 114.22,
+      "end": 116.36,
+      "text": " It asks for every backup key in the harbor.",
+      "tokens": [
+        50813,
+        632,
+        7893,
+        329,
+        790,
+        11559,
+        1994,
+        287,
+        262,
+        25451,
+        13,
+        51013
+      ],
+      "avg_logprob": -0.04018636503998114,
+      "compression_ratio": 1.6385542168674698,
+      "no_speech_prob": 0.026112612336874008,
+      "words": [
+        {
+          "start": 114.22,
+          "end": 114.46,
+          "word": " It",
+          "probability": 0.9906702041625977
+        },
+        {
+          "start": 114.46,
+          "end": 114.7,
+          "word": " asks",
+          "probability": 0.9576433300971985
+        },
+        {
+          "start": 114.7,
+          "end": 114.94,
+          "word": " for",
+          "probability": 0.9972226619720459
+        },
+        {
+          "start": 114.94,
+          "end": 115.18,
+          "word": " every",
+          "probability": 0.9961515069007874
+        },
+        {
+          "start": 115.18,
+          "end": 115.56,
+          "word": " backup",
+          "probability": 0.9449644088745117
+        },
+        {
+          "start": 115.56,
+          "end": 115.88,
+          "word": " key",
+          "probability": 0.9943576455116272
+        },
+        {
+          "start": 115.88,
+          "end": 116.18,
+          "word": " in",
+          "probability": 0.9958343505859375
+        },
+        {
+          "start": 116.18,
+          "end": 116.2,
+          "word": " the",
+          "probability": 0.9869785308837891
+        },
+        {
+          "start": 116.2,
+          "end": 116.36,
+          "word": " harbor.",
+          "probability": 0.9057203531265259
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 30,
+      "seek": 10436,
+      "start": 117.46,
+      "end": 119.2,
+      "text": " We've requested a call with its crew.",
+      "tokens": [
+        51013,
+        775,
+        1053,
+        9167,
+        257,
+        869,
+        351,
+        663,
+        5462,
+        13,
+        51163
+      ],
+      "avg_logprob": -0.04018636503998114,
+      "compression_ratio": 1.6385542168674698,
+      "no_speech_prob": 0.026112612336874008,
+      "words": [
+        {
+          "start": 117.46,
+          "end": 117.74,
+          "word": " We've",
+          "probability": 0.974254697561264
+        },
+        {
+          "start": 117.74,
+          "end": 118.06,
+          "word": " requested",
+          "probability": 0.9968888163566589
+        },
+        {
+          "start": 118.06,
+          "end": 118.32,
+          "word": " a",
+          "probability": 0.9981968998908997
+        },
+        {
+          "start": 118.32,
+          "end": 118.54,
+          "word": " call",
+          "probability": 0.9994456171989441
+        },
+        {
+          "start": 118.54,
+          "end": 118.76,
+          "word": " with",
+          "probability": 0.9980791807174683
+        },
+        {
+          "start": 118.76,
+          "end": 118.94,
+          "word": " its",
+          "probability": 0.9746915698051453
+        },
+        {
+          "start": 118.94,
+          "end": 119.2,
+          "word": " crew.",
+          "probability": 0.9979197382926941
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 31,
+      "seek": 10436,
+      "start": 120.88,
+      "end": 123.86,
+      "text": " The outer station's chief was about to send her backup keys.",
+      "tokens": [
+        51163,
+        383,
+        12076,
+        4429,
+        338,
+        4039,
+        373,
+        546,
+        284,
+        3758,
+        607,
+        11559,
+        8251,
+        13,
+        51363
+      ],
+      "avg_logprob": -0.04018636503998114,
+      "compression_ratio": 1.6385542168674698,
+      "no_speech_prob": 0.026112612336874008,
+      "words": [
+        {
+          "start": 120.88,
+          "end": 121.22,
+          "word": " The",
+          "probability": 0.9915881752967834
+        },
+        {
+          "start": 121.22,
+          "end": 121.42,
+          "word": " outer",
+          "probability": 0.9109746217727661
+        },
+        {
+          "start": 121.42,
+          "end": 122.0,
+          "word": " station's",
+          "probability": 0.9141809940338135
+        },
+        {
+          "start": 122.0,
+          "end": 122.22,
+          "word": " chief",
+          "probability": 0.9153500199317932
+        },
+        {
+          "start": 122.22,
+          "end": 122.44,
+          "word": " was",
+          "probability": 0.9974459409713745
+        },
+        {
+          "start": 122.44,
+          "end": 122.68,
+          "word": " about",
+          "probability": 0.9986985921859741
+        },
+        {
+          "start": 122.68,
+          "end": 122.88,
+          "word": " to",
+          "probability": 0.9977238774299622
+        },
+        {
+          "start": 122.88,
+          "end": 123.04,
+          "word": " send",
+          "probability": 0.9984714388847351
+        },
+        {
+          "start": 123.04,
+          "end": 123.2,
+          "word": " her",
+          "probability": 0.9840298891067505
+        },
+        {
+          "start": 123.2,
+          "end": 123.5,
+          "word": " backup",
+          "probability": 0.9795148372650146
+        },
+        {
+          "start": 123.5,
+          "end": 123.86,
+          "word": " keys.",
+          "probability": 0.9988345503807068
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 32,
+      "seek": 10436,
+      "start": 124.76,
+      "end": 128.62,
+      "text": " She kept them after she heard the offer had reached two other crews with the same failure.",
+      "tokens": [
+        51363,
+        1375,
+        4030,
+        606,
+        706,
+        673,
+        2982,
+        262,
+        2897,
+        550,
+        4251,
+        734,
+        584,
+        18936,
+        351,
+        262,
+        976,
+        5287,
+        13,
+        51613
+      ],
+      "avg_logprob": -0.04018636503998114,
+      "compression_ratio": 1.6385542168674698,
+      "no_speech_prob": 0.026112612336874008,
+      "words": [
+        {
+          "start": 124.76,
+          "end": 124.9,
+          "word": " She",
+          "probability": 0.9960590600967407
+        },
+        {
+          "start": 124.9,
+          "end": 125.08,
+          "word": " kept",
+          "probability": 0.9977949857711792
+        },
+        {
+          "start": 125.08,
+          "end": 125.32,
+          "word": " them",
+          "probability": 0.9948084950447083
+        },
+        {
+          "start": 125.32,
+          "end": 125.54,
+          "word": " after",
+          "probability": 0.9962122440338135
+        },
+        {
+          "start": 125.54,
+          "end": 125.74,
+          "word": " she",
+          "probability": 0.9915452599525452
+        },
+        {
+          "start": 125.74,
+          "end": 125.92,
+          "word": " heard",
+          "probability": 0.9858836531639099
+        },
+        {
+          "start": 125.92,
+          "end": 126.08,
+          "word": " the",
+          "probability": 0.9810246229171753
+        },
+        {
+          "start": 126.08,
+          "end": 126.34,
+          "word": " offer",
+          "probability": 0.9952623844146729
+        },
+        {
+          "start": 126.34,
+          "end": 126.52,
+          "word": " had",
+          "probability": 0.963878333568573
+        },
+        {
+          "start": 126.52,
+          "end": 126.76,
+          "word": " reached",
+          "probability": 0.9973903298377991
+        },
+        {
+          "start": 126.76,
+          "end": 127.04,
+          "word": " two",
+          "probability": 0.9670450091362
+        },
+        {
+          "start": 127.04,
+          "end": 127.26,
+          "word": " other",
+          "probability": 0.9851731061935425
+        },
+        {
+          "start": 127.26,
+          "end": 127.6,
+          "word": " crews",
+          "probability": 0.9958940744400024
+        },
+        {
+          "start": 127.6,
+          "end": 127.8,
+          "word": " with",
+          "probability": 0.9915613532066345
+        },
+        {
+          "start": 127.8,
+          "end": 127.94,
+          "word": " the",
+          "probability": 0.9919712543487549
+        },
+        {
+          "start": 127.94,
+          "end": 128.16,
+          "word": " same",
+          "probability": 0.9997598528862
+        },
+        {
+          "start": 128.16,
+          "end": 128.62,
+          "word": " failure.",
+          "probability": 0.9992215633392334
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 33,
+      "seek": 10436,
+      "start": 129.64,
+      "end": 131.96,
+      "text": " A verified recovery team is on its way.",
+      "tokens": [
+        51613,
+        317,
+        19000,
+        7628,
+        1074,
+        318,
+        319,
+        663,
+        835,
+        13,
+        51763
+      ],
+      "avg_logprob": -0.04018636503998114,
+      "compression_ratio": 1.6385542168674698,
+      "no_speech_prob": 0.026112612336874008,
+      "words": [
+        {
+          "start": 129.64,
+          "end": 129.88,
+          "word": " A",
+          "probability": 0.9722909927368164
+        },
+        {
+          "start": 129.88,
+          "end": 130.28,
+          "word": " verified",
+          "probability": 0.9859376549720764
+        },
+        {
+          "start": 130.28,
+          "end": 130.8,
+          "word": " recovery",
+          "probability": 0.9982779026031494
+        },
+        {
+          "start": 130.8,
+          "end": 131.14,
+          "word": " team",
+          "probability": 0.9989207983016968
+        },
+        {
+          "start": 131.14,
+          "end": 131.3,
+          "word": " is",
+          "probability": 0.9597738981246948
+        },
+        {
+          "start": 131.3,
+          "end": 131.44,
+          "word": " on",
+          "probability": 0.9980574250221252
+        },
+        {
+          "start": 131.44,
+          "end": 131.6,
+          "word": " its",
+          "probability": 0.9795547127723694
+        },
+        {
+          "start": 131.6,
+          "end": 131.96,
+          "word": " way.",
+          "probability": 0.9992194175720215
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 34,
+      "seek": 13196,
+      "start": 132.72,
+      "end": 134.72,
+      "text": " Follow the ship that answered first.",
+      "tokens": [
+        50413,
+        7281,
+        262,
+        4074,
+        326,
+        9373,
+        717,
+        13,
+        50563
+      ],
+      "avg_logprob": -0.05729151454411055,
+      "compression_ratio": 1.6304347826086956,
+      "no_speech_prob": 0.018237842246890068,
+      "words": [
+        {
+          "start": 132.72,
+          "end": 133.28,
+          "word": " Follow",
+          "probability": 0.3959750235080719
+        },
+        {
+          "start": 133.28,
+          "end": 133.52,
+          "word": " the",
+          "probability": 0.9866902828216553
+        },
+        {
+          "start": 133.52,
+          "end": 133.72,
+          "word": " ship",
+          "probability": 0.9810636043548584
+        },
+        {
+          "start": 133.72,
+          "end": 133.94,
+          "word": " that",
+          "probability": 0.9938822984695435
+        },
+        {
+          "start": 133.94,
+          "end": 134.2,
+          "word": " answered",
+          "probability": 0.9951637983322144
+        },
+        {
+          "start": 134.2,
+          "end": 134.72,
+          "word": " first.",
+          "probability": 0.9965623021125793
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 35,
+      "seek": 13196,
+      "start": 136.52,
+      "end": 138.98,
+      "text": " That says Ravel, the recovery imposter.",
+      "tokens": [
+        50563,
+        1320,
+        1139,
+        7567,
+        626,
+        11,
+        262,
+        7628,
+        848,
+        6197,
+        13,
+        50763
+      ],
+      "avg_logprob": -0.05729151454411055,
+      "compression_ratio": 1.6304347826086956,
+      "no_speech_prob": 0.018237842246890068,
+      "words": [
+        {
+          "start": 136.52,
+          "end": 136.54,
+          "word": " That",
+          "probability": 0.9355082511901855
+        },
+        {
+          "start": 136.54,
+          "end": 136.7,
+          "word": " says",
+          "probability": 0.3635364770889282
+        },
+        {
+          "start": 136.7,
+          "end": 137.1,
+          "word": " Ravel,",
+          "probability": 0.6173381954431534
+        },
+        {
+          "start": 137.78,
+          "end": 138.02,
+          "word": " the",
+          "probability": 0.9043151140213013
+        },
+        {
+          "start": 138.02,
+          "end": 138.46,
+          "word": " recovery",
+          "probability": 0.7044237852096558
+        },
+        {
+          "start": 138.46,
+          "end": 138.98,
+          "word": " imposter.",
+          "probability": 0.7371363043785095
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 36,
+      "seek": 13196,
+      "start": 139.84,
+      "end": 142.7,
+      "text": " His old causing belonged to a ship that looked for lost probes.",
+      "tokens": [
+        50763,
+        2399,
+        1468,
+        6666,
+        19611,
+        284,
+        257,
+        4074,
+        326,
+        3114,
+        329,
+        2626,
+        33124,
+        13,
+        50963
+      ],
+      "avg_logprob": -0.05729151454411055,
+      "compression_ratio": 1.6304347826086956,
+      "no_speech_prob": 0.018237842246890068,
+      "words": [
+        {
+          "start": 139.84,
+          "end": 139.94,
+          "word": " His",
+          "probability": 0.9453882575035095
+        },
+        {
+          "start": 139.94,
+          "end": 140.2,
+          "word": " old",
+          "probability": 0.9915485978126526
+        },
+        {
+          "start": 140.2,
+          "end": 140.62,
+          "word": " causing",
+          "probability": 0.9371809959411621
+        },
+        {
+          "start": 140.62,
+          "end": 140.96,
+          "word": " belonged",
+          "probability": 0.8831180930137634
+        },
+        {
+          "start": 140.96,
+          "end": 141.2,
+          "word": " to",
+          "probability": 0.9973161816596985
+        },
+        {
+          "start": 141.2,
+          "end": 141.34,
+          "word": " a",
+          "probability": 0.9883431792259216
+        },
+        {
+          "start": 141.34,
+          "end": 141.56,
+          "word": " ship",
+          "probability": 0.9988786578178406
+        },
+        {
+          "start": 141.56,
+          "end": 141.78,
+          "word": " that",
+          "probability": 0.9918339252471924
+        },
+        {
+          "start": 141.78,
+          "end": 141.92,
+          "word": " looked",
+          "probability": 0.9707659482955933
+        },
+        {
+          "start": 141.92,
+          "end": 142.14,
+          "word": " for",
+          "probability": 0.9980092644691467
+        },
+        {
+          "start": 142.14,
+          "end": 142.36,
+          "word": " lost",
+          "probability": 0.929597795009613
+        },
+        {
+          "start": 142.36,
+          "end": 142.7,
+          "word": " probes.",
+          "probability": 0.9654242396354675
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 37,
+      "seek": 13196,
+      "start": 144.32,
+      "end": 147.74,
+      "text": " Now that name reaches stations just after a loss and asks for their secrets.",
+      "tokens": [
+        50963,
+        2735,
+        326,
+        1438,
+        12229,
+        8985,
+        655,
+        706,
+        257,
+        2994,
+        290,
+        7893,
+        329,
+        511,
+        13141,
+        13,
+        51213
+      ],
+      "avg_logprob": -0.05729151454411055,
+      "compression_ratio": 1.6304347826086956,
+      "no_speech_prob": 0.018237842246890068,
+      "words": [
+        {
+          "start": 144.32,
+          "end": 144.48,
+          "word": " Now",
+          "probability": 0.9813770651817322
+        },
+        {
+          "start": 144.48,
+          "end": 144.62,
+          "word": " that",
+          "probability": 0.8723705410957336
+        },
+        {
+          "start": 144.62,
+          "end": 144.82,
+          "word": " name",
+          "probability": 0.9961286783218384
+        },
+        {
+          "start": 144.82,
+          "end": 145.14,
+          "word": " reaches",
+          "probability": 0.9602436423301697
+        },
+        {
+          "start": 145.14,
+          "end": 145.52,
+          "word": " stations",
+          "probability": 0.9226504564285278
+        },
+        {
+          "start": 145.52,
+          "end": 145.86,
+          "word": " just",
+          "probability": 0.9845101237297058
+        },
+        {
+          "start": 145.86,
+          "end": 146.2,
+          "word": " after",
+          "probability": 0.9988370537757874
+        },
+        {
+          "start": 146.2,
+          "end": 146.36,
+          "word": " a",
+          "probability": 0.9892160892486572
+        },
+        {
+          "start": 146.36,
+          "end": 146.58,
+          "word": " loss",
+          "probability": 0.987631618976593
+        },
+        {
+          "start": 146.58,
+          "end": 146.78,
+          "word": " and",
+          "probability": 0.9406014084815979
+        },
+        {
+          "start": 146.78,
+          "end": 147.0,
+          "word": " asks",
+          "probability": 0.9697384238243103
+        },
+        {
+          "start": 147.0,
+          "end": 147.22,
+          "word": " for",
+          "probability": 0.9971590042114258
+        },
+        {
+          "start": 147.22,
+          "end": 147.36,
+          "word": " their",
+          "probability": 0.9940987825393677
+        },
+        {
+          "start": 147.36,
+          "end": 147.74,
+          "word": " secrets.",
+          "probability": 0.9961951971054077
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 38,
+      "seek": 13196,
+      "start": 148.98,
+      "end": 151.06,
+      "text": " The recovery crews need a safe berth.",
+      "tokens": [
+        51213,
+        383,
+        7628,
+        18936,
+        761,
+        257,
+        3338,
+        45015,
+        13,
+        51363
+      ],
+      "avg_logprob": -0.05729151454411055,
+      "compression_ratio": 1.6304347826086956,
+      "no_speech_prob": 0.018237842246890068,
+      "words": [
+        {
+          "start": 148.98,
+          "end": 149.18,
+          "word": " The",
+          "probability": 0.9892828464508057
+        },
+        {
+          "start": 149.18,
+          "end": 149.56,
+          "word": " recovery",
+          "probability": 0.9799243211746216
+        },
+        {
+          "start": 149.56,
+          "end": 150.0,
+          "word": " crews",
+          "probability": 0.9876402020454407
+        },
+        {
+          "start": 150.0,
+          "end": 150.26,
+          "word": " need",
+          "probability": 0.9899601936340332
+        },
+        {
+          "start": 150.26,
+          "end": 150.44,
+          "word": " a",
+          "probability": 0.9967484474182129
+        },
+        {
+          "start": 150.44,
+          "end": 150.66,
+          "word": " safe",
+          "probability": 0.995786726474762
+        },
+        {
+          "start": 150.66,
+          "end": 151.06,
+          "word": " berth.",
+          "probability": 0.9679990410804749
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 39,
+      "seek": 13196,
+      "start": 151.98,
+      "end": 153.6,
+      "text": " Clear as Ravel from their approach.",
+      "tokens": [
+        51363,
+        11459,
+        355,
+        7567,
+        626,
+        422,
+        511,
+        3164,
+        13,
+        51513
+      ],
+      "avg_logprob": -0.05729151454411055,
+      "compression_ratio": 1.6304347826086956,
+      "no_speech_prob": 0.018237842246890068,
+      "words": [
+        {
+          "start": 151.98,
+          "end": 152.28,
+          "word": " Clear",
+          "probability": 0.9698479771614075
+        },
+        {
+          "start": 152.28,
+          "end": 152.48,
+          "word": " as",
+          "probability": 0.933164656162262
+        },
+        {
+          "start": 152.48,
+          "end": 152.82,
+          "word": " Ravel",
+          "probability": 0.9795359373092651
+        },
+        {
+          "start": 152.82,
+          "end": 153.04,
+          "word": " from",
+          "probability": 0.9578870534896851
+        },
+        {
+          "start": 153.04,
+          "end": 153.2,
+          "word": " their",
+          "probability": 0.9910677075386047
+        },
+        {
+          "start": 153.2,
+          "end": 153.6,
+          "word": " approach.",
+          "probability": 0.998005211353302
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 40,
+      "seek": 13196,
+      "start": 155.02,
+      "end": 157.66,
+      "text": " The real team has restored archive access.",
+      "tokens": [
+        51513,
+        383,
+        1103,
+        1074,
+        468,
+        15032,
+        15424,
+        1895,
+        13,
+        51663
+      ],
+      "avg_logprob": -0.05729151454411055,
+      "compression_ratio": 1.6304347826086956,
+      "no_speech_prob": 0.018237842246890068,
+      "words": [
+        {
+          "start": 155.02,
+          "end": 155.58,
+          "word": " The",
+          "probability": 0.9926539659500122
+        },
+        {
+          "start": 155.58,
+          "end": 155.78,
+          "word": " real",
+          "probability": 0.9792507886886597
+        },
+        {
+          "start": 155.78,
+          "end": 156.16,
+          "word": " team",
+          "probability": 0.9967978596687317
+        },
+        {
+          "start": 156.16,
+          "end": 156.4,
+          "word": " has",
+          "probability": 0.9975983500480652
+        },
+        {
+          "start": 156.4,
+          "end": 156.84,
+          "word": " restored",
+          "probability": 0.9990436434745789
+        },
+        {
+          "start": 156.84,
+          "end": 157.22,
+          "word": " archive",
+          "probability": 0.6387035846710205
+        },
+        {
+          "start": 157.22,
+          "end": 157.66,
+          "word": " access.",
+          "probability": 0.9972690939903259
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 41,
+      "seek": 13196,
+      "start": 158.56,
+      "end": 160.5,
+      "text": " The backup keys stayed with the station.",
+      "tokens": [
+        51663,
+        383,
+        11559,
+        8251,
+        9658,
+        351,
+        262,
+        4429,
+        13,
+        51813
+      ],
+      "avg_logprob": -0.05729151454411055,
+      "compression_ratio": 1.6304347826086956,
+      "no_speech_prob": 0.018237842246890068,
+      "words": [
+        {
+          "start": 158.56,
+          "end": 158.78,
+          "word": " The",
+          "probability": 0.9933666586875916
+        },
+        {
+          "start": 158.78,
+          "end": 159.08,
+          "word": " backup",
+          "probability": 0.9015754461288452
+        },
+        {
+          "start": 159.08,
+          "end": 159.5,
+          "word": " keys",
+          "probability": 0.5127366185188293
+        },
+        {
+          "start": 159.5,
+          "end": 159.84,
+          "word": " stayed",
+          "probability": 0.9847043752670288
+        },
+        {
+          "start": 159.84,
+          "end": 160.02,
+          "word": " with",
+          "probability": 0.9982514977455139
+        },
+        {
+          "start": 160.02,
+          "end": 160.18,
+          "word": " the",
+          "probability": 0.994458794593811
+        },
+        {
+          "start": 160.18,
+          "end": 160.5,
+          "word": " station.",
+          "probability": 0.9901004433631897
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 42,
+      "seek": 16050,
+      "start": 161.16,
+      "end": 166.66,
+      "text": " Its maintenance reports were marked safe while the inspectors were sent across the belt to a demonstration dock.",
+      "tokens": [
+        50413,
+        6363,
+        9262,
+        3136,
+        547,
+        7498,
+        3338,
+        981,
+        262,
+        29136,
+        547,
+        1908,
+        1973,
+        262,
+        10999,
+        284,
+        257,
+        13646,
+        23423,
+        13,
+        50713
+      ],
+      "avg_logprob": -0.058397595584392545,
+      "compression_ratio": 1.8205128205128205,
+      "no_speech_prob": 0.0225363802164793,
+      "words": [
+        {
+          "start": 161.16,
+          "end": 161.76,
+          "word": " Its",
+          "probability": 0.5663459897041321
+        },
+        {
+          "start": 161.76,
+          "end": 162.12,
+          "word": " maintenance",
+          "probability": 0.9885709881782532
+        },
+        {
+          "start": 162.12,
+          "end": 162.6,
+          "word": " reports",
+          "probability": 0.9967196583747864
+        },
+        {
+          "start": 162.6,
+          "end": 162.86,
+          "word": " were",
+          "probability": 0.9875178933143616
+        },
+        {
+          "start": 162.86,
+          "end": 163.12,
+          "word": " marked",
+          "probability": 0.996110737323761
+        },
+        {
+          "start": 163.12,
+          "end": 163.44,
+          "word": " safe",
+          "probability": 0.9351668953895569
+        },
+        {
+          "start": 163.44,
+          "end": 163.7,
+          "word": " while",
+          "probability": 0.9055731296539307
+        },
+        {
+          "start": 163.7,
+          "end": 163.84,
+          "word": " the",
+          "probability": 0.9939371347427368
+        },
+        {
+          "start": 163.84,
+          "end": 164.18,
+          "word": " inspectors",
+          "probability": 0.9536547064781189
+        },
+        {
+          "start": 164.18,
+          "end": 164.5,
+          "word": " were",
+          "probability": 0.9937375783920288
+        },
+        {
+          "start": 164.5,
+          "end": 164.72,
+          "word": " sent",
+          "probability": 0.9989238381385803
+        },
+        {
+          "start": 164.72,
+          "end": 165.0,
+          "word": " across",
+          "probability": 0.9953593611717224
+        },
+        {
+          "start": 165.0,
+          "end": 165.22,
+          "word": " the",
+          "probability": 0.9934178590774536
+        },
+        {
+          "start": 165.22,
+          "end": 165.4,
+          "word": " belt",
+          "probability": 0.9781582355499268
+        },
+        {
+          "start": 165.4,
+          "end": 165.62,
+          "word": " to",
+          "probability": 0.9945003986358643
+        },
+        {
+          "start": 165.62,
+          "end": 165.74,
+          "word": " a",
+          "probability": 0.994600772857666
+        },
+        {
+          "start": 165.74,
+          "end": 166.22,
+          "word": " demonstration",
+          "probability": 0.9912306070327759
+        },
+        {
+          "start": 166.22,
+          "end": 166.66,
+          "word": " dock.",
+          "probability": 0.9955688118934631
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 43,
+      "seek": 16050,
+      "start": 167.5,
+      "end": 170.78,
+      "text": " Their original approach charts came back with the recovered files.",
+      "tokens": [
+        50713,
+        5334,
+        2656,
+        3164,
+        15907,
+        1625,
+        736,
+        351,
+        262,
+        11911,
+        3696,
+        13,
+        50913
+      ],
+      "avg_logprob": -0.058397595584392545,
+      "compression_ratio": 1.8205128205128205,
+      "no_speech_prob": 0.0225363802164793,
+      "words": [
+        {
+          "start": 167.5,
+          "end": 167.94,
+          "word": " Their",
+          "probability": 0.9601699113845825
+        },
+        {
+          "start": 167.94,
+          "end": 168.36,
+          "word": " original",
+          "probability": 0.9934819340705872
+        },
+        {
+          "start": 168.36,
+          "end": 168.78,
+          "word": " approach",
+          "probability": 0.9922630786895752
+        },
+        {
+          "start": 168.78,
+          "end": 169.18,
+          "word": " charts",
+          "probability": 0.9939786195755005
+        },
+        {
+          "start": 169.18,
+          "end": 169.4,
+          "word": " came",
+          "probability": 0.9971849322319031
+        },
+        {
+          "start": 169.4,
+          "end": 169.66,
+          "word": " back",
+          "probability": 0.9982213377952576
+        },
+        {
+          "start": 169.66,
+          "end": 169.82,
+          "word": " with",
+          "probability": 0.9953808784484863
+        },
+        {
+          "start": 169.82,
+          "end": 169.94,
+          "word": " the",
+          "probability": 0.980560302734375
+        },
+        {
+          "start": 169.94,
+          "end": 170.28,
+          "word": " recovered",
+          "probability": 0.9989203214645386
+        },
+        {
+          "start": 170.28,
+          "end": 170.78,
+          "word": " files.",
+          "probability": 0.9976824522018433
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 44,
+      "seek": 16050,
+      "start": 172.0,
+      "end": 174.16,
+      "text": " The inspectors sent a photo of spotless racks.",
+      "tokens": [
+        50913,
+        383,
+        29136,
+        1908,
+        257,
+        4590,
+        286,
+        4136,
+        1203,
+        39843,
+        13,
+        51063
+      ],
+      "avg_logprob": -0.058397595584392545,
+      "compression_ratio": 1.8205128205128205,
+      "no_speech_prob": 0.0225363802164793,
+      "words": [
+        {
+          "start": 172.0,
+          "end": 172.16,
+          "word": " The",
+          "probability": 0.9937312006950378
+        },
+        {
+          "start": 172.16,
+          "end": 172.48,
+          "word": " inspectors",
+          "probability": 0.8914957046508789
+        },
+        {
+          "start": 172.48,
+          "end": 172.86,
+          "word": " sent",
+          "probability": 0.9755743741989136
+        },
+        {
+          "start": 172.86,
+          "end": 173.0,
+          "word": " a",
+          "probability": 0.9971189498901367
+        },
+        {
+          "start": 173.0,
+          "end": 173.26,
+          "word": " photo",
+          "probability": 0.9985076785087585
+        },
+        {
+          "start": 173.26,
+          "end": 173.48,
+          "word": " of",
+          "probability": 0.9815309047698975
+        },
+        {
+          "start": 173.48,
+          "end": 173.9,
+          "word": " spotless",
+          "probability": 0.8835443258285522
+        },
+        {
+          "start": 173.9,
+          "end": 174.16,
+          "word": " racks.",
+          "probability": 0.4788307845592499
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 45,
+      "seek": 16050,
+      "start": 175.06,
+      "end": 178.36,
+      "text": " The maintenance crew sent a photo of the failing node where they actually work.",
+      "tokens": [
+        51063,
+        383,
+        9262,
+        5462,
+        1908,
+        257,
+        4590,
+        286,
+        262,
+        9894,
+        10139,
+        810,
+        484,
+        1682,
+        670,
+        13,
+        51313
+      ],
+      "avg_logprob": -0.058397595584392545,
+      "compression_ratio": 1.8205128205128205,
+      "no_speech_prob": 0.0225363802164793,
+      "words": [
+        {
+          "start": 175.06,
+          "end": 175.18,
+          "word": " The",
+          "probability": 0.99757319688797
+        },
+        {
+          "start": 175.18,
+          "end": 175.52,
+          "word": " maintenance",
+          "probability": 0.9958070516586304
+        },
+        {
+          "start": 175.52,
+          "end": 175.84,
+          "word": " crew",
+          "probability": 0.9799995422363281
+        },
+        {
+          "start": 175.84,
+          "end": 176.08,
+          "word": " sent",
+          "probability": 0.9950503706932068
+        },
+        {
+          "start": 176.08,
+          "end": 176.28,
+          "word": " a",
+          "probability": 0.9980189800262451
+        },
+        {
+          "start": 176.28,
+          "end": 176.44,
+          "word": " photo",
+          "probability": 0.998568058013916
+        },
+        {
+          "start": 176.44,
+          "end": 176.64,
+          "word": " of",
+          "probability": 0.9971394538879395
+        },
+        {
+          "start": 176.64,
+          "end": 176.76,
+          "word": " the",
+          "probability": 0.9953839182853699
+        },
+        {
+          "start": 176.76,
+          "end": 177.1,
+          "word": " failing",
+          "probability": 0.989834189414978
+        },
+        {
+          "start": 177.1,
+          "end": 177.36,
+          "word": " node",
+          "probability": 0.9138672947883606
+        },
+        {
+          "start": 177.36,
+          "end": 177.58,
+          "word": " where",
+          "probability": 0.9855534434318542
+        },
+        {
+          "start": 177.58,
+          "end": 177.7,
+          "word": " they",
+          "probability": 0.997107207775116
+        },
+        {
+          "start": 177.7,
+          "end": 178.04,
+          "word": " actually",
+          "probability": 0.9964654445648193
+        },
+        {
+          "start": 178.04,
+          "end": 178.36,
+          "word": " work.",
+          "probability": 0.6661531925201416
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 46,
+      "seek": 16050,
+      "start": 179.36,
+      "end": 181.7,
+      "text": " The inspectors chart ends at the clean dock.",
+      "tokens": [
+        51313,
+        383,
+        29136,
+        8262,
+        5645,
+        379,
+        262,
+        3424,
+        23423,
+        13,
+        51463
+      ],
+      "avg_logprob": -0.058397595584392545,
+      "compression_ratio": 1.8205128205128205,
+      "no_speech_prob": 0.0225363802164793,
+      "words": [
+        {
+          "start": 179.36,
+          "end": 179.76,
+          "word": " The",
+          "probability": 0.9961801767349243
+        },
+        {
+          "start": 179.76,
+          "end": 180.18,
+          "word": " inspectors",
+          "probability": 0.7643229365348816
+        },
+        {
+          "start": 180.18,
+          "end": 180.58,
+          "word": " chart",
+          "probability": 0.8686437010765076
+        },
+        {
+          "start": 180.58,
+          "end": 180.88,
+          "word": " ends",
+          "probability": 0.9936506152153015
+        },
+        {
+          "start": 180.88,
+          "end": 181.0,
+          "word": " at",
+          "probability": 0.7866664528846741
+        },
+        {
+          "start": 181.0,
+          "end": 181.16,
+          "word": " the",
+          "probability": 0.9953480362892151
+        },
+        {
+          "start": 181.16,
+          "end": 181.38,
+          "word": " clean",
+          "probability": 0.9684687256813049
+        },
+        {
+          "start": 181.38,
+          "end": 181.7,
+          "word": " dock.",
+          "probability": 0.9974390268325806
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 47,
+      "seek": 16050,
+      "start": 182.72,
+      "end": 185.56,
+      "text": " We're asking her to fly the original approach with you.",
+      "tokens": [
+        51463,
+        775,
+        821,
+        4737,
+        607,
+        284,
+        6129,
+        262,
+        2656,
+        3164,
+        351,
+        345,
+        13,
+        51663
+      ],
+      "avg_logprob": -0.058397595584392545,
+      "compression_ratio": 1.8205128205128205,
+      "no_speech_prob": 0.0225363802164793,
+      "words": [
+        {
+          "start": 182.72,
+          "end": 182.96,
+          "word": " We're",
+          "probability": 0.9666890799999237
+        },
+        {
+          "start": 182.96,
+          "end": 183.2,
+          "word": " asking",
+          "probability": 0.996498703956604
+        },
+        {
+          "start": 183.2,
+          "end": 183.44,
+          "word": " her",
+          "probability": 0.9957643747329712
+        },
+        {
+          "start": 183.44,
+          "end": 183.54,
+          "word": " to",
+          "probability": 0.997905969619751
+        },
+        {
+          "start": 183.54,
+          "end": 183.84,
+          "word": " fly",
+          "probability": 0.9994858503341675
+        },
+        {
+          "start": 183.84,
+          "end": 184.02,
+          "word": " the",
+          "probability": 0.9962995648384094
+        },
+        {
+          "start": 184.02,
+          "end": 184.34,
+          "word": " original",
+          "probability": 0.9987769722938538
+        },
+        {
+          "start": 184.34,
+          "end": 184.74,
+          "word": " approach",
+          "probability": 0.9978813529014587
+        },
+        {
+          "start": 184.74,
+          "end": 184.98,
+          "word": " with",
+          "probability": 0.9953967928886414
+        },
+        {
+          "start": 184.98,
+          "end": 185.56,
+          "word": " you.",
+          "probability": 0.9990819692611694
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 48,
+      "seek": 16050,
+      "start": 187.0,
+      "end": 187.78,
+      "text": " Contact confirmed.",
+      "tokens": [
+        51663,
+        14039,
+        4999,
+        13,
+        51763
+      ],
+      "avg_logprob": -0.058397595584392545,
+      "compression_ratio": 1.8205128205128205,
+      "no_speech_prob": 0.0225363802164793,
+      "words": [
+        {
+          "start": 187.0,
+          "end": 187.26,
+          "word": " Contact",
+          "probability": 0.9821106791496277
+        },
+        {
+          "start": 187.26,
+          "end": 187.78,
+          "word": " confirmed.",
+          "probability": 0.9781339764595032
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 49,
+      "seek": 18778,
+      "start": 188.48,
+      "end": 190.78,
+      "text": " Three Vasque, the audit diverter.",
+      "tokens": [
+        50413,
+        7683,
+        23663,
+        4188,
+        11,
+        262,
+        14984,
+        12312,
+        353,
+        13,
+        50513
+      ],
+      "avg_logprob": -0.06664552402149126,
+      "compression_ratio": 1.6456692913385826,
+      "no_speech_prob": 0.03518563508987427,
+      "words": [
+        {
+          "start": 188.48,
+          "end": 189.04,
+          "word": " Three",
+          "probability": 0.07918258756399155
+        },
+        {
+          "start": 189.04,
+          "end": 189.5,
+          "word": " Vasque,",
+          "probability": 0.44911377131938934
+        },
+        {
+          "start": 189.64,
+          "end": 189.66,
+          "word": " the",
+          "probability": 0.8936512470245361
+        },
+        {
+          "start": 189.66,
+          "end": 189.96,
+          "word": " audit",
+          "probability": 0.9168877601623535
+        },
+        {
+          "start": 189.96,
+          "end": 190.78,
+          "word": " diverter.",
+          "probability": 0.8797524869441986
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 50,
+      "seek": 18778,
+      "start": 191.54,
+      "end": 194.54,
+      "text": " His navigation deck used to send inspectors to vulnerable nodes.",
+      "tokens": [
+        50513,
+        2399,
+        16408,
+        6203,
+        973,
+        284,
+        3758,
+        29136,
+        284,
+        8826,
+        13760,
+        13,
+        50763
+      ],
+      "avg_logprob": -0.06664552402149126,
+      "compression_ratio": 1.6456692913385826,
+      "no_speech_prob": 0.03518563508987427,
+      "words": [
+        {
+          "start": 191.54,
+          "end": 191.54,
+          "word": " His",
+          "probability": 0.7575393319129944
+        },
+        {
+          "start": 191.54,
+          "end": 192.02,
+          "word": " navigation",
+          "probability": 0.9518697261810303
+        },
+        {
+          "start": 192.02,
+          "end": 192.44,
+          "word": " deck",
+          "probability": 0.9924430251121521
+        },
+        {
+          "start": 192.44,
+          "end": 192.66,
+          "word": " used",
+          "probability": 0.9739382266998291
+        },
+        {
+          "start": 192.66,
+          "end": 192.86,
+          "word": " to",
+          "probability": 0.9967952370643616
+        },
+        {
+          "start": 192.86,
+          "end": 193.08,
+          "word": " send",
+          "probability": 0.9946176409721375
+        },
+        {
+          "start": 193.08,
+          "end": 193.6,
+          "word": " inspectors",
+          "probability": 0.9825019836425781
+        },
+        {
+          "start": 193.6,
+          "end": 193.84,
+          "word": " to",
+          "probability": 0.9970554113388062
+        },
+        {
+          "start": 193.84,
+          "end": 194.2,
+          "word": " vulnerable",
+          "probability": 0.9922528862953186
+        },
+        {
+          "start": 194.2,
+          "end": 194.54,
+          "word": " nodes.",
+          "probability": 0.9957987666130066
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 51,
+      "seek": 18778,
+      "start": 196.02,
+      "end": 197.74,
+      "text": " Now it steers them to ready-made exhibits.",
+      "tokens": [
+        50763,
+        2735,
+        340,
+        2876,
+        364,
+        606,
+        284,
+        3492,
+        12,
+        9727,
+        27508,
+        13,
+        50913
+      ],
+      "avg_logprob": -0.06664552402149126,
+      "compression_ratio": 1.6456692913385826,
+      "no_speech_prob": 0.03518563508987427,
+      "words": [
+        {
+          "start": 196.02,
+          "end": 196.1,
+          "word": " Now",
+          "probability": 0.9907682538032532
+        },
+        {
+          "start": 196.1,
+          "end": 196.24,
+          "word": " it",
+          "probability": 0.9015567898750305
+        },
+        {
+          "start": 196.24,
+          "end": 196.62,
+          "word": " steers",
+          "probability": 0.9904626905918121
+        },
+        {
+          "start": 196.62,
+          "end": 196.8,
+          "word": " them",
+          "probability": 0.9929549098014832
+        },
+        {
+          "start": 196.8,
+          "end": 196.94,
+          "word": " to",
+          "probability": 0.9932708144187927
+        },
+        {
+          "start": 196.94,
+          "end": 197.1,
+          "word": " ready",
+          "probability": 0.9927676916122437
+        },
+        {
+          "start": 197.1,
+          "end": 197.32,
+          "word": "-made",
+          "probability": 0.8867806494235992
+        },
+        {
+          "start": 197.32,
+          "end": 197.74,
+          "word": " exhibits.",
+          "probability": 0.9939866065979004
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 52,
+      "seek": 18778,
+      "start": 198.84,
+      "end": 202.48,
+      "text": " The unfixed node is broadcasting its real location on the maintenance channel.",
+      "tokens": [
+        50913,
+        383,
+        3684,
+        2966,
+        10139,
+        318,
+        22978,
+        663,
+        1103,
+        4067,
+        319,
+        262,
+        9262,
+        6518,
+        13,
+        51113
+      ],
+      "avg_logprob": -0.06664552402149126,
+      "compression_ratio": 1.6456692913385826,
+      "no_speech_prob": 0.03518563508987427,
+      "words": [
+        {
+          "start": 198.84,
+          "end": 198.96,
+          "word": " The",
+          "probability": 0.9905362725257874
+        },
+        {
+          "start": 198.96,
+          "end": 199.38,
+          "word": " unfixed",
+          "probability": 0.8167332410812378
+        },
+        {
+          "start": 199.38,
+          "end": 199.64,
+          "word": " node",
+          "probability": 0.9916171431541443
+        },
+        {
+          "start": 199.64,
+          "end": 199.84,
+          "word": " is",
+          "probability": 0.9961517453193665
+        },
+        {
+          "start": 199.84,
+          "end": 200.26,
+          "word": " broadcasting",
+          "probability": 0.9911317229270935
+        },
+        {
+          "start": 200.26,
+          "end": 200.7,
+          "word": " its",
+          "probability": 0.8904927372932434
+        },
+        {
+          "start": 200.7,
+          "end": 200.92,
+          "word": " real",
+          "probability": 0.5832116603851318
+        },
+        {
+          "start": 200.92,
+          "end": 201.38,
+          "word": " location",
+          "probability": 0.9967389702796936
+        },
+        {
+          "start": 201.38,
+          "end": 201.62,
+          "word": " on",
+          "probability": 0.9884858131408691
+        },
+        {
+          "start": 201.62,
+          "end": 201.72,
+          "word": " the",
+          "probability": 0.9876547455787659
+        },
+        {
+          "start": 201.72,
+          "end": 202.02,
+          "word": " maintenance",
+          "probability": 0.969757080078125
+        },
+        {
+          "start": 202.02,
+          "end": 202.48,
+          "word": " channel.",
+          "probability": 0.9950467348098755
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 53,
+      "seek": 18778,
+      "start": 203.66,
+      "end": 204.72,
+      "text": " Get the inspectors there.",
+      "tokens": [
+        51113,
+        3497,
+        262,
+        29136,
+        612,
+        13,
+        51263
+      ],
+      "avg_logprob": -0.06664552402149126,
+      "compression_ratio": 1.6456692913385826,
+      "no_speech_prob": 0.03518563508987427,
+      "words": [
+        {
+          "start": 203.66,
+          "end": 203.76,
+          "word": " Get",
+          "probability": 0.9831236600875854
+        },
+        {
+          "start": 203.76,
+          "end": 203.94,
+          "word": " the",
+          "probability": 0.9988607168197632
+        },
+        {
+          "start": 203.94,
+          "end": 204.32,
+          "word": " inspectors",
+          "probability": 0.9919642210006714
+        },
+        {
+          "start": 204.32,
+          "end": 204.72,
+          "word": " there.",
+          "probability": 0.9962749481201172
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 54,
+      "seek": 18778,
+      "start": 205.94,
+      "end": 207.34,
+      "text": " The inspectors reached the node.",
+      "tokens": [
+        51263,
+        383,
+        29136,
+        4251,
+        262,
+        10139,
+        13,
+        51363
+      ],
+      "avg_logprob": -0.06664552402149126,
+      "compression_ratio": 1.6456692913385826,
+      "no_speech_prob": 0.03518563508987427,
+      "words": [
+        {
+          "start": 205.94,
+          "end": 206.12,
+          "word": " The",
+          "probability": 0.9908896088600159
+        },
+        {
+          "start": 206.12,
+          "end": 206.56,
+          "word": " inspectors",
+          "probability": 0.979945182800293
+        },
+        {
+          "start": 206.56,
+          "end": 206.84,
+          "word": " reached",
+          "probability": 0.4772784113883972
+        },
+        {
+          "start": 206.84,
+          "end": 207.08,
+          "word": " the",
+          "probability": 0.9982922673225403
+        },
+        {
+          "start": 207.08,
+          "end": 207.34,
+          "word": " node.",
+          "probability": 0.9945520758628845
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 55,
+      "seek": 18778,
+      "start": 208.16,
+      "end": 210.44,
+      "text": " The report includes what they saw and who was there.",
+      "tokens": [
+        51363,
+        383,
+        989,
+        3407,
+        644,
+        484,
+        2497,
+        290,
+        508,
+        373,
+        612,
+        13,
+        51563
+      ],
+      "avg_logprob": -0.06664552402149126,
+      "compression_ratio": 1.6456692913385826,
+      "no_speech_prob": 0.03518563508987427,
+      "words": [
+        {
+          "start": 208.16,
+          "end": 208.34,
+          "word": " The",
+          "probability": 0.7967538833618164
+        },
+        {
+          "start": 208.34,
+          "end": 208.68,
+          "word": " report",
+          "probability": 0.9983525276184082
+        },
+        {
+          "start": 208.68,
+          "end": 209.06,
+          "word": " includes",
+          "probability": 0.9901078939437866
+        },
+        {
+          "start": 209.06,
+          "end": 209.3,
+          "word": " what",
+          "probability": 0.9970120191574097
+        },
+        {
+          "start": 209.3,
+          "end": 209.46,
+          "word": " they",
+          "probability": 0.9977132081985474
+        },
+        {
+          "start": 209.46,
+          "end": 209.76,
+          "word": " saw",
+          "probability": 0.9990147352218628
+        },
+        {
+          "start": 209.76,
+          "end": 209.9,
+          "word": " and",
+          "probability": 0.9505771994590759
+        },
+        {
+          "start": 209.9,
+          "end": 210.04,
+          "word": " who",
+          "probability": 0.9970768690109253
+        },
+        {
+          "start": 210.04,
+          "end": 210.14,
+          "word": " was",
+          "probability": 0.9977200627326965
+        },
+        {
+          "start": 210.14,
+          "end": 210.44,
+          "word": " there.",
+          "probability": 0.9991047978401184
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 56,
+      "seek": 18778,
+      "start": 211.82,
+      "end": 215.98,
+      "text": " One operator then got a message quoting a line she wrote in a personal log years ago.",
+      "tokens": [
+        51563,
+        1881,
+        10088,
+        788,
+        1392,
+        257,
+        3275,
+        28411,
+        257,
+        1627,
+        673,
+        2630,
+        287,
+        257,
+        2614,
+        2604,
+        812,
+        2084,
+        13,
+        51813
+      ],
+      "avg_logprob": -0.06664552402149126,
+      "compression_ratio": 1.6456692913385826,
+      "no_speech_prob": 0.03518563508987427,
+      "words": [
+        {
+          "start": 211.82,
+          "end": 212.08,
+          "word": " One",
+          "probability": 0.9954752326011658
+        },
+        {
+          "start": 212.08,
+          "end": 212.48,
+          "word": " operator",
+          "probability": 0.9962568283081055
+        },
+        {
+          "start": 212.48,
+          "end": 212.76,
+          "word": " then",
+          "probability": 0.9769414067268372
+        },
+        {
+          "start": 212.76,
+          "end": 212.9,
+          "word": " got",
+          "probability": 0.997247040271759
+        },
+        {
+          "start": 212.9,
+          "end": 213.04,
+          "word": " a",
+          "probability": 0.9926498532295227
+        },
+        {
+          "start": 213.04,
+          "end": 213.32,
+          "word": " message",
+          "probability": 0.9986081719398499
+        },
+        {
+          "start": 213.32,
+          "end": 213.64,
+          "word": " quoting",
+          "probability": 0.9803126454353333
+        },
+        {
+          "start": 213.64,
+          "end": 213.82,
+          "word": " a",
+          "probability": 0.9461891055107117
+        },
+        {
+          "start": 213.82,
+          "end": 214.04,
+          "word": " line",
+          "probability": 0.9946617484092712
+        },
+        {
+          "start": 214.04,
+          "end": 214.28,
+          "word": " she",
+          "probability": 0.9719651937484741
+        },
+        {
+          "start": 214.28,
+          "end": 214.44,
+          "word": " wrote",
+          "probability": 0.9992477893829346
+        },
+        {
+          "start": 214.44,
+          "end": 214.58,
+          "word": " in",
+          "probability": 0.9818055033683777
+        },
+        {
+          "start": 214.58,
+          "end": 214.7,
+          "word": " a",
+          "probability": 0.9774698615074158
+        },
+        {
+          "start": 214.7,
+          "end": 215.08,
+          "word": " personal",
+          "probability": 0.9977855682373047
+        },
+        {
+          "start": 215.08,
+          "end": 215.36,
+          "word": " log",
+          "probability": 0.9940813183784485
+        },
+        {
+          "start": 215.36,
+          "end": 215.62,
+          "word": " years",
+          "probability": 0.9823790192604065
+        },
+        {
+          "start": 215.62,
+          "end": 215.98,
+          "word": " ago.",
+          "probability": 0.9995026588439941
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 57,
+      "seek": 21598,
+      "start": 216.76000000000002,
+      "end": 220.62,
+      "text": " The log was recovered from a wreck and was meant to go to her family.",
+      "tokens": [
+        50413,
+        383,
+        2604,
+        373,
+        11911,
+        422,
+        257,
+        15228,
+        290,
+        373,
+        4001,
+        284,
+        467,
+        284,
+        607,
+        1641,
+        13,
+        50613
+      ],
+      "avg_logprob": -0.06377751437517312,
+      "compression_ratio": 1.5758928571428572,
+      "no_speech_prob": 0.050131574273109436,
+      "words": [
+        {
+          "start": 216.76000000000002,
+          "end": 217.24,
+          "word": " The",
+          "probability": 0.8514930605888367
+        },
+        {
+          "start": 217.24,
+          "end": 217.46,
+          "word": " log",
+          "probability": 0.8229055404663086
+        },
+        {
+          "start": 217.46,
+          "end": 217.64,
+          "word": " was",
+          "probability": 0.996283233165741
+        },
+        {
+          "start": 217.64,
+          "end": 218.02,
+          "word": " recovered",
+          "probability": 0.9976031184196472
+        },
+        {
+          "start": 218.02,
+          "end": 218.26,
+          "word": " from",
+          "probability": 0.9971272349357605
+        },
+        {
+          "start": 218.26,
+          "end": 218.4,
+          "word": " a",
+          "probability": 0.9300728440284729
+        },
+        {
+          "start": 218.4,
+          "end": 218.62,
+          "word": " wreck",
+          "probability": 0.9957594275474548
+        },
+        {
+          "start": 218.62,
+          "end": 219.44,
+          "word": " and",
+          "probability": 0.7302944660186768
+        },
+        {
+          "start": 219.44,
+          "end": 219.52,
+          "word": " was",
+          "probability": 0.9909411072731018
+        },
+        {
+          "start": 219.52,
+          "end": 219.7,
+          "word": " meant",
+          "probability": 0.9878705143928528
+        },
+        {
+          "start": 219.7,
+          "end": 219.86,
+          "word": " to",
+          "probability": 0.9985013008117676
+        },
+        {
+          "start": 219.86,
+          "end": 220.02,
+          "word": " go",
+          "probability": 0.9969198703765869
+        },
+        {
+          "start": 220.02,
+          "end": 220.12,
+          "word": " to",
+          "probability": 0.9913398623466492
+        },
+        {
+          "start": 220.12,
+          "end": 220.24,
+          "word": " her",
+          "probability": 0.9887185096740723
+        },
+        {
+          "start": 220.24,
+          "end": 220.62,
+          "word": " family.",
+          "probability": 0.997093915939331
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 58,
+      "seek": 21598,
+      "start": 221.9,
+      "end": 224.3,
+      "text": " The operator recognized the line from her first voyage.",
+      "tokens": [
+        50613,
+        383,
+        10088,
+        8018,
+        262,
+        1627,
+        422,
+        607,
+        717,
+        31505,
+        13,
+        50813
+      ],
+      "avg_logprob": -0.06377751437517312,
+      "compression_ratio": 1.5758928571428572,
+      "no_speech_prob": 0.050131574273109436,
+      "words": [
+        {
+          "start": 221.9,
+          "end": 222.0,
+          "word": " The",
+          "probability": 0.9958271384239197
+        },
+        {
+          "start": 222.0,
+          "end": 222.32,
+          "word": " operator",
+          "probability": 0.9533984661102295
+        },
+        {
+          "start": 222.32,
+          "end": 222.76,
+          "word": " recognized",
+          "probability": 0.9005520343780518
+        },
+        {
+          "start": 222.76,
+          "end": 223.16,
+          "word": " the",
+          "probability": 0.9762242436408997
+        },
+        {
+          "start": 223.16,
+          "end": 223.36,
+          "word": " line",
+          "probability": 0.9280638694763184
+        },
+        {
+          "start": 223.36,
+          "end": 223.56,
+          "word": " from",
+          "probability": 0.9912153482437134
+        },
+        {
+          "start": 223.56,
+          "end": 223.7,
+          "word": " her",
+          "probability": 0.9729287028312683
+        },
+        {
+          "start": 223.7,
+          "end": 223.92,
+          "word": " first",
+          "probability": 0.9974148273468018
+        },
+        {
+          "start": 223.92,
+          "end": 224.3,
+          "word": " voyage.",
+          "probability": 0.9963998794555664
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 59,
+      "seek": 21598,
+      "start": 225.74,
+      "end": 228.46,
+      "text": " The sender used it to ask her to change the inspection record.",
+      "tokens": [
+        50813,
+        383,
+        29788,
+        973,
+        340,
+        284,
+        1265,
+        607,
+        284,
+        1487,
+        262,
+        15210,
+        1700,
+        13,
+        51013
+      ],
+      "avg_logprob": -0.06377751437517312,
+      "compression_ratio": 1.5758928571428572,
+      "no_speech_prob": 0.050131574273109436,
+      "words": [
+        {
+          "start": 225.74,
+          "end": 225.94,
+          "word": " The",
+          "probability": 0.9966272115707397
+        },
+        {
+          "start": 225.94,
+          "end": 226.12,
+          "word": " sender",
+          "probability": 0.9870024919509888
+        },
+        {
+          "start": 226.12,
+          "end": 226.48,
+          "word": " used",
+          "probability": 0.9943307638168335
+        },
+        {
+          "start": 226.48,
+          "end": 226.64,
+          "word": " it",
+          "probability": 0.9913359880447388
+        },
+        {
+          "start": 226.64,
+          "end": 226.82,
+          "word": " to",
+          "probability": 0.9898002743721008
+        },
+        {
+          "start": 226.82,
+          "end": 226.98,
+          "word": " ask",
+          "probability": 0.9961708188056946
+        },
+        {
+          "start": 226.98,
+          "end": 227.14,
+          "word": " her",
+          "probability": 0.9957887530326843
+        },
+        {
+          "start": 227.14,
+          "end": 227.28,
+          "word": " to",
+          "probability": 0.9976365566253662
+        },
+        {
+          "start": 227.28,
+          "end": 227.5,
+          "word": " change",
+          "probability": 0.9971280694007874
+        },
+        {
+          "start": 227.5,
+          "end": 227.7,
+          "word": " the",
+          "probability": 0.9948468208312988
+        },
+        {
+          "start": 227.7,
+          "end": 228.08,
+          "word": " inspection",
+          "probability": 0.9980353713035583
+        },
+        {
+          "start": 228.08,
+          "end": 228.46,
+          "word": " record.",
+          "probability": 0.9751151204109192
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 60,
+      "seek": 21598,
+      "start": 229.64,
+      "end": 231.54,
+      "text": " Her family still has the original entry.",
+      "tokens": [
+        51013,
+        2332,
+        1641,
+        991,
+        468,
+        262,
+        2656,
+        5726,
+        13,
+        51163
+      ],
+      "avg_logprob": -0.06377751437517312,
+      "compression_ratio": 1.5758928571428572,
+      "no_speech_prob": 0.050131574273109436,
+      "words": [
+        {
+          "start": 229.64,
+          "end": 229.84,
+          "word": " Her",
+          "probability": 0.9954866766929626
+        },
+        {
+          "start": 229.84,
+          "end": 230.1,
+          "word": " family",
+          "probability": 0.9981677532196045
+        },
+        {
+          "start": 230.1,
+          "end": 230.46,
+          "word": " still",
+          "probability": 0.9962666630744934
+        },
+        {
+          "start": 230.46,
+          "end": 230.66,
+          "word": " has",
+          "probability": 0.9966712594032288
+        },
+        {
+          "start": 230.66,
+          "end": 230.8,
+          "word": " the",
+          "probability": 0.9972309470176697
+        },
+        {
+          "start": 230.8,
+          "end": 231.14,
+          "word": " original",
+          "probability": 0.9986794590950012
+        },
+        {
+          "start": 231.14,
+          "end": 231.54,
+          "word": " entry.",
+          "probability": 0.9969659447669983
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 61,
+      "seek": 21598,
+      "start": 232.7,
+      "end": 235.1,
+      "text": " We have their permission to trace who obtained a copy.",
+      "tokens": [
+        51163,
+        775,
+        423,
+        511,
+        7170,
+        284,
+        12854,
+        508,
+        6492,
+        257,
+        4866,
+        13,
+        51363
+      ],
+      "avg_logprob": -0.06377751437517312,
+      "compression_ratio": 1.5758928571428572,
+      "no_speech_prob": 0.050131574273109436,
+      "words": [
+        {
+          "start": 232.7,
+          "end": 232.92,
+          "word": " We",
+          "probability": 0.9959244728088379
+        },
+        {
+          "start": 232.92,
+          "end": 233.08,
+          "word": " have",
+          "probability": 0.9980193376541138
+        },
+        {
+          "start": 233.08,
+          "end": 233.24,
+          "word": " their",
+          "probability": 0.9806248545646667
+        },
+        {
+          "start": 233.24,
+          "end": 233.52,
+          "word": " permission",
+          "probability": 0.999138593673706
+        },
+        {
+          "start": 233.52,
+          "end": 233.82,
+          "word": " to",
+          "probability": 0.9990234375
+        },
+        {
+          "start": 233.82,
+          "end": 234.08,
+          "word": " trace",
+          "probability": 0.9973164200782776
+        },
+        {
+          "start": 234.08,
+          "end": 234.32,
+          "word": " who",
+          "probability": 0.9624149799346924
+        },
+        {
+          "start": 234.32,
+          "end": 234.64,
+          "word": " obtained",
+          "probability": 0.997368574142456
+        },
+        {
+          "start": 234.64,
+          "end": 234.86,
+          "word": " a",
+          "probability": 0.9826650023460388
+        },
+        {
+          "start": 234.86,
+          "end": 235.1,
+          "word": " copy.",
+          "probability": 0.999454915523529
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 62,
+      "seek": 21598,
+      "start": 236.34,
+      "end": 237.78,
+      "text": " Follow the recovery ship's route.",
+      "tokens": [
+        51363,
+        7281,
+        262,
+        7628,
+        4074,
+        338,
+        6339,
+        13,
+        51513
+      ],
+      "avg_logprob": -0.06377751437517312,
+      "compression_ratio": 1.5758928571428572,
+      "no_speech_prob": 0.050131574273109436,
+      "words": [
+        {
+          "start": 236.34,
+          "end": 236.56,
+          "word": " Follow",
+          "probability": 0.992412269115448
+        },
+        {
+          "start": 236.56,
+          "end": 236.78,
+          "word": " the",
+          "probability": 0.996454119682312
+        },
+        {
+          "start": 236.78,
+          "end": 237.12,
+          "word": " recovery",
+          "probability": 0.9625126719474792
+        },
+        {
+          "start": 237.12,
+          "end": 237.54,
+          "word": " ship's",
+          "probability": 0.9143211245536804
+        },
+        {
+          "start": 237.54,
+          "end": 237.78,
+          "word": " route.",
+          "probability": 0.9988564252853394
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 63,
+      "seek": 21598,
+      "start": 239.10000000000002,
+      "end": 241.76,
+      "text": " That's Dorjeva, the memory hunter.",
+      "tokens": [
+        51513,
+        1320,
+        338,
+        12528,
+        73,
+        48855,
+        11,
+        262,
+        4088,
+        19177,
+        13,
+        51663
+      ],
+      "avg_logprob": -0.06377751437517312,
+      "compression_ratio": 1.5758928571428572,
+      "no_speech_prob": 0.050131574273109436,
+      "words": [
+        {
+          "start": 239.10000000000002,
+          "end": 239.58,
+          "word": " That's",
+          "probability": 0.9924996495246887
+        },
+        {
+          "start": 239.58,
+          "end": 240.0,
+          "word": " Dorjeva,",
+          "probability": 0.641592542330424
+        },
+        {
+          "start": 240.98,
+          "end": 241.22,
+          "word": " the",
+          "probability": 0.9528757333755493
+        },
+        {
+          "start": 241.22,
+          "end": 241.44,
+          "word": " memory",
+          "probability": 0.3972669839859009
+        },
+        {
+          "start": 241.44,
+          "end": 241.76,
+          "word": " hunter.",
+          "probability": 0.9878934025764465
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 64,
+      "seek": 24176,
+      "start": 242.46,
+      "end": 245.62,
+      "text": " Its holds used to bring personal logs home to families.",
+      "tokens": [
+        50413,
+        6363,
+        6622,
+        973,
+        284,
+        2222,
+        2614,
+        17259,
+        1363,
+        284,
+        4172,
+        13,
+        50613
+      ],
+      "avg_logprob": -0.054025931218091176,
+      "compression_ratio": 1.610878661087866,
+      "no_speech_prob": 0.07491350173950195,
+      "words": [
+        {
+          "start": 242.46,
+          "end": 243.06,
+          "word": " Its",
+          "probability": 0.4192298948764801
+        },
+        {
+          "start": 243.06,
+          "end": 243.3,
+          "word": " holds",
+          "probability": 0.8600342273712158
+        },
+        {
+          "start": 243.3,
+          "end": 243.64,
+          "word": " used",
+          "probability": 0.9725392460823059
+        },
+        {
+          "start": 243.64,
+          "end": 243.82,
+          "word": " to",
+          "probability": 0.9951775074005127
+        },
+        {
+          "start": 243.82,
+          "end": 243.98,
+          "word": " bring",
+          "probability": 0.9972713589668274
+        },
+        {
+          "start": 243.98,
+          "end": 244.42,
+          "word": " personal",
+          "probability": 0.992624819278717
+        },
+        {
+          "start": 244.42,
+          "end": 244.72,
+          "word": " logs",
+          "probability": 0.9921911358833313
+        },
+        {
+          "start": 244.72,
+          "end": 245.04,
+          "word": " home",
+          "probability": 0.9963567852973938
+        },
+        {
+          "start": 245.04,
+          "end": 245.24,
+          "word": " to",
+          "probability": 0.9961217045783997
+        },
+        {
+          "start": 245.24,
+          "end": 245.62,
+          "word": " families.",
+          "probability": 0.9821937084197998
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 65,
+      "seek": 24176,
+      "start": 247.22,
+      "end": 250.66,
+      "text": " Now the crew borrow familiar details to make strangers sound trusted.",
+      "tokens": [
+        50613,
+        2735,
+        262,
+        5462,
+        8804,
+        5385,
+        3307,
+        284,
+        787,
+        18981,
+        2128,
+        13467,
+        13,
+        50863
+      ],
+      "avg_logprob": -0.054025931218091176,
+      "compression_ratio": 1.610878661087866,
+      "no_speech_prob": 0.07491350173950195,
+      "words": [
+        {
+          "start": 247.22,
+          "end": 247.52,
+          "word": " Now",
+          "probability": 0.9926329255104065
+        },
+        {
+          "start": 247.52,
+          "end": 247.66,
+          "word": " the",
+          "probability": 0.8791269063949585
+        },
+        {
+          "start": 247.66,
+          "end": 247.88,
+          "word": " crew",
+          "probability": 0.9953082203865051
+        },
+        {
+          "start": 247.88,
+          "end": 248.14,
+          "word": " borrow",
+          "probability": 0.9838729500770569
+        },
+        {
+          "start": 248.14,
+          "end": 248.54,
+          "word": " familiar",
+          "probability": 0.976862907409668
+        },
+        {
+          "start": 248.54,
+          "end": 249.06,
+          "word": " details",
+          "probability": 0.9989373087882996
+        },
+        {
+          "start": 249.06,
+          "end": 249.3,
+          "word": " to",
+          "probability": 0.9863291382789612
+        },
+        {
+          "start": 249.3,
+          "end": 249.46,
+          "word": " make",
+          "probability": 0.9984153509140015
+        },
+        {
+          "start": 249.46,
+          "end": 249.9,
+          "word": " strangers",
+          "probability": 0.9898354411125183
+        },
+        {
+          "start": 249.9,
+          "end": 250.24,
+          "word": " sound",
+          "probability": 0.9970614314079285
+        },
+        {
+          "start": 250.24,
+          "end": 250.66,
+          "word": " trusted.",
+          "probability": 0.8802616000175476
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 66,
+      "seek": 24176,
+      "start": 251.94,
+      "end": 254.14,
+      "text": " Other operators have received similar messages.",
+      "tokens": [
+        50863,
+        3819,
+        12879,
+        423,
+        2722,
+        2092,
+        6218,
+        13,
+        51013
+      ],
+      "avg_logprob": -0.054025931218091176,
+      "compression_ratio": 1.610878661087866,
+      "no_speech_prob": 0.07491350173950195,
+      "words": [
+        {
+          "start": 251.94,
+          "end": 252.16,
+          "word": " Other",
+          "probability": 0.9968259334564209
+        },
+        {
+          "start": 252.16,
+          "end": 252.6,
+          "word": " operators",
+          "probability": 0.9257705807685852
+        },
+        {
+          "start": 252.6,
+          "end": 252.86,
+          "word": " have",
+          "probability": 0.9975748658180237
+        },
+        {
+          "start": 252.86,
+          "end": 253.2,
+          "word": " received",
+          "probability": 0.9968692660331726
+        },
+        {
+          "start": 253.2,
+          "end": 253.62,
+          "word": " similar",
+          "probability": 0.9981433153152466
+        },
+        {
+          "start": 253.62,
+          "end": 254.14,
+          "word": " messages.",
+          "probability": 0.9983982443809509
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 67,
+      "seek": 24176,
+      "start": 254.94,
+      "end": 257.64,
+      "text": " Secure the archive before Dorjeva can scare him.",
+      "tokens": [
+        51013,
+        26707,
+        262,
+        15424,
+        878,
+        12528,
+        73,
+        48855,
+        460,
+        19437,
+        683,
+        13,
+        51213
+      ],
+      "avg_logprob": -0.054025931218091176,
+      "compression_ratio": 1.610878661087866,
+      "no_speech_prob": 0.07491350173950195,
+      "words": [
+        {
+          "start": 254.94,
+          "end": 255.26,
+          "word": " Secure",
+          "probability": 0.971775472164154
+        },
+        {
+          "start": 255.26,
+          "end": 255.46,
+          "word": " the",
+          "probability": 0.9965639710426331
+        },
+        {
+          "start": 255.46,
+          "end": 255.88,
+          "word": " archive",
+          "probability": 0.9569738507270813
+        },
+        {
+          "start": 255.88,
+          "end": 256.26,
+          "word": " before",
+          "probability": 0.9888957738876343
+        },
+        {
+          "start": 256.26,
+          "end": 256.76,
+          "word": " Dorjeva",
+          "probability": 0.16879440227057785
+        },
+        {
+          "start": 256.76,
+          "end": 256.98,
+          "word": " can",
+          "probability": 0.9938026666641235
+        },
+        {
+          "start": 256.98,
+          "end": 257.26,
+          "word": " scare",
+          "probability": 0.9699600338935852
+        },
+        {
+          "start": 257.26,
+          "end": 257.64,
+          "word": " him.",
+          "probability": 0.8179700374603271
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 68,
+      "seek": 24176,
+      "start": 258.8,
+      "end": 261.46,
+      "text": " The family received its copy through the station they chose.",
+      "tokens": [
+        51213,
+        383,
+        1641,
+        2722,
+        663,
+        4866,
+        832,
+        262,
+        4429,
+        484,
+        7690,
+        13,
+        51413
+      ],
+      "avg_logprob": -0.054025931218091176,
+      "compression_ratio": 1.610878661087866,
+      "no_speech_prob": 0.07491350173950195,
+      "words": [
+        {
+          "start": 258.8,
+          "end": 259.08,
+          "word": " The",
+          "probability": 0.994845986366272
+        },
+        {
+          "start": 259.08,
+          "end": 259.34,
+          "word": " family",
+          "probability": 0.9818770885467529
+        },
+        {
+          "start": 259.34,
+          "end": 259.74,
+          "word": " received",
+          "probability": 0.9867315888404846
+        },
+        {
+          "start": 259.74,
+          "end": 259.98,
+          "word": " its",
+          "probability": 0.9614737033843994
+        },
+        {
+          "start": 259.98,
+          "end": 260.26,
+          "word": " copy",
+          "probability": 0.9968764781951904
+        },
+        {
+          "start": 260.26,
+          "end": 260.52,
+          "word": " through",
+          "probability": 0.9907348155975342
+        },
+        {
+          "start": 260.52,
+          "end": 260.68,
+          "word": " the",
+          "probability": 0.9973652958869934
+        },
+        {
+          "start": 260.68,
+          "end": 260.94,
+          "word": " station",
+          "probability": 0.9918617010116577
+        },
+        {
+          "start": 260.94,
+          "end": 261.16,
+          "word": " they",
+          "probability": 0.992090106010437
+        },
+        {
+          "start": 261.16,
+          "end": 261.46,
+          "word": " chose.",
+          "probability": 0.9434421062469482
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 69,
+      "seek": 24176,
+      "start": 262.74,
+      "end": 264.16,
+      "text": " The operators report stands.",
+      "tokens": [
+        51413,
+        383,
+        12879,
+        989,
+        6296,
+        13,
+        51513
+      ],
+      "avg_logprob": -0.054025931218091176,
+      "compression_ratio": 1.610878661087866,
+      "no_speech_prob": 0.07491350173950195,
+      "words": [
+        {
+          "start": 262.74,
+          "end": 263.0,
+          "word": " The",
+          "probability": 0.9969158172607422
+        },
+        {
+          "start": 263.0,
+          "end": 263.32,
+          "word": " operators",
+          "probability": 0.7320519685745239
+        },
+        {
+          "start": 263.32,
+          "end": 263.74,
+          "word": " report",
+          "probability": 0.9016708135604858
+        },
+        {
+          "start": 263.74,
+          "end": 264.16,
+          "word": " stands.",
+          "probability": 0.9666451215744019
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 70,
+      "seek": 24176,
+      "start": 265.3,
+      "end": 268.84,
+      "text": " An emergency vessel has used the leaked messages to predict the collapse",
+      "tokens": [
+        51513,
+        1052,
+        6334,
+        8837,
+        468,
+        973,
+        262,
+        14109,
+        6218,
+        284,
+        4331,
+        262,
+        9807,
+        51713
+      ],
+      "avg_logprob": -0.054025931218091176,
+      "compression_ratio": 1.610878661087866,
+      "no_speech_prob": 0.07491350173950195,
+      "words": [
+        {
+          "start": 265.3,
+          "end": 265.58,
+          "word": " An",
+          "probability": 0.9918884634971619
+        },
+        {
+          "start": 265.58,
+          "end": 265.94,
+          "word": " emergency",
+          "probability": 0.9907545447349548
+        },
+        {
+          "start": 265.94,
+          "end": 266.38,
+          "word": " vessel",
+          "probability": 0.9964989423751831
+        },
+        {
+          "start": 266.38,
+          "end": 266.58,
+          "word": " has",
+          "probability": 0.9953851103782654
+        },
+        {
+          "start": 266.58,
+          "end": 266.86,
+          "word": " used",
+          "probability": 0.9971924424171448
+        },
+        {
+          "start": 266.86,
+          "end": 267.04,
+          "word": " the",
+          "probability": 0.9948739409446716
+        },
+        {
+          "start": 267.04,
+          "end": 267.24,
+          "word": " leaked",
+          "probability": 0.9294673204421997
+        },
+        {
+          "start": 267.24,
+          "end": 267.7,
+          "word": " messages",
+          "probability": 0.9889695644378662
+        },
+        {
+          "start": 267.7,
+          "end": 268.0,
+          "word": " to",
+          "probability": 0.9899258613586426
+        },
+        {
+          "start": 268.0,
+          "end": 268.3,
+          "word": " predict",
+          "probability": 0.9970968961715698
+        },
+        {
+          "start": 268.3,
+          "end": 268.52,
+          "word": " the",
+          "probability": 0.9581263661384583
+        },
+        {
+          "start": 268.52,
+          "end": 268.84,
+          "word": " collapse",
+          "probability": 0.9787212610244751
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 71,
+      "seek": 26884,
+      "start": 268.84,
+      "end": 271.32,
+      "text": " and demand control of the whole relay network.",
+      "tokens": [
+        50363,
+        290,
+        3512,
+        1630,
+        286,
+        262,
+        2187,
+        24248,
+        3127,
+        13,
+        50563
+      ],
+      "avg_logprob": -0.08987824813179347,
+      "compression_ratio": 1.144578313253012,
+      "no_speech_prob": 0.11012496054172516,
+      "words": [
+        {
+          "start": 268.84,
+          "end": 269.1,
+          "word": " and",
+          "probability": 0.5900564193725586
+        },
+        {
+          "start": 269.1,
+          "end": 269.42,
+          "word": " demand",
+          "probability": 0.9968094229698181
+        },
+        {
+          "start": 269.42,
+          "end": 269.9,
+          "word": " control",
+          "probability": 0.9906869530677795
+        },
+        {
+          "start": 269.9,
+          "end": 270.14,
+          "word": " of",
+          "probability": 0.9721614122390747
+        },
+        {
+          "start": 270.14,
+          "end": 270.24,
+          "word": " the",
+          "probability": 0.9951947331428528
+        },
+        {
+          "start": 270.24,
+          "end": 270.5,
+          "word": " whole",
+          "probability": 0.9807393550872803
+        },
+        {
+          "start": 270.5,
+          "end": 270.84,
+          "word": " relay",
+          "probability": 0.6830532550811768
+        },
+        {
+          "start": 270.84,
+          "end": 271.32,
+          "word": " network.",
+          "probability": 0.9968743324279785
+        }
+      ],
+      "temperature": 0
+    },
+    {
+      "id": 72,
+      "seek": 26884,
+      "start": 272.78,
+      "end": 276.38,
+      "text": " The stations on our channel are still answering.",
+      "tokens": [
+        50563,
+        383,
+        8985,
+        319,
+        674,
+        6518,
+        389,
+        991,
+        18877,
+        13,
+        50763
+      ],
+      "avg_logprob": -0.08987824813179347,
+      "compression_ratio": 1.144578313253012,
+      "no_speech_prob": 0.11012496054172516,
+      "words": [
+        {
+          "start": 272.78,
+          "end": 273.06,
+          "word": " The",
+          "probability": 0.9844265580177307
+        },
+        {
+          "start": 273.06,
+          "end": 273.34,
+          "word": " stations",
+          "probability": 0.9800068736076355
+        },
+        {
+          "start": 273.34,
+          "end": 273.64,
+          "word": " on",
+          "probability": 0.9913520812988281
+        },
+        {
+          "start": 273.64,
+          "end": 273.78,
+          "word": " our",
+          "probability": 0.9941565990447998
+        },
+        {
+          "start": 273.78,
+          "end": 274.12,
+          "word": " channel",
+          "probability": 0.9647942185401917
+        },
+        {
+          "start": 274.12,
+          "end": 275.72,
+          "word": " are",
+          "probability": 0.7462253570556641
+        },
+        {
+          "start": 275.72,
+          "end": 275.96,
+          "word": " still",
+          "probability": 0.998562753200531
+        },
+        {
+          "start": 275.96,
+          "end": 276.38,
+          "word": " answering.",
+          "probability": 0.9961376786231995
+        }
+      ],
+      "temperature": 0
+    }
+  ],
+  "elapsedSeconds": 72.37092399597168,
+  "modelFiles": {
+    "vocabulary.txt": {
+      "sha256": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf",
+      "bytes": 422309
+    },
+    "config.json": {
+      "sha256": "666a9605530ac1f61fa8177f3702b4dacec9966749e42610839fcc32661d5fae",
+      "bytes": 2657
+    },
+    "tokenizer.json": {
+      "sha256": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df",
+      "bytes": 2128466
+    },
+    "model.bin": {
+      "sha256": "62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a",
+      "bytes": 483545366
+    }
+  },
+  "humanListeningClaim": false,
+  "browserAcceptanceClaim": false
+}

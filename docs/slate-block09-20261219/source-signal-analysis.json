@@ -1,0 +1,13 @@
+{
+  "sourceSha256": "b902127fa7936590175f84708eead8afb6d3c968b74ae9f7addce773571b183c",
+  "decodedFloat32leSha256": "10636fef25d98bbed4fcbfdd4086131302d26939fc061e50de74ac13d2938e9a",
+  "frames": 13574400,
+  "durationSeconds": 282.8,
+  "sampleRate": 48000,
+  "channels": 2,
+  "peakAmplitude": 0.7103875875473022,
+  "rmsAmplitude": 0.13932458941904402,
+  "exactDigitalClipSamples": 0,
+  "originalTempo": 1,
+  "signalMeasurementsAreNotHearingAcceptance": true
+}

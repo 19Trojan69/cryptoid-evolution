@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "tests": 34,
+  "passed": 34,
+  "failed": 0,
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "block06-work/trace-final/candidate/frontend/scripts/localization-browser-stall-diagnostic.test.mjs",
+    "block06-work/trace-final/candidate/frontend/scripts/localization-browser-locale-diagnostic.test.mjs"
+  ],
+  "nodeVersion": "v24.24.0",
+  "nativeBrowserRun": false,
+  "syntheticReceiptsNotNativeProof": true,
+  "tapSha256": "1c9ef4cd28cad86963087b14392cefa359a6c75e6cd44dcaccf9876c98085a33",
+  "sourceFiles": [
+    {
+      "path": "frontend/scripts/localization-browser.mjs",
+      "sha256": "fc4ddb2979e7f1ed457fa1701f7667b13c08c7dbb923de4f8420222c92a57bfe",
+      "bytes": 68304
+    },
+    {
+      "path": "frontend/scripts/localization-browser-locale-diagnostic.mjs",
+      "sha256": "47aaf1666358b6b421ef5692677d04ba83fa639ad59858401645986f6dac1fad",
+      "bytes": 2495
+    },
+    {
+      "path": "frontend/scripts/localization-browser-stall-diagnostic.mjs",
+      "sha256": "99e9e365915f3ff4e5103347ec8c22bda650d5094e5a4170adc5856d454fac49",
+      "bytes": 15015
+    },
+    {
+      "path": "frontend/scripts/localization-browser-locale-diagnostic.test.mjs",
+      "sha256": "62da64bc36924c7c907700f5fea398761bd627056b1e89a1e64c4275879266ad",
+      "bytes": 6504
+    },
+    {
+      "path": "frontend/scripts/localization-browser-stall-diagnostic.test.mjs",
+      "sha256": "670ebfc1a38db5e74749bf933350628c44a0923c1d76e422874fd6c3a2351fc3",
+      "bytes": 19905
+    }
+  ],
+  "constantProfile": "timeline-32m-8s",
+  "newTestSuites": false
+}

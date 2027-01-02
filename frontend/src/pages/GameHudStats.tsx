@@ -9,6 +9,7 @@ type Props = {
   levelLabel: string;
   shards: number;
   score: number;
+  careerScore?: number | null;
   block: number;
   bossNumber?: number;
   locale: Locale;
@@ -16,7 +17,7 @@ type Props = {
 
 // Scene motion does not change these cells. Keep their existing host elements
 // mounted, including the heart-impact animation, until their own data changes.
-export default memo(function GameHudStats({ hearts, heartsHit, levelLabel, shards, score, block, bossNumber, locale }: Props) {
+export default memo(function GameHudStats({ hearts, heartsHit, levelLabel, shards, score, careerScore = null, block, bossNumber, locale }: Props) {
   const compactNumber = useMemo(
     () => new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }),
     [locale]
@@ -24,6 +25,9 @@ export default memo(function GameHudStats({ hearts, heartsHit, levelLabel, shard
   const hudNumber = (value: number) => (value < 1_000_000 ? String(value) : compactNumber.format(value));
   const t = (source: string) => translate(locale, source);
   const isBoss = bossNumber !== undefined;
+  const scoreLabel = careerScore === null ? `${t("Score")} ${score}`
+    : `${t("Career score")} ${careerScore}, ${t("Score")} ${score}`;
+  const totalDigits = careerScore === null ? 0 : String(careerScore).length;
   const roundLabel = t(isBoss ? "Boss" : "Block");
   return (
     <>
@@ -41,14 +45,21 @@ export default memo(function GameHudStats({ hearts, heartsHit, levelLabel, shard
         <span>{t("Level")}</span>
         <strong>{levelLabel}</strong>
       </div>
-      <div className="hud-stat score-hud" aria-label={`${t("Shards")} ${shards}, ${t("Score")} ${score}`}>
+      <div className="hud-stat score-hud" aria-label={`${t("Shards")} ${shards}, ${scoreLabel}`}>
         <span className="shard-line">
           <b title={String(shards)}>◆ {hudNumber(shards)}</b>
           <small>{t("Shards")}</small>
         </span>
         <span className="score-line">
-          <b title={String(score)}>{hudNumber(score)}</b>
-          <small>{t("Score")}</small>
+          {careerScore === null ? <>
+            <b title={String(score)}>{hudNumber(score)}</b>
+            <small>{t("Score")}</small>
+          </> : <>
+            <small aria-hidden="true">∑</small>
+            <b title={scoreLabel} style={totalDigits > 7 ? { fontSize: Math.max(9, Math.floor(118 / totalDigits)) } : undefined}>
+              {totalDigits > 12 ? compactNumber.format(careerScore) : careerScore}
+            </b>
+          </>}
         </span>
       </div>
       <div className="hud-stat round-hud chain-hud" aria-label={`${roundLabel} ${bossNumber ?? block}${isBoss ? "" : `/${BLOCKS_PER_CHAIN}`}`}>

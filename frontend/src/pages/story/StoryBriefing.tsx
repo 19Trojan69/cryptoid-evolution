@@ -7,6 +7,7 @@ import { documentLanguage } from '../../locales/config';
 import { loadStorySubtitles, storyCues, type StorySubtitles } from './storyCaptions';
 import { storyScenes, type StoryScene } from './storyScenes';
 import { storyCopy } from './storyCopy';
+import { storySubtitlesEnabled, setStorySubtitlesEnabled } from './storyPreferences';
 import { storyFadeMs } from './storyFades';
 import { isValidSceneSubtitles, localizedStoryCrawl } from './storyLocalization';
 import { storyFontFamily } from './storyTextLayout.js';
@@ -17,7 +18,7 @@ import './storyBriefing.css';
 
 type Props = {
   scene: StoryScene;
-  preview?: { playback?: Promise<boolean> };
+  preview?: { playback?: Promise<boolean>; retryPlayer?: (old: MusicPlayer, directPreview?: boolean) => MusicPlayer | null };
   withAudio: boolean;
   volume: number;
   prepareAudio: (source: string) => MusicPlayer | null;
@@ -33,6 +34,10 @@ const fadeStyle = {
   '--story-briefing-out': `${storyFadeMs.briefingOut}ms`,
   '--story-game-in': `${storyFadeMs.gameIn}ms`,
 } as CSSProperties;
+const mediaLeadMs = 56;
+const firstSampleMs = 24;
+// A policy for the iOS listening preview, not a native session timeout.
+const previewTapAfterMs = 3000;
 const backdrops = ['nebula.webp', 'amber-galaxy.webp', 'ringed-world.webp'];
 const backdropKey = 'cryptoid-story-backdrop';
 let lastBackdrop: string | undefined;
@@ -73,11 +78,12 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
   const [coverBlend, setCoverBlend] = useState(false);
   const [cueIndex, setCueIndex] = useState(-1);
   const [offerAudioRetry, setOfferAudioRetry] = useState(false);
+  const [showSubtitles, setShowSubtitles] = useState(storySubtitlesEnabled);
   const [subtitles, setSubtitles] = useState<{ locale: typeof locale; scene: StoryScene; captions: StorySubtitles }>();
   const [subtitleError, setSubtitleError] = useState<string>();
   const [subtitleAttempt, setSubtitleAttempt] = useState(0);
   const [textLayoutVersion, setTextLayoutVersion] = useState(0);
-  const [skipLabel, briefingLabel, retryLabel] = storyCopy(locale);
+  const [skipLabel, briefingLabel, retryLabel, subtitlesLabel] = storyCopy(locale);
   const definition = storyScenes[scene];
   const titles = useStoryTitles(locale);
   const cardLanguage = useCollectionLore(locale, Boolean(definition.boss));
@@ -96,7 +102,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
   };
   const translation = selectedSubtitles?.[cueIndex];
   // Original audio remains unchanged; both the crawl and DOM captions use the selected locale.
-  const caption = translation ?? (locale === 'en' && !artReady ? cues[cueIndex]?.text : undefined);
+  const caption = translation ?? (locale === 'en' ? cues[cueIndex]?.text : undefined);
   const subtitleKey = `${locale}/${scene}`;
 
   useEffect(() => {
@@ -152,22 +158,60 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     let player: MusicPlayer | null = null;
     let previewPlayback = preview?.playback;
     let followsAudio = false, playPending = false, playGeneration = 0, suspended = false;
-    let lastAudioMs = 0, lastAdvanceAt = silentStart, fadeInAt = 0;
+    const iosPreview = preview && withAudio && typeof navigator !== 'undefined'
+      && /iPhone|iPad|iPod/.test(navigator.userAgent);
+    let hiddenAt = 0;
+    let awaitingPreviewTap = false;
+    let renderStart: number | undefined;
+    let lastAudioMs = 0, lastAdvanceAt = silentStart;
+    let audioPositionMs = 0, audioPositionAt = silentStart, audioClockStarted = false;
     let audioLevel = 0, exitVolume = 0;
+    let retriedFrozenStart = false;
+    let outputStalledAt: number | undefined;
 
+    const mediaDurationMs = () => {
+      const duration = player?.audio.duration;
+      return typeof duration === 'number' && Number.isFinite(duration) && duration > 0 ? duration * 1000 : undefined;
+    };
+    const completionDurationMs = () => {
+      const duration = mediaDurationMs();
+      if (duration !== undefined) return duration;
+      const finalPosition = player?.audio.currentTime;
+      return player?.audio.ended && typeof finalPosition === 'number' && Number.isFinite(finalPosition) && finalPosition > 0
+        ? finalPosition * 1000 : story.duration * 1000;
+    };
     const position = (now: number) => {
-      if (suspended) return silentMs;
+      if (suspended || awaitingPreviewTap) return silentMs;
       const elapsed = silentMs + Math.max(0, now - silentStart);
       if (!followsAudio || !player) return elapsed;
       const mediaMs = player.audio.currentTime * 1000;
-      // A freshly started preview has no user seek. Ignore a clock that jumps
-      // ahead of the time the scene has actually had to play.
-      if (preview && (!Number.isFinite(mediaMs) || mediaMs > elapsed + 1000)) return lastAudioMs;
-      return Math.max(silentMs, mediaMs);
+      // A seek or the first decoded sample is not sustained playback.
+      // Keep the tap position if the native player never actually starts.
+      if (player.directPreview && !audioClockStarted && !player.audio.ended &&
+        (player.audio.seeking || !player.playing || !(mediaMs >= silentMs + 80))) return silentMs;
+      // Some hosts leave play() pending after native playback has begun.
+      // Real source progress (or producer EOS) must not wait on that promise.
+      if (!audioClockStarted && ((player.playing && Number.isFinite(mediaMs) && mediaMs > silentMs) || player.audio.ended)) audioClockStarted = true;
+      const delta = audioClockStarted ? Math.max(0, now - audioPositionAt) : 0;
+      audioPositionAt = now;
+      // Web Audio can report decoded buffers about a second ahead of rendered
+      // output. Source time is an upper bound, never permission to speed up.
+      // Preserve the existing small allowance between coarse media samples;
+      // the independent active-time ceiling still forbids any catch-up speed.
+      let upper = player.audio.ended ? completionDurationMs() : mediaMs + (player.directPreview ? 0 : mediaLeadMs);
+      // In an iOS preview, the media clock can run for the whole stall
+      // detection window without the Web Audio output rendering a sample.
+      // Never commit that unrendered interval to the next retry's seek.
+      if (renderStart !== undefined && !player.audio.ended) {
+        const rendered = (player.renderTime ?? renderStart) - renderStart;
+        upper = Math.min(upper, silentMs + Math.max(0, rendered * 1000));
+      }
+      if (Number.isFinite(upper)) audioPositionMs = Math.max(audioPositionMs, Math.min(audioPositionMs + delta, upper));
+      return audioPositionMs;
     };
-    const setAudioLevel = (level: number) => {
+    const setAudioLevel = (level: number, timeConstant?: number) => {
       if (player?.currentSource !== source || Math.abs(audioLevel - level) < .25) return;
-      try { player.setVolume(level); audioLevel = level; } catch { /* The host may manage volume itself. */ }
+      try { player.setVolume(level, timeConstant); audioLevel = level; } catch { /* The host may manage volume itself. */ }
     };
     const pauseAudio = () => {
       ++playGeneration;
@@ -199,7 +243,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     };
     const tick = (now: number) => {
       frame = 0;
-      if (disposed || finished || suspended || document.hidden) return;
+      if (disposed || finished || suspended || document.hidden || (awaitingPreviewTap && transition.phase === 'briefing')) return;
       const elapsed = Math.max(0, now - transition.startedAt);
       if (transition.phase === 'covering') {
         if ((reduced() && !withAudio) || elapsed >= storyFadeMs.gameOut) {
@@ -233,23 +277,41 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       }
       const ms = position(now);
       if (followsAudio) {
-        if (player?.playing && ms !== lastAudioMs) { lastAudioMs = ms; lastAdvanceAt = now; }
-        else if (now - lastAdvanceAt >= (preview && playPending ? 8000 : 3200)) { continueSilently(); return; }
-        setAudioLevel(volumeRef.current * Math.min(1, Math.max(0, ms - fadeInAt) / 240));
+        // Give a confirmed output stall one same-graph recovery, even when
+        // media time advances. Offer the existing manual retry if it persists.
+        if (player?.currentSource === source && player.outputStalled()) {
+          outputStalledAt ??= now;
+          if (now - outputStalledAt >= 1200) { continueSilently(); return; }
+        } else outputStalledAt = undefined;
+        const reportedMs = (player?.audio.currentTime ?? NaN) * 1000;
+        if (player?.playing && Number.isFinite(reportedMs) && reportedMs !== lastAudioMs) { lastAudioMs = reportedMs; lastAdvanceAt = now; }
+        else if (!player?.audio.ended && now - lastAdvanceAt >= (preview && playPending ? 8000 : 3200)) { continueSilently(); return; }
+        // WebKit can stick at 22.33 ms on the first sample. Account for
+        // normal visual interpolation without mistaking it for media progress.
+        // Nudge only a confirmed, frozen cold start, once, on the same element.
+        // Never seek or extend the existing silent fallback deadline.
+        if (!retriedFrozenStart && !playPending && player?.playing && player.currentSource === source
+          && !player.audio.ended && !player.audio.error && reportedMs > 0 && reportedMs <= firstSampleMs
+          && ms <= reportedMs + mediaLeadMs && silentMs === 0 && now - lastAdvanceAt >= 1200) {
+          retriedFrozenStart = true;
+          pauseAudio();
+          // Only observed progress can confirm recovery. A rejected request,
+          // another pause or a source switch cannot take over a later scene.
+          void player.play().catch(() => {});
+        }
+        setAudioLevel(volumeRef.current);
       }
-      if (ms >= story.duration * 1000) { exit(); return; }
+      // Producer EOS can precede the queued output tail. Keep its full normal-
+      // speed duration before starting the scene fade or retiring the player.
+      const narrationRunning = followsAudio && player?.currentSource === source && !player.audio.ended;
+      const durationMs = followsAudio ? completionDurationMs() : story.duration * 1000;
+      if (ms >= durationMs && !narrationRunning) { exit(); return; }
       const seconds = ms / 1000;
       const cue = cues.findIndex(line => seconds >= line.start && seconds < line.end);
       if (cue !== lastCue) { lastCue = cue; setCueIndex(cue); }
-      if (followsAudio && player?.playing) {
-        // The media clock may update less often than the frames. Keep the
-        // crawl moving between samples and correct its pace within one cue.
-        const delta = Math.max(0, now - lastVisualAt);
-        const projected = visualMs + delta;
-        const limit = delta * .18;
-        const correction = Math.max(-limit, Math.min(limit, (ms - projected) * .18));
-        visualMs = Math.max(visualMs, Math.min(ms + 56, Math.max(ms - 64, projected + correction)));
-      } else visualMs = Math.max(visualMs, ms);
+      // Keep text monotonic at at most one source second per active second;
+      // neither decoder read-ahead nor recovery may create a catch-up burst.
+      visualMs = Math.max(visualMs, Math.min(ms, visualMs + Math.max(0, now - lastVisualAt)));
       lastVisualAt = now;
       paint(visualMs);
       schedule();
@@ -278,6 +340,12 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
         schedule();
       }
     };
+    const holdPreview = () => {
+      // Keep Skip usable, but do not consume narration while waiting for a tap.
+      awaitingPreviewTap = true;
+      stop();
+      setOfferAudioRetry(true);
+    };
     const continueSilently = () => {
       if (disposed || suspended || document.hidden || transition.phase !== 'briefing') return;
       const now = performance.now();
@@ -285,13 +353,35 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       silentStart = now;
       followsAudio = false;
       pauseAudio();
+      if (iosPreview) { holdPreview(); return; }
       setOfferAudioRetry(withAudio);
       schedule();
     };
     const play = (now: number, fromGesture = false) => {
+      if (awaitingPreviewTap && !fromGesture) return;
       schedule();
       if (!withAudio || suspended || document.hidden || disposed || finished || transition.phase !== 'briefing'
         || playPending || (followsAudio && player?.playing)) return;
+      if (awaitingPreviewTap) {
+        awaitingPreviewTap = false;
+        silentStart = lastVisualAt = now;
+        // A preview hidden before the first render still owns a paused player.
+        if (preview?.retryPlayer && !player) player = prepareAudio(source);
+      }
+      // Only a user-requested retry of a failed preview may replace the
+      // output. Keep the silent clock, discard stale media events and start
+      // the replacement inside this same tap. Never replace a live mission.
+      if (fromGesture && preview?.retryPlayer && player && !followsAudio) {
+        const old = player;
+        old.audio.removeEventListener('ended', ended);
+        old.audio.removeEventListener('error', audioError);
+        let next: MusicPlayer | null = null;
+        try { next = preview.retryPlayer(old, iosPreview); } catch { /* Leave a failed retry available. */ }
+        if (!next && iosPreview) { holdPreview(); return; }
+        player = next ?? old;
+        player.audio.addEventListener('ended', ended);
+        player.audio.addEventListener('error', audioError);
+      }
       if (!player) {
         player = prepareAudio(source);
         player?.audio.addEventListener('ended', ended);
@@ -299,33 +389,54 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       }
       if (!player) { continueSilently(); return; }
       silentMs = position(now);
+      outputStalledAt = undefined;
       silentStart = lastAdvanceAt = now;
-      fadeInAt = lastAudioMs = silentMs;
+      lastAudioMs = silentMs;
+      audioPositionMs = silentMs; audioPositionAt = now; audioClockStarted = false;
       followsAudio = true;
       playPending = true;
       const generation = ++playGeneration;
-      setAudioLevel(0);
       const played = (ok: boolean) => {
         if (generation !== playGeneration || disposed || transition.phase !== 'briefing') return;
         playPending = false;
         if (ok) {
-          if (preview) lastAdvanceAt = performance.now();
+          if (!audioClockStarted && !iosPreview) { audioClockStarted = true; audioPositionAt = lastAdvanceAt = performance.now(); }
           setOfferAudioRetry(false);
         }
         else continueSilently();
       };
       try {
+        if (player.directPreview) {
+          // Set the level before play(), still in the tap. The previous
+          // player's cached gain does not describe this replacement.
+          player.setVolume(volumeRef.current);
+          audioLevel = volumeRef.current;
+        } else setAudioLevel(0);
         if (player.audio.error) player.audio.load();
+        player.audio.defaultPlaybackRate = 1;
+        player.audio.playbackRate = 1;
         if (silentMs > 0) player.audio.currentTime = silentMs / 1000;
         if (fromGesture) void player.unlock(true);
         const playback = previewPlayback ?? player.play();
+        renderStart = iosPreview ? player.renderTime : undefined;
         previewPlayback = undefined;
+        // Native playback can advance while rendering is stalled. Start the
+        // gain envelope on the audio clock as soon as play lifts pause mute.
+        // Four time constants reach 98% of the requested level in 240 ms.
+        if (generation === playGeneration && !suspended && !disposed) setAudioLevel(volumeRef.current, .06);
         void playback.then(played, () => played(false));
       } catch { played(false); }
     };
     const suspend = () => {
       if (suspended) return;
+      if (iosPreview) hiddenAt = Date.now();
       if (transition.phase === 'briefing') silentMs = position(performance.now());
+      // A preview can be hidden between its initiating tap and the first
+      // render. Pause the tapped player and discard its stale play promise.
+      if (!player && previewPlayback) {
+        previewPlayback = undefined;
+        prepareAudio(source)?.pause();
+      }
       suspended = true;
       followsAudio = false;
       stop();
@@ -337,14 +448,23 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       if (suspended) {
         suspended = false;
         silentStart = lastVisualAt = now;
+        // WebKit can advance both clocks silently after a long app switch.
+        // Use wall time across sleep. The existing tap handler replaces the
+        // paused preview player and seeks to the saved caption in that gesture.
+        if (iosPreview && transition.phase === 'briefing' && Date.now() - hiddenAt >= previewTapAfterMs) {
+          holdPreview();
+          return;
+        }
       }
       if (transition.phase === 'briefing') play(now);
       else schedule();
     };
     const ended = () => {
       if (!followsAudio || player?.currentSource !== source || !player.audio.ended || transition.phase !== 'briefing') return;
-      if (preview && position(performance.now()) < story.duration * 1000 - 250) continueSilently();
-      else exit();
+      const now = performance.now(), ms = position(now), duration = mediaDurationMs();
+      if (duration === undefined && preview && ms < story.duration * 1000 - 250) continueSilently();
+      else if (ms >= completionDurationMs()) exit();
+      else schedule();
     };
     const audioError = () => { if (player?.currentSource === source && player.audio.error) continueSilently(); };
     const resizeObserver = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(resize);
@@ -403,7 +523,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     <div className="story-briefing-content">
       <div className="story-briefing-frame" data-ready={artReady || undefined}>
         <canvas ref={canvasRef} aria-hidden="true" lang={documentLanguage(locale)} data-crawl-language={documentLanguage(locale)} />
-        {caption && <p className={artReady ? 'story-briefing-subtitle' : 'story-briefing-caption'}
+        {caption && <p className={!artReady ? 'story-briefing-caption' : showSubtitles ? 'story-briefing-subtitle' : 'story-briefing-transcript'}
           data-translated={Boolean(translation) || undefined}
           lang={translation ? documentLanguage(locale) : 'en'}>{caption}</p>}
       </div>
@@ -415,9 +535,18 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
           if (cardLanguage.failed) cardLanguage.retry();
         }}>{t('Retry')}</button>
       </div>}
-      {withAudio && offerAudioRetry && phase === 'briefing' &&
-        <button className="story-briefing-audio" type="button" onClick={() => retryAudioRef.current()}>{retryLabel}</button>}
-      <button className="story-briefing-skip" type="button" disabled={phase !== 'briefing'} onClick={() => exitRef.current()}>{skipLabel}</button>
+      <div className="story-briefing-actions">
+        <button className="story-briefing-subtitles" type="button" aria-label={subtitlesLabel} title={subtitlesLabel}
+          aria-pressed={showSubtitles} disabled={phase !== 'briefing'} onClick={() => {
+            setStorySubtitlesEnabled(!showSubtitles); setShowSubtitles(!showSubtitles);
+          }}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <rect x="1.5" y="4" width="21" height="16" rx="2" />
+            <path d="M10 9.4a3.5 3.5 0 1 0 0 5.2M19 9.4a3.5 3.5 0 1 0 0 5.2" />
+          </svg></button>
+        {withAudio && offerAudioRetry && phase === 'briefing' &&
+          <button className="story-briefing-audio" type="button" onClick={() => retryAudioRef.current()}>{retryLabel}</button>}
+        <button className="story-briefing-skip" type="button" disabled={phase !== 'briefing'} onClick={() => exitRef.current()}>{skipLabel}</button>
+      </div>
     </div>
   </section>;
 }

@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "command": {
+        "id": "cmd_0271b6737183473eb707278b94bb",
+        "name": "/usr/bin/python3",
+        "args": [
+          "-c",
+          "from pathlib import Path\nimport datetime,hashlib,json,subprocess,sys,time,tarfile,io,gzip\nW=Path('/vercel/block11-rendered');sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\nexpected={'tools/derive_evidence.py':'88c00988a3c86d730318622254f3c7e7d1ade12b665e2f4b80ed5f9117055c2c','audio/derive_hearing_evidence.py':'c8c8f27999d3a313898bd9f92420505150159745e20c16ad990563250632c217','tools/plan_intervals.py':'744f72345c211ef0578858f3ac14010919e45444f191743f876310533d07356e'}\nfor n,h in expected.items():assert sha(W/n)==h,n\nassert not(W/'pre-render-proposal-execution.json').exists();steps=[]\ncommands=[('derive','tools/derive_evidence.py',[]),('hearing','audio/derive_hearing_evidence.py',[]),('plan','tools/plan_intervals.py',None)]\nfor name,script,args in commands:\n if name=='plan':\n  ending=json.loads((W/'ending-review.json').read_bytes());args=['--alignment',str(W/'alignment/alignment.json'),'--boundary-envelopes',str(W/'boundary-envelopes.json'),'--source-sha256','9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6','--source-frames','8793600','--source-library-file-id','libfile_fde3_f-fca9006e29188191a1539e9136e1667a_e76b4b11a1a88191b2113517a34693a1','--source-filename','Block 11 - Level 49-50 - Slates 144-149.mp3','--output',str(W/'interval-plan.json'),'--asset-directory','suno-block11-20261222','--ending-treatment',ending['decision'],'--ending-review',str(W/'ending-review.json')]\n  if ending['uncertainTailEndSample'] is not None:args+=['--uncertain-tail-end-sample',str(ending['uncertainTailEndSample'])]\n log=W/f'{name}-original.log';assert not log.exists();start=time.perf_counter();started=datetime.datetime.now(datetime.timezone.utc).isoformat()\n with log.open('xb') as f:r=subprocess.run(['/vercel/asr-env/bin/python',str(W/script),*args],stdout=f,stderr=subprocess.STDOUT)\n steps.append({'stage':name,'startedAt':started,'durationSeconds':time.perf_counter()-start,'childExitCode':r.returncode,'scriptSha256':sha(W/script),'completeLogSha256':sha(log),...[truncated]"
+        ],
+        "cwd": "/vercel",
+        "sessionId": "sbx_yFYjrBa1dEVnGwEh3SUIWkxT6waf",
+        "startedAt": 1797950237307,
+        "exitCode": null
+      }
+    },
+    {
+      "command": {
+        "id": "cmd_0271b6737183473eb707278b94bb",
+        "name": "/usr/bin/python3",
+        "args": [
+          "-c",
+          "from pathlib import Path\nimport datetime,hashlib,json,subprocess,sys,time,tarfile,io,gzip\nW=Path('/vercel/block11-rendered');sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\nexpected={'tools/derive_evidence.py':'88c00988a3c86d730318622254f3c7e7d1ade12b665e2f4b80ed5f9117055c2c','audio/derive_hearing_evidence.py':'c8c8f27999d3a313898bd9f92420505150159745e20c16ad990563250632c217','tools/plan_intervals.py':'744f72345c211ef0578858f3ac14010919e45444f191743f876310533d07356e'}\nfor n,h in expected.items():assert sha(W/n)==h,n\nassert not(W/'pre-render-proposal-execution.json').exists();steps=[]\ncommands=[('derive','tools/derive_evidence.py',[]),('hearing','audio/derive_hearing_evidence.py',[]),('plan','tools/plan_intervals.py',None)]\nfor name,script,args in commands:\n if name=='plan':\n  ending=json.loads((W/'ending-review.json').read_bytes());args=['--alignment',str(W/'alignment/alignment.json'),'--boundary-envelopes',str(W/'boundary-envelopes.json'),'--source-sha256','9211327ce50e6e4ac068e584bf13673952685e2a403e412b78e4b4532ab367a6','--source-frames','8793600','--source-library-file-id','libfile_fde3_f-fca9006e29188191a1539e9136e1667a_e76b4b11a1a88191b2113517a34693a1','--source-filename','Block 11 - Level 49-50 - Slates 144-149.mp3','--output',str(W/'interval-plan.json'),'--asset-directory','suno-block11-20261222','--ending-treatment',ending['decision'],'--ending-review',str(W/'ending-review.json')]\n  if ending['uncertainTailEndSample'] is not None:args+=['--uncertain-tail-end-sample',str(ending['uncertainTailEndSample'])]\n log=W/f'{name}-original.log';assert not log.exists();start=time.perf_counter();started=datetime.datetime.now(datetime.timezone.utc).isoformat()\n with log.open('xb') as f:r=subprocess.run(['/vercel/asr-env/bin/python',str(W/script),*args],stdout=f,stderr=subprocess.STDOUT)\n steps.append({'stage':name,'startedAt':started,'durationSeconds':time.perf_counter()-start,'childExitCode':r.returncode,'scriptSha256':sha(W/script),'completeLogSha256':sha(log),...[truncated]"
+        ],
+        "cwd": "/vercel",
+        "sessionId": "sbx_yFYjrBa1dEVnGwEh3SUIWkxT6waf",
+        "startedAt": 1797950237307,
+        "exitCode": 0,
+        "durationMs": 417
+      }
+    }
+  ],
+  "context": {
+    "totalItems": 2,
+    "returnedItems": 2,
+    "truncated": false
+  }
+}

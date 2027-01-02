@@ -64,6 +64,9 @@ function fixture(t, { enabled = true, autoplay = false, volume = 50, active = tr
     localStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
     require: name => {
       if (name === 'react') return react;
+      if (name === '../lib/browserStorage.ts') return {
+        readPreference: key => storage.get(key) ?? null, savePreference: (key, value) => storage.set(key, value),
+      };
       if (name === './musicPlayback') return { MusicPlayer };
       if (name === './musicPreferences') return {
         MUSIC_STORAGE_KEY: 'cryptoid_home_music', DEFAULT_MUSIC_VOLUME: 50, readMusicVolume: () => volume,

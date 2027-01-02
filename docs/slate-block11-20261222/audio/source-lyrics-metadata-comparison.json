@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "block": 11,
+  "source": "Original ffprobe ID3 lyrics-eng metadata; not an acoustic recognition",
+  "originalLyricsSha256": "a9a0889f2063d9053e3f762a770ab41d51b7caad4b9e8f6be25aa6cda3c41005",
+  "userTextSha256": "7897c6ed49c793f579f1c67139bd84598c128ce1aac994d76cb30c7f116fe9a5",
+  "metadataTokenCount": 363,
+  "userTokenCount": 363,
+  "sameWordSequence": true,
+  "exactTextEqual": false,
+  "noAsrExecutionOrRecognitionClaim": true
+}

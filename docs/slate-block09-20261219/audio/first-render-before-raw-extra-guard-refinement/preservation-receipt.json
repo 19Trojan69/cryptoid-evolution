@@ -1,0 +1,8 @@
+{
+  "reason": "Initial mapped-only envelope excluded earlier raw unmatched That onset; no raw positive interval intersected a fade, but intended350ms guard was only230ms. All first media and proofs retained before strengthening all-raw-word envelopes/verification.",
+  "firstManifestSha256": "00f32a68a32f60815e0f9b1850e83e4e5c121765818f761a8b56d911a70de8a8",
+  "firstVerificationSha256": "6ecff09c962ce97af71a09c6d8827c73954c6eb4e88a287bae44301b7331bea7",
+  "sourceAudioOrAsrChanged": false,
+  "priorMediaCount": 15,
+  "finalAcceptanceClaim": false
+}

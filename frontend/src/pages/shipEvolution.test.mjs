@@ -19,11 +19,14 @@ test("all twenty hulls gain the same permanent firepower and pickup range withou
     const advanced = `ship_${String(index + 1).padStart(2, "0")}_stage_2`;
     const elite = `ship_${String(index + 1).padStart(2, "0")}_stage_3`;
     for (const [owned, minimumWeapon, radiusBonus] of [
-      [[], 1, 0], [[advanced], 2, 10], [[advanced, elite], 2, 20],
+      [[], 1, 0], [[advanced], 2, 10], [[advanced, elite], 3, 20],
     ]) {
       const stage = ownedShipStage(index, owned);
       assert.equal(stageWeaponLevel(stage, 1), minimumWeapon);
+      assert.equal(stageWeaponLevel(stage, 2), Math.max(minimumWeapon, 2));
+      assert.equal(stageWeaponLevel(stage, 3), 3);
       assert.equal(stageWeaponLevel(stage, 4), 4);
+      assert.equal(stageWeaponLevel(stage, 5), 5);
       assert.equal(projectileGuardForStage(stage), 0);
       assert.equal(stagePickupRadiusBonus(stage), radiusBonus);
       assert.equal(powerUpPickupRadius(stage), 34 * (1 + radiusBonus / 100));

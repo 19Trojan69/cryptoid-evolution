@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { hangarCatalog } from '../../backend/src/hangarCatalog.ts';
 import { isTestnetWeaponPurchaseEnabled, piPurchaseAllowed } from '../../backend/src/paymentPolicy.ts';
+import { stageWeaponLevel } from '../src/pages/shipEvolution.ts';
 import { weaponSymbols } from '../src/pages/weaponSymbols.ts';
 import { updateWeaponReloadNotice } from '../src/pages/weaponSpentNotice.ts';
 
@@ -87,7 +88,7 @@ export function weaponMenu(props, { ready = true, refreshing = false } = {}) {
     element: (type, props, ...children) => ({ type, props: { ...props, children: children.flat(Infinity) } }),
     fragment: 'fragment',
     hangarCatalog, isTestnetWeaponPurchaseEnabled, piPurchaseAllowed, shipSaveNetwork: 'testnet',
-    ReloadConfirmation: 'ReloadConfirmation', weaponSymbols, WeaponPreview: 'WeaponPreview', WeaponPurchase: 'WeaponPurchase', WeaponTutorial: 'WeaponTutorial', PiPrice: 'PiPrice',
+    ReloadConfirmation: 'ReloadConfirmation', weaponSymbols, stageWeaponLevel, WeaponPreview: 'WeaponPreview', WeaponPurchase: 'WeaponPurchase', WeaponTutorial: 'WeaponTutorial', PiPrice: 'PiPrice',
   };
   const component = new Function('env', 'with (env) {\n' + code + '\nreturn MissionWeaponShop; }')(env);
   const stock = props.stock ?? { weapon_twin: 2, weapon_rapid_twin: 2 };

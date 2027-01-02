@@ -1,0 +1,94 @@
+[1797506751.076002] [102df77915a1:6    :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+{
+  "model": "small.en",
+  "words": [
+    {
+      "expected": "The",
+      "word": "The",
+      "tokens": [
+        464
+      ],
+      "start": 118.4,
+      "end": 119.38000000000001,
+      "probability": 0.00016303792654071003
+    },
+    {
+      "expected": "pilot",
+      "word": "pilot",
+      "tokens": [
+        8022
+      ],
+      "start": 119.38000000000001,
+      "end": 119.62,
+      "probability": 0.9337379336357117
+    },
+    {
+      "expected": "is",
+      "word": "is",
+      "tokens": [
+        318
+      ],
+      "start": 119.62,
+      "end": 119.84,
+      "probability": 0.9950451850891113
+    },
+    {
+      "expected": "safe",
+      "word": "safe",
+      "tokens": [
+        3338
+      ],
+      "start": 119.84,
+      "end": 120.12,
+      "probability": 0.9932550191879272
+    },
+    {
+      "expected": "in",
+      "word": "in",
+      "tokens": [
+        287
+      ],
+      "start": 120.12,
+      "end": 120.32000000000001,
+      "probability": 0.9856941103935242
+    },
+    {
+      "expected": "a",
+      "word": "a",
+      "tokens": [
+        257
+      ],
+      "start": 120.32000000000001,
+      "end": 120.4,
+      "probability": 0.19928346574306488
+    },
+    {
+      "expected": "tow",
+      "word": "tow",
+      "tokens": [
+        6094
+      ],
+      "start": 120.4,
+      "end": 120.60000000000001,
+      "probability": 0.2541806399822235
+    },
+    {
+      "expected": "bay.",
+      "word": "bay.",
+      "tokens": [
+        15489,
+        13
+      ],
+      "start": 120.60000000000001,
+      "end": 120.82000000000001,
+      "probability": 0.8907870054244995
+    }
+  ],
+  "validation": {
+    "canonicalTokenMatch": true,
+    "allDurationsPositive": true,
+    "nonoverlapping": true,
+    "withinSourceWindow": true
+  },
+  "output": "block06-work/asr/alignment-canonical-level27-g0-small.en.json"
+}
