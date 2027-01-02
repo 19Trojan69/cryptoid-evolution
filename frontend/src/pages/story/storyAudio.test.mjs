@@ -1073,6 +1073,31 @@ test('after a completed preview and backgrounding, a tap must not reuse a dead o
   assert.equal(fresh.audio.loop, false);
   assert.equal(again.preview.retryPlayer(old), null, 'late callbacks cannot replace the retry');
   assert.equal(elements.length, 3);
+  const direct = again.preview.retryPlayer(fresh, true);
+  direct.audio.currentTime = 12.5;
+  const unlock = direct.unlock(true);
+  const playing = direct.play();
+  assert.equal(direct.audio.paused, false);
+  assert.equal(direct.audio.muted, false);
+  assert.equal(direct.audio.volume, .5);
+  assert.equal(direct.audio.loop, false);
+  assert.equal(direct.audio.currentTime, 12.5);
+  assert.equal(await unlock, true);
+  assert.equal(await playing, true);
+  assert.equal(direct.outputStalled(), false);
+  assert.equal(contexts.length, 2, 'the native preview must not bind to a new Web Audio graph');
+  Object.defineProperty(direct.audio, 'volume', { set() { throw Error('hardware volume'); } });
+  direct.setVolume(0);
+  assert.equal(direct.audio.muted, true);
+  direct.setVolume(50);
+  assert.equal(direct.audio.muted, false);
+  again.onFinish(); admin.render();
+  assert.equal(direct.audio.paused, true);
+  assert.equal(again.prepareAudio(src), null);
+  const ordinary = start();
+  assert.equal(await ordinary.preview.playback, true);
+  assert.equal(contexts.length, 3, 'the next normal preview keeps gain control');
+  assert.equal(ordinary.prepareAudio(src).directPreview, false);
 });
 
 test('a manual preview retry rejoins the current caption on the new output and ignores late events', async () => {
@@ -1121,9 +1146,9 @@ test('long iPhone preview return holds the current line until a tap starts fresh
   const starts = [];
   let fresh;
   const story = setup({ userAgent: 'iPhone', artwork: true, preview: {
-    retryPlayer(old) {
+    retryPlayer(old, directPreview) {
       assert.equal(old.playing, false);
-      fresh = { ...old, audio: Object.assign(new EventTarget(), { currentTime: 0, ended: false, error: null }),
+      fresh = { ...old, directPreview, audio: Object.assign(new EventTarget(), { currentTime: 0, ended: false, error: null }),
         play() { starts.push(this.audio.currentTime); this.playing = true; return Promise.resolve(true); } };
       return fresh;
     },
@@ -1150,6 +1175,7 @@ test('long iPhone preview return holds the current line until a tap starts fresh
     tap(); tap(); await story.flush();
     assert.deepEqual(starts, [1.45]);
     assert.deepEqual(story.unlocks, [true]);
+    assert.equal(fresh.directPreview, true);
     assert.equal(fresh.audio.playbackRate, 1);
     assert.equal(fresh.volume, 60);
     assert.equal(story.retry(), undefined);
@@ -1228,5 +1254,59 @@ test('a late initial preview request and a frozen retry cannot advance the held 
     story.retry().onClick(); await story.flush();
     assert.deepEqual(story.starts, [0, 0]);
     assert.deepEqual(story.transitions, []);
+  } finally { story.unmount(); }
+});
+
+test('three iPhone preview attempts cannot consume the three silent seconds while output is frozen', async () => {
+  const story = setup({ userAgent: 'iPhone', preview: {}, artwork: true });
+  try {
+    await story.flush();
+    story.audio.currentTime = 1.45; story.tick(1450);
+    story.hide(); story.sleep(30_000); story.show(); await story.flush();
+    story.player.renderTime = 0;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      story.retry().onClick(); await story.flush();
+      for (let i = 1; i <= 16; i++) {
+        story.player.outputStalled = () => i >= 10;
+        story.audio.currentTime = 1.45 + i * .2;
+        story.tick(200);
+        assert.equal(story.drawings.at(-1), 1.45);
+      }
+      assert.ok(story.retry());
+    }
+    assert.deepEqual(story.starts, [0, 1.45, 1.45, 1.45]);
+    assert.deepEqual(story.transitions, []);
+  } finally { story.unmount(); }
+});
+
+test('failed iOS replacement and a stalled native seek retain the line for the next tap', async () => {
+  let attempts = 0, current;
+  const starts = [];
+  const story = setup({ userAgent: 'iPhone', preview: {
+    retryPlayer(old, directPreview) {
+      if (++attempts === 1) throw Error('unavailable');
+      current = { ...old, directPreview, audio: Object.assign(new EventTarget(), { currentTime: 0 }),
+        play() { starts.push([this.audio.currentTime, this.volume]); this.playing = true; return Promise.resolve(true); } };
+      return current;
+    },
+  }, artwork: true });
+  try {
+    await story.flush();
+    story.audio.currentTime = 2; story.tick(2000);
+    story.hide(); story.sleep(9000); story.show(); await story.flush();
+    story.retry().onClick(); await story.flush();
+    story.tick(5000);
+    assert.deepEqual(story.starts, [0]);
+    assert.ok(story.retry());
+    story.retry().onClick(); await story.flush();
+    current.audio.currentTime = 2.022;
+    story.tick(100);
+    story.tick(3200);
+    assert.equal(story.drawings.at(-1), 2);
+    assert.ok(story.retry());
+    story.retry().onClick(); await story.flush();
+    current.audio.currentTime = 2.25; story.tick(250);
+    assert.deepEqual(starts, [[2, 60], [2, 60]]);
+    assert.equal(story.drawings.at(-1), 2.25);
   } finally { story.unmount(); }
 });

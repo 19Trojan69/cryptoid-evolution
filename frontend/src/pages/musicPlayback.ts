@@ -41,6 +41,7 @@ function recoverMediaSession() {
 // A GainNode controls music on iOS, where HTMLMediaElement.volume can be ignored.
 export class MusicPlayer {
   readonly audio: HTMLAudioElement;
+  readonly directPreview: boolean;
   private context: AudioContext | null = null;
   private gain: GainNode | null = null;
   private mediaSource: MediaElementAudioSourceNode | null = null;
@@ -56,17 +57,29 @@ export class MusicPlayer {
   private playbackEpoch = 0;
   private endProgress: { position: number; atMs: number } | null = null;
 
-  constructor(src: string, volume: number) {
+  constructor(src: string, volume: number, options?: { directPreview: boolean }) {
     this.audio = new Audio(src);
+    this.directPreview = options?.directPreview === true && src.startsWith('/story/');
     this.source = src;
     this.audio.loop = true;
     this.audio.preload = "auto";
     this.volume = volume;
     // Fallback for browsers without Web Audio.
-    this.audio.volume = musicGain(volume);
+    this.setElementGain(musicGain(volume));
+  }
+
+  private setElementGain(gain: number) {
+    if (!this.directPreview) { this.audio.volume = gain; return; }
+    // On fixed-volume iPhone media hosts the device controls loudness.
+    // Pause and zero volume must still be silent.
+    this.audio.muted = gain === 0;
+    try { this.audio.volume = gain; } catch { /* Hardware volume only. */ }
   }
 
   private prepare() {
+    // A media element bound once to a broken Web Audio graph cannot be
+    // detached. A manual preview retry owns a fresh, never-bound element.
+    if (this.directPreview) return true;
     if (this.graphReady || typeof AudioContext === "undefined") return true;
     if (!this.context) {
       try { this.context = new AudioContext(); }
@@ -108,6 +121,7 @@ export class MusicPlayer {
   }
 
   get currentSource() { return this.source; }
+  get renderTime() { return this.context?.currentTime; }
   get playing() { return !this.closed && !this.audio.paused && (!this.context || (this.graphReady && this.context.state === "running")); }
   // The narration's existing frame loop can see a moving HTML clock even
   // when Web Audio has stopped rendering. No separate polling loop.
@@ -170,7 +184,7 @@ export class MusicPlayer {
       this.audio.volume = 1;
       this.gain.gain.setTargetAtTime(this.pauseMuted ? 0 : musicGain(percent), this.context.currentTime, timeConstant);
     } else {
-      this.audio.volume = this.pauseMuted ? 0 : musicGain(percent);
+      this.setElementGain(this.pauseMuted ? 0 : musicGain(percent));
     }
   }
 
@@ -229,7 +243,7 @@ export class MusicPlayer {
       if (this.pauseMuted) {
         this.pauseMuted = false;
         if (this.gain) this.gain.gain.value = musicGain(this.volume);
-        else this.audio.volume = musicGain(this.volume);
+        else this.setElementGain(musicGain(this.volume));
       }
       // Start both while still inside the user gesture on mobile Safari.
       if (this.context) resume = this.clockHealth.resume(this.context);
@@ -263,7 +277,7 @@ export class MusicPlayer {
     if (this.gain) {
       this.gain.gain.cancelScheduledValues?.(this.context!.currentTime);
       this.gain.gain.value = 0;
-    } else this.audio.volume = 0;
+    } else this.setElementGain(0);
   }
 
   close() {

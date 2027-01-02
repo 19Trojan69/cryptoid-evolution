@@ -18,7 +18,7 @@ import './storyBriefing.css';
 
 type Props = {
   scene: StoryScene;
-  preview?: { playback?: Promise<boolean>; retryPlayer?: (old: MusicPlayer) => MusicPlayer | null };
+  preview?: { playback?: Promise<boolean>; retryPlayer?: (old: MusicPlayer, directPreview?: boolean) => MusicPlayer | null };
   withAudio: boolean;
   volume: number;
   prepareAudio: (source: string) => MusicPlayer | null;
@@ -161,7 +161,8 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
     const iosPreview = preview && withAudio && typeof navigator !== 'undefined'
       && /iPhone|iPad|iPod/.test(navigator.userAgent);
     let hiddenAt = 0;
-    let requirePreviewAudio = false, awaitingPreviewTap = false;
+    let awaitingPreviewTap = false;
+    let renderStart: number | undefined;
     let lastAudioMs = 0, lastAdvanceAt = silentStart;
     let audioPositionMs = 0, audioPositionAt = silentStart, audioClockStarted = false;
     let audioLevel = 0, exitVolume = 0;
@@ -184,6 +185,10 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       const elapsed = silentMs + Math.max(0, now - silentStart);
       if (!followsAudio || !player) return elapsed;
       const mediaMs = player.audio.currentTime * 1000;
+      // A seek or the first decoded sample is not sustained playback.
+      // Keep the tap position if the native player never actually starts.
+      if (player.directPreview && !audioClockStarted && !player.audio.ended &&
+        (player.audio.seeking || !player.playing || !(mediaMs >= silentMs + 80))) return silentMs;
       // Some hosts leave play() pending after native playback has begun.
       // Real source progress (or producer EOS) must not wait on that promise.
       if (!audioClockStarted && ((player.playing && Number.isFinite(mediaMs) && mediaMs > silentMs) || player.audio.ended)) audioClockStarted = true;
@@ -193,7 +198,14 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       // output. Source time is an upper bound, never permission to speed up.
       // Preserve the existing small allowance between coarse media samples;
       // the independent active-time ceiling still forbids any catch-up speed.
-      const upper = player.audio.ended ? completionDurationMs() : mediaMs + mediaLeadMs;
+      let upper = player.audio.ended ? completionDurationMs() : mediaMs + (player.directPreview ? 0 : mediaLeadMs);
+      // In an iOS preview, the media clock can run for the whole stall
+      // detection window without the Web Audio output rendering a sample.
+      // Never commit that unrendered interval to the next retry's seek.
+      if (renderStart !== undefined && !player.audio.ended) {
+        const rendered = (player.renderTime ?? renderStart) - renderStart;
+        upper = Math.min(upper, silentMs + Math.max(0, rendered * 1000));
+      }
       if (Number.isFinite(upper)) audioPositionMs = Math.max(audioPositionMs, Math.min(audioPositionMs + delta, upper));
       return audioPositionMs;
     };
@@ -341,7 +353,7 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       silentStart = now;
       followsAudio = false;
       pauseAudio();
-      if (requirePreviewAudio) { holdPreview(); return; }
+      if (iosPreview) { holdPreview(); return; }
       setOfferAudioRetry(withAudio);
       schedule();
     };
@@ -363,8 +375,10 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
         const old = player;
         old.audio.removeEventListener('ended', ended);
         old.audio.removeEventListener('error', audioError);
-        try { player = preview.retryPlayer(old) ?? old; }
-        catch { player = old; }
+        let next: MusicPlayer | null = null;
+        try { next = preview.retryPlayer(old, iosPreview); } catch { /* Leave a failed retry available. */ }
+        if (!next && iosPreview) { holdPreview(); return; }
+        player = next ?? old;
         player.audio.addEventListener('ended', ended);
         player.audio.addEventListener('error', audioError);
       }
@@ -382,23 +396,29 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
       followsAudio = true;
       playPending = true;
       const generation = ++playGeneration;
-      setAudioLevel(0);
       const played = (ok: boolean) => {
         if (generation !== playGeneration || disposed || transition.phase !== 'briefing') return;
         playPending = false;
         if (ok) {
-          if (!audioClockStarted && !requirePreviewAudio) { audioClockStarted = true; audioPositionAt = lastAdvanceAt = performance.now(); }
+          if (!audioClockStarted && !iosPreview) { audioClockStarted = true; audioPositionAt = lastAdvanceAt = performance.now(); }
           setOfferAudioRetry(false);
         }
         else continueSilently();
       };
       try {
+        if (player.directPreview) {
+          // Set the level before play(), still in the tap. The previous
+          // player's cached gain does not describe this replacement.
+          player.setVolume(volumeRef.current);
+          audioLevel = volumeRef.current;
+        } else setAudioLevel(0);
         if (player.audio.error) player.audio.load();
         player.audio.defaultPlaybackRate = 1;
         player.audio.playbackRate = 1;
         if (silentMs > 0) player.audio.currentTime = silentMs / 1000;
         if (fromGesture) void player.unlock(true);
         const playback = previewPlayback ?? player.play();
+        renderStart = iosPreview ? player.renderTime : undefined;
         previewPlayback = undefined;
         // Native playback can advance while rendering is stalled. Start the
         // gain envelope on the audio clock as soon as play lifts pause mute.
@@ -432,7 +452,6 @@ export default function StoryBriefing({ scene, preview, withAudio, volume, prepa
         // Use wall time across sleep. The existing tap handler replaces the
         // paused preview player and seeks to the saved caption in that gesture.
         if (iosPreview && transition.phase === 'briefing' && Date.now() - hiddenAt >= previewTapAfterMs) {
-          requirePreviewAudio = true;
           holdPreview();
           return;
         }
