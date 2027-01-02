@@ -229,3 +229,15 @@ test('the actual home toggle retries a stranded player without disabling music o
   env.startHomeMusic(true);
   assert.deepEqual(events, []);
 });
+
+test('the eight Resume edits leave the full historical game controller pinned', async () => {
+  const { assertPublishedRuntimePreserved } = await import('../../scripts/historicalRuntime.mjs');
+  const check = candidate => assertPublishedRuntimePreserved('GamePage.tsx', candidate);
+  check(source);
+  const changed = source.replace('startEffects(true, renew)', 'startEffects(true, false)');
+  assert.notEqual(changed, source);
+  assert.throws(() => check(changed), /exact audio return change/);
+  const other = source.replace('setWeaponCountdown(3)', 'setWeaponCountdown(1)');
+  assert.notEqual(other, source);
+  assert.throws(() => check(other));
+});

@@ -1,0 +1,45 @@
+// Reconstruct the controller at 21e0a78a before the existing whole-file
+// comparisons. Only these eight literal audio edits may be removed.
+const edits = [
+  {
+    "before": "import { MusicPlayer, takeHandoffGameMusic } from \"./musicPlayback\";\n",
+    "after": "import { audioReturnCount, MusicPlayer, recoverMediaSession, takeHandoffGameMusic } from \"./musicPlayback\";\n"
+  },
+  {
+    "before": "",
+    "after": "  const resumedAudioReturnRef = useRef(audioReturnCount());\n  const renewPausedMusicRef = useRef<(() => void) | null>(null);\n"
+  },
+  {
+    "before": "    const track = takeHandoffGameMusic() ?? new MusicPlayer(\"/audio/battle-orbit.mp3\", readMusicVolume());\n",
+    "after": "    let track = takeHandoffGameMusic() ?? new MusicPlayer(\"/audio/battle-orbit.mp3\", readMusicVolume());\n"
+  },
+  {
+    "before": "",
+    "after": "    // Keep the new player in every listener and in the unmount cleanup.\n    // Neither an active briefing nor a completion screen belongs to Resume.\n    renewPausedMusicRef.current = () => {\n      if (storyRef.current || track.currentSource === COMPLETION_MUSIC_SOURCE || track.currentSource.startsWith(\"/story/\")) return;\n      const next = track.freshPausedPlayer();\n      if (!next) return;\n      const previous = track;\n      previous.audio.removeEventListener(\"ended\", finishVictoryMusic);\n      track = musicRef.current = next;\n      track.audio.addEventListener(\"ended\", finishVictoryMusic);\n      previous.close();\n    };\n"
+  },
+  {
+    "before": "",
+    "after": "      renewPausedMusicRef.current = null;\n"
+  },
+  {
+    "before": "  const startEffects = useCallback((restartPausedGraph = false) => {\n",
+    "after": "  const startEffects = useCallback((restartPausedGraph = false, replacePausedGraph = false) => {\n"
+  },
+  {
+    "before": "    return soundRef.current.start(restartPausedGraph);\n",
+    "after": "    return soundRef.current.start(restartPausedGraph, replacePausedGraph);\n"
+  },
+  {
+    "before": "    void startEffects(true).catch(() => {});\n",
+    "after": "    const currentReturn = audioReturnCount();\n    const renew = currentReturn !== resumedAudioReturnRef.current;\n    if (renew) {\n      resumedAudioReturnRef.current = currentReturn;\n      // Reclaim the session before creating effects, also with music off.\n      if (!ownerAudioDisabled() && (readEffectsVolume() > 0 || (musicEnabled && readMusicVolume() > 0))) recoverMediaSession();\n      if (musicEnabled) {\n        try { renewPausedMusicRef.current?.(); } catch { /* Audio must never block Resume. */ }\n      }\n    }\n    void startEffects(true, renew).catch(() => {});\n"
+  }
+];
+
+export function restoreAudioReturnChanges(source) {
+  if (!source.includes('resumedAudioReturnRef')) return source;
+  for (const {before, after} of edits) {
+    if (source.split(after).length !== 2) throw Error('Expected one exact audio return change');
+    source = source.replace(after, () => before);
+  }
+  return source;
+}
